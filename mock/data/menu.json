@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "data":[{
+    "name": "home",
+    "title": "主页",
+    "icon": "home",
+    "children": [{
+      "name": "overview",
+      "title": "总览",
+      "icon":""
+    }]  
+  },{
+    "name": "setting",
+    "title": "设置",
+    "icon": "setting",
+    "children": [{
+      "name": "user",
+      "title": "用户管理",
+      "icon": ""
+    }]  
+  }]
+}

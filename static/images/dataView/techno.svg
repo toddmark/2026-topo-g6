@@ -1,0 +1,37 @@
+<svg width="52" height="45" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+ <defs>
+  <filter id="filter-1" filterUnits="objectBoundingBox" height="122.5%" width="118.8%" y="-6.2%" x="-9.4%">
+   <feGaussianBlur result="shadowBlurOuter1" in="shadowOffsetOuter1" stdDeviation="1"/>
+  </filter>
+  <rect rx="4" height="40" width="48" y="0" x="0" id="path-2"/>
+  <filter id="filter-4" filterUnits="objectBoundingBox" height="110.0%" width="108.3%" y="-2.5%" x="-4.2%">
+   <feGaussianBlur result="shadowBlurOuter1" in="shadowOffsetOuter1" stdDeviation="0.5"/>
+  </filter>
+ </defs>
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="851" width="1662" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <g fill-rule="evenodd" fill="none" height="40" width="48" id="配置面板">
+   <g height="40" width="48" id="setting-copy-2">
+    <g height="40" width="48" id="Group-8">
+     <g filter="url(#filter-1)" id="Group-5-Copy-5">
+      <mask transform="translate(0.12181096524000168,0) translate(25,137) translate(1167,0) translate(-1190,-136) " fill="white" id="mask-3">
+       <use id="svg_1" xlink:href="#path-2"/>
+      </mask>
+      <g id="Rectangle-18">
+       <use id="svg_2" x="2.121811" y="1" xlink:href="#path-2" filter="url(#filter-4)" fill="black"/>
+       <use id="svg_3" x="2.121811" y="1" xlink:href="#path-2" fill-rule="evenodd" fill="#303648"/>
+      </g>
+      <rect height="10" width="48" y="1" x="2.121811" mask="url(#mask-3)" fill="#303648" id="Rectangle-11"/>
+      <rect height="40" width="16" y="1" x="2.121811" mask="url(#mask-3)" fill="#303648" id="Rectangle-18"/>
+     </g>
+    </g>
+   </g>
+   <rect rx="1" id="svg_5" height="36.883396" width="14.535998" y="2.360171" x="4.02619" stroke-width="0" stroke="#000" fill="#3841aa"/>
+   <rect rx="1" stroke="#000" id="svg_4" height="36.88339" width="28.73237" y="2.360172" x="19.309367" stroke-width="0" fill="#4255b7"/>
+  </g>
+ </g>
+</svg>
