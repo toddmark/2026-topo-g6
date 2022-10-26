@@ -13,7 +13,6 @@
     src>filter/index.js Vue 全局过滤器
     src>icons 动态编译的Svg图片
     src>lang 多语言支持
-    src>mock mock数据
     src>router 存放路由信息
     src>store  全局状态管理
     src>styles 全局样式信息
