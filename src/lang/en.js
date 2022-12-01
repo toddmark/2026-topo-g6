@@ -64,7 +64,7 @@ export default {
     i18n: 'I18n',
     externalLink: 'External Link'
   },
-  navbar: {
+  rightbar: {
     logOut: 'Log Out',
     dashboard: 'Dashboard',
     github: 'Github',

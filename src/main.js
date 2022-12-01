@@ -20,7 +20,7 @@ import './permission' // permission control
 import './utils/error-log' // error log
 
 import * as filters from './filters' // global filters
-import category from './api/category'
+import category from './api/category.js'
 import server from '@/api/server.js'
 
 
@@ -53,7 +53,7 @@ init();
 
 async function init () {
   await server.init();
-  await category.initRoute();
+  await category.init();
   Vue.nextTick(() => {
     new Vue({
       el: '#app',

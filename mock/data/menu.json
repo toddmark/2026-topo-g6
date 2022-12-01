@@ -2,21 +2,52 @@
   "status": 200,
   "data":[{
     "name": "home",
-    "title": "主页",
+    "title": "首页",
     "icon": "home",
-    "children": [{
-      "name": "overview",
-      "title": "总览",
-      "icon":""
-    }]  
+    "children": [{"name":"homepage",
+    "icon": "",
+    "title":"首页"}]
+  },{
+    "name": "monitor",
+    "title": "监控中心",
+    "icon": "home",
+    "children": [{"name":"performance", "icon": "menu-performance", "url": "alarm/index.vue", "title":"性能管理"},
+    {"name":"alarm", "icon": "", "url": "performance/index.vue", "title":"告警管理","children": 
+      [{"name":"currentAlarm", "icon": "", "url": "performance/index.vue", "title":"实时告警"}, {"name":"historyAlarm", "icon": "", "url": "performance/index.vue", "title":"历史告警"}]},
+    {"name":"trap", "icon": "", "url": "performance/index.vue", "title":"Trap信息"},
+    {"name":"syslog", "icon": "", "url": "performance/index.vue", "title":"Syslog信息"},
+    {"name":"log", "icon": "", "url": "performance/index.vue", "title":"日志信息"},
+    {"name":"mib", "icon": "", "url": "performance/index.vue", "title":"MIB库"},
+    {"name":"monitorSetting", "icon": "", "url": "performance/index.vue", "title":"监控设置","children":[{ "name": "indicator", "icon": "", "title": "指标管理" }]}]
+  },{
+    "name": "cmdb",
+    "title": "配置中心",
+    "icon": "home",
+    "children": []
+  },{
+    "name": "jobs",
+    "title": "作业中心",
+    "icon": "home",
+    "children": []
+  },{
+    "name": "asset",
+    "title": "资产中心",
+    "icon": "home",
+    "children": []
+  },{
+    "name": "kb",
+    "title": "知识库",
+    "icon": "home",
+    "children": []
+  },{
+    "name": "report",
+    "title": "报表",
+    "icon": "home",
+    "children": []
   },{
     "name": "setting",
-    "title": "设置",
+    "title": "系统设置",
     "icon": "setting",
-    "children": [{
-      "name": "user",
-      "title": "用户管理",
-      "icon": ""
-    }]  
+    "children": []
   }]
 }

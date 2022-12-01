@@ -22,8 +22,191 @@ html {
   box-sizing: border-box;
 }
 
-#app {
-  height: 100%;
+// .app {
+//   position: relative;
+//   // height: 100%;
+//   /* width: 1920px; */
+//   // height: 1080px;
+//   /* overflow: hidden; */
+// }
+
+.app_header {
+  // width: 100%;
+  height: 60px;
+
+}
+
+.header_menu {
+  background-color: rgba(21, 50, 94, 1);
+  position: relative;
+  height: 60px;
+
+  .header_menu_items {
+    // top: 18px;
+    min-width: 880px;
+    height: 60px;
+    display: flex;
+    margin-left: 15px;
+    justify-content: space-between;
+
+    div {
+      padding: 0;
+      height: 60px;
+      margin-left: 0px;
+      margin-right: 0px;
+      min-width: 50px;
+      span {
+        height: 24px;
+        overflow-wrap: break-word;
+        color: rgba(255, 255, 255, 1);
+        font-size: 16px;
+        font-family: PingFang SC-Semibold;
+        text-align: left;
+        white-space: nowrap;
+        line-height: 24px;
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+
+  // .text {
+  //   height: 24px;
+  //   overflow-wrap: break-word;
+  //   color: rgba(255, 255, 255, 1);
+  //   font-size: 16px;
+  //   font-family: PingFang SC-Semibold;
+  //   text-align: left;
+  //   white-space: nowrap;
+  //   line-height: 24px;
+  //   margin-left: 64px;
+  //   margin-top: 18px;
+  //   display:block;
+  // }
+
+  // .text_selected {
+  //   height: 24px;
+  //   overflow-wrap: break-word;
+  //   color: rgba(255, 255, 255, 1);
+  //   font-size: 16px;
+  //   font-family: PingFang SC-Semibold;
+  //   text-align: left;
+  //   white-space: nowrap;
+  //   line-height: 24px;
+  //   margin-top: 18px;
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+  // }
+}
+
+.header_logo {
+  background-color: rgba(21, 50, 94, 1);
+  width: 240px;
+  height: 60px;
+
+  div {
+    margin: 17px 0 0 19px;
+  }
+
+  span {
+    width: 144px;
+    height: 22px;
+    overflow-wrap: break-word;
+    color: rgba(255, 255, 255, 1);
+    font-size: 24px;
+    font-family: PingFang SC-Semibold;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 22px;
+    margin: 18px 12px 0 8px;
+  }
+}
+
+.breadcrumb {
+  margin: 0;
+  padding: 0;
+  background-color: rgba(8, 30, 60, 1);
+  height: 48px;
+  // width: calc(100% - 240px);
+
+  .item {
+    width: 88px;
+    height: 22px;
+    overflow-wrap: break-word;
+    font-size: 0;
+    font-family: PingFang SC-Regular;
+    text-align: left;
+    white-space: nowrap;
+    line-height: 22px;
+    margin: 13px 0 0 24px;
+
+    .text {
+      width: 88px;
+      height: 22px;
+      overflow-wrap: break-word;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      font-family: PingFang SC-Regular;
+      text-align: left;
+      white-space: nowrap;
+      line-height: 22px;
+    }
+  }
+}
+
+.left_menu_container {
+  width: 240px;
+  height: calc(100vh - 60px);
+  background-color:rgba(12, 21, 46, 1); 
+}
+
+.app_main_container {
+  height: calc(100vh - 150px);
+}
+
+.header-menu {
+  background-color: rgb(48, 65, 86);
+  cursor: pointer;
+  height: 60px;
+  width: calc(100% - 400px);
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+  float: left;
+  padding-right: 20px;
+  color: rgb(191, 203, 217);
+  box-shadow: 4px 4px 40px rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    .header-menu-icon-wrapper {
+      background-color: rgb(38, 52, 69);
+    }
+
+    .icon {
+      background-color: rgb(38, 52, 69);
+    }
+  }
+
+  .icon {
+    width: 60px;
+    height: 60px;
+    padding: 6px 6px 6px 6px;
+    color: rgb(191, 203, 217);
+  }
+
+  .header-menu-icon-wrapper {
+    float: left;
+    transition: all 0.38s ease-out;
+  }
+
+  .app-logo {
+    float: center;
+    font-size: 48px;
+  }
 }
 
 *,
@@ -120,9 +303,9 @@ aside {
 }
 
 //main-container全局样式
-.app-container {
-  padding: 20px;
-}
+// .app-container {
+//   padding: 20px;
+// }
 
 .components-container {
   margin: 30px 50px;
@@ -181,6 +364,10 @@ aside {
   }
 }
 
+.menu-text {
+  color: rgba(255, 255, 255, 1);
+}
+
 //refine vue-multiselect plugin
 .multiselect {
   line-height: 16px;
@@ -188,4 +375,59 @@ aside {
 
 .multiselect--active {
   z-index: 1000 !important;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.justify-start {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.justify-center {
+  display: flex;
+  justify-content: center;
+}
+
+.justify-end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.justify-evenly {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.justify-around {
+  display: flex;
+  justify-content: space-around;
+}
+
+.justify-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.align-start {
+  display: flex;
+  align-items: flex-start;
+}
+
+.align-center {
+  display: flex;
+  align-items: center;
+}
+
+.align-end {
+  display: flex;
+  align-items: flex-end;
 }

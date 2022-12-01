@@ -13,7 +13,7 @@ const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 var GenerateAssetPlugin = require('generate-asset-webpack-plugin');
 const fs = require("fs");
-const systemPath = path.resolve(__dirname,'../config/system/' + process.env.product + '');
+const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config + '');
 
 var createServerConfig = function (compilation) {
   let serverConfig = require('../config/server.json');
@@ -173,9 +173,8 @@ const webpackConfig = merge(baseWebpackConfig, {
     minimizer: [
       new UglifyJsPlugin({
         uglifyOptions: {
-          mangle: {
-            safari10: true
-          },
+          ecma: 8,
+          safari10: true,
           compress:{
             drop_debugger:true,
           }

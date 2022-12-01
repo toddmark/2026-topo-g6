@@ -1,12 +1,10 @@
 import menuService from './menuService.js';
 import router from '../router';
 import routerService from './routerService.js';
-import mockMenu from "/mock/data/menu.json";
 let homePage = '';
 export default {
-  async initRoute() {
-    // let res = await menuService.queryMenu();
-    let res = mockMenu;
+  async init() {
+    let res = await menuService.queryMenu();
     // .then(res => {
     if (res != null && res.status == 200) {
       let menu = res.data;
@@ -23,7 +21,7 @@ export default {
       let selectable = (item.children == null || item.children.length == 0);
       let route = {
         path: "/" + item.name,
-        component: () => import('@/views/layout/index.vue'),
+        component: () => import('@/views/frame/index.vue'),
         name: item.name,
         alwaysShow: true,
         meta: { title: item.label, noCache: false, selectable: selectable, url: item.url, myUrl: (item.type === 'url' || item.type === 'outUrl') && !item.url ? 'no' : 'yes' },
@@ -40,17 +38,17 @@ export default {
     firstChild(routes)
     routes = [...routes, {
       path: '/',
-      component: () => import('@/views/layout/index.vue'),
+      component: () => import('@/views/frame/index.vue'),
       redirect: homePage
     },
     {
       path: '/home',
-      component: () => import('@/views/layout/index.vue'),
+      component: () => import('@/views/frame/index.vue'),
       redirect: homePage
     },
     {
       path: '/Home',
-      component: () => import('@/views/layout/index.vue'),
+      component: () => import('@/views/frame/index.vue'),
       redirect: homePage,
     }]
     router.addRoutes(routes);

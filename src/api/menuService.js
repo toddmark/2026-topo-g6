@@ -4,7 +4,7 @@ import {opsRequest} from '@/api/restful-api'
 
 const queryMenu = () => {
   return opsRequest({
-    url: 'api/menu/items',
+    url: 'api/menu',
     method: 'get',
     params: {}
   })

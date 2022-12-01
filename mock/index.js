@@ -4,12 +4,14 @@ const { param2Obj } = require('./utils')
 const user = require('./user')
 const role = require('./role')
 const article = require('./article')
+const menu = require('./menu')
 const search = require('./remote-search')
 
 const mocks = [
   ...user,
   ...role,
   ...article,
+  ...menu,
   ...search
 ]
 
@@ -48,7 +50,6 @@ function mockXHR() {
       return Mock.mock(result)
     }
   }
-
   for (const i of mocks) {
     Mock.mock(new RegExp(i.url), i.type || 'get', XHR2ExpressReqWrap(i.response))
   }

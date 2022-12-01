@@ -10,7 +10,6 @@ import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
 import html2canvas from "html2canvas";
 import Canvas2Image from "./canvas2image.js";
-import atmCache from "@/components/itsnow/iAttachment/cache.js";
 import formUtils from '@/app/form/service/formUtils';
 import formService from '@/app/form/service/formService.js';
 import formComponents from '@/app/form/control/components.js';
@@ -830,7 +829,7 @@ Vue.mixin({
     },
 
     getSystemConfig() {
-      let text = localStorage.getItem('itsnowserver');
+      let text = localStorage.getItem('hiteserver');
       return JSON.parse(text);
     },
 
@@ -899,10 +898,6 @@ Vue.mixin({
       // 设置下载标题
       a.download = fileName + "." + type;
       a.click()
-    },
-    confirmAttachment() {
-      let path = this.$route.fullPath;
-      atmCache.confirm(path);
     },
     copyObject(obj) {
       return utils.copy(obj);

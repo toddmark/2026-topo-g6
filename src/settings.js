@@ -1,5 +1,5 @@
 module.exports = {
-  title: 'Vue Element Admin',
+  title: 'Hite Monitor System',
 
   /**
    * @type {boolean} true | false

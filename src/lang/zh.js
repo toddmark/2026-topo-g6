@@ -64,7 +64,7 @@ export default {
     i18n: '国际化',
     externalLink: '外链'
   },
-  navbar: {
+  rightbar: {
     logOut: '退出登录',
     dashboard: '首页',
     github: '项目地址',

@@ -1,12 +1,14 @@
 <template>
-  <el-breadcrumb class="app-breadcrumb" separator="/">
-    <transition-group name="breadcrumb">
-      <el-breadcrumb-item v-for="(item,index) in levelList" :key="item.path">
-        <span v-if="item.redirect==='noRedirect'||index==levelList.length-1" class="no-redirect">{{ item.meta.title }}</span>
-        <a v-else @click.prevent="handleLink(item)">{{ item.meta.title }}</a>
-      </el-breadcrumb-item>
-    </transition-group>
-  </el-breadcrumb>
+  <div class="app-breadcrumb" separator="/">
+    <!-- <transition-group name="breadcrumb"> -->
+      <!-- <el-breadcrumb-item v-for="(crumb, index) in crumbs" :key="crumb.path"> -->
+      <template v-for="(crumb, index) in crumbs">
+        <span class="bread_title" :key="crumb.path" v-if="index != 0">&gt;</span>
+        <span class="bread_title" :key="crumb.path">{{ crumb.meta.title }}</span>
+      </template>
+      <!-- </el-breadcrumb-item> -->
+    <!-- </transition-group> -->
+    </div>
 </template>
 
 <script>
@@ -15,15 +17,15 @@ import pathToRegexp from 'path-to-regexp'
 export default {
   data() {
     return {
-      levelList: null
+      crumbs: [{ meta: { title: "首页" } , path: "homepage"}, { meta: { title: "仪表板" } , path: "dashboard"}]
     }
   },
   watch: {
     $route(route) {
       // if you go to the redirect page, do not update the breadcrumbs
-      if (route.path.startsWith('/redirect/')) {
-        return
-      }
+      // if (route.path.startsWith('/redirect/')) {
+      //   return
+      // }
       this.getBreadcrumb()
     }
   },
@@ -33,14 +35,16 @@ export default {
   methods: {
     getBreadcrumb() {
       // only show routes with meta.title
-      let matched = this.$route.matched.filter(item => item.meta && item.meta.title)
-      const first = matched[0]
+      // let matched = this.$route.matched.filter(item => item.meta && item.meta.title)
+      // const first = matched[0]
 
-      if (!this.isDashboard(first)) {
-        matched = [{ path: '/dashboard', meta: { title: '总览' }}].concat(matched)
-      }
+      // if (!this.isDashboard(first)) {
+      //   matched = [{ path: '/dashboard', meta: { title: '总览' } }].concat(matched)
+      // }
 
-      this.levelList = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
+      // this.levelList = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
+
+      // this.levelList = [{ meta: { title: "首页" } }, { meta: { title: "仪表板" } }];
     },
     isDashboard(route) {
       const name = route && route.name
@@ -72,10 +76,17 @@ export default {
   font-size: 14px;
   line-height: 50px;
   margin-left: 8px;
+}
 
-  .no-redirect {
-    color: #97a8be;
-    cursor: text;
-  }
+.bread_title {
+  width: 88px;
+  height: 22px;
+  overflow-wrap: break-word;
+  color: rgba(255, 255, 255, 1);
+  font-size: 14px;
+  font-family: PingFang SC-Regular;
+  text-align: left;
+  white-space: nowrap;
+  line-height: 22px;
 }
 </style>
