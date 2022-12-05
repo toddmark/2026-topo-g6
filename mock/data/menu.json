@@ -6,19 +6,19 @@
     "icon": "home",
     "children": [{"name":"homepage",
     "icon": "",
-    "title":"首页"}]
+    "title":"首页", "url": "home/index.vue"}]
   },{
     "name": "monitor",
     "title": "监控中心",
     "icon": "home",
-    "children": [{"name":"performance", "icon": "menu-performance", "url": "alarm/index.vue", "title":"性能管理"},
-    {"name":"alarm", "icon": "", "url": "monitor/performance/index.vue", "title":"告警管理","children": 
-      [{"name":"currentAlarm", "icon": "", "url": "monitor/performance/index.vue", "title":"实时告警"}, {"name":"historyAlarm", "icon": "", "url": "performance/index.vue", "title":"历史告警"}]},
-    {"name":"trap", "icon": "", "url": "performance/index.vue", "title":"Trap信息"},
-    {"name":"syslog", "icon": "", "url": "performance/index.vue", "title":"Syslog信息"},
-    {"name":"log", "icon": "", "url": "performance/index.vue", "title":"日志信息"},
-    {"name":"mib", "icon": "", "url": "performance/index.vue", "title":"MIB库"},
-    {"name":"monitorSetting", "icon": "", "url": "performance/index.vue", "title":"监控设置","children":[{ "name": "indicator", "icon": "", "title": "指标管理" }]}]
+    "children": [{"name":"performance", "icon": "menu-performance", "url": "monitor/performance/index.vue", "title":"性能管理"},
+    {"name":"alarm", "icon": "", "url": "", "title":"告警管理","children": 
+      [{"name":"currentAlarm", "icon": "", "url": "monitor/alarm/index.vue", "title":"实时告警"}, {"name":"historyAlarm", "icon": "", "url": "monitor/alarm/index.vue", "title":"历史告警"}]},
+    {"name":"trap", "icon": "", "url": "monitor/performance/index.vue", "title":"Trap信息"},
+    {"name":"syslog", "icon": "", "url": "monitor/performance/index.vue", "title":"Syslog信息"},
+    {"name":"log", "icon": "", "url": "monitor/performance/index.vue", "title":"日志信息"},
+    {"name":"mib", "icon": "", "url": "monitor/performance/index.vue", "title":"MIB库"},
+    {"name":"monitorSetting", "icon": "", "url": "", "title":"监控设置","children":[{ "name": "indicator", "icon": "", "url": "monitor/performance/index.vue", "title": "指标管理" }]}]
   },{
     "name": "cmdb",
     "title": "配置中心",

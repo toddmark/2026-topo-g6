@@ -4,7 +4,7 @@
       <!-- <el-breadcrumb-item v-for="(crumb, index) in crumbs" :key="crumb.path"> -->
       <template v-for="(crumb, index) in crumbs">
         <span class="bread_title" :key="crumb.path" v-if="index != 0">&gt;</span>
-        <span class="bread_title" :key="crumb.path">{{ crumb.meta.title }}</span>
+        <span class="bread_title">{{ crumb.meta.title }}</span>
       </template>
       <!-- </el-breadcrumb-item> -->
     <!-- </transition-group> -->

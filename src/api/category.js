@@ -18,19 +18,18 @@ export default {
   initMenu(categories) {
     let routes = [];
     categories.map((item, index) => {
-      let selectable = (item.children == null || item.children.length == 0);
       let route = {
         path: "/" + item.name,
         component: () => import('@/views/frame/index.vue'),
         name: item.name,
         alwaysShow: true,
-        meta: { title: item.label, noCache: false, selectable: selectable, url: item.url, myUrl: (item.type === 'url' || item.type === 'outUrl') && !item.url ? 'no' : 'yes' },
+        meta: { title: item.label, noCache: false, url: item.url},
         children: []
       };
 
-      routerService.getChildren(item.name).map(res => {
-        route.children.push(buildChildRoute(res, route.path));
-      });
+      // routerService.getChildren(item.name).map(res => {
+      //   route.children.push(buildChildRoute(res, route.path));
+      // });
       item.children && item.children.length && queryCategory(route.children, item.children, item);
       routes.push(route);
     });
@@ -68,7 +67,6 @@ const firstChild = (routes) => {
   if (routes[0].children && routes[0].children.length) {
     firstChild(routes[0].children)
   }
-
 }
 
 const queryCategory = (route, categories, item) => {
@@ -80,13 +78,12 @@ const queryCategory = (route, categories, item) => {
       meta: {
         title: item.label,
         noCache: false,
-        selectable: true,
-        myUrl: (item.type === 'url' || item.type === 'outUrl') && !item.url ? 'no' : 'yes',
       },
       children: []
     };
 
-    subRouteParent.component = () => import(`@/app/${item.url}`);
+    subRoute.component = (resolve) => require([`@/app/${item.url}`], resolve)
+    // subRouteParent.component = () => import(`@/app/${item.url}`);
     route.push(subRouteParent)
   }
 
@@ -99,13 +96,13 @@ const queryCategory = (route, categories, item) => {
       meta: {
         title: category.label,
         noCache: false,
-        selectable: selectable,
-        myUrl: (category.type === 'url' || category.type === 'outUrl') && !category.url ? 'no' : 'yes',
       },
       children: []
     };
     let data = [];
-    subRoute.component = () => import(`@/app/${category.url}`);
+    
+    subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
+    // subRoute.component = () => import(`@/app/${category.url}`);
     if (selectable == false) {
       category.url = "public";
     } else {
@@ -136,7 +133,7 @@ function buildChildRoute(item, path) {
     name: item.name,
     alwaysShow: true,
     meta: {
-      title: item.meta.title, noCache: false, tabMode: 3, myUrl: (item.type === 'url' || item.type === 'outUrl') && !item.url ? 'no' : 'yes',
+      title: item.meta.title, noCache: false, tabMode: 3,
     },
     props: (route) => {
       let sysProps = {};

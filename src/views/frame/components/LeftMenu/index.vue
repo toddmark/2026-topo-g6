@@ -40,7 +40,6 @@ export default {
     },
     resetCurrent(){
       let res = this.getfirstchild(this.child);
-      //return this.$router.push(first)
       return this.$router.push({name:res["name"]})
     },
     // val是个object
@@ -70,28 +69,7 @@ export default {
     },
     variables() {
       return variables;
-    },
-    // isCollapse() {
-    //   return !this.sidebar.opened;
-    // },
-    // categories() {
-    //   return [{ "name": "", "icon": "menu-dashboard", "title": "仪表盘" },
-    //   { "name": "", "icon": "menu-performance", "title": "性能管理" },
-    //   { "name": "", "icon": "", "title": "告警管理" },
-    //   { "name": "", "icon": "", "title": "实时告警" },
-    //   { "name": "", "icon": "", "title": "历史告警" },
-    //   { "name": "", "icon": "", "title": "Trap信息" },
-    //   { "name": "", "icon": "", "title": "Syslog信息" },
-    //   { "name": "", "icon": "", "title": "日志信息" },
-    //   { "name": "", "icon": "", "title": "MIB库" },
-    //   { "name": "", "icon": "", "title": "监控设置", children: [{ "name": "", "icon": "", "title": "指标管理" }] }];
-    //   // if (this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.children && this.$store.state.menus.childrenMenus.children.length === 1 && this.$store.state.menus.childrenMenus.children[0].description === '无子菜单') {
-    //   //   return []
-    //   // }
-    //   // return this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.children || [];
-    // },
-
-    
+    },    
   },
 };
 </script>
