@@ -104,7 +104,7 @@ const queryCategory = (route, categories, item) => {
     subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
     // subRoute.component = () => import(`@/app/${category.url}`);
     if (selectable == false) {
-      category.url = "public";
+      // category.url = "public";
     } else {
       if (category.url == null || category.url == "") {
         category.url = "blank.vue";
