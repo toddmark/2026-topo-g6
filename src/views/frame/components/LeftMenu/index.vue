@@ -22,8 +22,8 @@ export default {
   props: {
     categories: {
       type: Array,
-      default: ""
-    },
+      default: "",
+    }
   },
   data() {
     return {};
@@ -40,47 +40,23 @@ export default {
     },
     resetCurrent() {
       //对于暂时只有一级菜单的
-      if(this.categories.length == 0)
-        return this.$router.push({ name: "home" })
-      let res = this.getfirstchild(this.categories)
-      return this.$router.push({ name: res.name })
+      if (this.categories.length == 0)
+        return this.$router.push({ name: "home" });
+      let res = this.getfirstchild(this.categories);
+      return this.$router.push({ name: res.name });
     },
-    // val是个object
-  //   getfirstchild(val){
-  //     let current = val[0];
-  //     if (val[0].children !== undefined && val[0].children !== []) {
-  //       let next = this.getfirstchild(current.children);
-  //       if(next != null)
-  //         current = next;
-
-  //     }
-  //     return current;
-  //   }
-  // },
-  getfirstchild(val){
+    // val是个Array
+    getfirstchild(val) {
       let current = val[0];
       if (val[0].children !== undefined && val[0].children !== []) {
         let next = this.getfirstchild(current.children);
-        if(next != null)
-          current = next;
-
+        if (next != null) current = next;
       }
       return current;
-    }
+    },
   },
-  watch:{
-
-  },
-  mounted() {
-    // this.resetCurrent()
-
-    // this.$nextTick(function () {
-    //   this.$on("resetCurrent", function () {
-    //     let res = this.getfirstchild(this.child);
-    //     return this.$router.push({ name: res["name"] });
-    //   });
-    // });
-  },
+  watch: {},
+  mounted() {},
   computed: {
     ...mapGetters(["permission_routes"]),
     activeMenu() {
