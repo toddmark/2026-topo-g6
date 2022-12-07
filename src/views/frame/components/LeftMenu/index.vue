@@ -45,14 +45,20 @@ export default {
       let res = this.getfirstchild(this.categories);
       return this.$router.push({ name: res.name });
     },
+    // getfirstchild(val) {
+    //   let current = val[0];
+    //   if (val[0].children !== undefined && val[0].children !== []) {
+    //     let next = this.getfirstchild(current.children);
+    //     if (next != null) current = next;
+    //   }
+    //   return current;
+    // },
     // val是个Array
     getfirstchild(val) {
-      let current = val[0];
-      if (val[0].children !== undefined && val[0].children !== []) {
-        let next = this.getfirstchild(current.children);
-        if (next != null) current = next;
-      }
-      return current;
+      if (val[0].children !== undefined && val[0].children !== [])
+        return this.getfirstchild(val[0].children);
+      else
+        return val[0];
     },
   },
   watch: {},
