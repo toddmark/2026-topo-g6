@@ -1,10 +1,15 @@
 <template>
-    <el-menu class="left_menu flex-col" background-color="rgba(12, 21, 46, 1)" @open="handleOpen" @close="handleClose"
-      :collapse="false">
-      <!--categories会传值带MenuItem里面去  -->
-      <menu-item v-for="(item, index) in categories" :key="index" :item="item">
-      </menu-item>
-    </el-menu>
+  <el-menu
+    class="left_menu flex-col"
+    background-color="rgba(12, 21, 46, 1)"
+    @open="handleOpen"
+    @close="handleClose"
+    :collapse="false"
+  >
+    <!--categories会传值带MenuItem里面去  -->
+    <menu-item v-for="(item, index) in categories" :key="index" :item="item">
+    </menu-item>
+  </el-menu>
 </template>
 
 <script>
@@ -14,47 +19,67 @@ import variables from "@/styles/variables.scss";
 
 export default {
   // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
-  props:{
+  props: {
     categories: {
       type: Array,
-      default:""
+      default: ""
     },
-    child: {
-      type: Object,
-      default: {}
-    }
   },
-  data(){
-    return {
-    };
+  data() {
+    return {};
   },
   components: { MenuItem },
-  created() { },
+  created() {},
   methods: {
-    onSelect(v) { },
+    onSelect(v) {},
     handleOpen(val) {
       this.$router.push(val);
     },
     handleClose(val) {
       this.$router.push(val);
     },
-    resetCurrent(){
-      let res = this.getfirstchild(this.child);
-      return this.$router.push({name:res["name"]})
+    resetCurrent() {
+      //对于暂时只有一级菜单的
+      if(this.categories.length == 0)
+        return this.$router.push({ name: "home" })
+      let res = this.getfirstchild(this.categories)
+      return this.$router.push({ name: res.name })
     },
     // val是个object
-    getfirstchild(val){
-      if(val["children"]!=undefined && val["children"]!=[]){ 
-        //let obj = new object
-        let obj = JSON.parse(JSON.stringify(Object.assign({},val.children))) 
-        // 递归也要return 
-        return this.getfirstchild(obj[0])   
-      }else
-        return val;                                               
+  //   getfirstchild(val){
+  //     let current = val[0];
+  //     if (val[0].children !== undefined && val[0].children !== []) {
+  //       let next = this.getfirstchild(current.children);
+  //       if(next != null)
+  //         current = next;
+
+  //     }
+  //     return current;
+  //   }
+  // },
+  getfirstchild(val){
+      let current = val[0];
+      if (val[0].children !== undefined && val[0].children !== []) {
+        let next = this.getfirstchild(current.children);
+        if(next != null)
+          current = next;
+
+      }
+      return current;
     }
-    
   },
   watch:{
+
+  },
+  mounted() {
+    // this.resetCurrent()
+
+    // this.$nextTick(function () {
+    //   this.$on("resetCurrent", function () {
+    //     let res = this.getfirstchild(this.child);
+    //     return this.$router.push({ name: res["name"] });
+    //   });
+    // });
   },
   computed: {
     ...mapGetters(["permission_routes"]),
@@ -69,7 +94,7 @@ export default {
     },
     variables() {
       return variables;
-    },    
+    },
   },
 };
 </script>
