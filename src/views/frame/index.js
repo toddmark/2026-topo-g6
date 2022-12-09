@@ -1,4 +1,3 @@
-import errorPage from "/src/views/error-page/404.vue";
 import { Userbar, LeftMenu, AppMain, TagsView } from "./components";
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
@@ -12,8 +11,7 @@ export default {
     LeftMenu,
     AppMain,
     TagsView,
-    Breadcrumb,
-    errorPage
+    Breadcrumb
   },
   data() {
     return {
