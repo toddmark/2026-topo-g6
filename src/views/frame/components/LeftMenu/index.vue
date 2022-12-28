@@ -7,8 +7,11 @@
     :collapse="false"
   >
     <!--categories会传值带MenuItem里面去  -->
-    <menu-item v-for="(item, index) in categories" :key="index" :item="item">
-    </menu-item>
+    <template v-for="(item, index) in categories">
+      <menu-item v-show="!item.name.startsWith('blank_')" :key="index" :item="item" @listenClick="listenClick">
+      </menu-item>
+    </template>
+
   </el-menu>
 </template>
 
@@ -55,11 +58,15 @@ export default {
     // },
     // val是个Array
     getfirstchild(val) {
-      if (val[0].children !== undefined && val[0].children !== [])
+      if (val[0].children !== undefined && val[0].children.length > 0)
         return this.getfirstchild(val[0].children);
       else
         return val[0];
     },
+    listenClick(menuItem) {
+      this.$emit("monitorChange", menuItem)
+      this.$router.push({ name: menuItem.name });
+    }
   },
   watch: {},
   mounted() {},

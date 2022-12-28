@@ -17,14 +17,16 @@ export default {
     return {
       homePage: "",
       currentItems: [],
-      childrenMenus: {}
+      childrenMenus: {},
+      navs: []
     }
   },
   mixins: [ResizeMixin],
   computed: {
     // categories()返回store里存的全局menu相关数据
     categories() {
-      return this.$store.state.menu.data;
+      const routeInfo = JSON.parse(localStorage.getItem('route_info'))
+      return routeInfo;
     }
   },
   watch: {
@@ -38,9 +40,13 @@ export default {
         this.currentItems.splice(0, this.currentItems.length)
         let arrchildren = childMenus.children
         for (let j = 0; j < arrchildren.length; j++)
-          this.currentItems.push({ "name": arrchildren[j].name, "icon": arrchildren[j].icon, "title": arrchildren[j].title,"children": arrchildren[j].children })
+        this.currentItems.push({ "name": arrchildren[j].name, title: arrchildren[j].title, meta: {title: arrchildren[j].title, noCache: false, navs: arrchildren[j].meta.navs},"icon": arrchildren[j].icon, "title": arrchildren[j].title,"children": arrchildren[j].children })
       }
       this.$refs.leftmenu.resetCurrent()
+    },
+    monitorChange(menuItem) {
+      this.navs = menuItem.meta.navs
+      
     }
   },
   // 这里将localStorage里的数据存入this.$store.state.menu.data

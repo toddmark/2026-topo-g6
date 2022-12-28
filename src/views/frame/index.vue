@@ -41,14 +41,14 @@
     <el-container style="padding: 0; height: calc(100vh - 60px)">
       <el-aside style="padding: 0" width="240px" class="left_menu_container">
         <!-- cwt12.5修改这里是父组件，父组件通过props传到子组件，传过去categories属性，里面存了currentItems执行后的情况 -->
-        <left-menu ref="leftmenu" :categories="currentItems"/>
+        <left-menu ref="leftmenu" :categories="currentItems" @monitorChange="monitorChange"/>
         <!-- ref="leftmenu" -->
       </el-aside>
       <el-main style="padding: 0">
         <el-container style="padding: 0">
           <el-header style="padding: 0" height="96px">
             <div class="breadcrumb flex-row">
-              <breadcrumb class="item" />
+              <breadcrumb class="item" :navs="navs"/>
             </div>
             <div>
               <tags-view />

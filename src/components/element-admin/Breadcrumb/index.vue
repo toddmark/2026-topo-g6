@@ -2,9 +2,9 @@
   <div class="app-breadcrumb" separator="/">
     <!-- <transition-group name="breadcrumb"> -->
       <!-- <el-breadcrumb-item v-for="(crumb, index) in crumbs" :key="crumb.path"> -->
-      <template v-for="(crumb, index) in crumbs">
-        <span class="bread_title" :key="crumb.path" v-if="index != 0">&gt;</span>
-        <span class="bread_title">{{ crumb.meta.title }}</span>
+      <template v-for="(crumb, index) in navs">
+        <span class="bread_title" :key="crumb" v-if="index != 0">&gt;</span>
+        <span class="bread_title">{{ crumb }}</span>
       </template>
       <!-- </el-breadcrumb-item> -->
     <!-- </transition-group> -->
@@ -17,9 +17,10 @@ import pathToRegexp from 'path-to-regexp'
 export default {
   data() {
     return {
-      crumbs: [{ meta: { title: "首页" } , path: "homepage"}, { meta: { title: "仪表板" } , path: "dashboard"}]
+      // crumbs: [{ meta: { title: "首页" } , path: "homepage"}, { meta: { title: "仪表板" } , path: "dashboard"}]
     }
   },
+  props: ["navs"],
   watch: {
     $route(route) {
       // if you go to the redirect page, do not update the breadcrumbs
@@ -32,6 +33,12 @@ export default {
   created() {
     this.getBreadcrumb()
   },
+  // computed: {
+  //   crumbs () {
+  //     console.log('computed crumbs:', this.$store.getters.navs);
+  //     return this.$store.getters.navs
+  //   }
+  // },
   methods: {
     getBreadcrumb() {
       // only show routes with meta.title
