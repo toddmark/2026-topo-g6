@@ -13,5 +13,7 @@ const getters = {
   errorLogs: state => state.errorLog.logs,
   categories: state => state.menu.categories,
   menu: state => state.menu.menu,
+  navs: state => state.menu.navs,
+  menuItem: state => state.menu.menuItem
 }
 export default getters

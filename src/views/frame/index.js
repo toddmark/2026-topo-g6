@@ -18,7 +18,7 @@ export default {
       homePage: "",
       currentItems: [],
       childrenMenus: {},
-      navs: []
+      menuItem: null
     }
   },
   mixins: [ResizeMixin],
@@ -42,11 +42,10 @@ export default {
         for (let j = 0; j < arrchildren.length; j++)
         this.currentItems.push({ "name": arrchildren[j].name, title: arrchildren[j].title, meta: {title: arrchildren[j].title, noCache: false, navs: arrchildren[j].meta.navs},"icon": arrchildren[j].icon, "title": arrchildren[j].title,"children": arrchildren[j].children })
       }
-      this.$refs.leftmenu.resetCurrent()
+      // this.$refs.leftmenu.resetCurrent()
     },
     monitorChange(menuItem) {
-      this.navs = menuItem.meta.navs
-      
+      this.menuItem = menuItem
     }
   },
   // 这里将localStorage里的数据存入this.$store.state.menu.data

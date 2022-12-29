@@ -93,7 +93,6 @@ const queryCategory = (route, categories, navs, parentPath) => {
         name: category.name,
         title: category.title,
         alwaysShow: true,
-        compath: isLeaf? `@/app/${category.url}`: '@/app/common/index.vue',
         meta: {
           title: category.title,
           noCache: false,
@@ -109,14 +108,23 @@ const queryCategory = (route, categories, navs, parentPath) => {
         name: category.name,
         title: category.title,
         alwaysShow: true,
-        compath: isLeaf? `@/app/${category.url}`: '@/app/common/index.vue',
         meta: {
           title: category.title,
           noCache: false,
           navs: [...navs, category.title]
         },
         children: [
-          {path: '', name: `blank_${category.name}`, component: resolve => require([`@/app/${firstPageUrl}`], resolve)}
+          {
+            path: parentPath + '/' + category.name, 
+            component: resolve => require([`@/app/${firstPageUrl}`], resolve),
+            name: `blank_${category.name}`, 
+            title: category.title,
+            meta: {
+              title: category.title,
+              noCache: false,
+              navs: [...navs, category.title]
+            },
+          }
         ]
       };
     }
@@ -126,7 +134,7 @@ const queryCategory = (route, categories, navs, parentPath) => {
         subRoute.props = category.parameters.props;
       }
     }
-    if (category.children) {
+    if (!isLeaf) {
       queryCategory(subRoute.children, category.children, subRoute.meta.navs, subRoute.path);
     }
     route.push(subRoute);

@@ -48,7 +48,7 @@
         <el-container style="padding: 0">
           <el-header style="padding: 0" height="96px">
             <div class="breadcrumb flex-row">
-              <breadcrumb class="item" :navs="navs"/>
+              <breadcrumb class="item" :menuItem="menuItem"/>
             </div>
             <div>
               <tags-view />

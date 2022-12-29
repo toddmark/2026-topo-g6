@@ -2,7 +2,7 @@
   <div class="app-breadcrumb" separator="/">
     <!-- <transition-group name="breadcrumb"> -->
       <!-- <el-breadcrumb-item v-for="(crumb, index) in crumbs" :key="crumb.path"> -->
-      <template v-for="(crumb, index) in navs">
+      <template v-for="(crumb, index) in menuItem.meta.navs">
         <span class="bread_title" :key="crumb" v-if="index != 0">&gt;</span>
         <span class="bread_title">{{ crumb }}</span>
       </template>
@@ -20,7 +20,7 @@ export default {
       // crumbs: [{ meta: { title: "首页" } , path: "homepage"}, { meta: { title: "仪表板" } , path: "dashboard"}]
     }
   },
-  props: ["navs"],
+  props: ["menuItem"],
   watch: {
     $route(route) {
       // if you go to the redirect page, do not update the breadcrumbs
