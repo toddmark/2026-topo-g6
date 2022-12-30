@@ -51,12 +51,21 @@
               <breadcrumb class="item" :menuItem="menuItem"/>
             </div>
             <div>
-              <tags-view />
+              <tags-view :menuItem="menuItem" @changeMenuItem="changeMenuItem" @closeMenuItem="closeMenuItem"/>
             </div>
           </el-header>
           <el-main style="padding: 0">
             <div class="app_main_container">
-              <app-main />
+              <!-- <app-main /> -->
+              <section class="app-main">
+                <transition name="fade-transform" mode="out-in">
+                  <!-- <keep-alive :include="cachedViews"> -->
+                  <keep-alive :include="includeViews">
+                    <!-- <router-view :key="key" /> -->
+                    <component v-bind:is="menuItem.component"></component>
+                  </keep-alive>
+                </transition>
+              </section>
             </div>
           </el-main>
         </el-container>
@@ -70,5 +79,26 @@
 
 <style lang="scss" scoped>
 @import "@/styles/index.scss";
+
+.app-main {
+  min-height: calc(100vh - 156px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.fixed-header+.app-main {
+  padding-top: 50px;
+}
+
+.hasTagsView {
+  .app-main {
+    min-height: calc(100vh - 156px);
+  }
+
+  .fixed-header+.app-main {
+    padding-top: 84px;
+  }
+}
 </style>
 

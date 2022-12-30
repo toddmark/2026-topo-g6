@@ -1,10 +1,10 @@
 <template>
-  <el-menu-item v-if="(!item.children || item.children.length == 0) && !item.name.startsWith('blank_')" :data-item="JSON.stringify(item)" class="leaf-item">
+  <el-menu-item v-if="!item.children || item.children.length == 0" :data-item="JSON.stringify(item)" class="leaf-item">
     <svg-icon class="menu-text" :icon-class="item.icon" />
     <span class="menu-text">{{ item.title }}</span>
   </el-menu-item>
-  <el-submenu v-else-if="!item.name.startsWith('blank_')">
-    <div slot="title" :data-item="JSON.stringify(item)"  class="leaf-item">
+  <el-submenu v-else>
+    <div slot="title">
       <svg-icon class="menu-text" :icon-class="item.icon" />
       <span class="menu-text">{{ item.title }}</span>
     </div>
@@ -42,6 +42,7 @@ export default {
         dom.addEventListener('click', function() {
           const dataItem = dom.dataset['item']
           _this.$emit('listenClick', JSON.parse(dataItem))
+          // _this.$store.dispatch('menu/SET_MENU_ITEM', JSON.parse(dataItem))
         })
       })
     }

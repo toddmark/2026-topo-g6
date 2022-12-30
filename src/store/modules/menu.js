@@ -26,6 +26,9 @@ const actions = {
   GetMenus({commit}, state) {
       commit('SET_MENU', state)
   },
+  SET_MENU_ITEM({commit}, menuItem) {
+    commit('SET_MENUITEM', menuItem)
+  },
 }
 
 export default {

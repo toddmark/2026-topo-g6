@@ -27,8 +27,8 @@ export default {
     }
   },
   watch: {
-    "$store.state.tagsView.cachedViews"(val) {
-    }
+    // "$store.state.tagsView.cachedViews"(val) {
+    // }
   },
   provide() {
     //在父组件中创建属性

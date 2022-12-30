@@ -1,10 +1,11 @@
 <template>
-  <span>ALARM!!!</span>
+  <span>实时告警!!!</span>
 </template>
 
 <script>
 
 export default {
+  name: 'currentAlarm',
   computed: {
   },
   data(){

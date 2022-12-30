@@ -17,6 +17,7 @@ export default {
   },
   initMenu(categories) {
     let routes = [];
+    let menuRoutes = []
     categories.map((item, index) => {
       let route = {
         path: "/" + item.name,
@@ -27,14 +28,25 @@ export default {
         meta: { title: item.label, noCache: false, url: item.url, navs: [item.title]},
         children: []
       };
+      let menuRoute = {
+        path: "/" + item.name,
+        name: item.name,
+        title: item.title,
+        url: item.url,
+        alwaysShow: true,
+        meta: { title: item.label, noCache: false, url: item.url, navs: [item.title]},
+        children: []
+      };
 
       // routerService.getChildren(item.name).map(res => {
       //   route.children.push(buildChildRoute(res, route.path));
       // });
       item.children && item.children.length && queryCategory(route.children, item.children, route.meta.navs, route.path);
+      item.children && item.children.length && queryMenus(menuRoute.children, item.children, menuRoute.meta.navs, menuRoute.path);
       routes.push(route);
+      menuRoutes.push(menuRoute);
     });
-
+    
     firstChild(routes)
     const extendsRoutes = [...routes, {
       path: '/',
@@ -53,8 +65,7 @@ export default {
     }]
     router.addRoutes(extendsRoutes);
 
-    var infoStr = JSON.stringify(routes);
-
+    var infoStr = JSON.stringify(menuRoutes);
     localStorage.setItem("route_info", infoStr);
   }
 }
@@ -85,9 +96,8 @@ const queryCategory = (route, categories, navs, parentPath) => {
 
   categories.forEach((category, index) => {
     let isLeaf = (!category.children || category.children.length == 0);
-    let subRoute
     if (isLeaf) {
-      subRoute = {
+      let subRoute = {
         path: parentPath + '/' + category.name,
         component: resolve => require([`@/app/${category.url}`], resolve),
         name: category.name,
@@ -100,32 +110,51 @@ const queryCategory = (route, categories, navs, parentPath) => {
         },
         children: []
       };
+      if (category.parameters != null) {
+        if (category.parameters.props != null) {
+          subRoute.props = category.parameters.props;
+        }
+      }
+      route.push(subRoute);
     } else {
-      const firstPageUrl = getFirstPage(category)
+      queryCategory(route, category.children, [...navs, category.title], parentPath + '/' + category.name);
+    }
+
+  });
+}
+
+const queryMenus = (menuRoute, categories, navs, parentPath) => {
+
+  categories.forEach((category, index) => {
+    let isLeaf = (!category.children || category.children.length == 0);
+    let subRoute
+    if (isLeaf) {
       subRoute = {
         path: parentPath + '/' + category.name,
-        component: () => import('@/app/common/index.vue'),
         name: category.name,
         title: category.title,
+        url: category.url,
         alwaysShow: true,
         meta: {
           title: category.title,
           noCache: false,
           navs: [...navs, category.title]
         },
-        children: [
-          {
-            path: parentPath + '/' + category.name, 
-            component: resolve => require([`@/app/${firstPageUrl}`], resolve),
-            name: `blank_${category.name}`, 
-            title: category.title,
-            meta: {
-              title: category.title,
-              noCache: false,
-              navs: [...navs, category.title]
-            },
-          }
-        ]
+        children: []
+      };
+    } else {
+      subRoute = {
+        path: parentPath + '/' + category.name,
+        name: category.name,
+        title: category.title,
+        url: category.url,
+        alwaysShow: true,
+        meta: {
+          title: category.title,
+          noCache: false,
+          navs: [...navs, category.title]
+        },
+        children: []
       };
     }
 
@@ -135,9 +164,9 @@ const queryCategory = (route, categories, navs, parentPath) => {
       }
     }
     if (!isLeaf) {
-      queryCategory(subRoute.children, category.children, subRoute.meta.navs, subRoute.path);
+      queryMenus(subRoute.children, category.children, subRoute.meta.navs, subRoute.path);
     }
-    route.push(subRoute);
+    menuRoute.push(subRoute);
   });
 }
 

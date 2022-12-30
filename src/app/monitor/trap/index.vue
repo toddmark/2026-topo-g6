@@ -1,14 +1,21 @@
 <template>
-    <h1>trap!!!</h1>
+    <el-form>
+      <el-form-item>
+        <el-input v-model="userName"/>
+      </el-form-item>
+    </el-form>
   </template>
   
   <script>
   
   export default {
+    name: 'trap',
     computed: {
     },
     data(){
-      return {};
+      return {
+        userName: ''
+      };
     },
     created() { },
     methods: {

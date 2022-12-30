@@ -5,6 +5,7 @@
   <script>
   
   export default {
+    name: 'syslog',
     computed: {
     },
     data(){

@@ -12,7 +12,7 @@
     "title": "监控中心",
     "icon": "home",
     "children": [{"name":"performance", "icon": "menu-performance", "url": "monitor/performance/index.vue", "title":"性能管理"},
-    {"name":"alarm", "icon": "", "url": "monitor/trap/index.vue", "title":"告警管理","children": [
+    {"name":"alarm", "icon": "", "url": "", "title":"告警管理","children": [
       {"name":"currentAlarm", "icon": "", "url": "monitor/alarm/index.vue", "title":"实时告警"},
       {"name":"historyAlarm", "icon": "", "url": "monitor/history/index.vue", "title":"历史告警"}
       ]},

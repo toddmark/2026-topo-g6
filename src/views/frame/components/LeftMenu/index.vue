@@ -65,7 +65,7 @@ export default {
     },
     listenClick(menuItem) {
       this.$emit("monitorChange", menuItem)
-      this.$router.push({ name: menuItem.children && menuItem.children.length > 0? menuItem.children[0].name : menuItem.name });
+      // this.$router.push({ name: menuItem.children && menuItem.children.length > 0? menuItem.children[0].name : menuItem.name });
     }
   },
   watch: {},
