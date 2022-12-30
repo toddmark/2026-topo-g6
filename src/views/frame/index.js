@@ -5,7 +5,11 @@ import { array } from "jszip/lib/support";
 
 const homePageMenu = {
   name: 'homepage',
-  component: () => import('@/app/home/index.vue')
+  component: () => import('@/app/home/index.vue'),
+  title: '首页',
+  alwaysShow: true,
+  meta: { title: '首页', noCache: false, url: 'home/index.vue', navs: ['首页']},
+  children: []
 }
 // cwt12.5修改
 export default {
@@ -71,7 +75,56 @@ export default {
           this.menuItem = res.visitedViews && res.visitedViews.length > 0? res.visitedViews[0]: homePageMenu
         })
       }
-    }
+    },
+    closeOthers(activeMenu) {
+      console.log('closeOthers activeMenu:', activeMenu);
+      this.tabData = {[activeMenu.name]: activeMenu}
+      this.includeViews.splice(0)
+      this.includeViews.push(activeMenu.name)
+      this.$store.dispatch('tagsView/delOthersViews', activeMenu).then(res => {
+        this.menuItem = activeMenu
+      })
+    },
+    refreshMenuItem(menuItem) {
+      if (this.tabData[menuItem.name]) {
+        const index = this.includeViews.indexOf(menuItem.name)
+        this.includeViews.splice(index, 1)
+        if (this.menuItem.name === menuItem.name) { //刷新当前页
+          this.menuItem = homePageMenu
+        }
+        this.$nextTick(() => {
+          this.includeViews.splice(index, 0, menuItem.name)
+          if (this.menuItem.name === menuItem.name) { 
+            this.menuItem = menuItem
+          }
+        })
+      }
+    },
+    fullscreenMenuItem(menuItem) {
+      this.requestFullScreen(document.querySelector('.app-main'))
+    },
+    /* 进入全屏 */
+    requestFullScreen(element = document.documentElement) {
+      if (element.requestFullscreen) {
+        element.requestFullscreen()
+      } else if (element.mozRequestFullScreen) {
+        element.mozRequestFullScreen()
+      } else if (element.webkitRequestFullscreen) {
+        element.webkitRequestFullscreen()
+      } else if (element.msRequestFullscreen) {
+        element.msRequestFullscreen()
+      }
+    },
+    /* 退出全屏 */
+    exitFullscreen() {
+      if (document.exitFullscreen) {
+        document.exitFullscreen()
+      } else if (document.mozCancelFullScreen) {
+        document.mozCancelFullScreen()
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen()
+      }
+    },
   },
   // 这里将localStorage里的数据存入this.$store.state.menu.data
   beforeCreate() {

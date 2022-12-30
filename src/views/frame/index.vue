@@ -51,7 +51,14 @@
               <breadcrumb class="item" :menuItem="menuItem"/>
             </div>
             <div>
-              <tags-view :menuItem="menuItem" @changeMenuItem="changeMenuItem" @closeMenuItem="closeMenuItem"/>
+              <tags-view 
+                :menuItem="menuItem" 
+                @changeMenuItem="changeMenuItem" 
+                @closeMenuItem="closeMenuItem" 
+                @refreshMenuItem="refreshMenuItem" 
+                @fullscreenMenuItem="fullscreenMenuItem"
+                @closeOthers="closeOthers"
+                />
             </div>
           </el-header>
           <el-main style="padding: 0">
@@ -83,6 +90,7 @@
 .app-main {
   min-height: calc(100vh - 156px);
   width: 100%;
+  background: #fff;
   position: relative;
   overflow: hidden;
 }

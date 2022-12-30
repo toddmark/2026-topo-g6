@@ -1,21 +1,9 @@
 <template>
   <div id="tags-view-container" class="tags-view-container">
     <div ref="scrollPane" class="tags-view-wrapper" @scroll="handleScroll">
-      <!-- <template v-for="tag in visitedViews">
-        <div :key="tag.path" style="display:inline-block;">
-          <router-link ref="tag" :to="{ path: tag.path, query: tag.query, fullPath: tag.fullPath }" tag="span"
-            @click.middle.native="!isAffix(tag) ? closeSelectedTag(tag) : ''"
-            @contextmenu.prevent.native="openMenu(tag, $event)">
-            <div class="tags-view-item">
-              <span>{{ tag.title }}</span>
-            </div>
-            <span v-if="!isAffix(tag)" class="el-icon-close" @click.prevent.stop="closeSelectedTag(tag)" />
-          </router-link>
-        </div>
-      </template> -->
       <draggable v-model="tabList" chosen-class="chosen" force-fallback="true" group="people" animation="1000" @start="onStart" @end="onEnd">
             <transition-group>
-                <el-tag
+                <!-- <el-tag
                   v-for="tag in tabList"
                   :key="tag.name"
                   closable
@@ -24,17 +12,37 @@
                   @close="handleClose(tag)"
                   >
                   {{tag.title}}
-                </el-tag>
+                </el-tag> -->
+                <div
+                  v-for="tag in tabList"
+                  :key="tag.name"
+                  @click="avtiveMenu(tag)"
+                  @contextmenu="(e) => popMenus(e, tag)"
+                  class="tab-item"
+                >
+                  <span class="tab-item-title">{{ tag.title }}</span>
+                  <div class="tab-item-btns">
+                    <span class="tab-item-btn">
+                      <i class="icon-item el-icon-view" title="全屏" @click="handleFullscreen(tag)"></i>
+                    </span>
+                    <span class="tab-item-btn">
+                      <i class="icon-item el-icon-refresh" title="刷新" @click="handleReflesh(tag)"></i>
+                    </span>
+                    <span class="tab-item-btn">
+                      <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i>
+                    </span>
+                  </div>
+                </div>
             </transition-group>
       </draggable>
 
     </div>
-    <!-- <ul v-show="visible" :style="{left:left+'px',top:top+'px'}" class="contextmenu">
-      <li @click="refreshSelectedTag(selectedTag)">Refresh</li>
-      <li v-if="!isAffix(selectedTag)" @click="closeSelectedTag(selectedTag)">Close</li>
-      <li @click="closeOthersTags">Close Others</li>
-      <li @click="closeAllTags(selectedTag)">Close All</li>
-    </ul> -->
+    <!-- 自定义鼠标右键菜单 -->
+    <div id="custom-menu">
+        <ul>
+            <li @click="closeOthers()">关闭其它</li>
+        </ul>
+    </div>
   </div>
 </template>
 
@@ -48,7 +56,8 @@ export default {
   data() {
     return {
       visible: false,
-      selectedTag: {}
+      selectedTag: {},
+      activeMenu: null
     }
   },
   props: ['menuItem'],
@@ -82,6 +91,12 @@ export default {
     }
   },
   mounted() {
+    // 鼠标点击其他位置时隐藏菜单
+    document.onclick = function() {
+      let _menu = document.querySelector('#custom-menu');
+      // console.log(_menu);
+      _menu.style.display = 'none';
+    }
   },
   methods: {
     refreshSelectedTag(view) {
@@ -124,9 +139,30 @@ export default {
     handleClose(tag) {
       this.$emit('closeMenuItem', tag)
     },
+    handleReflesh(tag) {
+      this.$emit('refreshMenuItem', tag)
+    },
+    handleFullscreen(tag) {
+      this.$emit('fullscreenMenuItem', tag)
+    },
     onStart() {
     },
     onEnd() {
+    },
+    popMenus(e, item) {
+      this.activeMenu = item
+      e.preventDefault()
+      let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
+      let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
+      let _menu = document.querySelector('#custom-menu');
+      // let _menu = document.querySelector('.righthand-box');
+      // console.log(_menu);
+      _menu.style.display = 'block';
+      _menu.style.left = e.clientX + scrollLeft + 'px';
+      _menu.style.top = e.clientY + scrollTop + 'px';
+    },
+    closeOthers() {
+      this.$emit('closeOthers', this.activeMenu)
     }
   }
 }
@@ -135,30 +171,77 @@ export default {
 <style lang="scss">
 .tags-view-container {
   background-color: rgba(5, 24, 52, 1);
-  // position: absolute;
-  // left: 240px;
-  // top: 108px;
   height: 48px;
-  // width: calc(100% - 240px);
 
   .tags-view-wrapper {
-    width: calc(100% - 240px);
-    .tags-view-item {
-      margin-left: 10px;
-      background-image: linear-gradient(180deg,
-          rgba(53, 195, 255, 0.2) 0,
-          rgba(24, 144, 255, 0.2) 100%);
-      border-radius: 2px;
-      border: 1px solid rgba(84, 149, 210, 1);
-      min-width: 80px;
-      text-align: center;
-
-      span {
-        height: 24px;
-        overflow-wrap: break-word;
-        color: rgba(255, 255, 255, 1);
+    // width: calc(100% - 240px);
+    padding-left: 24px;
+    display: flex;
+    .tab-item {
+      display: inline-block;
+      border-radius: 2px 2px 2px 2px;
+      border: 1px solid #5495D2;
+      padding: 0;
+      margin-right: 10px;
+    }
+    .tab-item-title {
+      display: inline-block;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 30px;
+      padding-left: 10px;
+      padding-right: 0px;
+      margin-right: 4px;
+    }
+    .tab-item-btns {
+      display: inline-block;
+      font-size: 0;
+    }
+    .tab-item-btn {
+      display: inline-block;
+      cursor: pointer;
+      padding-left: 3px;
+      padding-right: 3px;
+      margin-right: 2px;
+      .icon-item {
+        font-size: 14px;
+        font-weight: 400;
+        color: #FFFFFF;
+        line-height: 24px;
+  
       }
     }
   }
+}
+/* 自定义右键菜单 */
+#custom-menu {
+    display: none;
+    position: absolute;
+    z-index: 999;
+    width: 150px;
+    border: 1px solid #ccc;
+    background-color: antiquewhite;
+}
+#mecustom-menunu ul {
+    margin: 5px 0;
+}
+#custom-menu ul {
+    padding-left: 0;
+    margin: 6px 0;
+}
+#custom-menu li {
+    height: 30px;
+    line-height: 30px;
+    color: #21232E;
+    font-size: 12px;
+    text-align: center;
+    cursor: default;
+    list-style-type: none;
+    // border-bottom: 1px dashed #cecece;
+}
+#custom-menu li:hover {
+    background-color: #cccccc;
 }
 </style>
