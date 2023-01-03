@@ -28,7 +28,10 @@ export default {
       childrenMenus: {},
       menuItem: homePageMenu,
       tabData: {},
-      includeViews: []
+      includeViews: [],
+      lwidth: 240,
+      isUnfold: true,
+      beforeLastCloseWidth: -1
     }
   },
   mixins: [ResizeMixin],
@@ -42,8 +45,43 @@ export default {
   watch: {
   },
   mounted() {
+    this.updateWidth()
   },
   methods: {
+    updateWidth() {
+      let resize= document.querySelector('.divider');
+      const _this = this
+      resize.onmousedown = function(e) {
+        // resize.style.background = "#818181";
+        let startX = e.clientX;
+        // resize.left = resize.offsetLeft;
+        document.onmousemove = function(e) {
+          let endX = e.clientX;
+          let moveLen = endX - startX;
+          startX = endX;
+          _this.lwidth += moveLen;
+          if (_this.lwidth < 180) {
+            _this.lwidth = 180
+          }
+        };
+        document.onmouseup = function() {
+          // 颜色恢复
+          resize.style.background = "";
+          document.onmousemove = null;
+          document.onmouseup = null;
+        };
+        return false;
+      };
+    },
+    closeLeft() {
+      this.isUnfold=!this.isUnfold
+      if (!this.isUnfold) {
+        this.beforeLastCloseWidth = this.lwidth
+        this.lwidth = 16
+      } else {
+        this.lwidth = this.beforeLastCloseWidth
+      }
+    },
     // 获取子路由函数
     setLeftMenu(menu, index) {
       if (menu.children !== []) {
@@ -77,7 +115,6 @@ export default {
       }
     },
     closeOthers(activeMenu) {
-      console.log('closeOthers activeMenu:', activeMenu);
       this.tabData = {[activeMenu.name]: activeMenu}
       this.includeViews.splice(0)
       this.includeViews.push(activeMenu.name)
