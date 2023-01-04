@@ -8,7 +8,7 @@ const homePageMenu = {
   component: () => import('@/app/home/index.vue'),
   title: '首页',
   alwaysShow: true,
-  meta: { title: '首页', noCache: false, url: 'home/index.vue', navs: ['首页']},
+  meta: { title: '首页', noCache: false, url: 'home/index.vue', navs: ['首页'] },
   children: []
 }
 // cwt12.5修改
@@ -38,9 +38,12 @@ export default {
   computed: {
     // categories()返回store里存的全局menu相关数据
     categories() {
-      const routeInfo = JSON.parse(localStorage.getItem('route_info'))
+      const routeInfo = JSON.parse(localStorage.getItem('menu'))
       return routeInfo;
-    }
+    },
+    secMenu() {
+      return this.$store.state.menus.childrenMenus || {};
+    },
   },
   watch: {
   },
@@ -49,13 +52,13 @@ export default {
   },
   methods: {
     updateWidth() {
-      let resize= document.querySelector('.divider');
+      let resize = document.querySelector('.divider');
       const _this = this
-      resize.onmousedown = function(e) {
+      resize.onmousedown = function (e) {
         // resize.style.background = "#818181";
         let startX = e.clientX;
         // resize.left = resize.offsetLeft;
-        document.onmousemove = function(e) {
+        document.onmousemove = function (e) {
           let endX = e.clientX;
           let moveLen = endX - startX;
           startX = endX;
@@ -64,7 +67,7 @@ export default {
             _this.lwidth = 180
           }
         };
-        document.onmouseup = function() {
+        document.onmouseup = function () {
           // 颜色恢复
           resize.style.background = "";
           document.onmousemove = null;
@@ -74,7 +77,7 @@ export default {
       };
     },
     closeLeft() {
-      this.isUnfold=!this.isUnfold
+      this.isUnfold = !this.isUnfold
       if (!this.isUnfold) {
         this.beforeLastCloseWidth = this.lwidth
         this.lwidth = 16
@@ -83,25 +86,49 @@ export default {
       }
     },
     // 获取子路由函数
-    setLeftMenu(menu, index) {
-      if (menu.children !== []) {
-        this.currentItems.splice(0, this.currentItems.length)
-        let arrchildren = menu.children
-        for (let j = 0; j < arrchildren.length; j++)
-        this.currentItems.push({ "name": arrchildren[j].name, url: arrchildren[j].url, title: arrchildren[j].title, meta: {title: arrchildren[j].title, noCache: false, navs: arrchildren[j].meta.navs},"icon": arrchildren[j].icon, "title": arrchildren[j].title,"children": arrchildren[j].children })
+    // setLeftMenu(menu, index) {
+    //   if (menu.children !== []) {
+    //     this.currentItems.splice(0, this.currentItems.length)
+    //     let arrchildren = menu.children;
+    //     for (let j = 0; j < arrchildren.length; j++)
+    //     this.currentItems.push({ "name": arrchildren[j].name, url: arrchildren[j].url, 
+    //       title: arrchildren[j].title, meta: {title: arrchildren[j].title, noCache: false, navs: arrchildren[j].meta.navs},
+    //       icon: arrchildren[j].icon, "title": arrchildren[j].title,"children": arrchildren[j].children })
+    //   }
+    //   this.$refs.leftmenu.resetCurrent()
+    // },
+    setLeftMenu(item, index) {
+      this.secondCategories = [];
+      this.childrenMenus[item.name] = item;
+      this.$store.state.menus.childrenMenus = item;
+      debugger;
+      this.currentItems.splice(0, this.currentItems.length);
+      for(let c of item.children){
+        this.currentItems.push(c);
       }
-      // this.$refs.leftmenu.resetCurrent()
+      this.getSecendMenus(item);
+      this.$refs.leftmenu.resetCurrent();
     },
-    monitorChange(menuItem) {
-      menuItem.component = resolve => require([`@/app/${menuItem.url}`], resolve)
-      this.menuItem = menuItem
-      
-      if (!this.tabData[menuItem.name]) {
-        this.$set(this.tabData, menuItem.name, menuItem)
-        this.includeViews.push(menuItem.name)
-        this.$store.dispatch('tagsView/addView', menuItem)
+    // 默认选中二级菜单
+    getSecendMenus(item) {
+      if (!item.children || !item.children.length) {
+        this.$toPage({
+          // path: `/${item.name}`
+          name: item.name
+        });
+        return
       }
     },
+    // monitorChange(menuItem) {
+    //   menuItem.component = resolve => require([`@/app/${menuItem.url}`], resolve)
+    //   this.menuItem = menuItem
+
+    //   if (!this.tabData[menuItem.name]) {
+    //     this.$set(this.tabData, menuItem.name, menuItem)
+    //     this.includeViews.push(menuItem.name)
+    //     this.$store.dispatch('tagsView/addView', menuItem)
+    //   }
+    // },
     changeMenuItem(menuItem) {
       this.menuItem = menuItem
     },
@@ -110,12 +137,12 @@ export default {
         this.$delete(this.tabData, menuItem.name)
         this.includeViews.splice(this.includeViews.indexOf(menuItem.name), 1)
         this.$store.dispatch('tagsView/delView', menuItem).then(res => {
-          this.menuItem = res.visitedViews && res.visitedViews.length > 0? res.visitedViews[0]: homePageMenu
+          this.menuItem = res.visitedViews && res.visitedViews.length > 0 ? res.visitedViews[0] : homePageMenu
         })
       }
     },
     closeOthers(activeMenu) {
-      this.tabData = {[activeMenu.name]: activeMenu}
+      this.tabData = { [activeMenu.name]: activeMenu }
       this.includeViews.splice(0)
       this.includeViews.push(activeMenu.name)
       this.$store.dispatch('tagsView/delOthersViews', activeMenu).then(res => {
@@ -131,7 +158,7 @@ export default {
         }
         this.$nextTick(() => {
           this.includeViews.splice(index, 0, menuItem.name)
-          if (this.menuItem.name === menuItem.name) { 
+          if (this.menuItem.name === menuItem.name) {
             this.menuItem = menuItem
           }
         })
@@ -163,12 +190,12 @@ export default {
       }
     },
   },
-  // 这里将localStorage里的数据存入this.$store.state.menu.data
+  // 这里将localStorage里的数据存入this.$store.state.menus
   beforeCreate() {
-    let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {}}
-    this.$store.state.menu = menu;
+    let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }
+    this.$store.state.menus = menu;
     menu.data.map((res) => {
-      this.$store.state.menu.childrenMenus[res.name] = res;
+      this.$store.state.menus.childrenMenus[res.name] = res;
     });
   },
 };

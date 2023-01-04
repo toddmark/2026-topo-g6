@@ -26,9 +26,6 @@ Vue.mixin({
     if (to.query == null) {
       this.$set(to, "query", {});
     }
-    if (to.query._refresh == null) {
-      this.$set(to.query, "_refresh", "true");
-    }
     if (to.meta.selectable == false) {
       return;
     }
@@ -67,14 +64,6 @@ Vue.mixin({
         return userSkin
       }
     },
-    needRefresh() {
-      if (this.$route.query == null || this.$route.query._refresh == null) {
-        return true;
-      } else if (this.$route.query._refresh == true || this.$route.query._refresh == "true") {
-        return true;
-      }
-      return false;
-    },
   },
   methods: {
     $toPage(to, close) {
@@ -83,9 +72,6 @@ Vue.mixin({
       }      
       if (to.query == null) {
         this.$set(to, "query", {});
-      }
-      if (to.query._refresh == null) {
-        this.$set(to.query, "_refresh", "true");
       }
       if (close) {
         if (this.$pageDirty == 4) {

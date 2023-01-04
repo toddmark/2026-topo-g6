@@ -26,16 +26,10 @@ export default {
     }
   },
   methods: {
-    linkProps(to) {
-      if (this.isExternal) {
-        return {
-          href: to,
-          target: '_blank',
-          rel: 'noopener'
-        }
-      }
+    linkProps(url) {
       return {
-        to: to
+        is: 'router-link',
+        to:  { path: url}
       }
     }
   }

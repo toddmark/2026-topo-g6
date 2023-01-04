@@ -12,7 +12,8 @@ const getters = {
   permission_routes: state => state.permission.routes,
   errorLogs: state => state.errorLog.logs,
   categories: state => state.menu.categories,
-  menu: state => state.menu.menu,
+  menus: state => state.menus.menus,
+  childrenMenus: state => state.menus.childrenMenus,
   navs: state => state.menu.navs,
   menuItem: state => state.menu.menuItem
 }

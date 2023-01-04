@@ -1,4 +1,4 @@
-<template>
+ <template>
   <div :style="isCollapse ? '' : 'display:block;padding-top:12px;'">
     <i :class="icon"></i>
     <span slot="title">{{ title }}</span>
@@ -7,7 +7,7 @@
 
 <script>
 export default {
-  name: "MenuItem",
+  name: "LeftItem",
   // functional: true,
   props: {
     isCollapse: {

@@ -92,11 +92,11 @@ export default {
   },
   mounted() {
     // 鼠标点击其他位置时隐藏菜单
-    document.onclick = function() {
-      let _menu = document.querySelector('#custom-menu');
-      // console.log(_menu);
-      _menu.style.display = 'none';
-    }
+    // document.onclick = function() {
+    //   let _menu = document.querySelector('#custom-menu');
+    //   // console.log(_menu);
+    //   _menu.style.display = 'none';
+    // }
   },
   methods: {
     refreshSelectedTag(view) {

@@ -1,27 +1,21 @@
 <template>
-  <el-menu
-    class="left_menu flex-col"
-    background-color="rgba(12, 21, 46, 1)"
-    @open="handleOpen"
-    @close="handleClose"
-    :collapse="false"
-  >
-    <!--categories会传值带MenuItem里面去  -->
-    <template v-for="(item, index) in categories">
-      <menu-item v-show="!item.name.startsWith('blank_')" :key="index" :item="item" @listenClick="listenClick">
-      </menu-item>
-    </template>
-
-  </el-menu>
+  <el-scrollbar wrap-class="scrollbar-wrapper">
+    <el-menu class="left_menu flex-col" background-color="rgba(12, 21, 46, 1)" :show-timeout="200"
+      :default-active="$route.name" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
+      <template v-for="item in categories">
+        <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" />
+      </template>
+    </el-menu>
+  </el-scrollbar>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
-import MenuItem from "./MenuItem";
+import LeftItem from "./LeftItem";
 import variables from "@/styles/variables.scss";
 
 export default {
-  // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
+  components: { LeftItem },
   props: {
     categories: {
       type: Array,
@@ -29,34 +23,33 @@ export default {
     }
   },
   data() {
-    return {};
+    return {
+      isShow: false,
+      basePath: ""
+    };
   },
-  components: { MenuItem },
-  created() {},
+  created() {
+    this.init();
+  },
   methods: {
-    onSelect(v) {},
+    onSelect(v) {
+    },
     handleOpen(val) {
-      this.$router.push(val);
     },
     handleClose(val) {
-      this.$router.push(val);
+    },
+    init(){
+      this.resetCurrent();
     },
     resetCurrent() {
-      //对于暂时只有一级菜单的
-      if (this.categories.length == 0)
-        return this.$router.push({ name: "home" });
-      let res = this.getfirstchild(this.categories);
-      return this.$router.push({ name: res.name });
+      this.isShow = false;
+      this.$nextTick(() => {
+        let res = this.getfirstchild(this.categories);
+        this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
+        this.isShow = true;
+        this.$router.push({ name: res.name });
+      });
     },
-    // getfirstchild(val) {
-    //   let current = val[0];
-    //   if (val[0].children !== undefined && val[0].children !== []) {
-    //     let next = this.getfirstchild(current.children);
-    //     if (next != null) current = next;
-    //   }
-    //   return current;
-    // },
-    // val是个Array
     getfirstchild(val) {
       if (val[0].children !== undefined && val[0].children.length > 0)
         return this.getfirstchild(val[0].children);
@@ -64,18 +57,17 @@ export default {
         return val[0];
     },
     listenClick(menuItem) {
-      this.$emit("monitorChange", menuItem)
-      // this.$router.push({ name: menuItem.children && menuItem.children.length > 0? menuItem.children[0].name : menuItem.name });
+      this.$router.push({ name: menuItem.children && menuItem.children.length > 0 ? menuItem.children[0].name : menuItem.name });
     }
   },
-  watch: {},
-  mounted() {},
+  watch: {
+  },
+  mounted() { },
   computed: {
     ...mapGetters(["permission_routes"]),
     activeMenu() {
       const route = this.$route;
       const { meta, path } = route;
-      // if set path, the sidebar will highlight the path you set
       if (meta.activeMenu) {
         return meta.activeMenu;
       }

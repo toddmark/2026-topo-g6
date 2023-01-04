@@ -12,37 +12,22 @@
           </div>
           <span>工业网管软件</span>
         </div>
-        <!--
-                <el-menu class="el-menu-demo" mode="horizontal" @select="handleSelect" background-color="#545c64" text-color="#fff">
-                    <el-menu class="header_menu_items">
-                    <menu-item v-for="(item, index) in categories" @click="setLeftMenu(item, index)" :key="index">
-                        <span>{{ item.title }}</span>
-                    </menu-item>
-                    </el-menu>
-                </el-menu>
-   -->
-        <!-- .flex-row 可以设置弹性子元素水平显示 -->
         <div class="header_menu flex-row" style="width: calc(100% - 240px)">
           <div class="header_menu_items">
             <div
               v-for="(item, index) in categories"
               @click="setLeftMenu(item, index)"
-              :key="index"
-            >
+              :key="index" >
               <span>{{ item.title }}</span>
             </div>
           </div>
         </div>
-
-        <!-- setLeftMenu获取左侧栏目 -->
       </div>
       <userbar />
     </el-header>
     <el-container style="padding: 0; height: calc(100vh - 60px)">
       <el-aside style="padding: 0" :width="lwidth+'px'" class="left_menu_container">
-        <!-- cwt12.5修改这里是父组件，父组件通过props传到子组件，传过去categories属性，里面存了currentItems执行后的情况 -->
-        <left-menu ref="leftmenu" :categories="currentItems" @monitorChange="monitorChange"/>
-        <!-- ref="leftmenu" -->
+        <left-menu ref="leftmenu" :categories="currentItems"/>
       </el-aside>
       <div class="divider">
         <i :class="[isUnfold?'el-icon-caret-left': 'el-icon-caret-right', 'fold-icon']" @click="closeLeft"></i>
@@ -66,16 +51,14 @@
           </el-header>
           <el-main style="padding: 0">
             <div class="app_main_container">
-              <!-- <app-main /> -->
-              <section class="app-main">
+              <app-main />
+              <!-- <section class="app-main">
                 <transition name="fade-transform" mode="out-in">
-                  <!-- <keep-alive :include="cachedViews"> -->
                   <keep-alive :include="includeViews">
-                    <!-- <router-view :key="key" /> -->
                     <component v-bind:is="menuItem.component"></component>
                   </keep-alive>
                 </transition>
-              </section>
+              </section> -->
             </div>
           </el-main>
         </el-container>

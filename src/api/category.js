@@ -5,50 +5,34 @@ let homePage = '';
 export default {
   async init() {
     let res = await menuService.queryMenu();
-    // .then(res => {
     if (res != null && res.status == 200) {
       let menu = res.data;
-      
       localStorage.setItem("menu",JSON.stringify(menu));
-      this.initMenu(menu);
+      this.setRouterData(menu);
     } else {
       this.$message.error("读取菜单失败：" + res.status + res.message);
     }
   },
-  initMenu(categories) {
+  setRouterData(categories) {
     let routes = [];
-    let menuRoutes = []
     categories.map((item, index) => {
+      let selectable = (item.children == null || item.children.length == 0);
       let route = {
         path: "/" + item.name,
         component: () => import('@/views/frame/index.vue'),
         name: item.name,
         title: item.title,
         alwaysShow: true,
-        meta: { title: item.label, noCache: false, url: item.url, navs: [item.title]},
-        children: []
-      };
-      let menuRoute = {
-        path: "/" + item.name,
-        name: item.name,
-        title: item.title,
-        url: item.url,
-        alwaysShow: true,
-        meta: { title: item.label, noCache: false, url: item.url, navs: [item.title]},
+        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url},
         children: []
       };
 
-      // routerService.getChildren(item.name).map(res => {
-      //   route.children.push(buildChildRoute(res, route.path));
-      // });
-      item.children && item.children.length && queryCategory(route.children, item.children, route.meta.navs, route.path);
-      item.children && item.children.length && queryMenus(menuRoute.children, item.children, menuRoute.meta.navs, menuRoute.path);
+      item.children && item.children.length && queryCategory(route.children, item.children, item);
       routes.push(route);
-      menuRoutes.push(menuRoute);
     });
-    
+
     firstChild(routes)
-    const extendsRoutes = [...routes, {
+    routes = [...routes, {
       path: '/',
       component: () => import('@/views/frame/index.vue'),
       redirect: homePage
@@ -63,110 +47,76 @@ export default {
       component: () => import('@/views/frame/index.vue'),
       redirect: homePage,
     }]
-    router.addRoutes(extendsRoutes);
+    router.addRoutes(routes);
 
-    var infoStr = JSON.stringify(menuRoutes);
-    localStorage.setItem("route_info", infoStr);
+    var infoStr = JSON.stringify(routes);
+
+    sessionStorage.setItem("route_info", infoStr);
   }
 }
 
 const firstChild = (routes) => {
-  // if (!homePage) {
-  //   homePage = routes[0].path
-  // } else {
-  //   homePage += '/' + routes[0].path
-  // }
-  if (routes[0].children && routes[0].children.length) {
-    // firstChild(routes[0].children)
-    homePage = routes[0].children[0].path
-  } else {
+  if (!homePage) {
     homePage = routes[0].path
-  }
-}
-
-const getFirstPage = (route) => {
-  if(!route.children || route.children.length == 0) {
-    return route.url
   } else {
-    return getFirstPage(route.children[0])
+    homePage += '/' + routes[0].path
+  }
+  if (routes[0].children && routes[0].children.length) {
+    firstChild(routes[0].children)
   }
 }
 
-const queryCategory = (route, categories, navs, parentPath) => {
+const queryCategory = (route, categories, item) => {
+  if (item && !item.children.length) {
+    let subRouteParent = {
+      path: `/${item.name}`,
+      name: item.name,
+      alwaysShow: true,
+      meta: {
+        title: item.title,
+        noCache: false,
+      },
+      children: []
+    };
+    subRouteParent.component = () => import(`@/app/${item.url}`);
+    route.push(subRouteParent)
+  }
 
   categories.forEach((category, index) => {
-    let isLeaf = (!category.children || category.children.length == 0);
-    if (isLeaf) {
-      let subRoute = {
-        path: parentPath + '/' + category.name,
-        component: resolve => require([`@/app/${category.url}`], resolve),
-        name: category.name,
+    let selectable = (category.children == null || category.children.length == 0);
+    let subRoute = {
+      path: category.name,
+      name: category.name,
+      alwaysShow: true,
+      meta: {
         title: category.title,
-        alwaysShow: true,
-        meta: {
-          title: category.title,
-          noCache: false,
-          navs: [...navs, category.title]
-        },
-        children: []
-      };
-      if (category.parameters != null) {
-        if (category.parameters.props != null) {
-          subRoute.props = category.parameters.props;
-        }
+        noCache: false,
+      },
+      children: []
+    };
+    let data = [];
+    subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
+    if (selectable == false) {
+      category.url = "public";
+    } else {
+      if (category.url == null || category.url == "") {
+        category.url = "@/views/frame/components/blank.vue";
+        subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       }
-      route.push(subRoute);
-    } else {
-      queryCategory(route, category.children, [...navs, category.title], parentPath + '/' + category.name);
+      data = routerService.getChildren(category.name);
     }
-
-  });
-}
-
-const queryMenus = (menuRoute, categories, navs, parentPath) => {
-
-  categories.forEach((category, index) => {
-    let isLeaf = (!category.children || category.children.length == 0);
-    let subRoute
-    if (isLeaf) {
-      subRoute = {
-        path: parentPath + '/' + category.name,
-        name: category.name,
-        title: category.title,
-        url: category.url,
-        alwaysShow: true,
-        meta: {
-          title: category.title,
-          noCache: false,
-          navs: [...navs, category.title]
-        },
-        children: []
-      };
-    } else {
-      subRoute = {
-        path: parentPath + '/' + category.name,
-        name: category.name,
-        title: category.title,
-        url: category.url,
-        alwaysShow: true,
-        meta: {
-          title: category.title,
-          noCache: false,
-          navs: [...navs, category.title]
-        },
-        children: []
-      };
-    }
-
     if (category.parameters != null) {
       if (category.parameters.props != null) {
         subRoute.props = category.parameters.props;
       }
     }
-    if (!isLeaf) {
-      queryMenus(subRoute.children, category.children, subRoute.meta.navs, subRoute.path);
+    if (category.children) {
+      queryCategory(subRoute.children, category.children);
     }
-    menuRoute.push(subRoute);
+    route.push(subRoute);
+    data.map(res => {
+      route.push(buildChildRoute(res, subRoute.path));
+    })
   });
 }
 
@@ -177,7 +127,7 @@ function buildChildRoute(item, path) {
     name: item.name,
     alwaysShow: true,
     meta: {
-      title: item.meta.title, noCache: false, tabMode: 3,
+      title: item.meta.title, noCache: false
     },
     props: (route) => {
       let sysProps = {};

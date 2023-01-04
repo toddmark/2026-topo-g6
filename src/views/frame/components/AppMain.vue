@@ -1,7 +1,6 @@
 <template>
   <section class="app-main">
     <transition name="fade-transform" mode="out-in">
-      <!-- <keep-alive :include="cachedViews"> -->
       <keep-alive>
         <router-view :key="key" />
       </keep-alive>
@@ -27,15 +26,13 @@ export default {
     }
   },
   watch: {
-    // "$store.state.tagsView.cachedViews"(val) {
-    // }
   },
-  provide() {
-    //在父组件中创建属性
-    return {
-      routerRefresh: this.routerRefresh
-    };
-  },
+  // provide() {
+  //   //在父组件中创建属性
+  //   return {
+  //     routerRefresh: this.routerRefresh
+  //   };
+  // },
   methods: {
     routerRefresh() {
       this.routerAlive = false;
