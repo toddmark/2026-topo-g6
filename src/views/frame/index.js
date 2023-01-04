@@ -101,7 +101,6 @@ export default {
       this.secondCategories = [];
       this.childrenMenus[item.name] = item;
       this.$store.state.menus.childrenMenus = item;
-      debugger;
       this.currentItems.splice(0, this.currentItems.length);
       for(let c of item.children){
         this.currentItems.push(c);
