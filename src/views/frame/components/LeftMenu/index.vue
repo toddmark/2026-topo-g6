@@ -2,7 +2,7 @@
   <el-scrollbar wrap-class="scrollbar-wrapper">
     <el-menu class="left_menu flex-col" background-color="rgba(12, 21, 46, 1)" :show-timeout="200"
       :default-active="$route.name" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
-      <template v-for="item in categories">
+      <template v-for="item in items">
         <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" />
       </template>
     </el-menu>
@@ -17,7 +17,7 @@ import variables from "@/styles/variables.scss";
 export default {
   components: { LeftItem },
   props: {
-    categories: {
+    items: {
       type: Array,
       default: "",
     }
@@ -39,12 +39,9 @@ export default {
     handleClose(val) {
     },
     init(){
-      this.resetCurrent();
-    },
-    resetCurrent() {
       this.isShow = false;
       this.$nextTick(() => {
-        let res = this.getfirstchild(this.categories);
+        let res = this.getfirstchild(this.items);
         this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
         this.isShow = true;
         this.$router.push({ name: res.name });

@@ -1,173 +1,157 @@
 <template>
   <div id="tags-view-container" class="tags-view-container">
-    <div ref="scrollPane" class="tags-view-wrapper" @scroll="handleScroll">
-      <draggable v-model="tabList" chosen-class="chosen" force-fallback="true" group="people" animation="1000" @start="onStart" @end="onEnd">
-            <transition-group>
-                <!-- <el-tag
-                  v-for="tag in tabList"
-                  :key="tag.name"
-                  closable
-                  ref="tag"
-                  @click="avtiveMenu(tag)"
-                  @close="handleClose(tag)"
-                  >
-                  {{tag.title}}
-                </el-tag> -->
-                <div
-                  v-for="tag in tabList"
-                  :key="tag.name"
-                  @click="avtiveMenu(tag)"
-                  @contextmenu="(e) => popMenus(e, tag)"
-                  class="tab-item"
-                >
-                  <span class="tab-item-title">{{ tag.title }}</span>
-                  <div class="tab-item-btns">
-                    <span class="tab-item-btn">
-                      <i class="icon-item el-icon-view" title="全屏" @click="handleFullscreen(tag)"></i>
-                    </span>
-                    <span class="tab-item-btn">
-                      <i class="icon-item el-icon-refresh" title="刷新" @click="handleReflesh(tag)"></i>
-                    </span>
-                    <span class="tab-item-btn">
-                      <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i>
-                    </span>
+    <div ref="scrollPane" class="tags-view-wrapper">
+          <vuedraggable class="wrapper" v-model="visitedViews" chosen-class="chosen" force-fallback="true" group="people" animation="1000">
+              <!-- <transition-group> -->
+              <router-link v-for="(tag, index) in visitedViews" style="display: inline-block;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" 
+                  :key="tag.fullPath" tag="span" @contextmenu.prevent.native="openMenu(tag, $event)">
+                  <div class="tab-item" style="display:flex;justify-content: center;align-items: center;">
+                      <span class="tab-item-title">{{ tag.title }}</span>                      
+                      <div class="tab-item-btns">
+                        <span class="tab-item-btn" v-if="isActive(tag.path)">
+                          <i class="icon-item el-icon-view" title="全屏" @click="fullScreen(tag)"></i>
+                        </span>
+                        <span class="tab-item-btn" v-if="isActive(tag.path)">
+                          <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i>
+                        </span>
+                        <span class="tab-item-btn">
+                          <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i>
+                        </span>
+                      </div>
                   </div>
-                </div>
-            </transition-group>
-      </draggable>
-
+              </router-link>
+              <!-- </transition-group> -->
+          </vuedraggable>
     </div>
-    <!-- 自定义鼠标右键菜单 -->
-    <div id="custom-menu">
-        <ul>
-            <li @click="closeOthers()">关闭其它</li>
-        </ul>
-    </div>
+      <ul v-if="visible" :style="{ left: left + 'px', top: top + 'px' }" class="contextmenu">
+          <li @click="closeOthers(selectedTag)">关闭其他</li>
+      </ul>
   </div>
-</template>
-
-<script>
-// import ScrollPane from './ScrollPane'
-import path from 'path'
-import draggable from 'vuedraggable'
-
-export default {
-  components: { draggable },
-  data() {
-    return {
-      visible: false,
-      selectedTag: {},
-      activeMenu: null
-    }
-  },
-  props: ['menuItem'],
-  computed: {
-    // visitedViews() {
-    //   return this.$store.state.tagsView.visitedViews
-    // },
-    // routes() {
-    //   return this.$store.state.permission.routes
-    // },
-    tabList: {
-      get() {
-        return this.$store.state.tagsView.visitedViews
+  </template>
+  
+  <script>
+  import vuedraggable from "vuedraggable";
+  
+  export default {
+      components: {
+          vuedraggable
       },
-      set(value) {
-        this.$store.dispatch('tagsView/replaceView', value)
-      }
-    }
-  },
-  watch: {
-    // $route() {
-    //   this.addTags()
-    //   this.moveToCurrentTag()
-    // },
-    visible(value) {
-      if (value) {
-        document.body.addEventListener('click', this.closeMenu)
-      } else {
-        document.body.removeEventListener('click', this.closeMenu)
-      }
-    }
-  },
-  mounted() {
-    // 鼠标点击其他位置时隐藏菜单
-    // document.onclick = function() {
-    //   let _menu = document.querySelector('#custom-menu');
-    //   // console.log(_menu);
-    //   _menu.style.display = 'none';
-    // }
-  },
-  methods: {
-    refreshSelectedTag(view) {
-      this.$store.dispatch('tagsView/delCachedView', view).then(() => {
-        const { fullPath } = view
-        this.$nextTick(() => {
-          this.$router.replace({
-            path: '/redirect' + fullPath
-          })
-        })
-      })
-    },
-    closeSelectedTag(view) {
-      this.$store.dispatch('tagsView/delView', view).then(({ visitedViews }) => {
-        // if (this.isActive(view)) {
-        //   this.toLastView(visitedViews, view)
-        // }
-      })
-    },
-    closeOthersTags() {
-      this.$router.push(this.selectedTag)
-      this.$store.dispatch('tagsView/delOthersViews', this.selectedTag).then(() => {
-        // this.moveToCurrentTag()
-      })
-    },
-    closeAllTags(view) {
-      
-    },
-    closeMenu() {
-      this.visible = false
-    },
-    handleScroll() {
-      this.closeMenu()
-    },
-    avtiveMenu(tag) {
-      // this.$store.dispatch('tagsView/changeRouteName', tag.name)
-      // this.$router.push({path: tag.path})
-      this.$emit('changeMenuItem', tag)
-    },
-    handleClose(tag) {
-      this.$emit('closeMenuItem', tag)
-    },
-    handleReflesh(tag) {
-      this.$emit('refreshMenuItem', tag)
-    },
-    handleFullscreen(tag) {
-      this.$emit('fullscreenMenuItem', tag)
-    },
-    onStart() {
-    },
-    onEnd() {
-    },
-    popMenus(e, item) {
-      this.activeMenu = item
-      e.preventDefault()
-      let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
-      let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
-      let _menu = document.querySelector('#custom-menu');
-      // let _menu = document.querySelector('.righthand-box');
-      // console.log(_menu);
-      _menu.style.display = 'block';
-      _menu.style.left = e.clientX + scrollLeft + 'px';
-      _menu.style.top = e.clientY + scrollTop + 'px';
-    },
-    closeOthers() {
-      this.$emit('closeOthers', this.activeMenu)
-    }
-  }
-}
-</script>
-
+      data() {
+          return {
+              visible: false,
+              top: 0,
+              left: 0,
+              selectedTag: {},
+              visitedViewsIndex: null,
+              routateActiveClass: false,
+              num: 0,
+              timer: null,
+          };
+      },
+      computed: {
+          visitedViews() {
+              return this.$store.state.tagsView.visitedViews;
+          },
+          routes() {
+              return this.$store.state.permission.routes;
+          },
+          querys() {
+              return (tag) => {
+                  const q = JSON.parse(JSON.stringify(tag.query));
+                  return {
+                      ...q,
+                      _refresh: "false"
+                  };
+              };
+          },
+      },
+      watch: {
+          $route(val) {
+              this.addViewTags();
+              localStorage.setItem("activeIndex", val.matched[0].name);
+  
+              if (document.getElementsByClassName("transitionTabs").length == 0) {
+                  document.getElementById("app").classList.add("transitionTabs");
+              } else if (document.getElementsByClassName("transitionTabs").length == 1) {
+                  document.getElementById("app").classList.remove("transitionTabs");
+                  // document.getElementById("app").classList.add("transitionTabs2");
+                  document.getElementById("app").classList.add("transitionTabs");
+              }
+          },
+          visible(value) {
+              if (value) {
+                  document.body.addEventListener("click", this.closeMenu);
+              } else {
+                  document.body.removeEventListener("click", this.closeMenu);
+              }
+          },
+      },
+      mounted() {
+          this.addViewTags();
+      },
+      methods: {
+          isActive(path) {
+              return path === this.$route.path;
+          },
+          addViewTags() {
+              if (this.$route.query.isNext) {
+                  console.log(this.visitedViews, 'visitedViews')
+                  const arr = this.visitedViews.filter(x => x.name === this.$route.name)
+                  if (arr[0]) {
+                      this.$store.dispatch("delView", arr[0])
+                  }
+              }
+              let {
+                  name,
+                  fullPath
+              } = this.$route;
+              let params = {
+                  ...this.$route,
+                  meta: {
+                      title: this.$route.params.tabTitle || this.$route.meta.title,
+                      index: this.visitedViewsIndex,
+                  },
+              };
+              let flag = false;
+              this.$store.state.tagsView.visitedViews.map((x) => {
+                  if (x.fullPath === fullPath) {
+                      flag = true;
+                  }
+              });
+              if (name && !flag) {
+                  this.$store.dispatch("addView", params);
+                  this.visitedViewsIndex = null;
+                  // localStorage.removeItem("visitedViewsIndex");
+              }
+              return false;
+          },
+          refresh(view) {
+              this.$emit("refresh");
+          },
+          fullScreen() {
+              this.$emit("fullScreen");
+          },
+          handleClose(tag) {
+            this.$emit('close', tag)
+          },
+          openMenu(tag, e) {
+              const left = e.clientX + 5; // 15: margin right
+              this.left = left;
+              this.top = e.clientY;
+  
+              this.visible = true;
+              this.selectedTag = tag;
+          },
+          closeMenu() {
+              this.visible = false;
+          },
+          closeOthers() {
+            this.$emit('closeOthers', this.activeMenu)
+          }
+      },
+  };
+  </script>
+  
 <style lang="scss">
 .tags-view-container {
   background-color: rgba(5, 24, 52, 1);

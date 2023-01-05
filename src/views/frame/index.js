@@ -1,7 +1,6 @@
 import { Userbar, LeftMenu, AppMain, TagsView } from "./components";
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
-import { array } from "jszip/lib/support";
 
 const homePageMenu = {
   name: 'homepage',
@@ -11,7 +10,6 @@ const homePageMenu = {
   meta: { title: '首页', noCache: false, url: 'home/index.vue', navs: ['首页'] },
   children: []
 }
-// cwt12.5修改
 export default {
   name: "frame",
   components: {
@@ -36,7 +34,6 @@ export default {
   },
   mixins: [ResizeMixin],
   computed: {
-    // categories()返回store里存的全局menu相关数据
     categories() {
       const routeInfo = JSON.parse(localStorage.getItem('menu'))
       return routeInfo;
@@ -55,9 +52,7 @@ export default {
       let resize = document.querySelector('.divider');
       const _this = this
       resize.onmousedown = function (e) {
-        // resize.style.background = "#818181";
         let startX = e.clientX;
-        // resize.left = resize.offsetLeft;
         document.onmousemove = function (e) {
           let endX = e.clientX;
           let moveLen = endX - startX;
@@ -85,18 +80,6 @@ export default {
         this.lwidth = this.beforeLastCloseWidth
       }
     },
-    // 获取子路由函数
-    // setLeftMenu(menu, index) {
-    //   if (menu.children !== []) {
-    //     this.currentItems.splice(0, this.currentItems.length)
-    //     let arrchildren = menu.children;
-    //     for (let j = 0; j < arrchildren.length; j++)
-    //     this.currentItems.push({ "name": arrchildren[j].name, url: arrchildren[j].url, 
-    //       title: arrchildren[j].title, meta: {title: arrchildren[j].title, noCache: false, navs: arrchildren[j].meta.navs},
-    //       icon: arrchildren[j].icon, "title": arrchildren[j].title,"children": arrchildren[j].children })
-    //   }
-    //   this.$refs.leftmenu.resetCurrent()
-    // },
     setLeftMenu(item, index) {
       this.secondCategories = [];
       this.childrenMenus[item.name] = item;
@@ -106,32 +89,20 @@ export default {
         this.currentItems.push(c);
       }
       this.getSecendMenus(item);
-      this.$refs.leftmenu.resetCurrent();
     },
     // 默认选中二级菜单
     getSecendMenus(item) {
       if (!item.children || !item.children.length) {
         this.$toPage({
-          // path: `/${item.name}`
           name: item.name
         });
         return
       }
     },
-    // monitorChange(menuItem) {
-    //   menuItem.component = resolve => require([`@/app/${menuItem.url}`], resolve)
-    //   this.menuItem = menuItem
-
-    //   if (!this.tabData[menuItem.name]) {
-    //     this.$set(this.tabData, menuItem.name, menuItem)
-    //     this.includeViews.push(menuItem.name)
-    //     this.$store.dispatch('tagsView/addView', menuItem)
-    //   }
-    // },
     changeMenuItem(menuItem) {
       this.menuItem = menuItem
     },
-    closeMenuItem(menuItem) {
+    closeTag(menuItem) {
       if (this.tabData[menuItem.name]) {
         this.$delete(this.tabData, menuItem.name)
         this.includeViews.splice(this.includeViews.indexOf(menuItem.name), 1)
@@ -140,7 +111,7 @@ export default {
         })
       }
     },
-    closeOthers(activeMenu) {
+    closeOtherTags(activeMenu) {
       this.tabData = { [activeMenu.name]: activeMenu }
       this.includeViews.splice(0)
       this.includeViews.push(activeMenu.name)
@@ -148,7 +119,7 @@ export default {
         this.menuItem = activeMenu
       })
     },
-    refreshMenuItem(menuItem) {
+    refreshTag(menuItem) {
       if (this.tabData[menuItem.name]) {
         const index = this.includeViews.indexOf(menuItem.name)
         this.includeViews.splice(index, 1)
@@ -163,7 +134,7 @@ export default {
         })
       }
     },
-    fullscreenMenuItem(menuItem) {
+    fullscreen(menuItem) {
       this.requestFullScreen(document.querySelector('.app-main'))
     },
     /* 进入全屏 */
@@ -189,7 +160,6 @@ export default {
       }
     },
   },
-  // 这里将localStorage里的数据存入this.$store.state.menus
   beforeCreate() {
     let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }
     this.$store.state.menus = menu;

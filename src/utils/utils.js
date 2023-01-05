@@ -2,21 +2,6 @@
 
 import {cmdbRequest, itsmRequest, passportRequest, monitorRequest, uiServiceRequest} from '@/api/restful-api';
 
-function getRequest(name){
-  if(name =="cmdb" ){
-    return cmdbRequest;
-  } else if(name =="itsm"){
-    return itsmRequest;
-  }else if(name =="monitor"){
-    return monitorRequest;
-  }else if (name == "ui") {
-    return uiServiceRequest;
-  }else if(name =="passport"){
-    return passportRequest;
-  }
-  return null;
-}
-
 /**
  * Checkout of forms
  * @param form 表单
@@ -1978,7 +1963,6 @@ function arrayDeduplication(array,property) {
 }
 
 export  default {
-  getRequest,
   setService,
   getService,
   hasError,

@@ -27,7 +27,7 @@
     </el-header>
     <el-container style="padding: 0; height: calc(100vh - 60px)">
       <el-aside style="padding: 0" :width="lwidth+'px'" class="left_menu_container">
-        <left-menu ref="leftmenu" :categories="currentItems"/>
+        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems"/>
       </el-aside>
       <div class="divider">
         <i :class="[isUnfold?'el-icon-caret-left': 'el-icon-caret-right', 'fold-icon']" @click="closeLeft"></i>
@@ -39,26 +39,12 @@
               <breadcrumb class="item" :menuItem="menuItem"/>
             </div>
             <div>
-              <tags-view 
-                :menuItem="menuItem" 
-                @changeMenuItem="changeMenuItem" 
-                @closeMenuItem="closeMenuItem" 
-                @refreshMenuItem="refreshMenuItem" 
-                @fullscreenMenuItem="fullscreenMenuItem"
-                @closeOthers="closeOthers"
-                />
+              <tags-view :menuItem="menuItem" @fullScreen="fullscreen" @close="closeTag" @refresh="refreshTag" @closeOthers="closeOtherTags"/>
             </div>
           </el-header>
           <el-main style="padding: 0">
             <div class="app_main_container">
               <app-main />
-              <!-- <section class="app-main">
-                <transition name="fade-transform" mode="out-in">
-                  <keep-alive :include="includeViews">
-                    <component v-bind:is="menuItem.component"></component>
-                  </keep-alive>
-                </transition>
-              </section> -->
             </div>
           </el-main>
         </el-container>
