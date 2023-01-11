@@ -13,9 +13,10 @@ export default {
       this.$message.error("读取菜单失败：" + res.status + res.message);
     }
   },
-  setRouterData(categories) {
+  async setRouterData(categories) {
     let routes = [];
-    categories.map((item, index) => {
+    for (let i = 0; i<categories.length; i++) {
+      let item = categories[i]
       let selectable = (item.children == null || item.children.length == 0);
       let route = {
         path: "/" + item.name,
@@ -23,13 +24,13 @@ export default {
         name: item.name,
         title: item.title,
         alwaysShow: true,
-        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url},
+        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url, navs: [item.title], routeNames: [item.name], isLeaf: false},
         children: []
       };
 
-      item.children && item.children.length && queryCategory(route.children, item.children, item);
+      item.children && item.children.length && (await queryCategory(route.children, item.children, item, route.meta.navs, route.meta.routeNames));
       routes.push(route);
-    });
+    }
 
     firstChild(routes)
     routes = [...routes, {
@@ -66,23 +67,9 @@ const firstChild = (routes) => {
   }
 }
 
-const queryCategory = (route, categories, item) => {
-  if (item && !item.children.length) {
-    let subRouteParent = {
-      path: `/${item.name}`,
-      name: item.name,
-      alwaysShow: true,
-      meta: {
-        title: item.title,
-        noCache: false,
-      },
-      children: []
-    };
-    subRouteParent.component = () => import(`@/app/${item.url}`);
-    route.push(subRouteParent)
-  }
-
-  categories.forEach((category, index) => {
+const queryCategory = async (route, categories, item, pNavs, pRouteNames) => {
+  for(let i=0; i< categories.length; i++) {
+    let category= categories[i]
     let selectable = (category.children == null || category.children.length == 0);
     let subRoute = {
       path: category.name,
@@ -91,43 +78,48 @@ const queryCategory = (route, categories, item) => {
       meta: {
         title: category.title,
         noCache: false,
+        navs: [...pNavs, category.title],
+        routeNames: [...pRouteNames, category.name],
+        isLeaf: selectable
       },
       children: []
     };
-    let data = [];
+    // let data = [];
     subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
-    if (selectable == false) {
+    if (!selectable) {
       category.url = "public";
     } else {
       if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       }
-      data = routerService.getChildren(category.name);
+      // data = routerService.getChildren(category.name);
     }
     if (category.parameters != null) {
       if (category.parameters.props != null) {
         subRoute.props = category.parameters.props;
       }
     }
-    if (category.children) {
-      queryCategory(subRoute.children, category.children);
+    if (!selectable) {
+      await queryCategory(subRoute.children, category.children, category, subRoute.meta.navs, subRoute.meta.routeNames);
     }
     route.push(subRoute);
-    data.map(res => {
-      route.push(buildChildRoute(res, subRoute.path));
+    const res = await routerService.getChildren(category.name)
+    res.data && res.data.length > 0 && res.data.map(item => {
+      route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames));
     })
-  });
+  }
 }
 
-function buildChildRoute(item, path) {
+function buildChildRoute(item, path, navs, pRouteNames) {
   return {
     path: path + "/" + item.path,
-    component: () => import(`@/app/${item.url}`),
+    // component: () => import(`@/app/${item.url}`),
+    component: (resolve) => require([`@/app/${item.url}`], resolve),
     name: item.name,
     alwaysShow: true,
     meta: {
-      title: item.meta.title, noCache: false
+      title: item.title, noCache: false, navs, routeNames: [...pRouteNames, item.name], isLeaf: true
     },
     props: (route) => {
       let sysProps = {};

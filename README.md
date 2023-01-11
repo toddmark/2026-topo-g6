@@ -10,6 +10,9 @@
     src>app>components 系统控件（业务相关）
     src>components 下存放公共组件 按照组件来源分文件夹存储
     src>components>hite 海得公共组件(脱离业务的纯组件)
+
+  # 规范说明：在hite目录下先以组件名称（去掉hite-）建立组件目录，组件目录下建立index.js文件，用于输出本组件。在组件目录下新建src文件夹，创建main.vue文件，用来实现组件封装。最后在hite目录下新建index.js文件，用来输出所有需要输出的组件，此文件在入口文件（main.js）注册后，组件即成为全局组件
+    
     src>filter/index.js Vue 全局过滤器
     src>icons 动态编译的Svg图片
     src>lang 多语言支持

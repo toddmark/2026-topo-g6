@@ -1,13 +1,34 @@
 const Mock = require('mockjs')
 const { param2Obj } = require('./utils')
 
+//cwt修改
+const account = require('./systemSetting/account/account')
+const role = require('./systemSetting/role/role')
+const accountGroup = require('./systemSetting/accountGroup/accountGroup')
+const org = require('./systemSetting/org')
+const person = require('./systemSetting/person/person')
+const session = require('./systemSetting/session/session')
+const about = require('./systemSetting/about/about')
+const audit = require('./systemSetting/audit/audit')
+
 const user = require('./user')
+//cwt原先项目自带的，不需要.回头改掉
 const menu = require('./menu')
 
 const mocks = [
+  // // cwt;这里是es6新语法，可以合并下列json
+  ...audit,
+  ...about,
+  ...session,
+  ...person,
+  ...org,
+  ...accountGroup,
+  ...account,
+  ...role,
   ...user,
   ...menu,
 ]
+
 // for front mock
 // please use it cautiously, it will redefine XMLHttpRequest,
 // which will cause many of your third-party libraries to be invalidated(like progress event).

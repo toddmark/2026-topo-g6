@@ -1,0 +1,91 @@
+<template>
+  <el-dialog
+    :title="title"
+    :modal="modal"
+    :modalAppendToBody="modalAppendToBody"
+    :appendToBody="appendToBody"
+    :lockScroll="lockScroll"
+    :closeOnClickModal="closeOnClickModal"
+    :closeOnPressEscape="closeOnPressEscape"
+    :showClose="showClose"
+    :width="width"
+    :fullscreen="fullscreen"
+    :customClass="customClass"
+    :top="top"
+    :beforeClose="beforeClose"
+    :center="center"
+    :destroyOnClose="destroyOnClose"
+    :visible="visible"
+  >
+    <template v-slot:title>
+      <slot name="title"></slot>
+    </template>
+    <template v-slot:footer>
+      <slot name="footer"></slot>
+    </template>
+    <template v-slot:default>
+      <slot></slot>
+    </template>
+  </el-dialog>
+</template>
+
+<script>
+  export default {
+    name: 'HiteDialog',
+    props: {
+      title: {
+        type: String,
+        default: ''
+      },
+      modal: {
+        type: Boolean,
+        default: true
+      },
+      modalAppendToBody: {
+        type: Boolean,
+        default: true
+      },
+      appendToBody: {
+        type: Boolean,
+        default: false
+      },
+      lockScroll: {
+        type: Boolean,
+        default: true
+      },
+      closeOnClickModal: {
+        type: Boolean,
+        default: true
+      },
+      closeOnPressEscape: {
+        type: Boolean,
+        default: true
+      },
+      showClose: {
+        type: Boolean,
+        default: true
+      },
+      width: String,
+      fullscreen: Boolean,
+      customClass: {
+        type: String,
+        default: ''
+      },
+      top: {
+        type: String,
+        default: '15vh'
+      },
+      beforeClose: Function,
+      center: {
+        type: Boolean,
+        default: false
+      },
+      destroyOnClose: Boolean,
+      visible: {
+        type: Boolean,
+        default: false
+      },
+      
+    },
+  };
+</script>

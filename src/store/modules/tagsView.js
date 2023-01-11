@@ -1,4 +1,5 @@
 const tagsView = {
+  namespaced: true,
   state: {
     visitedViews: [],
     cachedViews: []
@@ -8,56 +9,69 @@ const tagsView = {
       if (state.visitedViews.some(v => v.path === view.path)) {
         return
       }
-      if(state.visitedViews.length === 0){
-        state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
-      }else{
-        if(view.meta.index || view.meta.index===0){
-          view.title = view.meta.title
-        }else {
-          state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
-        }
-      }
+      state.visitedViews.push(Object.assign({}, view, {title: view.title || 'NO-NAME'}))
+      // if(state.visitedViews.length === 0){
+      //   state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
+      // }else{
+      //   if(view.meta.index || view.meta.index===0){
+      //     view.title = view.meta.title
+      //   }else {
+      //     state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
+      //   }
+      // }
     },
     ADD_CACHED_VIEW: (state, view) => {
       if (state.cachedViews.includes(view.name)) {
         return
       }
-      if(view.meta.index){
-      }else{
-        if (!view.meta.noCache) {
-          state.cachedViews.push(view.name)
-        }
-      }
+      state.cachedViews.push(view.name)
+      // if(view.meta.index){
+      // }else{
+      //   if (!view.meta.noCache) {
+      //     state.cachedViews.push(view.name)
+      //   }
+      // }
     },
     DEL_VISITED_VIEW: (state, view) => {
       for (const [i, v] of state.visitedViews.entries()) {
         if (v.path === view.path) {
+          state.visitedViews.splice(i, 1)
           break
         }
       }
     },
     DEL_CACHED_VIEW: (state, view) => {
-      for (const i of state.cachedViews) {
-        if (i === view.name) {
-          const index = state.cachedViews.indexOf(i)
+      for (const [i, v] of state.cachedViews.entries()) {
+        if (v === view.name) {
+          state.cachedViews.splice(i, 1)
           break
         }
       }
     },
     DEL_OTHERS_VISITED_VIEWS: (state, view) => {
-      for (const [i, v] of state.visitedViews.entries()) {
-        if (v.path === view.path) {
-          break
-        }
-      }
+      // for (const [i, v] of state.visitedViews.entries()) {
+      //   if (v.path === view.path) {
+      //     break
+      //   }
+      // }
+      state.visitedViews = state.visitedViews.filter(v => {
+        return v.path === view.path
+      })
     },
     DEL_OTHERS_CACHED_VIEWS: (state, view) => {
-      for (const i of state.cachedViews) {
-        if (i === view.name) {
-          const index = state.cachedViews.indexOf(i)
-          state.cachedViews = state.cachedViews.slice(index, index + 1)
-          break
-        }
+      // for (const i of state.cachedViews) {
+      //   if (i === view.name) {
+      //     const index = state.cachedViews.indexOf(i)
+      //     state.cachedViews = state.cachedViews.slice(index, index + 1)
+      //     break
+      //   }
+      // }
+      const index = state.cachedViews.indexOf(view.name)
+      if (index > -1) {
+        state.cachedViews = state.cachedViews.slice(index, index + 1)
+      } else {
+        // if index = -1, there is no cached tags
+        state.cachedViews = []
       }
     },
     DEL_ALL_VISITED_VIEWS: state => {
@@ -88,6 +102,16 @@ const tagsView = {
           localStorage.setItem('visitedViewsIndex',index)
         }
       });
+    },
+    REPLACE_VISITED_VIEW: (state, views) => {
+      state.visitedViews.splice(0, state.visitedViews.length)
+      views.forEach(view => {
+        state.visitedViews.push(
+          Object.assign({}, view, {
+            title: view.meta.title || 'NO-NAME'
+          })
+        )
+      })
     },
 
   },
@@ -122,9 +146,7 @@ const tagsView = {
     delCachedView({ commit, state }, view) {
       return new Promise(resolve => {
         commit('DEL_CACHED_VIEW', view)
-        commit('DEL_VISITED_VIEW', view)
         resolve([...state.cachedViews])
-        resolve([...state.visitedViews])
       })
     },
 
@@ -184,7 +206,11 @@ const tagsView = {
 
     changeLocalTag({ commit }, view) {
       commit('CHANGE_LOCAL_TAG', view)
-    }
+    },
+
+    replaceView({ commit }, views) {
+      commit('REPLACE_VISITED_VIEW', views)
+    },
   }
 }
 

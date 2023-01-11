@@ -1,14 +1,5 @@
 <template>
-
-  <app-link v-if="item.children == null || item.children.length == 0" :to="resolvePath(item.name)" :key="item.name">
-    <el-menu-item class="leaf-item" :index="item.name">
-      <menu-item :icon="item.icon" :item="item" />
-    </el-menu-item>
-  </app-link>
-  <!-- <el-menu-item v-if="!item.children || item.children.length == 0" :data-item="JSON.stringify(item)" :index="item.name" class="leaf-item">
-    <svg-icon v-if="item.icon != null && item.icon != ''" class="menu-text" :icon-class="item.icon" />
-    <span class="menu-text">{{ item.title }}</span>
-  </el-menu-item> -->
+  <menu-item :icon="item.icon" :item="item" v-if="item.children == null || item.children.length == 0"/>
   <el-submenu :index="item.name" v-else>
     <div slot="title">
       <svg-icon v-if="item.icon != null && item.icon != ''" class="menu-text" :icon-class="item.icon" />
@@ -39,11 +30,12 @@ export default {
     return {};
   },
   mounted() {
+    this.initLeafClick()
   },
   beforeDestroy() {
-    // document.querySelectorAll('.leaf-item').forEach(dom => {
-    //   dom.removeEventListener('click')
-    // })
+    document.querySelectorAll('.leaf-item').forEach(dom => {
+      dom.removeEventListener('click', this.leafClickCallback(dom))
+    })
   },
   computed:{
     basePathNow(){
@@ -55,6 +47,18 @@ export default {
     resolvePath(routePath) {
       var res = path.resolve(this.basePath, routePath);
       return res;
+    },
+    leafClickCallback(dom) {
+      return () => {
+        const dataItem = JSON.parse(dom.dataset['item'])
+        this.$toPage({name: dataItem.name})
+      }
+    },
+    initLeafClick() {
+      const _this = this
+      document.querySelectorAll('.leaf-item').forEach(dom => {
+        dom.addEventListener('click', _this.leafClickCallback(dom))
+      })
     },
   }
 }

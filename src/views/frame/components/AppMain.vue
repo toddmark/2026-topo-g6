@@ -1,11 +1,11 @@
 <template>
-  <section class="app-main">
-    <transition name="fade-transform" mode="out-in">
-      <keep-alive>
-        <router-view :key="key" />
-      </keep-alive>
-    </transition>
-  </section>
+  <el-scrollbar wrap-class="scrollbar-wrapper" style="height: 100%">
+    <section class="app-main">
+        <keep-alive :include="cachedViews">
+          <router-view :key="key" />
+        </keep-alive>
+      </section>
+  </el-scrollbar>
 </template>
 
 <script>
@@ -46,10 +46,12 @@ export default {
 
 <style lang="scss" scoped>
 .app-main {
-  min-height: calc(100vh - 156px);
+  // min-height: calc(100vh - 156px);
+  height: 100%;
   width: 100%;
+  padding: 16px;
+  background-color: #14161A;
   position: relative;
-  overflow: hidden;
 }
 
 .fixed-header+.app-main {
@@ -64,6 +66,9 @@ export default {
   .fixed-header+.app-main {
     padding-top: 84px;
   }
+}
+::v-deep .el-scrollbar__view {
+  height: 100%;
 }
 </style>
 

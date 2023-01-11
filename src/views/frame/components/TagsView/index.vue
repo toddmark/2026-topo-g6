@@ -3,10 +3,10 @@
     <div ref="scrollPane" class="tags-view-wrapper">
           <vuedraggable class="wrapper" v-model="visitedViews" chosen-class="chosen" force-fallback="true" group="people" animation="1000">
               <!-- <transition-group> -->
-              <router-link v-for="(tag, index) in visitedViews" style="display: inline-block;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" 
-                  :key="tag.fullPath" tag="span" @contextmenu.prevent.native="openMenu(tag, $event)">
-                  <div class="tab-item" style="display:flex;justify-content: center;align-items: center;">
-                      <span class="tab-item-title">{{ tag.title }}</span>                      
+                  <div class="tab-item" v-for="(tag, index) in visitedViews" :key="tag.fullPath" @contextmenu.prevent="openMenu(tag, $event)">
+                      <router-link style="display: inline-block;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
+                        <span class="tab-item-title">{{ tag.title }}</span>                      
+                      </router-link>
                       <div class="tab-item-btns">
                         <span class="tab-item-btn" v-if="isActive(tag.path)">
                           <i class="icon-item el-icon-view" title="全屏" @click="fullScreen(tag)"></i>
@@ -19,19 +19,31 @@
                         </span>
                       </div>
                   </div>
-              </router-link>
               <!-- </transition-group> -->
           </vuedraggable>
     </div>
-      <ul v-if="visible" :style="{ left: left + 'px', top: top + 'px' }" class="contextmenu">
-          <li @click="closeOthers(selectedTag)">关闭其他</li>
-      </ul>
+    <!-- 自定义鼠标右键菜单 -->
+    <div id="custom-menu">
+        <ul>
+            <li @click="closeOthers()">关闭其它</li>
+        </ul>
+    </div>
   </div>
   </template>
   
   <script>
   import vuedraggable from "vuedraggable";
+  import { requestFullScreen } from "@/utils"
   
+  const homePageMenu = {
+    name: 'pandect',
+    component: () => import('@/app/home/index.vue'),
+    title: '首页',
+    alwaysShow: true,
+    meta: { title: '首页', noCache: false, url: 'home/index.vue', navs: ['首页'] },
+    children: []
+    }
+
   export default {
       components: {
           vuedraggable
@@ -49,15 +61,20 @@
           };
       },
       computed: {
-          visitedViews() {
-              return this.$store.state.tagsView.visitedViews;
+          visitedViews: {
+            get() {
+                return this.$store.state.tagsView.visitedViews;
+            },
+            set(value) {
+                this.$store.dispatch('tagsView/replaceView', value)
+            }
           },
           routes() {
               return this.$store.state.permission.routes;
           },
           querys() {
               return (tag) => {
-                  const q = JSON.parse(JSON.stringify(tag.query));
+                  const q = JSON.parse(JSON.stringify(tag.query?tag.query: {}));
                   return {
                       ...q,
                       _refresh: "false"
@@ -87,18 +104,25 @@
           },
       },
       mounted() {
-          this.addViewTags();
-      },
-      methods: {
+        this.addViewTags();
+        this.initContextMenu()
+    },
+    methods: {
+        initContextMenu() {
+              // 鼠标点击其他位置时隐藏菜单
+              document.onclick = function() {
+                  let _menu = document.querySelector('#custom-menu');
+                  _menu.style.display = 'none';
+              }
+          },
           isActive(path) {
               return path === this.$route.path;
           },
           addViewTags() {
               if (this.$route.query.isNext) {
-                  console.log(this.visitedViews, 'visitedViews')
                   const arr = this.visitedViews.filter(x => x.name === this.$route.name)
                   if (arr[0]) {
-                      this.$store.dispatch("delView", arr[0])
+                      this.$store.dispatch("tagsView/delView", arr[0])
                   }
               }
               let {
@@ -107,6 +131,7 @@
               } = this.$route;
               let params = {
                   ...this.$route,
+                  title: this.$route.params.tabTitle || this.$route.meta.title,
                   meta: {
                       title: this.$route.params.tabTitle || this.$route.meta.title,
                       index: this.visitedViewsIndex,
@@ -119,34 +144,43 @@
                   }
               });
               if (name && !flag) {
-                  this.$store.dispatch("addView", params);
+                  this.$store.dispatch("tagsView/addView", params);
                   this.visitedViewsIndex = null;
                   // localStorage.removeItem("visitedViewsIndex");
               }
               return false;
           },
           refresh(view) {
-              this.$emit("refresh");
+            //   this.$emit("refresh");
+            this.$refreshPage()
           },
           fullScreen() {
-              this.$emit("fullScreen");
+            //   this.$emit("fullScreen");
+            requestFullScreen(document.querySelector('.app-main'))
           },
           handleClose(tag) {
-            this.$emit('close', tag)
+            // this.$emit('close', tag)
+            this.$closePage(tag, () => {
+                const pathName = this.$store.state.tagsView.visitedViews && this.$store.state.tagsView.visitedViews.length > 0 ? this.$store.state.tagsView.visitedViews[0].name : homePageMenu.name
+                this.$toPage({name: pathName})
+            })
           },
           openMenu(tag, e) {
-              const left = e.clientX + 5; // 15: margin right
-              this.left = left;
-              this.top = e.clientY;
-  
-              this.visible = true;
-              this.selectedTag = tag;
+            this.activeMenu = tag
+            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
+            let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
+            let _menu = document.querySelector('#custom-menu');
+            _menu.style.display = 'block';
+            _menu.style.left = e.clientX + scrollLeft + 'px';
+            _menu.style.top = e.clientY + scrollTop + 'px';
           },
           closeMenu() {
               this.visible = false;
           },
           closeOthers() {
-            this.$emit('closeOthers', this.activeMenu)
+            this.$store.dispatch('tagsView/delOthersViews', this.activeMenu).then(res => {
+                this.$toPage({name: this.activeMenu.name})
+            })
           }
       },
   };
@@ -154,12 +188,10 @@
   
 <style lang="scss">
 .tags-view-container {
-  background-color: rgba(5, 24, 52, 1);
-  height: 48px;
+  // background-color: rgba(5, 24, 52, 1);
 
   .tags-view-wrapper {
     // width: calc(100% - 240px);
-    padding-left: 24px;
     display: flex;
     .tab-item {
       display: inline-block;
@@ -207,9 +239,6 @@
     width: 150px;
     border: 1px solid #ccc;
     background-color: antiquewhite;
-}
-#mecustom-menunu ul {
-    margin: 5px 0;
 }
 #custom-menu ul {
     padding-left: 0;

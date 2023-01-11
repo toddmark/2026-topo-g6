@@ -1,0 +1,124 @@
+// 最大的div
+.about_container {
+    z-index: 800;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #0C0D0F;
+}
+//整个"关于"card的样式
+.about {
+    margin-top: 80px;
+    margin-left: 223px;
+    width: 1200px;
+    height: 600px;
+    background: linear-gradient(180deg, #393E4B 0%, #21242C 100%);
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 8px 8px 8px 8px;
+    opacity: 1;
+}
+
+.left-about {
+    float: left;
+    width: 200px;
+    height: 600px;
+    background: linear-gradient(180deg, #2874FF 0%, #0059FE 100%);
+    box-shadow: 0px 4px 4px 0px rgba(8, 22, 45, 0.25);
+    border-radius: 8px 0px 0px 8px;
+    opacity: 1;
+}
+
+.right-about {
+    float: right;
+    width: 1000px;
+    height: 600px;
+    font-family: PingFang SC-Semibold, PingFang SC;
+    color: #FFFFFF;
+}
+
+//给el-col加一个透明边框，这样即使没有内容，也会默认占据空间。视图渲染就不会出错了。
+.el-col{
+    border: 1px solid transparent;
+}
+.title {
+    width: 99px;
+    height: 36px;
+    font-size: 22px;
+    font-family: PingFang SC-Semibold, PingFang SC;
+    color: #FFFFFF;
+    float: left;
+    margin-top: 43px;
+    border-bottom: 5px solid #0758EE;
+
+}
+
+.content {
+    margin-top: 10px;
+    font-size: 14px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    color: #FFFFFF;
+    line-height: 22px;
+    float: left;
+}
+
+
+//table所在div的样式
+.about-table {
+    margin-top: 24px;
+    width: 800px;
+}
+
+//把eltable背景颜色为透明
+.el-table, .el-table tr {
+    background-color: transparent;
+    border: 0px;
+}
+
+//表格字体颜色
+.white-column{
+    color:white;
+}
+
+//设置表头字体颜色
+.label-column{
+    color:white;
+}
+
+//table的每一条数据的下边框 
+.el-table td {
+    border: 0px;
+}
+/* 去掉表头分割线 */
+.el-table th.is-leaf{
+    border-bottom: none;
+  }
+//去除表格最下面的线
+.el-table::before {
+    height: 0px;
+}
+
+//奇数行和偶数行（除了表头那行）
+.table_evenRowAbout {
+    font-size: 14px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+}
+.table_oddRowAbout {
+    background-color: #575E6B !important;
+    opacity: 1 !important;
+    font-size: 14px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+}
+
+//针对最底部的样式
+.foot-about{
+    /* 父容器开启flex布局 */
+    display: flex;
+    /* 水平垂直居中 */
+    justify-content: center;
+    align-items: center;
+    color:white;
+    margin-top: 20px;
+    font-size: 10px;
+}

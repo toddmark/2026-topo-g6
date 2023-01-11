@@ -1,18 +1,18 @@
 <template>
   <el-container style="padding: 0" class="app flex-col">
-    <el-header style="padding: 0" height="60px">
+    <el-header style="padding: 0; height: 70px;">
       <div class="app_header flex-row">
         <div class="header_logo flex-row">
-          <div class="flex-col">
+          <div class="log-div">
             <svg-icon
               icon-class="hite-logo"
-              style="width: 57px; height: 26px"
+              style="width: 57px; height: 26px; vertical-align: middle;"
               class-name="app-logo"
             />
           </div>
           <span>工业网管软件</span>
         </div>
-        <div class="header_menu flex-row" style="width: calc(100% - 240px)">
+        <div class="header_menu flex-row">
           <div class="header_menu_items">
             <div
               v-for="(item, index) in categories"
@@ -25,28 +25,30 @@
       </div>
       <userbar />
     </el-header>
-    <el-container style="padding: 0; height: calc(100vh - 60px)">
-      <el-aside style="padding: 0" :width="lwidth+'px'" class="left_menu_container">
-        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems"/>
+    <el-container style="padding: 0; height: calc(100vh - 70px)">
+      <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
+        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" v-show="isUnfold" style="height: calc(100% - 40px)"/>
+        <div class="left_menu_footer">
+          <i :class="[isUnfold?'el-icon-s-fold': 'el-icon-s-unfold', 'fold-icon']" @click="closeLeft"></i>
+        </div>
       </el-aside>
       <div class="divider">
-        <i :class="[isUnfold?'el-icon-caret-left': 'el-icon-caret-right', 'fold-icon']" @click="closeLeft"></i>
       </div>
       <el-main style="padding: 0">
-        <el-container style="padding: 0">
-          <el-header style="padding: 0" height="96px">
+        <el-container style="padding: 0; height: 100%;">
+          <el-header style="padding: 2px 16px; background: #14161A; height: auto;">
             <div class="breadcrumb flex-row">
-              <breadcrumb class="item" :menuItem="menuItem"/>
+              <breadcrumb class="item"/>
             </div>
             <div>
-              <tags-view :menuItem="menuItem" @fullScreen="fullscreen" @close="closeTag" @refresh="refreshTag" @closeOthers="closeOtherTags"/>
+              <tags-view />
             </div>
           </el-header>
-          <el-main style="padding: 0">
-            <div class="app_main_container">
-              <app-main />
-            </div>
-          </el-main>
+          <el-main style="padding: 0; overflow: hidden;">
+              <div class="app_main_container">
+                <app-main />
+              </div>
+            </el-main>
         </el-container>
       </el-main>
     </el-container>
@@ -59,31 +61,10 @@
 <style lang="scss" scoped>
 @import "@/styles/index.scss";
 
-.app-main {
-  min-height: calc(100vh - 156px);
-  width: 100%;
-  background: #fff;
-  position: relative;
-  overflow: hidden;
-}
-
-.fixed-header+.app-main {
-  padding-top: 50px;
-}
-
-.hasTagsView {
-  .app-main {
-    min-height: calc(100vh - 156px);
-  }
-
-  .fixed-header+.app-main {
-    padding-top: 84px;
-  }
-}
 .divider {
-  width: 3px;
+  width: 4px;
   height: 100%;
-  background-color: blueviolet;
+  background-color: rgba(83, 78, 88, 1);
   text-align: center;
   position: relative;
   font-size: 40px;

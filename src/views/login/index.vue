@@ -1,16 +1,16 @@
 <template>
   <div class="login-container">
-    <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
+    <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
 
       <div class="title-container">
         <h3 class="title">Hite Monitor System</h3>
       </div>
 
-      <el-form-item prop="username">
+      <hite-form-item prop="username">
         <span class="svg-container">
           <svg-icon icon-class="user" />
         </span>
-        <el-input
+        <hite-input
           ref="username"
           v-model="loginForm.username"
           placeholder="Username"
@@ -19,14 +19,14 @@
           tabindex="1"
           autocomplete="on"
         />
-      </el-form-item>
+      </hite-form-item>
 
-      <el-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-        <el-form-item prop="password">
+      <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
+        <hite-form-item prop="password">
           <span class="svg-container">
             <svg-icon icon-class="password" />
           </span>
-          <el-input
+          <hite-input
             :key="passwordType"
             ref="password"
             v-model="loginForm.password"
@@ -42,19 +42,19 @@
           <span class="show-pwd" @click="showPwd">
             <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
           </span>
-        </el-form-item>
-      </el-tooltip>
+        </hite-form-item>
+      </hite-tooltip>
 
-      <el-button :loading="loading" type="primary" style="width:100%;margin-bottom:30px;" @click.native.prevent="handleLogin">登 录</el-button>
-    </el-form>
+      <hite-button :loading="loading" type="primary" style="width:100%;margin-bottom:30px;" @click.native.prevent="handleLogin">登 录</hite-button>
+    </hite-form>
 
-    <el-dialog title="Or connect with" :visible.sync="showDialog">
+    <hite-dialog title="Or connect with" :visible.sync="showDialog">
       Can not be simulated on local, so please combine you own business simulation! ! !
       <br>
       <br>
       <br>
       <social-sign />
-    </el-dialog>
+    </hite-dialog>
   </div>
 </template>
 
@@ -82,7 +82,7 @@ export default {
     }
     return {
       loginForm: {
-        username: 'admin',
+        username: '',
         password: '111111'
       },
       loginRules: {

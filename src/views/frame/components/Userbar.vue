@@ -1,9 +1,9 @@
 <template>
   <!-- <div class="userbar"> -->
-  <div style="position:fixed; right: 26px; top: 16px;">
-    <el-badge :value="3" style="position:fixed; right: 100px; top: 28px;">
-      <svg-icon icon-class="hite-msg"></svg-icon>
-    </el-badge>
+  <div class="userbar-container">
+    <hite-badge :value="3" class="userbar-badge">
+      <svg-icon icon-class="hite-msg" style="vertical-align:bottom"></svg-icon>
+    </hite-badge>
     <img referrerpolicy="no-referrer" src="static/images/user.png" />
   </div>
 </template>
@@ -38,84 +38,96 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.userbar {
-  float: right;
-  width: 200px;
-  height: 60px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
-  background-color: rgb(48, 65, 86);
-
-  .hamburger-container {
-    line-height: 46px;
-    height: 100%;
-    float: left;
-    cursor: pointer;
-    transition: background .3s;
-    -webkit-tap-highlight-color: transparent;
-
-    &:hover {
-      background: rgba(0, 0, 0, .025)
-    }
+.userbar-container {
+  position:fixed; 
+  right: 26px; 
+  top: 18px; 
+  width: 90px; 
+  display: flex; 
+  justify-content:space-between; 
+  align-items: center;
+  .userbar-badge {
+   
   }
-
-  .breadcrumb-container {
-    float: left;
-  }
-
-  .errLog-container {
-    display: inline-block;
-    vertical-align: top;
-  }
-
-  .right-menu {
+  .userbar {
     float: right;
-    height: 100%;
-    line-height: 50px;
-
-    &:focus {
-      outline: none;
-    }
-
-    .right-menu-item {
-      display: inline-block;
-      padding: 0 8px;
+    width: 200px;
+    height: 60px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
+    background-color: rgb(48, 65, 86);
+  
+    .hamburger-container {
+      line-height: 46px;
       height: 100%;
-      font-size: 18px;
-      color: #5a5e66;
-      vertical-align: text-bottom;
-
-      &.hover-effect {
-        cursor: pointer;
-        transition: background .3s;
-
-        &:hover {
-          background: rgba(0, 0, 0, .025)
-        }
+      float: left;
+      cursor: pointer;
+      transition: background .3s;
+      -webkit-tap-highlight-color: transparent;
+  
+      &:hover {
+        background: rgba(0, 0, 0, .025)
       }
     }
-
-    .avatar-container {
-      margin-right: 30px;
-
-      .avatar-wrapper {
-        margin-top: 5px;
-        position: relative;
-
-        .user-avatar {
+  
+    .breadcrumb-container {
+      float: left;
+    }
+  
+    .errLog-container {
+      display: inline-block;
+      vertical-align: top;
+    }
+  
+    .right-menu {
+      float: right;
+      height: 100%;
+      line-height: 50px;
+  
+      &:focus {
+        outline: none;
+      }
+  
+      .right-menu-item {
+        display: inline-block;
+        padding: 0 8px;
+        height: 100%;
+        font-size: 18px;
+        color: #5a5e66;
+        vertical-align: text-bottom;
+  
+        &.hover-effect {
           cursor: pointer;
-          width: 40px;
-          height: 40px;
-          border-radius: 10px;
+          transition: background .3s;
+  
+          &:hover {
+            background: rgba(0, 0, 0, .025)
+          }
         }
-
-        .el-icon-caret-bottom {
-          cursor: pointer;
-          position: absolute;
-          right: -20px;
-          top: 25px;
-          font-size: 12px;
+      }
+  
+      .avatar-container {
+        margin-right: 30px;
+  
+        .avatar-wrapper {
+          margin-top: 5px;
+          position: relative;
+  
+          .user-avatar {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+          }
+  
+          .el-icon-caret-bottom {
+            cursor: pointer;
+            position: absolute;
+            right: -20px;
+            top: 25px;
+            font-size: 12px;
+          }
         }
       }
     }

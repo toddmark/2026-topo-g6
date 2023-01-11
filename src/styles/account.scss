@@ -1,0 +1,317 @@
+// 最大的div
+.container {
+    z-index: 800;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #14161A;
+    border-radius: 0px 0px 0px 0px;
+    opacity: 1;
+}
+
+//包含表格和按钮的大框
+.account {
+    margin-left: 24px;
+    margin-top: 24px;
+    width: 97%;
+    height: 93%;
+    background: #2C303B;
+    border-radius: 8px 8px 8px 8px;
+    opacity: 1;
+    border: 1px solid #3D4355;
+
+}
+
+// 上面新增删除高级查询那个div，自己变透明按钮就会透明
+.handle-box {
+    z-index: 900;
+    position: relative;
+    margin-left: 24px;
+    margin-right: 24px;
+    margin-top: 22px;
+    margin-bottom: 22px;
+    height: 32px;
+    border-radius: 0px 0px 0px 0px;
+    opacity: 1;
+}
+
+
+
+ 
+
+
+
+
+//表格部分
+.account-table {
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+// //针对表头右边之前的要变成短线
+// .el-table,
+// .el-table th {
+//     border-right: 1px solid #29416F;
+//     border-bottom: 0px;
+// }
+
+//把eltable背景颜色为透明
+.el-table,
+.el-table tr, 
+.el-table td{
+    background-color: transparent;
+    border-color: black;
+
+    //border: 0px;
+}
+
+
+// //table的每一条数据的下边框 
+// .el-table td {
+//     // border-bottom:0.1px solid #fff;
+//     border: 0px;
+//     //border-bottom: 0px;
+// }
+
+
+// /* 去掉表头分割线 */
+// .el-table th.is-leaf {
+//     border-bottom: none;
+// }
+
+//去除表格最下面的线
+.el-table::before {
+    height: 0px;
+}
+//去除表格最右面的线
+.el-table--border::after {
+    width: 0px;
+  }
+
+
+//奇数行和偶数行（除了表头那行）
+.table_oddRow {
+    font-size: 14px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+}
+
+.table_evenRow {
+    // background-color: #0b1530 !important;
+    // opacity: 1 !important;
+    font-size: 14px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+}
+
+
+//决定字体颜色
+.blue-column {
+    color: #18AFFF;
+}
+
+.white-column {
+    color: white;
+}
+
+//设置表头
+.label-column {
+    color: white;
+    //border: #0b1530;
+    font-size: 14px !important;
+    font-family: PingFang SC-Semibold, PingFang SC !important;
+    font-weight: 600 !important;
+}
+
+.green-column {
+    float:left;
+    color: #59E443;
+    vertical-align:middle;
+    height: 100%;
+}
+
+.red-column {
+    float:left;
+    color: #E46043;
+    /* 父容器开启flex布局 */
+    display: flex;
+    /* 水平居中 */
+    justify-content: center;
+
+}
+
+.table_first {
+    color: #1890FF;
+}
+//好像没啥用
+// .table_evencolumn {
+//     background-color: #0b1530 !important;
+//     opacity: 1 !important;
+// }
+
+
+
+
+
+
+
+
+
+
+
+//按钮部分
+.button-before {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #147BF4;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+    border: 1px solid #1890FF;
+}
+
+
+.button-before:focus {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #18AFFF;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+
+}
+
+.button-before:hover {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #18AFFF;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+
+}
+
+.fonts-add {
+    width: 24px;
+    height: 18px;
+    font-size: 12px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 18px;
+}
+
+.link-shaixuan {
+    display: inline;
+    float: right;
+    width: 69px;
+    height: 22px;
+    line-height: 22px;
+}
+
+.link-font-shaixuan {
+    display: inline;
+    color: #B0B6C8;
+    font-size: 14px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+
+}
+
+
+
+
+
+
+
+
+
+//分页部分
+.pagination {
+    float: right;
+    margin-left: 24px;
+    margin-right: 24px;
+    height: 24px;
+
+}
+
+.el-pagination {
+    margin-top: 11px;
+
+    .el-pagination__total {
+        color: #FFFFFF;
+    }
+
+    .el-pager li {
+        background: transparent;
+        color: #FFFFFF; //字体颜色
+
+        &.active {
+            //选中时字体颜色、背景色变化
+            color: #3395FF;
+            background: transparent;
+        }
+    }
+
+    .btn-next {
+        color: #FFFFFF;
+        background: transparent;
+    }
+
+    .btn-prev {
+        color: #FFFFFF;
+        background: transparent;
+    }
+
+
+}
+
+//
+.el-pagination button:disabled {
+    color: #FFFFFF;
+    background-color: transparent;
+    cursor: not-allowed;
+}
+
+//前往按钮
+.el-pagination__jump {
+    margin-left: 24px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+//两个下拉框都是这个
+.el-input--mini .el-input__inner {
+    height: 28px;
+    line-height: 28px;
+    color: white;
+    background: #1F2022;
+    border-radius: 2px 2px 2px 2px;
+    opacity: 1;
+    border: 1px solid #495778;
+}
+
+//前往xx页
+.el-pagination__editor.el-input {
+    margin-right: 11px;
+    margin-left: 11px;
+}
+
+//下拉框里10页，20页修改。。。。。看需求修改
+.select_bottom {
+    background: #1F2022;
+
+    .el-select-dropdown__item.selected {
+        background: #1F2022;
+        color: #3395FF;
+    }
+
+    .el-select-dropdown__item.hover,
+    .el-select-dropdown__item:hover {
+        background: #1F2022;
+        color: #fff;
+    }
+}

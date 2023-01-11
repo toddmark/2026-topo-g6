@@ -1,0 +1,44 @@
+{
+  "account": [
+    {
+      "name": "accountAdd",
+      "path": "accountAdd",
+      "url": "systemSetting/account/accountAdd.vue",
+      "title": "新增账户"
+    },
+    {
+      "name": "accountEdit",
+      "path": "accountEdit/:id",
+      "url": "systemSetting/account/accountEdit.vue",
+      "title": "编辑账户"
+    }
+  ],
+  "role": [
+    {
+      "name": "roleAdd",
+      "path": "roleAdd",
+      "url": "systemSetting/role/roleAdd.vue",
+      "title": "新增角色"
+    },
+    {
+      "name": "roleEdit",
+      "path": "roleEdit/:id",
+      "url": "systemSetting/role/roleEdit.vue",
+      "title": "编辑角色"
+    }
+  ],
+  "accountGroup": [
+    {
+      "name": "accountGroupAdd",
+      "path": "accountGroupAdd",
+      "url": "systemSetting/accountGroup/accountGroupAdd.vue",
+      "title": "新增账户组"
+    },
+    {
+      "name": "accountGroupEdit",
+      "path": "accountGroupEdit/:id",
+      "url": "systemSetting/accountGroup/accountGroupEdit.vue",
+      "title": "编辑账户组"
+    }
+  ]
+}

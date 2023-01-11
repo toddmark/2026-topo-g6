@@ -1,6 +1,6 @@
 <template>
-  <el-scrollbar wrap-class="scrollbar-wrapper">
-    <el-menu class="left_menu flex-col" background-color="rgba(12, 21, 46, 1)" :show-timeout="200"
+  <el-scrollbar wrap-class="scrollbar-wrapper" style="height: 100%">
+    <el-menu class="left_menu flex-col" :show-timeout="200"
       :default-active="$route.name" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
       <template v-for="item in items">
         <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" />
@@ -41,10 +41,14 @@ export default {
     init(){
       this.isShow = false;
       this.$nextTick(() => {
-        let res = this.getfirstchild(this.items);
         this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
         this.isShow = true;
-        this.$router.push({ name: res.name });
+        if (this.$route.meta.isLeaf) { // 是叶子节点
+          this.$router.push({ name: this.$route.name });
+        } else {
+          let res = this.getfirstchild(this.items);
+          this.$router.push({ name: res.name });
+        }
       });
     },
     getfirstchild(val) {

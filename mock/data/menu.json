@@ -7,9 +7,9 @@
       "icon": "home",
       "children": [
         {
-          "name": "homepage",
+          "name": "pandect",
           "icon": "",
-          "title": "首页",
+          "title": "总览",
           "url": "home/index.vue"
         }
       ]
@@ -76,7 +76,7 @@
           "title": "监控设置",
           "children": [
             {
-              "name": "indicator",
+              "name": "metrics",
               "icon": "",
               "url": "monitor/performance/index.vue",
               "title": "指标管理"
@@ -86,13 +86,13 @@
       ]
     },
     {
-      "name": "cmdb",
+      "name": "ci",
       "title": "配置中心",
       "icon": "home",
       "children": []
     },
     {
-      "name": "jobs",
+      "name": "job",
       "title": "作业中心",
       "icon": "home",
       "children": []
@@ -111,15 +111,27 @@
     },
     {
       "name": "report",
-      "title": "报表",
+      "title": "报表管理",
       "icon": "home",
       "children": []
     },
     {
-      "name": "setting",
+      "name": "systemSetting",
       "title": "系统设置",
-      "icon": "setting",
-      "children": []
+      "icon": "systemSetting",
+      "children": [{"name":"account", "icon": "", "url": "systemSetting/account/index.vue", "title":"账户"},
+        {"name":"role", "icon": "", "url": "systemSetting/role/index.vue", "title":"角色"},
+        { "name": "accountGroup", "icon": "", "url": "systemSetting/accountGroup/index.vue", "title": "账户组" },
+        { "name": "org", "icon": "", "url": "systemSetting/org/index.vue", "title": "组织" },
+        { "name": "person", "icon": "", "url": "systemSetting/person/index.vue", "title": "人员" },
+        { "name": "menu", "icon": "", "url": "systemSetting/menu/index.vue", "title": "菜单" },
+        { "name": "dictionary", "icon": "", "url": "systemSetting/dictionary/index.vue", "title": "常数字典" },
+        { "name": "communication", "icon": "", "url": "systemSetting/communication/index.vue", "title": "通讯设置" },
+        { "name": "session", "icon": "", "url": "systemSetting/session/index.vue", "title": "会话" },
+        { "name": "audit", "icon": "", "url": "systemSetting/audit/index.vue", "title": "操作审计" },
+        { "name": "about", "icon": "", "url": "systemSetting/about/index.vue", "title": "关于" }
+
+      ]
     }
   ]
 }

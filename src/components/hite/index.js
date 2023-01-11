@@ -1,5 +1,68 @@
-import Vue from 'vue'
+import Aside from './aside/index.js';
+import Badge from './badge/index.js';
+import Button from './button/index.js';
+import Container from './container/index.js';
+import Dialog from './dialog/index.js';
+import Footer from './footer/index.js';
+import Form from './form/index.js';
+import FormItem from './form-item/index.js';
+import Header from './header/index.js';
+import Input from './input/index.js';
+import Main from './main/index.js';
+import Menu from './menu/index.js';
+import Submenu from './submenu/index.js';
+import Scrollbar from './scrollbar/index.js';
+import MenuItem from './menu-item/index.js';
+import MenuItemGroup from './menu-item-group/index.js';
+import Tooltip from './tooltip/index.js';
 
-import scrollPane from '@/components/hite/ScrollPane/index.vue';
+const components = [
+  Container,
+  Header,
+  Aside,
+  Badge,
+  Button,
+  Dialog,
+  Form,
+  FormItem,
+  Input,
+  Main,
+  Footer,
+  Menu,
+  Submenu,
+  Scrollbar,
+  MenuItem,
+  MenuItemGroup,
+  Tooltip,
+]
 
-Vue.component('hite-scroll-pane', scrollPane);
+const install = function(Vue) {
+  components.forEach(component => {
+    Vue.component(component.name, component);
+  });
+}
+
+if (typeof window !== 'undefined' && window.Vue) {
+  install(window.Vue);
+}
+
+export default {
+  install,
+  Container,
+  Header,
+  Aside,
+  Badge,
+  Button,
+  Dialog,
+  Form,
+  FormItem,
+  Input,
+  Main,
+  Footer,
+  Menu,
+  Submenu,
+  Scrollbar,
+  MenuItem,
+  MenuItemGroup,
+  Tooltip,
+}

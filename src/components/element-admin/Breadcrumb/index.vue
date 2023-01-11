@@ -1,13 +1,9 @@
 <template>
   <div class="app-breadcrumb" separator="/">
-    <!-- <transition-group name="breadcrumb"> -->
-      <!-- <el-breadcrumb-item v-for="(crumb, index) in crumbs" :key="crumb.path"> -->
-      <template v-for="(crumb, index) in menuItem.meta.navs">
+      <template v-for="(crumb, index) in navs">
         <span class="bread_title" :key="crumb" v-if="index != 0">&gt;</span>
         <span class="bread_title">{{ crumb }}</span>
       </template>
-      <!-- </el-breadcrumb-item> -->
-    <!-- </transition-group> -->
     </div>
 </template>
 
@@ -17,18 +13,18 @@ import pathToRegexp from 'path-to-regexp'
 export default {
   data() {
     return {
-      // crumbs: [{ meta: { title: "首页" } , path: "homepage"}, { meta: { title: "仪表板" } , path: "dashboard"}]
+      // crumbs: [{ meta: { title: "首页" } , path: "pandect"}, { meta: { title: "仪表板" } , path: "dashboard"}]
+      navs: []
     }
   },
-  props: ["menuItem"],
   watch: {
-    $route(route) {
+    $route() {
       // if you go to the redirect page, do not update the breadcrumbs
       // if (route.path.startsWith('/redirect/')) {
       //   return
       // }
       this.getBreadcrumb()
-    }
+    },
   },
   created() {
     this.getBreadcrumb()
@@ -52,6 +48,9 @@ export default {
       // this.levelList = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
 
       // this.levelList = [{ meta: { title: "首页" } }, { meta: { title: "仪表板" } }];
+      if(this.$route.meta && this.$route.meta.navs && this.$route.meta.navs.length > 0) {
+        this.navs = this.$route.meta.navs
+      }
     },
     isDashboard(route) {
       const name = route && route.name
@@ -78,12 +77,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.app-breadcrumb.el-breadcrumb {
-  display: inline-block;
-  font-size: 14px;
-  line-height: 50px;
-  margin-left: 8px;
-}
 
 .bread_title {
   width: 88px;
@@ -94,6 +87,6 @@ export default {
   font-family: PingFang SC-Regular;
   text-align: left;
   white-space: nowrap;
-  line-height: 22px;
+  line-height: 40px;
 }
 </style>

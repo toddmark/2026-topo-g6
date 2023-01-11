@@ -32,46 +32,41 @@ html {
 
 .app_header {
   // width: 100%;
-  height: 60px;
-
+  background: #2C3140;
 }
 
 .header_menu {
-  background-color: rgba(21, 50, 94, 1);
+  flex: 1;
+  padding-right: 120px;
   position: relative;
-  height: 60px;
-
   // minwidth是设置段落的最小宽度,使用该属性是设置一个最小的限制,设置的元素可以比指定的元素宽
   .header_menu_items {
-    // top: 18px;
-    min-width: 880px;
-    height: 60px;
+    height: 70px;
     display: flex;
-    margin-left: 15px;
-    justify-content: space-between;
+    // margin-left: 15px;
+    // justify-content: space-between;
     // div是for循环位置
     div {
-      padding-bottom: 5px;
-      height: 60px;
-      margin-left: 0px;
-      margin-right: 0px;
+      height: 100%;
+      padding-left: 20px;
+      padding-right: 20px;
       min-width: 50px;
       //cwt22.12.5修改的地方      
-      :hover{background:#f4f4f4; color:rgb(7, 59, 231); cursor:pointer;border-radius:10px}
+      &:hover{
+        background: linear-gradient(180deg, #006EF0 0%, #0459BD 100%);
+        color:#FFFFFF; 
+        cursor:pointer;
+      }
       // span是字体位置
       span {
-        height: 24px;
+        height: 70px;
         overflow-wrap: break-word;
         color: rgba(255, 255, 255, 1);
         font-size: 16px;
         font-family: PingFang SC-Semibold;
         text-align: left;
         white-space: nowrap;
-        line-height: 24px;
-        margin-top: 18px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        line-height: 70px;
       }
     }
   }
@@ -107,45 +102,43 @@ html {
 }
 
 .header_logo {
-  background-color: rgba(21, 50, 94, 1);
   width: 240px;
-  height: 60px;
-
-  div {
-    margin: 17px 0 0 19px;
+  height: 70px;
+  padding-left: 17px;
+  padding-right: 12px;
+  .log-div {
+    line-height: 70px;
   }
 
   span {
     width: 144px;
-    height: 22px;
     overflow-wrap: break-word;
     color: rgba(255, 255, 255, 1);
     font-size: 24px;
     font-family: PingFang SC-Semibold;
     text-align: right;
     white-space: nowrap;
-    line-height: 22px;
-    margin: 18px 12px 0 8px;
+    line-height: 70px;
+    margin-left: 8px;
   }
 }
 
 .breadcrumb {
   margin: 0;
   padding: 0;
-  background-color: rgba(8, 30, 60, 1);
-  height: 48px;
+  // background-color: rgba(8, 30, 60, 1);
+  height: 40px;
   // width: calc(100% - 240px);
 
   .item {
     width: 88px;
-    height: 22px;
+    height: 40px;
     overflow-wrap: break-word;
     font-size: 0;
     font-family: PingFang SC-Regular;
     text-align: left;
     white-space: nowrap;
-    line-height: 22px;
-    margin: 13px 0 0 24px;
+    line-height: 40px;
 
     .text {
       width: 88px;
@@ -162,19 +155,34 @@ html {
 }
 
 .left_menu_container {
+  position: relative;
   width: 240px;
-  height: calc(100vh - 60px);
-  background-color:rgba(12, 21, 46, 1); 
+  height: calc(100vh - 70px);
+  background: #22242F;
+  overflow: hidden;
+  .left_menu_footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 40px;
+    width: 100%;
+    background: rgba(217,217,217,0);
+    font-size: 16px;
+    color: #FFFFFF;
+    line-height: 40px;
+    padding-left: 6px;
+    border-top: 1px solid #343A45;
+  }
 }
 
 .app_main_container {
-  height: calc(100vh - 156px);
+  // height: calc(100vh - 156px);
+  height: 100%;
 }
 
 .header-menu {
   background-color: rgb(48, 65, 86);
   cursor: pointer;
-  height: 60px;
   width: calc(100% - 400px);
   font-size: 12px;
   position: relative;

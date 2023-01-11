@@ -10,6 +10,9 @@ Vue.mixin({
     if (to.query == null) {
       this.$set(to, "query", {});
     }
+    if (to.params == null) {
+      this.$set(to, "params", {});
+    }
     if (to.meta.selectable == false) {
       return;
     }
@@ -36,8 +39,11 @@ Vue.mixin({
       if (to.query == null) {
         this.$set(to, "query", {});
       }
+      if (to.params == null) {
+        this.$set(to, "params", {});
+      } 
       if (close) {
-        if (this.$pageDirty == 4) {
+        if (this.$pageDirty == true) {
           this.$confirm(this.dirtyInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
@@ -57,12 +63,55 @@ Vue.mixin({
     },
     _switchPage(to) {
       let rt = this.$route;
-      this.$deleteStore(rt.path);
-      this.$deleteCache();
+      this.$deleteStore(rt);
+      let appMain = this.findAppMain(this.$parent); // TODO 此方法获取不到appMain
+      this.$deleteCache(rt.path, appMain);
       this.$router.push(to);
     },
-    $closeCurrent() {
+    findAppMain(vc) {
+      if (vc.myName == "appMain") {
+        return vc;
+      }
+      if (vc.$parent != null) {
+        return this.findAppMain(vc.$parent);
+      } else {
+        return null;
+      }
+    },
+    $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
+        this.$confirm(this.dirtyInfo, "提示", {
+          cancelButtonClass: "el-button--mini",
+          confirmButtonClass: "el-button--mini",
+          cancelButtonText: "取 消",
+          confirmButtonText: "确 定",
+          type: "warning"
+        }).then(() => {
+          this.$deleteStore(this.$route);
+          callback && callback()
+        }).catch(err => {
+        });
+      } else {
+        this.$deleteStore(this.$route);
+        callback && callback()
+      }
+    },
+    $closePage(routeInfo, callback) { // 关闭页面，不一定当前页面就是当前页
+      if (this.$pageDirty) {
+        this.$confirm(this.dirtyInfo, "提示", {
+          cancelButtonClass: "el-button--mini",
+          confirmButtonClass: "el-button--mini",
+          cancelButtonText: "取 消",
+          confirmButtonText: "确 定",
+          type: "warning"
+        }).then(() => {
+          this.$deleteStore(routeInfo);
+          callback && callback()
+        }).catch(err => {
+        });
+      } else {
+        this.$deleteStore(routeInfo);
+        callback && callback()
       }
     },
     $refreshPage() {
@@ -72,8 +121,8 @@ Vue.mixin({
           view = item;
         }
       });
-      this.$store.dispatch("refreshSelectedTag", view).then(() => {
-        this.$store.dispatch("delCachedView", view).then(() => {
+      this.$store.dispatch("tagsView/refreshSelectedTag", view).then(() => {
+        this.$store.dispatch("tagsView/delCachedView", view).then(() => {
           const { fullPath } = view;
           this.$router.push({
             path: "/redirect" + fullPath
@@ -81,10 +130,10 @@ Vue.mixin({
         });
       });
     },
-    $deleteStore(path) {
+    $deleteStore(rt) {
       let vvs = this.$store.state.tagsView.visitedViews;
       for (let i = 0; i < vvs.length; i++) {
-        if (vvs[i].path === path) {
+        if (vvs[i].path === rt.path) {
           vvs.splice(i, 1);
           console.log("vvs deleted");
           break;
@@ -92,14 +141,48 @@ Vue.mixin({
       }
       let cvs = this.$store.state.tagsView.cachedViews;
       for (let i = 0; i < cvs.length; i++) {
-        if (cvs[i].path === path) {
+        if (cvs[i] === rt.name) {
           cvs.splice(i, 1)
           console.log("cvs deleted");
           break
         }
       }
     },
-    $deleteCache() {
+    $deleteCache(path, appMain) {
+      if (appMain == null) {
+        console.log("no find appMain");
+        return;
+      }
+      let cs = appMain.$children;
+      let componentInstance = null;
+      for (let c of cs) {
+        if (c.$vnode && c.$vnode.parent && c.$vnode.parent.componentInstance && c.$vnode.parent.componentInstance.cache) {
+          componentInstance = c.$vnode.parent.componentInstance;
+        }
+      }
+      if (componentInstance == null) {
+        return;
+      }
+      let cache = componentInstance.cache;
+      let keys = componentInstance.keys;
+
+      let key = ""
+      keys.map(item => {
+        if (item.indexOf(path) > -1) {
+          key = item;
+        }
+      })
+      if (cache[key]) {
+        if (keys.length) {
+          var index = keys.indexOf(key);
+          if (index > -1) {
+            keys.splice(index, 1);
+          }
+        }
+        cache[key].componentInstance.$destroy() // 执行组件的destory钩子函数
+        delete cache[key];
+        console.log("cache deleted")
+      }
     },
     getSessionInfo(name) {
       let str = window.sessionStorage.getItem(name);

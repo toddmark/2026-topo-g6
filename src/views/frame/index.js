@@ -3,7 +3,7 @@ import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
 
 const homePageMenu = {
-  name: 'homepage',
+  name: 'pandect',
   component: () => import('@/app/home/index.vue'),
   title: '首页',
   alwaysShow: true,
@@ -21,7 +21,6 @@ export default {
   },
   data() {
     return {
-      homePage: "",
       currentItems: [],
       childrenMenus: {},
       menuItem: homePageMenu,
@@ -44,10 +43,32 @@ export default {
   },
   watch: {
   },
+  created() {
+    // if(this.$route.meta && this.$route.meta.navs && this.$route.meta.navs.length > 0) {
+    //   this.navs = this.$route.meta.navs
+    // }
+    this.initLeftMenu()
+  },
   mounted() {
     this.updateWidth()
   },
   methods: {
+    initLeftMenu() {
+      const topRouteName = this.$route?.meta?.routeNames?.[0]
+      if (topRouteName) {
+        for (const item of this.categories.values()) {
+          if (item.name === topRouteName) {
+            this.childrenMenus[item.name] = item;
+            this.$store.state.menus.childrenMenus = item;
+            this.currentItems.splice(0, this.currentItems.length);
+            for(let c of item.children){
+              this.currentItems.push(c);
+            }
+            break
+          }
+        }
+      }
+    },
     updateWidth() {
       let resize = document.querySelector('.divider');
       const _this = this
@@ -75,89 +96,33 @@ export default {
       this.isUnfold = !this.isUnfold
       if (!this.isUnfold) {
         this.beforeLastCloseWidth = this.lwidth
-        this.lwidth = 16
+        this.lwidth = 28
       } else {
         this.lwidth = this.beforeLastCloseWidth
       }
     },
     setLeftMenu(item, index) {
-      this.secondCategories = [];
+      // this.secondCategories = [];
       this.childrenMenus[item.name] = item;
       this.$store.state.menus.childrenMenus = item;
       this.currentItems.splice(0, this.currentItems.length);
       for(let c of item.children){
         this.currentItems.push(c);
       }
-      this.getSecendMenus(item);
+      item.children && item.children.length > 0 && this.getSecendMenus(item);
     },
     // 默认选中二级菜单
     getSecendMenus(item) {
-      if (!item.children || !item.children.length) {
-        this.$toPage({
-          name: item.name
+      if (!item.children[0].children || item.children[0].children.length === 0) {
+        return this.$toPage({
+          name: item.children[0].name
         });
-        return
+      } else {
+        return this.getSecendMenus(item.children[0])
       }
     },
     changeMenuItem(menuItem) {
       this.menuItem = menuItem
-    },
-    closeTag(menuItem) {
-      if (this.tabData[menuItem.name]) {
-        this.$delete(this.tabData, menuItem.name)
-        this.includeViews.splice(this.includeViews.indexOf(menuItem.name), 1)
-        this.$store.dispatch('tagsView/delView', menuItem).then(res => {
-          this.menuItem = res.visitedViews && res.visitedViews.length > 0 ? res.visitedViews[0] : homePageMenu
-        })
-      }
-    },
-    closeOtherTags(activeMenu) {
-      this.tabData = { [activeMenu.name]: activeMenu }
-      this.includeViews.splice(0)
-      this.includeViews.push(activeMenu.name)
-      this.$store.dispatch('tagsView/delOthersViews', activeMenu).then(res => {
-        this.menuItem = activeMenu
-      })
-    },
-    refreshTag(menuItem) {
-      if (this.tabData[menuItem.name]) {
-        const index = this.includeViews.indexOf(menuItem.name)
-        this.includeViews.splice(index, 1)
-        if (this.menuItem.name === menuItem.name) { //刷新当前页
-          this.menuItem = homePageMenu
-        }
-        this.$nextTick(() => {
-          this.includeViews.splice(index, 0, menuItem.name)
-          if (this.menuItem.name === menuItem.name) {
-            this.menuItem = menuItem
-          }
-        })
-      }
-    },
-    fullscreen(menuItem) {
-      this.requestFullScreen(document.querySelector('.app-main'))
-    },
-    /* 进入全屏 */
-    requestFullScreen(element = document.documentElement) {
-      if (element.requestFullscreen) {
-        element.requestFullscreen()
-      } else if (element.mozRequestFullScreen) {
-        element.mozRequestFullScreen()
-      } else if (element.webkitRequestFullscreen) {
-        element.webkitRequestFullscreen()
-      } else if (element.msRequestFullscreen) {
-        element.msRequestFullscreen()
-      }
-    },
-    /* 退出全屏 */
-    exitFullscreen() {
-      if (document.exitFullscreen) {
-        document.exitFullscreen()
-      } else if (document.mozCancelFullScreen) {
-        document.mozCancelFullScreen()
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen()
-      }
     },
   },
   beforeCreate() {

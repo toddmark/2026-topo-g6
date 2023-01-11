@@ -1,4 +1,5 @@
 const mockMenu = require('./data/menu.json');
+const mockHideSubMenus = require('./data/hideSubMenus.json');
 
 module.exports = [
   {
@@ -10,5 +11,20 @@ module.exports = [
         return mockMenu;
       // }
     }
-  }
+  },
+  {
+    url: '/ops/api/getChildren',
+    type: 'get',
+    response: c => {
+      // return {
+      //   status: 200,
+      const { name }= c.query
+      return {
+        status: 200,
+        data: mockHideSubMenus[name]? mockHideSubMenus[name]: null
+      }
+      // }
+    }
+  },
+  
 ]

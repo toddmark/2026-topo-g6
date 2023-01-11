@@ -5,14 +5,16 @@ import 'normalize.css/normalize.css';
 
 import Element from 'element-ui';
 import './styles/element-variables.scss'
+import Hite from '@/components/hite'
 Vue.use(Element, { size: 'mini', zIndex: 3000 });
+Vue.use(Hite)
 
 // import enLang from 'element-ui/lib/locale/lang/en'
 
 import '@/styles/index.scss' // global css
 
 import App from './App'
-import store from './store'
+//import store from './store'
 import router from './router'
 import './mixins'
 
@@ -24,6 +26,16 @@ import * as filters from './filters' // global filters
 import category from './api/category.js'
 import server from '@/api/server.js'
 
+//cwt新加的
+import getdata from '@/api/getdata.js'
+import store from '@/store/index.js'
+
+//cwt新加的获取当前时间、
+//同时还npm install moment --save
+import moment from 'moment'
+
+//cwt新加的获取当前时间
+Vue.prototype.$moment = moment
 
 /**
  * If you don't want to use mock-server
@@ -53,8 +65,11 @@ Vue.config.productionTip = false
 init();
 
 async function init () {
+  
   await server.init();
   await category.init();
+    //cwt12.16添加
+    await getdata.init();
   Vue.nextTick(() => {
     new Vue({
       el: '#app',
