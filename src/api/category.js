@@ -1,10 +1,10 @@
-import menuService from './menuService.js';
+
 import router from '../router';
 import routerService from './routerService.js';
 let homePage = '';
 export default {
   async init() {
-    let res = await menuService.queryMenu();
+    let res = await routerService.queryMenu();
     if (res != null && res.status == 200) {
       let menu = res.data;
       localStorage.setItem("menu",JSON.stringify(menu));

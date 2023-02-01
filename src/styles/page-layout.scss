@@ -1,0 +1,84 @@
+.container {
+  height: 100%;
+  .leftsideBody {
+    height: 100%;
+    background: #2C303B;
+    margin-right: 5px;
+    border-radius: 8px 8px 8px 8px;
+    opacity: 1;
+    border: 1px solid #3D4355;
+    font-size: 14px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 22px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    .left-flexible-wrapper {
+      flex: 1;
+      overflow: auto;
+    }
+  }
+  .rightsideBody {
+    padding-left: 16px;
+    padding-top: 11px;
+    margin-left: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #2C303B;
+    border-radius: 8px 8px 8px 8px;
+    .right-flexible-wrapper {
+      flex: 1;
+      overflow: auto;
+      .content {
+        padding: 24px 79px 0px 20px;
+      }
+    }
+  }
+  .rightsideCollapseBody {
+    padding-left: 16px;
+    padding-top: 11px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    .right-flexible-wrapper {
+      flex: 1;
+      overflow: auto;
+      .content {
+        padding: 24px 79px 0px 20px;
+      }
+    }
+  }
+  .main-wrapper {
+    height: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 11px;
+    display: flex;
+    flex-direction: column;
+    background: #2C303B;
+    border-radius: 8px 8px 8px 8px;
+    .main-content {
+      flex: 1;
+      overflow: auto;
+      .content {
+        padding: 24px 79px 0px 20px;
+      }
+    }
+  }
+  .main-collapse-wrapper {
+    height: 100%;
+    // padding-left: 24px;
+    padding-top: 11px;
+    display: flex;
+    flex-direction: column;
+    .main-content {
+      flex: 1;
+      overflow: auto;
+      .content {
+        padding: 24px 79px 0px 20px;
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "columns": [
+    "id",
+    "name",
+    "alias",
+    "ds_type",
+    "db_type",
+    "url",
+    "username",
+    "password",
+    "description",
+    "flag",
+    "created_by",
+    "created_time",
+    "updated_by",
+    "updated_time"
+  ],
+  "rows": [
+    {
+      "db_type": "mysql",
+      "created_time": null,
+      "updated_time": null,
+      "flag": null,
+      "description": "测试",
+      "created_by": null,
+      "url": "jdbc:log4jdbc:mysql://192.168.7.28:3306/hms?useUnicode=true&characterEncoding=UTF-8&useSSL=false",
+      "password": "123456",
+      "ds_type": "JDBC",
+      "name": "测试数据源",
+      "updated_by": null,
+      "alias": "test",
+      "id": "4",
+      "username": "root"
+    },
+    {
+      "db_type": "mysql",
+      "created_time": null,
+      "updated_time": null,
+      "flag": null,
+      "description": "测试",
+      "created_by": null,
+      "url": "jdbc:log4jdbc:mysql://192.168.7.28:3306/hms?useUnicode=true&characterEncoding=UTF-8&useSSL=false",
+      "password": "123456",
+      "ds_type": "JDBC",
+      "name": "测试数据源2",
+      "updated_by": null,
+      "alias": "test",
+      "id": "5",
+      "username": "root"
+    }
+  ]
+}

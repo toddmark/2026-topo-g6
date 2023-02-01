@@ -12,8 +12,16 @@ const about = require('./systemSetting/about/about')
 const audit = require('./systemSetting/audit/audit')
 
 const user = require('./user')
+const routerService = require('./routerService')
 //cwt原先项目自带的，不需要.回头改掉
-const menu = require('./menu')
+const menu = require('./systemSetting/menu')
+const dictionary = require('./systemSetting/dictionary')
+const communication = require('./systemSetting/communication')
+const dataSource = require('./report/reportSetting/dataSource')
+const reportTemplate = require('./report/reportSetting/reportTemplate')
+const reportRule = require('./report/reportSetting/reportRule')
+const dataSet = require('./report/reportSetting/dataSet')
+const reportItems = require('./report/reportItems')
 
 const mocks = [
   // // cwt;这里是es6新语法，可以合并下列json
@@ -26,7 +34,15 @@ const mocks = [
   ...account,
   ...role,
   ...user,
+  ...routerService,
   ...menu,
+  ...dictionary,
+  ...communication,
+  ...dataSource,
+  ...reportTemplate,
+  ...reportRule,
+  ...dataSet,
+  ...reportItems,
 ]
 
 // for front mock

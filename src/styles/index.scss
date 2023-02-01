@@ -2,8 +2,10 @@
 @import './mixin.scss';
 @import './transition.scss';
 @import './element-ui.scss';
-@import './sidebar.scss';
+// @import './sidebar.scss';
 @import './btn.scss';
+@import './page-layout.scss';
+@import './scroll-bar.scss';
 
 body {
   height: 100%;
@@ -22,13 +24,6 @@ html {
   box-sizing: border-box;
 }
 
-// .app {
-//   position: relative;
-//   // height: 100%;
-//   /* width: 1920px; */
-//   // height: 1080px;
-//   /* overflow: hidden; */
-// }
 
 .app_header {
   // width: 100%;
@@ -70,35 +65,6 @@ html {
       }
     }
   }
-
-  // .text {
-  //   height: 24px;
-  //   overflow-wrap: break-word;
-  //   color: rgba(255, 255, 255, 1);
-  //   font-size: 16px;
-  //   font-family: PingFang SC-Semibold;
-  //   text-align: left;
-  //   white-space: nowrap;
-  //   line-height: 24px;
-  //   margin-left: 64px;
-  //   margin-top: 18px;
-  //   display:block;
-  // }
-
-  // .text_selected {
-  //   height: 24px;
-  //   overflow-wrap: break-word;
-  //   color: rgba(255, 255, 255, 1);
-  //   font-size: 16px;
-  //   font-family: PingFang SC-Semibold;
-  //   text-align: left;
-  //   white-space: nowrap;
-  //   line-height: 24px;
-  //   margin-top: 18px;
-  //   display: flex;
-  //   justify-content: center;
-  //   align-items: center;
-  // }
 }
 
 .header_logo {
@@ -442,4 +408,37 @@ aside {
 .align-end {
   display: flex;
   align-items: flex-end;
+}
+
+ //决定字体颜色
+.blue-column {
+  color: #18AFFF !important;
+}
+
+.white-column {
+  color: white !important;
+}
+
+//设置表头
+.label-column {
+  color: white;
+  //border: #0b1530;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.green-column {
+  color: #59E443 !important;
+}
+
+.red-column {
+  color: #E46043 !important;
+}
+
+//分页部分
+.pagination {
+  margin-left: 24px;
+  margin-right: 24px;
+  display: flex;
+  justify-content: flex-end;
 }

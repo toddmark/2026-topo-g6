@@ -36,7 +36,7 @@
       </div>
       <el-main style="padding: 0">
         <el-container style="padding: 0; height: 100%;">
-          <el-header style="padding: 2px 16px; background: #14161A; height: auto;">
+          <el-header style="padding: 0px 16px; background: #14161A; height: auto; border-bottom: 1px solid #343A45;">
             <div class="breadcrumb flex-row">
               <breadcrumb class="item"/>
             </div>

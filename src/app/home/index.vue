@@ -5,7 +5,7 @@
 <script>
 
 export default {
-  name: 'homepage',
+  name: 'pandect',
   computed: {
   },
   data(){

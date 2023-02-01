@@ -34,7 +34,7 @@
 # 安装依赖
 npm install
 
-# 在某些操作系统可能有权限问题，执行下面的代替
+# 在某些操作系统可能有permission问题，执行下面的代替
 npm i --legacy-peer-deps
 
 # 如果慢，可以注册淘宝镜像

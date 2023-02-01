@@ -1,0 +1,432 @@
+{
+    "status": 200,
+    "message": "success",
+    "data":[{
+      "id":1,
+      "groupName": "运维一组",
+      "description": "运维一组",
+      "flag":0,
+      "updatedTime": "2022-09-24 13:33:00",
+      "account":[{
+        "id":1,
+        "accountName": "admin1",
+        "phone": "15345668799",
+        "personnelId": 1,
+      "personnel": "",
+        "status": "正常",
+        "updatedTime": "2022-09-24 13:33:00",
+        "flag":0, 
+  
+        
+        "roleId":[1,2]
+      },{
+        "id":2,
+        "accountName": "admin2",
+        "phone": "18921456766",
+        "personnelId": 1,
+      "personnel": "",
+        "status": "正常",
+        "updatedTime": "2022-09-24 13:33:00",
+        "flag":0, 
+  
+        
+        "roleId":[1,4]
+      },{
+        "id":3,
+        "accountName": "admin3",
+        "phone": "13998994376",
+        "personnelId": 1,
+      "personnel": "",
+        "status": "正常",
+        "updatedTime": "2022-09-24 13:33:00",
+        "flag":1, 
+  
+        
+        "roleId":[1,2,3,4]
+      },{
+        "id":4,
+        "accountName": "admin4",
+        "phone": "15667773422",
+        "personnelId": 1,
+      "personnel": "张三1",
+        "status": "正常",
+        "updatedTime": "2022-09-24 13:33:00",
+        "flag":1, 
+  
+        
+        "roleId":[1,2,3]
+      },{
+        "id":5,
+        "accountName": "admin5",
+        "phone": "14778785646",
+        "personnelId": 1,
+      "personnel": "张三2",
+        "status": "正常",
+        "updatedTime": "2022-09-24 13:33:00",
+        "flag":1, 
+  
+        
+        "roleId":[1,2,3]
+      }],
+      "role":[{
+        "id":1,
+        "role": "系统管理员",
+        "description": "系统管理员",
+        "updatedTime": "2022-09-24 13:33:00",
+        "flag":0,
+        "permission":[]
+      },{
+          "id":2,
+          "role": "安全保密管理员",
+          "description": "安全保密管理员",
+          "updatedTime": "2019-09-24 13:33:00",
+          "flag":0,
+          "permission":[]
+        }]
+    },
+    
+    
+    
+    {
+        "id":2,
+        "groupName": "运维二组",
+        "description": "运维二组",
+        "flag":0,
+        "updatedTime": "2022-09-24 13:33:00",
+        "account":[{
+          "id":5,
+          "accountName": "admin5",
+          "phone": "14778785646",
+          "personnelId": 1,
+      "personnel": "张三2",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":6,
+          "accountName": "admin6",
+          "phone": "13776885446",
+          "personnelId": 1,
+      "personnel": "张三3",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":7,
+          "accountName": "admin7",
+          "phone": "1521785009",
+          "personnelId": 1,
+      "personnel": "张三4",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,4]
+        },{
+          "id":8,
+          "accountName": "admin8",
+          "phone": "14435122099",
+          "personnelId": 1,
+      "personnel": "李四2",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":9,
+          "accountName": "admin9",
+          "phone": "1521006011",
+          "personnelId": 1,
+      "personnel": "李四3",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":10,
+          "accountName": "admin10",
+          "phone": "13761015511",
+          "personnelId": 1,
+      "personnel": "李四4",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":11,
+          "accountName": "admin11",
+          "phone": "15001798881",
+          "personnelId": 1,
+      "personnel": "李四5",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":12,
+          "accountName": "admin12",
+          "phone": "15000576969",
+          "personnelId": 1,
+      "personnel": "李四6",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":13,
+          "accountName": "admin13",
+          "phone": "16034566521",
+          "personnelId": 1,
+      "personnel": "李四7",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,3]
+        }],
+        "role":[{
+          "id":1,
+          "role": "系统管理员",
+          "description": "系统管理员",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":0,
+          "permission":[]
+        },{
+            "id":2,
+            "role": "安全保密管理员",
+            "description": "安全保密管理员",
+            "updatedTime": "2019-09-24 13:33:00",
+            "flag":0,
+            "permission":[]
+          }]
+      },
+      
+      
+      
+      
+      {
+        "id":3,
+        "groupName": "IT运维外包组",
+        "description": "IT运维外包组",
+        "flag":1,
+        "updatedTime": "2022-09-24 13:33:00",
+        "account":[{
+          "id":12,
+          "accountName": "admin12",
+          "phone": "15000576969",
+          "personnelId": 1,
+      "personnel": "李四6",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,2,3]
+        },{
+          "id":13,
+          "accountName": "admin13",
+          "phone": "16034566521",
+          "personnelId": 1,
+      "personnel": "李四7",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,3]
+        },{
+          "id":14,
+          "accountName": "admin14",
+          "phone": "12443786599",
+          "personnelId": 1,
+      "personnel": "李四8",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,3]
+        },{
+          "id":15,
+          "accountName": "admin15",
+          "phone": "16578352987",
+          "personnelId": 1,
+      "personnel": "李四9",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,3]
+        },{
+          "id":16,
+          "accountName": "admin16",
+          "phone": "13765478909",
+          "personnelId": 1,
+      "personnel": "李四10",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,3]
+        },{
+          "id":17,
+          "accountName": "admin17",
+          "phone": "17765460129",
+          "personnelId": 1,
+      "personnel": "李四11",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":0, 
+    
+          
+          "roleId":[1,3]
+        },{
+          "id":18,
+          "accountName": "admin18",
+          "phone": "18765349022",
+          "personnelId": 1,
+      "personnel": "张三11",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,4]
+        },{
+          "id":19,
+          "accountName": "admin19",
+          "phone": "12432330999",
+          "personnelId": 1,
+      "personnel": "张三10",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,4]
+        },{
+          "id":20,
+          "accountName": "admin20",
+          "phone": "18990991565",
+          "personnelId": 1,
+      "personnel": "",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,4]
+        },{
+          "id":21,
+          "accountName": "admin21",
+          "phone": "19878096578",
+          "personnelId": 1,
+      "personnel": "",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,4]
+        },{
+          "id":22,
+          "accountName": "admin22",
+          "phone": "12876458999",
+          "personnelId": 1,
+      "personnel": "张三9",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1]
+        },{
+          "id":23,
+          "accountName": "admin23",
+          "phone": "18988787652",
+          "personnelId": 1,
+      "personnel": "",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":0, 
+    
+          
+          "roleId":[1,4]
+        }],
+        "role":[{
+          "id":2,
+          "role": "安全保密管理员",
+          "description": "安全保密管理员",
+          "updatedTime": "2019-09-24 13:33:00",
+          "flag":0,
+          "permission":[]
+        },{
+          "id":3,
+          "role": "安全审计员",
+          "description": "安全审计员",
+          "updatedTime": "2022-09-24 13:43:00",
+          "flag":1,
+          "permission":[]
+        },{
+          "id":4,
+          "role": "领导",
+          "description": "领导",
+          "updatedTime": "2021-09-24 13:33:00",
+          "flag":1,
+          "permission":[]
+        }]
+      },
+      
+      
+      
+      
+      
+      {
+        "id":4,
+        "groupName": "摄像头运维组",
+        "description": "摄像头运维组",
+        "flag":1,
+        "updatedTime": "2022-09-24 13:33:00",
+        "account":[{
+          "id":24,
+          "accountName": "admin24",
+          "phone": "13446788909",
+          "personnelId": 1,
+      "personnel": "张三8",
+          "status": "正常",
+          "updatedTime": "2022-09-24 13:33:00",
+          "flag":1, 
+    
+          
+          "roleId":[1,3]
+        }],
+        "role":[{
+          "id":3,
+          "role": "安全审计员",
+          "description": "安全审计员",
+          "updatedTime": "2022-09-24 13:43:00",
+          "flag":1,
+          "permission":[]
+        }]
+      }]
+  }

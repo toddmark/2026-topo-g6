@@ -113,23 +113,53 @@
       "name": "report",
       "title": "报表管理",
       "icon": "home",
-      "children": []
+      "children": [{
+        "name": "reportItems",
+        "title": "报表记录",
+        "icon": "",
+        "url": "report/reportItems/index.vue"
+      },{
+        "name": "reportSetting",
+        "title": "报表设置",
+        "icon": "",
+        "children": [{
+          "name": "reportRule",
+          "title": "报表规则",
+          "icon": "",
+          "url": "report/reportSetting/reportRule/index.vue"
+        },{
+          "name": "reportTemplate",
+          "title": "报表模板",
+          "icon": "",
+          "url": "report/reportSetting/reportTemplate/index.vue"
+        },{
+          "name": "dataSource",
+          "title": "数据源",
+          "icon": "",
+          "url": "report/reportSetting/dataSource/index.vue"
+        },{
+          "name": "dataSet",
+          "title": "数据集",
+          "icon": "",
+          "url": "report/reportSetting/dataSet/index.vue"
+        }]
+      }]
     },
     {
       "name": "systemSetting",
       "title": "系统设置",
       "icon": "systemSetting",
-      "children": [{"name":"account", "icon": "", "url": "systemSetting/account/index.vue", "title":"账户"},
-        {"name":"role", "icon": "", "url": "systemSetting/role/index.vue", "title":"角色"},
-        { "name": "accountGroup", "icon": "", "url": "systemSetting/accountGroup/index.vue", "title": "账户组" },
-        { "name": "org", "icon": "", "url": "systemSetting/org/index.vue", "title": "组织" },
-        { "name": "person", "icon": "", "url": "systemSetting/person/index.vue", "title": "人员" },
-        { "name": "menu", "icon": "", "url": "systemSetting/menu/index.vue", "title": "菜单" },
-        { "name": "dictionary", "icon": "", "url": "systemSetting/dictionary/index.vue", "title": "常数字典" },
-        { "name": "communication", "icon": "", "url": "systemSetting/communication/index.vue", "title": "通讯设置" },
-        { "name": "session", "icon": "", "url": "systemSetting/session/index.vue", "title": "会话" },
-        { "name": "audit", "icon": "", "url": "systemSetting/audit/index.vue", "title": "操作审计" },
-        { "name": "about", "icon": "", "url": "systemSetting/about/index.vue", "title": "关于" }
+      "children": [{"name":"account", "icon": "menu-account", "url": "systemSetting/account/index.vue", "title":"账户"},
+        {"name":"role", "icon": "menu-role", "url": "systemSetting/role/index.vue", "title":"角色"},
+        { "name": "accountGroup", "icon": "menu-accountGroup", "url": "systemSetting/accountGroup/index.vue", "title": "账户组" },
+        { "name": "org", "icon": "menu-org", "url": "systemSetting/org/index.vue", "title": "组织" },
+        { "name": "person", "icon": "menu-person", "url": "systemSetting/person/index.vue", "title": "人员" },
+        { "name": "menu", "icon": "menu-menu", "url": "systemSetting/menu/index.vue", "title": "菜单" },
+        { "name": "dictionary", "icon": "menu-dictionary", "url": "systemSetting/dictionary/index.vue", "title": "常数字典" },
+        { "name": "communication", "icon": "menu-communication", "url": "systemSetting/communication/index.vue", "title": "通讯设置" },
+        { "name": "session", "icon": "menu-session", "url": "systemSetting/session/index.vue", "title": "会话" },
+        { "name": "audit", "icon": "menu-audit", "url": "systemSetting/audit/index.vue", "title": "操作审计" },
+        { "name": "about", "icon": "menu-about", "url": "systemSetting/about/index.vue", "title": "关于" }
 
       ]
     }

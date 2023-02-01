@@ -3,7 +3,7 @@ const mockAbout = require('./about.json');
 
 module.exports = [
   {
-    url: '/sso/api/about',
+    url: '/sso/api/system/about',
     type: 'get',
     response: c => {
         return mockAbout;

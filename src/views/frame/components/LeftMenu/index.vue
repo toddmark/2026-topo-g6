@@ -1,12 +1,12 @@
 <template>
-  <el-scrollbar wrap-class="scrollbar-wrapper" style="height: 100%">
+  <div class="scrollbar-wrapper" style="height: 100%; overflow-y: auto;">
     <el-menu class="left_menu flex-col" :show-timeout="200"
       :default-active="$route.name" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
       <template v-for="item in items">
         <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" />
       </template>
     </el-menu>
-  </el-scrollbar>
+  </div>
 </template>
 
 <script>

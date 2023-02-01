@@ -1,5 +1,13 @@
 import {opsRequest} from '@/api/restful-api'
 
+const queryMenu = () => {
+  return opsRequest({
+    url: '/api/v1/system/menu',
+    method: 'get',
+    params: {}
+  })
+}
+
 function hasChildren(name) {
   // if(staticRoutes[name] != null && staticRoutes[name].length > 0){
     // return true;
@@ -16,7 +24,7 @@ function getChildren(name) {
   // }
 
   return opsRequest({
-    url: 'api/getChildren',
+    url: '/api/v1/system/getChildren',
     method: 'get',
     params: {
       name
@@ -25,6 +33,7 @@ function getChildren(name) {
 }
 
 export default {
+  queryMenu,
   hasChildren,
   getChildren
 };

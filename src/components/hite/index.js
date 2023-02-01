@@ -15,6 +15,9 @@ import Scrollbar from './scrollbar/index.js';
 import MenuItem from './menu-item/index.js';
 import MenuItemGroup from './menu-item-group/index.js';
 import Tooltip from './tooltip/index.js';
+import Enum from './enum/index.js';
+import Select from './select/index.js';
+
 
 const components = [
   Container,
@@ -34,6 +37,8 @@ const components = [
   MenuItem,
   MenuItemGroup,
   Tooltip,
+  Enum,
+  Select
 ]
 
 const install = function(Vue) {
@@ -65,4 +70,6 @@ export default {
   MenuItem,
   MenuItemGroup,
   Tooltip,
+  Enum,
+  Select
 }

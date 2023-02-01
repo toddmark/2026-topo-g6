@@ -1,0 +1,6 @@
+{
+  "sso": "http://localhost:8888/sso",
+  "ops": "/cwt_ops/",
+  "monitor": "http://localhost:8888/monitor",
+  "resource": "http://localhost:8888/resource"
+}

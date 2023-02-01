@@ -1,5 +1,5 @@
 <template>
-    <div class="container" :style="{backgroundColor: containerBackGroundColor, height: height}">
+    <div class="left_right_container" :style="{backgroundColor: containerBackGroundColor, height: height}">
         <div class="left-side" :style="{width: lwidth + 'px'}">
             <slot name="leftside"></slot>
         </div>
@@ -82,11 +82,12 @@
   }
   </script>
   <style lang="scss" scoped>
-  .container {
+  .left_right_container {
       display: flex;
       height: 100%;
       .right-side {
         flex: 1;
+        overflow: hidden;
       }
       .split-line {
         width: 3px;

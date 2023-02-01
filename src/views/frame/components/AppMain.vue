@@ -1,11 +1,11 @@
 <template>
-  <el-scrollbar wrap-class="scrollbar-wrapper" style="height: 100%">
+  <div class="app-main-wrapper" style="height: 100%; overflow: auto;">
     <section class="app-main">
-        <keep-alive :include="cachedViews">
-          <router-view :key="key" />
-        </keep-alive>
-      </section>
-  </el-scrollbar>
+      <keep-alive :include="cachedViews">
+        <router-view :key="key" />
+      </keep-alive>
+    </section>
+  </div>
 </template>
 
 <script>
@@ -45,38 +45,15 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.app-main {
-  // min-height: calc(100vh - 156px);
-  height: 100%;
-  width: 100%;
-  padding: 16px;
-  background-color: #14161A;
-  position: relative;
-}
-
-.fixed-header+.app-main {
-  padding-top: 50px;
-}
-
-.hasTagsView {
+.app-main-wrapper {
   .app-main {
-    min-height: calc(100vh - 156px);
-  }
-
-  .fixed-header+.app-main {
-    padding-top: 84px;
-  }
-}
-::v-deep .el-scrollbar__view {
-  height: 100%;
-}
-</style>
-
-<style lang="scss">
-// fix css style bug in open el-dialog
-.el-popup-parent--hidden {
-  .fixed-header {
-    padding-right: 15px;
+    // min-height: calc(100vh - 156px);
+    height: 100%;
+    width: 100%;
+    padding: 16px;
+    background-color: #14161A;
+    position: relative;
   }
 }
 </style>
+

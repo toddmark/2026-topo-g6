@@ -1,5 +1,9 @@
 <template>
-    <h1>Syslog!!!</h1>
+    <hite-scrollbar style="height:100%;">
+      <div style="height: 2000px;">
+        <h1>Syslog!!</h1>
+      </div>
+    </hite-scrollbar>
   </template>
   
   <script>

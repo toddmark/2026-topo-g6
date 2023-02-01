@@ -15,55 +15,12 @@
   display: none;
 }
 
-.cell {
-  .el-tag {
-    margin-right: 0px;
-  }
-}
-
-.small-padding {
-  .cell {
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-}
-
-.fixed-width {
-  .el-button--mini {
-    padding: 7px 10px;
-    min-width: 60px;
-  }
-}
-
-.status-col {
-  .cell {
-    padding: 0 10px;
-    text-align: center;
-
-    .el-tag {
-      margin-right: 0px;
-    }
-  }
-}
-
 // to fixed https://github.com/ElemeFE/element/issues/2461
 .el-dialog {
   transform: none;
   left: 0;
   position: relative;
   margin: 0 auto;
-}
-
-// refine element ui upload
-.upload-container {
-  .el-upload {
-    width: 100%;
-
-    .el-upload-dragger {
-      width: 100%;
-      height: 200px;
-    }
-  }
 }
 
 // dropdown
@@ -82,3 +39,237 @@
 .el-range-separator {
   box-sizing: content-box;
 }
+
+// ####### element collapse组件样式开始 ##########
+.el-collapse {
+  border: 0 none;
+  .el-collapse-item:not(:first-child) {
+    margin-top: 16px;
+  }
+  .el-collapse-item__header {
+      height: 48px;
+      background: #21242C;
+      border: 0 none;
+      font-size: 14px;
+      font-weight: 400;
+      color: #FFFFFF;
+      padding-left: 20px;
+      &.is-active {
+          border-bottom: 1px solid #000;
+      }
+  }
+  .el-collapse-item__wrap {
+      border-bottom: 0 none;
+      background: #21242C;
+      .el-collapse-item__content {
+          font-size: 14px;
+          font-weight: 400;
+          color: #FFFFFF;
+      }
+  }
+}
+// ####### element collapse组件样式结束 ##########
+
+// ####### element tree组件样式开始 ##########
+.el-tree-node__content {
+  color: #fff;
+  &:hover {
+    background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+  }
+}
+// ####### element tree组件样式结束 ##########
+
+// ####### element 输入框，下拉框等基本组件样式开始 ##########
+.el-select {
+  width: 100%;
+}
+.el-form-item__label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #FFFFFF;
+}
+
+.el-textarea__inner {
+  background: #21242C;
+  border: 1px solid #495778;
+  color: #fff;
+}
+.el-input__inner {
+  color: #fff;
+  background: #21242C;
+  border: 1px solid #495778;
+}
+.el-input.is-disabled .el-input__inner {
+  color: #fff;
+  background: #21242C;
+  border: 1px solid #495778;
+}
+.el-input--mini .el-input__inner {
+  // height: 28px;
+  // line-height: 28px;
+  color: #fff;
+  background: #21242C;
+  border: 1px solid #495778;
+}
+.el-checkbox__label, .el-radio__label {
+  color: #fff;
+}
+// ####### element 输入框，下拉框等基本组件样式结束 ##########
+
+// ####### element dialog组件样式开始 ##########
+.el-dialog__wrapper {
+  .el-dialog {
+
+  }
+  .el-dialog__header {
+    height: 48px;
+    background-color: #363A43;
+    padding: 0 24px;
+    .el-dialog__title {
+      font-size: 16px;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 48px;
+    }
+    .el-dialog__headerbtn {
+      top: 24px;
+      right: 24px;
+      transform: translateY(-50%);
+      .el-icon {
+        height: 12px;
+        color: #FFFFFF;
+      }
+    }
+  }
+  .el-dialog__body {
+    padding: 0px 24px 30px;
+    background: #363A43;
+  }
+
+}
+// ####### element dialog组件样式结束 ##########
+
+// ####### element表格组件样式开始 ##########
+.el-table {
+  background-color: #2C303B;
+  border: 1px solid #20242F;
+  border-collapse: collapse;
+  
+  .el-table__header {
+    background-color: #414654;
+    tr th{
+     border: 0 none;
+    //  background-color: #313540;
+     border: 1px solid #20242F;
+     border-collapse: collapse;
+     background-color: transparent;
+   }
+  }
+  .el-table__body tr td {
+    // &:not(:last-child) {
+    //   border-right: 1px solid #20242F;;
+    // }
+    border: 1px solid #20242F;
+    border-collapse: collapse;
+  }
+  tr{
+    background-color: transparent;
+    &.current-row td, &:hover td {
+      background-color: #5993e3;
+    }
+  }
+
+  td {
+    border: 0 none;
+    border-bottom: 1px solid #2F3137;
+    font-size: 14px;
+    font-weight: 400;
+    color: #FFFFFF;
+  }
+
+  &::before {
+    height: 0px;
+  }
+  &::after {
+    width: 0px;
+  }
+  &.el-table--enable-row-hover .el-table__body tr:hover > td {
+    background-color: #5993e3;
+  }
+  // .el-table__body tr:nth-child(even).current-row > td {
+  //   background-color: #323640;
+  // }
+  // .el-table__body tr:nth-child(odd).current-row > td {
+  //   background-color: transparent;
+  // }
+}
+// ####### element表格组件样式结束 ##########
+
+// ####### element菜单组件样式开始 ##########
+.el-menu {
+  background-color: transparent;
+  .el-menu-item.is-active {
+    outline: none;
+    background-color: #e8f4ff;
+  }
+}
+// ####### element菜单组件样式结束 ##########
+
+// ####### element分页组件样式开始 ##########
+.el-pagination {
+  margin-top: 11px;
+  .el-pagination__total {
+      color: #FFFFFF;
+  }
+  .el-pager li {
+      background: transparent;
+      color: #FFFFFF; //字体颜色
+      &.active {
+          //选中时字体颜色、背景色变化
+          color: #3395FF;
+          background: transparent;
+      }
+  }
+  .btn-next {
+      color: #FFFFFF;
+      background: transparent;
+  }
+  .btn-prev {
+      color: #FFFFFF;
+      background: transparent;
+  }
+}
+
+.el-pagination button:disabled {
+  color: #FFFFFF;
+  background-color: transparent;
+  cursor: not-allowed;
+}
+//前往按钮
+.el-pagination__jump {
+  margin-left: 24px;
+  font-weight: normal;
+  color: #ffffff;
+}
+//前往xx页
+.el-pagination__editor.el-input {
+  margin-right: 11px;
+  margin-left: 11px;
+}
+//下拉框里10页，20页修改。。。。。看需求修改
+.select_bottom {
+  background: #1F2022;
+
+  .el-select-dropdown__item.selected {
+      background: #1F2022;
+      color: #3395FF;
+  }
+
+  .el-select-dropdown__item.hover,
+  .el-select-dropdown__item:hover {
+      background: #1F2022;
+      color: #fff;
+  }
+}
+
+// ####### element分页组件样式结束 ##########

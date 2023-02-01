@@ -1,41 +1,40 @@
-import Vue from 'vue';
+import Vue from "vue";
 
-import Cookies from 'js-cookie';
-import 'normalize.css/normalize.css';
+import Cookies from "js-cookie";
+import "normalize.css/normalize.css";
 
-import Element from 'element-ui';
-import './styles/element-variables.scss'
-import Hite from '@/components/hite'
-Vue.use(Element, { size: 'mini', zIndex: 3000 });
-Vue.use(Hite)
+import Element from "element-ui";
+import "./styles/element-variables.scss";
+import Hite from "@/components/hite";
+Vue.use(Element, { size: "mini", zIndex: 3000 });
+Vue.use(Hite);
 
 // import enLang from 'element-ui/lib/locale/lang/en'
 
-import '@/styles/index.scss' // global css
+import "@/styles/index.scss"; // global css
 
-import App from './App'
+import App from "./App";
 //import store from './store'
-import router from './router'
-import './mixins'
+import router from "./router";
+import "./mixins";
 
-import './icons' // icon
+import "./icons"; // icon
 // import './permission' // permission control
-import './utils/error-log' // error log
+import "./utils/error-log"; // error log
 
-import * as filters from './filters' // global filters
-import category from './api/category.js'
-import server from '@/api/server.js'
+import * as filters from "./filters"; // global filters
+import category from "./api/category.js";
+import server from "@/api/server.js";
+import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 
-//cwt新加的
-import getdata from '@/api/getdata.js'
-import store from '@/store/index.js'
+import store from "@/store/index.js";
 
 //cwt新加的获取当前时间、
 //同时还npm install moment --save
-import moment from 'moment'
+import moment from "moment";
 
 //cwt新加的获取当前时间
-Vue.prototype.$moment = moment
+Vue.prototype.$moment = moment;
 
 /**
  * If you don't want to use mock-server
@@ -45,9 +44,9 @@ Vue.prototype.$moment = moment
  * Currently MockJs will be used in the production environment,
  * please remove it before going online ! ! !
  */
-if (process.env.NODE_ENV === 'debugger') {
-  const { mockXHR } = require('../mock')
-  mockXHR()
+if (process.env.NODE_ENV === "debugger") {
+  const { mockXHR } = require("../mock");
+  mockXHR();
 }
 
 // Vue.use(Element, {
@@ -56,32 +55,55 @@ if (process.env.NODE_ENV === 'debugger') {
 // })
 
 // register global utility filters
-Object.keys(filters).forEach(key => {
-  Vue.filter(key, filters[key])
-})
+Object.keys(filters).forEach((key) => {
+  Vue.filter(key, filters[key]);
+});
 
-Vue.config.productionTip = false
+Vue.config.productionTip = false;
+
+Date.prototype.format = function (fmt) {
+  var o = {
+    "M+": this.getMonth() + 1, //月份
+    "d+": this.getDate(), //日
+    "h+": this.getHours() % 12 == 0 ? 12 : this.getHours() % 12, //小时
+    "H+": this.getHours(), //小时
+    "m+": this.getMinutes(), //分
+    "s+": this.getSeconds(), //秒
+    "q+": Math.floor((this.getMonth() + 3) / 3), //季度
+    S: this.getMilliseconds(), //毫秒
+  };
+  if (/(y+)/.test(fmt))
+    fmt = fmt.replace(
+      RegExp.$1,
+      (this.getFullYear() + "").substr(4 - RegExp.$1.length)
+    );
+  for (var k in o)
+    if (new RegExp("(" + k + ")").test(fmt))
+      fmt = fmt.replace(
+        RegExp.$1,
+        RegExp.$1.length == 1 ? o[k] : ("00" + o[k]).substr(("" + o[k]).length)
+      );
+  return fmt;
+};
 
 init();
 
-async function init () {
-  
+async function init() {
   await server.init();
   await category.init();
-    //cwt12.16添加
-    await getdata.init();
+  await dictionaryService.cacheDictionary();
   Vue.nextTick(() => {
     new Vue({
-      el: '#app',
+      el: "#app",
       router,
       store,
-      render: h => h(App)
-    })
+      render: (h) => h(App),
+    });
     // new Vue({
     //   router,
     //   store,
     //   i18n,
     //   render: h => h(App)
     // }).$mount("#app")
-  })
+  });
 }

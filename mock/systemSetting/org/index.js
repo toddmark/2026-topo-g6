@@ -3,7 +3,7 @@ const mockOrgInfo = require('./orgInfo.json');
 
 module.exports = [
   {
-    url: '/systemSetting/api/saveOrg',
+    url: '/sso/api/system/saveOrg',
     type: 'post',
     response: c => {
       return {
@@ -12,7 +12,7 @@ module.exports = [
     }
   },
   {
-    url: '/systemSetting/api/orgtree',
+    url: '/sso/api/system/orgtree',
     type: 'get',
     response: c => {
       // return {
@@ -22,7 +22,7 @@ module.exports = [
     }
   },
   {
-    url: '/systemSetting/api/saveOrgTree',
+    url: '/sso/api/system/saveOrgTree',
     type: 'post',
     response: c => {
       return {
@@ -31,7 +31,7 @@ module.exports = [
     }
   },
   {
-    url: '/systemSetting/api/orginfo',
+    url: '/sso/api/system/orginfo',
     type: 'get',
     response: c => {
       const { id }= c.query
@@ -49,7 +49,7 @@ module.exports = [
     }
   },
   {
-    url: '/systemSetting/api/deleteOrg',
+    url: '/sso/api/system/deleteOrg',
     type: 'get',
     response: c => {
       if(['11', '12', '122'].includes(c.query.id)) {

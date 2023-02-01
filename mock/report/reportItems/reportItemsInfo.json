@@ -1,0 +1,20 @@
+[
+  {
+    "createdBy": "Jack",
+    "createdTime": "2022-01-28 09:04:38",
+    "duration": 0,
+    "endTime": "2024-01-28 09:04:38",
+    "id": 1,
+    "mode": "1",
+    "reportRuleId": 1,
+    "reportRuleName": "报表规则名1",
+    "reportName": "报表名称1",
+    "reportTemplateId": 1,
+    "reportType": "ERP",
+    "reportUrl": "/a/b/c.pdf",
+    "startTime": "2023-01-28 09:04:38",
+    "status": "1",
+    "updatedBy": "TOM",
+    "updatedTime": "2023-01-28 09:04:38"
+  }
+]

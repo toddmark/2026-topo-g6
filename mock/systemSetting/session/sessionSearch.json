@@ -1,0 +1,24 @@
+{
+    "status": 200,
+    "message": "success",
+    "data":[{
+      "id":1,
+      "accountName": "admin1",
+      "loginIP": "192.168.200.7",
+      "loginTime": "2022-09-24 13:33:00",
+      "loginDuration": "32天12小时5分钟23秒"
+    },{
+      "id":2,
+      "accountName": "admin1",
+      "loginIP": "192.168.200.12",
+      "loginTime": "2022-09-24 13:33:00",
+      "loginDuration": "12天2小时15分钟33秒"
+    },{
+      "id":3,
+      "accountName": "admin2",
+      "loginIP": "192.168.200.24",
+      "loginTime": "2022-09-24 13:33:00",
+      "loginDuration": "41天1小时23分钟7秒"
+    }]
+
+  }
