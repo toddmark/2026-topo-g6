@@ -1,6 +1,3 @@
-
-import personService from "@/api/systemSetting/person/personService.js";
-import accountService from "@/api/systemSetting/account/accountService.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 
 export default {
@@ -13,7 +10,6 @@ export default {
         dataType: 'string',
         //flag: '2',
         description: '',
-        //updatedTime: '',
         options: [],
       },
       rules: {
@@ -38,9 +34,7 @@ export default {
   },
   created() {
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated() {
-  },
+
 
   methods: {
     goback() {
@@ -49,14 +43,14 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          
-          if (this.form.options.length == 0) {            
+
+          if (this.form.options.length == 0) {
             this.$alert('请填写至少一个选项', '请填写至少一个选项', {
               confirmButtonText: '确定',
               callback: action => {
                 this.$message({
                   type: 'info',
-                  message: `action: ${ action }`
+                  message: `action: ${action}`
                 });
               }
             });
@@ -75,53 +69,52 @@ export default {
                 callback: action => {
                   this.$message({
                     type: 'info',
-                    message: `action: ${ action }`
+                    message: `action: ${action}`
                   });
                 }
               });
               return false;
-            //if(this.form.dataType == "boolean" && this.form.options.value.toLowerCase() != "true")
+              //if(this.form.dataType == "boolean" && this.form.options.value.toLowerCase() != "true")
             }
-          
 
 
-          var numReg = /^[0-9]+$/
-          var numRe = new RegExp(numReg)
-          if (this.form.dataType == "number" && !numRe.test(val.value))
-            {
+
+            var numReg = /^[0-9]+$/
+            var numRe = new RegExp(numReg)
+            if (this.form.dataType == "number" && !numRe.test(val.value)) {
               this.$alert('数据类型为number时,选项值需要为number', '选项值需要为number', {
                 confirmButtonText: '确定',
                 callback: action => {
                   this.$message({
                     type: 'info',
-                    message: `action: ${ action }`
+                    message: `action: ${action}`
                   });
                 }
               });
               return false;
-             }
-
             }
+
+          }
 
           let new_optionValue = Array.from(new Set(optionValue))
           let new_optionLabel = Array.from(new Set(optionLabel))
-          if(new_optionValue.length!= this.form.options.length 
-            || new_optionLabel.length!= this.form.options.length){
-              this.$alert('有选项值或选项名称重复', '有选项值或选项名称重复', {
-                confirmButtonText: '确定',
-                callback: action => {
-                  this.$message({
-                    type: 'info',
-                    message: `action: ${ action }`
-                  });
-                }
-              });            
-              return false;
-            }
+          if (new_optionValue.length != this.form.options.length
+            || new_optionLabel.length != this.form.options.length) {
+            this.$alert('有选项值或选项名称重复', '有选项值或选项名称重复', {
+              confirmButtonText: '确定',
+              callback: action => {
+                this.$message({
+                  type: 'info',
+                  message: `action: ${action}`
+                });
+              }
+            });
+            return false;
+          }
 
 
           if (this.form.label == '')
-          this.form.label = this.form.name
+            this.form.label = this.form.name
           dictionaryService.addDictionary(this.form).then(res => {
             //console.log("2出来addDictionary")
             //console.log(res)
@@ -137,8 +130,6 @@ export default {
             }
           })
           dictionaryService.cacheDictionary()
-          console.log("看保存的是什么？")
-          console.log(this.form)
         } else {
           return false;
         }

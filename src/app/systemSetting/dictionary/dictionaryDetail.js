@@ -17,7 +17,7 @@ export default {
       rules: {
         name: [
           { required: true, message: '请输入字典标识', trigger: 'blur' }
-        ],
+        ]
       },
       activeNames: ['1', '2'],
       // dictionaryTableData: [],
@@ -28,30 +28,38 @@ export default {
       dictionaryPageSizes: [10, 20, 30, 40],
       // 默认每页显示的条数（可修改）
       dictionaryPageSize: 10,
-      dictionaryNO: null
+      dictionaryNO: null,
+      flag_options: ["系统", "自定义"],
+      dataType_options: ["boolean", "string", "number"],
+      boolean_options: ["true", "false"]
     }
   },
   created() {
     this.name = this.$route.params.name
     this.getData()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
+
 
   methods: {
     getData() {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
-        //console.log("2出去getDictionaryInfo")
-        //console.log(res)
-        this.form = res.data? res.data: {}
-        if(!this.form.options) {
+        this.form = res.data ? res.data : {}
+        if (this.form.flag == "0")
+          this.form.flag = "系统"
+        if (this.form.flag == "1")
+          this.form.flag = "自定义"
+        if (!this.form.options) {
           this.form.options = []
         }
       })
     },
     goback() {
       this.$router.go(-1)
+    },
+    dictionaryAdd() {
+      this.$toPage({
+        name: 'dictionaryAdd'
+      });
     },
     goEdit() {
       this.$toPage({
@@ -61,12 +69,12 @@ export default {
         }
       })
     },
-    getRowKeys(row){
+    getRowKeys(row) {
       return row["name"]
     },
-    headerrowClass({ rowIndex}) {
+    headerrowClass({ rowIndex }) {
       if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
+        return { background: "#414654", height: "48px", borderColor: 'black' };
     },
   },
 };

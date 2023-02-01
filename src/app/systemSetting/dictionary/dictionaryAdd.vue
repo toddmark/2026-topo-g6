@@ -20,7 +20,10 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="字典标识" prop="name">
-                      <el-input v-model="form.name" placeholder="请输入"></el-input>
+                      <el-input
+                        v-model="form.name"
+                        placeholder="请输入"
+                      ></el-input>
                     </el-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -38,7 +41,10 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="字典名称" prop="label">
-                      <el-input v-model="form.label" placeholder="请输入"></el-input>
+                      <el-input
+                        v-model="form.label"
+                        placeholder="请输入"
+                      ></el-input>
                     </el-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -89,7 +95,10 @@
                     label-class-name="label-column"
                   >
                     <template slot-scope="scope">
-                      <el-input v-model="scope.row.label"></el-input>
+                      <el-input
+                        v-model="scope.row.label"
+                        placeholder="请输入"
+                      ></el-input>
                     </template>
                   </el-table-column>
                   <el-table-column
@@ -104,9 +113,12 @@
                         v-model="scope.row.value"
                         :option="boolean_options"
                         placeholder="false"
-                      ></hite-select>                      
-                      <el-input v-else v-model="scope.row.value"></el-input>
-
+                      ></hite-select>
+                      <el-input
+                        v-else
+                        v-model="scope.row.value"
+                        placeholder="请输入"
+                      ></el-input>
                     </template>
                   </el-table-column>
                   <el-table-column
@@ -116,7 +128,20 @@
                     label-class-name="label-column"
                   >
                     <template slot-scope="scope">
-                      <el-input v-model="scope.row.description"></el-input>
+                      <el-input
+                        v-model="scope.row.description"
+                        placeholder="请输入"
+                      ></el-input>
+                      <!-- <el-input
+                        v-if="scope.row.description != null"
+                        v-model="scope.row.description"
+                        placeholder="请输入"
+                      ></el-input>
+                      <el-input
+                        v-else
+                        :value=""
+                        placeholder="请输入"
+                      ></el-input> -->
                     </template>
                   </el-table-column>
                   <!-- <el-table-column
@@ -149,14 +174,13 @@
                           @click="delOption(scope.$index, scope.row)"
                           type="text"
                         >
-                          <svg-icon
+                          <!-- <svg-icon
                             v-if="scope.row.optionType == '1'"
                             icon-class="account-deltrans"
                             style="width: 16px; height: 16px"
                             class-name="account-deltrans"
-                          />
+                          /> -->
                           <svg-icon
-                            v-else
                             icon-class="account-del"
                             style="width: 16px; height: 16px"
                             class-name="account-del"
@@ -240,7 +264,6 @@
     margin-bottom: 12px;
   }
 }
-
 .dialog-wrapper {
   height: 100%;
   display: flex;
