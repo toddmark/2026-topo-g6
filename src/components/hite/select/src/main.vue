@@ -89,9 +89,7 @@ export default {
       
       if(this.enum == "failed" && this.option !=[]){
         this.options=[]
-        for (let val of this.option.values()){
-          //console.log("this.option")
-          //console.log(val)          
+        for (let val of this.option.values()){        
           this.options.push({label:val,value:val})
         }
 
@@ -113,8 +111,6 @@ export default {
               type: 'error'
             });
       } 
-      //console.log("this.options")
-      //console.log(this.options)
 
       
     },

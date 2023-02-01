@@ -78,8 +78,9 @@
             label-class-name="label-column"
             sortable
           >
+          <!-- 可能常数字典页面不应该用hite-enum -->
           <template slot-scope="scope">
-            <hite-enum :value="scope.row.flag" :enum="'system_flag'" :disabled="true" ></hite-enum>
+            <hite-enum :value="scope.row.flag" :enum="'system_flag'"></hite-enum>
           </template>
         </el-table-column>
           <el-table-column

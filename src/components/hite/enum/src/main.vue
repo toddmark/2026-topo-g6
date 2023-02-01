@@ -38,19 +38,13 @@ export default {
   },
   methods: {
     listDict() {
-      //console.log("进入listDict")
       const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-      //console.log("hhhh")
-      //console.log(dictionaryCache)
-      //console.log(this.enum)
       this.options = dictionaryCache[this.enum].options
-      
       for(let i=0;i<this.options.length;i++){
         if(this.selValue == this.options[i].value){
           this.selValue = this.options[i].label
         }      
       }
-
     },
   },
 };
