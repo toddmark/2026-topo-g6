@@ -40,9 +40,6 @@ export default {
     },
     methods: {
       loadPage(){
-        this.getDictionaryList()
-      },
-      getDictionaryList() {
         dictionaryService.queryDictionaryList(this.tableConfig).then(res => {
           if(res.status == 200){
             this.page = res.data.list;
@@ -71,9 +68,8 @@ export default {
               message: '删除成功',
               type: 'success'
             });
-            this.form.currentPage = 1
-            this.currentPage = 1
-            this.getDictionaryList()
+            this.tableConfig.total = res.data.total
+            this.loadPage()
           } else {
             this.$message({
               message: '删除失败:'+res.message,
@@ -84,7 +80,6 @@ export default {
         this.$refreshPage()
       },
       goEdit(row, rowIndex) {
-        debugger;
         this.$toPage({
           name: 'dictionaryEdit',
           params: { name: row.name
