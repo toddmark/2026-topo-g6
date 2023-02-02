@@ -1,0 +1,211 @@
+import moment from 'moment'
+
+export default {
+  name: "HiteStaticTable",
+  components: {
+  },
+  model: {
+    prop: 'value',
+    event: ['action', 'rowClick']
+  },
+  props: {
+    config: {
+      type: Object,
+      default() {
+        return {
+          selectMode: 'multi',
+          operation: { label: '操作', actions: [] },
+          sort: {},
+          columns: []
+        }
+      },
+    },
+    value: {
+      type: Array,
+      default() {
+        return [];
+      }
+    },
+    readonly: {
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
+    selection: {
+      type: Array,
+      default() {
+        return [];
+      }
+    }
+  },
+  data() {
+    return {
+    };
+  },
+  created() {
+    if (this.config != null) {
+      if (this.config.selectMode == null) {
+        this.config.selectMode = "multi";
+      }
+      if (this.config.columns == null) {
+        this.config.columns = [];
+      }
+      if(this.config.operation == null){
+        this.config.operation = {}
+      }
+    }
+  },
+
+  methods: {
+    sortChange(params) {
+      this.$emit('sortChange', this.config.order);
+    },
+    handleCurrentChange(val) {
+      this.$emit('current', val);
+    },
+    rowClick(index, row) {
+      this.$emit('rowClick', index, row);
+    },
+    rowDBClick(row, column, event) {
+      this.$emit("rowDBClick", row, column, event);
+    },
+    showDate(v, column) {
+      if (!v) return '';
+      if (typeof v == 'string') {
+        return v;
+      } else {
+        return moment(v).format("YYYY-MM-DD HH:mm:ss");
+      }
+    },
+    onRowAction(info, act) {
+      if(act != null && typeof (act) === 'function'){
+        act(info.row, info.rowIndex);
+      }else{
+        this.$message.error("未定义操作");
+      }
+      // this.$emit('action', row, index, name);
+    },
+    activeActions(row, index) {
+      let res = [];
+      for (let action of this.config.operation.actions) {
+        let v = true;
+        if (action.validate != null && typeof (action.validate) === 'function') {
+          v = action.validate(row, index);
+        }
+        if (v == true) {
+          res.push(action);
+        } else {
+          if (action.hide) {
+          } else {
+            action.enabled = false;
+            res.push(action);
+          }
+        }
+      }
+      return res;
+    },
+    linkClick(row, column) {
+      let params = {};
+      let queries = {};
+      if (column.router.params != null && column.router.params != "") {
+        if (Array.isArray(column.router.params)) {
+          for (let param of column.router.params) {
+            params = this.addParam(params, param, row);
+          }
+        } else {
+          params = this.addParam(params, column.router.params, row);
+        }
+      }
+      if (column.router.query != null && column.router.query != "") {
+        if (Array.isArray(column.router.query)) {
+          for (let query of column.router.query) {
+            queries = this.addQuery(queries, query, row);
+          }
+        } else {
+          queries = this.addQuery(queries, column.router.query, row);
+        }
+      }
+      let newRouter = { name: column.router.name, params: params, query: queries };
+      this.$toPage(newRouter);
+    },
+    addParam(params, param, row) {
+      let key;
+      let paramKey;
+      if (typeof param == 'string') {
+        key = param;
+        paramKey = param;
+      } else {
+        key = param.key;
+        paramKey = key;
+        if (param.paramKey != null && param.paramKey != "") {
+          paramKey = param.paramKey;
+        }
+      }
+      params[paramKey] = row[key];
+      return params;
+    },
+    addQuery(queries, query, row) {
+      let key;
+      let queryKey;
+      if (typeof query == 'string') {
+        key = query;
+        queryKey = query;
+      } else {
+        key = query.key;
+        queryKey = key;
+        if (query.queryKey != null && query.queryKey != "") {
+          queryKey = query.queryKey;
+        }
+      }
+      queries[queryKey] = row[key];
+      return queries;
+    },
+    getCellValue(row, name) {
+      try {
+        let result = eval("row." + name);
+        if (result != null) {
+          return result;
+        }
+      } catch (ex) {
+        console.log(ex);
+      }
+      return "";
+    },
+    evalCell(row, index, text, scope) {
+      try {
+        let result = eval(text);
+        if (result == null) {
+          return "";
+        }else{
+          return result;
+        }
+      } catch (ex) {
+        console.log(text);
+        console.log(ex);
+      }
+      return "";
+    },
+    handleSelectionChange(){
+
+    }
+  },
+  computed: {
+    ipFormate(v) {
+      let ipAdress = []
+      v && v.split('.').forEach(element => {
+        element = ~~element.toString();
+        ipAdress.push(element)
+      });
+      return v ? ipAdress.join('.') : ''
+    },
+  },
+  mounted() {
+  },
+  watch: {
+    value: {
+      handler(v){
+      }
+    },
+  }
+}

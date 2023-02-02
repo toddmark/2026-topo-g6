@@ -3,54 +3,55 @@ import dictionaryService from '@/api/systemSetting/dictionary/dictionaryService.
 export default {
   name: 'dictionary',
     components: {
-      
     },
     computed: {
     },
     activated(){
-      this.init()
+      this.loadPage();
     },
     created() {
-      this.init();
     },
     data(){
       return {
-        tableData: [],
+        tableConfig: {
+          selectMode: "multi",
+          columns:[{ name: "name", label: "字典标识", width:200},
+            { name: "label", label: "字典名称", width:200}, 
+            { name: "dataType", label: "数据类型", width:100, widthFixed: true}, 
+            { name: "description", label: "描述", width:300}, 
+            { name: "flag", label: "标记", type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}], width:80, widthFixed: true}, 
+            { name: "updatedTime", label: "更新时间", type: Date, width:160, widthFixed: true}],
+          operation:{
+            actions: [{name:"edit", label: "编辑", act:(row, index)=>{
+              debugger;
+            }}, {name:"delete", label: "删除", icon: "account-deltrans"}]
+          }
+        },
+        page: [],
         form: {
           label: '',
           currentPage: 1,
           pageSize: 10
         },
-        rightId: null,
-        // 默认显示第几页
-        currentPage: 1,
-        // 总条数，根据接口获取数据长度(注意：这里不能为空)
-        totalCount: 1,
-        // 个数选择器（可修改）
-        pageSizes: [10, 20, 30, 40],
-        // 默认每页显示的条数（可修改）
-        pageSize: 10,
         multipleSelection: []
       }
 
     },
     methods: {
-      init() {
-        this.getDictionaryList()
-      },
-      keywordsSearch() {
-        this.form.currentPage = 1
+      loadPage(){
         this.getDictionaryList()
       },
       getDictionaryList() {
-        dictionaryService.queryDictionaryList(this.form).then(res => {
-          //console.log("2出去queryDictionaryList")
-          //console.log(res)
-          this.tableData = res.data.list
-          this.totalCount = res.data.total
+        dictionaryService.queryDictionaryList(this.tableConfig).then(res => {
+          if(res.status == 200){
+            this.page = res.data.list;
+            this.tableConfig.total = res.data.total;
+          }else{
+            this.$message.error(res.message);
+          }
         })
       },
-      addDictionarys() {
+      goAdd() {
         this.$toPage({
           name: 'dictionaryAdd'
         });
@@ -64,8 +65,6 @@ export default {
           return
         }
         dictionaryService.deleteDictionarys(this.multipleSelection.join()).then(res => {
-          //console.log("2出来deleteDictionarys")
-          //console.log(res)
           if(res.status === 200) {
             this.$message({
               message: '删除成功',
@@ -124,32 +123,6 @@ export default {
           }
         })
         this.$refreshPage()
-      },
-      //设置表头的颜色
-      headerrowClass({ rowIndex, columnIndex }) {
-        if (rowIndex === 0)
-          return { background: "#414654", height: "48px",borderColor:'black'};
-      },
-      // 分页
-      // 每页显示的条数
-      handleSizeChange(val) {
-        // 改变每页显示的条数
-        this.pageSize = val;
-        // 注意：在改变每页显示的条数时，要将页码显示到第一页
-        this.currentPage = 1;
-        this.form.currentPage = this.currentPage
-        this.form.pageSize = this.pageSize
-        this.getDictionaryList()
-      },
-      // 显示第几页
-      handleCurrentChange(val) {
-        // 改变默认的页数
-        this.currentPage = val;
-        this.form.currentPage = this.currentPage
-        this.getDictionaryList()
-      },
-      getRowKeys(row){
-        return row["name"]
       },
       handleSelectionChange(val) {
         this.multipleSelection = val.map(item => item.name);

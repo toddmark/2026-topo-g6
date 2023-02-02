@@ -17,6 +17,8 @@ import MenuItemGroup from './menu-item-group/index.js';
 import Tooltip from './tooltip/index.js';
 import Enum from './enum/index.js';
 import Select from './select/index.js';
+import StaticTable from './static-table/index.js';
+import MainTable from './main-table/index.js';
 
 
 const components = [
@@ -38,7 +40,9 @@ const components = [
   MenuItemGroup,
   Tooltip,
   Enum,
-  Select
+  Select,
+  StaticTable,
+  MainTable
 ]
 
 const install = function(Vue) {
@@ -71,5 +75,7 @@ export default {
   MenuItemGroup,
   Tooltip,
   Enum,
-  Select
+  Select,
+  StaticTable,
+  MainTable
 }

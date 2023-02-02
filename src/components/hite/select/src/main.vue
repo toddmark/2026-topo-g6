@@ -121,9 +121,7 @@ export default {
               message: 'hiteselect组件使用错误:',
               type: 'error'
             });
-      } 
-
-      
+      }
     },
   },
 };
