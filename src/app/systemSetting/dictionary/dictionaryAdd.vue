@@ -31,7 +31,7 @@
                       <!-- <el-input placeholder="自定义" disabled></el-input> -->
                       <hite-select
                         v-model="form.flag"
-                        :option="flag_options"
+                        :options="flag_options"
                         :disabled="true"
                         placeholder="自定义"
                       ></hite-select>
@@ -52,7 +52,7 @@
                       <!-- <el-input v-model="form.dataType"></el-input> -->
                       <hite-select
                         v-model="form.dataType"
-                        :option="dataType_options"
+                        :options="dataType_options"
                       ></hite-select>
                     </el-form-item>
                   </el-col>
@@ -111,7 +111,7 @@
                       <hite-select
                         v-if="form.dataType == 'boolean'"
                         v-model="scope.row.value"
-                        :option="boolean_options"
+                        :options="boolean_options"
                         placeholder="false"
                       ></hite-select>
                       <el-input

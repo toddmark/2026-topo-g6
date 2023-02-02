@@ -22,5 +22,5 @@
 
 
 ## demo
-<hite-select v-model="scope.row.value" :option="boolean_options" ></hite-select>
+<hite-select v-model="scope.row.value" :options="boolean_options" ></hite-select>
 <hite-select v-model="scope.row.value" :enum="'system_flag'" ></hite-select>
