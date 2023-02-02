@@ -1,0 +1,45 @@
+# hite-main-table控件
+
+## 功能和职责
+* 通用的可筛选，模糊查询，排序，分页等功能的列表页
+* 数据查询的功能由使用者在事件回调中完成
+
+## props
+
+* config: v-model绑定，表格的定义，内容和格式如下:
+    {
+        selectMode: "multi",    --选择模式，非必填，可选值包括: multi(多选), single(单选), null(无)
+        columns:[],             --列定义，结构如下
+                                    -- {    name: "flag"    -- 数据字段
+                                            label: "标记",  -- 标题
+                                            width:80,       -- 宽度 非必填，默认100
+                                            widthFixed:true -- 固定宽度 非必填，默认false
+                                            type: String,   -- 类型，非必填, 默认String 
+                                                                    目前可选项String, Date, "enum", "router", "template", "eval", "ip"
+                                                                    每种类型的使用方法另外介绍
+                                            enum: ""        -- 枚举，非必填，type为 "enum" 时使用
+                                            options:[],     -- 选项，非必填，type为 "enum" 时使用
+                                            router:         -- 路由信息，当type为 "router"时使用
+                                                                    -- 格式如下： {name: "dictionaryDetail", params: "name"}  还有其他格式，回头补充
+                                        }, 
+          operation:            --操作列信息，格式如下
+                                    {
+                                        label: "操作"   -- 操作列标题 非必填
+                                        width: 100      -- 操作列宽度 非必填
+                                        actions: []     -- 操作 具体格式如下
+                                                            {
+                                                                label: "删除",      -- 显示名 
+                                                                icon: "",           -- 图标 当图标为空时，显示label
+                                                                act:                -- 操作，必须是个function, 参数 row, index
+                                                                validate:           -- 校验，非必填，必须是个function, 参数 row, index，返回true/false
+                                                                hide:true           -- 不可操作模式，非必填，默认false, 当validate false时，是否隐藏此动作
+                                                            }
+        }
+* page： 当页数据
+
+## events
+* load: 加载回调, 手动完成数据加载，需要修改 config.total 
+
+
+## demo
+可参考 dictionary/index.vue

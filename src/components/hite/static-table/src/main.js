@@ -90,7 +90,7 @@ export default {
       for (let action of this.config.operation.actions) {
         let v = true;
         if (action.validate != null && typeof (action.validate) === 'function') {
-          v = action.validate(row, index, action.name);
+          v = action.validate(row, index);
         }
         if (v == true) {
           res.push(action);
@@ -107,7 +107,7 @@ export default {
     linkClick(row, column) {
       let params = {};
       let queries = {};
-      
+
       if (column.router.params != null && column.router.params != "") {
         if (Array.isArray(column.router.params)) {
           for (let param of column.router.params) {
