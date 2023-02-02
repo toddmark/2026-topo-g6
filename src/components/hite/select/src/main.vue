@@ -108,11 +108,7 @@ export default {
           }
       }
       }else if(this.enum == "failed" && this.options.length ==0){
-        //console.log("3")
-        this.$message({
-              message: '建议不使用hiteselect组件:',
-              type: 'error'
-            });
+        console.log("建议不要这样使用hiteselect组件:")
       }
       //this.selValue = this.value;
       else{

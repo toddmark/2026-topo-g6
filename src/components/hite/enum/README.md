@@ -7,7 +7,8 @@
 
 ## props
 * value: 存放常数字典的options.value属性的值
-* enum: 存放常数字典的name属性的值
+* enum: 当使用常数字典时，存放常数字典的name属性的值
+* options: 当不使用常数字典时，向option属性里存放数组对象
 
 ## events
 

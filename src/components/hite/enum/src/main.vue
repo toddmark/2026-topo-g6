@@ -17,12 +17,16 @@ export default {
     value: {
       type: String | Number | Boolean,
       default: "",
-    }
+    },
+    options: {
+      type: Array,
+      default: () => [],
+    },
   },
 
   data() {
     return {
-      options: [],
+      finalOptions: [],
       selValue: this.value
     };
   },
@@ -38,12 +42,25 @@ export default {
   },
   methods: {
     listDict() {
-      const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-      this.options = dictionaryCache[this.enum].options
-      for(let i=0;i<this.options.length;i++){
-        if(this.selValue == this.options[i].value){
-          this.selValue = this.options[i].label
-        }      
+      if (this.enum != "failed" && this.options.length == 0) {
+        const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
+        this.finalOptions = dictionaryCache[this.enum].options
+        for (let i = 0; i < this.finalOptions.length; i++) {
+          if (this.selValue == this.finalOptions[i].value) 
+            this.selValue = this.finalOptions[i].label;
+        }
+      }else if(this.enum == "failed" && this.options.length !=0){
+        for (let val of this.options)
+            if (this.selValue == val.value) 
+              this.selValue = val.label;
+      }else if(this.enum == "failed" && this.options.length ==0){
+        console.log("建议不要这样使用hiteselect组件:")
+      }else{
+        //console.log("4")
+        this.$message({
+              message: 'hiteselect组件使用错误:',
+              type: 'error'
+            });
       }
     },
   },
