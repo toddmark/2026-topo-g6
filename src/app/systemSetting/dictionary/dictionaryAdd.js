@@ -93,7 +93,21 @@ export default {
               });
               return false;
             }
+            if (this.form.dataType == "boolean" && val.value !="true" && val.value !="false") {
+              this.$alert('数据类型为boolean时,选项值需要为boolean', '选项值需要为boolean', {
+                confirmButtonText: '确定',
+                callback: action => {
+                  this.$message({
+                    type: 'info',
+                    message: `action: ${action}`
+                  });
+                }
+              });
+              return false;
+            }
 
+            if(val.description == null)
+              val.description =''
           }
 
           let new_optionValue = Array.from(new Set(optionValue))

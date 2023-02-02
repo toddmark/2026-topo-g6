@@ -132,7 +132,7 @@
                         v-model="scope.row.description"
                         placeholder="请输入"
                       ></el-input>
-                      <el-input
+                      <!-- <el-input
                         v-if="scope.row.description != null"
                         v-model="scope.row.description"
                         placeholder="请输入"
@@ -141,7 +141,7 @@
                         v-else
                         :value="''"
                         placeholder="请输入"
-                      ></el-input>
+                      ></el-input> -->
                     </template>
                   </el-table-column>
                   <!-- <el-table-column
