@@ -7,7 +7,6 @@
     :multiple="multiple"
     :disabled="disabled"
     :clearable="clearable"
-    style="width: 100%"
 
   >
     <el-option
@@ -42,7 +41,7 @@ export default {
     },
     size: {
       type: String,
-      default: "small"
+      default: "mini"
     },
     enum: {
       type: String,
@@ -86,15 +85,15 @@ export default {
     listDict() {
       
       
-      
+      //读不到enum属性，暂时没加key属性
       if(this.enum == "failed" && this.option !=[]){
         this.options=[]
         for (let val of this.option.values()){        
           this.options.push({label:val,value:val})
         }
 
-        
-      }else if(this.enum != "failed"){
+      //读不到option属性
+      }else if(this.enum != "failed" && this.option ==[]){
         //最开始还未选择时hite-select可能有默认值
         //if(typeof(this.value) == )
         const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
@@ -104,8 +103,14 @@ export default {
             this.selValue = this.options[i].label
           }
       }
+      }else if(this.enum == "failed" && this.option ==[]){
+        this.$message({
+              message: '建议不使用hiteselect组件:',
+              type: 'error'
+            });
+      }
       //this.selValue = this.value;
-      }else{
+      else{
         this.$message({
               message: 'hiteselect组件使用错误:',
               type: 'error'
