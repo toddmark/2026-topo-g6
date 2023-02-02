@@ -16,15 +16,16 @@ export default {
         tableConfig: {
           selectMode: "multi",
           columns:[{ name: "name", label: "字典标识", width:200},
-            { name: "label", label: "字典名称", width:200}, 
+            { name: "label", label: "字典名称", width:200, type:"router", router: {name: "dictionaryDetail", params: "name"}}, 
             { name: "dataType", label: "数据类型", width:100, widthFixed: true}, 
             { name: "description", label: "描述", width:300}, 
             { name: "flag", label: "标记", type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}], width:80, widthFixed: true}, 
             { name: "updatedTime", label: "更新时间", type: Date, width:160, widthFixed: true}],
           operation:{
-            actions: [{name:"edit", label: "编辑", act:(row, index)=>{
-              debugger;
-            }}, {name:"delete", label: "删除", icon: "account-deltrans"}]
+            actions: [{name:"edit", label: "编辑", act: this.goEdit}
+            , {name:"delete", label: "删除", icon: "account-deltrans", validate:(row, index)=>{
+              return row.flag == "1";
+            }}]
           }
         },
         page: [],
@@ -82,20 +83,11 @@ export default {
         })
         this.$refreshPage()
       },
-      goDetail(name) {
-        this.$toPage({
-          name: 'dictionaryDetail',
-          params: {
-            name
-          }
-        })
-      },
-      //是本地的格式
-      dictionaryEdit(name) {
+      goEdit(row, rowIndex) {
+        debugger;
         this.$toPage({
           name: 'dictionaryEdit',
-          params: {
-            name
+          params: { name: row.name
           }
         })
       },

@@ -78,27 +78,26 @@ export default {
         return moment(v).format("YYYY-MM-DD HH:mm:ss");
       }
     },
-    onRowAction(info, act) {
+    onRowAction(row, index, act) {
       if(act != null && typeof (act) === 'function'){
-        act(info.row, info.rowIndex);
+        act(row, index);
       }else{
         this.$message.error("未定义操作");
       }
-      // this.$emit('action', row, index, name);
     },
     activeActions(row, index) {
       let res = [];
       for (let action of this.config.operation.actions) {
         let v = true;
         if (action.validate != null && typeof (action.validate) === 'function') {
-          v = action.validate(row, index);
+          v = action.validate(row, index, action.name);
         }
         if (v == true) {
           res.push(action);
         } else {
           if (action.hide) {
           } else {
-            action.enabled = false;
+            action.disabled = true;
             res.push(action);
           }
         }
@@ -108,6 +107,7 @@ export default {
     linkClick(row, column) {
       let params = {};
       let queries = {};
+      
       if (column.router.params != null && column.router.params != "") {
         if (Array.isArray(column.router.params)) {
           for (let param of column.router.params) {

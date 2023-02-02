@@ -16,7 +16,7 @@
           <span v-else-if="column.type === 'enum'">
             <hite-enum v-model="scope.row[column.name]" :enum="column.enum" :options="column.options"></hite-enum>
           </span>
-          <span v-else-if="column.type === 'link'">
+          <span v-else-if="column.type === 'router'">
             <a @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name) }}</a>
           </span>
           <span v-else-if="column.type === 'template'">
@@ -37,8 +37,8 @@
     <el-table-column fixed="right" v-if="config.operation.actions && config.operation.actions && config.operation.actions.length > 0" 
       :label="config.operation.label || '操作'" :width="config.operation.width || 80">
       <template slot-scope="scope">
-        <el-tooltip effect="dark" hide-after="2000" placement="top"
-          v-for="(action, index) in activeActions(scope.row, scope.rowIndex)" :key="index"
+        <el-tooltip effect="dark" :hide-after="2000" placement="top"
+          v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index"
           :content="action.label" :enterable="false" >
           <svg-icon
                     v-if="scope.row.flag == '0'"
@@ -47,7 +47,7 @@
                     class-name="account-deltrans"
                   />
             <el-button style="margin-left:1px" size="mini" type="text" 
-              :icon="action.icon" :disabled="action.enabled" @click="onRowAction(scope, action.act)">
+              :icon="action.icon" :disabled="action.disabled" @click="onRowAction(scope.row, scope.$index, action.act)">
               <span v-if="!action.icon">{{action.label}}</span>
               <svg-icon v-else :icon-class="action.icon" style="width: 16px; height: 16px" class-name="account-deltrans"/>
             </el-button>
