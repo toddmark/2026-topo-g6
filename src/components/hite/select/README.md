@@ -13,7 +13,7 @@
 * disabled
 * clearable
 * v-model
-* option: 当不使用常数字典时，向option属性里存放数组,数组包含所有可能的下拉框。例如          boolean_options: ["true", "false"]
+* options: 当不使用常数字典时，向option属性里存放数组,数组包含所有可能的下拉框。例如          boolean_options: ["true", "false"]
 
 * enum: 当使用常数字典时，enum属性里存放常数字典的name属性的值
 

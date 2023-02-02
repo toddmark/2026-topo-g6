@@ -10,7 +10,7 @@
 
   >
     <el-option
-      v-for="item in options"
+      v-for="item in finalOptions"
       :key="item.id"
       :label="item.label"
       :value="item.value"
@@ -47,7 +47,7 @@ export default {
       type: String,
       default: "failed"
     },
-    option: {
+    options: {
       type: Array,
       default: () => []
     },
@@ -59,7 +59,7 @@ export default {
 
   data() {
     return {
-      options: [],
+      finalOptions: [],
       selValue: this.value
     };
   },
@@ -86,24 +86,28 @@ export default {
       
       
       //读不到enum属性，暂时没加key属性
-      if(this.enum == "failed" && this.option.length !=0){
+      if(this.enum == "failed" && this.options.length !=0){
         //console.log("1")
-        this.options=[]
-        for (let val of this.option.values()){        
-          this.options.push({label:val,value:val})
+        this.finalOptions=[];
+        for (let val of this.options){
+          if(typeof val === "object"){
+            this.finalOptions.push({label:val.label,value:val.value});
+          }else{
+            this.finalOptions.push({label:val,value:val});
+          }
         }
 
       //读不到option属性
-      }else if(this.enum != "failed" && this.option.length ==0){
+      }else if(this.enum != "failed" && this.options.length ==0){
         //console.log("2")
         const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-        this.options = dictionaryCache[this.enum].options
-        for(let i=0;i<this.options.length;i++){
-          if(this.selValue == this.options[i].value){
-            this.selValue = this.options[i].label
+        this.finalOptions = dictionaryCache[this.enum].options
+        for(let i=0;i<this.finalOptions.length;i++){
+          if(this.selValue == this.finalOptions[i].value){
+            this.selValue = this.finalOptions[i].label
           }
       }
-      }else if(this.enum == "failed" && this.option.length ==0){
+      }else if(this.enum == "failed" && this.options.length ==0){
         //console.log("3")
         this.$message({
               message: '建议不使用hiteselect组件:',
