@@ -86,16 +86,16 @@ export default {
       
       
       //读不到enum属性，暂时没加key属性
-      if(this.enum == "failed" && this.option !=[]){
+      if(this.enum == "failed" && this.option.length !=0){
+        //console.log("1")
         this.options=[]
         for (let val of this.option.values()){        
           this.options.push({label:val,value:val})
         }
 
       //读不到option属性
-      }else if(this.enum != "failed" && this.option ==[]){
-        //最开始还未选择时hite-select可能有默认值
-        //if(typeof(this.value) == )
+      }else if(this.enum != "failed" && this.option.length ==0){
+        //console.log("2")
         const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
         this.options = dictionaryCache[this.enum].options
         for(let i=0;i<this.options.length;i++){
@@ -103,7 +103,8 @@ export default {
             this.selValue = this.options[i].label
           }
       }
-      }else if(this.enum == "failed" && this.option ==[]){
+      }else if(this.enum == "failed" && this.option.length ==0){
+        //console.log("3")
         this.$message({
               message: '建议不使用hiteselect组件:',
               type: 'error'
@@ -111,6 +112,7 @@ export default {
       }
       //this.selValue = this.value;
       else{
+        //console.log("4")
         this.$message({
               message: 'hiteselect组件使用错误:',
               type: 'error'
