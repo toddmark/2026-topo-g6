@@ -99,6 +99,13 @@
   background: #21242C;
   border: 1px solid #495778;
 }
+.el-input__suffix {
+  border: 1px solid #495778;
+  height: 28px;
+  right: 0;
+  border-radius: 0 4px 4px 0;
+  background-color: #2C303B;
+}
 .el-input.is-disabled .el-input__inner {
   color: #fff;
   background: #21242C;

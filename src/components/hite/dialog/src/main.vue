@@ -15,7 +15,11 @@
     :beforeClose="beforeClose"
     :center="center"
     :destroyOnClose="destroyOnClose"
-    :visible="visible"
+    :visible.sync="visible"
+    @close="close"
+    @closed="closed"
+    @open="open"
+    @opened="opened"
   >
     <template v-slot:title>
       <slot name="title"></slot>
@@ -87,5 +91,19 @@
       },
       
     },
+    methods: {
+      close() {
+        this.$emit('close');
+      },
+      closed() {
+        this.$emit('closed');
+      },
+      open() {
+        this.$emit('open');
+      },
+      opened() {
+        this.$emit('opened');
+      }
+    }
   };
 </script>

@@ -1,0 +1,121 @@
+import dataSetService from '@/api/report/reportSetting/dataSetService.js';
+
+export default {
+  name: 'dataSetDetail',
+
+  data() {
+    return {
+      id: null,
+      form: {
+        alias: "",
+        createdBy: "",
+        createdTime: "",
+        id: null,
+        name: "",
+        reportDataSourceId: null,
+        reportDataSourceName: "",
+        script: "",
+        description: "",
+        flag: "",
+        updatedBy: "",
+        updatedTime: ""
+      },
+      rules: {
+        alias: [
+          { required: true, message: '请输入数据集标识', trigger: 'blur' }
+        ],
+        name: [
+          { required: true, message: '请输入数据集名称', trigger: 'blur' }
+        ],
+        reportDataSourceId: [
+          { required: true, message: '请选择数据源', trigger: 'change' }
+        ],
+        script: [
+          { required: true, message: '请输入SQL', trigger: 'blur' }
+        ],
+      },
+      activeNames: ['1'],
+      dialogTestVisible: false,
+      testTableData: [],
+      testTableDataCols: [],
+    }
+  },
+  created() {
+    this.id = this.$route.params.id
+    this.getData()
+  },
+  //路由跳转的钩子函数！！！！！！！！！
+  activated(){
+  },
+
+  methods: {
+    getData() {
+      dataSetService.queryDataSetById(this.id).then(res => {
+        this.form = res.data? res.data: {}
+      })
+    },
+    goback() {
+      this.$router.go(-1)
+    },
+    dataSetAdd() {
+      this.$toPage({
+        name: 'dataSetAdd'
+      });
+    },
+    testDataSet() {
+      if(this.form.reportDataSourceId == null) {
+        this.$message({
+          message: '请选择数据源',
+          type: 'warning'
+        });
+        return
+      }
+      if(!this.form.script || !this.form.script.trim()) {
+        this.$message({
+          message: '请输入SQL',
+          type: 'warning'
+        });
+        return
+      }
+      dataSetService.testDataSet({
+        reportDataSourceId: this.form.reportDataSourceId,
+        script: this.form.script
+      }).then(res => {
+        this.testTableData = res.data.rows
+        this.testTableDataCols = res.data.columns
+        this.dialogTestVisible = true
+      })
+    },
+    closeTestDialog() {
+      this.dialogTestVisible = true
+      this.testTableData = []
+    },
+    save() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          dataSetService.editDataSet(this.form).then(res => {
+            if(res.status === 200) {
+              this.$message({
+                message: '保存成功',
+                type: 'success',
+                onClose: () => {
+                  // this.$router.go(-1)
+                  this.$toPage({name: 'dataSet'}, true)
+                }
+              });
+            }
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    headerrowClass({ rowIndex, columnIndex }) {
+      if (rowIndex === 0)
+        return { background: "#414654", height: "48px",borderColor:'black'};
+    },
+    getRowKeys(row){
+      return row["id"]
+    },
+  },
+};

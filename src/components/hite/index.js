@@ -20,6 +20,14 @@ import Select from './select/index.js';
 import StaticTable from './static-table/index.js';
 import MainTable from './main-table/index.js';
 
+import Tree from './tree/index.js';
+import Radio from './radio/index.js';
+import RadioButton from './radio-button/index.js';
+import RadioGroup from './radio-group/index.js';
+import Collapse from './collapse/index.js';
+import CollapseItem from './collapse-item/index.js';
+import Link from './link/index.js';
+
 
 const components = [
   Container,
@@ -42,7 +50,15 @@ const components = [
   Enum,
   Select,
   StaticTable,
+  Tree,
+  Radio,
+  RadioButton,
+  RadioGroup,
+  Collapse,
+  CollapseItem,
+  Link,
   MainTable
+  
 ]
 
 const install = function(Vue) {
@@ -77,5 +93,13 @@ export default {
   Enum,
   Select,
   StaticTable,
+  Tree,
+  Radio,
+  RadioButton,
+  RadioGroup,
+  Collapse,
+  CollapseItem,
+  Link,
   MainTable
+  
 }

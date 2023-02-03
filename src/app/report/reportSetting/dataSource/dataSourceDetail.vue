@@ -1,0 +1,147 @@
+<template>
+  <div class="container dataSourceDetail-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="goback">返回</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
+          <hite-collapse v-model="activeNames">
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
+                <el-row>
+                  <el-col :span="12">
+                    <hite-form-item label="数据源名称" prop="name">
+                      <hite-input v-model="form.name" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="标记">
+                      <el-select v-model="form.flag" disabled>
+                        <el-option label="系统" value="1"></el-option>
+                        <el-option label="自定义" value="2"></el-option>
+                      </el-select>
+                    </hite-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col :span="12">
+                    <hite-form-item label="数据源类型" prop="dataType">
+                      <el-select v-model="form.dsType" disabled>
+                        <el-option label="JDBC" value="JDBC"></el-option>
+                      </el-select>
+                    </hite-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col :span="12">
+                    <hite-form-item label="数据库" prop="dbType">
+                      <el-select v-model="form.dbType" disabled>
+                        <el-option label="Mysql" value="Mysql"></el-option>
+                      </el-select>
+                    </hite-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <hite-form-item label="URL" prop="url">
+                    <hite-input v-model="form.url" readonly="readonly"></hite-input>
+                  </hite-form-item>
+                </el-row>
+                <el-row>
+                  <el-col :span="12">
+                    <hite-form-item label="用户名" prop="username">
+                      <hite-input v-model="form.username" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="密码" prop="password">
+                      <hite-input v-model="form.password" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                    <hite-form-item label="描述" prop="description">
+                      <hite-input v-model="form.description" type="textarea" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                </el-row>
+              </main> 
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section> 
+</div>
+
+</template>
+
+<script src="./dataSourceDetail.js">
+
+</script>
+
+<style lang="scss" scoped>
+  .dataSourceDetail-container {
+    .btns-wrapper {
+      margin-bottom: 12px;
+    }
+  }
+  .dialog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .account-table {
+      margin-left: 24px;
+      margin-right: 24px;
+      flex: 1;
+      overflow: auto;
+  }
+  
+  .table_first {
+      color: #1890FF;
+  }
+  
+  //按钮部分
+  .button-before {
+      z-index: 999;
+      position: relative;
+      width: 56px;
+      height: 32px;
+      background: #147BF4;
+      border-radius: 4px 4px 4px 4px;
+      opacity: 1;
+      border: 1px solid #1890FF;
+  }
+  
+  
+  .button-before:focus {
+      z-index: 999;
+      position: relative;
+      width: 56px;
+      height: 32px;
+      background: #18AFFF;
+      border-radius: 4px 4px 4px 4px;
+      opacity: 1;
+  
+  }
+  
+  .button-before:hover {
+      z-index: 999;
+      position: relative;
+      width: 56px;
+      height: 32px;
+      background: #18AFFF;
+      border-radius: 4px 4px 4px 4px;
+      opacity: 1;
+  
+  }
+  
+  .fonts-add {
+      width: 24px;
+      height: 18px;
+      font-size: 12px;
+      font-family: PingFang SC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 18px;
+  }
+</style>

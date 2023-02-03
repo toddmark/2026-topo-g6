@@ -1,0 +1,111 @@
+<template>
+  <el-tree
+    :data="data"
+    :emptyText="emptyText"
+    :renderAfterExpand="renderAfterExpand"
+    :nodeKey="nodeKey"
+    :checkStrictly="checkStrictly"
+    :defaultExpandAll="defaultExpandAll"
+    :expandOnClickNode="expandOnClickNode"
+    :checkOnClickNode="checkOnClickNode"
+    :checkDescendants="checkDescendants"
+    :autoExpandParent="autoExpandParent"
+    :defaultCheckedKeys="defaultCheckedKeys"
+    :defaultExpandedKeys="defaultExpandedKeys"
+    :currentNodeKey="currentNodeKey"
+    :renderContent="renderContent"
+    :showCheckbox="showCheckbox"
+    :draggable="draggable"
+    :allowDrag="allowDrag"
+    :allowDrop="allowDrop"
+    :props="props"
+    :lazy="lazy"
+    :highlightCurrent="highlightCurrent"
+    :load="load"
+    :filterNodeMethod="filterNodeMethod"
+    :accordion="accordion"
+    :indent="indent"
+    :iconClass="iconClass"
+    ref="tree"
+    @node-click="nodeClick"
+  >
+  </el-tree>
+</template>
+
+<script>
+  export default {
+    name: 'HiteTree',
+    props: {
+      data: {
+        type: Array
+      },
+      emptyText: {
+        type: String
+      },
+      renderAfterExpand: {
+        type: Boolean,
+        default: true
+      },
+      nodeKey: String,
+      checkStrictly: Boolean,
+      defaultExpandAll: Boolean,
+      expandOnClickNode: {
+        type: Boolean,
+        default: true
+      },
+      checkOnClickNode: Boolean,
+      checkDescendants: {
+        type: Boolean,
+        default: false
+      },
+      autoExpandParent: {
+        type: Boolean,
+        default: true
+      },
+      defaultCheckedKeys: Array,
+      defaultExpandedKeys: Array,
+      currentNodeKey: [String, Number],
+      renderContent: Function,
+      showCheckbox: {
+        type: Boolean,
+        default: false
+      },
+      draggable: {
+        type: Boolean,
+        default: false
+      },
+      allowDrag: Function,
+      allowDrop: Function,
+      props: {
+        default() {
+          return {
+            children: 'children',
+            label: 'label',
+            disabled: 'disabled'
+          };
+        }
+      },
+      lazy: {
+        type: Boolean,
+        default: false
+      },
+      highlightCurrent: Boolean,
+      load: Function,
+      filterNodeMethod: Function,
+      accordion: Boolean,
+      indent: {
+        type: Number,
+        default: 18
+      },
+      iconClass: String
+    },
+    methods: {
+      filter(value) {
+        this.$refs.tree.filter(value);
+      },
+      nodeClick(...args) {
+        this.$emit('node-click', ...args);
+      }
+    }
+  };
+</script>
