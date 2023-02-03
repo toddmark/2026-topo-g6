@@ -16,7 +16,8 @@ export default {
           selectMode: 'multi',
           operation: { label: '操作', actions: [] },
           sort: {},
-          columns: []
+          columns: [],
+          stripe: false
         }
       },
     },

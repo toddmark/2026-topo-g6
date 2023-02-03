@@ -1,5 +1,5 @@
 <template>
-  <el-table ref="table" style="width: 100%" fit stripe lazy :data="value" :default-sort="config.sort"
+  <el-table ref="table" style="width: 100%" fit :stripe="config.stripe" lazy :data="value" :default-sort="config.sort"
     @sort-change="sortChange" 
     @current-change="handleCurrentChange" @selection-change="handleSelectionChange" 
     @row-click="rowClick" @row-dblclick="rowDBClick">
@@ -17,7 +17,7 @@
             <hite-enum v-model="scope.row[column.name]" :enum="column.enum" :options="column.options"></hite-enum>
           </span>
           <span v-else-if="column.type === 'router'">
-            <a @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name) }}</a>
+            <a @click="linkClick(scope.row, column)" style="color:#18AFFF">{{ getCellValue(scope.row, column.name) }}</a>
           </span>
           <span v-else-if="column.type === 'template'">
             <slot name="row" v-bind:row="scope.row" v-bind:column="column"

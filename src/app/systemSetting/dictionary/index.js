@@ -15,23 +15,27 @@ export default {
       return {
         tableConfig: {
           selectMode: "multi",
-          columns:[{ name: "name", label: "字典标识", width:200},
-            { name: "label", label: "字典名称", width:200, type:"router", router: {name: "dictionaryDetail", params: "name"}}, 
-            { name: "dataType", label: "数据类型", width:100, widthFixed: true}, 
-            { name: "description", label: "描述", width:300}, 
-            { name: "flag", label: "标记", type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}], width:80, widthFixed: true}, 
-            { name: "updatedTime", label: "更新时间", type: Date, width:160, widthFixed: true}],
+          columns:[{ name: "name", label: "字典标识", width:100},
+            { name: "label", label: "字典名称", width:100, type:"router", router: {name: "dictionaryDetail", params: "name"}}, 
+            { name: "dataType", label: "数据类型", width:100}, 
+            { name: "description", label: "描述", width:100 , sortable:false}, 
+            { name: "flag", label: "标记", type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}], width:100}, 
+            { name: "updatedTime", label: "更新时间", type: Date, width:100}],
           operation:{
-            actions: [{name:"edit", label: "编辑", act: this.goEdit}
-            , {name:"delete", label: "删除", icon: "account-deltrans", validate:(row, index)=>{
+            actions: [{name:"edit", label: "编辑", icon: "account-edit", act: this.goEdit}
+            , {name:"delete", label: "删除", icon: "account-del", act: this.delDictionary, validate:(row, index)=>{
               return row.flag == "1";
             }}]
-          }
+          },
+          sort:{prop:'updatedTime',order:'descending'},
+          stripe: false
+
         },
         page: [],
         form: {
           label: '',
           currentPage: 1,
+          //改成pageNum
           pageSize: 10
         },
         multipleSelection: []
@@ -40,6 +44,8 @@ export default {
     },
     methods: {
       loadPage(){
+        //console.log("page")
+        //console.log(this.tableConfig)
         dictionaryService.queryDictionaryList(this.tableConfig).then(res => {
           if(res.status == 200){
             this.page = res.data.list;
@@ -115,4 +121,5 @@ export default {
         this.multipleSelection = val.map(item => item.name);
       },
     },
+    //, widthFixed: true
   };

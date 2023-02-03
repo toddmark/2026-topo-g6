@@ -53,7 +53,7 @@
                       <hite-select
                         v-model="form.dataType"
                         :options="dataType_options"
-                        readonly="readonly"
+                        :disabled="true"
                       ></hite-select>
                     </el-form-item>
                   </el-col>

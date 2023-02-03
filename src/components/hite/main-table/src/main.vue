@@ -1,5 +1,6 @@
 <template>
-    <div>
+    <div class="main-wrapper">
+        <div style="padding-bottom: 12px;">
         <el-row ref="filter">
             <el-row>
                 <el-col :span="3">
@@ -37,7 +38,8 @@
                 </el-row>
             </template>
         </el-row>
-
+        </div>
+        <div class="main-content">
         <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange"
             @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick">
             <template v-slot:row="{ row, column, index }">
@@ -46,10 +48,12 @@
                 </div>
             </template>
         </hite-static-table>
-
+        </div>
+        <div class="pagination">
         <el-pagination ref="pagination" :page-sizes="[10, 20, 50, 100]" layout="total, sizes, prev, pager, next, jumper"
-            background :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
-            @size-change="onSizeChange" @current-change="onPageNumChange"></el-pagination>
+             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
+            @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom"></el-pagination>
+            </div>
     </div>
 </template>
 

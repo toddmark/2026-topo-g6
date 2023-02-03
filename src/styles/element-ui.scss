@@ -184,6 +184,9 @@
     &.current-row td, &:hover td {
       background-color: #5993e3;
     }
+    color: white;
+    font-size: 14px !important;
+    font-weight: 600 !important;
   }
 
   td {
@@ -197,11 +200,23 @@
   &::before {
     height: 0px;
   }
+  .el-table__fixed-right {
+    &::before {
+      height: 0px;
+    }
+    &::after {
+      width: 0px;
+    }
+  }
   &::after {
     width: 0px;
   }
   &.el-table--enable-row-hover .el-table__body tr:hover > td {
     background-color: #5993e3;
+  }
+
+  &.el-table--striped .el-table__body tr.el-table__row--striped td {
+    background-color: #575E6B;
   }
   // .el-table__body tr:nth-child(even).current-row > td {
   //   background-color: #323640;
@@ -245,12 +260,18 @@
       color: #FFFFFF;
       background: transparent;
   }
+  button:disabled {
+    color: #FFFFFF;
+    background-color: transparent;
+    cursor: not-allowed;
+  }
 }
-
-.el-pagination button:disabled {
-  color: #FFFFFF;
-  background-color: transparent;
-  cursor: not-allowed;
+.el-pagination .el-input__suffix {
+  right: 0;
+  -webkit-transform: scale(1);
+  //transform: scale(0.8);
+  background: transparent;
+  border: none;
 }
 //前往按钮
 .el-pagination__jump {
