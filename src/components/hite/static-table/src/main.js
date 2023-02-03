@@ -42,6 +42,7 @@ export default {
   },
   data() {
     return {
+      sort: { prop: '', order: '' },
     };
   },
   created() {
@@ -52,7 +53,11 @@ export default {
       if (this.config.columns == null) {
         this.config.columns = [];
       }
-      if(this.config.operation == null){
+      if (this.config.sort != null) {
+        this.sort.prop = this.config.sort.column;
+        this.sort.order = this.config.sort.order;
+      }
+      if (this.config.operation == null) {
         this.config.operation = {}
       }
     }
@@ -60,7 +65,16 @@ export default {
 
   methods: {
     sortChange(params) {
-      this.$emit('sortChange', this.config.order);
+      let sort = null;
+      if (params.order != null) {
+        sort = {name: params.prop}
+        if (params.order === "ascending") {
+          sort.order = "asc";
+        } else if (params.order === "descending") {
+          sort.order = "desc";
+        }
+      }
+      this.$emit('sortChange', sort);
     },
     handleCurrentChange(val) {
       this.$emit('current', val);
@@ -80,9 +94,9 @@ export default {
       }
     },
     onRowAction(row, index, act) {
-      if(act != null && typeof (act) === 'function'){
+      if (act != null && typeof (act) === 'function') {
         act(row, index);
-      }else{
+      } else {
         this.$message.error("未定义操作");
       }
     },
@@ -178,7 +192,7 @@ export default {
         let result = eval(text);
         if (result == null) {
           return "";
-        }else{
+        } else {
           return result;
         }
       } catch (ex) {
@@ -187,7 +201,7 @@ export default {
       }
       return "";
     },
-    handleSelectionChange(){
+    handleSelectionChange() {
 
     }
   },
@@ -205,7 +219,7 @@ export default {
   },
   watch: {
     value: {
-      handler(v){
+      handler(v) {
       }
     },
   }

@@ -10,7 +10,7 @@ const getDictionaryInfo = (name) => {
   })
 }
 //分页
-const queryDictionaryList = (parameters) => {
+const page = (parameters) => {
   return opsRequest({
     url: 'api/v1/system/enum/page',
     method: 'post',
@@ -45,7 +45,7 @@ const editDictionary = (params) => {
 
 const cacheDictionary = async () => {
   //console.log("执行一次常熟字典缓存,看dicObj是啥")
-  const res = await queryDictionaryList({pageNum: 1,pageSize: 10000})
+  const res = await page({pageNum: 1,pageSize: 10000})
   const dicObj = {}
   ////console.log(res.data.list)
   res.data.list.forEach(dic => {
@@ -71,7 +71,7 @@ const cacheDictionary = async () => {
 }
 
 export default {
-  queryDictionaryList,
+  page,
   deleteDictionarys,
   getDictionaryInfo,
   cacheDictionary,

@@ -29,7 +29,7 @@
                         </hite-select>
                     </el-col>
                     <el-col :span="10">
-                        <el-input></el-input>
+                        <el-input v-model="filter.params"></el-input>
                     </el-col>
                     <el-col :span="4"><i v-if="index == (search.filters.length-1)" class="el-icon-plus" @click="addFilter"></i></el-col>
                 </el-row>

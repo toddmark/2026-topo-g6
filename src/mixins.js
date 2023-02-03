@@ -211,6 +211,15 @@ Vue.mixin({
       }
     },
 
+    isNullOrBlank(string){
+      if(string != null){
+        if(string.trim().length > 0){
+          return false;
+        }
+      }
+      return true;
+    },
+
     /**
      * 时间戳转化成时长  用于持续时长
      * @param {*} time // 毫秒

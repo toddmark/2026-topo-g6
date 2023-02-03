@@ -28,6 +28,7 @@ export default {
         filters: [],
         columns: []
       },
+      sort: {}
     }
   },
   created() {
@@ -45,20 +46,24 @@ export default {
     if (this.config.pageSize == null) {
       this.config.pageSize = 10;
     }
-    this.$emit("load");
+    this.sort = this.config.sort;
+    this.loadPage();
   },
   mounted() {
   },
   methods: {
     onKeywordSearch() {
+      this.loadPage();
     },
     onFilterSearch() {
+      this.loadPage();
     },
     addFilter() {
       this.search.filters.push({ column: "", comparison: "", params: "" });
     },
-    onSortChange(val) {
-      this.$emit('sortChange');
+    onSortChange(sort) {
+      this.sort = sort;
+      this.loadPage();
     },
     onCurrent(val) {
       this.$emit('');
@@ -69,12 +74,42 @@ export default {
     onRowDBClick(val) {
       this.$emit('');
     },
-    onPageNumChange() {
-
+    onPageNumChange(pageNum) {
+      this.config.pageNum = pageNum;
+      this.loadPage();
     },
     onSizeChange(pageSize) {
+      this.config.pageSize = pageSize;
+      this.loadPage();
     },
-    reloadPage() {
+    loadPage() {
+      let config = {
+        pageNum: this.config.pageNum || 1,
+        pageSize: this.config.pageSize || 10,
+        filters: [],
+        condition: "and",
+        order: "",
+      }
+      if(this.search.columns != null && this.search.columns.length > 0){
+        if(this.search.mode == "keywords"){
+          if(!this.isNullOrBlank(this.search.keywords)){
+            for(let col of this.search.columns){
+              config.filters.push({column: col.value, comparison: "like", params: this.search.keywords});
+            }
+            config.condition = "or";
+          }
+        }else{
+          for(let ft of this.search.filters){
+            if(!this.isNullOrBlank(ft.column) && !this.isNullOrBlank(ft.comparison)){
+              config.filters.push(JSON.parse(JSON.stringify(ft)));
+            }
+          }
+        }
+      }
+      if(this.sort != null){
+        config.order = this.sort.column + " " + this.sort.order;
+      }
+      this.$emit("load", config);
     },
   },
   watch: {

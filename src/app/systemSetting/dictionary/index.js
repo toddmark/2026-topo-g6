@@ -27,26 +27,17 @@ export default {
               return row.flag == "1";
             }}]
           },
-          sort:{prop:'updatedTime',order:'descending'},
+          sort: { column: 'updatedTime',order: 'desc'},
           stripe: false
-
         },
         page: [],
-        form: {
-          label: '',
-          currentPage: 1,
-          //改成pageNum
-          pageSize: 10
-        },
         multipleSelection: []
       }
 
     },
     methods: {
-      loadPage(){
-        //console.log("page")
-        //console.log(this.tableConfig)
-        dictionaryService.queryDictionaryList(this.tableConfig).then(res => {
+      loadPage(config){
+        dictionaryService.page(config).then(res => {
           if(res.status == 200){
             this.page = res.data.list;
             this.tableConfig.total = res.data.total;
