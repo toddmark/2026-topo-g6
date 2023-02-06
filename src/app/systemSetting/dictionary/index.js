@@ -7,7 +7,6 @@ export default {
     computed: {
     },
     activated(){
-      this.loadPage();
     },
     created() {
     },
@@ -52,21 +51,33 @@ export default {
         });
       },
       batchDelDictionary() {
-        if(this.multipleSelection.length == 0) {
-          this.$message({
-            message: '请至少选择一条记录，再批量删除',
-            type: 'warning'
-          });
-          return
+        // if(this.multipleSelection.length == 0) {
+        //   this.$message({
+        //     message: '请至少选择一条记录，再批量删除',
+        //     type: 'warning'
+        //   });
+        //   return
+        // }
+        let selection = this.$refs.table.getSelection();
+        let names = "";
+        if(selection != null && selection.length > 0){
+          for(let o of selection){
+            if(names == ""){
+              names = o.name;
+            }else{
+              names = names + "," + o.name;
+            }
+          }
+        }else{
+          this.$message.error("请至少选择一条记录");
         }
-        dictionaryService.deleteDictionarys(this.multipleSelection.join()).then(res => {
+        dictionaryService.deleteDictionarys(names).then(res => {
           if(res.status === 200) {
             this.$message({
               message: '删除成功',
               type: 'success'
             });
-            this.tableConfig.total = res.data.total
-            this.loadPage()
+            this.$refs.table.reloadData();
           } else {
             this.$message({
               message: '删除失败:'+res.message,
@@ -92,8 +103,6 @@ export default {
           return
         }
         dictionaryService.deleteDictionarys(row.name).then(res => {
-          //console.log("2出来deleteDictionarys")
-          //console.log(res)
           if(res.status === 200) {
             this.$message({
               message: '删除成功',
@@ -112,5 +121,4 @@ export default {
         this.multipleSelection = val.map(item => item.name);
       },
     },
-    //, widthFixed: true
   };

@@ -1,6 +1,6 @@
 <template>
     <div class="container dictionary-container">
-  <hite-main-table v-model="tableConfig" :page="page" @load="loadPage" :multipleSelection="multipleSelection" >
+  <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage" :multipleSelection="multipleSelection" >
     <template #headers>     
         <hite-button type="primary" @click="goAdd">新增</hite-button>
         <hite-button type="primary" @click="batchDelDictionary">删除</hite-button>

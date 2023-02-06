@@ -42,6 +42,7 @@ export default {
   },
   data() {
     return {
+      selection: [],
       sort: { prop: '', order: '' },
     };
   },
@@ -84,6 +85,12 @@ export default {
     },
     rowDBClick(row, column, event) {
       this.$emit("rowDBClick", row, column, event);
+    },
+    onSelectionChange(val) {
+      this.selection = val;
+    },
+    getSelection(){
+      return this.selection;
     },
     showDate(v, column) {
       if (!v) return '';
@@ -201,9 +208,6 @@ export default {
       }
       return "";
     },
-    handleSelectionChange() {
-
-    }
   },
   computed: {
     ipFormate(v) {
@@ -220,6 +224,7 @@ export default {
   watch: {
     value: {
       handler(v) {
+        this.selection = [];
       }
     },
   }

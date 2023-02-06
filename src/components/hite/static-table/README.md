@@ -17,6 +17,10 @@
 * current
 * rowClick
 * rowDBClick
+* selectionChange
 * action
+
+## methods
+* getSelection 读取当前选中信息
 
 ## demo

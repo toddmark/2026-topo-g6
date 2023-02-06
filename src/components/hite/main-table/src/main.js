@@ -52,6 +52,9 @@ export default {
   mounted() {
   },
   methods: {
+    reloadData(){
+      this.loadPage();
+    },
     onKeywordSearch() {
       this.loadPage();
     },
@@ -81,6 +84,12 @@ export default {
     onSizeChange(pageSize) {
       this.config.pageSize = pageSize;
       this.loadPage();
+    },
+    getSelection(){
+      return this.$refs.table.getSelection();
+    },
+    onSelectionChange(selection){
+      this.$emit("selectionChange", selection);
     },
     loadPage() {
       let config = {
