@@ -30,7 +30,6 @@ export default {
           stripe: false
         },
         page: [],
-        multipleSelection: []
       }
 
     },
@@ -51,13 +50,6 @@ export default {
         });
       },
       batchDelDictionary() {
-        // if(this.multipleSelection.length == 0) {
-        //   this.$message({
-        //     message: '请至少选择一条记录，再批量删除',
-        //     type: 'warning'
-        //   });
-        //   return
-        // }
         let selection = this.$refs.table.getSelection();
         let names = "";
         if(selection != null && selection.length > 0){
@@ -116,9 +108,6 @@ export default {
           }
         })
         this.$refreshPage()
-      },
-      handleSelectionChange(val) {
-        this.multipleSelection = val.map(item => item.name);
       },
     },
   };
