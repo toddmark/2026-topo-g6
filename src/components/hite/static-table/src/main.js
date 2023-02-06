@@ -33,12 +33,6 @@ export default {
         return false;
       }
     },
-    selection: {
-      type: Array,
-      default() {
-        return [];
-      }
-    }
   },
   data() {
     return {
@@ -68,7 +62,7 @@ export default {
     sortChange(params) {
       let sort = null;
       if (params.order != null) {
-        sort = {name: params.prop}
+        sort = {column: params.prop}
         if (params.order === "ascending") {
           sort.order = "asc";
         } else if (params.order === "descending") {

@@ -1,7 +1,7 @@
 <template>
   <el-table ref="table" style="width: 100%" fit :stripe="config.stripe" lazy :data="value" :default-sort="config.sort"
     @sort-change="sortChange" 
-    @current-change="handleCurrentChange" @selection-change="handleSelectionChange" 
+    @current-change="handleCurrentChange" @selection-change="onSelectionChange" 
     @row-click="rowClick" @row-dblclick="rowDBClick">
     <template v-if="!readonly">
       <el-table-column type="selection" label width="50" align="center" v-if="config.selectMode == 'multi'" />

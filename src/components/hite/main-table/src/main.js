@@ -116,7 +116,7 @@ export default {
         }
       }
       if(this.sort != null){
-        config.order = this.sort.column + " " + this.sort.order;
+        config.sort = this.sort;
       }
       this.$emit("load", config);
     },
