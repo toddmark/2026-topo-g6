@@ -116,31 +116,31 @@
       "children": [{
         "name": "reportItems",
         "title": "报表记录",
-        "icon": "",
+        "icon": "menu-reportItems",
         "url": "report/reportItems/index.vue"
       },{
         "name": "reportSetting",
         "title": "报表设置",
-        "icon": "",
+        "icon": "menu-reportSetting",
         "children": [{
           "name": "reportRule",
           "title": "报表规则",
-          "icon": "",
+          "icon": "menu-reportRule",
           "url": "report/reportSetting/reportRule/index.vue"
         },{
           "name": "reportTemplate",
           "title": "报表模板",
-          "icon": "",
+          "icon": "menu-reportTemplate",
           "url": "report/reportSetting/reportTemplate/index.vue"
         },{
           "name": "dataSource",
           "title": "数据源",
-          "icon": "",
+          "icon": "menu-dataSource",
           "url": "report/reportSetting/dataSource/index.vue"
         },{
           "name": "dataSet",
           "title": "数据集",
-          "icon": "",
+          "icon": "menu-dataSet",
           "url": "report/reportSetting/dataSet/index.vue"
         }]
       }]
