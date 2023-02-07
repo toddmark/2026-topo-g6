@@ -1,6 +1,7 @@
 import Aside from './aside/index.js';
 import Badge from './badge/index.js';
 import Button from './button/index.js';
+import ButtonGroup from './button-group/index.js';
 import Container from './container/index.js';
 import Dialog from './dialog/index.js';
 import Footer from './footer/index.js';
@@ -27,6 +28,9 @@ import RadioGroup from './radio-group/index.js';
 import Collapse from './collapse/index.js';
 import CollapseItem from './collapse-item/index.js';
 import Link from './link/index.js';
+import RadioGroupEnum from './radio-group-enum/index.js';
+import Checkbox from './checkbox/index.js';
+import CheckboxGroup from './checkbox-group/index.js';
 
 
 const components = [
@@ -35,6 +39,7 @@ const components = [
   Aside,
   Badge,
   Button,
+  ButtonGroup,
   Dialog,
   Form,
   FormItem,
@@ -57,8 +62,10 @@ const components = [
   Collapse,
   CollapseItem,
   Link,
-  MainTable
-  
+  MainTable,
+  RadioGroupEnum,
+  Checkbox,
+  CheckboxGroup,
 ]
 
 const install = function(Vue) {
@@ -78,6 +85,7 @@ export default {
   Aside,
   Badge,
   Button,
+  ButtonGroup,
   Dialog,
   Form,
   FormItem,
@@ -100,6 +108,8 @@ export default {
   Collapse,
   CollapseItem,
   Link,
-  MainTable
-  
+  MainTable,
+  RadioGroupEnum,
+  Checkbox,
+  CheckboxGroup,
 }

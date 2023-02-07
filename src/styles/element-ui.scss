@@ -106,6 +106,13 @@
   border-radius: 0 4px 4px 0;
   background-color: #2C303B;
 }
+.el-input-group__append {
+  background: transparent;
+  border: 1px solid #495778;
+  border-left: 0 none;
+  padding-left: 9px;
+  padding-right: 9px;
+}
 .el-input.is-disabled .el-input__inner {
   color: #fff;
   background: #21242C;
@@ -261,9 +268,9 @@
       background: transparent;
   }
   button:disabled {
-    color: #FFFFFF;
-    background-color: transparent;
-    cursor: not-allowed;
+  color: #FFFFFF;
+  background-color: transparent;
+  cursor: not-allowed;
   }
 }
 .el-pagination .el-input__suffix {
