@@ -25,21 +25,18 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="模板来源" prop="source">
-                      <hite-input v-model="form.source"></hite-input>
+                      <hite-select v-model="form.source" enum="report_temp_source"></hite-select>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="标记">
-                      <el-select v-model="form.flag" disabled>
-                        <el-option label="系统" value="1"></el-option>
-                        <el-option label="自定义" value="2"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
-                  <hite-form-item label="模板内容" prop="data">
-                    <editor v-model="form.data" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" width="500" height="100"></editor>
+                  <hite-form-item label="模板内容" prop="file">
+                    <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="150"></editor>
                   </hite-form-item>
                 </el-row>
                 <el-row>

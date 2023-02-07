@@ -7,14 +7,10 @@ export default {
   },
   computed: {
   },
-  created() {
-    this.init();
-  },
   data(){
     return {
       tableData: [],
       form: {
-        name: '',
         pageNum: 1,
         pageSize: 10
       },
@@ -30,17 +26,19 @@ export default {
     }
 
   },
+  created() {
+    this.init();
+  },
+  activated() {
+    this.getDataSourceList()
+  },
   methods: {
     init() {
       this.getDataSourceList()
     },
-    keywordsSearch() {
-      this.form.pageNum = 1
-      this.getDataSourceList()
-    },
     getDataSourceList() {
       dataSourceService.queryDataSourceList(this.form).then(res => {
-        this.tableData = res.data.data
+        this.tableData = res.data.rows
         this.totalCount = res.data.total
       })
     },

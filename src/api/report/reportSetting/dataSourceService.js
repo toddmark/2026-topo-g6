@@ -4,7 +4,7 @@ const queryDataSourceList = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSource/list',
     method: 'post',
-    params
+    data: params
   })
 }
 const queryDataSourceById = (id) => {
@@ -18,9 +18,7 @@ const delDataSource = (idList) => {
   return opsRequest({
     url: 'api/v1/report/dataSource',
     method: 'delete',
-    params: {
-      idList
-    }
+    data: idList
   })
 }
 
@@ -28,7 +26,7 @@ const editDataSource = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSource',
     method: 'put',
-    params
+    data: params
   })
 }
 
@@ -36,7 +34,7 @@ const addDataSource = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSource',
     method: 'post',
-    params
+    data: params
   })
 }
 

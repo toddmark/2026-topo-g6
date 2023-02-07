@@ -2,18 +2,6 @@
   <div class="container dataSet-container">
     <div class="main-wrapper">
       <div class="btns-wrapper">
-        <div class="search-wrapper">
-          <hite-input
-            placeholder="关键词搜索"
-            v-model="form.name"
-            style="height: 28px;"
-            clearable
-          >
-          </hite-input>
-          <span class="el-icon" @click="keywordsSearch">
-            <i class="el-icon-search"></i>
-          </span>
-        </div>
         <hite-button type="primary" @click="addDataSet">新增</hite-button>
         <hite-button type="primary" @click="batchDelDataSet">删除</hite-button>
       </div>
@@ -79,8 +67,8 @@
             min-width="50"
             label-class-name="label-column"
           >
-            <template v-slot="scope">
-              {{ scope.row.flag == '1'? '系统': '自定义' }}
+            <template slot-scope="scope">
+              <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
             </template>
           </el-table-column>
           <el-table-column

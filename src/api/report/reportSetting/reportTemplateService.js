@@ -4,7 +4,7 @@ const queryReportTemplateList = (params) => {
   return opsRequest({
     url: 'api/v1/report/template/list',
     method: 'post',
-    params
+    data: params
   })
 }
 const queryReportTemplateById = (id) => {
@@ -18,9 +18,7 @@ const delReportTemplate = (idList) => {
   return opsRequest({
     url: 'api/v1/report/template',
     method: 'delete',
-    params: {
-      idList
-    }
+    data: idList
   })
 }
 
@@ -28,7 +26,7 @@ const editReportTemplate = (params) => {
   return opsRequest({
     url: 'api/v1/report/template',
     method: 'put',
-    params
+    data: params
   })
 }
 
@@ -36,7 +34,7 @@ const addReportTemplate = (params) => {
   return opsRequest({
     url: 'api/v1/report/template',
     method: 'post',
-    params
+    data: params
   })
 }
 

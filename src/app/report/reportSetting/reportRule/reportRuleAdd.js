@@ -8,14 +8,22 @@ export default {
     vcrontab
   },
   data() {
+    let checkReportType = (rule, value, callback) => {
+      if (value === '') {
+        callback(new Error('请至少选择一项输出类型'));
+      } else {
+        callback();
+      }
+    }
     return {
       id: null,
       form: {
+        category: "",
         createdBy: "",
         createdTime: "",
         cron: "",
         cycleType: "day",
-        flag: "2",
+        flag: "1",
         enable: "1",
         id: 0,
         lastTime: "",
@@ -26,7 +34,6 @@ export default {
         reportTemplateId: null,
         reportType: "",
         status: "",
-        exportType: [],
         description: "",
         updatedBy: "",
         updatedTime: ""
@@ -35,14 +42,14 @@ export default {
         name: [
           { required: true, message: '请输入规则名称', trigger: 'blur' }
         ],
-        reportType: [
+        category: [
           { required: true, message: '请选择报表类型', trigger: 'change' }
         ],
         reportTemplateId: [
           { required: true, message: '请选择报表模板', trigger: 'change' }
         ],
-        exportType: [
-          { type: 'array', required: true, message: '请至少选择一项输出类型', trigger: 'change' }
+        reportType: [
+          { validator: checkReportType, trigger: 'change' }
         ]
       },
       cronPopover: false,
@@ -78,10 +85,10 @@ export default {
     },
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
       get() {
-        return this.form.exportType
+        return !this.form.reportType? []: this.form.reportType.split(',')
       },
       set(v) {
-        this.form.exportType = v
+        this.form.reportType = v.join(',')
       }
     }
   },
@@ -91,7 +98,7 @@ export default {
     },
     getReportTemplateList() {
       reportTemplateService.queryReportTemplateList({pageNum: this.reportTemplateCurrentPage, pageSize: this.reportTemplatePageSize}).then(res => {
-        this.reportTemplateTableData = res.data.data
+        this.reportTemplateTableData = res.data.rows
         this.reportTemplateTotalCount = res.data.total
         for(let v of this.reportTemplateTableData.values()) {
           if(v.id == this.form.reportTemplateId) {

@@ -18,28 +18,21 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="标记">
-                      <el-select v-model="form.flag" disabled>
-                        <el-option label="系统" value="1"></el-option>
-                        <el-option label="自定义" value="2"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="数据源类型" prop="dataType">
-                      <el-select v-model="form.dsType">
-                        <el-option label="JDBC" value="JDBC"></el-option>
-                      </el-select>
+                    <hite-form-item label="数据源类型" prop="dsType">
+                      <hite-select v-model="form.dsType" enum="report_ds_type"></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="数据库" prop="dbType">
-                      <el-select v-model="form.dbType">
-                        <el-option label="Mysql" value="Mysql"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.dbType" enum="report_db_type"></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -56,7 +49,15 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="密码" prop="password">
-                      <hite-input v-model="form.password"></hite-input>
+                      <hite-input v-model="form.password" :type="showPwd? 'text': 'password'">
+                        <svg-icon
+                          :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                          slot="append"
+                          style="width: 16px; height: 16px"
+                          :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                          @click="showPwd = !showPwd"
+                        />
+                      </hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>

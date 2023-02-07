@@ -1,20 +1,24 @@
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
+import VueGridLayout from 'vue-grid-layout';
+import BarChart from './chartItems/barChart.vue'
+import LineChart from './chartItems/lineChart.vue'
+import PieChart from './chartItems/pieChart.vue'
 
 export default {
   name: 'reportTemplate',
   components: {
-    
+    GridLayout: VueGridLayout.GridLayout,
+    GridItem: VueGridLayout.GridItem,
+    BarChart,
+    LineChart,
+    PieChart,
   },
   computed: {
-  },
-  created() {
-    this.init();
   },
   data(){
     return {
       tableData: [],
       form: {
-        name: '',
         pageNum: 1,
         pageSize: 10
       },
@@ -26,21 +30,33 @@ export default {
       pageSizes: [10, 20, 30, 40],
       // 默认每页显示的条数（可修改）
       pageSize: 10,
-      multipleSelection: []
+      multipleSelection: [],
+      dialogPreviewVisible: false,
+      colNum: 30,
+      rowHeight: 30,
+      colWidth: 0,
+      scaleRatio: 1,
+      layout: [],
+      maxEx: 0,
+      maxEy: 0,
+      minEy: 0,
+      elements: []
     }
 
+  },
+  created() {
+    this.init();
+  },
+  activated() {
+    this.getReportTemplateList()
   },
   methods: {
     init() {
       this.getReportTemplateList()
     },
-    keywordsSearch() {
-      this.form.pageNum = 1
-      this.getReportTemplateList()
-    },
     getReportTemplateList() {
       reportTemplateService.queryReportTemplateList(this.form).then(res => {
-        this.tableData = res.data.data
+        this.tableData = res.data.rows
         this.totalCount = res.data.total
       })
     },
@@ -56,8 +72,66 @@ export default {
 
     },
     reportTemplatePreview(id) {
+      this.layout = []
       reportTemplateService.previewReportTemplate(id).then(res => {
-        console.log('previewReportTemplate res:', res);
+        this.dialogPreviewVisible = true
+        this.$nextTick(() => {
+          let minEx = 0
+          let retJson = JSON.parse(res.data)
+          this.elements = retJson.elements
+          this.elements.forEach((item, index) => {
+            if(index === 0) {
+              this.minEy = item.y + item.height
+              minEx = item.x + item.width
+            }
+            if(this.maxEy < (item.y + item.height)) {
+              this.maxEy = item.y + item.height
+            }
+            if(this.minEy > (item.y + item.height)) {
+              this.minEy = item.y + item.height
+            }
+            if(this.maxEx < (item.x + item.width)) {
+              this.maxEx = item.x + item.width
+            }
+            if(minEx > (item.x + item.width)) {
+              minEx = item.x + item.width
+            }
+            if(item.type == 'table') {
+              const propLabel = []
+              const reg=/\$F{(\w+)}/
+              item.columnList.forEach(col => {
+                const rets=reg.exec(col.expression)
+                const prop = rets[1]
+                propLabel.push({
+                  prop: prop,
+                  label: col.text
+                })
+              })
+              item.propLabel = propLabel
+            }
+          })
+          const originalColWidth = this.maxEx / this.colNum
+          const originalRowHeight = Math.floor(this.minEy / 10)
+          this.elements.forEach((item, index) => {
+            let x = Math.floor(item.x / originalColWidth)
+            let y = Math.floor(item.y / originalRowHeight)
+            let w = Math.floor(item.width / originalColWidth) <=0 ? 1: Math.floor(item.width / originalColWidth)
+            let h = Math.floor(item.height / originalRowHeight) <=0 ? 1: Math.floor(item.height / originalRowHeight)
+            this.layout.push({
+              x,
+              y,
+              w,
+              h,
+              i: index
+            })
+          })
+          const containerWidth = document.querySelector('.echarts-container').offsetWidth
+          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
+          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+          this.colWidth = containerWidth / this.colNum
+          this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
+        })
       })
     },
     reportTemplateEdit(id) {

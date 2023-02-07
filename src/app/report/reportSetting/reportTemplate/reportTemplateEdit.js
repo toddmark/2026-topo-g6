@@ -36,7 +36,7 @@ export default {
         name: [
           { required: true, message: '请输入模板名称', trigger: 'blur' }
         ],
-        data: [
+        file: [
           { required: true, message: '请输入模板内容', trigger: 'blur' }
         ],
       },
@@ -110,7 +110,8 @@ export default {
         this.dialogPreviewVisible = true
         this.$nextTick(() => {
           let minEx = 0
-          this.elements = res.data.elements
+          let retJson = JSON.parse(res.data)
+          this.elements = retJson.elements
           this.elements.forEach((item, index) => {
             if(index === 0) {
               this.minEy = item.y + item.height
@@ -130,9 +131,12 @@ export default {
             }
             if(item.type == 'table') {
               const propLabel = []
+              const reg=/\$F{(\w+)}/
               item.columnList.forEach(col => {
+                const rets=reg.exec(col.expression)
+                const prop = rets[1]
                 propLabel.push({
-                  prop: col.expression,
+                  prop: prop,
                   label: col.text
                 })
               })

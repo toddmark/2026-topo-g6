@@ -2,18 +2,6 @@
   <div class="container reportRule-container">
     <div class="main-wrapper">
       <div class="btns-wrapper">
-        <div class="search-wrapper">
-          <hite-input
-            placeholder="关键词搜索"
-            v-model="form.name"
-            style="height: 28px;"
-            clearable
-          >
-          </hite-input>
-          <span class="el-icon" @click="keywordsSearch">
-            <i class="el-icon-search"></i>
-          </span>
-        </div>
         <hite-button type="primary" @click="addReportRule">新增</hite-button>
         <hite-button type="primary" @click="batchDelReportRule">删除</hite-button>
       </div>
@@ -55,18 +43,18 @@
             label-class-name="label-column"
           >
             <template v-slot="scope">
-              {{ scope.row.enable == '1'? '启用': '停用' }}
+              <hite-enum :value="scope.row.enable" :enum="'report_rule_status'" ></hite-enum>
             </template>
           </el-table-column>
           <el-table-column
-            prop="reportType"
-            label="报表类型"
-            width="262"
-            min-width="70"
-            label-class-name="label-column"
+          prop="category"
+          label="报表类型"
+          width="262"
+          min-width="70"
+          label-class-name="label-column"
           >
             <template v-slot="scope">
-              {{ scope.row.reportType == '1'? '财务报表': '人力报表' }}
+              <hite-enum :value="scope.row.category" :enum="'report_category'" ></hite-enum>
             </template>
           </el-table-column>
           <el-table-column
@@ -76,7 +64,7 @@
             label-class-name="label-column"
           >
             <template v-slot="scope">
-              {{ scope.row.mode == '1'? '人工': '定时' }}
+              <hite-enum :value="scope.row.mode" enum="report_exec_mode" ></hite-enum>
             </template>
           </el-table-column>
           <el-table-column
@@ -102,7 +90,7 @@
             label-class-name="label-column"
           >
             <template v-slot="scope">
-              {{ scope.row.status == '1'? '进行中': '完成' }}
+              <hite-enum :value="scope.row.status" enum="report_exec_status" ></hite-enum>
             </template>
           </el-table-column>
           <el-table-column
@@ -120,6 +108,18 @@
             label-class-name="label-column"
           >
             <template slot-scope="scope">
+              <hite-tooltip content="报表生成" placement="top">
+                <hite-button 
+                  @click="execReportRule(scope.row.id)"
+                  type="text"
+                  >
+                  <svg-icon
+                    icon-class="account-edit"
+                    style="width: 16px; height: 16px"
+                    class-name="account-edit"
+                  />
+                </hite-button>
+              </hite-tooltip>
               <hite-tooltip :content="scope.row.enable == 1? '停用': '启用'" placement="top">
                 <hite-button
                   @click="enDisableReportRule(scope.row)"
@@ -127,15 +127,15 @@
                 >
                   <svg-icon
                     v-if="scope.row.enable == '1'"
-                    icon-class="account-deltrans"
+                    icon-class="stop"
                     style="width: 16px; height: 16px"
-                    class-name="account-deltrans"
+                    class-name="stop"
                   />
                   <svg-icon
                     v-else
-                    icon-class="account-del"
+                    icon-class="start"
                     style="width: 16px; height: 16px"
-                    class-name="account-del"
+                    class-name="start"
                   />
                 </hite-button>
               </hite-tooltip>

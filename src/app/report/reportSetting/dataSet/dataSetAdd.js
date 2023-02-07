@@ -1,4 +1,5 @@
 import dataSetService from '@/api/report/reportSetting/dataSetService.js';
+import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
 
 export default {
   name: 'dataSetAdd',
@@ -12,10 +13,9 @@ export default {
         createdTime: "",
         name: "",
         reportDataSourceId: null,
-        reportDataSourceName: "",
         script: "",
         description: "",
-        flag: "2",
+        flag: "1",
         updatedBy: "",
         updatedTime: ""
       },
@@ -34,18 +34,43 @@ export default {
         ],
       },
       activeNames: ['1'],
+      dialogReportDataSourceVisible: false,
       dialogTestVisible: false,
       testTableData: [],
       testTableDataCols: [],
+      reportDataSourceName: '',
+      reportDataSourceTableData: [],
+      reportDataSourceTotalCount: 0,
+      // 默认显示第几页
+      reportDataSourceCurrentPage: 1,
+      // 个数选择器（可修改）
+      reportDataSourcePageSizes: [10, 20, 30, 40],
+      // 默认每页显示的条数（可修改）
+      reportDataSourcePageSize: 10,
+      selectedDataSource: null
     }
   },
   created() {
+    this.getDataSourceList()
   },
   //路由跳转的钩子函数！！！！！！！！！
   activated(){
   },
 
   methods: {
+    getDataSourceList() {
+      dataSourceService.queryDataSourceList({pageNum: this.reportDataSourceCurrentPage, pageSize: this.reportDataSourcePageSize}).then(res => {
+        this.reportDataSourceTableData = res.data.rows
+        this.reportDataSourceTotalCount = res.data.total
+        for(let v of this.reportDataSourceTableData.values()) {
+          if(v.id == this.form.reportDataSourceId) {
+            this.selectedDataSource = v
+            this.reportDataSourceName = this.selectedDataSource.name
+            break
+          }
+        }
+      })
+    },
     goback() {
       this.$router.go(-1)
     },
@@ -103,6 +128,43 @@ export default {
     },
     getRowKeys(row){
       return row["id"]
+    },
+    openReportDataSourceDialog() {
+      this.dialogReportDataSourceVisible = true
+      this.$nextTick(() => {
+        this.$refs.reportDataSourceTable.setCurrentRow(this.selectedDataSource);
+      })
+    },
+     // 分页
+    // 每页显示的条数
+    handleSizeChange(val) {
+      // 改变每页显示的条数
+      this.reportDataSourcePageSize = val;
+      // 注意：在改变每页显示的条数时，要将页码显示到第一页
+      this.reportDataSourceCurrentPage = 1;
+      this.getDataSourceList()
+    },
+    // 显示第几页
+    handleCurrentChange(val) {
+      // 改变默认的页数
+      this.reportDataSourceCurrentPage = val;
+      this.getDataSourceList()
+    },
+    rowClick(row,column) {
+      this.selectedDataSource = row
+    },
+    confirmAccount() {
+      if (this.selectedDataSource == null) {
+        this.$message({
+          message: '请选择数据源',
+          type: 'warning'
+        });
+        return
+      }
+      this.form.reportDataSourceId = this.selectedDataSource.id
+      this.reportDataSourceName = this.selectedDataSource.name
+      this.dialogReportDataSourceVisible = false
+      this.$refs.reportDataSourceTable.setCurrentRow()
     },
   },
 };

@@ -2,21 +2,9 @@
   <div class="container reportTemplate-container">
     <div class="main-wrapper">
       <div class="btns-wrapper">
-        <div class="search-wrapper">
-          <hite-input
-            placeholder="关键词搜索"
-            v-model="form.name"
-            style="height: 28px;"
-            clearable
-          >
-          </hite-input>
-          <span class="el-icon" @click="keywordsSearch">
-            <i class="el-icon-search"></i>
-          </span>
-        </div>
         <hite-button type="primary" @click="addReportTemplate">新增</hite-button>
         <hite-button type="primary" @click="batchDelReportTemplate">删除</hite-button>
-        <hite-button type="primary" @click="importReportTemplate">导入</hite-button>
+        <!-- <hite-button type="primary" @click="importReportTemplate">导入</hite-button> -->
       </div>
       <div class="main-content">
         <el-table
@@ -64,6 +52,9 @@
             min-width="50"
             label-class-name="label-column"
           >
+            <template slot-scope="scope">
+              <hite-enum :value="scope.row.source" enum="report_temp_source" ></hite-enum>
+            </template>
           </el-table-column>
           <el-table-column
             prop="description"
@@ -80,8 +71,8 @@
             min-width="50"
             label-class-name="label-column"
           >
-            <template v-slot="scope">
-              {{ scope.row.dicType == '1'? '系统': '自定义' }}
+            <template slot-scope="scope">
+              <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
             </template>
           </el-table-column>
           <el-table-column
@@ -102,13 +93,13 @@
               <hite-tooltip content="预览" placement="top">
                 <a @click="reportTemplatePreview(scope.row.id)">
                   <svg-icon
-                    icon-class="eye-open"
+                    icon-class="preview"
                     style="width: 16px; height: 16px"
-                    class-name="eye-open"
+                    class-name="preview"
                   />
                 </a>
               </hite-tooltip>
-              <hite-tooltip content="导出" placement="top">
+              <!-- <hite-tooltip content="导出" placement="top">
                 <a @click="exportReportTemplate(scope.row.id)">
                   <svg-icon
                     icon-class="account-edit"
@@ -116,7 +107,7 @@
                     class-name="account-edit"
                   />
                 </a>
-              </hite-tooltip>
+              </hite-tooltip> -->
               <hite-tooltip content="编辑" placement="top">
                 <a @click="reportTemplateEdit(scope.row.id)">
                   <svg-icon
@@ -163,6 +154,58 @@
         </el-pagination>
       </div>
     </div>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" append-to-body>
+      <div class="dialog-wrapper">
+        <div class="echarts-container">
+          <grid-layout
+            :layout.sync="layout"
+            :col-num="colNum"
+            :row-height="rowHeight"
+            :vertical-compact="false"
+            :use-css-transforms="true"
+            :is-draggable="false"
+            :is-resizable="false"
+            :margin="[0, 0]"
+            >
+            <grid-item v-for="(item, index) in layout"
+              :x="item.x"
+              :y="item.y"
+              :w="item.w"
+              :h="item.h"
+              :i="item.i"
+              :key="item.i">
+              <span v-if="elements[index].type=='text'">{{ elements[index].data? elements[index].data: " " }}</span>
+              <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
+              <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
+              <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
+              <div v-if="elements[index].type=='table'" class="table-wrapper">
+                <el-table
+                  :data="[]"
+                  :header-cell-style="headerrowClass"
+                  ref="accountTable"
+                  style="height: 100%"
+                  border
+                >
+                  <el-table-column
+                    v-for="(item, index) in elements[index].propLabel"
+                    :key="index"
+                    :prop="item.prop"
+                    :label="item.label"
+                    label-class-name="label-column"
+                  >
+                  </el-table-column>
+                </el-table>
+              </div>
+            </grid-item>
+          </grid-layout>
+        </div>
+        <div class="handle-box">
+          <hite-button class="button-before" @click="dialogPreviewVisible=false">
+            <span class="fonts-add"> 关闭 </span>
+          </hite-button>
+        </div>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -257,5 +300,66 @@
         font-weight: 400; 
     }
     
+  }
+</style>
+<style lang="scss" scoped>
+.dialog-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  .echarts-container {
+    background: #fff;
+    width: 100%;
+    border: 1px solid #1890ff;
+    position: relative;
+  }
+  .table-wrapper {
+    height: 100%;
+    overflow: auto;
+  }
+}
+//按钮部分
+.button-before {
+      z-index: 999;
+      position: relative;
+      width: 56px;
+      height: 32px;
+      background: #147BF4;
+      border-radius: 4px 4px 4px 4px;
+      opacity: 1;
+      border: 1px solid #1890FF;
+  }
+  
+  
+  .button-before:focus {
+      z-index: 999;
+      position: relative;
+      width: 56px;
+      height: 32px;
+      background: #18AFFF;
+      border-radius: 4px 4px 4px 4px;
+      opacity: 1;
+  
+  }
+  
+  .button-before:hover {
+      z-index: 999;
+      position: relative;
+      width: 56px;
+      height: 32px;
+      background: #18AFFF;
+      border-radius: 4px 4px 4px 4px;
+      opacity: 1;
+  
+  }
+  
+  .fonts-add {
+      width: 24px;
+      height: 18px;
+      font-size: 12px;
+      font-family: PingFang SC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 18px;
   }
 </style>

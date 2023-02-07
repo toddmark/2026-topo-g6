@@ -6,21 +6,6 @@ export default {
   components: {
     Editor
   },
-  //限制输入的手机号位数，使用自定义指令方法来实现
-  directives: {
-    //自定义指令的名字
-    numberOnly: {
-      bind: function (e) {
-        e.handler = function () {
-          e.value = e.value.replace(/\D+/, '')
-        }
-        e.addEventListener('input', e.handler)
-      },
-      unbind: function (e) {
-        e.removeEventListener('input', e.handler)
-      }
-    }
-  },
 
   data() {
     return {
@@ -28,10 +13,10 @@ export default {
       form: {
         createdBy: "",
         createdTime: "",
-        data: "",
+        file: "",
         description: "",
         file: "",
-        flag: "2",
+        flag: "1",
         name: "",
         source: "",
         updatedBy: "",
@@ -42,7 +27,7 @@ export default {
         name: [
           { required: true, message: '请输入模板名称', trigger: 'blur' }
         ],
-        data: [
+        file: [
           { required: true, message: '请输入模板内容', trigger: 'blur' }
         ],
       },
@@ -66,7 +51,7 @@ export default {
   methods: {
     editorInit: function () {
       require('brace/ext/language_tools') //language extension prerequsite...               
-      require('brace/mode/xml')           
+      require('brace/mode/xml')         
       require('brace/theme/chrome')
       require('brace/snippets/xml') //snippet
     },

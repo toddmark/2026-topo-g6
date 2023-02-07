@@ -30,10 +30,14 @@ export default {
       maxEy: 0,
       minEy: 0,
       elements: [],
+      dataList: {},
       dataUrl: '',
+      reportType: []
     }
   },
   created() {
+  },
+  mounted() {
     this.id = this.$route.params.id
     this.init()
   },
@@ -54,11 +58,78 @@ export default {
       })
     },
     getData() {
+      reportItemsService.queryReportItemsById(this.id).then(res => {
+        this.reportType = !res.data.reportType? []: res.data.reportType.split(',')
+      })
       this.layout = []
       return reportItemsService.previewRecord(this.id).then(res => {
         let minEx = 0
-        this.elements = res.data.elements
+        let retJson = JSON.parse(res.data)
+        this.elements = retJson.elements
+        this.dataList = retJson.dataList
         this.elements.forEach((item, index) => {
+          let dataSourceExpression = item.dataSourceExpression
+          const reg=/\$P{(\w+)}/
+          const rets=reg.exec(dataSourceExpression)
+          let seriesData = this.dataList[rets[1]]
+          if(item.type == 'pieChart') {
+            const series = []
+            const reg=/\$F{(\w+)}/
+            const keyExpression =  reg.exec(item.keyExpression)[1]
+            const valueExpression =  reg.exec(item.valueExpression)[1]
+            seriesData.forEach(data => {
+              series.push({
+                name: data[keyExpression],
+                value: data[valueExpression]
+              })
+            })
+            item.dataSource = {
+              series: series
+            }
+          } else if(item.type == 'barChart') {
+            const series = []
+            const reg=/\$F{(\w+)}/
+            const categoryExpression =  reg.exec(item.categoryExpression)[1]
+            const valueExpression =  reg.exec(item.valueExpression)[1]
+            seriesData.forEach(data => {
+              series.push({
+                name: data[categoryExpression],
+                value: data[valueExpression]
+              })
+            })
+            item.dataSource = {
+              name: item.seriesExpression.replace('"', "").replace('"', ""),
+              series: series
+            }
+          } else if(item.type == 'lineChart') {
+            const series = []
+            const reg=/\$F{(\w+)}/
+            const categoryExpression =  reg.exec(item.categoryExpression)[1]
+            const valueExpression =  reg.exec(item.valueExpression)[1]
+            seriesData.forEach(data => {
+              series.push({
+                name: data[categoryExpression],
+                value: data[valueExpression]
+              })
+            })
+            item.dataSource = item.dataSource = {
+              name: item.seriesExpression.replace('"', "").replace('"', ""),
+              series: series
+            }
+          } else if(item.type == 'table') {    
+            item.dataSource = seriesData
+            const propLabel = []
+            const reg=/\$F{(\w+)}/
+            item.columnList.forEach(col => {
+              const rets = reg.exec(col.expression)
+              const prop = rets[1]
+              propLabel.push({
+                prop: prop,
+                label: col.text
+              })
+            })
+            item.propLabel = propLabel
+          }
           if(index === 0) {
             this.minEy = item.y + item.height
             minEx = item.x + item.width
@@ -74,16 +145,6 @@ export default {
           }
           if(minEx > (item.x + item.width)) {
             minEx = item.x + item.width
-          }
-          if(item.type == 'table') {
-            const propLabel = []
-            item.columnList.forEach(col => {
-              propLabel.push({
-                prop: col.expression,
-                label: col.text
-              })
-            })
-            item.propLabel = propLabel
           }
         })
         const originalColWidth = this.maxEx / this.colNum
@@ -137,6 +198,8 @@ export default {
         }).catch(error => {
           console.error('生成失败', error);
         })
+      } else {
+        reportItemsService.downloadRecord(this.id, this.type)
       }
     },
     downloadFile(fileName, content) {

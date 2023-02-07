@@ -6,7 +6,6 @@ export default {
     return {
       id: null,
       form: {
-        alias: "",
         createdBy: "",
         createdTime: "",
         dbType: "",
@@ -33,6 +32,7 @@ export default {
         ],
       },
       activeNames: ['1'],
+      showPwd: false
     }
   },
   created() {

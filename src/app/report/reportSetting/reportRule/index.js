@@ -7,14 +7,10 @@ export default {
   },
   computed: {
   },
-  created() {
-    this.init();
-  },
   data(){
     return {
       tableData: [],
       form: {
-        name: '',
         pageNum: 1,
         pageSize: 10
       },
@@ -30,17 +26,19 @@ export default {
     }
 
   },
+  created() {
+    this.init();
+  },
+  activated() {
+    this.getReportRuleList()
+  },
   methods: {
     init() {
       this.getReportRuleList()
     },
-    keywordsSearch() {
-      this.form.pageNum = 1
-      this.getReportRuleList()
-    },
     getReportRuleList() {
       reportRuleService.queryReportRuleList(this.form).then(res => {
-        this.tableData = res.data.data
+        this.tableData = res.data.rows
         this.totalCount = res.data.total
       })
     },
@@ -87,6 +85,21 @@ export default {
         } else {
           this.$message({
             message: '删除失败:'+res.message,
+            type: 'error'
+          });
+        }
+      })
+    },
+    execReportRule(id) {
+      reportRuleService.execReportRule(id).then(res => {
+        if(res.status === 200) {
+          this.$message({
+            message: '生成报表成功',
+            type: 'success'
+          });
+        } else {
+          this.$message({
+            message: '生成报表失败：' + res.message,
             type: 'error'
           });
         }

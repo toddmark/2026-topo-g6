@@ -101,7 +101,7 @@
               label-class-name="label-column"
             >
               <template v-slot="scope">
-                {{ scope.row.status == '1'? '进行中': '完成' }}
+                <hite-enum :value="scope.row.status" enum="report_exec_status" ></hite-enum>
               </template>
             </el-table-column>
             <el-table-column
@@ -111,7 +111,7 @@
               label-class-name="label-column"
             >
               <template v-slot="scope">
-                {{ scope.row.mode == '1'? '人工': '定时' }}
+                <hite-enum :value="scope.row.mode" enum="report_exec_mode" ></hite-enum>
               </template>
             </el-table-column>
             <el-table-column
@@ -129,15 +129,6 @@
               label-class-name="label-column"
             >
               <template slot-scope="scope">
-                <hite-tooltip content="查看" placement="top">
-                  <a @click="reportItemsDetail(scope.row.id)">
-                    <svg-icon
-                      icon-class="account-edit"
-                      style="width: 16px; height: 16px"
-                      class-name="account-edit"
-                    />
-                  </a>
-                </hite-tooltip>
                 <hite-tooltip content="删除" placement="top">
                   <hite-button
                     @click="delReportItems(scope.row.id)"

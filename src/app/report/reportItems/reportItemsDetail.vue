@@ -30,9 +30,10 @@
               <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
               <div v-if="elements[index].type=='table'" class="table-wrapper">
                 <el-table
-                  :data="elements[index].dataSourceExpression"
+                  :data="elements[index].dataSource"
                   :header-cell-style="headerrowClass"
                   ref="accountTable"
+                  style="height: 100%"
                   border
                 >
                   <el-table-column
@@ -57,9 +58,9 @@
           <label for="fileType" class="fileType-label">文件类型</label>
           <hite-radio-group v-model="type" id="fileType">
             <hite-radio label="HTML">HTML</hite-radio>
-            <hite-radio label="WORD">WORD</hite-radio>
-            <hite-radio label="EXCEL">EXCEL</hite-radio>
-            <hite-radio label="PDF">PDF</hite-radio>
+            <hite-radio label="WORD" v-if="reportType.includes('WORD')">WORD</hite-radio>
+            <hite-radio label="EXCEL" v-if="reportType.includes('EXCEL')">EXCEL</hite-radio>
+            <hite-radio label="PDF" v-if="reportType.includes('PDF')">PDF</hite-radio>
           </hite-radio-group>
         </div>
         <div class="handle-box">

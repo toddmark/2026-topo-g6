@@ -4,7 +4,7 @@ const queryDataSetList = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSet/list',
     method: 'post',
-    params
+    data: params
   })
 }
 const queryDataSetById = (id) => {
@@ -18,7 +18,7 @@ const testDataSet = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSet/test',
     method: 'post',
-    params
+    data: params
   })
 }
 
@@ -26,9 +26,7 @@ const delDataSet = (idList) => {
   return opsRequest({
     url: 'api/v1/report/dataSet',
     method: 'delete',
-    params: {
-      idList
-    }
+    data: idList
   })
 }
 
@@ -36,7 +34,7 @@ const editDataSet = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSet',
     method: 'put',
-    params
+    data: params
   })
 }
 
@@ -44,7 +42,7 @@ const addDataSet = (params) => {
   return opsRequest({
     url: 'api/v1/report/dataSet',
     method: 'post',
-    params
+    data: params
   })
 }
 

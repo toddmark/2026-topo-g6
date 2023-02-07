@@ -1,4 +1,5 @@
 import dataSetService from '@/api/report/reportSetting/dataSetService.js';
+import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
 
 export default {
   name: 'dataSetDetail',
@@ -13,7 +14,6 @@ export default {
         id: null,
         name: "",
         reportDataSourceId: null,
-        reportDataSourceName: "",
         script: "",
         description: "",
         flag: "",
@@ -38,6 +38,7 @@ export default {
       dialogTestVisible: false,
       testTableData: [],
       testTableDataCols: [],
+      reportDataSourceName: ''
     }
   },
   created() {
@@ -52,6 +53,9 @@ export default {
     getData() {
       dataSetService.queryDataSetById(this.id).then(res => {
         this.form = res.data? res.data: {}
+        dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
+          this.reportDataSourceName = res.data.name
+        })
       })
     },
     goback() {

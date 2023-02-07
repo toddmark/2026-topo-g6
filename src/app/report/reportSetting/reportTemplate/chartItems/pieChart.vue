@@ -7,7 +7,7 @@
    import * as echarts from 'echarts';
    export default {
     name: 'pieChart',
-    props: ['data', 'index', 'chartHeight', 'chartWidth'],
+    props: ['index', 'chartHeight', 'chartWidth'],
     data() {
       return {
         myChart: null
@@ -33,9 +33,9 @@
           },
           grid: {
             top: 60,
-            left: 0,
-            right: 0,
-            bottom: 0,
+            left: 20,
+            right: 20,
+            bottom: 20,
             containLabel: true
           },
           series: [

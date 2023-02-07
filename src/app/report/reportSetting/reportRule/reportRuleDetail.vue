@@ -3,6 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button type="primary" @click="previewReportTemplate">预览</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -17,10 +18,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="标记">
-                      <el-select v-model="form.flag" disabled>
-                        <el-option label="系统" value="1"></el-option>
-                        <el-option label="自定义" value="2"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -37,10 +35,8 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="报表类型" prop="reportType">
-                      <el-select v-model="form.reportType" disabled>
-                        <el-option label="ERP报表" value="ERP"></el-option>
-                      </el-select>
+                    <hite-form-item label="报表类型" prop="category">
+                      <hite-select v-model="form.category" enum="report_category" disabled></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -64,13 +60,11 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="执行方式">
-                      <hite-radio-group v-model="form.mode" disabled>
-                        <hite-radio label="0">定时</hite-radio>
-                        <hite-radio label="1">人工</hite-radio>
-                      </hite-radio-group>
+                      <hite-radio-group-enum v-model="form.mode" enum="report_exec_mode" disabled>
+                      </hite-radio-group-enum>
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="12" v-if="form.mode == 0">
+                  <el-col :span="12" v-if="form.mode == 2">
                     <hite-form-item label="定时设置">
                       <hite-input :value="form.cron" readonly="readonly"></hite-input>
                     </hite-form-item>
@@ -78,12 +72,12 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="输出类型" prop="exportType">
-                      <el-checkbox-group v-model="outerExportType" disabled>
-                        <el-checkbox label="word">Word</el-checkbox>
-                        <el-checkbox label="excel">Excel</el-checkbox>
-                        <el-checkbox label="pdf">PDF</el-checkbox>
-                      </el-checkbox-group>
+                    <hite-form-item label="输出类型" prop="reportType">
+                      <hite-checkbox-group v-model="outerExportType" disabled>
+                        <hite-checkbox label="WORD">Word</hite-checkbox>
+                        <hite-checkbox label="EXCEL">Excel</hite-checkbox>
+                        <hite-checkbox label="PDF">PDF</hite-checkbox>
+                      </hite-checkbox-group>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -94,13 +88,8 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="周期">
-                      <hite-radio-group v-model="form.cycleType" disabled>
-                        <hite-radio label="day">日</hite-radio>
-                        <hite-radio label="week">周</hite-radio>
-                        <hite-radio label="month">月</hite-radio>
-                        <hite-radio label="quarter">季</hite-radio>
-                        <hite-radio label="year">年</hite-radio>
-                      </hite-radio-group>
+                      <hite-radio-group-enum v-model="form.cycleType" enum="report_cycle_type" disabled>
+                      </hite-radio-group-enum>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -122,6 +111,57 @@
         </hite-form>
       </section>
     </section>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" append-to-body>
+      <div class="dialog-wrapper">
+        <div class="echarts-container">
+          <grid-layout
+            :layout.sync="layout"
+            :col-num="colNum"
+            :row-height="rowHeight"
+            :vertical-compact="false"
+            :use-css-transforms="true"
+            :is-draggable="false"
+            :is-resizable="false"
+            :margin="[0, 0]"
+            >
+            <grid-item v-for="(item, index) in layout"
+              :x="item.x"
+              :y="item.y"
+              :w="item.w"
+              :h="item.h"
+              :i="item.i"
+              :key="item.i">
+              <span v-if="elements[index].type=='text'">{{ elements[index].data? elements[index].data: " " }}</span>
+              <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
+              <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
+              <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
+              <div v-if="elements[index].type=='table'" class="table-wrapper">
+                <el-table
+                  :data="elements[index].dataSourceExpression"
+                  :header-cell-style="headerrowClass"
+                  ref="accountTable"
+                  border
+                >
+                  <el-table-column
+                    v-for="(item, index) in elements[index].propLabel"
+                    :key="index"
+                    :prop="item.prop"
+                    :label="item.label"
+                    label-class-name="label-column"
+                  >
+                  </el-table-column>
+                </el-table>
+              </div>
+            </grid-item>
+          </grid-layout>
+        </div>
+        <div class="handle-box">
+          <hite-button class="button-before" @click="dialogPreviewVisible=false">
+            <span class="fonts-add"> 关闭 </span>
+          </hite-button>
+        </div>
+      </div>
+    </hite-dialog>
 </div>
 
 </template>
@@ -140,6 +180,16 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    .echarts-container {
+      background: #fff;
+      width: 100%;
+      border: 1px solid #1890ff;
+      position: relative;
+    }
+    .table-wrapper {
+      height: 100%;
+      overflow: auto;
+    }
   }
   .account-table {
       margin-left: 24px;

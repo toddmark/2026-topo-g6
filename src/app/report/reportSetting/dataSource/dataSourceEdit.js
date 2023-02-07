@@ -2,27 +2,11 @@ import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
 
 export default {
   name: 'dataSourceEdit',
-  //限制输入的手机号位数，使用自定义指令方法来实现
-  directives: {
-    //自定义指令的名字
-    numberOnly: {
-      bind: function (e) {
-        e.handler = function () {
-          e.value = e.value.replace(/\D+/, '')
-        }
-        e.addEventListener('input', e.handler)
-      },
-      unbind: function (e) {
-        e.removeEventListener('input', e.handler)
-      }
-    }
-  },
 
   data() {
     return {
       id: null,
       form: {
-        alias: "",
         createdBy: "",
         createdTime: "",
         dbType: "",
@@ -49,6 +33,7 @@ export default {
         ],
       },
       activeNames: ['1'],
+      showPwd: false
     }
   },
   created() {

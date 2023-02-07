@@ -18,10 +18,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="标记">
-                      <el-select v-model="form.flag" disabled>
-                        <el-option label="系统" value="1"></el-option>
-                        <el-option label="自定义" value="2"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -33,10 +30,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="数据源" prop="reportDataSourceId">
-                      <el-select v-model="form.reportDataSourceId" disabled>
-                        <el-option label="ERP数据库" :value="1"></el-option>
-                        <el-option label="OA数据库" :value="2"></el-option>
-                      </el-select>
+                      <hite-input v-model="reportDataSourceName" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>

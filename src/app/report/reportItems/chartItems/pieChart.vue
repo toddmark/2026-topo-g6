@@ -33,23 +33,16 @@
           },
           grid: {
             top: 60,
-            left: 0,
-            right: 0,
-            bottom: 0,
+            left: 20,
+            right: 20,
+            bottom: 20,
             containLabel: true
           },
           series: [
           {
-              name: 'Access From',
               type: 'pie',
               radius: '50%',
-              data: [
-                { value: 1048, name: 'Search Engine' },
-                { value: 735, name: 'Direct' },
-                { value: 580, name: 'Email' },
-                { value: 484, name: 'Union Ads' },
-                { value: 300, name: 'Video Ads' }
-              ],
+              data: this.data.dataSource.series,
               emphasis: {
                 itemStyle: {
                   shadowBlur: 10,

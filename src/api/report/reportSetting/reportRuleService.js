@@ -4,7 +4,7 @@ const queryReportRuleList = (params) => {
   return opsRequest({
     url: 'api/v1/report/rule/list',
     method: 'post',
-    params
+    data: params
   })
 }
 const queryReportRuleById = (id) => {
@@ -18,9 +18,7 @@ const delReportRule = (idList) => {
   return opsRequest({
     url: 'api/v1/report/rule',
     method: 'delete',
-    params: {
-      idList
-    }
+    data: idList
   })
 }
 
@@ -28,7 +26,7 @@ const editReportRule = (params) => {
   return opsRequest({
     url: 'api/v1/report/rule',
     method: 'put',
-    params
+    data: params
   })
 }
 
@@ -36,20 +34,20 @@ const addReportRule = (params) => {
   return opsRequest({
     url: 'api/v1/report/rule',
     method: 'post',
-    params
+    data: params
   })
 }
 
 const enDisableReportRule = (id) => {
   return opsRequest({
-    url: 'api/v1/report/rule/enable' + id,
+    url: 'api/v1/report/rule/enable/' + id,
     method: 'put',
   })
 }
 
 const execReportRule = (id) => {
   return opsRequest({
-    url: 'api/v1/report/rule/exec' + id,
+    url: 'api/v1/report/rule/exec/' + id,
     method: 'put',
   })
 }

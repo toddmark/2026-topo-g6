@@ -48,18 +48,27 @@ export default {
   created() {
     this.init();
   },
+  activated() {
+    this.getReportItemsList()
+  },
   methods: {
     init() {
       const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
       reportItemsService.queryByRuleName().then(res => {
-        this.rulesData[0].label = `所有(${res.data.total})`
         this.rulesData[0].children = []
-        res.data.rows && res.data.rows.forEach(data => {
+        const reportCategoryOptions = {}
+        dictionaryCache.report_category.options.forEach(item => {
+          reportCategoryOptions[item.value] = item
+        })
+        let totalCount =0 
+        res.data && res.data.forEach(data => {
+          totalCount += data.count
           this.rulesData[0].children.push({
             id: data.category,
-            label: `${dictionaryCache[data.category].name}(${data.count})`
+            label: `${reportCategoryOptions[data.category].label}(${data.count})`
           })
         })
+        this.rulesData[0].label = `所有(${totalCount})`
         this.getReportItemsList()
       })
     },

@@ -5,16 +5,10 @@ export default {
   components: {
     
   },
-  computed: {
-  },
-  created() {
-    this.init();
-  },
   data(){
     return {
       tableData: [],
       form: {
-        name: '',
         pageNum: 1,
         pageSize: 10
       },
@@ -30,12 +24,16 @@ export default {
     }
 
   },
+  computed: {
+  },
+  created() {
+    this.init();
+  },
+  activated() {
+    this.getDataSetList()
+  },
   methods: {
     init() {
-      this.getDataSetList()
-    },
-    keywordsSearch() {
-      this.form.pageNum = 1
       this.getDataSetList()
     },
     getDataSetList() {

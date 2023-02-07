@@ -5,6 +5,7 @@
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
         <hite-button type="primary" @click="reportRuleAdd">新增</hite-button>
+        <hite-button type="primary" @click="previewReportTemplate">预览</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -19,10 +20,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="标记">
-                      <el-select v-model="form.flag" disabled>
-                        <el-option label="系统" value="1"></el-option>
-                        <el-option label="自定义" value="2"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -37,10 +35,8 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="报表类型" prop="reportType">
-                      <el-select v-model="form.reportType">
-                        <el-option label="ERP报表" value="ERP"></el-option>
-                      </el-select>
+                    <hite-form-item label="报表类型" prop="category">
+                      <hite-select v-model="form.category" enum="report_category"></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -48,7 +44,13 @@
                   <el-col :span="12">
                     <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" readonly="readonly">
-                        <hite-button class="icon-search" slot="append" icon="el-icon-search" @click="openReportTemplateDialog"></hite-button>
+                        <svg-icon
+                          icon-class="select"
+                          slot="append"
+                          style="width: 16px; height: 16px"
+                          class-name="icon-search"
+                          @click="openReportTemplateDialog"
+                        />
                       </hite-input>
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item>
@@ -66,13 +68,11 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="执行方式">
-                      <hite-radio-group v-model="form.mode">
-                        <hite-radio label="0">定时</hite-radio>
-                        <hite-radio label="1">人工</hite-radio>
-                      </hite-radio-group>
+                      <hite-radio-group-enum v-model="form.mode" enum="report_exec_mode">
+                      </hite-radio-group-enum>
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="12" v-if="form.mode == 0">
+                  <el-col :span="12" v-if="form.mode == 2">
                     <hite-form-item label="定时设置">
                       <hite-input :value="form.cron" readonly="readonly">
                         <i slot="suffix" class="el-input__icon el-icon-date" @click="cronPopover=true"></i>
@@ -82,12 +82,12 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="输出类型" prop="exportType">
-                      <el-checkbox-group v-model="outerExportType">
-                        <el-checkbox label="word">Word</el-checkbox>
-                        <el-checkbox label="excel">Excel</el-checkbox>
-                        <el-checkbox label="pdf">PDF</el-checkbox>
-                      </el-checkbox-group>
+                    <hite-form-item label="输出类型" prop="reportType">
+                      <hite-checkbox-group v-model="outerExportType">
+                        <hite-checkbox label="WORD">Word</hite-checkbox>
+                        <hite-checkbox label="EXCEL">Excel</hite-checkbox>
+                        <hite-checkbox label="PDF">PDF</hite-checkbox>
+                      </hite-checkbox-group>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -98,20 +98,8 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="周期">
-                      <!-- <el-radio-group v-model="form.cycleType">
-                        <el-radio label="day">日</el-radio>
-                        <el-radio label="week">周</el-radio>
-                        <el-radio label="month">月</el-radio>
-                        <el-radio label="quarter">季</el-radio>
-                        <el-radio label="year">年</el-radio>
-                      </el-radio-group> -->
-                      <hite-radio-group v-model="form.cycleType">
-                        <hite-radio label="day">日</hite-radio>
-                        <hite-radio label="week">周</hite-radio>
-                        <hite-radio label="month">月</hite-radio>
-                        <hite-radio label="quarter">季</hite-radio>
-                        <hite-radio label="year">年</hite-radio>
-                      </hite-radio-group>
+                      <hite-radio-group-enum v-model="form.cycleType" enum="report_cycle_type">
+                      </hite-radio-group-enum>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -150,7 +138,6 @@
               label="模板名称"
               width="183"
               min-width="50"
-              class-name="blue-column"
               label-class-name="label-column"
             >
             </el-table-column>
@@ -159,7 +146,6 @@
               label="模板版本"
               width="183"
               min-width="50"
-              class-name="blue-column"
               label-class-name="label-column"
             >
             </el-table-column>
@@ -168,9 +154,11 @@
               label="模板来源"
               width="183"
               min-width="50"
-              class-name="blue-column"
               label-class-name="label-column"
             >
+              <template slot-scope="scope">
+                <hite-enum :value="scope.row.source" enum="report_temp_source" ></hite-enum>
+              </template>
             </el-table-column>
             <el-table-column
               prop="description"
@@ -188,7 +176,7 @@
               label-class-name="label-column"
             >
               <template v-slot="scope">
-                {{ scope.row.dicType == '1'? '系统': '自定义' }}
+                <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
               </template>
             </el-table-column>
             <el-table-column
@@ -221,9 +209,60 @@
         </div>
       </div>
     </hite-dialog>
-    <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" append-to-body>
+    <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" append-to-body @close="cronPopover=false">
       <div class="dialog-wrapper">
         <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab"></vcrontab>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" append-to-body>
+      <div class="dialog-wrapper">
+        <div class="echarts-container">
+          <grid-layout
+            :layout.sync="layout"
+            :col-num="colNum"
+            :row-height="rowHeight"
+            :vertical-compact="false"
+            :use-css-transforms="true"
+            :is-draggable="false"
+            :is-resizable="false"
+            :margin="[0, 0]"
+            >
+            <grid-item v-for="(item, index) in layout"
+              :x="item.x"
+              :y="item.y"
+              :w="item.w"
+              :h="item.h"
+              :i="item.i"
+              :key="item.i">
+              <span v-if="elements[index].type=='text'">{{ elements[index].data? elements[index].data: " " }}</span>
+              <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
+              <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
+              <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
+              <div v-if="elements[index].type=='table'" class="table-wrapper">
+                <el-table
+                  :data="elements[index].dataSourceExpression"
+                  :header-cell-style="headerrowClass"
+                  ref="accountTable"
+                  border
+                >
+                  <el-table-column
+                    v-for="(item, index) in elements[index].propLabel"
+                    :key="index"
+                    :prop="item.prop"
+                    :label="item.label"
+                    label-class-name="label-column"
+                  >
+                  </el-table-column>
+                </el-table>
+              </div>
+            </grid-item>
+          </grid-layout>
+        </div>
+        <div class="handle-box">
+          <hite-button class="button-before" @click="dialogPreviewVisible=false">
+            <span class="fonts-add"> 关闭 </span>
+          </hite-button>
+        </div>
       </div>
     </hite-dialog>
 </div>
@@ -244,6 +283,16 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    .echarts-container {
+      background: #fff;
+      width: 100%;
+      border: 1px solid #1890ff;
+      position: relative;
+    }
+    .table-wrapper {
+      height: 100%;
+      overflow: auto;
+    }
   }
   .cron-tab {
     ::v-deep {

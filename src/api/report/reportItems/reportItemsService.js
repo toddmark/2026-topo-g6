@@ -1,10 +1,11 @@
 import { opsRequest } from '@/api/restful-api'
+import server from '@/api/server.js'
 
 const queryReportItemsList = (params) => {
   return opsRequest({
     url: 'api/v1/report/record/list',
     method: 'post',
-    params
+    data: params
   })
 }
 const queryReportItemsById = (id) => {
@@ -29,24 +30,16 @@ const queryByRuleName = (reportRuleName) => {
   })
 }
 const downloadRecord = (id, type) => {
-  return opsRequest({
-    url: 'api/v1/report/record/' + id + '/' + type,
-    method: 'get',
-    responseType: 'blob',
-  }).then(res => {
-    const href = URL.createObjectURL(res.data)
-    const a = document.createElement('a')
-    a.href = href
-    a.click()
-  })
+  const href = server.getServer().ops + 'api/v1/report/record/download/' + id + '/' + type
+  const a = document.createElement('a')
+  a.href = href
+  a.click()
 }
 const delReportItems = (idList) => {
   return opsRequest({
     url: 'api/v1/report/record',
     method: 'delete',
-    params: {
-      idList
-    }
+    data: idList
   })
 }
 

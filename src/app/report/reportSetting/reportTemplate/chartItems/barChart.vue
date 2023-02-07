@@ -7,10 +7,22 @@
    import * as echarts from 'echarts';
    export default {
     name: 'barChart',
-    props: ['data', 'index', 'chartHeight', 'chartWidth'],
+    props: ['index', 'chartHeight', 'chartWidth'],
     data() {
       return {
-        myChart: null
+        myChart: null,
+        data: {
+          dataSource: {
+            name: 'SERIES 1',
+            series: [{
+              name: 'JDBC',
+              value: '1'
+            }, {
+              name: 'RESTFul',
+              value: '1'
+            }]
+          }
+        }
       }
     },
     mounted() {
@@ -33,25 +45,24 @@
           },
           grid: {
             top: 60,
-            left: 0,
-            right: 0,
-            bottom: 0,
+            left: 20,
+            right: 20,
+            bottom: 20,
             containLabel: true
           },
           axisPointer: {
             show: true
           },
           xAxis: {
-            type: 'category',
-            data: this.data.categoryExpression,
+            type: 'category'
           },
           yAxis: {
             type: 'value'
           },
           series: [
             {
-              name: this.data.seriesExpression,
-              data: this.data.dataSourceExpression,
+              name: this.data.dataSource.name,
+              data: this.data.dataSource.series,
               type: 'bar'
             }
           ]
