@@ -103,7 +103,11 @@ export default {
     },
     activeActions(row, index) {
       let res = [];
-      for (let action of this.config.operation.actions) {
+      for (let raw of this.config.operation.actions) {
+        let action = JSON.parse(JSON.stringify(raw));
+        action.act = ()=>{
+          raw.act(row, index);
+        }
         let v = true;
         if (action.validate != null && typeof (action.validate) === 'function') {
           v = action.validate(row, index);
