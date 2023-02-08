@@ -48,7 +48,7 @@ const cacheDictionary = async () => {
   const res = await page({pageNum: 1,pageSize: 10000})
   const dicObj = {}
   ////console.log(res.data.list)
-  res.data.list.forEach(dic => {
+  res.data.rows.forEach(dic => {
     // if(dic.options != null){
     //   //传过来的options里的value都是string
     //   //根据datatype，如果是number，就把value的值变为number属性

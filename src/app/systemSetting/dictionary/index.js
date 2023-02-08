@@ -37,7 +37,7 @@ export default {
       loadPage(config){
         dictionaryService.page(config).then(res => {
           if(res.status == 200){
-            this.page = res.data.list;
+            this.page = res.data.rows;
             this.tableConfig.total = res.data.total;
           }else{
             this.$message.error(res.message);
