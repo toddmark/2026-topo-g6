@@ -1,5 +1,19 @@
 import { opsRequest } from '@/api/restful-api'
 
+const mockHideSubMenus = require('./hideSubMenus.json');
+
+const queryMenu = () => {
+  return opsRequest({
+    url: '/api/v1/system/menu',
+    method: 'get',
+    params: {}
+  })
+}
+
+const getChildren = (name) => {
+  return mockHideSubMenus[name]? mockHideSubMenus[name]: null
+}
+
 const queryMenuTree = () => {
   return opsRequest({
     url: 'api/system/sysMenutree',
@@ -44,6 +58,8 @@ const deleteMenu = (id) => {
 
 
 export default {
+  queryMenu,
+  getChildren,
   queryMenuTree,
   queryMenuInfo,
   saveMenu,

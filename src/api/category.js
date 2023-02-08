@@ -1,10 +1,10 @@
 
 import router from '../router';
-import routerService from './routerService.js';
+import menuService from './systemSetting/menu/menuService.js';
 let homePage = '';
 export default {
   async init() {
-    let res = await routerService.queryMenu();
+    let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
       let menu = res.data;
       localStorage.setItem("menu",JSON.stringify(menu));
@@ -93,7 +93,7 @@ const queryCategory = async (route, categories, item, pNavs, pRouteNames) => {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       }
-      // data = routerService.getChildren(category.name);
+      // data = menuService.getChildren(category.name);
     }
     if (category.parameters != null) {
       if (category.parameters.props != null) {
@@ -104,8 +104,9 @@ const queryCategory = async (route, categories, item, pNavs, pRouteNames) => {
       await queryCategory(subRoute.children, category.children, category, subRoute.meta.navs, subRoute.meta.routeNames);
     }
     route.push(subRoute);
-    const res = await routerService.getChildren(category.name)
-    res.data && res.data.length > 0 && res.data.map(item => {
+    const res = menuService.getChildren(category.name);
+    if(res != null )
+    res != null && res.length > 0 && res.map(item => {
       route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames));
     })
   }

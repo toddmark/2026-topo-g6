@@ -12,10 +12,10 @@ const about = require('./systemSetting/about/about')
 const audit = require('./systemSetting/audit/audit')
 
 const user = require('./user')
-const routerService = require('./routerService')
+// const routerService = require('./routerService')
 //cwt原先项目自带的，不需要.回头改掉
 const menu = require('./systemSetting/menu')
-const dictionary = require('./systemSetting/dictionary')
+// const dictionary = require('./systemSetting/dictionary')
 const communication = require('./systemSetting/communication')
 const dataSource = require('./report/reportSetting/dataSource')
 const reportTemplate = require('./report/reportSetting/reportTemplate')
@@ -34,9 +34,9 @@ const mocks = [
   ...account,
   ...role,
   ...user,
-  ...routerService,
+  // ...routerService,
   ...menu,
-  ...dictionary,
+  // ...dictionary,
   ...communication,
   ...dataSource,
   ...reportTemplate,
