@@ -160,7 +160,6 @@
         { "name": "session", "icon": "menu-session", "url": "systemSetting/session/index.vue", "title": "会话" },
         { "name": "audit", "icon": "menu-audit", "url": "systemSetting/audit/index.vue", "title": "操作审计" },
         { "name": "about", "icon": "menu-about", "url": "systemSetting/about/index.vue", "title": "关于" }
-
       ]
     }
   ]
