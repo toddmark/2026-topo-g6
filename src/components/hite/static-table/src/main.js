@@ -110,7 +110,7 @@ export default {
         }
         let v = true;
         if (action.validate != null && typeof (action.validate) === 'function') {
-          v = action.validate(row, index);
+          v = raw.validate(row, index);
         }
         if (v == true) {
           res.push(action);
