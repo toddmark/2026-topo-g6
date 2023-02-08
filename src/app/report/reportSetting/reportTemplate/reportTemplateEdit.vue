@@ -72,14 +72,13 @@
               :h="item.h"
               :i="item.i"
               :key="item.i">
-              <span v-if="elements[index].type=='text'">{{ elements[index].data? elements[index].data: " " }}</span>
+              <span v-if="elements[index].type=='text'">这是文字</span>
               <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
               <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
               <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
               <div v-if="elements[index].type=='table'" class="table-wrapper">
                 <el-table
                   :data="[]"
-                  :header-cell-style="headerrowClass"
                   ref="accountTable"
                   style="height: 100%"
                   border
@@ -122,10 +121,10 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    padding: 20px;
+    background: #fff;
     .echarts-container {
-      background: #fff;
       width: 100%;
-      border: 1px solid #1890ff;
       position: relative;
     }
     .table-wrapper {

@@ -3,43 +3,46 @@ import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
 export default {
   name: 'dataSource',
   components: {
-    
   },
   computed: {
   },
   data(){
     return {
-      tableData: [],
-      form: {
-        pageNum: 1,
-        pageSize: 10
+      tableConfig: {
+        selectMode: "multi",
+        columns:[
+          { name: "name", label: "数据源名称", width:120, type:"router", router: {name: "dataSourceDetail", params: "id"}}, 
+          { name: "dsType", label: "数据源类型", type:"enum", enum: "report_ds_type", width:80}, 
+          { name: "description", label: "描述", width:150}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        operation:{
+          width: 150,
+          actions: [
+            {label: "编辑", icon: "account-edit", act: this.dataSourceEdit},
+            {label: "删除", icon: "account-del", act: this.delDataSource, validate:(row, index)=>{
+              return row.flag == "1";
+            }}
+          ]
+        },
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
       },
-      // 默认显示第几页
-      pageNum: 1,
-      // 总条数，根据接口获取数据长度(注意：这里不能为空)
-      totalCount: 1,
-      // 个数选择器（可修改）
-      pageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      pageSize: 10,
+      page: [],
       multipleSelection: []
     }
-
   },
   created() {
-    this.init();
   },
   activated() {
-    this.getDataSourceList()
+    this.$refs.table.reloadData();
   },
   methods: {
-    init() {
-      this.getDataSourceList()
-    },
-    getDataSourceList() {
-      dataSourceService.queryDataSourceList(this.form).then(res => {
-        this.tableData = res.data.rows
-        this.totalCount = res.data.total
+    getDataSourceList(config) {
+      dataSourceService.queryDataSourceList(config).then(res => {
+        this.page = res.data.rows
+        this.tableConfig.total = res.data.total
       })
     },
     addDataSource() {
@@ -47,7 +50,7 @@ export default {
         name: 'dataSourceAdd'
       });
     },
-    dataSourceEdit(id) {
+    dataSourceEdit({id}) {
       this.$toPage({
         name: 'dataSourceEdit',
         params: {
@@ -64,22 +67,22 @@ export default {
       })
     },
     batchDelDataSource() {
-      if(this.multipleSelection.length == 0) {
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
         this.$message({
           message: '请至少选择一条记录，再批量删除',
           type: 'warning'
         });
         return
       }
+      this.multipleSelection = selection.map(item => item.id);
       dataSourceService.delDataSource(this.multipleSelection).then(res => {
         if(res.status === 200) {
           this.$message({
             message: '删除成功',
             type: 'success',
             onClose: () => {
-              this.form.pageNum = 1
-              this.pageNum = 1
-              this.getDataSourceList()
+              this.$refs.table.reloadData();
             }
           });
         } else {
@@ -91,7 +94,7 @@ export default {
       })
     },
     delDataSource(row) {
-      if (row.dicType == '1') {
+      if (row.flag == '0') {
         this.$message({
           message: '系统标识数据，不能删除',
           type: 'warning'
@@ -104,9 +107,7 @@ export default {
             message: '删除成功',
             type: 'success',
             onClose: () => {
-              this.form.pageNum = 1
-              this.pageNum = 1
-              this.getDataSourceList()
+              this.$refs.table.reloadData();
             }
           });
         } else {
@@ -117,34 +118,6 @@ export default {
         }
       })
     },
-    //设置表头的颜色
-    headerrowClass({ rowIndex, columnIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
-    },
-    // 分页
-    // 每页显示的条数
-    handleSizeChange(val) {
-      // 改变每页显示的条数
-      this.pageSize = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
-      this.pageNum = 1;
-      this.form.pageNum = this.pageNum
-      this.form.pageSize = this.pageSize
-      this.getDataSourceList()
-    },
-    // 显示第几页
-    handleCurrentChange(val) {
-      // 改变默认的页数
-      this.pageNum = val;
-      this.form.pageNum = this.pageNum
-      this.getDataSourceList()
-    },
-    getRowKeys(row){
-      return row["id"]
-    },
-    handleSelectionChange(val) {
-      this.multipleSelection = val.map(item => item.id);
-    },
+
   },
 };

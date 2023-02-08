@@ -48,14 +48,26 @@ export default {
     init() {
       this.getData()
       window.addEventListener('resize', () => {
-        const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-        this.colWidth = containerWidth / this.colNum
-        this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
-
+        if(document.querySelector('.echarts-container')) {
+          const containerWidth = document.querySelector('.echarts-container').offsetWidth
+          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
+          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+          this.colWidth = containerWidth / this.colNum
+          this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
+        }
       })
+    },
+    extractExpress(reg, regExpression) {
+      let newExpression = ''
+      if(reg.test(regExpression)) {
+        const willReplaceStr = reg.exec(regExpression)[0]
+        const replacedExpression = reg.exec(regExpression)[1]
+        newExpression = regExpression.replace(willReplaceStr, replacedExpression);
+      } else {
+        newExpression = regExpression.replace('"', "").replace('"', "")
+      }
+      return newExpression
     },
     getData() {
       reportItemsService.queryReportItemsById(this.id).then(res => {
@@ -66,69 +78,111 @@ export default {
         let minEx = 0
         let retJson = JSON.parse(res.data)
         this.elements = retJson.elements
+        console.log('this.elements:', this.elements);
         this.dataList = retJson.dataList
         this.elements.forEach((item, index) => {
-          let dataSourceExpression = item.dataSourceExpression
-          const reg=/\$P{(\w+)}/
-          const rets=reg.exec(dataSourceExpression)
-          let seriesData = this.dataList[rets[1]]
-          if(item.type == 'pieChart') {
-            const series = []
-            const reg=/\$F{(\w+)}/
-            const keyExpression =  reg.exec(item.keyExpression)[1]
-            const valueExpression =  reg.exec(item.valueExpression)[1]
-            seriesData.forEach(data => {
-              series.push({
-                name: data[keyExpression],
-                value: data[valueExpression]
+          if(item.type == 'text') {
+            let textFieldExpression = item.textFieldExpression
+            const reg = /\$P{([a-zA-Z_0-9\.]+)}/
+            const express = this.extractExpress(reg, textFieldExpression)
+            let text = this.dataList[express]
+            item.dataSource = text
+          } else {
+            let dataSourceExpression = item.dataSourceExpression
+            const reg = /\$P{(\w+)}/
+            const express = this.extractExpress(reg, dataSourceExpression)
+            let seriesData = this.dataList[express]
+            if(item.type == 'pieChart') {
+              const series = []
+              const reg=/\$F{(\w+)}/
+              const keyExpression = this.extractExpress(reg, item.keyExpression)
+              const valueExpression = this.extractExpress(reg, item.valueExpression)
+              seriesData.forEach(data => {
+                series.push({
+                  name: data[keyExpression],
+                  value: data[valueExpression]
+                })
               })
-            })
-            item.dataSource = {
-              series: series
+              item.dataSource = {
+                series: series
+              }
+            } else if(item.type == 'barChart') {
+              const series = []
+              const xAxis = []
+              const reg=/\$F{(\w+)}/
+              const seriesExpression = this.extractExpress(reg, item.seriesExpression)
+              const categoryExpression = this.extractExpress(reg, item.categoryExpression)
+              const valueExpression = this.extractExpress(reg, item.valueExpression)
+              const obj = {}
+              seriesData.forEach(data => {
+                if(!obj[data[seriesExpression]]) {
+                  obj[data[seriesExpression]] = []
+                }
+                obj[data[seriesExpression]].push(data[valueExpression])
+                // series.push({
+                //   name: data[seriesExpression],
+                //   value: data[valueExpression]
+                // })
+                if(!xAxis.includes(data[categoryExpression])) {
+                  xAxis.push(data[categoryExpression])
+                }
+              })
+              for(let key in obj) {
+                series.push({
+                  name: key,
+                  type: 'bar',
+                  data: obj[key]
+                })
+              }
+              item.dataSource = {
+                xAxis,
+                series: series
+              }
+            } else if(item.type == 'lineChart') {
+              const series = []
+              const xAxis = []
+              const reg=/\$F{(\w+)}/
+              const seriesExpression = this.extractExpress(reg, item.seriesExpression)
+              const categoryExpression = this.extractExpress(reg, item.categoryExpression)
+              const valueExpression = this.extractExpress(reg, item.valueExpression)
+              const obj = {}
+              seriesData.forEach(data => {
+                if(!obj[data[seriesExpression]]) {
+                  obj[data[seriesExpression]] = []
+                }
+                obj[data[seriesExpression]].push(data[valueExpression])
+                // series.push({
+                //   name: data[seriesExpression],
+                //   value: data[valueExpression]
+                // })
+                if(!xAxis.includes(data[categoryExpression])) {
+                  xAxis.push(data[categoryExpression])
+                }
+              })
+              for(let key in obj) {
+                series.push({
+                  name: key,
+                  type: 'line',
+                  data: obj[key]
+                })
+              }
+              item.dataSource = {
+                xAxis,
+                series: series
+              }
+            } else if(item.type == 'table') {    
+              item.dataSource = seriesData
+              const propLabel = []
+              const reg=/\$F{(\w+)}/
+              item.columnList.forEach(col => {
+                const prop = this.extractExpress(reg, col.expression)
+                propLabel.push({
+                  prop: prop,
+                  label: col.text
+                })
+              })
+              item.propLabel = propLabel
             }
-          } else if(item.type == 'barChart') {
-            const series = []
-            const reg=/\$F{(\w+)}/
-            const categoryExpression =  reg.exec(item.categoryExpression)[1]
-            const valueExpression =  reg.exec(item.valueExpression)[1]
-            seriesData.forEach(data => {
-              series.push({
-                name: data[categoryExpression],
-                value: data[valueExpression]
-              })
-            })
-            item.dataSource = {
-              name: item.seriesExpression.replace('"', "").replace('"', ""),
-              series: series
-            }
-          } else if(item.type == 'lineChart') {
-            const series = []
-            const reg=/\$F{(\w+)}/
-            const categoryExpression =  reg.exec(item.categoryExpression)[1]
-            const valueExpression =  reg.exec(item.valueExpression)[1]
-            seriesData.forEach(data => {
-              series.push({
-                name: data[categoryExpression],
-                value: data[valueExpression]
-              })
-            })
-            item.dataSource = item.dataSource = {
-              name: item.seriesExpression.replace('"', "").replace('"', ""),
-              series: series
-            }
-          } else if(item.type == 'table') {    
-            item.dataSource = seriesData
-            const propLabel = []
-            const reg=/\$F{(\w+)}/
-            item.columnList.forEach(col => {
-              const rets = reg.exec(col.expression)
-              const prop = rets[1]
-              propLabel.push({
-                prop: prop,
-                label: col.text
-              })
-            })
-            item.propLabel = propLabel
           }
           if(index === 0) {
             this.minEy = item.y + item.height
@@ -208,10 +262,6 @@ export default {
       aLink.download = fileName
       aLink.click()
       aLink.remove();
-    },
-    headerrowClass({ rowIndex, columnIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
     },
   },
 };

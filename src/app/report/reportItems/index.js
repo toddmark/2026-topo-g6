@@ -21,20 +21,29 @@ export default {
       },
       currRuleId: null,
       tableData: [],
-      form: {
-        category: '',
+      config: {
         pageNum: 1,
-        pageSize: 10
+        pageSize: 10,
+        category: '',
       },
-      // 默认显示第几页
-      currentPage: 1,
-      // 总条数，根据接口获取数据长度(注意：这里不能为空)
-      totalCount: 1,
-      // 个数选择器（可修改）
-      pageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      pageSize: 10,
-      multipleSelection: []
+      multipleSelection: [],
+      tableConfig: {
+        selectMode: "multi",
+        columns:[{ name: "reportRuleName", label: "报表规则", width:120},
+          { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
+          { name: "createdTime", label: "开始时间", type: Date, width:100}, 
+          { name: "endTime", label: "结束时间", type: Date, width:100}, 
+          { name: "duration", label: "总耗时(秒)", width:100}, 
+          { name: "status", label: "执行状态", type:"enum", enum: "report_exec_status", width:100}, 
+          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
+          { name: "updatedBy", label: "执行人", width:100 , sortable:false}],
+        operation:{
+          actions: [{label: "删除", icon: "account-del", act: this.delReportItems}]
+        },
+        sort: { column: 'createdTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
     }
 
   },
@@ -49,9 +58,23 @@ export default {
     this.init();
   },
   activated() {
-    this.getReportItemsList()
+    this.init()
   },
   methods: {
+    loadPage(config){
+      if(!config) {
+        config = {filters: []}
+      }
+      config = {...this.config, ...config}
+      reportItemsService.queryReportItemsList(config).then(res => {
+        if(res.status == 200){
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        }else{
+          this.$message.error(res.message);
+        }
+      })
+    },
     init() {
       const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
       reportItemsService.queryByRuleName().then(res => {
@@ -60,7 +83,7 @@ export default {
         dictionaryCache.report_category.options.forEach(item => {
           reportCategoryOptions[item.value] = item
         })
-        let totalCount =0 
+        let totalCount = 0 
         res.data && res.data.forEach(data => {
           totalCount += data.count
           this.rulesData[0].children.push({
@@ -69,40 +92,43 @@ export default {
           })
         })
         this.rulesData[0].label = `所有(${totalCount})`
-        this.getReportItemsList()
+        this.loadPage()
       })
     },
     nodeClick(data,node) {
-      this.form.category = data.id
-      this.getReportItemsList()
+      this.config.category = data.id
+      this.loadPage()
     },
     filterNode(value, data) {
       if (!value) return true;
       return data.label.indexOf(value) !== -1;
     },
-    getReportItemsList() {
-      reportItemsService.queryReportItemsList(this.form).then(res => {
-        this.tableData = res.data.rows
-        this.totalCount = res.data.total
-      })
-    },
+    // getReportItemsList() {
+    //   reportItemsService.queryReportItemsList(this.form).then(res => {
+    //     this.tableData = res.data.rows
+    //     this.totalCount = res.data.total
+    //   })
+    // },
     batchDelReportItems() {
-      if(this.multipleSelection.length == 0) {
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
         this.$message({
           message: '请至少选择一条记录，再批量删除',
           type: 'warning'
         });
         return
       }
+      this.multipleSelection = selection.map(item => item.id);
       reportItemsService.delReportItems(this.multipleSelection).then(res => {
         if(res.status === 200) {
           this.$message({
             message: '删除成功',
-            type: 'success'
+            type: 'success',
+            onClose: () => {
+              // this.$refs.table.reloadData();
+              this.init()
+            }
           });
-          this.form.pageNum = 1
-          this.currentPage = 1
-          this.getReportItemsList()
         } else {
           this.$message({
             message: '删除失败:'+res.message,
@@ -119,12 +145,16 @@ export default {
         }
       })
     },
-    delReportItems(id) {
+    delReportItems({id}) {
       reportItemsService.delReportItems([id]).then(res => {
         if(res.status === 200) {
           this.$message({
             message: '删除成功',
-            type: 'success'
+            type: 'success',
+            onClose: () => {
+              // this.$refs.table.reloadData();
+              this.init()
+            }
           });
         } else {
           this.$message({
@@ -133,30 +163,6 @@ export default {
           });
         }
       })
-    },
-    // 分页
-    // 每页显示的条数
-    handleSizeChange(val) {
-      // 改变每页显示的条数
-      this.pageSize = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
-      this.currentPage = 1;
-      this.form.pageNum = this.currentPage
-      this.form.pageSize = this.pageSize
-      this.getReportItemsList()
-    },
-    // 显示第几页
-    handleCurrentChange(val) {
-      // 改变默认的页数
-      this.currentPage = val;
-      this.form.pageNum = this.currentPage
-      this.getReportItemsList()
-    },
-    getRowKeys(row){
-      return row["id"]
-    },
-    handleSelectionChange(val) {
-      this.multipleSelection = val.map(item => item.id);
     },
   },
 };

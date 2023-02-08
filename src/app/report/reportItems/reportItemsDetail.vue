@@ -6,48 +6,49 @@
         <hite-button type="primary" @click="downloadDialog">下载</hite-button>
       </div>
       <section class="main-content">
-        <div class="echarts-container" id="echarts-container">
-          <grid-layout
-            :layout.sync="layout"
-            :col-num="colNum"
-            :row-height="rowHeight"
-            :vertical-compact="false"
-            :use-css-transforms="true"
-            :is-draggable="false"
-            :is-resizable="false"
-            :margin="[0, 0]"
-            >
-            <grid-item v-for="(item, index) in layout"
-              :x="item.x"
-              :y="item.y"
-              :w="item.w"
-              :h="item.h"
-              :i="item.i"
-              :key="item.i">
-              <span v-if="elements[index].type=='text'">{{ elements[index].data? elements[index].data: " " }}</span>
-              <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
-              <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
-              <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
-              <div v-if="elements[index].type=='table'" class="table-wrapper">
-                <el-table
-                  :data="elements[index].dataSource"
-                  :header-cell-style="headerrowClass"
-                  ref="accountTable"
-                  style="height: 100%"
-                  border
-                >
-                  <el-table-column
-                    v-for="(item, index) in elements[index].propLabel"
-                    :key="index"
-                    :prop="item.prop"
-                    :label="item.label"
-                    label-class-name="label-column"
+        <div class="echarts-wrapper">
+          <div class="echarts-container" id="echarts-container">
+            <grid-layout
+              :layout.sync="layout"
+              :col-num="colNum"
+              :row-height="rowHeight"
+              :vertical-compact="false"
+              :use-css-transforms="true"
+              :is-draggable="false"
+              :is-resizable="false"
+              :margin="[0, 0]"
+              >
+              <grid-item v-for="(item, index) in layout"
+                :x="item.x"
+                :y="item.y"
+                :w="item.w"
+                :h="item.h"
+                :i="item.i"
+                :key="item.i">
+                <span v-if="elements[index].type=='text'">{{ elements[index].dataSource? elements[index].dataSource: " " }}</span>
+                <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
+                <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
+                <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
+                <div v-if="elements[index].type=='table'" class="table-wrapper">
+                  <el-table
+                    :data="elements[index].dataSource"
+                    ref="accountTable"
+                    style="height: 100%"
+                    border
                   >
-                  </el-table-column>
-                </el-table>
-              </div>
-            </grid-item>
-          </grid-layout>
+                    <el-table-column
+                      v-for="(item, index) in elements[index].propLabel"
+                      :key="index"
+                      :prop="item.prop"
+                      :label="item.label"
+                      label-class-name="label-column"
+                    >
+                    </el-table-column>
+                  </el-table>
+                </div>
+              </grid-item>
+            </grid-layout>
+          </div>
         </div>
       </section>
     </section>
@@ -88,10 +89,12 @@
     .main-content {
       padding-bottom: 25px;
     }
-    .echarts-container {
+    .echarts-wrapper {
       background: #fff;
+      padding: 20px;
+    }
+    .echarts-container {
       width: 100%;
-      border: 1px solid #1890ff;
       position: relative;
     }
     .table-wrapper {

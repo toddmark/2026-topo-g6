@@ -2,134 +2,14 @@
   <div class="container dataSet-container">
     <div class="main-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="addDataSet">新增</hite-button>
-        <hite-button type="primary" @click="batchDelDataSet">删除</hite-button>
       </div>
       <div class="main-content">
-        <el-table
-          max-height="650"
-          :data="tableData"
-          @selection-change="handleSelectionChange"
-          :header-cell-style="headerrowClass"
-          :row-key="getRowKeys"
-          :border="true"
-        >
-          <!-- 宽1632px -->
-          <el-table-column 
-            key="1" 
-            type="selection" 
-            width="57" 
-            min-width="26" 
-            :reserve-selection="true"
-            align="center"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="alias"
-            label="数据集标识"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="name"
-            label="数据集名称"
-            width="183"
-            min-width="50"
-            class-name="blue-column"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <a @click="dataSetDetail(scope.row.id)">{{ scope.row.name }}</a>
-            </template>
-          </el-table-column>
-          <el-table-column
-            prop="reportDataSourceName"
-            label="数据源"
-            width="262"
-            min-width="70"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="description"
-            label="描述"
-            width="262"
-            min-width="70"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="flag"
-            label="标记"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
-            </template>
-          </el-table-column>
-          <el-table-column
-            prop="updatedTime"
-            label="更新时间"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            label="操作"
-            width="149"
-            min-width="115"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <hite-tooltip content="编辑" placement="top">
-                <a @click="dataSetEdit(scope.row.id)">
-                  <svg-icon
-                    icon-class="account-edit"
-                    style="width: 16px; height: 16px"
-                    class-name="account-edit"
-                  />
-                </a>
-              </hite-tooltip>
-              <hite-tooltip content="删除" placement="top">
-                <hite-button
-                  @click="delDataSet(scope.row)"
-                  type="text"           
-                >
-                  <svg-icon
-                    v-if="scope.row.dicType == '1'"
-                    icon-class="account-deltrans"
-                    style="width: 16px; height: 16px"
-                    class-name="account-deltrans"
-                  />
-                  <svg-icon
-                    v-else
-                    icon-class="account-del"
-                    style="width: 16px; height: 16px"
-                    class-name="account-del"
-                  />
-                </hite-button>
-              </hite-tooltip>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-      <div class="pagination">
-        <el-pagination
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-          :current-page="pageNum"
-          :page-sizes="pageSizes"
-          :page-size="pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="totalCount"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
+        <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSetList">
+          <template #headers>     
+            <hite-button type="primary" @click="addDataSet">新增</hite-button>
+            <hite-button type="primary" @click="batchDelDataSet">删除</hite-button>
+          </template>
+        </hite-main-table>
       </div>
     </div>
   </div>

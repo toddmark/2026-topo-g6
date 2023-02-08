@@ -13,13 +13,15 @@
         myChart: null,
         data: {
           dataSource: {
-            name: 'SERIES 1',
+            xAxis: [1, 2],
             series: [{
-              name: 'JDBC',
-              value: '1'
+              type: 'bar',
+              name: '小明',
+              data: [30, 15]
             }, {
-              name: 'RESTFul',
-              value: '1'
+              type: 'bar',
+              name: '小黄',
+              data: [20, 50]
             }]
           }
         }
@@ -45,8 +47,8 @@
           },
           grid: {
             top: 60,
-            left: 20,
-            right: 20,
+            left: 0,
+            right: 0,
             bottom: 20,
             containLabel: true
           },
@@ -54,18 +56,13 @@
             show: true
           },
           xAxis: {
-            type: 'category'
+            type: 'category',
+            data: this.data.dataSource.xAxis
           },
           yAxis: {
             type: 'value'
           },
-          series: [
-            {
-              name: this.data.dataSource.name,
-              data: this.data.dataSource.series,
-              type: 'bar'
-            }
-          ]
+          series: this.data.dataSource.series
         })
       },
     }

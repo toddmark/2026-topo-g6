@@ -74,13 +74,14 @@ export default {
       this.id = this.$route.params.id
       this.getData()
       window.addEventListener('resize', () => {
-        const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-        this.colWidth = containerWidth / this.colNum
-        this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
-
+        if(document.querySelector('.echarts-container')) {
+          const containerWidth = document.querySelector('.echarts-container').offsetWidth
+          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
+          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+          this.colWidth = containerWidth / this.colNum
+          this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
+        }
       })
     },
     editorInit: function () {

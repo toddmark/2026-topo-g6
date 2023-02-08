@@ -43,17 +43,12 @@
           },
           xAxis: {
             type: 'category',
+            data: this.data.dataSource.xAxis
           },
           yAxis: {
             type: 'value'
           },
-          series: [
-            {
-              name: this.data.dataSource.name,
-              data: this.data.dataSource.series,
-              type: 'line'
-            }
-          ]
+          series: this.data.dataSource.series
         })
       }
     }

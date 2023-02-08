@@ -1,20 +1,11 @@
 import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
 import vcrontab from "vcrontab";
-import VueGridLayout from 'vue-grid-layout';
-import BarChart from './chartItems/barChart.vue'
-import LineChart from './chartItems/lineChart.vue'
-import PieChart from './chartItems/pieChart.vue'
 
 export default {
   name: 'reportRuleEdit',
   components: {
     vcrontab,
-    GridLayout: VueGridLayout.GridLayout,
-    GridItem: VueGridLayout.GridItem,
-    BarChart,
-    LineChart,
-    PieChart,
   },
   data() {
     let checkReportType = (rule, value, callback) => {
@@ -75,16 +66,6 @@ export default {
       // 默认每页显示的条数（可修改）
       reportTemplatePageSize: 10,
       selectedTemplate: null,
-      dialogPreviewVisible: false,
-      colNum: 30,
-      rowHeight: 30,
-      colWidth: 0,
-      scaleRatio: 1,
-      layout: [],
-      maxEx: 0,
-      maxEy: 0,
-      minEy: 0,
-      elements: []
     }
   },
   created() {
@@ -143,65 +124,6 @@ export default {
       this.$toPage({
         name: 'reportRuleAdd'
       });
-    },
-    previewReportTemplate(id) {
-      this.layout = []
-      reportTemplateService.previewReportTemplate(this.form.reportTemplateId).then(res => {
-        this.dialogPreviewVisible = true
-        this.$nextTick(() => {
-          let minEx = 0
-          this.elements = res.data.elements
-          this.elements.forEach((item, index) => {
-            if(index === 0) {
-              this.minEy = item.y + item.height
-              minEx = item.x + item.width
-            }
-            if(this.maxEy < (item.y + item.height)) {
-              this.maxEy = item.y + item.height
-            }
-            if(this.minEy > (item.y + item.height)) {
-              this.minEy = item.y + item.height
-            }
-            if(this.maxEx < (item.x + item.width)) {
-              this.maxEx = item.x + item.width
-            }
-            if(minEx > (item.x + item.width)) {
-              minEx = item.x + item.width
-            }
-            if(item.type == 'table') {
-              const propLabel = []
-              item.columnList.forEach(col => {
-                propLabel.push({
-                  prop: col.expression,
-                  label: col.text
-                })
-              })
-              item.propLabel = propLabel
-            }
-          })
-          const originalColWidth = this.maxEx / this.colNum
-          const originalRowHeight = Math.floor(this.minEy / 10)
-          this.elements.forEach((item, index) => {
-            let x = Math.floor(item.x / originalColWidth)
-            let y = Math.floor(item.y / originalRowHeight)
-            let w = Math.floor(item.width / originalColWidth) <=0 ? 1: Math.floor(item.width / originalColWidth)
-            let h = Math.floor(item.height / originalRowHeight) <=0 ? 1: Math.floor(item.height / originalRowHeight)
-            this.layout.push({
-              x,
-              y,
-              w,
-              h,
-              i: index
-            })
-          })
-          const containerWidth = document.querySelector('.echarts-container').offsetWidth
-          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-          this.colWidth = containerWidth / this.colNum
-          this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
-        })
-      })
     },
     save() {
       this.$refs.form.validate((valid) => {

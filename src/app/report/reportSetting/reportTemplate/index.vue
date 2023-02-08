@@ -1,157 +1,13 @@
 <template>
   <div class="container reportTemplate-container">
     <div class="main-wrapper">
-      <div class="btns-wrapper">
-        <hite-button type="primary" @click="addReportTemplate">新增</hite-button>
-        <hite-button type="primary" @click="batchDelReportTemplate">删除</hite-button>
-        <!-- <hite-button type="primary" @click="importReportTemplate">导入</hite-button> -->
-      </div>
       <div class="main-content">
-        <el-table
-          max-height="650"
-          :data="tableData"
-          @selection-change="handleSelectionChange"
-          :header-cell-style="headerrowClass"
-          :row-key="getRowKeys"
-          :border="true"
-        >
-          <!-- 宽1632px -->
-          <el-table-column 
-            key="1" 
-            type="selection" 
-            width="57" 
-            min-width="26" 
-            :reserve-selection="true"
-            align="center"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="name"
-            label="模板名称"
-            width="183"
-            min-width="50"
-            class-name="blue-column"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <a @click="reportTemplateDetail(scope.row.id)">{{ scope.row.name }}</a>
-            </template>
-          </el-table-column>
-          <el-table-column
-            prop="version"
-            label="模板版本"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="source"
-            label="模板来源"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <hite-enum :value="scope.row.source" enum="report_temp_source" ></hite-enum>
-            </template>
-          </el-table-column>
-          <el-table-column
-            prop="description"
-            label="描述"
-            width="262"
-            min-width="70"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="flag"
-            label="标记"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
-            </template>
-          </el-table-column>
-          <el-table-column
-            prop="updatedTime"
-            label="更新时间"
-            width="183"
-            min-width="50"
-            label-class-name="label-column"
-          >
-          </el-table-column>
-          <el-table-column
-            label="操作"
-            width="149"
-            min-width="115"
-            label-class-name="label-column"
-          >
-            <template slot-scope="scope">
-              <hite-tooltip content="预览" placement="top">
-                <a @click="reportTemplatePreview(scope.row.id)">
-                  <svg-icon
-                    icon-class="preview"
-                    style="width: 16px; height: 16px"
-                    class-name="preview"
-                  />
-                </a>
-              </hite-tooltip>
-              <!-- <hite-tooltip content="导出" placement="top">
-                <a @click="exportReportTemplate(scope.row.id)">
-                  <svg-icon
-                    icon-class="account-edit"
-                    style="width: 16px; height: 16px"
-                    class-name="account-edit"
-                  />
-                </a>
-              </hite-tooltip> -->
-              <hite-tooltip content="编辑" placement="top">
-                <a @click="reportTemplateEdit(scope.row.id)">
-                  <svg-icon
-                    icon-class="account-edit"
-                    style="width: 16px; height: 16px"
-                    class-name="account-edit"
-                  />
-                </a>
-              </hite-tooltip>
-              <hite-tooltip content="删除" placement="top">
-                <hite-button
-                  @click="delReportTemplate(scope.row)"
-                  type="text"           
-                >
-                  <svg-icon
-                    v-if="scope.row.dicType == '1'"
-                    icon-class="account-deltrans"
-                    style="width: 16px; height: 16px"
-                    class-name="account-deltrans"
-                  />
-                  <svg-icon
-                    v-else
-                    icon-class="account-del"
-                    style="width: 16px; height: 16px"
-                    class-name="account-del"
-                  />
-                </hite-button>
-              </hite-tooltip>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-      <div class="pagination">
-        <el-pagination
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-          :current-page="pageNum"
-          :page-sizes="pageSizes"
-          :page-size="pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="totalCount"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
+        <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
+          <template #headers>     
+            <hite-button type="primary" @click="addReportTemplate">新增</hite-button>
+            <hite-button type="primary" @click="batchDelReportTemplate">删除</hite-button>
+          </template>
+        </hite-main-table>
       </div>
     </div>
     <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" append-to-body>
@@ -174,14 +30,13 @@
               :h="item.h"
               :i="item.i"
               :key="item.i">
-              <span v-if="elements[index].type=='text'">{{ elements[index].data? elements[index].data: " " }}</span>
+              <span v-if="elements[index].type=='text'">这是文字</span>
               <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
               <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
               <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
               <div v-if="elements[index].type=='table'" class="table-wrapper">
                 <el-table
                   :data="[]"
-                  :header-cell-style="headerrowClass"
                   ref="accountTable"
                   style="height: 100%"
                   border
@@ -307,10 +162,10 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  padding: 20px;
+  background: #fff;
   .echarts-container {
-    background: #fff;
     width: 100%;
-    border: 1px solid #1890ff;
     position: relative;
   }
   .table-wrapper {

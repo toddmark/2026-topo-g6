@@ -24,7 +24,6 @@
     methods: {
       init() {
         this.myChart = echarts.init(document.getElementById('main' + this.index))
-        console.log('this.data.dataSource:', this.data.dataSource);
         this.myChart.setOption({
           toolbox: {
             show: false
@@ -43,18 +42,13 @@
             show: true
           },
           xAxis: {
-            type: 'category'
+            type: 'category',
+            data: this.data.dataSource.xAxis
           },
           yAxis: {
             type: 'value'
           },
-          series: [
-            {
-              name: this.data.dataSource.name,
-              data: this.data.dataSource.series,
-              type: 'bar'
-            }
-          ]
+          series: this.data.dataSource.series
         })
       },
     }

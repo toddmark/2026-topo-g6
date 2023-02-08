@@ -30,12 +30,12 @@ export default {
       selValue: this.value
     };
   },
-  // watch: {
-  //   value(val) {
-  //     this.selValue = val;
-  //     this.listDict();
-  //   },
-  // },
+  watch: {
+    value(val) {
+      this.selValue = val;
+      this.listDict();
+    },
+  },
   //不会有异步数值变化，value是scope.row.flag
   mounted(){
     this.listDict();
