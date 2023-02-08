@@ -109,7 +109,7 @@ export default {
           raw.act(row, index);
         }
         let v = true;
-        if (action.validate != null && typeof (action.validate) === 'function') {
+        if (raw.validate != null && typeof (raw.validate) === 'function') {
           v = raw.validate(row, index);
         }
         if (v == true) {
