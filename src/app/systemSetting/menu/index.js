@@ -151,8 +151,8 @@ export default {
       //this.getRoles()
     },
     methods: {
-      allowDrop(draggingNode, dropNode){
-        if(dropNode.data.type != "group" && dropNode.data.flag == 0)
+      allowDrop(draggingNode, dropNode, type){
+        if(dropNode.data.type != "group" && dropNode.data.flag == 0 && type != "prev")
           return false
         return true
       },
@@ -225,7 +225,7 @@ export default {
           title: "",
           icon: "",
           flag: "1",
-          type: "外部页面",
+          type: "outer",
           description: "",
           path: "",
           url: "",

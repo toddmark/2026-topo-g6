@@ -26,7 +26,7 @@
             ref="tree">
           </el-tree> -->
           <!--             v-else-->
-          <el-tree           
+          <hite-tree           
             class="filter-tree"
             :data="treeData"
             :props="defaultProps"
@@ -40,7 +40,7 @@
             @node-click="getMenuInfo"
             :render-content="renderContent"
             ref="tree">
-          </el-tree>
+          </hite-tree>
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">

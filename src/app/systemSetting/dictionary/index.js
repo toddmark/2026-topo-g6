@@ -6,7 +6,8 @@ export default {
     },
     computed: {
     },
-    activated(){
+    activated() {
+      this.$refs.table.reloadData();
     },
     created() {
     },
@@ -67,9 +68,11 @@ export default {
           if(res.status === 200) {
             this.$message({
               message: '删除成功:'+res.message,
-              type: 'success'
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
             });
-            this.$refs.table.reloadData();
           } else {
             this.$message({
               message: '删除失败:'+res.message,
@@ -98,7 +101,10 @@ export default {
           if(res.status === 200) {
             this.$message({
               message: '删除成功'+res.message,
-              type: 'success'
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
             });
           } else {
             this.$message({
