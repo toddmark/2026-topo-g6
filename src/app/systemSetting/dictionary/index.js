@@ -66,7 +66,7 @@ export default {
         dictionaryService.deleteDictionarys(names).then(res => {
           if(res.status === 200) {
             this.$message({
-              message: '删除成功',
+              message: '删除成功:'+res.message,
               type: 'success'
             });
             this.$refs.table.reloadData();
@@ -97,7 +97,7 @@ export default {
         dictionaryService.deleteDictionarys(row.name).then(res => {
           if(res.status === 200) {
             this.$message({
-              message: '删除成功',
+              message: '删除成功'+res.message,
               type: 'success'
             });
           } else {

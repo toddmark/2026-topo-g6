@@ -165,7 +165,11 @@ export default {
       getData() {
         //console.log("执行一次getdata")
         menuService.queryMenu().then(res => {
-          this.treeData = res.data
+          if(res.status == 200){
+            this.treeData = res.data
+          }else{
+            this.$message.error(res.message);
+          }
         }) 
       },
 
@@ -252,38 +256,22 @@ export default {
         var numReg = /^[a-zA-Z_]+$/
         var numRe = new RegExp(numReg)
         if(this.form.name == '')
-          this.$alert('要填必填项标识', '要填必填项标识', {
-            confirmButtonText: '确定',
-            callback: action => {
-              this.$message({
-                type: 'info',
-                message: `action: ${ action }`
-              });
-            }
+          this.$message({
+            message: '要填必填项标识',
+            type: 'warning',
           });
-
         else if(this.form.name != '' && !numRe.test(this.form.name))
-            this.$alert('标识必须为全英文或下划线', '标识必须为全英文或下划线', {
-              confirmButtonText: '确定',
-              callback: action => {
-                this.$message({
-                  type: 'info',
-                  message: `action: ${ action }`
-                });
-              }
-            });
+          this.$message({
+            message: '标识必须为全英文或下划线',
+            type: 'warning',
+          });
 
         else if(this.nameIsRepeated(this.treeData)){
           this.isNameRepeated = false
-          this.$alert('标识有重复', '标识有重复', {
-            confirmButtonText: '确定',
-            callback: action => {
-              this.$message({
-                type: 'info',
-                message: `action: ${ action }`
-              });
-            }
-          });      
+          this.$message({
+            message: '标识有重复',
+            type: 'warning',
+          });     
         }
         else{
           if(this.form.title == '')
@@ -353,7 +341,8 @@ export default {
           <span class="custom-tree-node" on-mouseover={()=>{this.$set(data, 'is_show', true)}}  on-mouseout={()=>{this.$set(data, 'is_show', false)}}>
             <span>{node.label}</span>
             <span class="node-btns" style={{'visibility': data.is_show? 'visible': 'hidden'}}>
-              <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>
+            { (data.flag == '0' && data.type == 'group') && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i> }
+            { data.flag != '0'  && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i> }  
               {/* <i class="btn-icon el-icon-edit" on-click={(e) => this.newMenu(e, data.name)}></i> */}
               { data.flag !== '0' && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMenu(e, data.name, node, data)}></i> }
             </span>
@@ -369,10 +358,11 @@ export default {
         menuService.saveMenu(this.treeData).then(res => {
           if(res.status === 200) {
             this.$message({
-              message: '保存成功',
+              message: res.message,
               type: 'success'
-            });
-          } 
+            })
+          }else
+            this.$message.error(res.message)
         })
         location.reload()
         //this.$refreshPage()

@@ -43,13 +43,20 @@ export default {
   methods: {
     getData() {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
-        this.form = res.data ? res.data : {}
-        if (this.form.flag == "0")
-          this.form.flag = "系统"
-        if (this.form.flag == "1")
-          this.form.flag = "自定义"
-        if (!this.form.options) {
-          this.form.options = []
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });
+          this.form = res.data ? res.data : {}
+          if (this.form.flag == "0")
+            this.form.flag = "系统"
+          if (this.form.flag == "1")
+            this.form.flag = "自定义"
+          if (!this.form.options) 
+            this.form.options = []
+        }else {
+          this.$message.error(res.message);
         }
       })
     },

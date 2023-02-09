@@ -45,14 +45,9 @@ export default {
         if (valid) {
 
           if (this.form.options.length == 0) {
-            this.$alert('请填写至少一个选项', '请填写至少一个选项', {
-              confirmButtonText: '确定',
-              callback: action => {
-                this.$message({
-                  type: 'info',
-                  message: `action: ${action}`
-                });
-              }
+            this.$message({
+              message: '请填写至少一个选项',
+              type: 'warning',
             });
             return false;
           }
@@ -64,14 +59,9 @@ export default {
             optionValue.push(val.value)
             optionLabel.push(val.label)
             if (val.label == null || val.value == null || val.label == '' || val.value == '') {
-              this.$alert('有选项值或选项名称漏填', '有选项值或选项名称漏填', {
-                confirmButtonText: '确定',
-                callback: action => {
-                  this.$message({
-                    type: 'info',
-                    message: `action: ${action}`
-                  });
-                }
+              this.$message({
+                message: '有选项值或选项名称漏填',
+                type: 'warning',
               });
               return false;
               //if(this.form.dataType == "boolean" && this.form.options.value.toLowerCase() != "true")
@@ -82,26 +72,16 @@ export default {
             var numReg = /^[0-9]+$/
             var numRe = new RegExp(numReg)
             if (this.form.dataType == "number" && !numRe.test(val.value)) {
-              this.$alert('数据类型为number时,选项值需要为number', '选项值需要为number', {
-                confirmButtonText: '确定',
-                callback: action => {
-                  this.$message({
-                    type: 'info',
-                    message: `action: ${action}`
-                  });
-                }
+              this.$message({
+                message: '数据类型为number时,选项值需要为number',
+                type: 'warning',
               });
               return false;
             }
             if (this.form.dataType == "boolean" && val.value !="true" && val.value !="false") {
-              this.$alert('数据类型为boolean时,选项值需要为boolean', '选项值需要为boolean', {
-                confirmButtonText: '确定',
-                callback: action => {
-                  this.$message({
-                    type: 'info',
-                    message: `action: ${action}`
-                  });
-                }
+              this.$message({
+                message: '数据类型为boolean时,选项值需要为boolean',
+                type: 'warning',
               });
               return false;
             }
@@ -114,14 +94,9 @@ export default {
           let new_optionLabel = Array.from(new Set(optionLabel))
           if (new_optionValue.length != this.form.options.length
             || new_optionLabel.length != this.form.options.length) {
-            this.$alert('有选项值或选项名称重复', '有选项值或选项名称重复', {
-              confirmButtonText: '确定',
-              callback: action => {
-                this.$message({
-                  type: 'info',
-                  message: `action: ${action}`
-                });
-              }
+            this.$message({
+              message: '有选项值或选项名称重复',
+              type: 'warning',
             });
             return false;
           }
@@ -134,13 +109,15 @@ export default {
             //console.log(res)
             if (res.status === 200) {
               this.$message({
-                message: '保存成功',
+                message: res.message,
                 type: 'success',
                 onClose: () => {
                   // this.$router.go(-1)
                   this.$toPage({ name: 'dictionary' }, true)
                 }
               });
+            }else {
+              this.$message.error(res.message);
             }
           })
           dictionaryService.cacheDictionary()
