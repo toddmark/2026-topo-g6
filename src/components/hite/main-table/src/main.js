@@ -69,13 +69,13 @@ export default {
       this.loadPage();
     },
     onCurrent(val) {
-      this.$emit('');
+      this.$emit('current',val);
     },
     onRowClick(val) {
-      this.$emit('');
+      this.$emit('rowClick', val);
     },
     onRowDBClick(val) {
-      this.$emit('');
+      this.$emit('rowDBClick', val);
     },
     onPageNumChange(pageNum) {
       this.config.pageNum = pageNum;

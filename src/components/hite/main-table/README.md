@@ -9,11 +9,13 @@
 * config: v-model绑定，表格的定义，内容和格式如下:
     {
         selectMode: "multi",    --选择模式，非必填，可选值包括: multi(多选), single(单选), null(无)
-        columns:[],             --列定义，结构如下
+        columns:[],             --列定义，结构如下 见static-table 的 columns 定义
                                     -- {    name: "flag"    -- 数据字段
                                             label: "标记",  -- 标题
                                             width:80,       -- 宽度 非必填，默认100
                                             widthFixed:true -- 固定宽度 非必填，默认false
+                                            sort: true,     -- 是否可排序，非必填，默认值 true
+                                            search: true,   -- 是否可搜索(包括高级搜索和模糊匹配)，非必填，默认值 true
                                             type: String,   -- 类型，非必填, 默认String 
                                                                     目前可选项String, Date, "enum", "router", "template", "eval", "ip"
                                                                     每种类型的使用方法另外介绍
@@ -21,8 +23,9 @@
                                             options:[],     -- 选项，非必填，type为 "enum" 时使用
                                             router:         -- 路由信息，当type为 "router"时使用
                                                                     -- 格式如下： {name: "dictionaryDetail", params: "name"}  还有其他格式，回头补充
+                                                                    
                                         }, 
-          operation:            --操作列信息，格式如下
+        operation:              --操作列信息，格式如下
                                     {
                                         label: "操作"   -- 操作列标题 非必填
                                         width: 100      -- 操作列宽度 非必填
@@ -38,8 +41,12 @@
 * page： 当页数据
 
 ## events
-* load: 加载回调, 手动完成数据加载，需要修改 config.total 
+* load: 加载回调, 回调参数:config(通用的分页查询参数), 手动完成数据加载，需要修改 config.total 
+* selectionChange: 选择事件回调，回调参数 selection, 当单选时为object, 多选时为数组
 
+## methods
+* reloadData: 手动刷新数据，执行此method回触发 load event 
+* getSelection: 读取当前表格的选中情况，返回值selection, 当单选时为object, 多选时为数组
 
 ## demo
 可参考 dictionary/index.vue

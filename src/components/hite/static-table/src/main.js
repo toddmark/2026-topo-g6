@@ -36,7 +36,8 @@ export default {
   },
   data() {
     return {
-      selection: [],
+      selection: null,
+      single: null,
       sort: { prop: '', order: '' },
     };
   },
@@ -44,6 +45,13 @@ export default {
     if (this.config != null) {
       if (this.config.selectMode == null) {
         this.config.selectMode = "multi";
+      }
+      if(this.config.selectMode == "multi"){
+        this.selection = [];
+      }else if(this.config.selectMode == "single"){
+        this.selection = {};
+      }else{
+        this.selection = null;
       }
       if (this.config.columns == null) {
         this.config.columns = [];
@@ -80,8 +88,16 @@ export default {
     rowDBClick(row, column, event) {
       this.$emit("rowDBClick", row, column, event);
     },
+    onSingleSelect(row){
+      if(this.config.selectMode == "single"){
+        this.selection = row;
+        this.$forceUpdate();
+        this.$emit('selectionChange', this.selection);
+      }
+    },
     onSelectionChange(val) {
       this.selection = val;
+      this.$emit('selectionChange', this.selection);
     },
     getSelection(){
       return this.selection;
@@ -222,7 +238,11 @@ export default {
   watch: {
     value: {
       handler(v) {
-        this.selection = [];
+        if(this.config.selectMode == "multi"){
+          this.selection = [];
+        }else if(this.config.selectMode == "single"){
+          this.selection = null;
+        }
       }
     },
   }

@@ -1,11 +1,16 @@
 <template>
   <el-table ref="table" style="width: 100%" fit :stripe="config.stripe" lazy :data="value" :default-sort="config.sort"
     @sort-change="sortChange" 
-    @current-change="handleCurrentChange" @selection-change="onSelectionChange" 
+    @current-change="onSingleSelect" @selection-change="onSelectionChange" 
     @row-click="rowClick" @row-dblclick="rowDBClick">
     <template v-if="!readonly">
-      <el-table-column type="selection" label width="50" align="center" v-if="config.selectMode == 'multi'" />
-      <el-table-column type="selection" label width="50" align="center" v-else-if="config.selectMode == 'single'" />
+      <el-table-column type="selection" fixed="left" label width="50" align="center" v-if="config.selectMode == 'multi'">
+			</el-table-column>
+      <el-table-column label="选择" width="55" v-else-if="config.selectMode == 'single'">
+        <template slot-scope="scope">
+          <el-radio v-model="selection" :label="scope.row"><i></i></el-radio>
+        </template>
+      </el-table-column>
     </template>
     <template v-for="(column, index) in config.columns">
       <el-table-column show-overflow-tooltip v-if="column.hidden != true" :key="index" 
