@@ -9,39 +9,42 @@ export default {
       LeftRightTemplate
     },
     data(){
-      const validateType = (rule, value, callback) => {
-        if (!this.isSelectNodeLeaf) {
-          callback()
-          return
-        } 
-        if (value === '') {
-          callback(new Error('请选择界面类型'))
-        } else {
-          callback();
-        }
-      }
-      const validateDashBoardId = (rule, value, callback) => {
-        if (!this.isSelectNodeLeaf || this.form.type !== '仪表盘') {
-          callback()
-          return
-        } 
-        if (value === '') {
-          callback(new Error('请选择仪表盘'))
-        } else {
-          callback();
-        }
-      }
-      const validatePATH = (rule, value, callback) => {
-        if (!this.isSelectNodeLeaf || this.form.type !== '外部页面') {
-          callback()
-          return
-        } 
-        if (value === '') {
-          callback(new Error('请输入PATH'))
-        } else {
-          callback();
-        }
-      }
+      //没有保存按钮了，不好判断
+      // const validateType = (rule, value, callback) => {
+      //   if (!this.isSelectNodeLeaf) {
+      //     callback()
+      //     return
+      //   } 
+      //   if (value === '') {
+      //     callback(new Error('请选择界面类型'))
+      //   } else {
+      //     callback();
+      //   }
+      // }
+      //可以允许不填仪表盘内容
+      // const validateDashBoardId = (rule, value, callback) => {
+      //   if (!this.isSelectNodeLeaf || this.form.type !== '仪表盘') {
+      //     callback()
+      //     return
+      //   } 
+      //   if (value === '') {
+      //     callback(new Error('请选择仪表盘'))
+      //   } else {
+      //     callback();
+      //   }
+      // }
+      //可以允许不填外部页面url
+      // const validatePATH = (rule, value, callback) => {
+      //   if (!this.isSelectNodeLeaf || this.form.type !== '外部页面') {
+      //     callback()
+      //     return
+      //   } 
+      //   if (value === '') {
+      //     callback(new Error('请输入PATH'))
+      //   } else {
+      //     callback();
+      //   }
+      // }
       return {
         filterText: '',
         treeData: [],
@@ -72,9 +75,6 @@ export default {
           // rolesPrivilsList: []
         },
         dialogAddVisible: false,
-        formTree: {},
-        findFatherRes: {},
-        validateRepeatedRes: -1,
         isNameRepeated: false,
         tempData:{},
         
@@ -125,9 +125,18 @@ export default {
           title: [
             { required: true, message: '请输入菜单名称', trigger: 'blur' }
           ],
-          type:  [{ validator: validateType, trigger: 'change' }],
-          dashBoardId: [{ validator: validateDashBoardId, trigger: 'change' }],
-          path: [{ validator: validatePATH, trigger: 'blur' }],
+          type: [
+            { required: true, message: '请输入界面类型', trigger: 'blur' }
+          ],
+          dashBoardId: [
+            { required: true, message: '请输入仪表盘', trigger: 'blur' }
+          ],
+          path: [
+            { required: true, message: '请输入PATH', trigger: 'blur' }
+          ],
+          //type:  [{ validator: validateType, trigger: 'change' }],
+          //dashBoardId: [{ validator: validateDashBoardId, trigger: 'change' }],
+          //path: [{ validator: validatePATH, trigger: 'blur' }],
         },
         activeNames: ['1', '2', '3'],
         newAuthData: {
@@ -146,20 +155,18 @@ export default {
     computed: {
     },
     created() {
+      //暂时不考虑权限和仪表盘
       //this.rolesPrivilsSeq = this.form.rolesPrivilsList.length
       this.getData()
       //this.getRoles()
     },
     methods: {
       allowDrop(draggingNode, dropNode, type){
-        if(dropNode.data.type != "group" && dropNode.data.flag == 0 && type != "prev")
+        if(dropNode.data.type != "group" && dropNode.data.flag == 0 && type != "prev"){
           return false
+        }
         return true
       },
-
-
-
-
 
       //ok，获取菜单树并获取最大id
       getData() {
@@ -181,9 +188,6 @@ export default {
 
         this.toAdd = false
         //判断是不是叶子节点决定是否隐藏界面信息
-        //this.isSelectNodeLeaf = node.isLeaf
-        //this.isSelectNodeLeaf = !data.children.length
-        //判断
         if(data.type == "group")
           this.isSelectNodeLeaf = false
         else if(data.type != "group" && node.isLeaf)
@@ -192,6 +196,7 @@ export default {
           this.isSelectNodeLeaf = false
         //深拷贝
         //this.form =JSON.parse(JSON.stringify(data))
+        //浅拷贝
         this.form = data
         //this.changeForm(this.treeData)       
       },
@@ -225,7 +230,7 @@ export default {
           title: "",
           icon: "",
           flag: "1",
-          type: "outer",
+          type: "inner",
           description: "",
           path: "",
           url: "",
@@ -234,6 +239,7 @@ export default {
         }
         e.cancelBubble = true
         this.toAdd = true
+        //将新增的节点的父节点浅拷贝给tempData
         this.tempData = data    
       },
       //ok,根据node的name判断是否重复
@@ -276,7 +282,7 @@ export default {
         else{
           if(this.form.title == '')
             this.form.title = this.form.name
-          //确定当前新增的node在树中的具体位置
+          //确定当前新增的node在树中的具体位置是this.tempData的子节点
           this.tempData.children.push(this.form)
           //this.getMenuInfo(this.form)
           this.dialogAddVisible = false
@@ -298,11 +304,13 @@ export default {
         // }
 
       },
+      //ok，新增菜单弹窗界面的取消按钮
       dialogDel(){
           //this.$refs.tree.remove(this.form.name)
           this.dialogAddVisible = false
-          this.isSelectNodeLeaf = false
-          this.toAdd = false
+          //显示新建界面且有界面信息栏目
+          this.isSelectNodeLeaf = true
+          this.toAdd = true
           this.form.type = ''
       },
       //下面删除节点的子函数,看看子节点的删除项有没有系统
@@ -350,11 +358,10 @@ export default {
         );
       },
 
-
       //关键词搜索的右边，保存菜单树
       saveMenu() {
-        console.log("执行一次saveMenu")
-        console.log(this.treeData)
+        //console.log("执行一次saveMenu")
+        //console.log(this.treeData)
         menuService.saveMenu(this.treeData).then(res => {
           if(res.status === 200) {
             this.$message({
@@ -369,7 +376,7 @@ export default {
         
         //this.$router.go(0)         
       },
-      //wait,外部界面需要判断
+      //wait,外部界面需要正常显示？
       toReviewPATH() {
         if (!this.form.path) {
           this.$message({

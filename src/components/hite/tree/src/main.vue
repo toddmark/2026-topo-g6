@@ -105,7 +105,10 @@
       },
       nodeClick(...args) {
         this.$emit('node-click', ...args);
-      }
+      },
+      remove (val) {
+        this.$refs.tree.remove(val)
+      },
     }
   };
 </script>
