@@ -64,7 +64,7 @@
     <hite-dialog title="数据源" :visible.sync="dialogReportDataSourceVisible" width="1275px" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSourceList" @rowClick="rowClick">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSourceList">
           </hite-main-table>
         </div>
         <div class="handle-box">

@@ -57,7 +57,7 @@ export default {
       dialogReportTemplateVisible: false,
       reportTemplateName: '',
       tableConfig: {
-        selectMode: "null",
+        selectMode: "single",
         columns:[
           { name: "name", label: "模板名称", width:120}, 
           { name: "version", label: "模板版本", width:80}, 
@@ -140,13 +140,11 @@ export default {
     openReportTemplateDialog() {
       this.dialogReportTemplateVisible = true
       this.$nextTick(() => {
-        this.$refs.table.setCurrentRow(this.selectedTemplate);
+        // this.$refs.table.setCurrentRow(this.selectedTemplate);
       })
     },
-    rowClick(row,column) {
-      this.selectedTemplate = row
-    },
     confirmAccount() {
+      this.selectedTemplate = this.$refs.table.getSelection()
       if (this.selectedTemplate == null) {
         this.$message({
           message: '请选择模板',
@@ -157,7 +155,7 @@ export default {
       this.form.reportTemplateId = this.selectedTemplate.id
       this.reportTemplateName = this.selectedTemplate.name
       this.dialogReportTemplateVisible = false
-      this.$refs.table.setCurrentRow()
+      // this.$refs.table.setCurrentRow()
     },
   },
 };

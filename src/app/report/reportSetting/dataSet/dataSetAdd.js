@@ -142,11 +142,8 @@ export default {
         // this.$refs.table.setCurrentRow(this.selectedDataSource);
       })
     },
-    rowClick(row,column) {
-      console.log('rowClick row:', row);
-      this.selectedDataSource = row
-    },
     confirmAccount() {
+      this.selectedDataSource = this.$refs.table.getSelection()
       if (this.selectedDataSource == null) {
         this.$message({
           message: '请选择数据源',
@@ -157,7 +154,7 @@ export default {
       this.form.reportDataSourceId = this.selectedDataSource.id
       this.reportDataSourceName = this.selectedDataSource.name
       this.dialogReportDataSourceVisible = false
-      this.$refs.table.setCurrentRow()
+      // this.$refs.table.setCurrentRow()
     },
   },
 };

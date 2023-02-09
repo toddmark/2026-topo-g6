@@ -15,7 +15,8 @@
     :beforeClose="beforeClose"
     :center="center"
     :destroyOnClose="destroyOnClose"
-    :visible.sync="visible"
+    :visible="visible"
+    @update:visible="updateVisible"
     @close="close"
     @closed="closed"
     @open="open"
@@ -103,6 +104,9 @@
       },
       opened() {
         this.$emit('opened');
+      },
+      updateVisible(v) {
+        this.$emit('update:visible', v);
       }
     }
   };

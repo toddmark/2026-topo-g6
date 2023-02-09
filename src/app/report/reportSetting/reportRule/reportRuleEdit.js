@@ -161,13 +161,11 @@ export default {
     openReportTemplateDialog() {
       this.dialogReportTemplateVisible = true
       this.$nextTick(() => {
-        this.$refs.table.setCurrentRow(this.selectedTemplate);
+        // this.$refs.table.setCurrentRow(this.selectedTemplate);
       })
     },
-    rowClick(row,column) {
-      this.selectedTemplate = row
-    },
     confirmAccount() {
+      this.selectedTemplate = this.$refs.table.getSelection()
       if (this.selectedTemplate == null) {
         this.$message({
           message: '请选择模板',
@@ -178,7 +176,7 @@ export default {
       this.form.reportTemplateId = this.selectedTemplate.id
       this.reportTemplateName = this.selectedTemplate.name
       this.dialogReportTemplateVisible = false
-      this.$refs.table.setCurrentRow()
+      // this.$refs.table.setCurrentRow()
     },
   },
 };

@@ -3,7 +3,7 @@
         <div style="padding-bottom: 12px;">
         <el-row ref="filter">
             <el-row>
-                <el-col :span="3">
+                <el-col :span="6">
                     <el-radio-group v-model="search.mode">
                         <el-radio-button :label="'keywords'">模糊搜索</el-radio-button>
                         <el-radio-button :label="'advanced'">高级搜索</el-radio-button>
@@ -14,7 +14,7 @@
                         <el-button slot="append" icon="el-icon-search" @click="onKeywordSearch"></el-button>
                     </el-input>
                 </el-col>
-                <el-col :span="15">
+                <el-col :span="12">
                     <slot name="headers"></slot>
                 </el-col>
             </el-row>

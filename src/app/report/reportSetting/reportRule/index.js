@@ -35,7 +35,7 @@ export default {
             {name: 'edit', label: "编辑", icon: "account-edit", act: this.reportRuleEdit, validate:(row, index)=>{
               return row.enable == "2";
             }},
-            {label: "删除", icon: "account-del", act: this.delReportItems, validate:(row, index)=>{
+            {label: "删除", icon: "account-del", act: this.delReportRule, validate:(row, index)=>{
               return row.enable == "2";
             }}
           ]

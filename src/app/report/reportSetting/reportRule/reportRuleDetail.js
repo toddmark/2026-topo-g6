@@ -138,30 +138,5 @@ export default {
         }
       });
     },
-    getRowKeys(row){
-      return row["id"]
-    },
-    headerrowClass({ rowIndex}) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
-    },
-    // 分页
-    // 每页显示的条数
-    handleSizeChange(val) {
-      // 改变每页显示的条数
-      this.reportTemplatePageSize = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
-      this.reportTemplateCurrentPage = 1;
-      this.getReportTemplateList()
-    },
-    // 显示第几页
-    handleCurrentChange(val) {
-      // 改变默认的页数
-      this.reportTemplateCurrentPage = val;
-      this.getReportTemplateList()
-    },
-    rowClick(row,column) {
-      this.selectedTemplate = row
-    },
   },
 };

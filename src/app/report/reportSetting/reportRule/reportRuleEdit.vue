@@ -123,7 +123,7 @@
     <hite-dialog title="报表模板" :visible.sync="dialogReportTemplateVisible" width="1275px" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList" @rowClick="rowClick">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           </hite-main-table>
         </div>
         <div class="handle-box">
