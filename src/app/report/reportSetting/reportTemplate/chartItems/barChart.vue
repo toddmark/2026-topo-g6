@@ -13,6 +13,9 @@
         myChart: null,
         data: {
           dataSource: {
+            title: {
+              text: 'bar'
+            },
             xAxis: [1, 2],
             series: [{
               type: 'bar',
@@ -39,6 +42,7 @@
       init() {
         this.myChart = echarts.init(document.getElementById('main' + this.index))
         this.myChart.setOption({
+          title: this.data.dataSource.title,
           toolbox: {
             show: false
           },

@@ -32,7 +32,13 @@ export default {
       elements: [],
       dataList: {},
       dataUrl: '',
-      reportType: []
+      reportType: [],
+      testTableConfig: {
+        selectMode: 'null',
+        columns:[
+        ],
+        stripe: false
+      },
     }
   },
   created() {
@@ -87,14 +93,15 @@ export default {
       return reportItemsService.previewRecord(this.id).then(res => {
         let minEx = 0
         let retJson = JSON.parse(res.data)
+        console.log('retJson:', retJson);
         this.elements = retJson.elements
-        console.log('this.elements:', this.elements);
         this.dataList = retJson.dataList
+        const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
+        const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
         this.elements.forEach((item, index) => {
           if(item.type == 'text') {
             let textFieldExpression = item.textFieldExpression
-            const reg = /\$P{([a-zA-Z_0-9\.]+)}/
-            const express = this.extractExpress(reg, textFieldExpression)
+            const express = this.extractExpress(pReg, textFieldExpression)
             let text = ''
             if(express.isExp) {
               text = this.dataList[express.express]
@@ -104,14 +111,22 @@ export default {
             item.dataSource = text
           } else {
             let dataSourceExpression = item.dataSourceExpression
-            const reg = /\$P{(\w+)}/
-            const express = this.extractExpress(reg, dataSourceExpression)
+            const express = this.extractExpress(pReg, dataSourceExpression)
             let seriesData = this.dataList[express.express]
             if(item.type == 'pieChart') {
               const series = []
-              const reg=/\$F{(\w+)}/
-              const keyExpression = this.extractExpress(reg, item.keyExpression)
-              const valueExpression = this.extractExpress(reg, item.valueExpression)
+              const keyExpression = this.extractExpress(fReg, item.keyExpression)
+              const valueExpression = this.extractExpress(fReg, item.valueExpression)
+              const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
+              let title = ''
+              if(titleExpression) {
+                if(titleExpression.isExp) {
+                  const willReplaceStr = pReg.exec(item.titleExpression)[0]
+                  title = item.titleExpression.replace(willReplaceStr, this.dataList[titleExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
+                } else {
+                  title = titleExpression.finalStr
+                }
+              }
               seriesData.forEach(data => {
                 series.push({
                   name: data[keyExpression.express],
@@ -119,19 +134,32 @@ export default {
                 })
               })
               item.dataSource = {
+                title: {
+                  text: title,
+                  show: !!title
+                },
                 series: series
               }
             } else if(item.type == 'barChart') {
               const series = []
               const xAxis = []
-              const reg=/\$F{(\w+)}/
-              const seriesExpression = this.extractExpress(reg, item.seriesExpression)
-              const categoryExpression = this.extractExpress(reg, item.categoryExpression)
-              const valueExpression = this.extractExpress(reg, item.valueExpression)
+              const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
+              const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
+              const valueExpression = this.extractExpress(fReg, item.valueExpression)
+              const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
+              let title = ''
+              if(titleExpression) {
+                if(titleExpression.isExp) {
+                  const willReplaceStr = pReg.exec(item.titleExpression)[0]
+                  title = item.titleExpression.replace(willReplaceStr, this.dataList[titleExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
+                } else {
+                  title = titleExpression.finalStr
+                }
+              }
               const obj = {}
               seriesData.forEach(data => {
                 if(seriesExpression.isExp) {
-                  const willReplaceStr = reg.exec(item.seriesExpression)[0]
+                  const willReplaceStr = fReg.exec(item.seriesExpression)[0]
                   const key = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
                   if(!obj[key]) {
                     obj[key] = []
@@ -157,19 +185,32 @@ export default {
               }
               item.dataSource = {
                 xAxis,
+                title: {
+                  text: title,
+                  show: !!title
+                },
                 series: series
               }
             } else if(item.type == 'lineChart') {
               const series = []
               const xAxis = []
-              const reg=/\$F{(\w+)}/
-              const seriesExpression = this.extractExpress(reg, item.seriesExpression)
-              const categoryExpression = this.extractExpress(reg, item.categoryExpression)
-              const valueExpression = this.extractExpress(reg, item.valueExpression)
+              const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
+              const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
+              const valueExpression = this.extractExpress(fReg, item.valueExpression)
+              const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
+              let title = ''
+              if(titleExpression) {
+                if(titleExpression.isExp) {
+                  const willReplaceStr = pReg.exec(item.titleExpression)[0]
+                  title = item.titleExpression.replace(willReplaceStr, this.dataList[titleExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
+                } else {
+                  title = titleExpression.finalStr
+                }
+              }
               const obj = {}
               seriesData.forEach(data => {
                 if(seriesExpression.isExp) {
-                  const willReplaceStr = reg.exec(item.seriesExpression)[0]
+                  const willReplaceStr = fReg.exec(item.seriesExpression)[0]
                   const key = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
                   if(!obj[key]) {
                     obj[key] = []
@@ -198,20 +239,24 @@ export default {
               }
               item.dataSource = {
                 xAxis,
+                title: {
+                  text: title,
+                  show: !!title
+                },
                 series: series
               }
             } else if(item.type == 'table') {    
               item.dataSource = seriesData
               const propLabel = []
-              const reg=/\$F{(\w+)}/
               item.columnList.forEach(col => {
-                const prop = this.extractExpress(reg, col.expression)
+                const prop = this.extractExpress(fReg, col.expression)
                 propLabel.push({
-                  prop: prop.express,
+                  name: prop.express,
                   label: col.text
                 })
               })
-              item.propLabel = propLabel
+              this.testTableConfig.columns = propLabel
+              item.tableConfig = this.testTableConfig
             }
           }
           if(index === 0) {

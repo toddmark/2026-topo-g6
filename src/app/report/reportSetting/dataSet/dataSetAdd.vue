@@ -32,7 +32,13 @@
                   <el-col :span="12">
                     <hite-form-item label="数据源" prop="reportDataSourceId">
                       <hite-input :value="reportDataSourceName" readonly="readonly">
-                        <hite-button class="icon-search" slot="append" icon="el-icon-search" @click="openReportDataSourceDialog"></hite-button>
+                        <svg-icon
+                          icon-class="select"
+                          slot="append"
+                          style="width: 16px; height: 16px"
+                          class-name="icon-search"
+                          @click="openReportDataSourceDialog"
+                        />
                       </hite-input>
                       <input v-model="form.reportDataSourceId" type="hidden" />
                     </hite-form-item>
@@ -57,75 +63,8 @@
     <hite-dialog title="数据源" :visible.sync="dialogReportDataSourceVisible" width="1275px" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <el-table
-            :data="reportDataSourceTableData"
-            :header-cell-style="headerrowClass"
-            :highlight-current-row="true"
-            :row-key="getRowKeys"
-            @row-click="rowClick"
-            ref="reportDataSourceTable"
-            border
-          >
-            <el-table-column
-              prop="name"
-              label="数据源名称"
-              width="183"
-              min-width="50"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-            <el-table-column
-              prop="dsType"
-              label="数据源类型"
-              width="262"
-              min-width="70"
-              label-class-name="label-column"
-            >
-              <template v-slot="scope">
-                <hite-enum :value="scope.row.dsType" enum="report_ds_type" ></hite-enum>
-              </template>
-            </el-table-column>
-            <el-table-column
-              prop="description"
-              label="描述"
-              width="262"
-              min-width="70"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-            <el-table-column
-              prop="flag"
-              label="标记"
-              width="183"
-              min-width="50"
-              label-class-name="label-column"
-            >
-              <template slot-scope="scope">
-                <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
-              </template>
-            </el-table-column>
-            <el-table-column
-              prop="updatedTime"
-              label="更新时间"
-              width="183"
-              min-width="50"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-          </el-table>
-        </div>
-        <div class="pagination">
-          <el-pagination
-            @size-change="handleSizeChange"
-            @current-change="handleCurrentChange"
-            :current-page="reportDataSourceCurrentPage"
-            :page-sizes="reportDataSourcePageSizes"
-            :page-size="reportDataSourcePageSize"
-            layout="total, sizes, prev, pager, next, jumper"
-            :total="reportDataSourceTotalCount"
-            popper-class="select_bottom"
-          >
-          </el-pagination>
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSourceList" @rowClick="rowClick">
+          </hite-main-table>
         </div>
         <div class="handle-box">
           <hite-button class="button-before" @click="confirmAccount">
@@ -137,22 +76,8 @@
     <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <el-table
-            :data="testTableData"
-            :header-cell-style="headerrowClass"
-            :row-key="getRowKeys"
-            ref="accountTable"
-            border
-          >
-            <el-table-column
-              v-for="(item, index) in testTableDataCols"
-              :key="index"
-              :prop="item"
-              :label="item"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-          </el-table>
+          <hite-static-table ref="accountTable" v-model="testTableData" :config="testTableConfig">
+          </hite-static-table>
         </div>
         <div class="handle-box">
           <hite-button class="button-before" @click="closeTestDialog">

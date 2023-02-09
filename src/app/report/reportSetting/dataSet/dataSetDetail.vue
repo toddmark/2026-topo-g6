@@ -53,22 +53,8 @@
     <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <el-table
-            :data="testTableData"
-            :header-cell-style="headerrowClass"
-            :row-key="getRowKeys"
-            ref="accountTable"
-            border
-          >
-            <el-table-column
-              v-for="(item, index) in testTableDataCols"
-              :key="index"
-              :prop="item"
-              :label="item"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-          </el-table>
+          <hite-static-table ref="accountTable" v-model="testTableData" :config="testTableConfig">
+          </hite-static-table>
         </div>
         <div class="handle-box">
           <hite-button class="button-before" @click="closeTestDialog">

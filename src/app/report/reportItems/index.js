@@ -24,7 +24,7 @@ export default {
       config: {
         pageNum: 1,
         pageSize: 10,
-        category: '',
+        category: null,
       },
       multipleSelection: [],
       tableConfig: {
@@ -96,7 +96,7 @@ export default {
       })
     },
     nodeClick(data,node) {
-      this.config.category = data.id
+      this.config.category = data.id == -1? null: data.id
       this.loadPage()
     },
     filterNode(value, data) {

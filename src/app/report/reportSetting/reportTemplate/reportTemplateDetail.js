@@ -59,7 +59,13 @@ export default {
       maxEx: 0,
       maxEy: 0,
       minEy: 0,
-      elements: []
+      elements: [],
+      testTableConfig: {
+        selectMode: 'null',
+        columns:[
+        ],
+        stripe: false
+      },
     }
   },
   created() {
@@ -139,11 +145,12 @@ export default {
                 const rets=reg.exec(col.expression)
                 const prop = rets[1]
                 propLabel.push({
-                  prop: prop,
+                  name: prop,
                   label: col.text
                 })
               })
-              item.propLabel = propLabel
+              this.testTableConfig.columns = propLabel
+              item.tableConfig = this.testTableConfig
             }
           })
           const originalColWidth = this.maxEx / this.colNum

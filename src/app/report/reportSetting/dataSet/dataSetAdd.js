@@ -38,31 +38,41 @@ export default {
       dialogTestVisible: false,
       testTableData: [],
       testTableDataCols: [],
+      testTableConfig: {
+        selectMode: 'null',
+        columns:[
+        ],
+        stripe: false
+      },
       reportDataSourceName: '',
-      reportDataSourceTableData: [],
-      reportDataSourceTotalCount: 0,
-      // 默认显示第几页
-      reportDataSourceCurrentPage: 1,
-      // 个数选择器（可修改）
-      reportDataSourcePageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      reportDataSourcePageSize: 10,
+      tableConfig: {
+        selectMode: "single",
+        columns:[
+          { name: "name", label: "数据源名称", width:120}, 
+          { name: "dsType", label: "数据源类型", type:"enum", enum: "report_ds_type", width:80}, 
+          { name: "description", label: "描述", width:150}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
       selectedDataSource: null
     }
   },
   created() {
-    this.getDataSourceList()
   },
   //路由跳转的钩子函数！！！！！！！！！
   activated(){
   },
 
   methods: {
-    getDataSourceList() {
-      dataSourceService.queryDataSourceList({pageNum: this.reportDataSourceCurrentPage, pageSize: this.reportDataSourcePageSize}).then(res => {
-        this.reportDataSourceTableData = res.data.rows
-        this.reportDataSourceTotalCount = res.data.total
-        for(let v of this.reportDataSourceTableData.values()) {
+    getDataSourceList(config) {
+      dataSourceService.queryDataSourceList(config).then(res => {
+        this.page = res.data.rows
+        this.tableConfig.total = res.data.total
+        for(let v of this.page.values()) {
           if(v.id == this.form.reportDataSourceId) {
             this.selectedDataSource = v
             this.reportDataSourceName = this.selectedDataSource.name
@@ -94,7 +104,11 @@ export default {
         script: this.form.script.trim()
       }).then(res => {
         this.testTableData = res.data.rows
-        this.testTableDataCols = res.data.columns
+        this.testTableDataCols = res.data.columns.map(item => ({
+          name: item,
+          label: item
+        }))
+        this.testTableConfig.columns = this.testTableDataCols
         this.dialogTestVisible = true
       })
     },
@@ -122,35 +136,14 @@ export default {
         }
       });
     },
-    headerrowClass({ rowIndex, columnIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
-    },
-    getRowKeys(row){
-      return row["id"]
-    },
     openReportDataSourceDialog() {
       this.dialogReportDataSourceVisible = true
       this.$nextTick(() => {
-        this.$refs.reportDataSourceTable.setCurrentRow(this.selectedDataSource);
+        // this.$refs.table.setCurrentRow(this.selectedDataSource);
       })
     },
-     // 分页
-    // 每页显示的条数
-    handleSizeChange(val) {
-      // 改变每页显示的条数
-      this.reportDataSourcePageSize = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
-      this.reportDataSourceCurrentPage = 1;
-      this.getDataSourceList()
-    },
-    // 显示第几页
-    handleCurrentChange(val) {
-      // 改变默认的页数
-      this.reportDataSourceCurrentPage = val;
-      this.getDataSourceList()
-    },
     rowClick(row,column) {
+      console.log('rowClick row:', row);
       this.selectedDataSource = row
     },
     confirmAccount() {
@@ -164,7 +157,7 @@ export default {
       this.form.reportDataSourceId = this.selectedDataSource.id
       this.reportDataSourceName = this.selectedDataSource.name
       this.dialogReportDataSourceVisible = false
-      this.$refs.reportDataSourceTable.setCurrentRow()
+      this.$refs.table.setCurrentRow()
     },
   },
 };

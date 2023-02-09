@@ -25,6 +25,7 @@
       init() {
         this.myChart = echarts.init(document.getElementById('main' + this.index))
         this.myChart.setOption({
+          title: this.data.dataSource.title,
           toolbox: {
             show: false
           },

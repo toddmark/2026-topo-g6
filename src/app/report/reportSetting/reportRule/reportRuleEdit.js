@@ -57,14 +57,24 @@ export default {
       activeNames: ['1', '2', '3'],
       dialogReportTemplateVisible: false,
       reportTemplateName: '',
-      reportTemplateTableData: [],
-      reportTemplateTotalCount: 0,
-      // 默认显示第几页
-      reportTemplateCurrentPage: 1,
-      // 个数选择器（可修改）
-      reportTemplatePageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      reportTemplatePageSize: 10,
+      config: {
+        pageNum: 1,
+        pageSize: 10
+      },
+      tableConfig: {
+        selectMode: "null",
+        columns:[
+          { name: "name", label: "模板名称", width:120}, 
+          { name: "version", label: "模板版本", width:80}, 
+          { name: "source", label: "模板来源", type:"enum", enum: "report_temp_source", width:80}, 
+          { name: "description", label: "描述", width:150}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
       selectedTemplate: null,
     }
   },
@@ -104,11 +114,14 @@ export default {
         this.getReportTemplateList()
       })
     },
-    getReportTemplateList() {
-      reportTemplateService.queryReportTemplateList({pageNum: this.reportTemplateCurrentPage, pageSize: this.reportTemplatePageSize}).then(res => {
-        this.reportTemplateTableData = res.data.rows
-        this.reportTemplateTotalCount = res.data.total
-        for(let v of this.reportTemplateTableData.values()) {
+    getReportTemplateList(config) {
+      if(!config) {
+        config = {filters: [], ...this.config}
+      }
+      reportTemplateService.queryReportTemplateList(config).then(res => {
+        this.page = res.data.rows
+        this.tableConfig.total = res.data.total
+        for(let v of this.page.values()) {
           if(v.id == this.form.reportTemplateId) {
             this.selectedTemplate = v
             this.reportTemplateName = this.selectedTemplate.name
@@ -148,30 +161,8 @@ export default {
     openReportTemplateDialog() {
       this.dialogReportTemplateVisible = true
       this.$nextTick(() => {
-        this.$refs.reportTemplateTable.setCurrentRow(this.selectedTemplate);
+        this.$refs.table.setCurrentRow(this.selectedTemplate);
       })
-    },
-    getRowKeys(row){
-      return row["id"]
-    },
-    headerrowClass({ rowIndex}) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
-    },
-    // 分页
-    // 每页显示的条数
-    handleSizeChange(val) {
-      // 改变每页显示的条数
-      this.reportTemplatePageSize = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
-      this.reportTemplateCurrentPage = 1;
-      this.getReportTemplateList()
-    },
-    // 显示第几页
-    handleCurrentChange(val) {
-      // 改变默认的页数
-      this.reportTemplateCurrentPage = val;
-      this.getReportTemplateList()
     },
     rowClick(row,column) {
       this.selectedTemplate = row
@@ -187,7 +178,7 @@ export default {
       this.form.reportTemplateId = this.selectedTemplate.id
       this.reportTemplateName = this.selectedTemplate.name
       this.dialogReportTemplateVisible = false
-      this.$refs.reportTemplateTable.setCurrentRow()
+      this.$refs.table.setCurrentRow()
     },
   },
 };

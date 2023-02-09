@@ -38,11 +38,11 @@ const mocks = [
   ...menu,
   // ...dictionary,
   ...communication,
-  ...dataSource,
-  ...reportTemplate,
-  ...reportRule,
-  ...dataSet,
-  ...reportItems,
+  // ...dataSource,
+  // ...reportTemplate,
+  // ...reportRule,
+  // ...dataSet,
+  // ...reportItems,
 ]
 
 // for front mock

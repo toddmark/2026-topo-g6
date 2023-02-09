@@ -122,87 +122,10 @@
     <el-dialog title="报表模板" :visible.sync="dialogReportTemplateVisible" width="1275px" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <el-table
-            :data="reportTemplateTableData"
-            :header-cell-style="headerrowClass"
-            :highlight-current-row="true"
-            :row-key="getRowKeys"
-            @row-click="rowClick"
-            ref="reportTemplateTable"
-            border
-          >
-            <el-table-column
-              prop="name"
-              label="模板名称"
-              width="183"
-              min-width="50"
-              class-name="blue-column"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-            <el-table-column
-              prop="version"
-              label="模板版本"
-              width="183"
-              min-width="50"
-              class-name="blue-column"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-            <el-table-column
-              prop="source"
-              label="模板来源"
-              width="183"
-              min-width="50"
-              class-name="blue-column"
-              label-class-name="label-column"
-            >
-              <template slot-scope="scope">
-                <hite-enum :value="scope.row.source" enum="report_temp_source" ></hite-enum>
-              </template>
-            </el-table-column>
-            <el-table-column
-              prop="description"
-              label="描述"
-              width="262"
-              min-width="70"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-            <el-table-column
-              prop="flag"
-              label="标记"
-              width="183"
-              min-width="50"
-              label-class-name="label-column"
-            >
-              <template v-slot="scope">
-                <hite-enum :value="scope.row.flag" :enum="'system_flag'" ></hite-enum>
-              </template>
-            </el-table-column>
-            <el-table-column
-              prop="updatedTime"
-              label="更新时间"
-              width="183"
-              min-width="50"
-              label-class-name="label-column"
-            >
-            </el-table-column>
-          </el-table>
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList" @rowClick="rowClick">
+          </hite-main-table>
         </div>
-        <div class="pagination">
-          <el-pagination
-            @size-change="handleSizeChange"
-            @current-change="handleCurrentChange"
-            :current-page="reportTemplateCurrentPage"
-            :page-sizes="reportTemplatePageSizes"
-            :page-size="reportTemplatePageSize"
-            layout="total, sizes, prev, pager, next, jumper"
-            :total="reportTemplateTotalCount"
-            popper-class="select_bottom"
-          >
-          </el-pagination>
-        </div>
+
         <div class="handle-box">
           <hite-button class="button-before" @click="confirmAccount">
             <span class="fonts-add"> 提交 </span>

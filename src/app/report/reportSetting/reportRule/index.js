@@ -25,7 +25,7 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {label: "报表生成", icon: "account-edit", act: this.execReportRule},
+            {label: "报表生成", icon: "gen-report", act: this.execReportRule},
             {label: "启用", icon: "start", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "2";
             }},
@@ -65,7 +65,7 @@ export default {
         name: 'reportRuleAdd'
       });
     },
-    reportRuleEdit(id) {
+    reportRuleEdit({id}) {
       this.$toPage({
         name: 'reportRuleEdit',
         params: {

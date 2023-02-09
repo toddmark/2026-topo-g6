@@ -44,7 +44,14 @@ module.exports = {
         pathRewrite: {
           '^/cwt_ops': ''
         }
-      }
+      },
+      '/ops': {
+        target: 'http://192.168.7.25:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/ops': ''
+        }
+      },
     },
 
     // Various Dev Server settings

@@ -38,6 +38,12 @@ export default {
       dialogTestVisible: false,
       testTableData: [],
       testTableDataCols: [],
+      testTableConfig: {
+        selectMode: 'null',
+        columns:[
+        ],
+        stripe: false
+      },
       reportDataSourceName: ''
     }
   },
@@ -86,7 +92,11 @@ export default {
         script: this.form.script
       }).then(res => {
         this.testTableData = res.data.rows
-        this.testTableDataCols = res.data.columns
+        this.testTableDataCols = res.data.columns.map(item => ({
+          name: item,
+          label: item
+        }))
+        this.testTableConfig.columns = this.testTableDataCols
         this.dialogTestVisible = true
       })
     },
@@ -113,13 +123,6 @@ export default {
           return false;
         }
       });
-    },
-    headerrowClass({ rowIndex, columnIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px",borderColor:'black'};
-    },
-    getRowKeys(row){
-      return row["id"]
     },
   },
 };

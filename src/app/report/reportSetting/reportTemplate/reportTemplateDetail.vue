@@ -75,21 +75,8 @@
               <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
               <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
               <div v-if="elements[index].type=='table'" class="table-wrapper">
-                <el-table
-                  :data="[]"
-                  ref="accountTable"
-                  style="height: 100%"
-                  border
-                >
-                  <el-table-column
-                    v-for="(item, index) in elements[index].propLabel"
-                    :key="index"
-                    :prop="item.prop"
-                    :label="item.label"
-                    label-class-name="label-column"
-                  >
-                  </el-table-column>
-                </el-table>
+                <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
+                </hite-static-table>
               </div>
             </grid-item>
           </grid-layout>
