@@ -31,6 +31,10 @@
           <span v-else-if="column.type === 'eval'">
             {{ evalCell(scope.row, scope.rowIndex, column.eval, scope) }}
           </span>
+          <span v-else-if="column.type === 'input'">
+            <el-input v-if="readonly" v-model="scope.row[column.name]"></el-input>
+            <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
+          </span>
           <span v-else-if="column.type === 'ip'">
             <el-col>{{ getCellValue(scope.row, column.name) | ipFormate}}</el-col>
           </span>
