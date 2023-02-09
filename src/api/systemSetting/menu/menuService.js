@@ -13,11 +13,11 @@ const mockHideSubMenus = require('./hideSubMenus.json');
 //   })
 // }
 //保存全部
-const saveMenuTree = (params) => {
+const saveMenu = (params) => {
   return opsRequest({
-    url: 'api/v1/system/menu',
+    url: '/api/v1/system/menu',
     method: 'put',
-    params
+    data:params
   })
 }
 
@@ -57,7 +57,7 @@ const getChildren = (name) => {
 //   })
 // }
 
-// const saveMenuTree = (params) => {
+// const saveMenu = (params) => {
 //   return opsRequest({
 //     url: 'api/system/saveSysMenuTree',
 //     method: 'post',
@@ -80,5 +80,5 @@ export default {
   queryMenu,
   getChildren,
   //queryMenuTree,
-  saveMenuTree,
+  saveMenu,
 }

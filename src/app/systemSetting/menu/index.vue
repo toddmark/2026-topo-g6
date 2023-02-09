@@ -10,7 +10,7 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <i class="el-icon el-icon-s-claim" @click="saveMenuTree"></i>
+          <i class="el-icon el-icon-s-claim" @click="saveMenu"></i>
         </div>
         <div class="left-flexible-wrapper">
           <!-- <el-tree
@@ -89,26 +89,27 @@
                   <el-row>
                     <el-col :span="12">
                       <el-row>
-                        <hite-form-item label="界面类型" prop="type">
+                        <hite-form-item label="界面类型">
                           <!-- <el-select v-model="form.type" v-if="form.type === '内部页面'" :disabled="true">
                             <el-option label="内部页面" value="内部页面"></el-option>
                             <el-option label="仪表盘" value="仪表盘"></el-option>
                             <el-option label="外部页面" value="外部页面"></el-option>
                           </el-select> v-else -->
-                          <el-select v-model="form.type">
+                          <hite-select v-model="form.type" :enum="'system_menu_type'" ></hite-select>
+                          <!-- <el-select v-model="form.type">
                             <el-option label="内部页面" value="内部页面"></el-option>
-                            <el-option label="仪表盘" value="仪表盘"></el-option>
+                            <el-option label="仪表盘" value="仪表盘" :disabled="true"></el-option>
                             <el-option label="外部页面" value="外部页面"></el-option>
-                          </el-select>
+                          </el-select> -->
                         </hite-form-item>
-                        <hite-form-item label="仪表盘" prop="dashBoardId" v-if="form.type === '仪表盘'">
+                        <hite-form-item label="仪表盘" prop="dashBoardId" v-if="form.type === 'dashboard'">
                           <hite-input v-model="form.dashBoardId" type="hidden" v-show="false"/>
                           <hite-input v-model="form.dashBoardName" readonly="readonly">
                             <hite-button slot="append" icon="el-icon-search" @click="openDashBoard"></hite-button>
                           </hite-input>
                         </hite-form-item>
-                        <hite-form-item label="PATH" prop="path" v-if="form.type === '外部页面'">
-                          <hite-input v-model="form.path">
+                        <hite-form-item label="PATH" prop="path" v-if="form.type === 'outer'">
+                          <hite-input v-model="form.path" placeholder="请输入">
                             <hite-button slot="append" icon="el-icon-view" @click="toReviewPATH"></hite-button>
                           </hite-input>
                         </hite-form-item>
@@ -196,6 +197,7 @@
     </left-right-template>
     <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" @close="dialogDashBoardVisible = false" width="80%" height="80%" append-to-body>
       <div class="dialog-wrapper">
+
         <div class="dashBoard-table">
           <el-table
             :data="dashBoardTableData"
@@ -214,6 +216,7 @@
             </el-table-column>            
           </el-table>
         </div>
+
         <div class="handle-box">
           <hite-button class="button-before" @click="confirmDashBoard">
             <span class="fonts-add"> 提交 </span>
@@ -223,6 +226,7 @@
     </hite-dialog>
     <hite-dialog title="角色" :visible.sync="dialogRoleVisible" @close="dialogRoleVisible = false" width="80%" height="80%" append-to-body>
       <div class="dialog-wrapper">
+
         <div class="dashBoard-table">
           <el-table
             :data="roleTableData"
@@ -272,6 +276,7 @@
             </el-table-column>  
           </el-table>
         </div>
+        
         <div class="pagination">
           <el-pagination
             @size-change="roleHandleSizeChange"
