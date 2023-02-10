@@ -59,6 +59,8 @@ export default {
                   this.$toPage({name: 'dataSource'}, true)
                 }
               });
+            }else{
+              this.$message.error(res.message);
             }
           })
         } else {

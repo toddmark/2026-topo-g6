@@ -70,14 +70,11 @@ export default {
   methods: {
     getDataSourceList(config) {
       dataSourceService.queryDataSourceList(config).then(res => {
-        this.page = res.data.rows
-        this.tableConfig.total = res.data.total
-        for(let v of this.page.values()) {
-          if(v.id == this.form.reportDataSourceId) {
-            this.selectedDataSource = v
-            this.reportDataSourceName = this.selectedDataSource.name
-            break
-          }
+        if(res.status == 200){
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        }else{
+          this.$message.error(res.message);
         }
       })
     },
@@ -103,18 +100,22 @@ export default {
         reportDataSourceId: this.form.reportDataSourceId,
         script: this.form.script.trim()
       }).then(res => {
-        this.testTableData = res.data.rows
-        this.testTableDataCols = res.data.columns.map(item => ({
-          name: item.column,
-          label: item.column,
-          type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
-        }))
-        this.testTableConfig.columns = this.testTableDataCols
-        this.dialogTestVisible = true
+        if(res.status == 200){
+          this.testTableData = res.data.rows
+          this.testTableDataCols = res.data.columns.map(item => ({
+            name: item.column,
+            label: item.column,
+            type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
+          }))
+          this.testTableConfig.columns = this.testTableDataCols
+          this.dialogTestVisible = true
+        }else{
+          this.$message.error(res.message);
+        }
       })
     },
     closeTestDialog() {
-      this.dialogTestVisible = true
+      this.dialogTestVisible = false
       this.testTableData = []
     },
     save() {
@@ -130,6 +131,8 @@ export default {
                   this.$toPage({name: 'dataSet'}, true)
                 }
               });
+            }else{
+              this.$message.error(res.message);
             }
           })
         } else {

@@ -71,6 +71,8 @@ export default {
                   this.$toPage({name: 'reportTemplate'}, true)
                 }
               });
+            } else {
+              this.$message.error(res.message);
             }
           })
         } else {

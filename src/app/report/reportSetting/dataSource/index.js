@@ -41,8 +41,12 @@ export default {
   methods: {
     getDataSourceList(config) {
       dataSourceService.queryDataSourceList(config).then(res => {
-        this.page = res.data.rows
-        this.tableConfig.total = res.data.total
+        if(res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
       })
     },
     addDataSource() {

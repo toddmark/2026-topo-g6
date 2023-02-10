@@ -67,10 +67,10 @@ export default {
       }
       config = {...this.config, ...config}
       reportItemsService.queryReportItemsList(config).then(res => {
-        if(res.status == 200){
+        if(res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
-        }else{
+        } else {
           this.$message.error(res.message);
         }
       })

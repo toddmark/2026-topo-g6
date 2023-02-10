@@ -133,8 +133,12 @@ export default {
     },
     getReportTemplateList(config) {
       reportTemplateService.queryReportTemplateList(config).then(res => {
-        this.page = res.data.rows
-        this.tableConfig.total = res.data.total
+        if(res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
       })
     },
     goback() {
@@ -153,6 +157,8 @@ export default {
                   this.$toPage({name: 'reportRule'}, true)
                 }
               });
+            } else {
+              this.$message.error(res.message);
             }
           })
         } else {

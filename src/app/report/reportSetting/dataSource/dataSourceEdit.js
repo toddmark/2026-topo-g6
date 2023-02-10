@@ -47,7 +47,11 @@ export default {
   methods: {
     getData() {
       dataSourceService.queryDataSourceById(this.id).then(res => {
-        this.form = res.data? res.data: {}
+        if(res.status == 200) {
+          this.form = res.data? res.data: {}
+        } else {
+          this.$message.error(res.message);
+        }
       })
     },
     goback() {
@@ -71,6 +75,8 @@ export default {
                   this.$toPage({name: 'dataSource'}, true)
                 }
               });
+            } else {
+              this.$message.error(res.message);
             }
           })
         } else {

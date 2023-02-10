@@ -77,11 +77,15 @@ export default {
   methods: {
     getData() {
       dataSetService.queryDataSetById(this.id).then(res => {
-        this.form = res.data? res.data: {}
-        dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
-          this.selectedDataSource = res.data
-          this.reportDataSourceName = res.data.name
-        })
+        if(res.status == 200){
+          this.form = res.data? res.data: {}
+          dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
+            this.selectedDataSource = res.data
+            this.reportDataSourceName = res.data.name
+          })
+        }else{
+          this.$message.error(res.message);
+        }
       })
     },
     getDataSourceList(config) {
@@ -89,8 +93,12 @@ export default {
         config = {filters: [], ...this.config}
       }
       dataSourceService.queryDataSourceList(config).then(res => {
-        this.page = res.data.rows
-        this.tableConfig.total = res.data.total
+        if(res.status == 200){
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        }else{
+          this.$message.error(res.message);
+        }
       })
     },
     goback() {
@@ -120,18 +128,22 @@ export default {
         reportDataSourceId: this.form.reportDataSourceId,
         script: this.form.script
       }).then(res => {
-        this.testTableData = res.data.rows
-        this.testTableDataCols = res.data.columns.map(item => ({
-          name: item.column,
-          label: item.column,
-          type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
-        }))
-        this.testTableConfig.columns = this.testTableDataCols
-        this.dialogTestVisible = true
+        if(res.status == 200){
+          this.testTableData = res.data.rows
+          this.testTableDataCols = res.data.columns.map(item => ({
+            name: item.column,
+            label: item.column,
+            type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
+          }))
+          this.testTableConfig.columns = this.testTableDataCols
+          this.dialogTestVisible = true
+        }else{
+          this.$message.error(res.message);
+        }
       })
     },
     closeTestDialog() {
-      this.dialogTestVisible = true
+      this.dialogTestVisible = false
       this.testTableData = []
     },
     save() {
@@ -147,6 +159,8 @@ export default {
                   this.$toPage({name: 'dataSet'}, true)
                 }
               });
+            }else{
+              this.$message.error(res.message);
             }
           })
         } else {

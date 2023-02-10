@@ -140,17 +140,25 @@ export default {
     },
     getData() {
       reportRuleService.queryReportRuleById(this.id).then(res => {
-        this.form = res.data? res.data: {}
-        reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
-          this.selectedTemplate = res.data
-          this.reportTemplateName = this.selectedTemplate.name
-        })
+        if(res.status == 200) {
+          this.form = res.data? res.data: {}
+          reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
+            this.selectedTemplate = res.data
+            this.reportTemplateName = this.selectedTemplate.name
+          })
+        } else {
+          this.$message.error(res.message);
+        }
       })
     },
     getReportTemplateList(config) {
       reportTemplateService.queryReportTemplateList(config).then(res => {
-        this.page = res.data.rows
-        this.tableConfig.total = res.data.total
+        if(res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
       })
     },
     goback() {
@@ -174,6 +182,8 @@ export default {
                   this.$toPage({name: 'reportRule'}, true)
                 }
               });
+            } else {
+              this.$message.error(res.message);
             }
           })
         } else {
