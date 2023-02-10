@@ -31,7 +31,9 @@ import Link from './link/index.js';
 import RadioGroupEnum from './radio-group-enum/index.js';
 import Checkbox from './checkbox/index.js';
 import CheckboxGroup from './checkbox-group/index.js';
-
+import Row from './row/index.js';
+import Col from './col/index.js';
+import Switch from './switch/index.js';
 
 const components = [
   Container,
@@ -66,6 +68,9 @@ const components = [
   RadioGroupEnum,
   Checkbox,
   CheckboxGroup,
+  Row,
+  Col,
+  Switch,
 ]
 
 const install = function(Vue) {
@@ -112,4 +117,7 @@ export default {
   RadioGroupEnum,
   Checkbox,
   CheckboxGroup,
+  Row,
+  Col,
+  Switch,
 }

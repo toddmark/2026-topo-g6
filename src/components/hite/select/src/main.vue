@@ -67,18 +67,18 @@ export default {
   watch: {
     //1.监听v-model的值有变化，就随之变化，2.防止父组件的v-model是异步值
     value(val) {
-      console.log("进入watch")
       this.selValue = val;
       this.listDict();
     },
+    options(val) {
+      this.listDict();
+    }
   },
   mounted(){
-    console.log("进入mounted")
     this.listDict();
   },
   methods: {
     changeHandle(val) {
-      console.log("进入changeHandle")
       this.$emit("input", val); //值回显父组件
       this.$emit("change", val);// change事件
     },

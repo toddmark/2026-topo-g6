@@ -9,68 +9,68 @@
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="规则名称" prop="name">
                       <hite-input v-model="form.name" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="管理状态">
-                      <el-switch
+                      <hite-switch
                         v-model="enableSwitch"
                         active-color="#13ce66"
                         inactive-color="#ff4949"
                         disabled
                         >
-                      </el-switch>
+                      </hite-switch>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="报表类型" prop="category">
                       <hite-select v-model="form.category" enum="report_category" disabled></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" readonly="readonly"></hite-input>
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea" readonly="readonly"></hite-input>
                     </hite-form-item>
-                </el-row>
+                </hite-row>
               </main> 
             </hite-collapse-item>
             <hite-collapse-item title="执行信息" name="2">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="执行方式">
                       <hite-radio-group-enum v-model="form.mode" enum="report_exec_mode" disabled>
                       </hite-radio-group-enum>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12" v-if="form.mode == 2">
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.mode == 2">
                     <hite-form-item label="定时设置">
                       <hite-input :value="form.cron" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="输出类型" prop="reportType">
                       <hite-checkbox-group v-model="outerExportType" disabled>
                         <hite-checkbox label="WORD">Word</hite-checkbox>
@@ -78,28 +78,28 @@
                         <hite-checkbox label="PDF">PDF</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
+                  </hite-col>
+                </hite-row>
               </main> 
             </hite-collapse-item>
             <hite-collapse-item title="统计周期" name="3">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="周期">
                       <hite-radio-group-enum v-model="form.cycleType" enum="report_cycle_type" disabled>
                       </hite-radio-group-enum>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="范围">
                       <hite-select v-model="form.num" :options="cycleOptions" disabled></hite-select>
                     </hite-form-item>
-                  </el-col>
+                  </hite-col>
 
-                </el-row>
+                </hite-row>
               </main> 
             </hite-collapse-item>
           </hite-collapse>

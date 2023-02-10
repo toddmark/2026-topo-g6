@@ -10,40 +10,40 @@
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="模板名称" prop="name">
                       <hite-input v-model="form.name"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="模板版本" prop="version">
                       <hite-input v-model="form.version"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="模板来源" prop="source">
                       <hite-select v-model="form.source" enum="report_temp_source"></hite-select>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-form-item label="模板内容" prop="file">
                     <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="150"></editor>
                   </hite-form-item>
-                </el-row>
-                <el-row>
+                </hite-row>
+                <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea"></hite-input>
                     </hite-form-item>
-                </el-row>
+                </hite-row>
               </main> 
             </hite-collapse-item>
           </hite-collapse>

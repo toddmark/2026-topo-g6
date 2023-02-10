@@ -85,7 +85,7 @@ export default {
         return this.form.enable == 1
       },
       set(v) {
-        this.form.enable = v? 1: 0
+        this.form.enable = v? 1: 2
       }
     },
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题

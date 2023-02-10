@@ -10,40 +10,40 @@
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="数据集标识" prop="alias">
                       <hite-input v-model="form.alias" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="数据集名称" prop="name">
                       <hite-input v-model="form.name" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="数据源" prop="reportDataSourceId">
                       <hite-input v-model="reportDataSourceName" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-form-item label="SQL" prop="script">
                     <hite-input v-model="form.script" type="textarea" readonly="readonly"></hite-input>
                   </hite-form-item>
-                </el-row>
-                <el-row>
+                </hite-row>
+                <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea" readonly="readonly"></hite-input>
                     </hite-form-item>
-                </el-row>
+                </hite-row>
               </main> 
             </hite-collapse-item>
           </hite-collapse>

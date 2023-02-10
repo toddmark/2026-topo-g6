@@ -10,44 +10,44 @@
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="数据源名称" prop="name">
                       <hite-input v-model="form.name"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="数据源类型" prop="dsType">
                       <hite-select v-model="form.dsType" enum="report_ds_type"></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="数据库" prop="dbType">
                       <hite-select v-model="form.dbType" enum="report_db_type"></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-form-item label="URL" prop="url">
                     <hite-input v-model="form.url"></hite-input>
                   </hite-form-item>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="用户名" prop="username">
                       <hite-input v-model="form.username"></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="密码" prop="password">
                       <hite-input v-model="form.password" :type="showPwd? 'text': 'password'">
                         <svg-icon
@@ -59,13 +59,13 @@
                         />
                       </hite-input>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea"></hite-input>
                     </hite-form-item>
-                </el-row>
+                </hite-row>
               </main> 
             </hite-collapse-item>
           </hite-collapse>
