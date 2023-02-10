@@ -10,7 +10,25 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <i class="el-icon el-icon-s-claim" @click="saveMenu"></i>
+          <div style="margin-left:5px">
+          <a @click="saveMenu" margin-left="5px">
+          <svg-icon
+                          icon-class="save"
+                          style="width: 16px; height: 16px"
+                          class-name="save"
+
+                        /></a>
+                      </div>
+                      <div style="margin-left:5px">
+            <a @click="getData">
+          <svg-icon
+                          icon-class="refresh"
+                          style="width: 16px; height: 16px"
+                          class-name="refresh"           
+                        />
+                      </a>
+                    </div>
+          <!-- <i class="save" @click="saveMenu"></i> -->
         </div>
         <div class="left-flexible-wrapper">
           <!-- <el-tree
@@ -56,21 +74,25 @@
                       <el-col :span="12">
                         <el-row>
                           <hite-form-item label="菜单标识" prop="name">
-                            <hite-input v-model="form.name" ref="form1" :disabled="true"></hite-input>
+                            <hite-input v-model="form.name" ref="form1" :disabled="true" placeholder="请输入"></hite-input>
                           </hite-form-item>
                         </el-row>
                         <el-row>
                           <hite-form-item label="菜单名称" prop="title">
-                            <hite-input v-model="form.title"></hite-input>
+                            <hite-input v-model="form.title" placeholder="请输入"></hite-input>
                           </hite-form-item>
                         </el-row>
                       </el-col>
                       <el-col :span="12" class="avater-col">
                         <el-row>
                           <hite-form-item label="菜单图标">
+                            <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
                             <div class="avater">
-                              <div class="avater-img">
+                              <div class="avater-img" v-if="form.icon != ''">                         
                                 <svg-icon :icon-class="form.icon" style=" height: 90%; width: 90%;"></svg-icon>
+                              </div>
+                              <div class="avater-noImg" v-else>                         
+                                <svg-icon icon-class="close" style=" transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
                               </div>
                             </div>
                           </hite-form-item>
@@ -79,7 +101,7 @@
                     </el-row>
                     <el-row>
                       <hite-form-item label="描述" prop="description">
-                        <hite-input v-model="form.description"></hite-input>
+                        <hite-input v-model="form.description" placeholder="请输入"></hite-input>
                       </hite-form-item>
                     </el-row>
                 </main> 
@@ -95,7 +117,7 @@
                             <el-option label="仪表盘" value="仪表盘"></el-option>
                             <el-option label="外部页面" value="外部页面"></el-option>
                           </el-select> v-else -->
-                          <hite-select v-model="form.type" :enum="'system_menu_type'" ></hite-select>
+                          <hite-select v-model="form.type" :enum="'system_menu_type'"  placeholder="请选择"></hite-select>
                           <!-- <el-select v-model="form.type">
                             <el-option label="内部页面" value="内部页面"></el-option>
                             <el-option label="仪表盘" value="仪表盘" :disabled="true"></el-option>
@@ -195,7 +217,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" @close="dialogDashBoardVisible = false" width="80%" height="80%" append-to-body>
+    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" destroy-on-close @close="dialogDashBoardVisible = false" width="80%" height="80%" append-to-body>
       <div class="dialog-wrapper">
 
         <div class="dashBoard-table">
@@ -224,7 +246,7 @@
         </div>
       </div>
     </hite-dialog>
-    <hite-dialog title="角色" :visible.sync="dialogRoleVisible" @close="dialogRoleVisible = false" width="80%" height="80%" append-to-body>
+    <hite-dialog title="角色" :visible.sync="dialogRoleVisible" destroy-on-close @close="dialogRoleVisible = false" width="80%" height="80%" append-to-body>
       <div class="dialog-wrapper">
 
         <div class="dashBoard-table">
@@ -298,7 +320,7 @@
       </div>
     </hite-dialog>
 
-    <hite-dialog title="预览" :visible.sync="dialogReviewVisible"  width="80%" height="80%" @close="dialogReviewVisible=false" append-to-body>
+    <hite-dialog title="预览" :visible.sync="dialogReviewVisible" destroy-on-close  width="80%" height="80%" @close="dialogReviewVisible=false" append-to-body>
       <div class="dialog-wrapper">
         <iframe :src="form.path" style="height: 100%; width: 100%;" />
       </div>
@@ -318,19 +340,20 @@
       :show-close="false"
       :close-on-click-modal="false"
       @close="dialogAddVisible = false"
-      :close-on-press-escape="false">
+      :close-on-press-escape="false"
+      destroy-on-close>
 
       <!-- <el-row>
       <el-col :span="12">
         <el-row> -->
       <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form1" class="content-form">
         <hite-form-item label="菜单标识" prop="name">
-            <hite-input v-model="form.name"></hite-input>
+            <hite-input v-model="form.name" placeholder="请输入"></hite-input>
         </hite-form-item>
                 <!-- </el-row>
                 <el-row> -->
         <hite-form-item label="菜单名称" prop="title">
-            <hite-input v-model="form.title"></hite-input>
+            <hite-input v-model="form.title" placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
       <hite-button type="primary" @click="dialogAdd">保存</hite-button>
@@ -438,6 +461,14 @@
           width: 75px;
           height: 75px;
           border: 1px solid rgb(201, 178, 178);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .avater-noImg {
+          width: 75px;
+          height: 75px;
+          border: 1px dashed rgb(201, 178, 178);
           display: flex;
           justify-content: center;
           align-items: center;

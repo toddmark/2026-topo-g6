@@ -195,7 +195,15 @@ export default {
             } else
               this.$message.error(res.message)
           })
-          dictionaryService.cacheDictionary()
+          dictionaryService.cacheDictionary().then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: res.message,
+                type: 'success',
+              });
+            } else
+              this.$message.error(res.message)
+          })
         } else {
           return false;
         }

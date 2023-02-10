@@ -35,6 +35,9 @@ export default {
       this.selValue = val;
       this.listDict();
     },
+    options() {
+      this.listDict();
+    },
   },
   //不会有异步数值变化，value是scope.row.flag
   mounted(){

@@ -83,7 +83,7 @@ export default {
         dialogReviewVisible: false,
         dialogDashBoardVisible: false,
         dialogRoleVisible: false,
-        toAdd: true,
+        toAdd: false,
         isSelectNodeLeaf: false,
         dashBoardTableData: [{
           id: 1,
@@ -122,9 +122,9 @@ export default {
           name: [
             { required: true, message: '请输入菜单标识', trigger: 'blur' }
           ],
-          title: [
-            { required: true, message: '请输入菜单名称', trigger: 'blur' }
-          ],
+          // title: [
+          //   { required: true, message: '请输入菜单名称', trigger: 'blur' }
+          // ],
           type: [
             { required: true, message: '请输入界面类型', trigger: 'blur' }
           ],
@@ -176,8 +176,12 @@ export default {
             this.treeData = res.data
           }else{
             this.$message.error(res.message);
-          }
+          }        
+          this.form = this.treeData[0]
         }) 
+        this.toAdd = false
+        this.isSelectNodeLeaf = false
+        //debugger
       },
 
       //ok，获取单个菜单，点击按钮时的方法
@@ -356,6 +360,9 @@ export default {
             </span>
           </span>
         );
+      },
+      refreshMenu(){
+        this.getData()
       },
 
       //关键词搜索的右边，保存菜单树
