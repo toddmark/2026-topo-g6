@@ -67,7 +67,7 @@ export default {
           { name: "name", label: "模板名称", width:120}, 
           { name: "version", label: "模板版本", width:80}, 
           { name: "source", label: "模板来源", type:"enum", enum: "report_temp_source", width:80}, 
-          { name: "description", label: "描述", width:150}, 
+          { name: "description", label: "描述", width:150, sortable:false}, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:100},
         ],
@@ -102,6 +102,36 @@ export default {
       set(v) {
         this.form.reportType = v.join(',')
       }
+    },
+    cycleOptions() {
+      let mark = ''
+      switch(this.form.cycleType) {
+        case 'day':
+          mark = '日'
+          break
+        case 'week':
+          mark = '周'
+          break
+        case 'month':
+          mark = '月'
+          break
+        case 'quarter':
+          mark = '季'
+          break
+        default:
+          mark = '年'
+          break
+      }
+      return [{
+        label: '当' + mark + '(0)',
+        value: 0
+      }, {
+        label: '前一' + mark + '(1)',
+        value: 1
+      }, {
+        label: '前两' + mark + '(2)',
+        value: 2
+      }]
     }
   },
   methods: {

@@ -118,23 +118,34 @@ export default {
         });
         return
       }
-      this.multipleSelection = selection.map(item => item.id);
-      reportItemsService.delReportItems(this.multipleSelection).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '删除成功',
-            type: 'success',
-            onClose: () => {
-              // this.$refs.table.reloadData();
-              this.init()
-            }
-          });
-        } else {
-          this.$message({
-            message: '删除失败:'+res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.multipleSelection = selection.map(item => item.id);
+        reportItemsService.delReportItems(this.multipleSelection).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                // this.$refs.table.reloadData();
+                this.init()
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        }) 
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
       })
     },
     reportItemsDetail(id) {
@@ -146,22 +157,33 @@ export default {
       })
     },
     delReportItems({id}) {
-      reportItemsService.delReportItems([id]).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '删除成功',
-            type: 'success',
-            onClose: () => {
-              // this.$refs.table.reloadData();
-              this.init()
-            }
-          });
-        } else {
-          this.$message({
-            message: '删除失败:'+res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        reportItemsService.delReportItems([id]).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                // this.$refs.table.reloadData();
+                this.init()
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
       })
     },
   },

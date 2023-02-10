@@ -105,11 +105,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="范围">
-                      <el-select v-model="form.num">
-                        <el-option :label="'当' + (form.cycleType == 'day'? '日': form.cycleType == 'week'? '周': form.cycleType == 'month'? '月': form.cycleType == 'quarter'? '季': '年') + '(0)'" :value="0"></el-option>
-                        <el-option :label="'前一' + (form.cycleType == 'day'? '日': form.cycleType == 'week'? '周': form.cycleType == 'month'? '月': form.cycleType == 'quarter'? '季': '年') + '(1)'" :value="1"></el-option>
-                        <el-option :label="'前两' + (form.cycleType == 'day'? '日': form.cycleType == 'week'? '周': form.cycleType == 'month'? '月': form.cycleType == 'quarter'? '季': '年') + '(2)'" :value="2"></el-option>
-                      </el-select>
+                      <hite-select v-model="form.num" :options="cycleOptions"></hite-select>
                     </hite-form-item>
                   </el-col>
 

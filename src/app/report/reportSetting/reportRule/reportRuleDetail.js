@@ -53,14 +53,6 @@ export default {
       },
       activeNames: ['1', '2', '3'],
       reportTemplateName: '',
-      reportTemplateTableData: [],
-      reportTemplateTotalCount: 0,
-      // 默认显示第几页
-      reportTemplateCurrentPage: 1,
-      // 个数选择器（可修改）
-      reportTemplatePageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      reportTemplatePageSize: 10,
       selectedTemplate: null,
     }
   },
@@ -88,6 +80,36 @@ export default {
       set(v) {
         this.form.reportType = v.join(',')
       }
+    },
+    cycleOptions() {
+      let mark = ''
+      switch(this.form.cycleType) {
+        case 'day':
+          mark = '日'
+          break
+        case 'week':
+          mark = '周'
+          break
+        case 'month':
+          mark = '月'
+          break
+        case 'quarter':
+          mark = '季'
+          break
+        default:
+          mark = '年'
+          break
+      }
+      return [{
+        label: '当' + mark + '(0)',
+        value: 0
+      }, {
+        label: '前一' + mark + '(1)',
+        value: 1
+      }, {
+        label: '前两' + mark + '(2)',
+        value: 2
+      }]
     }
   },
   methods: {

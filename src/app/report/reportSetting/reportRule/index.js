@@ -90,22 +90,33 @@ export default {
         });
         return
       }
-      this.multipleSelection = selection.map(item => item.id);
-      reportRuleService.delReportRule(this.multipleSelection).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '删除成功',
-            type: 'success',
-            onClose: () => {
-              this.$refs.table.reloadData();
-            }
-          });
-        } else {
-          this.$message({
-            message: '删除失败:'+res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.multipleSelection = selection.map(item => item.id);
+        reportRuleService.delReportRule(this.multipleSelection).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
       })
     },
     execReportRule({id}) {
@@ -149,21 +160,32 @@ export default {
         });
         return
       }
-      reportRuleService.delReportRule([row.id]).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '删除成功',
-            type: 'success',
-            onClose: () => {
-              this.$refs.table.reloadData();
-            }
-          });
-        } else {
-          this.$message({
-            message: '删除失败:'+res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {  
+        reportRuleService.delReportRule([row.id]).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
       })
     },
   },
