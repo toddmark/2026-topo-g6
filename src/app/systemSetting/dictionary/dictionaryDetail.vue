@@ -75,7 +75,30 @@
             </el-collapse-item>
             <el-collapse-item title="选项信息" name="2">
               <main class="content">
-                <el-table
+
+
+
+                <hite-static-table ref="table" :readonly="true" :value="form.options" :config="tableConfig">
+                  <template slot-scope="scope" slot='row'>
+                    <div>
+                      <hite-select
+                        v-if="form.dataType == 'boolean'"
+                        v-model="scope.row.value"
+                        :options="boolean_options"
+                        placeholder="false"
+                        :readonly="true"
+                      ></hite-select>
+                      <el-input
+                        v-else
+                        v-model="scope.row.value"
+                        placeholder="请输入"
+                        :readonly="true"
+                      ></el-input>
+                    </div>
+                </template>
+                </hite-static-table>
+                
+                <!-- <el-table
                   max-height="650"
                   :data="form.options"
                   :header-cell-style="headerrowClass"
@@ -129,26 +152,10 @@
                       ></el-input>
                     </template>
                   </el-table-column>
-                  <!-- <el-table-column
-                    prop="optionType"
-                    label="标记"
-                    width="183"
-                    min-width="50"
-                    label-class-name="label-column"
-                  >
-                    <template slot-scope="scope">
-                      <span>{{ scope.row.optionType == '1'? '系统': '自定义' }}</span>
-                    </template>
-                  </el-table-column> -->
-                  <!-- <el-table-column
-                    prop="updatedTime"
-                    label="更新时间"
-                    width="183"
-                    min-width="50"
-                    label-class-name="label-column"
-                  >
-                  </el-table-column> -->
-                </el-table>
+                </el-table> -->
+
+
+
               </main>
             </el-collapse-item>
           </el-collapse>

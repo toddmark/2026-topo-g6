@@ -39,9 +39,40 @@ export default {
       dictionaryNO: null,
       flag_options: ["系统", "自定义"],
       dataType_options: ["boolean", "string", "number"],
-      boolean_options: ["true", "false"]
+      boolean_options: ["true", "false"],
+
+
+      tableConfig: {
+        selectMode: false,
+        columns:[{ name: "label", label: "选项名称", width:100, type:'input' , sortable:false},
+          { name: "value", label: "选项值", width:100, type:'template' , sortable:false}, 
+          { name: "description", label: "描述", width:100 , type:'input' , sortable:false}],  
+        operation:{
+          width: 200,
+          actions: [ {name:"delete", label: "删除", icon: "account-del", act: this.delOption},
+          {name:"toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate:(row, index)=>{
+            if(index == 0) return false 
+            else return true
+          }},
+          {name:"moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate:(row, index)=>{
+            if(index == 0) return false 
+            else return true
+          }},
+          {name:"moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate:(row, index)=>{
+            if(index == this.form.options.length - 1) return false 
+            else return true
+          }},
+          {name:"toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate:(row, index)=>{
+            if(index == this.form.options.length - 1) return false 
+            else return true
+          }}]
+        },
+        sort: {},
+        stripe: false
+      },
     }
   },
+  // style="transform=rotate(180deg);width: 16px;height: 16px;"
   created() {
     this.name = this.$route.params.name
     this.getData()
@@ -177,7 +208,9 @@ export default {
       //const temp = this.form.options.length
       //this.form.options.push({id: temp+1})
     },
-    delOption(index, row) {
+    delOption( row,index) {
+      console.log("看一看")
+      console.log(index)
       // if (row.optionType == '1') {
       //   this.$message({
       //     message: '系统标识数据，不能删除',
@@ -187,28 +220,32 @@ export default {
       // }
       this.form.options.splice(index, 1)
     },
-    toTop(index, row) {
+    toTop(row,index) {
+      console.log("看一看")
       if (index == 0) {
         return
       }
+
+      console.log(index)
+      console.log(row)
       this.form.options.splice(index, 1)
       this.form.options.splice(0, 0, row)
     },
-    moveUp(index, row) {
+    moveUp(row, index ) {
       if (index == 0) {
         return
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(index - 1, 0, row)
     },
-    moveDown(index, row) {
+    moveDown(row, index ) {
       if (index == this.form.options.length - 1) {
         return
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(index + 1, 0, row)
     },
-    toBottom(index, row) {
+    toBottom(row, index) {
       if (index == this.form.options.length - 1) {
         return
       }

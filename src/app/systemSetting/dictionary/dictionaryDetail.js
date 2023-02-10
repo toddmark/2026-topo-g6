@@ -31,7 +31,17 @@ export default {
       dictionaryNO: null,
       flag_options: ["系统", "自定义"],
       dataType_options: ["boolean", "string", "number"],
-      boolean_options: ["true", "false"]
+      boolean_options: ["true", "false"],
+
+
+      tableConfig: { 
+        selectMode: false,
+        columns:[{ name: "label", label: "选项名称", width:100, type:'input' , sortable:false},
+          { name: "value", label: "选项值", width:100, type:'template' , sortable:false}, 
+          { name: "description", label: "描述", width:100 , type:'input' , sortable:false}],  
+        sort: {},
+        stripe: false
+      },
     }
   },
   created() {

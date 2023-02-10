@@ -207,6 +207,9 @@
   &::before {
     height: 0px;
   }
+  &::after {
+    width: 0px;
+  }
   .el-table__fixed-right {
     &::before {
       height: 0px;
@@ -215,9 +218,15 @@
       width: 0px;
     }
   }
-  &::after {
-    width: 0px;
+  .el-table__fixed{
+    &::before {
+      height: 0px;
+    }
+    &::after {
+      width: 0px;
+    }
   }
+
   &.el-table--enable-row-hover .el-table__body tr:hover > td {
     background-color: #5993e3;
   }
