@@ -39,6 +39,7 @@ export default {
       selection: null,
       single: null,
       sort: { prop: '', order: '' },
+      defaultSelection: null
     };
   },
   created() {
@@ -62,6 +63,10 @@ export default {
       }
       if (this.config.operation == null) {
         this.config.operation = {}
+      }
+      if(this.config.selection != null){
+        debugger;
+        this.defaultSelection = this.config.selection;
       }
     }
   },
@@ -242,8 +247,17 @@ export default {
           this.selection = [];
         }else if(this.config.selectMode == "single"){
           this.selection = null;
+          if(this.config.selection != null){
+            this.$refs.table.setCurrentRow(this.config.selection);
+          }
         }
-      }
+      },
+      immediate: true,
     },
+    "config.selection": {
+      handler(v){
+        this.defaultSelection = v;
+      }
+    }
   }
 }

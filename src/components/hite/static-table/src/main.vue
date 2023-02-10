@@ -58,7 +58,8 @@
             <el-button style="margin-left:1px" size="mini" type="text" 
               :icon="action.icon" :disabled="action.disabled" @click="onRowAction(scope.row, scope.$index, action.act)">
               <span v-if="!action.icon">{{action.label}}</span>
-              <svg-icon v-else :icon-class="action.icon" style="width: 16px; height: 16px" class-name="account-deltrans"/>
+              <svg-icon v-else-if="action.icon.indexOf('el-') != 0" :icon-class="action.icon" style="width: 16px; height: 16px"/>
+              <i v-else :class="action.icon" style="width: 16px; height: 16px"/>
             </el-button>
         </el-tooltip>
       </template>
