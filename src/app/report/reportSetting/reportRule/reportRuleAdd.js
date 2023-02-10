@@ -105,13 +105,6 @@ export default {
       reportTemplateService.queryReportTemplateList(config).then(res => {
         this.page = res.data.rows
         this.tableConfig.total = res.data.total
-        for(let v of this.page.values()) {
-          if(v.id == this.form.reportTemplateId) {
-            this.selectedTemplate = v
-            this.reportTemplateName = this.selectedTemplate.name
-            break
-          }
-        }
       })
     },
     goback() {

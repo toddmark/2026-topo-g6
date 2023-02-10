@@ -20,13 +20,12 @@ var createServerConfig = function (compilation) {
   return JSON.stringify(serverConfig, null, 2);
 }
 
-var createProductConfig = function (compilation) {
-  let pk = require('../package.json');
+var createConfigConfig = function (compilation) {
   let systemConfig = {};
   walkPath("", systemConfig);
-  systemConfig.version = pk.version
   return JSON.stringify(systemConfig, null, 2);
 }
+
 
 function walkPath(configPath,  systemConfig) {
   let currentDirPath = path.join(systemPath, configPath);
@@ -37,7 +36,6 @@ function walkPath(configPath,  systemConfig) {
     if (stat.isFile()) {
       let content = require(filePath);
       systemConfig[thisPath.replace(/\\/g, "-").replace(/\//g, "-").replace(".json", "")] = content ;
-      // 
     } else if (stat.isDirectory()) {
       walkPath(thisPath, systemConfig);
     }
@@ -133,16 +131,16 @@ const webpackConfig = merge(baseWebpackConfig, {
       },
     ]),
     new GenerateAssetPlugin({
-      filename: 'serverconfig.json',
+      filename: 'server.json',
       fn: (compilation, cb) => {
         cb(null, createServerConfig(compilation));
       },
       extraFiles: []
     }),
     new GenerateAssetPlugin({
-      filename: 'product.json',
+      filename: 'config.json',
       fn: (compilation, cb) => {
-        cb(null, createProductConfig(compilation));
+        cb(null, createConfigConfig(compilation));
       },
       extraFiles: []
     }),

@@ -78,7 +78,10 @@ export default {
     getData() {
       dataSetService.queryDataSetById(this.id).then(res => {
         this.form = res.data? res.data: {}
-        this.getDataSourceList()
+        dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
+          this.selectedDataSource = res.data
+          this.reportDataSourceName = res.data.name
+        })
       })
     },
     getDataSourceList(config) {
@@ -88,13 +91,6 @@ export default {
       dataSourceService.queryDataSourceList(config).then(res => {
         this.page = res.data.rows
         this.tableConfig.total = res.data.total
-        for(let v of this.page.values()) {
-          if(v.id == this.form.reportDataSourceId) {
-            this.selectedDataSource = v
-            this.reportDataSourceName = this.selectedDataSource.name
-            break
-          }
-        }
       })
     },
     goback() {
@@ -126,8 +122,9 @@ export default {
       }).then(res => {
         this.testTableData = res.data.rows
         this.testTableDataCols = res.data.columns.map(item => ({
-          name: item,
-          label: item
+          name: item.column,
+          label: item.column,
+          type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
         }))
         this.testTableConfig.columns = this.testTableDataCols
         this.dialogTestVisible = true

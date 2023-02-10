@@ -105,8 +105,9 @@ export default {
       }).then(res => {
         this.testTableData = res.data.rows
         this.testTableDataCols = res.data.columns.map(item => ({
-          name: item,
-          label: item
+          name: item.column,
+          label: item.column,
+          type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
         }))
         this.testTableConfig.columns = this.testTableDataCols
         this.dialogTestVisible = true

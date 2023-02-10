@@ -62,7 +62,7 @@ export default {
         pageSize: 10
       },
       tableConfig: {
-        selectMode: "null",
+        selectMode: "single",
         columns:[
           { name: "name", label: "模板名称", width:120}, 
           { name: "version", label: "模板版本", width:80}, 
@@ -111,23 +111,16 @@ export default {
     getData() {
       reportRuleService.queryReportRuleById(this.id).then(res => {
         this.form = res.data? res.data: {}
-        this.getReportTemplateList()
+        reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
+          this.selectedTemplate = res.data
+          this.reportTemplateName = this.selectedTemplate.name
+        })
       })
     },
     getReportTemplateList(config) {
-      if(!config) {
-        config = {filters: [], ...this.config}
-      }
       reportTemplateService.queryReportTemplateList(config).then(res => {
         this.page = res.data.rows
         this.tableConfig.total = res.data.total
-        for(let v of this.page.values()) {
-          if(v.id == this.form.reportTemplateId) {
-            this.selectedTemplate = v
-            this.reportTemplateName = this.selectedTemplate.name
-            break
-          }
-        }
       })
     },
     goback() {

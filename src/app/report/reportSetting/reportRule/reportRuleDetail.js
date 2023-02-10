@@ -94,20 +94,10 @@ export default {
     getData() {
       reportRuleService.queryReportRuleById(this.id).then(res => {
         this.form = res.data? res.data: {}
-        this.getReportTemplateList()
-      })
-    },
-    getReportTemplateList() {
-      reportTemplateService.queryReportTemplateList({pageNum: this.reportTemplateCurrentPage, pageSize: this.reportTemplatePageSize}).then(res => {
-        this.reportTemplateTableData = res.data.rows
-        this.reportTemplateTotalCount = res.data.total
-        for(let v of this.reportTemplateTableData.values()) {
-          if(v.id == this.form.reportTemplateId) {
-            this.selectedTemplate = v
-            this.reportTemplateName = this.selectedTemplate.name
-            break
-          }
-        }
+        reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
+          this.selectedTemplate = res.data
+          this.reportTemplateName = this.selectedTemplate.name
+        })
       })
     },
     goback() {
