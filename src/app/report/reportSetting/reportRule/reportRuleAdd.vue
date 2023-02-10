@@ -119,7 +119,7 @@
         </hite-form>
       </section>
     </section> 
-    <el-dialog title="报表模板" :visible.sync="dialogReportTemplateVisible" width="1275px" height="80%" append-to-body>
+    <hite-dialog title="报表模板" :visible.sync="dialogReportTemplateVisible" width="1275px" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
         <div class="account-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
@@ -132,8 +132,8 @@
           </hite-button>
         </div>
       </div>
-    </el-dialog>
-    <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" append-to-body @close="cronPopover=false">
+    </hite-dialog>
+    <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" append-to-body @close="cronPopover=false" destroy-on-close>
       <div class="dialog-wrapper">
         <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab"></vcrontab>
       </div>
