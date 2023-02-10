@@ -7,7 +7,7 @@
         <hite-button type="primary" @click="dictionaryAdd">新增</hite-button>
       </div>
       <section class="main-content">
-        <el-form
+        <hite-form
           :model="form"
           :rules="rules"
           label-position="right"
@@ -15,65 +15,65 @@
           ref="form"
           class="content-form"
         >
-          <el-collapse v-model="activeNames">
-            <el-collapse-item title="基本信息" name="1">
+          <hite-collapse v-model="activeNames">
+            <hite-collapse-item title="基本信息" name="1">
               <main class="content">
                 <el-row>
                   <el-col :span="12">
-                    <el-form-item label="字典标识" prop="name">
-                      <el-input
+                    <hite-form-item label="字典标识" prop="name">
+                      <hite-input
                         v-model="form.name"
                         readonly="readonly"
-                      ></el-input>
-                    </el-form-item>
+                      ></hite-input>
+                    </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <el-form-item label="标记">
-                      <!-- <el-input placeholder="自定义" disabled></el-input> -->
+                    <hite-form-item label="标记">
+                      <!-- <hite-input placeholder="自定义" disabled></hite-input> -->
                       <hite-select
                         v-model="form.flag"
                         :options="flag_options"
                         :disabled="true"
                       ></hite-select>
-                    </el-form-item>
+                    </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <el-form-item label="字典名称" prop="label">
-                      <el-input
+                    <hite-form-item label="字典名称" prop="label">
+                      <hite-input
                         v-model="form.label"
                         readonly="readonly"
-                      ></el-input>
-                    </el-form-item>
+                      ></hite-input>
+                    </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <el-form-item label="数据类型" prop="dataType">
-                      <!-- <el-input v-model="form.dataType"></el-input> -->
+                    <hite-form-item label="数据类型" prop="dataType">
+                      <!-- <hite-input v-model="form.dataType"></hite-input> -->
                       <hite-select
                         v-model="form.dataType"
                         :options="dataType_options"
                         :disabled="true"
                       ></hite-select>
-                    </el-form-item>
+                    </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row> </el-row>
                 <el-row>
                   <el-col>
-                    <el-form-item label="描述" prop="description">
-                      <el-input
+                    <hite-form-item label="描述" prop="description">
+                      <hite-input
                         v-model="form.description"
                         type="textarea"
                         autosize
                         readonly="readonly"
-                      ></el-input>
-                    </el-form-item>
+                      ></hite-input>
+                    </hite-form-item>
                   </el-col>
                 </el-row>
               </main>
-            </el-collapse-item>
-            <el-collapse-item title="选项信息" name="2">
+            </hite-collapse-item>
+            <hite-collapse-item title="选项信息" name="2">
               <main class="content">
 
 
@@ -88,12 +88,12 @@
                         placeholder="false"
                         :readonly="true"
                       ></hite-select>
-                      <el-input
+                      <hite-input
                         v-else
                         v-model="scope.row.value"
                         placeholder="请输入"
                         :readonly="true"
-                      ></el-input>
+                      ></hite-input>
                     </div>
                 </template>
                 </hite-static-table>
@@ -113,10 +113,10 @@
                     label-class-name="label-column"
                   >
                     <template slot-scope="scope">
-                      <el-input
+                      <hite-input
                         v-model="scope.row.label"
                         readonly="readonly"
-                      ></el-input>
+                      ></hite-input>
                     </template>
                   </el-table-column>
                   <el-table-column
@@ -132,11 +132,11 @@
                         :options="boolean_options"
                         placeholder="false"
                       ></hite-select>
-                      <el-input
+                      <hite-input
                         v-else
                         v-model="scope.row.value"
                         readonly="readonly"
-                      ></el-input>
+                      ></hite-input>
                     </template>
                   </el-table-column>
                   <el-table-column
@@ -146,10 +146,10 @@
                     label-class-name="label-column"
                   >
                     <template slot-scope="scope">
-                      <el-input
+                      <hite-input
                         v-model="scope.row.description"
                         readonly="readonly"
-                      ></el-input>
+                      ></hite-input>
                     </template>
                   </el-table-column>
                 </el-table> -->
@@ -157,9 +157,9 @@
 
 
               </main>
-            </el-collapse-item>
-          </el-collapse>
-        </el-form>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
       </section>
     </section>
   </div>
