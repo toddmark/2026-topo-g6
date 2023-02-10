@@ -18,16 +18,16 @@
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="字典标识" prop="name">
                       <hite-input
                         v-model="form.name"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <!-- <hite-input placeholder="自定义" disabled></hite-input> -->
                       <hite-select
@@ -36,18 +36,18 @@
                         :disabled="true"
                       ></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="字典名称" prop="label">
                       <hite-input
                         v-model="form.label"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="数据类型" prop="dataType">
                       <!-- <hite-input v-model="form.dataType"></hite-input> -->
                       <hite-select
@@ -56,11 +56,11 @@
                         :disabled="true"
                       ></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row> </el-row>
-                <el-row>
-                  <el-col>
+                  </hite-col>
+                </hite-row>
+                <hite-row> </hite-row>
+                <hite-row>
+                  <hite-col>
                     <hite-form-item label="描述" prop="description">
                       <hite-input
                         v-model="form.description"
@@ -69,8 +69,8 @@
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="选项信息" name="2">
