@@ -70,21 +70,21 @@
             <hite-collapse v-model="activeNames">
               <hite-collapse-item :title="toAdd? '新建菜单': '基本信息'" name="1">
                 <main class="content">
-                    <el-row>
-                      <el-col :span="12">
-                        <el-row>
+                    <hite-row>
+                      <hite-col :span="12">
+                        <hite-row>
                           <hite-form-item label="菜单标识" prop="name">
                             <hite-input v-model="form.name" ref="form1" :disabled="true" placeholder="请输入"></hite-input>
                           </hite-form-item>
-                        </el-row>
-                        <el-row>
+                        </hite-row>
+                        <hite-row>
                           <hite-form-item label="菜单名称" prop="title">
                             <hite-input v-model="form.title" placeholder="请输入"></hite-input>
                           </hite-form-item>
-                        </el-row>
-                      </el-col>
-                      <el-col :span="12" class="avater-col">
-                        <el-row>
+                        </hite-row>
+                      </hite-col>
+                      <hite-col :span="12" class="avater-col">
+                        <hite-row>
                           <hite-form-item label="菜单图标">
                             <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
                             <div class="avater">
@@ -96,21 +96,21 @@
                               </div>
                             </div>
                           </hite-form-item>
-                        </el-row>
-                      </el-col>
-                    </el-row>
-                    <el-row>
+                        </hite-row>
+                      </hite-col>
+                    </hite-row>
+                    <hite-row>
                       <hite-form-item label="描述" prop="description">
                         <hite-input v-model="form.description" placeholder="请输入"></hite-input>
                       </hite-form-item>
-                    </el-row>
+                    </hite-row>
                 </main> 
               </hite-collapse-item>
               <hite-collapse-item title="界面信息" name="2" v-if="toAdd || isSelectNodeLeaf">
                 <main class="content">
-                  <el-row>
-                    <el-col :span="12">
-                      <el-row>
+                  <hite-row>
+                    <hite-col :span="12">
+                      <hite-row>
                         <hite-form-item label="界面类型">
                           <!-- <el-select v-model="form.type" v-if="form.type === '内部页面'" :disabled="true">
                             <el-option label="内部页面" value="内部页面"></el-option>
@@ -135,9 +135,9 @@
                             <hite-button slot="append" icon="el-icon-view" @click="toReviewPATH"></hite-button>
                           </hite-input>
                         </hite-form-item>
-                      </el-row>
-                    </el-col>    
-                  </el-row>
+                      </hite-row>
+                    </hite-col>    
+                  </hite-row>
                 </main> 
               </hite-collapse-item>
               <hite-collapse-item title="权限信息" name="3">
@@ -343,24 +343,24 @@
       :close-on-press-escape="false"
       destroy-on-close>
 
-      <!-- <el-row>
-      <el-col :span="12">
-        <el-row> -->
+      <!-- <hite-row>
+      <hite-col :span="12">
+        <hite-row> -->
       <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form1" class="content-form">
         <hite-form-item label="菜单标识" prop="name">
             <hite-input v-model="form.name" placeholder="请输入"></hite-input>
         </hite-form-item>
-                <!-- </el-row>
-                <el-row> -->
+                <!-- </hite-row>
+                <hite-row> -->
         <hite-form-item label="菜单名称" prop="title">
             <hite-input v-model="form.title" placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
       <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       <hite-button type="primary" @click="dialogDel()">取消</hite-button>
-        <!-- </el-row>
-      </el-col>
-      </el-row>                                   -->
+        <!-- </hite-row>
+      </hite-col>
+      </hite-row>                                   -->
     </hite-dialog>
 
 
