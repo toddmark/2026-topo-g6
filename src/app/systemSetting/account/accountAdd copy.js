@@ -9,7 +9,7 @@ export default {
         mobile: "",
         AssociatedPersonnel: "",
         description: "",
-        mail:"",
+        email:"",
         currentPage: 1,
         pageSize: 4
       },
@@ -28,7 +28,7 @@ export default {
         personnel: "",
         updatedTime: "",
         roleId: [],
-        mail:"",
+        email:"",
         description:""
       },
 
@@ -181,7 +181,7 @@ export default {
       
       //后台决定id
       this.tableDataBackToAccount["id"] = -1;
-      this.tableDataBackToAccount["mail"] = this.form.mail;
+      this.tableDataBackToAccount["email"] = this.form.email;
       
       this.tableDataBackToAccount["roleId"] = []
       for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){

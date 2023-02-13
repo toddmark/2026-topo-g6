@@ -8,7 +8,7 @@ export default {
         mobile: "",
         AssociatedPersonnel: "",
         description: "",
-        mail:"",
+        email:"",
         flag:"",
         status:""
       },
@@ -43,7 +43,7 @@ export default {
       this.form.flag = res3.data.flag
       this.form.status = res3.data.status
       this.form.description = res3.data.description
-      this.form.mail = res3.data.mail     
+      this.form.email = res3.data.email     
 
       for(let i=0;i<res3.data.role.length;i++)
         this.tableDataRoleSelected.push(res3.data.role[i])

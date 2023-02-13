@@ -4,86 +4,64 @@ export default {
   data() {
     return {
 
-      tableDataRole: [],
-      // 默认显示第几页
-      currentPage: 1,
-      // 总条数，根据接口获取数据长度(注意：这里不能为空)
-      totalCount: 1,
-      // 个数选择器（可修改）
-      pageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      pageSize: 10,
+  
       multipleSelection: [],
-      //检索关键字
-      search: '',
-      //判断是从roleEdit还是roleAdd传回来的数据
-      flag :true,
-      isSystem :false,
-      form: {
-        currentPage: 1,
-        pageSize: 10
-      }
+      tableConfig: {
+        selectMode: "multi",
+        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
+          { name: "description", label: "描述", width:20 , sortable:false}, 
+          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
+        operation:{
+          actions: [{name:"edit", label: "编辑", icon: "account-edit", act: this.roleEdit}
+          ,{name:"delete", label: "删除", icon: "account-del", act: this.roleDel, validate:(row, index)=>{
+            return row.flag == "1";
+          }}],
+          width: 100
+        },
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
+ 
     };
   },
   created() {
-    this.getData();
   },
   methods: {
-    
-  async getData(){
-      let res = await roleService.queryRole(this.form);
-      this.tableDataRole = res.data.list
-      this.totalCount = res.data.total
-    },
-    // 每页显示的条数
-    handleSizeChange(val) {
-      this.pageSize = val;
-      this.currentPage = 1;
-      this.form.currentPage = this.currentPage
-      this.form.pageSize = this.pageSize
-      this.getData()
-    },
-    // 显示第几页
-    handleCurrentChange(val) {
-      // 改变默认的页数
-      this.currentPage = val;
-      this.form.currentPage = this.currentPage
-      this.getData()
-    },
-    getRowKeys(row){
-      return row["id"]
-    },
-    //锁定账户或者是系统账户，删除按钮自动变浅色。。。样式图暂时没有
-    accountDelType(row){
-      if(row["flag"] == "系统")
-        return "account-deltrans"
-      else
-        return "account-del"
-    },
-
-    //让del按钮失效
-    changeDisabled(index,row) {
-      for(let i=0;i<this.tableDataRole.length;i++){
-        if (this.tableDataRole[i].id == row["id"] 
-        && this.tableDataRole[i].flag == "自定义"){
-          return false;
+    loadPage(config){
+      roleService.queryRole(config).then(res => {
+        if(res.status == 200){
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total;
+        }else{
+          this.$message.error(res.message);
         }
-       }
-       return true; 
-    },
-    handleSelectionChange(val) {
-      this.multipleSelection = val;
-      //console.log("查看集合", this.multipleSelection);
-    },
-    //删除全部和删除单个分开
+      })
+
+    }, 
+
     roleDel(row) {
-      if (this.multipleSelection.length != 0) this.roleDelAll();
-      else {
-        roleService.deleteRole(row["id"]).then(res => {
+      if (row.flag == '0') {
+        this.$message({
+          message: '账户是系统账户，不能删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {  
+        roleService.deleteRole([row.id]).then(res => {
           if(res.status === 200) {
             this.$message({
               message: '删除成功',
-              type: 'success'
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
             });
           } else {
             this.$message({
@@ -92,104 +70,78 @@ export default {
             });
           }
         })
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      //let totalPage = Math.ceil((this.totalCount) / this.pageSize)   
-      //let currentPage = this.currentPage > totalPage ? totalPage : this.currentPage 
-      //this.currentPage = currentPage < 1 ? 1 : currentPage
-    }
-  },
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
     //多选删除
     roleDelAll() {
-      // multipleSelection代表你之前选择了哪些selection
-      const length = this.multipleSelection.length;
-      this.isSystem = false
-
-      //涉及系统角色就禁止
-      for (let i = 0; i < length; i++) {
-        if (this.multipleSelection[i].flag == "系统"){
-          
-            this.$alert('涉及系统角色，操作禁止', '涉及系统角色，操作禁止', {
-              confirmButtonText: '确定',
-              callback: action => {
-                this.$message({
-                  type: 'info',
-                  message: `action: ${ action }`
-                });
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.multipleSelection = selection.map(item => item.id);
+        roleService.deleteRole(this.multipleSelection).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
               }
             });
-            this.isSystem = true          
-        }
-      }
-      //遍历multipleSelection获取id
-      if (this.isSystem == false && length != 0) {
-        const temp = JSON.stringify(this.multipleSelection)
-        const roleId = []
-        for(let i=0;i<this.multipleSelection.length;i++)
-          roleId.push(this.multipleSelection[i].id)
-        roleService.deleteRole(roleId).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '删除成功',
-            type: 'success'
-          });
-        } else {
-          this.$message({
-            message: '删除失败:'+res.message,
-            type: 'error'
-          });
-        }
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
       })
-    }
-    this.$refs.multipleTable.clearSelection()
-
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      //let totalPage = Math.ceil((this.totalCount) / this.pageSize)   
-      //let currentPage = this.currentPage > totalPage ? totalPage : this.currentPage 
-      //this.currentPage = currentPage < 1 ? 1 : currentPage
     },
+
+
     //跳转添加角色界面
     roleAdd() {
       return this.$toPage("roleAdd");
     },
-    roleEdit(row) {
+    roleEdit({id}) {
       return this.$toPage({
         name: "roleEdit",
-        params: { id: row["id"],
+        params: { 
+          //id: row["id"],
+          id
       },
       });
     },
-    roleInfo(row) {
+    roleInfo(id) {
       //console.log("进入roleInfo")
       return this.$toPage({
         name: "roleInfo",
-        params: { id: row["id"],
+        params: { 
+          id
+          //id: row["id"],
         },
       })
     },
 
-    //处理弹窗
-    handleClose(done) {
-      this.$confirm("确认关闭？")
-        .then((_) => {
-          done();
-        })
-        .catch((_) => {});
-    },
-
-    //查询
-    async handleQuery() {  
-      let res = await roleService.roleSearch(this.search)
-      this.tableDataRole = res.data.list
-      this.totalCount = res.data.total
-      this.$refs.multipleTable.clearSelection()
-    },
-
-    async resetQuery(){
-      let res = await roleService.queryRole(this.form);
-      this.tableDataRole = res.data.list
-      this.totalCount = res.data.total
-      this.$refs.multipleTable.clearSelection()
-    },
 
 
   },

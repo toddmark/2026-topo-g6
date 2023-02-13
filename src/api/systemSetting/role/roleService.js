@@ -1,77 +1,52 @@
 'use strict';
 import {ssoRequest} from '@/api/restful-api'
 
-
-const queryRole = (params) => {
+//分页
+const queryRole = (pgeSelectModel) => {
   return ssoRequest({
-    url: 'api/system/role',
-    method: 'get',
-    params
-  })
-}
-
-const deleteRole = (id) => {
-  return ssoRequest({
-    url: 'api/system/deleteRole',
+    url: 'api/v1/sso/role/list',
     method: 'post',
-    data: id
+    data: pgeSelectModel 
   })
 }
-
-const addRole = (roleObject) => {
-  //console.log("传过来啥")
-  //console.log(roleObject)
+//删除
+const deleteRole = (idList) => {
   return ssoRequest({
-    url: 'api/system/addRole',
-    method: 'post',
-    data: roleObject
+    url: 'api/v1/sso/role',
+    method: 'delete',
+    data: idList
   })
 }
-
-const editRole = (roleObject) => {
-  //console.log("传过来啥")
-  //console.log(roleObject)
+//新增
+const addRole = (roleAddModel) => {
   return ssoRequest({
-    url: 'api/system/editRole',
+    url: 'api/v1/sso/role',
     method: 'post',
-    data: roleObject
+    data: roleAddModel 
   })
 }
-
+//编辑
+const editRole = (roleEditModel) => {
+  return ssoRequest({
+    url: 'api/v1/sso/role',
+    method: 'put',
+    data: roleEditModel
+  })
+}
+//通过ID查询角色
 const queryRoleById = (id) => {
   return ssoRequest({
-    url: 'api/system/queryRoleById',
+    url: 'api/v1/sso/role/'+id,
     method: 'get',
-    params: {
-      id
-    }
+    id
   })
 }
-// const queryAccountByRoleId = (roleId) => {
-//   return ssoRequest({
-//     url: 'api/system/queryAccountByRoleId' + roleId,
-//     method: 'get',
-//     data: {}
-//   })
-// }
-// const queryRoleByMultId = (roleId) => {
-//   return ssoRequest({
-//     url: 'api/queryRoleByMultId',
-//     method: 'get',
-//     data: roleId,
-//     params: {
-//       roleId
-//     }
-//   })
-// }
-//假的，只给roleId然后得到roleAccount.json
-const roleSearch = (search) => {
+//通过角色id查询账户信息
+const getAccountsByRoleId = (id) => {
   return ssoRequest({
-    url: 'api/system/searchRole',
-    method: 'get',
-    params: {
-      search
-    }
+    url: 'api/v1/sso/role/getAccountsByRoleId/'+id,
+    method: 'post',
+    id
   })
 }
 export default {
@@ -80,7 +55,5 @@ export default {
   addRole,
   editRole,
   queryRoleById,
-  roleSearch
-  // queryRoleByMultId,
-  //queryAccountByRoleId
+  getAccountsByRoleId
 }

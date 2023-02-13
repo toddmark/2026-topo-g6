@@ -5,53 +5,49 @@ export default {
   data() {
     return {
       form: {
-        account: "",
-        mobile: "",
-        AssociatedPersonnel: "",
+        createdBy: "",
+        createdTime: "",
         description: "",
-        mail:"",
-        flag: -1,
-        status:"",
-        currentPage: 1,
-        pageSize: 4
+        ding: "",
+        email: "",
+        flag: "",
+        id: 0,
+        mobile: "",
+        name: "",
+        status: "",
+        updatedBy: "",
+        updatedTime: "",
+        userId: 0,
+        wechat: ""
       },
 
-  
-      //这里的tabledata是role.json里的显示所有role角色
-      tableData: [],
       
       //这个是当前accountName选择了什么role角色
       tableDataRoleSelected : [],
 
       //这里是存放编辑的数据并传回Account界面的
-      tableDataBackToAccount: {
-        id: -1,
-        name: "",
-        mobile: "",
-        personnel: "",
-        updatedTime: "",
-        roleId: [],
-        mail:"",
-        description:""
-      },
 
-      // 默认显示第几页
-      currentPage: 1,
-      currentPageSelected: 1,
-      // 总条数，根据接口获取数据长度(注意：这里不能为空)
+      tableDataBackToAccount:
+      {
+        description: "",
+        ding: "",
+        email: "",
+        id: 0,
+        mobile: "",
+        name: "",
+        roleIdList: [],
+        status: "",
+        userId: 0,
+        wechat: ""
+      },
+      currentPageSelected: 1,     
       totalCountSelected: 0,
-      totalCountAll: 0,
-      // 个数选择器（可修改）
       pageSizesSelected: [2, 4, 8, 30],
-      pageSizesAll: [2, 4, 8, 30],
-      // 默认每页显示的条数（可修改）
       pageSizeSelected: 8,
-      pageSize: 8,
 
       multipleSelectionAll: [],
-      multipleSelectionSelected: [],
-      //检索关键字
-      search: "",
+
+
       //对话框显示全部role是否显示
       dialogTableVisible: false,
       dialogQRCodeVisible: false,
@@ -67,57 +63,85 @@ export default {
           { min: 11, message: "手机号要为11位", trigger: "blur" },
           { type:'number',message: "手机号需为数字", trigger: "blur"}
         ]
-      }
+      },
+
+
+
+      multipleSelectionSelected: [],
+      tableConfigSelected: {
+        selectMode: "multi",
+        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
+          { name: "description", label: "描述", width:20 , sortable:false}, 
+          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
+        operation:{
+          actions: [{name:"delete", label: "删除", icon: "account-del", act: this.roleDel}],
+          width: 100
+        },
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
+
+      multipleSelectionAll: [],
+      tableConfigAll: {
+        selectMode: "multi",
+        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
+          { name: "description", label: "描述", width:20 , sortable:false}, 
+          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      pageAll: [],
+
     }
   },
   created() {
     this.getData()   
   },
   methods: {
+    loadPageAll(config){
+      roleService.queryRole(config).then(res => {
+        if(res.status == 200){
+          this.pageAll = res.data.rows
+          this.tableConfigAll.total = res.data.total;
+        }else{
+          this.$message.error(res.message);
+        }
+      })
+    }, 
     getData() {
-      // console.log("进入accountEdit的create()")
-      // let res2 = await roleService.queryRole(this.form);
-      // console.log(res2)   
-      // this.tableData = res2.data.list
-      // this.totalCountAll = res2.data.total
 
-      roleService.queryRole(this.form).then(res => {
-        this.tableData = res.data.list
-        this.totalCountAll = res.data.total
+      accountService.queryAccountById(this.$route.params.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });
+          this.form = res.data ? res.data : {}
+        }else {
+          this.$message.error(res.message);
+        }
       })
+      accountService.getRolesByAccountId(this.$route.params.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });
 
-      //向后台查询默认编辑的是哪一个数据
-      const id = this.$route.params.id
-
-      accountService.queryAccountById(id).then(res3 => {
-        this.form.account = res3.data.name
-        this.form.mobile = res3.data.mobile
-        this.form.AssociatedPersonnel = res3.data.personnel
-        this.form.flag = res3.data.flag
-        this.form.status = res3.data.status
-        this.form.description = res3.data.description
-        this.form.mail = res3.data.mail     
-        for(let i=0;i<res3.data.role.length;i++)
-          this.tableDataRoleSelected.push(res3.data.role[i])
+        for(let i=0;i<res.data.length;i++)
+          this.tableDataRoleSelected.push(res.data[i])
         this.totalCountSelected = this.tableDataRoleSelected.length
+
+        }else {
+          this.$message.error(res.message);
+        }
       })
-      // let res3 = await accountService.queryAccountById(id);
-      // this.form.account = res3.data.name
-      // this.form.mobile = res3.data.mobile
-      // this.form.AssociatedPersonnel = res3.data.personnel
-      // this.form.flag = res3.data.flag
-      // this.form.status = res3.data.status
-      // this.form.description = res3.data.description
-      // this.form.mail = res3.data.mail     
-      // for(let i=0;i<res3.data.role.length;i++)
-      //   this.tableDataRoleSelected.push(res3.data.role[i])
-      // this.totalCountSelected = this.tableDataRoleSelected.length
     },
-    async changePage(){
-      let res2 = await roleService.queryRole(this.form);
-      this.tableData = res2.data.list
-      this.totalCountAll = res2.data.total
-    },
+
+
     accountBack() {
       return this.$toPage("account");
     },
@@ -132,6 +156,10 @@ export default {
         },
       })
     },
+
+
+
+
     // 每页显示的条数
     handleSizeChangeSelected(val) {
       // 改变每页显示的条数
@@ -147,36 +175,7 @@ export default {
     handleSelectionChangeSelected(val) {
       this.multipleSelectionSelected = val;
     },
-    // 每页显示的条数
-    handleSizeChangeAll(val) {
-      this.pageSize = val;
-      this.currentPage = 1;
-      this.form.currentPage = this.currentPage
-      this.form.pageSize = this.pageSize
-      this.changePage()
-    },
-    // 显示第几页
-    handleCurrentChangeAll(val) {
-      // 改变默认的页数
-      this.currentPage = val;
-      this.form.currentPage = this.currentPage
-      this.changePage()
-    },
-    handleSelectionChangeAll(val) {
-      this.multipleSelectionAll = val;
-    },
-    
-    getRowKeys(row){
-      return row["id"]
-    },
-    //处理弹窗
-    handleClose(done) {
-      this.$confirm("确认关闭？")
-        .then((_) => {
-          done();
-        })
-        .catch((_) => {});
-    },
+
     //删除全部和删除单个分开
     roleDel(row) {
       if (this.multipleSelectionSelected.length != 0) this.roleDelAll();
@@ -214,27 +213,27 @@ export default {
     //保存账号信息并跳转Account界面并传数据过去
     //暂时就id不能变！！！！！！！！！！！！！！！！
     saveAccount() {
-      this.tableDataBackToAccount["name"] = this.form.account;
+
+      this.tableDataBackToAccount["name"] = this.form.name;
       this.tableDataBackToAccount["mobile"] = ""+this.form.mobile;
-      this.tableDataBackToAccount["personnel"] = this.form.AssociatedPersonnel;
-      var time = new Date();
-      this.tableDataBackToAccount["updatedTime"] = this.$moment(time).format(
-        "YYYY-MM-DD HH:mm:ss"
-      );
+      this.tableDataBackToAccount["userId"] = this.form.userId;
+      this.tableDataBackToAccount["ding"] = this.form.ding;
+      this.tableDataBackToAccount["wechat"] = this.form.wechat;
 
       //edit的id就是原始的id
       this.tableDataBackToAccount["id"] = parseInt(this.$route.params.id)
-      this.tableDataBackToAccount["mail"] = this.form.mail;
+      this.tableDataBackToAccount["email"] = this.form.email;
       this.tableDataBackToAccount["description"] = this.form.description;
+      this.tableDataBackToAccount["status"] = this.form.status;
 
-      this.tableDataBackToAccount["roleId"] = []
+      this.tableDataBackToAccount["roleIdList"] = []
       for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){
-        this.tableDataBackToAccount["roleId"].push(this.tableDataRoleSelected[i].id)
+        this.tableDataBackToAccount["roleIdList"].push(this.tableDataRoleSelected[i].id)
       }
     
       //判断为空
       if (
-        this.tableDataBackToAccount["roleId"].length == 0 ||
+        this.tableDataBackToAccount["roleIdList"].length == 0 ||
         this.tableDataBackToAccount["name"] == "" ||
         this.tableDataBackToAccount["mobile"] == ""
       )
@@ -292,6 +291,11 @@ export default {
     //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleId"]
     chooseRoleAll() {
       console.log("执行一次chooseRoleAll")
+      let selectionAll = this.$refs.tableAll.getSelection();
+      this.multipleSelectionAll = selectionAll.map(item => item.id);
+      // let selectionSelected = this.$refs.tableSelected.getSelection();
+      // this.multipleSelectionSelected = selectionSelected.map(item => item.id);
+
       let selected = []
       //选择的id有什么
       for (let i = 0; i < this.multipleSelectionAll.length; i++)

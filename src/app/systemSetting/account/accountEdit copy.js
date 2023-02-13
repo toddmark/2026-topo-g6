@@ -9,7 +9,7 @@ export default {
         mobile: "",
         AssociatedPersonnel: "",
         description: "",
-        mail:"",
+        email:"",
         flag: -1,
         status:"",
         currentPage: 1,
@@ -31,7 +31,7 @@ export default {
         personnel: "",
         updatedTime: "",
         roleId: [],
-        mail:"",
+        email:"",
         description:""
       },
 
@@ -96,7 +96,7 @@ export default {
         this.form.flag = res3.data.flag
         this.form.status = res3.data.status
         this.form.description = res3.data.description
-        this.form.mail = res3.data.mail     
+        this.form.email = res3.data.email     
         for(let i=0;i<res3.data.role.length;i++)
           this.tableDataRoleSelected.push(res3.data.role[i])
         this.totalCountSelected = this.tableDataRoleSelected.length
@@ -108,7 +108,7 @@ export default {
       // this.form.flag = res3.data.flag
       // this.form.status = res3.data.status
       // this.form.description = res3.data.description
-      // this.form.mail = res3.data.mail     
+      // this.form.email = res3.data.email     
       // for(let i=0;i<res3.data.role.length;i++)
       //   this.tableDataRoleSelected.push(res3.data.role[i])
       // this.totalCountSelected = this.tableDataRoleSelected.length
@@ -224,7 +224,7 @@ export default {
 
       //edit的id就是原始的id
       this.tableDataBackToAccount["id"] = parseInt(this.$route.params.id)
-      this.tableDataBackToAccount["mail"] = this.form.mail;
+      this.tableDataBackToAccount["email"] = this.form.email;
       this.tableDataBackToAccount["description"] = this.form.description;
 
       this.tableDataBackToAccount["roleId"] = []

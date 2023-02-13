@@ -27,7 +27,7 @@
           "flag":0,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":2,
       "accountName": "admin2",
@@ -54,7 +54,7 @@
         "flag":1,
         "permission":[]
       }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":3,
       "accountName": "admin3",
@@ -95,7 +95,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":4,
       "accountName": "admin4",
@@ -129,7 +129,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":5,
       "accountName": "admin5",
@@ -163,7 +163,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":6,
       "accountName": "admin6",
@@ -204,7 +204,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":7,
       "accountName": "admin7",
@@ -238,7 +238,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":8,
       "accountName": "admin8",
@@ -272,7 +272,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":9,
       "accountName": "admin9",
@@ -313,7 +313,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":10,
       "accountName": "admin10",
@@ -354,7 +354,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":11,
       "accountName": "admin11",
@@ -395,7 +395,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":12,
       "accountName": "admin12",
@@ -436,7 +436,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":13,
       "accountName": "admin13",
@@ -463,7 +463,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":14,
       "accountName": "admin14",
@@ -490,7 +490,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":15,
       "accountName": "admin15",
@@ -531,7 +531,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":16,
       "accountName": "admin16",
@@ -572,7 +572,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":17,
       "accountName": "admin17",
@@ -613,7 +613,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":18,
       "accountName": "admin18",
@@ -654,7 +654,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":19,
       "accountName": "admin19",
@@ -695,7 +695,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":20,
       "accountName": "admin20",
@@ -736,7 +736,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":21,
       "accountName": "admin21",
@@ -777,7 +777,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":22,
       "accountName": "admin22",
@@ -797,7 +797,7 @@
         "flag":0,
         "permission":[]
       }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":23,
       "accountName": "admin23",
@@ -817,7 +817,7 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     },{
       "id":24,
       "accountName": "admin24",
@@ -844,6 +844,6 @@
           "flag":1,
           "permission":[]
         }],
-      "mail":"zxy@hite.com.cn"
+      "email":"zxy@hite.com.cn"
     }]
   }

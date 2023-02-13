@@ -99,8 +99,8 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="邮箱" prop="mail">
-                      <hite-input v-model="form.mail" placeholder="请输入" />
+                    <hite-form-item label="邮箱" prop="email">
+                      <hite-input v-model="form.email" placeholder="请输入" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">

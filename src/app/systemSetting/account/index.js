@@ -5,31 +5,7 @@ export default {
   name: 'account',
   data() {
     return {
-      // 总数据!!!!!!放在了store里，使用了vuex
-      tableData: [],
-      // 默认显示第几页
-      currentPage: 1,
-      // 总条数，根据接口获取数据长度(注意：这里不能为空)
-      totalCount: 1,
-      // 个数选择器（可修改）
-      pageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
-      pageSize: 10,
-      accountLockStatus: {
-        lock: "account-lock",
-        unLock: "account-unlock",
-      },
-      multipleSelection: [],
-      //判断是从accountEdit还是accountAdd传回来的数据
-      flag :true,
-      //判断是不是系统账户
-      isSystem :false,
-      form: {
-        currentPage: 1,
-        pageSize: 10
-      },
-      //检索关键字
-      search: '',
+
       dialogVisible: false,
       dialogId: -1,
 
@@ -48,59 +24,59 @@ export default {
       showPwd1: false,
       showPwd2: false,
 
+      
+
+      multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
-        columns:[{ name: "accountName", label: "账户", width:100, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "phone", label: "手机号", width:100 , sortable:false}, 
-          { name: "personnel", label: "人员", width:100, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
-          { name: "status", label: "状态", width:100}, 
-          { name: "flag", label: "标记", type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}], width:100}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:100}],
+        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
+          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
+          { name: "userId", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
+          { name: "status", label: "状态", width:10, type:"enum",enum: "account_status"}, 
+          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
         operation:{
           actions: [{name:"edit", label: "编辑", icon: "account-edit", act: this.accountEdit}
-          ,{name:"lock", label: "锁定", icon: "lock", act: this.lock, hide: true, validate:(row, index)=>{
-            return row.enable == "2";
+          ,{name:"lock", label: "锁定", icon: "account-lock", act: this.lockUnlockStatus, hide: true, validate:(row, index)=>{
+            return row.status == "0";
           }}
-          ,{name:"unLock", label: "解锁", icon: "unLock", act: this.unLock, hide: true, validate:(row, index)=>{
-            return row.enable == "2";
+          ,{name:"unLock", label: "解锁", icon: "account-unlock", act: this.lockUnlockStatus, hide: true, validate:(row, index)=>{
+            return row.status == "1";
           }}
-          ,{name:"unLock", label: "重置密码", icon: "unLock", act: this.unLock}
-          ,{name:"delete", label: "删除", icon: "account-resetpasswd", act: this.accountDel, validate:(row, index)=>{
-            return row.flag == "1";
-          }}]
+          ,{name:"unLock", label: "重置密码", icon: "account-resetpasswd", act: this.unLock}
+          ,{name:"delete", label: "删除", icon: "account-del", act: this.accountDel, validate:(row, index)=>{
+            return row.flag == "1" && row.status == "0";
+          }}],
+          width: 100
         },
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
       },
       page: [],
-    
+    }
 
-    };
+
   },
   created() {
-    //this.getData();
   },
   methods: {
     loadPage(config){
-      
       accountService.queryAccount(config).then(res => {
         if(res.status == 200){
-          //this.page = res.data.list;
-          this.page = res.data
+          this.page = res.data.rows
           this.tableConfig.total = res.data.total;
-          //debugger
         }else{
           this.$message.error(res.message);
         }
       })
+
     }, 
-    
-    
+       
     lockUnlockStatus(row) {
       accountService.accountStatus([row.id]).then(res => {
       if(res.status === 200) {
         this.$message({
-          message: row.enable == 1? '锁定成功': '解锁成功',
+          message: row.status == 1? '锁定成功': '解锁成功',
           type: 'success',
           onClose: () => {
             this.$refs.table.reloadData();
@@ -108,42 +84,91 @@ export default {
         });
       } else {
         this.$message({
-          message: (row.enable == 1? '锁定失败：': '解锁失败：') + res.message,
+          message: (row.status == 1? '锁定失败：': '解锁失败：') + res.message,
           type: 'error'
         });
       }
     })
-  },
+    }, 
 
-    
-  // async getData() {
-  //   console.log("进入getData")
-  //   let res = await accountService.queryAccount(this.form);
-  //   this.tableData = res.data.list
-  //   this.totalCount = res.data.total
-  // },
-  // // 分页
-  // // 每页显示的条数
-  // handleSizeChange(val) {
-  //   // 改变每页显示的条数
-  //   this.pageSize = val;
-  //   // 注意：在改变每页显示的条数时，要将页码显示到第一页
-  //   this.currentPage = 1;
-  //   this.form.currentPage = this.currentPage
-  //   this.form.pageSize = this.pageSize
-  //   this.getData()
+    accountDelAll() {
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.multipleSelection = selection.map(item => item.id);
+        accountService.deleteAccount(this.multipleSelection).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
 
-  // },
-  // // 显示第几页
-  // handleCurrentChange(val) {
-  //   // 改变默认的页数
-  //   this.currentPage = val;
-  //   this.form.currentPage = this.currentPage
-  //   this.getData()
-  // },
-  // getRowKeys(row){
-  //   return row["id"]
-  // },
+    accountDel(row) {
+      if (row.flag == '0') {
+        this.$message({
+          message: '账户是系统账户，不能删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {  
+        accountService.deleteAccount([row.id]).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
+
+
+
   // accountLockContent(row){
   //   if(row["status"] =="异常")
   //     return "解锁"
@@ -255,105 +280,16 @@ export default {
   //  }
   //  return true;   
   // },
-  // //改变icon锁定图标
-  // iconClassChange(row) {
-  //   let id = row["id"];
-  //   for (let i = 0; i < this.tableData.length; i++) {
-  //     if (this.tableData[i].id == id) {
-  //       //console.log("查看id", this.tableData[i]);
-  //       if (this.tableData[i].status == "正常")
-  //         return this.accountLockStatus["lock"];
-  //       else return this.accountLockStatus["unLock"];
-  //     }
-  //   }
-  // },
+
   // //改变状态颜色
   // changeStatusColor(status) {
   //   if (status == "正常") return "green-column";
   //   else return "red-column";
   // },
 
-  // handleSelectionChange(val) {
-  //   this.multipleSelection = val;
-  //   //console.log("查看集合", this.multipleSelection);
-  // },
-  // 根据传回去的row来删除
-  accountDel(row) {
-    if (this.multipleSelection.length != 0) this.accountDelAll();
-    else {
-    //console.log(row)
-    accountService.deleteAccount(row["id"]).then(res => {
-      if(res.status === 200) {
-        this.$message({
-          message: '删除成功',
-          type: 'success'
-        });
-      } else {
-        this.$message({
-          message: '删除失败:'+res.message,
-          type: 'error'
-        });
-      }
-    })
-    //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-    //let totalPage = Math.ceil((this.totalCount) / this.pageSize)   
-    //let currentPage = this.currentPage > totalPage ? totalPage : this.currentPage 
-    //this.currentPage = currentPage < 1 ? 1 : currentPage
-  }
-  },
 
-  //多选删除
-  accountDelAll() {
-    // multipleSelection代表你之前选择了哪些selection
-    const length = this.multipleSelection.length;
-    //console.log("看multipleSelection有啥：")
-    //console.log(this.multipleSelection)
-    this.isSystem = false
 
-      //涉及系统角色就禁止
-      for (let i = 0; i < length; i++) {
-        if (this.multipleSelection[i].flag == 0 || this.multipleSelection[i].status == "异常"){
-          
-            this.$alert('涉及系统账户或者被锁定，操作禁止', '涉及系统账户或者被锁定，操作禁止', {
-              confirmButtonText: '确定',
-              callback: action => {
-                this.$message({
-                  type: 'info',
-                  message: `action: ${ action }`
-                });
-              }
-            });
-            this.isSystem = true          
-        }
-      }
-    //遍历multipleSelection获取id
-    if (this.isSystem == false && length != 0) {
-      const temp = JSON.stringify(this.multipleSelection)
-      const ids = []
-        for(let i=0;i<this.multipleSelection.length;i++)
-          ids.push(this.multipleSelection[i].id)
-      accountService.deleteAccount(ids).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '删除成功',
-            type: 'success'
-          });
-        } else {
-          this.$message({
-            message: '删除失败:'+res.message,
-            type: 'error'
-          });
-        }
-      })
 
-    }
-    this.$refs.multipleTable.clearSelection()
-
-    //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-    // let totalPage = Math.ceil((this.totalCount) / this.pageSize)   
-    // let currentPage = this.currentPage > totalPage ? totalPage : this.currentPage 
-    // this.currentPage = currentPage < 1 ? 1 : currentPage
-  },
   //改用$toPage和param
   accountAdd() {
     return this.$toPage("accountAdd")
@@ -386,23 +322,7 @@ export default {
       }
     })
   },
-  // async handleQuery() {  
-  //   let res = await accountService.accountSearch(this.search)
-  //   this.tableData = res.data.list
-  //   this.totalCount = res.data.total
-  //   this.$refs.multipleTable.clearSelection()
-  // },
-  // async resetQuery(){
-  //   // let form={
-  //   //   currentPage: 1,
-  //   //   pageSize: 10
-  //   // }
-  //   //let res = await accountService.queryAccount(form);
-  //   let res = await accountService.queryAccount(this.form)
-  //   this.tableData = res.data.list
-  //   this.totalCount = res.data.total
-  //   this.$refs.multipleTable.clearSelection()
-  // },
+
 
   async editPassword(){
     this.form1.id = this.dialogId
