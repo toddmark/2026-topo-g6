@@ -38,13 +38,6 @@ module.exports = {
             '^/refreshToken': '/refreshToken'
         }
       },
-      '/cwt_ops': {
-        target: 'http://192.168.7.28:8082/',
-        changeOrigin: true,
-        pathRewrite: {
-          '^/cwt_ops': ''
-        }
-      },
       '/ops': {
         target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
