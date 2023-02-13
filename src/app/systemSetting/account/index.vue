@@ -1,0 +1,113 @@
+<template>
+  <div class="container account-container">
+
+
+  <!-- <div class="main-wrapper">里面的全部删除 -->
+  <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
+    <template #headers>     
+        <hite-button type="primary" @click="accountAdd">新增</hite-button>
+        <hite-button type="primary" @click="accountDelAll">删除</hite-button>
+        <hite-button type="primary" >导入</hite-button>
+        <hite-button type="primary" >导出</hite-button>
+    </template>
+  </hite-main-table>
+
+
+      <hite-dialog
+        destroy-on-close
+        title="重置密码"
+        :visible.sync="dialogVisible"
+        @close="dialogVisible = false"
+        width="30%"
+        height="40%"
+      >
+        <div class="passwordAlert">
+          ！格式要求：字母(不区分大小)+数字+特殊字符组合的6-20位密码
+        </div>
+        <hite-form
+          ref="form1"
+          :model="form1"
+          label-width="100px"
+          :rules="rules"
+          style="padding-top: 20px"
+        >
+          <hite-form-item label="原密码" prop="oldPassWord">
+            <hite-input
+              v-model="form1.password"
+              :type="showPwd ? 'text' : 'password'"
+              placeholder="请输入原密码"
+            >
+              <svg-icon
+                :icon-class="showPwd ? 'eye-see' : 'eye-hidden'"
+                slot="append"
+                style="width: 16px; height: 16px"
+                :class-name="showPwd ? 'eye-see' : 'eye-hidden'"
+                @click="showPwd = !showPwd"
+              />
+            </hite-input>
+          </hite-form-item>
+          <hite-form-item label="新密码" prop="newPassWord">
+            <hite-input
+              v-model="form1.newPassWord"
+              :type="showPwd1 ? 'text' : 'password'"
+              placeholder="请输入原密码"
+            >
+              <svg-icon
+                :icon-class="showPwd1 ? 'eye-see' : 'eye-hidden'"
+                slot="append"
+                style="width: 16px; height: 16px"
+                :class-name="showPwd1 ? 'eye-see' : 'eye-hidden'"
+                @click="showPwd1 = !showPwd1"
+              />
+            </hite-input>
+          </hite-form-item>
+          <hite-form-item label="确认密码" prop="confirmPassWord">
+            <hite-input
+              v-model="form1.confirmPassWord"
+              :type="showPwd2 ? 'text' : 'password'"
+              placeholder="请输入原密码"
+            >
+              <svg-icon
+                :icon-class="showPwd2 ? 'eye-see' : 'eye-hidden'"
+                slot="append"
+                style="width: 16px; height: 16px"
+                :class-name="showPwd2 ? 'eye-see' : 'eye-hidden'"
+                @click="showPwd2 = !showPwd2"
+              />
+            </hite-input>
+          </hite-form-item>
+        </hite-form>
+        <div style="text-align: right; margin: 0">
+          <hite-button class="button-before" @click="dialogVisible = false"
+            ><span class="fonts-add"> 取消 </span></hite-button
+          >
+          <hite-button class="button-before" @click="editPassword()"
+            ><span class="fonts-add"> 确定 </span></hite-button
+          >
+        </div>
+      </hite-dialog>
+
+  </div>
+</template>
+
+<script src="./index.js">
+</script>
+
+<style lang="scss">
+@import "@/app/systemSetting/account/account.scss";
+
+.passwordAlert {
+  width: 528px;
+  height: 48px;
+  background: rgba(20, 123, 244, 0.3);
+  border-radius: 2px 2px 2px 2px;
+  opacity: 1;
+
+  font-size: 14px;
+  font-family: PingFang SC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #39adff;
+  line-height: 48px;
+  text-align: center;
+}
+</style>

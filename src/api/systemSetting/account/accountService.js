@@ -2,110 +2,84 @@
 import {ssoRequest} from '@/api/restful-api'
 
 
-const queryAccount = (params) => {
+
+
+
+
+//分页
+const queryAccount = (pgeSelectModel ) => {
   //console.log("传过来应该只有两个参数")
   //console.log(params)
   return ssoRequest({
-    url: 'api/system/account',
+    url: 'api/v1/sso/account/list',
     method: 'get',
-    params
+    data: pgeSelectModel 
   })
 }
 
-//传递id是要被删除的json的id，被deleteAccount拦截后被c.query.id读到
-const deleteAccount = (id) => {
+//删除
+const deleteAccount = (idList) => {
   //console.log("传过来啥")
   //console.log(id)
   return ssoRequest({
-    url: 'api/system/deleteAccount',
-    method: 'post',
-    data: id
+    url: 'api/v1/sso/account',
+    method: 'delete',
+    data: idList
   })
 }
 
-const addAccount = (accountObject) => {
+//新增
+const addAccount = (accountAddModel) => {
   //console.log("传过来啥")
   //console.log(accountObject)
   return ssoRequest({
-    url: 'api/system/addAccount',
+    url: 'api/v1/sso/account',
     method: 'post',
-    data: accountObject
+    data: accountAddModel
   })
 }
 
-const editAccount = (accountObject) => {
+//编辑
+const editAccount = (accountEditModel) => {
   //console.log("传过来啥")
   //console.log(accountObject)
   return ssoRequest({
-    url: 'api/system/editAccount',
-    method: 'post',
-    data: accountObject
-    // params: {
-    //   accountObject
-    // }
+    url: 'api/v1/sso/account',
+    method: 'put',
+    data: accountEditModel
   })
 }
 
-const accountStatus = (accountObject) => {
-  console.log("传过来啥")
-  console.log(accountObject)
-  return ssoRequest({
-    url: 'api/system/accountStatus',
-    method: 'post',
-    data: accountObject
-  })
-}
 
+
+//通过ID查询账户
 const queryAccountById = (id) => {
   //console.log("传过来啥")
   //console.log(id)
   return ssoRequest({
-    url: 'api/system/queryAccountById',
+    url: 'api/v1/sso/account/'+id,
     method: 'get',
-    params: {
-      id
-    }
+    id
   })
 }
 
-const accountSearch = (search) => {
-  return ssoRequest({
-    url: 'api/system/searchAccount',
-    method: 'get',
-    params: {
-      search
-    }
-  })
-}
-
-const resetPassword = (reset) => {
+//通过id查询角色信息
+const getRolesByAccountId = (id) => {
   //console.log("传过来啥")
-  //console.log(reset)
+  //console.log(id)
   return ssoRequest({
-    url: 'api/system/resetPassword',
+    url: 'api/v1/sso/account/getRolesByAccountId/'+id,
     method: 'post',
-    data: reset
+    id
   })
 }
-// const queryAccountByMultId = (accountId) => {
-//   return ssoRequest({
-//     url: 'api/queryAccountByMultId',
-//     method: 'get',
-//     data: accountId,
-//     params: {
-//       accountId
-//     }
-//   })
-// }
+
 
 export default {
   queryAccount,
   deleteAccount,
   addAccount,
   editAccount,
-  accountStatus,
-  queryAccountById,
-  accountSearch,
-  resetPassword
-  // queryAccountByMultId
+  getRolesByAccountId,
+  queryAccountById
 }

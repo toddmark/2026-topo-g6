@@ -3,12 +3,12 @@
     "message": "success",
     "data":[{
       "id":1,
-      "accountName": "admin1",
-      "phone": "15345668799",
+      1"accountName": "admin1",
+      1"phone": "15345668799",
       "personnel": "",
-      "status": "正常",
-      "updatedTime": "2022-09-24 13:33:00",
-      "flag":0, 
+      1"status": "正常",
+      1"updatedTime": "2022-09-24 13:33:00",
+      1"flag":0, 
       "personnelId": -1,
       
       "role":[1,2,3]
