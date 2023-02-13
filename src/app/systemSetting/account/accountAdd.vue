@@ -44,12 +44,12 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="手机号" prop="phone">
+                    <hite-form-item label="手机号" prop="mobile">
                       <hite-input
-                        v-model.number="form.phone"
+                        v-model.number="form.mobile"
                         placeholder="请输入"
                         maxlength="11"
-                        name="phone"
+                        name="mobile"
                         type="text"
                       />
                     </hite-form-item>

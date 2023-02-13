@@ -4,7 +4,7 @@
     "data":[{
       "id":1,
       "accountName": "admin1",
-      "phone": "15345668799",
+      "mobile": "15345668799",
       "personnelId": 1,
       "personnel": "",
       "status": "正常",
@@ -16,7 +16,7 @@
     },{
       "id":2,
       "accountName": "admin2",
-      "phone": "18921456766",
+      "mobile": "18921456766",
       "personnelId": 1,
       "personnel": "",
       "status": "正常",
@@ -28,7 +28,7 @@
     },{
       "id":12,
       "accountName": "admin12",
-      "phone": "15000576969",
+      "mobile": "15000576969",
       "personnelId": 1,
       "personnel": "李四6",
       "status": "正常",
@@ -40,7 +40,7 @@
     },{
       "id":13,
       "accountName": "admin13",
-      "phone": "16034566521",
+      "mobile": "16034566521",
       "personnelId": 1,
       "personnel": "李四7",
       "status": "正常",
@@ -52,7 +52,7 @@
     },{
       "id":14,
       "accountName": "admin14",
-      "phone": "12443786599",
+      "mobile": "12443786599",
       "personnelId": 1,
       "personnel": "李四8",
       "status": "正常",

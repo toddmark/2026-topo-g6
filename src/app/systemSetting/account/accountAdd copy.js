@@ -6,7 +6,7 @@ export default {
     return {
       form: {
         account: "",
-        phone: "",
+        mobile: "",
         AssociatedPersonnel: "",
         description: "",
         mail:"",
@@ -24,7 +24,7 @@ export default {
       tableDataBackToAccount: {
         id: -1,
         accountName: "",
-        phone: "",
+        mobile: "",
         personnel: "",
         updatedTime: "",
         roleId: [],
@@ -59,7 +59,7 @@ export default {
         name: [{ required: true},
           // { min: 3, max: 5, message: '长度在 3 到 5 个字符', trigger: 'blur' }
         ],
-        phone: [
+        mobile: [
           { required: true, message: "手机号不能为空", trigger: "blur" },
           { min: 11, message: "手机号要为11位", trigger: "blur" },
           { type:'number',message: "手机号需为数字", trigger: "blur"}
@@ -170,7 +170,7 @@ export default {
     //保存账号信息并跳转Account界面并传数据过去
     saveAccount() {
       this.tableDataBackToAccount["accountName"] = this.form.account;
-      this.tableDataBackToAccount["phone"] = ""+this.form.phone;
+      this.tableDataBackToAccount["mobile"] = ""+this.form.mobile;
       this.tableDataBackToAccount["personnel"] = this.form.AssociatedPersonnel;
       var time = new Date();
       this.tableDataBackToAccount["updatedTime"] = this.$moment(time).format(
@@ -193,7 +193,7 @@ export default {
       if (
         this.tableDataBackToAccount["roleId"].length == 0 ||
         this.tableDataBackToAccount["accountName"] == "" ||
-        this.tableDataBackToAccount["phone"] == ""
+        this.tableDataBackToAccount["mobile"] == ""
       )
         {
           this.$alert('您的输入有为空的部分，请继续输入', '输入为空', {
@@ -209,7 +209,7 @@ export default {
         }
         var numReg = /^[0-9]+$/
         var numRe = new RegExp(numReg)
-      if ( this.tableDataBackToAccount["phone"].length != 11 || !numRe.test(this.tableDataBackToAccount["phone"]))
+      if ( this.tableDataBackToAccount["mobile"].length != 11 || !numRe.test(this.tableDataBackToAccount["mobile"]))
         {
           this.$alert('您的手机号输入格式错误', '手机号错误', {
             confirmButtonText: '确定',

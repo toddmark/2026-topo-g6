@@ -45,6 +45,13 @@ module.exports = {
           '^/ops': ''
         }
       },
+      '/sso': {
+        target: 'http://192.168.7.25:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/sso': ''
+        }
+      }
     },
 
     // Various Dev Server settings

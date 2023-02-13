@@ -5,7 +5,7 @@ export default {
     return {
       form: {
         account: "",
-        phone: "",
+        mobile: "",
         AssociatedPersonnel: "",
         description: "",
         mail:"",
@@ -37,8 +37,8 @@ export default {
       const id = this.$route.params.id
       //把this.$route.params.id给后台
       let res3 = await accountService.queryAccountById(id);
-      this.form.account = res3.data.accountName
-      this.form.phone = res3.data.phone
+      this.form.account = res3.data.name
+      this.form.mobile = res3.data.mobile
       this.form.AssociatedPersonnel = res3.data.personnel
       this.form.flag = res3.data.flag
       this.form.status = res3.data.status

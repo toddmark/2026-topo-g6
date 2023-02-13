@@ -7,12 +7,12 @@ import {ssoRequest} from '@/api/restful-api'
 
 
 //分页
-const queryAccount = (pgeSelectModel ) => {
+const queryAccount = (pgeSelectModel) => {
   //console.log("传过来应该只有两个参数")
   //console.log(params)
   return ssoRequest({
     url: 'api/v1/sso/account/list',
-    method: 'get',
+    method: 'post',
     data: pgeSelectModel 
   })
 }

@@ -103,7 +103,7 @@
         </template>
         </el-table-column>
         <el-table-column
-          prop="phone"
+          prop="mobile"
           label="手机号"
           min-width="20%"
           class-name="white-column"
@@ -365,7 +365,7 @@
         </template>
         </el-table-column>
         <el-table-column
-          prop="phone"
+          prop="mobile"
           label="手机号"
           min-width="20%"
           class-name="white-column"

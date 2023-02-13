@@ -3,7 +3,7 @@
     "message": "success",
     "data":[{
       "id":1,
-      "role": "系统管理员",
+      "role": "system_administrator",
       "description": "系统管理员",
       "updatedTime": "2022-09-24 13:33:00",
       "flag":0,

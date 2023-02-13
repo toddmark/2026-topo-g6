@@ -48,12 +48,12 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="手机号" prop="phone">
+                    <hite-form-item label="手机号" prop="mobile">
                       <hite-input
-                        v-model="form.phone"
+                        v-model="form.mobile"
                         placeholder=""
                         maxlength="11"
-                        name="phone"
+                        name="mobile"
                         type="text"
                       />
                       <!-- oninput="value=value.replace(/[^\d]/g,'')"
