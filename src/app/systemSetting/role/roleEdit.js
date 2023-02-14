@@ -44,7 +44,7 @@ export default {
         //对话框显示全部role是否显示
         dialogTableVisible: false,
         activeName1: ['1','2','3'],
-        rules : {name: [{ required: true}]},
+        rules : {},
         
         
 

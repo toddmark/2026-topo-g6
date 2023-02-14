@@ -45,20 +45,7 @@ export default {
         //对话框显示全部role是否显示
         dialogTableVisible: false,
         activeName1: ['1','2','3'],
-        rules: {
-          name: [
-            { required: true, message: '请输入角色标识', trigger: 'blur' }
-          ],
-          name: [
-            { required: true, message: '请输入数据集名称', trigger: 'blur' }
-          ],
-          reportDataSourceId: [
-            { required: true, message: '请选择数据源', trigger: 'change' }
-          ],
-          script: [
-            { required: true, message: '请输入SQL', trigger: 'blur' }
-          ],
-        },
+        rules: {name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }]},
 
         
 
@@ -215,10 +202,8 @@ export default {
             }
       })}
       else{
-        console.log("sdgsfsdfsdfffffffffffffffffffffffffffff")
         return false
-      }
-        
+      }       
       })
 
     },

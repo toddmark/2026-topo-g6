@@ -30,12 +30,14 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="账户" prop="name">
-                      <hite-input v-model="form.account" placeholder="请输入" />
+                      <hite-input v-model="form.name" placeholder="请输入" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select
+                        v-model="form.flag"
+                        :enum="'system_flag'"
                         :disabled="true"
                         placeholder="自定义"
                       ></hite-select>
@@ -46,38 +48,53 @@
                   <el-col :span="12">
                     <hite-form-item label="手机号" prop="mobile">
                       <hite-input
-                        v-model.number="form.mobile"
+                        v-model="form.mobile"
                         placeholder="请输入"
                         maxlength="11"
                         name="mobile"
                         type="text"
                       />
+                      <!-- oninput="value=value.replace(/[^\d]/g,'')"
+                    clearable  -->
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="状态" prop="status">
-                      <hite-input placeholder="正常" :disabled="true" />
+                      <hite-select
+                        v-model="form.status"
+                        :enum="'account_status'"
+                        :disabled="true"
+                        placeholder="正常"
+                      ></hite-select>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="人员">
-                      <el-select
-                        ref="searchSelect"
-                        v-model="form.AssociatedPersonnel"
-                      >
-                      <el-option label="张三1" value="1"></el-option>
-                    </el-select>
-                      <!-- 人员<hite-input v-model="form.AssociatedPersonnel">
-                        <a @click="queryPersonnel()" slot="suffix">
-                          <svg-icon
-                            icon-class="account-person"
-                            style="width: 16px; height: 16px"
-                            class-name="account-person"
-                          />
-                        </a>
-                      </hite-input> -->
+
+                    <!-- <hite-form-item label="报表模板" prop="reportTemplateId">
+                      <hite-input :value="reportTemplateName" readonly="readonly">
+                        <svg-icon
+                          icon-class="select"
+                          slot="append"
+                          style="width: 16px; height: 16px"
+                          class-name="icon-search"
+                          @click="openReportTemplateDialog"
+                        />
+                      </hite-input>
+                      <input v-model="form.reportTemplateId" type="hidden" />
+                    </hite-form-item> -->
+                    <hite-form-item label="人员" prop="userName">
+
+                      <hite-input v-model="form.userName" readonly="readonly" placeholder="请输入">
+                        <svg-icon
+                          icon-class="select"
+                          slot="append"
+                          style="width: 16px; height: 16px"
+                          class-name="icon-search"
+                          @click="dialogPersonVisible"
+                        />
+                      </hite-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -124,45 +141,20 @@
                   <el-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
+                        autosize
+                        placeholder="请输入
+                    "
                         v-model="form.description"
                         type="textarea"
-                        placeholder="请输入"
                         maxlength="255"
                       />
-                      <!-- show-word-limit -->
                     </hite-form-item>
                   </el-col>
                 </el-row>
-                <!-- <div>
-                <span>绑定微信/钉钉</span>
-                <hite-tooltip content="微信" placement="top">
-                  <hite-button
-                    @click="dialogQRCodeVisible = true" 
-                    type="text"                  
-                  >
-                <svg-icon
-                      icon-class="account-del"
-                      style="width: 16px; height: 16px"
-                      class-name="account-del"
-                />
-                  </hite-button>
-                </hite-tooltip>
-                <hite-tooltip content="钉钉" placement="top">
-                  <hite-button
-                    @click="dialogQRCodeVisible = true"  
-                    type="text"                
-                  >
-                <svg-icon
-                      icon-class="account-del"
-                      style="width: 16px; height: 16px"
-                      class-name="account-del"
-                />
-                  </hite-button>
-                </hite-tooltip>
-              </div> -->
               </hite-form>
             </main>
           </hite-collapse-item>
+
           <hite-collapse-item title="角色信息" name="2">
             <main class="content">
               <div class="handle-box">
@@ -177,108 +169,9 @@
                 </hite-button>
               </div>
 
-              <div class="account-table">
-                <el-table
-                  ref="multipleTableSelected"
-                  max-height="450"
-                  :data="
-                    tableDataRoleSelected.slice(
-                      (currentPageSelected - 1) * pageSizeSelected,
-                      currentPageSelected * pageSizeSelected
-                    )
-                  "
-                  @selection-change="handleSelectionChangeSelected"
-                  :row-key="getRowKeys"
-                  :border="true"
-                  :default-sort="{ prop: 'updatedTime', order: 'descending' }"
-                >
-                  <!-- 宽1632px -->
-                  <el-table-column
-                    key="1"
-                    type="selection"
-                    min-width="5%"
-                    :reserve-selection="true"
-                    align="center"
-                  >
-                  </el-table-column>
-                  <!-- :class-name="table_accountperson" -->
-                  <el-table-column
-                    prop="role"
-                    label="角色"
-                    min-width="25%"
-                    class-name="blue-column"
-                    label-class-name="label-column"
-                  >
-                    <template slot-scope="scope">
-                      <a @click="roleInfo(scope.row)">{{ scope.row.role }}</a>
-                    </template>
-                  </el-table-column>
-                  <el-table-column
-                    prop="description"
-                    label="描述"
-                    min-width="25%"
-                    class-name="white-column"
-                    label-class-name="label-column"
-                  >
-                  </el-table-column>
-                  <el-table-column
-                    prop="flag"
-                    label="标记"
-                    sortable
-                    min-width="10%"
-                    class-name="white-column"
-                    label-class-name="label-column"
-                  >
-                    <template slot-scope="scope">
-                      <hite-enum
-                        :value="scope.row.flag"
-                        :enum="'system_flag'"
-                      ></hite-enum>
-                    </template>
-                  </el-table-column>
-                  <el-table-column
-                    prop="updatedTime"
-                    label="更新时间"
-                    min-width="25%"
-                    class-name="white-column"
-                    label-class-name="label-column"
-                    sortable
-                  >
-                  </el-table-column>
-                  <el-table-column
-                    label="操作"
-                    min-width="10%"
-                    label-class-name="label-column"
-                  >
-                    <!-- <template slot-scope="scope">相当于一个插槽 -->
-
-                    <template slot-scope="scope">
-                      <hite-tooltip content="删除" placement="top">
-                        <hite-button @click="roleDel(scope.row)" type="text">
-                          <svg-icon
-                            icon-class="account-del"
-                            style="width: 16px; height: 16px"
-                            class-name="account-del"
-                          />
-                        </hite-button>
-                      </hite-tooltip>
-                    </template>
-                  </el-table-column>
-                  <template slot="empty">
-                    <svg-icon
-                      icon-class="noData"
-                      style="
-                        margin: 0%;
-                        height: 100%;
-                        width: 100%;
-                        padding-top: 14px;
-                      "
-                      class-name="noData"
-                    />
-                    <span class="fonts-add">暂无数据</span>
-                  </template>
-                </el-table>
-              </div>
+              <hite-static-table ref="tableSelected" :value="tableDataRoleSelected" :config="tableConfigSelected">
+              </hite-static-table>
+              
 
               <div class="pagination">
                 <el-pagination
@@ -302,100 +195,21 @@
     <!-- append-to-body取消遮罩 -->
     <!-- 显示全部role的表格 -->
     <hite-dialog
-      destroy-on-close 
+      destroy-on-close
       title="角色表"
       :visible.sync="dialogTableVisible"
       width="90%"
       height="80%"
       @close="dialogTableVisible = false"
+      append-to-body
     >
-      <el-table
-        ref="multipleTableAll"
-        max-height="650"
-        :data="tableData"
-        @selection-change="handleSelectionChangeAll"
-        :row-key="getRowKeys"
-        :border="true"
-        :default-sort="{ prop: 'updatedTime', order: 'descending' }"
-      >
-        <!-- 宽1632px -->
-        <el-table-column
-          key="2"
-          type="selection"
-          min-width="5%"
-          :reserve-selection="true"
-          align="center"
-        >
-        </el-table-column>
-        <!-- :class-name="table_accountperson" -->
-        <el-table-column
-          prop="role"
-          label="角色"
-          min-width="25%"
-          class-name="blue-column"
-          label-class-name="label-column"
-        >
-          <template slot-scope="scope">
-            <a @click="roleInfo(scope.row)">{{ scope.row.role }}</a>
-          </template>
-        </el-table-column>
-        <el-table-column
-          prop="description"
-          label="描述"
-          min-width="25%"
-          class-name="white-column"
-          label-class-name="label-column"
-        >
-        </el-table-column>
-        <el-table-column
-          prop="flag"
-          label="标记"
-          sortable
-          min-width="20%"
-          class-name="white-column"
-          label-class-name="label-column"
-        >
-          <template slot-scope="scope">
-            <hite-enum
-              :value="scope.row.flag"
-              :enum="'system_flag'"
-            ></hite-enum>
-          </template>
-        </el-table-column>
-        <el-table-column
-          prop="updatedTime"
-          label="更新时间"
-          min-width="25%"
-          class-name="white-column"
-          label-class-name="label-column"
-          sortable
-        >
-        </el-table-column>
-        <template slot="empty">
-          <svg-icon
-            icon-class="noData"
-            style="margin: 0%; height: 100%; width: 100%; padding-top: 14px"
-            class-name="noData"
-          />
-          <span class="fonts-add">暂无数据</span>
-        </template>
-      </el-table>
+    <main class="content">
+    <hite-main-table ref="tableAll" v-model="tableConfigAll" :page="pageAll" @load="loadPageAll">
+    </hite-main-table>
 
-      <div class="pagination">
-        <el-pagination
-          @size-change="handleSizeChangeAll"
-          @current-change="handleCurrentChangeAll"
-          :current-page="currentPage"
-          :page-sizes="pageSizesAll"
-          :page-size="pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="totalCountAll"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
-      </div>
 
-      <div class="handle-box">
+    </main>
+    <div class="handle-box">
         <hite-button class="button-before" @click="chooseRoleAll()">
           <span class="fonts-add"> 提交 </span>
         </hite-button>
@@ -409,12 +223,33 @@
 
 
 
+    <!-- 显示全部人员的表格 -->
+    <hite-dialog
+      destroy-on-close
+      title="人员表"
+      :visible.sync="dialogPersonVisible"
+      width="90%"
+      height="80%"
+      @close="dialogPersonVisible = false"
+    >
+    <main class="content">
+    <hite-main-table ref="tablePerson" v-model="tableConfigPerson" :page="pagePerson" @load="loadPagePerson">
+    </hite-main-table>
 
 
+      <div class="handle-box">
+        <hite-button class="button-before" @click="choosePerson()">
+          <span class="fonts-add"> 提交 </span>
+        </hite-button>
 
+        <hite-button class="button-before" @click="dialogTableVisible = false">
+          <span class="fonts-add"> 取消 </span>
+        </hite-button>
+      </div>
+    </main>
+    </hite-dialog>
 
-
-    <hite-dialog destroy-on-close title="扫码绑定账号" :visible.sync="dialogQRCodeVisible" @close="dialogQRCodeVisible = false">
+    <hite-dialog  destroy-on-close title="扫码绑定账号" :visible.sync="dialogQRCodeVisible" @close="dialogQRCodeVisible = false">
       <img src="@/icons/img/海得二维码(cwt测试用).png" />
     </hite-dialog>
   </div>
@@ -425,4 +260,54 @@
 
 <style lang="scss">
 @import "@/app/systemSetting/account/account.scss";
+//分页部分
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+}
+
+//按钮部分
+.button-before {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #147BF4;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+    border: 1px solid #1890FF;
+}
+
+
+.button-before:focus {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #18AFFF;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+
+}
+
+.button-before:hover {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #18AFFF;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+
+}
+//按钮字体部分
+.fonts-add {
+    width: 24px;
+    height: 18px;
+    font-size: 12px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 18px;
+}
 </style>

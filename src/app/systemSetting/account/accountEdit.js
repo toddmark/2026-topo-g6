@@ -64,7 +64,7 @@ export default {
         mobile: [
           { required: true, message: "手机号不能为空", trigger: "blur" },
           { min: 11, message: "手机号要为11位", trigger: "blur" },
-          { type:'number',message: "手机号需为数字", trigger: "blur"}
+          //{ type:'number',message: "手机号需为数字", trigger: "blur"}
         ]
       },
 
@@ -311,6 +311,8 @@ export default {
 
 
       //判断是否重复要传入后台
+      this.$refs.form.validate((valid) => {
+        if (valid) {
       accountService.editAccount(this.tableDataBackToAccount).then(res => {
         if(res.status === 200) {
           this.$message({
@@ -324,6 +326,10 @@ export default {
         } else{
           this.$message.error(res.message);
         }
+      })}
+      else{
+        return false
+      } 
       })
     },
 
