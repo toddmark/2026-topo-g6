@@ -6,8 +6,6 @@
     <template #headers>     
         <hite-button type="primary" @click="roleAdd">新增</hite-button>
         <hite-button type="primary" @click="roleDelAll">删除</hite-button>
-        <hite-button type="primary" >导入</hite-button>
-        <hite-button type="primary" >导出</hite-button>
     </template>
   </hite-main-table>
 

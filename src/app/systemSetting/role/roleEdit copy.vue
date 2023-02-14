@@ -212,7 +212,7 @@
     </div>
     </div>
     <!-- 显示全部account的表格 -->
-<hite-dialog destroy-on-close  title="账户表" :visible.sync="dialogTableVisible" @close="dialogTableVisible = false" width =90% height = 80% >
+<hite-dialog destroy-on-close title="账户表" :visible.sync="dialogTableVisible" @close="dialogTableVisible = false" width =90% height = 80% >
   
   <el-table
     ref="multipleTableAll"
@@ -339,7 +339,6 @@
 
 </div>
 </hite-dialog>
-
   </div>
 </template>
 

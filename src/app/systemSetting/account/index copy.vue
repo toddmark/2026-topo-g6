@@ -39,10 +39,6 @@
         <hite-button class="button-before">
           <span class="fonts-add"> 导出 </span>
         </hite-button>
-
-        <el-link class="link-shaixuan" :underline="false">
-          <span class="link-font-shaixuan"> 高级筛选></span>
-        </el-link>
       </div>
 
       <!-- 修改表头样式:header-cell-style -->

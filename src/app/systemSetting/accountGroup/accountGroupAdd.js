@@ -131,9 +131,9 @@ export default {
       })
     },
     personnelInfo(row) {
-      const id = row["personnelId"]
+      const id = row["userId"]
       return this.$toPage({
-        name: "personEdit",
+        name: "personDetail",
         params: { 
           id
         }

@@ -9,10 +9,6 @@
       <hite-button class="button-before" @click="roleDelAll()">
         <span class="fonts-add" > 删除 </span>
       </hite-button>
-
-      <el-link class="link-shaixuan" :underline="false">
-        <span class="link-font-shaixuan"> 高级筛选></span>
-      </el-link>
     </div>
 
     <div class="handle-box">

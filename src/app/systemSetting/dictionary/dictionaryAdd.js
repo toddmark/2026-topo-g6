@@ -72,6 +72,23 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
+          // if (this.form.name == '') {
+          //   this.$message({
+          //     message: '字典标识漏填',
+          //     type: 'warning',
+          //   });
+          //   return false;
+          // }
+          //字典标识重复是由后端判断的对吗？
+          var numReg = /^[a-zA-Z_]+$/
+          var numRe = new RegExp(numReg)
+          if(this.form.name != '' && !numRe.test(this.form.name)){
+            this.$message({
+              message: '标识必须为全英文或下划线',
+              type: 'warning',
+            })
+            return false
+          }
 
           if (this.form.options.length == 0) {
             this.$message({
@@ -91,8 +108,8 @@ export default {
               this.$message({
                 message: '有选项值或选项名称漏填',
                 type: 'warning',
-              });
-              return false;
+              })
+              return false
               //if(this.form.dataType == "boolean" && this.form.options.value.toLowerCase() != "true")
             }
 

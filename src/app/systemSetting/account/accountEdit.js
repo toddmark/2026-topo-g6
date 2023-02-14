@@ -1,5 +1,6 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
+import personService from "@/api/systemSetting/person/personService";
 export default {
   name: 'accountEdit',
   data() {
@@ -11,13 +12,14 @@ export default {
         ding: "",
         email: "",
         flag: "",
-        id: 0,
+        id: -1,
         mobile: "",
         name: "",
         status: "",
         updatedBy: "",
         updatedTime: "",
-        userId: 0,
+        userId: -1,
+        userName: "",
         wechat: ""
       },
 
@@ -32,12 +34,12 @@ export default {
         description: "",
         ding: "",
         email: "",
-        id: 0,
+        id: -1,
         mobile: "",
         name: "",
         roleIdList: [],
         status: "",
-        userId: 0,
+        userId: -1,
         wechat: ""
       },
       currentPageSelected: 1,     
@@ -95,12 +97,57 @@ export default {
       },
       pageAll: [],
 
+
+      selectionPerson: null,
+      tableConfigPerson: {
+        selectMode: "single",
+        columns:[
+          { name: "name", label: "姓名", width:120}, 
+          //。。。。
+        ],
+        //sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      pagePerson: [],
+      
+
     }
   },
   created() {
     this.getData()   
   },
+  activated() {
+    this.getData()
+    //this.$refs.table.reloadData();
+  },
   methods: {
+    loadPagePerson(config){
+      //personService....,等person
+      // reportTemplateService.queryReportTemplateList(config).then(res => {
+      //   if(res.status == 200) {
+      //     this.page = res.data.rows
+      //     this.tableConfig.total = res.data.total
+      //   } else {
+      //     this.$message.error(res.message);
+      //   }
+      // })
+    }, 
+
+    choosePerson() {
+      //传userid，显示username
+      //this.selectionPerson = this.$refs.table.getSelection()
+      // if (this.selectedTemplate == null) {
+      //   this.$message({
+      //     message: '请选择模板',
+      //     type: 'warning'
+      //   });
+      //   return
+      // }
+      // this.form.reportTemplateId = this.selectedTemplate.id
+      // this.reportTemplateName = this.selectedTemplate.name
+      // this.dialogReportTemplateVisible = false
+    },
+
     loadPageAll(config){
       roleService.queryRole(config).then(res => {
         if(res.status == 200){
@@ -130,7 +177,6 @@ export default {
 
     loadPageSelected() {
       accountService.getRolesByAccountId(this.$route.params.id).then(res => {
-        console.log("进入loadPageSelected")
         if (res.status === 200) {
           this.$message({
             message: res.message,
@@ -209,7 +255,6 @@ export default {
     //保存账号信息并跳转Account界面并传数据过去
     //暂时就id不能变！！！！！！！！！！！！！！！！
     saveAccount() {
-
       this.tableDataBackToAccount["name"] = this.form.name;
       this.tableDataBackToAccount["mobile"] = ""+this.form.mobile;
       this.tableDataBackToAccount["userId"] = this.form.userId;
@@ -268,20 +313,16 @@ export default {
         if(res.status === 200) {
           this.$message({
             message: '编辑成功,还要判断是否重复',
-            type: 'success'
+            type: 'success',
+            onClose: () => {
+              // this.$router.go(-1)
+              this.$toPage({name: "account",},true)
+            }
           });
-        } else {
-          this.$message({
-            message: '编辑失败:'+res.message,
-            type: 'error'
-          });
+        } else{
+          this.$message.error(res.message);
         }
       })
-
-      return this.$toPage({
-        name: "account",
-      },true);
-
     },
 
     //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleIdList"]

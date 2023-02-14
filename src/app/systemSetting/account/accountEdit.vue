@@ -85,9 +85,9 @@
                       </hite-input>
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item> -->
-                    <hite-form-item label="人员" prop="userId">
+                    <hite-form-item label="人员" prop="userName">
 
-                      <hite-input v-model="form.userId" readonly="readonly">
+                      <hite-input v-model="form.userName" readonly="readonly">
                         <svg-icon
                           icon-class="select"
                           slot="append"
@@ -202,14 +202,44 @@
       width="90%"
       height="80%"
       @close="dialogTableVisible = false"
+      append-to-body
     >
     <main class="content">
     <hite-main-table ref="tableAll" v-model="tableConfigAll" :page="pageAll" @load="loadPageAll">
     </hite-main-table>
 
 
-      <div class="handle-box">
+    </main>
+    <div class="handle-box">
         <hite-button class="button-before" @click="chooseRoleAll()">
+          <span class="fonts-add"> 提交 </span>
+        </hite-button>
+
+        <hite-button class="button-before" @click="dialogTableVisible = false">
+          <span class="fonts-add"> 取消 </span>
+        </hite-button>
+      </div>
+    </hite-dialog>
+
+
+
+
+    <!-- 显示全部人员的表格 -->
+    <hite-dialog
+      destroy-on-close
+      title="人员表"
+      :visible.sync="dialogPersonVisible"
+      width="90%"
+      height="80%"
+      @close="dialogPersonVisible = false"
+    >
+    <main class="content">
+    <hite-main-table ref="tablePerson" v-model="tableConfigPerson" :page="pagePerson" @load="loadPagePerson">
+    </hite-main-table>
+
+
+      <div class="handle-box">
+        <hite-button class="button-before" @click="choosePerson()">
           <span class="fonts-add"> 提交 </span>
         </hite-button>
 
@@ -231,4 +261,54 @@
 
 <style lang="scss">
 @import "@/app/systemSetting/account/account.scss";
+//分页部分
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+}
+
+//按钮部分
+.button-before {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #147BF4;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+    border: 1px solid #1890FF;
+}
+
+
+.button-before:focus {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #18AFFF;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+
+}
+
+.button-before:hover {
+    z-index: 999;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    background: #18AFFF;
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+
+}
+//按钮字体部分
+.fonts-add {
+    width: 24px;
+    height: 18px;
+    font-size: 12px;
+    font-family: PingFang SC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 18px;
+}
 </style>

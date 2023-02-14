@@ -87,21 +87,6 @@
     line-height: 18px;
   }
 
-  .link-shaixuan {
-    display: inline;
-    float: right;
-    width: 69px;
-    height: 22px;
-    line-height: 22px;
-  }
-
-  .link-font-shaixuan {
-    display: inline;
-    color: #B0B6C8;
-    font-size: 14px;
-    font-family: PingFang SC-Regular, PingFang SC;
-    font-weight: 400;
-  }
 
 }
 </style>
