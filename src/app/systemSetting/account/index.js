@@ -32,7 +32,7 @@ export default {
         columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
           { name: "mobile", label: "手机号", width:20 , sortable:false}, 
           { name: "userId", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:"enum",enum: "account_status"}, 
+          { name: "status", label: "状态", width:10, type:'template'}, 
           { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:10}],
         operation:{
@@ -73,7 +73,9 @@ export default {
     }, 
        
     lockUnlockStatus(row) {
-      accountService.accountStatus([row.id]).then(res => {
+      if(row.status =="1") row.status ="0" 
+      else row.status ="1"
+      accountService.accountStatus(row.id,row.status).then(res => {
       if(res.status === 200) {
         this.$message({
           message: row.status == 1? '锁定成功': '解锁成功',
@@ -281,11 +283,11 @@ export default {
   //  return true;   
   // },
 
-  // //改变状态颜色
-  // changeStatusColor(status) {
-  //   if (status == "正常") return "green-column";
-  //   else return "red-column";
-  // },
+  //改变状态颜色
+  changeStatusColor(status) {
+    if (status == "0") return "green-column";
+    else return "red-column";
+  },
 
 
 

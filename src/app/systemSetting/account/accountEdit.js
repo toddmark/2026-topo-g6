@@ -51,6 +51,7 @@ export default {
       //对话框显示全部role是否显示
       dialogTableVisible: false,
       dialogQRCodeVisible: false,
+      dialogPersonVisible: false,
       weiXin: false,
       dingDing: false,
       activeName1: ['1','2'],
@@ -81,7 +82,6 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
       },
-      page: [],
 
       multipleSelectionAll: [],
       tableConfigAll: {
@@ -111,8 +111,8 @@ export default {
         }
       })
     }, 
-    getData() {
 
+    getData() {
       accountService.queryAccountById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.$message({
@@ -120,17 +120,24 @@ export default {
             type: 'success',
           });
           this.form = res.data ? res.data : {}
+          //this.loadPageSelected()
         }else {
           this.$message.error(res.message);
         }
       })
+      this.loadPageSelected()
+    },
+
+    loadPageSelected() {
       accountService.getRolesByAccountId(this.$route.params.id).then(res => {
+        console.log("进入loadPageSelected")
         if (res.status === 200) {
           this.$message({
             message: res.message,
             type: 'success',
-          });
-
+          });        
+        if(res.data == null)
+          return false
         for(let i=0;i<res.data.length;i++)
           this.tableDataRoleSelected.push(res.data[i])
         this.totalCountSelected = this.tableDataRoleSelected.length
@@ -172,42 +179,31 @@ export default {
       // 改变默认的页数
       this.currentPageSelected = val;
     },
-    handleSelectionChangeSelected(val) {
-      this.multipleSelectionSelected = val;
-    },
+    // handleSelectionChangeSelected(val) {
+    //   this.multipleSelectionSelected = val;
+    // },
 
     //删除全部和删除单个分开
     roleDel(row) {
-      if (this.multipleSelectionSelected.length != 0) this.roleDelAll();
-      else {
         let id = row["id"];
-        // 使用过滤器筛选出id不等于要删除的数据的所有对象，并将其重新赋值给list数组
         this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
         this.totalCountSelected = this.totalCountSelected - 1;
-      }
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      //let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)   
-      //let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected 
-      //this.currentPageSelected = currentPage < 1 ? 1 : currentPage
-      this.$refs.multipleTableSelected.clearSelection()
+        //this.$refs.tableSelected.clearSelection()
     },
     //多选删除
     roleDelAll() {
-      // multipleSelect代表你之前选择了哪些selection
+      this.multipleSelectionSelected = []
+      let selectionSelected = this.$refs.tableSelected.getSelection()
+      this.multipleSelectionSelected = selectionSelected
+
       const length = this.multipleSelectionSelected.length;   
       //遍历multipleSelect获取id
         for (let i = 0; i < length; i++) {
-          //this.multipleSelect[i].id为将要删除的对象的id
           let id = this.multipleSelectionSelected[i].id;
-          // 使用过滤器筛选出id不等于要删除的数据的所有对象，并将其重新赋值给list数组
           this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
           this.totalCountSelected = this.totalCountSelected - 1;
       }
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      //let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)   
-      //let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected 
-      //this.currentPageSelected = currentPage < 1 ? 1 : currentPage
-      this.$refs.multipleTableSelected.clearSelection()
+      //this.$refs.multipleTableSelected.clearSelection()
     },
 
     //保存账号信息并跳转Account界面并传数据过去
@@ -288,14 +284,11 @@ export default {
 
     },
 
-    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleId"]
+    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleIdList"]
     chooseRoleAll() {
-      console.log("执行一次chooseRoleAll")
-      let selectionAll = this.$refs.tableAll.getSelection();
-      this.multipleSelectionAll = selectionAll.map(item => item.id);
-      // let selectionSelected = this.$refs.tableSelected.getSelection();
-      // this.multipleSelectionSelected = selectionSelected.map(item => item.id);
-
+      this.multipleSelectionAll = []
+      let selectionAll = this.$refs.tableAll.getSelection()
+      this.multipleSelectionAll = selectionAll
       let selected = []
       //选择的id有什么
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
@@ -311,7 +304,7 @@ export default {
       //给pagination用的
       this.totalCountSelected = this.tableDataRoleSelected.length;
       this.dialogTableVisible = false
-      this.$refs.multipleTableAll.clearSelection()
+      //this.$refs.tableSelected.clearSelection()
     },
   },
 };

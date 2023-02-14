@@ -1,6 +1,14 @@
 'use strict';
 import {ssoRequest} from '@/api/restful-api'
 
+//修改状态
+const accountStatus = (id,status) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/' + id + '/' + status, 
+    method: 'put'
+  })
+}
+
 //分页
 const queryAccount = (pgeSelectModel) => {
   return ssoRequest({
@@ -55,5 +63,6 @@ export default {
   addAccount,
   editAccount,
   getRolesByAccountId,
-  queryAccountById
+  queryAccountById,
+  accountStatus
 }

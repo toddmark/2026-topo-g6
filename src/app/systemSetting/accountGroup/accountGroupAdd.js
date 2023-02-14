@@ -30,7 +30,7 @@ export default {
           description: "",
           updatedTime: "",
           accountId: [],
-          roleId:[]
+          roleIdList:[]
         },
   
         // 默认显示第几页
@@ -235,16 +235,16 @@ export default {
       }    
 
       //修改tableDataAccountGroup中的roleId
-      this.tableDataBackToAccountGroup["roleId"] = []
+      this.tableDataBackToAccountGroup["roleIdList"] = []
       for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){
-        this.tableDataBackToAccountGroup["roleId"].push(this.tableDataRoleSelected[i].id)
+        this.tableDataBackToAccountGroup["roleIdList"].push(this.tableDataRoleSelected[i].id)
       } 
 
 
       //判断为空
       if (
         this.tableDataBackToAccountGroup["groupName"] == ""||
-        (this.tableDataBackToAccountGroup["accountId"].length == 0 && this.tableDataBackToAccountGroup["roleId"].length == 0)
+        (this.tableDataBackToAccountGroup["accountId"].length == 0 && this.tableDataBackToAccountGroup["roleIdList"].length == 0)
       )
         {
           this.$alert('您的输入有为空的部分，请继续输入', '输入为空', {

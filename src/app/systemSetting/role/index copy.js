@@ -123,10 +123,10 @@ export default {
       //遍历multipleSelection获取id
       if (this.isSystem == false && length != 0) {
         const temp = JSON.stringify(this.multipleSelection)
-        const roleId = []
+        const roleIdList = []
         for(let i=0;i<this.multipleSelection.length;i++)
-          roleId.push(this.multipleSelection[i].id)
-        roleService.deleteRole(roleId).then(res => {
+          roleIdList.push(this.multipleSelection[i].id)
+        roleService.deleteRole(roleIdList).then(res => {
         if(res.status === 200) {
           this.$message({
             message: '删除成功',

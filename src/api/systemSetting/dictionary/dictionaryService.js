@@ -44,6 +44,7 @@ const editDictionary = (params) => {
 }
 
 const cacheDictionary = async () => {
+  //可以在这里判断是否res=200
   //console.log("执行一次常熟字典缓存,看dicObj是啥")
   const res = await page({pageNum: 1,pageSize: 10000})
   const dicObj = {}

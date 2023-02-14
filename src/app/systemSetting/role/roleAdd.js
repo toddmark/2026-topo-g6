@@ -221,7 +221,7 @@ export default {
 
     },
 
-    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleId"]
+    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleIdList"]
     chooseAccountAll() {
 
 

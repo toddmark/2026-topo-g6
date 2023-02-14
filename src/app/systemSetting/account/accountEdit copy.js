@@ -30,7 +30,7 @@ export default {
         mobile: "",
         personnel: "",
         updatedTime: "",
-        roleId: [],
+        roleIdList: [],
         email:"",
         description:""
       },
@@ -227,14 +227,14 @@ export default {
       this.tableDataBackToAccount["email"] = this.form.email;
       this.tableDataBackToAccount["description"] = this.form.description;
 
-      this.tableDataBackToAccount["roleId"] = []
+      this.tableDataBackToAccount["roleIdList"] = []
       for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){
-        this.tableDataBackToAccount["roleId"].push(this.tableDataRoleSelected[i].id)
+        this.tableDataBackToAccount["roleIdList"].push(this.tableDataRoleSelected[i].id)
       }
     
       //判断为空
       if (
-        this.tableDataBackToAccount["roleId"].length == 0 ||
+        this.tableDataBackToAccount["roleIdList"].length == 0 ||
         this.tableDataBackToAccount["accountName"] == "" ||
         this.tableDataBackToAccount["mobile"] == ""
       )
@@ -289,7 +289,7 @@ export default {
 
     },
 
-    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleId"]
+    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleIdList"]
     chooseRoleAll() {
       console.log("执行一次chooseRoleAll")
       let selected = []
