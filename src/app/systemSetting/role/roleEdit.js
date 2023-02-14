@@ -129,6 +129,7 @@ export default {
           });        
         if(res.data == null)
           return false
+          this.tableDataAccountSelected = []
         for(let i=0;i<res.data.length;i++)
           this.tableDataAccountSelected.push(res.data[i])
         this.totalCountSelected = this.tableDataAccountSelected.length

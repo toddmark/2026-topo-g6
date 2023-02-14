@@ -184,6 +184,7 @@ export default {
           });        
         if(res.data == null)
           return false
+          this.tableDataRoleSelected = []
         for(let i=0;i<res.data.length;i++)
           this.tableDataRoleSelected.push(res.data[i])
         this.totalCountSelected = this.tableDataRoleSelected.length
@@ -209,6 +210,7 @@ export default {
         },
       })
     },
+
 
 
 

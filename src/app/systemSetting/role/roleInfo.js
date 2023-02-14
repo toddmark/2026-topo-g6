@@ -28,10 +28,7 @@ export default {
         pageSizesSelected: [10, 20, 30, 40],
         pageSizeSelected: 10,
   
-        //对话框显示全部role是否显示
-        dialogTableVisible: false,
         activeName1: ['1','2','3'],
-        rules : {name: [{ required: true}]},
         
         
 
@@ -89,6 +86,7 @@ export default {
           });        
         if(res.data == null)
           return false
+        this.tableDataAccountSelected = []
         for(let i=0;i<res.data.length;i++)
           this.tableDataAccountSelected.push(res.data[i])
         this.totalCountSelected = this.tableDataAccountSelected.length
