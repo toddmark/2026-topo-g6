@@ -35,7 +35,7 @@
                       <hite-input
                         v-model="form.name"
                         placeholder=""
-                        readonly="readonly"
+                        :disabled="true"
                       />
                     </hite-form-item>
                   </el-col>

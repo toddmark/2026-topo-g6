@@ -29,7 +29,7 @@ export default {
         pageSizeSelected: 10,
   
         activeName1: ['1','2','3'],
-        
+        rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
         
 
         

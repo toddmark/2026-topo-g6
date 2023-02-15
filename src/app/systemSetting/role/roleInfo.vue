@@ -23,7 +23,12 @@
         <hite-collapse v-model="activeName1">
           <hite-collapse-item title="基本信息" name="1">
             <main class="content">
-              <hite-form ref="form" :model="form" label-width="100px">
+              <hite-form
+                ref="form"
+                :model="form"
+                label-width="100px"
+                :rules="rules"
+              >
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="角色标识" prop="name">
@@ -79,11 +84,11 @@
               <hite-static-table
                 ref="tableSelected"
                 :value="
-                tableAccountSelected.slice(
-                  (currentPageSelected - 1) * pageSizeSelected,
-                  currentPageSelected * pageSizeSelected
-                )
-              "
+                  tableAccountSelected.slice(
+                    (currentPageSelected - 1) * pageSizeSelected,
+                    currentPageSelected * pageSizeSelected
+                  )
+                "
                 :config="tableConfigSelected"
               >
                 <template slot-scope="scope" slot="row">

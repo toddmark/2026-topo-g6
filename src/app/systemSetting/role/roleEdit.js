@@ -40,7 +40,7 @@ export default {
       //对话框显示全部role是否显示
       dialogTableVisible: false,
       activeName1: ['1', '2', '3'],
-      rules: {},
+      rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
 
 
 
@@ -66,9 +66,9 @@ export default {
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
-        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
         { name: "mobile", label: "手机号", width: 20, sortable: false },
-        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personnelInfo", params: "id" }, sortable: false },
+        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personnelInfo", params: "id" }, sortable: false },
         { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
