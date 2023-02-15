@@ -81,7 +81,12 @@
 
               <hite-static-table
                 ref="tableAccountSelected"
-                :value="tableAccountSelected"
+                :value="
+                tableAccountSelected.slice(
+                  (currentPageAccount - 1) * pageSizeAccount,
+                  currentPageAccount * pageSizeAccount
+                )
+              "
                 :config="tableConfigAccountSelected"
               >
                 <template slot-scope="scope" slot="row">
@@ -125,13 +130,13 @@
 
               <div class="pagination">
                 <el-pagination
-                  @size-change="handleSizeChangeSelected"
-                  @current-change="handleCurrentChangeSelected"
-                  :current-page="currentPageSelected"
-                  :page-sizes="pageSizesSelected"
+                  @size-change="handleSizeChangeAccountSelected"
+                  @current-change="handleCurrentChangeAccountSelected"
+                  :current-page="currentPageAccount"
+                  :page-sizes="pageSizesAccount"
                   :page-size="pageSizeSelected"
                   layout="total, sizes, prev, pager, next, jumper"
-                  :total="totalCountSelected"
+                  :total="totalCountAccount"
                   popper-class="select_bottom"
                 >
                 </el-pagination>
@@ -153,20 +158,25 @@
 
               <hite-static-table
                 ref="tableRoleSelected"
-                :value="tableRoleSelected"
+                :value="
+                tableRoleSelected.slice(
+                  (currentPageRole - 1) * pageSizeRole,
+                  currentPageRole * pageSizeRole
+                )
+              "
                 :config="tableConfigRoleSelected"
               >
               </hite-static-table>
 
               <div class="pagination">
                 <el-pagination
-                  @size-change="handleSizeChangeSelected2"
-                  @current-change="handleCurrentChangeSelected2"
-                  :current-page="currentPageSelected2"
-                  :page-sizes="pageSizesSelected2"
-                  :page-size="pageSizeSelected2"
+                  @size-change="handleSizeChangeRoleSelected"
+                  @current-change="handleCurrentChangeRoleSelected"
+                  :current-page="currentPageRole"
+                  :page-sizes="pageSizesRole"
+                  :page-size="pageSizeRole"
                   layout="total, sizes, prev, pager, next, jumper"
-                  :total="totalCountSelected2"
+                  :total="totalCountRole"
                   popper-class="select_bottom"
                 >
                 </el-pagination>
@@ -228,20 +238,6 @@
         </template>
       </hite-main-table>
 
-      <div class="pagination">
-        <el-pagination
-          @size-change="handleSizeChangeAll"
-          @current-change="handleCurrentChangeAll"
-          :current-page="currentPage"
-          :page-sizes="pageSizesAll"
-          :page-size="pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="totalCountAll"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
-      </div>
-
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseAccountAll()">
           <span class="fonts-add"> 提交 </span>
@@ -270,20 +266,6 @@
         @load="loadPageRoleAll"
       >
       </hite-main-table>
-
-      <div class="pagination">
-        <el-pagination
-          @size-change="handleSizeChangeAll2"
-          @current-change="handleCurrentChangeAll2"
-          :current-page="currentPage2"
-          :page-sizes="pageSizesAll2"
-          :page-size="pageSize2"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="totalCountAll2"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
-      </div>
 
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseRoleAll()">

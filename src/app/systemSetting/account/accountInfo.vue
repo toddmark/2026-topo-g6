@@ -23,16 +23,16 @@
         <hite-collapse v-model="activeName1">
           <hite-collapse-item title="基本信息" name="1">
             <main class="content">
-              <hite-form
-                ref="form"
-                :model="form"
-                label-width="100px"
-              >
+              <hite-form ref="form" :model="form" label-width="100px">
                 <!-- 每行24分栏 -->
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="账户" prop="name">
-                      <hite-input v-model="form.name" placeholder="" readonly="readonly"  />
+                      <hite-input
+                        v-model="form.name"
+                        placeholder=""
+                        readonly="readonly"
+                      />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -54,7 +54,7 @@
                         maxlength="11"
                         name="mobile"
                         type="text"
-                        readonly="readonly" 
+                        readonly="readonly"
                       />
                       <!-- oninput="value=value.replace(/[^\d]/g,'')"
                     clearable  -->
@@ -72,7 +72,6 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-
                     <!-- <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" readonly="readonly">
                         <svg-icon
@@ -86,7 +85,6 @@
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item> -->
                     <hite-form-item label="人员" prop="userName">
-
                       <hite-input v-model="form.userName" readonly="readonly">
                         <svg-icon
                           icon-class="select"
@@ -99,14 +97,10 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="微信">
-                      <a
-                        style="color: #39adff"
-                        v-show="false === weiXin"
+                      <a style="color: #39adff" v-show="false === weiXin"
                         >绑定</a
                       >
-                      <a
-                        style="color: #39adff"
-                        v-show="true === weiXin"
+                      <a style="color: #39adff" v-show="true === weiXin"
                         >解绑</a
                       >
                     </hite-form-item>
@@ -115,19 +109,19 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
-                      <hite-input v-model="form.email" placeholder=""  readonly="readonly" />
+                      <hite-input
+                        v-model="form.email"
+                        placeholder=""
+                        readonly="readonly"
+                      />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="钉钉">
-                      <a
-                        style="color: #39adff"
-                        v-show="false === dingDing"
+                      <a style="color: #39adff" v-show="false === dingDing"
                         >绑定</a
                       >
-                      <a
-                        style="color: #39adff"
-                        v-show="true === dingDing"
+                      <a style="color: #39adff" v-show="true === dingDing"
                         >解绑</a
                       >
                     </hite-form-item>
@@ -143,7 +137,7 @@
                         v-model="form.description"
                         type="textarea"
                         maxlength="255"
-                        readonly="readonly" 
+                        readonly="readonly"
                       />
                     </hite-form-item>
                   </el-col>
@@ -154,11 +148,17 @@
 
           <hite-collapse-item title="角色信息" name="2">
             <main class="content">
-
-
-              <hite-static-table ref="tableSelected" :value="tableRoleSelected" :config="tableConfigSelected">
+              <hite-static-table
+                ref="tableSelected"
+                :value="
+                    tableRoleSelected.slice(
+                      (currentPageSelected - 1) * pageSizeSelected,
+                      currentPageSelected * pageSizeSelected
+                    )
+                  "
+                :config="tableConfigSelected"
+              >
               </hite-static-table>
-              
 
               <div class="pagination">
                 <el-pagination
@@ -178,8 +178,6 @@
         </hite-collapse>
       </div>
     </div>
-
-
   </div>
 </template>
 

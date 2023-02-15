@@ -91,7 +91,12 @@
 
               <hite-static-table
                 ref="tableSelected"
-                :value="tableAccountSelected"
+                :value="
+                tableAccountSelected.slice(
+                  (currentPageSelected - 1) * pageSizeSelected,
+                  currentPageSelected * pageSizeSelected
+                )
+              "
                 :config="tableConfigSelected"
               >
                 <template slot-scope="scope" slot="row">
@@ -148,7 +153,7 @@
               </div>
             </main>
           </hite-collapse-item>
-          
+
           <hite-collapse-item title="权限信息" name="3"> </hite-collapse-item>
         </hite-collapse>
       </div>

@@ -56,8 +56,6 @@
                         name="mobile"
                         type="text"
                       />
-                      <!-- oninput="value=value.replace(/[^\d]/g,'')"
-                    clearable  -->
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -170,7 +168,12 @@
 
               <hite-static-table
                 ref="tableSelected"
-                :value="tableRoleSelected"
+                :value="
+                    tableRoleSelected.slice(
+                      (currentPageSelected - 1) * pageSizeSelected,
+                      currentPageSelected * pageSizeSelected
+                    )
+                  "
                 :config="tableConfigSelected"
               >
               </hite-static-table>

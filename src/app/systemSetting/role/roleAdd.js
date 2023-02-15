@@ -1,11 +1,11 @@
-import roleService from "@/api/systemSetting/role/roleService"; 
+import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 export default {
   name: 'roleAdd',
   // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
 
 
-//这里是不能修改account的
+  //这里是不能修改account的
   data() {
     return {
       form: {
@@ -20,62 +20,62 @@ export default {
         updatedTime: ""
       },
 
-        //这个是当前账户选择了什么role角色
-        tableAccountSelected : [],
+      //这个是当前账户选择了什么role角色
+      tableAccountSelected: [],
 
-        //这里是存放新增的数据并传回Role界面的
-        tableDataBackToRole:   {
-          //肯定是自定义？
-          flag: "1",
-          accountIdList: [],
-          description: "",
-          label: "",
-          name: ""
-          //permission:[]
-        },
-        
+      //这里是存放新增的数据并传回Role界面的
+      tableDataBackToRole: {
+        //肯定是自定义？
+        flag: "1",
+        accountIdList: [],
+        description: "",
+        label: "",
+        name: ""
+        //permission:[]
+      },
 
-  
 
-        currentPageSelected: 1,
-        totalCountSelected: 0,
-        pageSizesSelected: [10, 20, 30, 40],
-        pageSizeSelected: 10,
-  
-        //对话框显示全部role是否显示
-        dialogTableVisible: false,
-        activeName1: ['1','2','3'],
-        rules: {name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }]},
 
-        
 
-        multipleSelectionSelected: [],
+      currentPageSelected: 1,
+      totalCountSelected: 0,
+      pageSizesSelected: [10, 20, 30, 40],
+      pageSizeSelected: 10,
+
+      //对话框显示全部role是否显示
+      dialogTableVisible: false,
+      activeName1: ['1', '2', '3'],
+      rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
+
+
+
+      multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
-        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:'template'}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        operation:{
-          actions: [{name:"delete", label: "删除", icon: "account-del", act: this.accountDel}],
+        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personnelInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        operation: {
+          actions: [{ name: "delete", label: "删除", icon: "account-del", act: this.accountDel }],
           width: 100
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
 
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
-        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:'template'}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personnelInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
       pageAll: [],
@@ -89,16 +89,16 @@ export default {
   },
   methods: {
 
-    loadPageAll(config){
+    loadPageAll(config) {
       accountService.queryAccount(config).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
-        }else{
+        } else {
           this.$message.error(res.message);
         }
       })
-    }, 
+    },
 
     roleBack() {
       return this.$toPage("role");
@@ -107,7 +107,8 @@ export default {
       //console.log("进入accountInfo")
       return this.$toPage({
         name: "accountInfo",
-        params: { id: row["id"],
+        params: {
+          id: row["id"],
         },
       })
     },
@@ -115,7 +116,7 @@ export default {
       const id = row["userId"]
       return this.$toPage({
         name: "personDetail",
-        params: { 
+        params: {
           id
         }
       })
@@ -135,8 +136,8 @@ export default {
     },
     //改变状态颜色
     changeStatusColor(status) {
-    if (status == "0") return "green-column";
-    else return "red-column";
+      if (status == "0") return "green-column";
+      else return "red-column";
     },
 
 
@@ -148,8 +149,8 @@ export default {
       this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
       this.totalCountSelected = this.totalCountSelected - 1;
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空      
-      let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)   
-      let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected 
+      let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
+      let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
     //多选删除
@@ -159,51 +160,52 @@ export default {
       this.multipleSelectionSelected = selectionSelected
 
       const length = this.multipleSelectionSelected.length;
-        for (let i = 0; i < length; i++) {
-          let id = this.multipleSelectionSelected[i].id;
-          this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
-          this.totalCountSelected = this.totalCountSelected - 1;
-        }
+      for (let i = 0; i < length; i++) {
+        let id = this.multipleSelectionSelected[i].id;
+        this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
+        this.totalCountSelected = this.totalCountSelected - 1;
+      }
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)   
-      let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected 
+      let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
+      let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
     //保存账号信息并跳转Account界面并传数据过去
     saveRole() {
-      if(this.form.label == "")
+      if (this.form.label == "")
         this.form.label = this.form.name
       //this.tableDataBackToRole["id"] = parseInt(this.$route.params.id)
       this.tableDataBackToRole["name"] = this.form.name;
       this.tableDataBackToRole["label"] = this.form.label;
       this.tableDataBackToRole["description"] = this.form.description;
       this.tableDataBackToRole["accountIdList"] = []
-      for(let i=0 ; i<this.tableAccountSelected.length ; i++){
+      for (let i = 0; i < this.tableAccountSelected.length; i++) {
         this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
       }
       //this.tableDataBackToRole["permission"] = [];      
       this.$refs.form.validate((valid) => {
-      if (valid) {
-      //判断是否重复要传入后台
-      roleService.addRole(this.tableDataBackToRole).then(res => {
+        if (valid) {
+          //判断是否重复要传入后台
+          roleService.addRole(this.tableDataBackToRole).then(res => {
 
-        if(res.status === 200) {
-          this.$message({
-            message: '新增成功,还要判断是否重复',
-            type: 'success',
-            onClose: () => {
-              // this.$router.go(-1)
-              this.$toPage({name: "role",},true)
-            }
-          });
-        } else{
+            if (res.status === 200) {
+              this.$message({
+                message: '新增成功,还要判断是否重复',
+                type: 'success',
+                onClose: () => {
+                  // this.$router.go(-1)
+                  this.$toPage({ name: "role", }, true)
+                }
+              });
+            } else {
               this.$message.error(res.message);
             }
-      })}
-      else{
-        return false
-      }       
+          })
+        }
+        else {
+          return false
+        }
       })
 
     },
@@ -219,12 +221,12 @@ export default {
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         selected.push(this.multipleSelectionAll[i].id)
       //删除tableDataAccountSelected已有的id
-      for(let i = 0; i < this.tableAccountSelected.length; i++)
-        if(selected.indexOf(this.tableAccountSelected[i].id)!=-1)
-            selected.splice(selected.findIndex(v => v === this.tableAccountSelected[i].id), 1)
+      for (let i = 0; i < this.tableAccountSelected.length; i++)
+        if (selected.indexOf(this.tableAccountSelected[i].id) != -1)
+          selected.splice(selected.findIndex(v => v === this.tableAccountSelected[i].id), 1)
       //赋予tableDataAccountSelected值
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
-        if(selected.indexOf(this.multipleSelectionAll[i].id)!=-1)
+        if (selected.indexOf(this.multipleSelectionAll[i].id) != -1)
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       //给pagination用的
       this.totalCountSelected = this.tableAccountSelected.length;
