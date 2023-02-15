@@ -265,7 +265,6 @@ export default {
       //给pagination用的
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
-      //this.$refs.multipleTableAll.clearSelection()
     }
   },
 };

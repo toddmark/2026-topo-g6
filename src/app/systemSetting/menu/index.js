@@ -4,7 +4,7 @@ import roleService from "@/api/systemSetting/role/roleService";
 import { data } from 'vue2-ace-editor';
 
 export default {
-    name: 'menus',
+    name: 'menu',
     components: {
       LeftRightTemplate
     },

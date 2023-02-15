@@ -245,30 +245,19 @@ export default {
         this.tableDataBackToAccount["name"] == "" ||
         this.tableDataBackToAccount["mobile"] == ""
       ) {
-        this.$alert('您的输入有为空的部分，请继续输入', '输入为空', {
-          confirmButtonText: '确定',
-          callback: action => {
-            this.$message({
-              type: 'info',
-              message: `action: ${action}`
-            });
-          }
-        });
+        this.$message({
+          message: '您的输入有为空的部分，请继续输入',
+          type: 'warning'
+        })
         return false;
       }
       var numReg = /^[0-9]+$/
       var numRe = new RegExp(numReg)
       if (this.tableDataBackToAccount["mobile"].length != 11 || !numRe.test(this.tableDataBackToAccount["mobile"])) {
-        this.$alert('您的手机号输入格式错误', '手机号错误', {
-          confirmButtonText: '确定',
-          callback: action => {
-            this.$message({
-              type: 'info',
-              message: `action: ${action}`
-            });
-          }
-        });
-
+        this.$message({
+          message: '您的手机号输入格式错误',
+          type: 'warning'
+        })
         return false;
       }
 

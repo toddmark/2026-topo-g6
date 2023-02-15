@@ -32,7 +32,7 @@
               >
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="账户组名称" prop="name">
+                    <hite-form-item label="账户组" prop="name">
                       <hite-input v-model="form.name" placeholder="" />
                     </hite-form-item>
                   </el-col>
@@ -69,7 +69,7 @@
               <div class="handle-box">
                 <hite-button
                   class="button-before"
-                  @click="dialogTableVisible = true"
+                  @click="dialogAccountVisible = true"
                 >
                   <span class="fonts-add"> 选择 </span>
                 </hite-button>
@@ -134,7 +134,7 @@
                   @current-change="handleCurrentChangeAccountSelected"
                   :current-page="currentPageAccount"
                   :page-sizes="pageSizesAccount"
-                  :page-size="pageSizeSelected"
+                  :page-size="pageSizeAccount"
                   layout="total, sizes, prev, pager, next, jumper"
                   :total="totalCountAccount"
                   popper-class="select_bottom"
@@ -146,7 +146,7 @@
               <div class="handle-box">
                 <hite-button
                   class="button-before"
-                  @click="dialogTableVisible2 = true"
+                  @click="dialogRoleVisible = true"
                 >
                   <span class="fonts-add"> 选择 </span>
                 </hite-button>
@@ -192,8 +192,8 @@
       destroy-on-close
       append-to-body
       title="账户表"
-      :visible.sync="dialogTableVisible"
-      @close="dialogTableVisible = false"
+      :visible.sync="dialogAccountVisible"
+      @close="dialogAccountVisible = false"
       width="90%"
       height="80%"
     >
@@ -243,7 +243,7 @@
           <span class="fonts-add"> 提交 </span>
         </hite-button>
 
-        <hite-button class="button-before" @click="dialogTableVisible = false">
+        <hite-button class="button-before" @click="dialogAccountVisible = false">
           <span class="fonts-add"> 取消 </span>
         </hite-button>
       </div>
@@ -254,8 +254,8 @@
       destroy-on-close
       append-to-body
       title="角色表"
-      :visible.sync="dialogTableVisible2"
-      @close="dialogTableVisible2 = false"
+      :visible.sync="dialogRoleVisible"
+      @close="dialogRoleVisible = false"
       width="90%"
       height="80%"
     >
@@ -272,7 +272,7 @@
           <span class="fonts-add"> 提交 </span>
         </hite-button>
 
-        <hite-button class="button-before" @click="dialogTableVisible2 = false">
+        <hite-button class="button-before" @click="dialogRoleVisible = false">
           <span class="fonts-add"> 取消 </span>
         </hite-button>
       </div>
