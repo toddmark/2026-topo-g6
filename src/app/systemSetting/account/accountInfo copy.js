@@ -13,7 +13,7 @@ export default {
         status:""
       },
 
-      tableDataRoleSelected : [],
+      tableRoleSelected : [],
 
       currentPageSelected: 1,
       totalCountSelected: 0,
@@ -46,8 +46,8 @@ export default {
       this.form.email = res3.data.email     
 
       for(let i=0;i<res3.data.role.length;i++)
-        this.tableDataRoleSelected.push(res3.data.role[i])
-      this.totalCountSelected = this.tableDataRoleSelected.length
+        this.tableRoleSelected.push(res3.data.role[i])
+      this.totalCountSelected = this.tableRoleSelected.length
     },
     accountBack() {
       return this.$toPage("account");

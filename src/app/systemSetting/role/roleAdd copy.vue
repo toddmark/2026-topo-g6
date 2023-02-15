@@ -69,7 +69,7 @@
               ref="multipleTableSelected"
               max-height="300"
               :data="
-                tableDataAccountSelected.slice(
+                tableAccountSelected.slice(
                   (currentPageSelected - 1) * pageSizeSelected,
                   currentPageSelected * pageSizeSelected
                 )

@@ -21,7 +21,7 @@ export default {
       tableData: [],
       
       //这个是当前accountName选择了什么role角色
-      tableDataRoleSelected : [],
+      tableRoleSelected : [],
 
       //这里是存放编辑的数据并传回Account界面的
       tableDataBackToAccount: {
@@ -98,8 +98,8 @@ export default {
         this.form.description = res3.data.description
         this.form.email = res3.data.email     
         for(let i=0;i<res3.data.role.length;i++)
-          this.tableDataRoleSelected.push(res3.data.role[i])
-        this.totalCountSelected = this.tableDataRoleSelected.length
+          this.tableRoleSelected.push(res3.data.role[i])
+        this.totalCountSelected = this.tableRoleSelected.length
       })
       // let res3 = await accountService.queryAccountById(id);
       // this.form.account = res3.data.accountName
@@ -110,8 +110,8 @@ export default {
       // this.form.description = res3.data.description
       // this.form.email = res3.data.email     
       // for(let i=0;i<res3.data.role.length;i++)
-      //   this.tableDataRoleSelected.push(res3.data.role[i])
-      // this.totalCountSelected = this.tableDataRoleSelected.length
+      //   this.tableRoleSelected.push(res3.data.role[i])
+      // this.totalCountSelected = this.tableRoleSelected.length
     },
     async changePage(){
       let res2 = await roleService.queryRole(this.form);
@@ -183,7 +183,7 @@ export default {
       else {
         let id = row["id"];
         // 使用过滤器筛选出id不等于要删除的数据的所有对象，并将其重新赋值给list数组
-        this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
+        this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
         this.totalCountSelected = this.totalCountSelected - 1;
       }
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
@@ -201,7 +201,7 @@ export default {
           //this.multipleSelect[i].id为将要删除的对象的id
           let id = this.multipleSelectionSelected[i].id;
           // 使用过滤器筛选出id不等于要删除的数据的所有对象，并将其重新赋值给list数组
-          this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
+          this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
           this.totalCountSelected = this.totalCountSelected - 1;
       }
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
@@ -228,8 +228,8 @@ export default {
       this.tableDataBackToAccount["description"] = this.form.description;
 
       this.tableDataBackToAccount["roleIdList"] = []
-      for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){
-        this.tableDataBackToAccount["roleIdList"].push(this.tableDataRoleSelected[i].id)
+      for(let i=0 ; i<this.tableRoleSelected.length ; i++){
+        this.tableDataBackToAccount["roleIdList"].push(this.tableRoleSelected[i].id)
       }
     
       //判断为空
@@ -297,15 +297,15 @@ export default {
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         selected.push(this.multipleSelectionAll[i].id)
       //删除tableDataRoleSelected已有的id
-      for(let i = 0; i < this.tableDataRoleSelected.length; i++)
-        if(selected.indexOf(this.tableDataRoleSelected[i].id)!=-1)
-            selected.splice(selected.findIndex(v => v === this.tableDataRoleSelected[i].id), 1)
+      for(let i = 0; i < this.tableRoleSelected.length; i++)
+        if(selected.indexOf(this.tableRoleSelected[i].id)!=-1)
+            selected.splice(selected.findIndex(v => v === this.tableRoleSelected[i].id), 1)
       //赋予tableDataRoleSelected值
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         if(selected.indexOf(this.multipleSelectionAll[i].id)!=-1)
-          this.tableDataRoleSelected.push(this.multipleSelectionAll[i])
+          this.tableRoleSelected.push(this.multipleSelectionAll[i])
       //给pagination用的
-      this.totalCountSelected = this.tableDataRoleSelected.length;
+      this.totalCountSelected = this.tableRoleSelected.length;
       this.dialogTableVisible = false
       this.$refs.multipleTableAll.clearSelection()
     },

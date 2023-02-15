@@ -23,7 +23,7 @@ export default {
 
       
       //这个是当前accountName选择了什么role角色
-      tableDataRoleSelected : [],
+      tableRoleSelected : [],
 
       currentPageSelected: 1,     
       totalCountSelected: 0,
@@ -86,10 +86,10 @@ export default {
           });        
         if(res.data == null)
           return false
-          this.tableDataRoleSelected = []
+          this.tableRoleSelected = []
         for(let i=0;i<res.data.length;i++)
-          this.tableDataRoleSelected.push(res.data[i])
-        this.totalCountSelected = this.tableDataRoleSelected.length
+          this.tableRoleSelected.push(res.data[i])
+        this.totalCountSelected = this.tableRoleSelected.length
 
         }else {
           this.$message.error(res.message);

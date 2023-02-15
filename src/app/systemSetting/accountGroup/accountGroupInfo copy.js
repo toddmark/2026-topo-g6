@@ -8,7 +8,7 @@ export default {
         description: "",
         flag:"",
       },
-        tableDataAccountSelected : [],
+        tableAccountSelected : [],
 
         currentPageSelected: 1,
         totalCountSelected: 0,
@@ -17,7 +17,7 @@ export default {
         multipleSelectionSelected: [],
 
 
-        tableDataRoleSelected : [],
+        tableRoleSelected : [],
         currentPageSelected2: 1,
         totalCountSelected2: 0,
         pageSizesSelected2: [2,4,6,10],
@@ -42,12 +42,12 @@ export default {
       this.form.description = res3.data.description
 
       for(let i=0;i<res3.data.account.length;i++)
-        this.tableDataAccountSelected.push(res3.data.account[i])
-      this.totalCountSelected = this.tableDataAccountSelected.length
+        this.tableAccountSelected.push(res3.data.account[i])
+      this.totalCountSelected = this.tableAccountSelected.length
 
       for(let i=0;i<res3.data.role.length;i++)
-        this.tableDataRoleSelected.push(res3.data.role[i])
-      this.totalCountSelected2 = this.tableDataRoleSelected.length
+        this.tableRoleSelected.push(res3.data.role[i])
+      this.totalCountSelected2 = this.tableRoleSelected.length
     },
     accountGroupBack() {
       return this.$toPage("accountGroup");

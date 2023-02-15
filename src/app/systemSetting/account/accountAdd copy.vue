@@ -182,7 +182,7 @@
                   ref="multipleTableSelected"
                   max-height="450"
                   :data="
-                    tableDataRoleSelected.slice(
+                    tableRoleSelected.slice(
                       (currentPageSelected - 1) * pageSizeSelected,
                       currentPageSelected * pageSizeSelected
                     )

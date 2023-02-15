@@ -25,7 +25,7 @@ export default {
 
       
       //这个是当前accountName选择了什么role角色
-      tableDataRoleSelected : [],
+      tableRoleSelected : [],
 
       //这里是存放编辑的数据并传回Account界面的
 
@@ -46,8 +46,6 @@ export default {
       totalCountSelected: 0,
       pageSizesSelected: [2, 4, 8, 30],
       pageSizeSelected: 8,
-
-      multipleSelectionAll: [],
 
 
       //对话框显示全部role是否显示
@@ -184,10 +182,10 @@ export default {
           });        
         if(res.data == null)
           return false
-          this.tableDataRoleSelected = []
+          this.tableRoleSelected = []
         for(let i=0;i<res.data.length;i++)
-          this.tableDataRoleSelected.push(res.data[i])
-        this.totalCountSelected = this.tableDataRoleSelected.length
+          this.tableRoleSelected.push(res.data[i])
+        this.totalCountSelected = this.tableRoleSelected.length
 
         }else {
           this.$message.error(res.message);
@@ -234,7 +232,7 @@ export default {
     //删除全部和删除单个分开
     roleDel(row) {
         let id = row["id"];
-        this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
+        this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
         this.totalCountSelected = this.totalCountSelected - 1;
         //this.$refs.tableSelected.clearSelection()
     },
@@ -248,7 +246,7 @@ export default {
       //遍历multipleSelect获取id
         for (let i = 0; i < length; i++) {
           let id = this.multipleSelectionSelected[i].id;
-          this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
+          this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
           this.totalCountSelected = this.totalCountSelected - 1;
       }
       //this.$refs.multipleTableSelected.clearSelection()
@@ -270,8 +268,8 @@ export default {
       this.tableDataBackToAccount["status"] = this.form.status;
 
       this.tableDataBackToAccount["roleIdList"] = []
-      for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){
-        this.tableDataBackToAccount["roleIdList"].push(this.tableDataRoleSelected[i].id)
+      for(let i=0 ; i<this.tableRoleSelected.length ; i++){
+        this.tableDataBackToAccount["roleIdList"].push(this.tableRoleSelected[i].id)
       }
     
       //判断为空
@@ -343,15 +341,15 @@ export default {
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         selected.push(this.multipleSelectionAll[i].id)
       //删除tableDataRoleSelected已有的id
-      for(let i = 0; i < this.tableDataRoleSelected.length; i++)
-        if(selected.indexOf(this.tableDataRoleSelected[i].id)!=-1)
-            selected.splice(selected.findIndex(v => v === this.tableDataRoleSelected[i].id), 1)
+      for(let i = 0; i < this.tableRoleSelected.length; i++)
+        if(selected.indexOf(this.tableRoleSelected[i].id)!=-1)
+            selected.splice(selected.findIndex(v => v === this.tableRoleSelected[i].id), 1)
       //赋予tableDataRoleSelected值
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         if(selected.indexOf(this.multipleSelectionAll[i].id)!=-1)
-          this.tableDataRoleSelected.push(this.multipleSelectionAll[i])
+          this.tableRoleSelected.push(this.multipleSelectionAll[i])
       //给pagination用的
-      this.totalCountSelected = this.tableDataRoleSelected.length;
+      this.totalCountSelected = this.tableRoleSelected.length;
       this.dialogTableVisible = false
       //this.$refs.tableSelected.clearSelection()
     },

@@ -71,7 +71,7 @@
             </hite-button>
           </div>
 
-          <hite-static-table ref="tableSelected" :value="tableDataAccountSelected" :config="tableConfigSelected">
+          <hite-static-table ref="tableSelected" :value="tableAccountSelected" :config="tableConfigSelected">
             <template slot-scope="scope" slot="row">
         <div
           :class="changeStatusColor(scope.row.status)"

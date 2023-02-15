@@ -18,7 +18,7 @@ export default {
       tableData: [],
 
       //这个是当前账户选择了什么role角色
-      tableDataRoleSelected : [],
+      tableRoleSelected : [],
 
       //这里是存放新增的数据用来判断是否为空并传回后台
       tableDataBackToAccount: {
@@ -139,7 +139,7 @@ export default {
       else {
         let id = row["id"];
         // 使用过滤器筛选出id不等于要删除的数据的所有对象，并将其重新赋值给list数组
-        this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
+        this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
         this.totalCountSelected = this.totalCountSelected - 1;
       }
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
@@ -157,7 +157,7 @@ export default {
           //this.multipleSelect[i].id为将要删除的对象的id
           let id = this.multipleSelectionSelected[i].id;
           // 使用过滤器筛选出id不等于要删除的数据的所有对象，并将其重新赋值给list数组
-          this.tableDataRoleSelected = this.tableDataRoleSelected.filter((item) => item.id != id);
+          this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
           this.totalCountSelected = this.totalCountSelected - 1;
         }
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
@@ -184,8 +184,8 @@ export default {
       this.tableDataBackToAccount["email"] = this.form.email;
       
       this.tableDataBackToAccount["roleIdList"] = []
-      for(let i=0 ; i<this.tableDataRoleSelected.length ; i++){
-        this.tableDataBackToAccount["roleIdList"].push(this.tableDataRoleSelected[i].id)
+      for(let i=0 ; i<this.tableRoleSelected.length ; i++){
+        this.tableDataBackToAccount["roleIdList"].push(this.tableRoleSelected[i].id)
       }
 
 
@@ -255,15 +255,15 @@ export default {
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         selected.push(this.multipleSelectionAll[i].id)
       //删除tableDataRoleSelected已有的id
-      for(let i = 0; i < this.tableDataRoleSelected.length; i++)
-        if(selected.indexOf(this.tableDataRoleSelected[i].id)!=-1)
-            selected.splice(selected.findIndex(v => v === this.tableDataRoleSelected[i].id), 1)
+      for(let i = 0; i < this.tableRoleSelected.length; i++)
+        if(selected.indexOf(this.tableRoleSelected[i].id)!=-1)
+            selected.splice(selected.findIndex(v => v === this.tableRoleSelected[i].id), 1)
       //赋予tableDataRoleSelected值
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         if(selected.indexOf(this.multipleSelectionAll[i].id)!=-1)
-          this.tableDataRoleSelected.push(this.multipleSelectionAll[i])
+          this.tableRoleSelected.push(this.multipleSelectionAll[i])
       //给pagination用的
-      this.totalCountSelected = this.tableDataRoleSelected.length;
+      this.totalCountSelected = this.tableRoleSelected.length;
       this.dialogTableVisible = false
       this.$refs.multipleTableAll.clearSelection()
     },

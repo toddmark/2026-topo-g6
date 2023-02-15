@@ -1,6 +1,5 @@
 <template>
   <div class="container account-container">
-
     <hite-main-table
       ref="table"
       v-model="tableConfig"
@@ -9,10 +8,11 @@
     >
       <template #headers>
         <hite-button type="primary" @click="accountGroupAdd">新增</hite-button>
-        <hite-button type="primary" @click="accountGroupDelAll">删除</hite-button>
+        <hite-button type="primary" @click="accountGroupDelAll"
+          >删除</hite-button
+        >
       </template>
     </hite-main-table>
-
   </div>
 </template>
   

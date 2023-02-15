@@ -9,7 +9,7 @@ export default {
         description: "",
       },
   
-        tableDataAccountSelected : [], 
+        tableAccountSelected : [], 
 
         currentPageSelected: 1,
         totalCountSelected: 0,
@@ -37,8 +37,8 @@ export default {
       this.form.description = res3.data.description
 
       for(let i=0;i<res3.data.account.length;i++)
-        this.tableDataAccountSelected.push(res3.data.account[i])
-      this.totalCountSelected = this.tableDataAccountSelected.length
+        this.tableAccountSelected.push(res3.data.account[i])
+      this.totalCountSelected = this.tableAccountSelected.length
     },
     roleBack() {
       return this.$toPage("role");

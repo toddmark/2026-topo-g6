@@ -169,7 +169,7 @@
                 </hite-button>
               </div>
 
-              <hite-static-table ref="tableSelected" :value="tableDataRoleSelected" :config="tableConfigSelected">
+              <hite-static-table ref="tableSelected" :value="tableRoleSelected" :config="tableConfigSelected">
               </hite-static-table>
               
 
