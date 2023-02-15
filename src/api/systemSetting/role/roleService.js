@@ -45,7 +45,7 @@ const queryRoleById = (id) => {
 const getAccountsByRoleId = (id) => {
   return ssoRequest({
     url: 'api/v1/sso/role/getAccountsByRoleId/'+id,
-    method: 'post',
+    method: 'get',
     id
   })
 }

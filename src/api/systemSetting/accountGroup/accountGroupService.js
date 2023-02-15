@@ -1,57 +1,63 @@
 'use strict';
 import {ssoRequest} from '@/api/restful-api'
 
-const queryAccountGroup = (params) => {
+//分页
+const queryAccountGroup = (pgeSelectModel) => {
   return ssoRequest({
-    url: 'api/system/accountGroup',
-    method: 'get',
-    params
-  })
-}
-
-//传递id是要被删除的json的id，被deleteAccount拦截后被c.query.id读到
-const deleteAccountGroup = (id) => {
-  return ssoRequest({
-    url: 'api/system/deleteAccountGroup',
+    url: 'api/v1/sso/group/list',
     method: 'post',
-    data: id
+    data: pgeSelectModel 
   })
 }
 
-const addAccountGroup = (accountGroupObject) => {
+//删除
+const deleteAccountGroup = (idList) => {
   return ssoRequest({
-    url: 'api/system/addAccountGroup',
-    method: 'post',
-    data: accountGroupObject
+    url: 'api/v1/sso/group',
+    method: 'delete',
+    data: idList 
   })
 }
-
-const editAccountGroup = (accountGroupObject) => {
+//新增
+const addAccountGroup = (groupAddModel) => {
   return ssoRequest({
-    url: 'api/system/editAccountGroup',
+    url: 'api/v1/sso/group',
     method: 'post',
-    data: accountGroupObject
+    data: groupAddModel
+  })
+}
+//编辑
+const editAccountGroup = (groupEditModel) => {
+  return ssoRequest({
+    url: 'api/v1/sso/group',
+    method: 'put',
+    data: groupEditModel
   })
 }
 
-//暂时只需要传一个id，不需要传数组id
+//通过ID查询
 const queryAccountGroupById = (id) => {
   return ssoRequest({
-    url: 'api/system/queryAccountGroupById',
+    url: 'api/v1/sso/group/'+id,
     method: 'get',
-    params: {
-      id
-    }
+    id
   })
 }
 
-const accountGroupSearch = (search) => {
+//通过账户组Id查询账户信息
+const getAccountsByGroupId = (id) => {
   return ssoRequest({
-    url: 'api/system/searchAccountGroup',
+    url: 'api/v1/sso/group/getAccountsByGroupId/'+id,
     method: 'get',
-    params: {
-      search
-    }
+    id
+  })
+}
+//通过账户组Id查询角色信息
+const getRolesByGroupId = (id) => {
+  return ssoRequest({
+    url: 'api/v1/sso/group/getRolesByGroupId/'+id,
+    method: 'get',
+    id
   })
 }
 
@@ -61,5 +67,6 @@ export default {
     addAccountGroup,
     editAccountGroup,
     queryAccountGroupById,
-    accountGroupSearch
+    getAccountsByGroupId,
+    getRolesByGroupId
 }

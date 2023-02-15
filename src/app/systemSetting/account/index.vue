@@ -69,7 +69,7 @@
       >
         <hite-form-item label="原密码" prop="oldPassWord">
           <hite-input
-            v-model="form1.password"
+            v-model="form1.oldPassWord"
             :type="showPwd ? 'text' : 'password'"
             placeholder="请输入原密码"
           >

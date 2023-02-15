@@ -90,6 +90,15 @@ export default {
         });
         return
       }
+      for (let i = 0; i < selection.length; i++) {
+        if(selection[i].flag == "0" ) {
+          this.$message({
+            message: '系统账户不能删除',
+            type: 'warning'
+          });
+          return
+        }
+      }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',

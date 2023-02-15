@@ -43,7 +43,7 @@ export default {
           ,{name:"unLock", label: "解锁", icon: "account-unlock", act: this.lockUnlockStatus, hide: true, validate:(row, index)=>{
             return row.status == "1";
           }}
-          ,{name:"unLock", label: "重置密码", icon: "account-resetpasswd", act: this.unLock}
+          ,{name:"unLock", label: "重置密码", icon: "account-resetpasswd", act: this.visible }
           ,{name:"delete", label: "删除", icon: "account-del", act: this.accountDel, validate:(row, index)=>{
             return row.flag == "1" && row.status == "0";
           }}],
@@ -53,6 +53,7 @@ export default {
         stripe: false
       },
       page: [],
+      
     }
 
 
@@ -63,6 +64,10 @@ export default {
     this.$refs.table.reloadData();
   },
   methods: {
+    visible(row, index){
+      this.dialogVisible=true
+      this.dialogId =row.id
+    },
     loadPage(config){
       accountService.queryAccount(config).then(res => {
         if(res.status == 200){
@@ -72,10 +77,10 @@ export default {
           this.$message.error(res.message);
         }
       })
-
     }, 
        
     lockUnlockStatus(row) {
+      //暂时只有两个状态
       if(row.status =="1") row.status ="0" 
       else row.status ="1"
       accountService.accountStatus(row.id,row.status).then(res => {
@@ -104,6 +109,15 @@ export default {
           type: 'warning'
         });
         return
+      }
+      for (let i = 0; i < selection.length; i++) {
+        if(selection[i].flag == "0" ) {
+          this.$message({
+            message: '系统账户不能删除',
+            type: 'warning'
+          });
+          return
+        }
       }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
@@ -171,121 +185,6 @@ export default {
         })        
       })
     },
-
-
-
-  // accountLockContent(row){
-  //   if(row["status"] =="异常")
-  //     return "解锁"
-  //   else
-  //     return "锁定"
-  // },
-  // //锁定账户或者是系统账户，删除按钮自动变浅色。。。样式图暂时没有
-  // accountDelType(row){
-  //   if(row["status"] =="异常" || row["flag"] == 0)
-  //     return "account-deltrans"
-  //   else
-  //     return "account-del"
-  // },
-
-  // //账户锁定
-  // //改变状态红色和绿色
-  // accountLockorUnlock(row) {
-  //   if (this.multipleSelection.length != 0) this.accountLockorUnlockAll(row.status);
-  //   else {
-  //     accountService.accountStatus({id: row.id, status: row.status}).then(res => {
-  //       if(res.status === 200) {
-  //         this.$message({
-  //           message: '编辑状态成功',
-  //           type: 'success'
-  //         });
-  //       } else {
-  //         this.$message({
-  //           message: '编辑状态失败:'+res.message,
-  //           type: 'error'
-  //         });
-  //       }
-  //     })
-
-
-  //     let id = row["id"];
-  //     for (let i = 0; i < this.tableData.length; i++) {
-  //       if (this.tableData[i].id == id) {
-  //         if (this.tableData[i].status == "正常") {
-  //           this.tableData[i].status = "异常";
-  //         } else {
-  //           this.tableData[i].status = "正常";
-  //         }
-  //       }
-  //     }
-
-
-      
-
-
-  //   }
-  //   this.$refs.multipleTable.clearSelection()
-  //   //this.$store.commit('modifyTableData', this.tableData)
-  // },
-  // // 多选解锁或锁定
-  // //根据id找tableData中对应的行数，
-  // accountLockorUnlockAll(status) {
-
-
-  //   //前台变化
-  //   const length = this.multipleSelection.length;
-  //   for (let j = 0; j < length; j++) {
-  //     let id = this.multipleSelection[j].id;
-  //     for (let i = 0; i < this.tableData.length; i++) {
-  //       if (this.tableData[i].id == id && status=="正常") {
-  //           this.tableData[i].status = "异常";
-  //       }else if(this.tableData[i].id == id && status == "异常"){
-  //           this.tableData[i].status = "正常";
-  //         }
-  //       }
-  //     }
-    
-    
-  //   let ids = []
-  //   for(let i=0;i<this.multipleSelection.length;i++)
-  //     ids.push(this.multipleSelection[i].id)
-
-  //   accountService.accountStatus({ids:ids,status:status}).then(res => {
-  //     if(res.status === 200) {
-  //       this.$message({
-  //         message: '编辑状态成功',
-  //         type: 'success'
-  //       });
-  //     } else {
-  //       this.$message({
-  //         message: '编辑状态失败:'+res.message,
-  //         type: 'error'
-  //       });
-  //     }
-  //   })
-
-    
-
-
-
-
-
-  //         //this.$store.commit('modifyTableData', this.tableData)
-
-  // },
-  // //让del按钮失效
-  // changeDisabled(index,row) {
-  //   //console.log(row["id"])
-  //  for(let i=0;i<this.tableData.length;i++){
-  //   if (this.tableData[i].id == row["id"] 
-  //   &&this.tableData[i].status == "正常" 
-  //   && this.tableData[i].flag == 1){
-  //     return false;
-  //   }
-  //  }
-  //  return true;   
-  // },
-
   //改变状态颜色
   changeStatusColor(status) {
     if (status == "0") return "green-column";
@@ -295,13 +194,12 @@ export default {
 
 
 
-  //改用$toPage和param
+
   accountAdd() {
     return this.$toPage("accountAdd")
-    //return this.$toPage("accountAdd", true);   
   },
 
-  //只传递id，其它数据要向后端请求
+
   accountEdit(row) {
     
     return this.$toPage({
@@ -311,7 +209,6 @@ export default {
     })
   },
   accountInfo(row) {
-    //console.log("进入accountInfo")
     return this.$toPage({
       name: "accountInfo",
       params: { id: row["id"],
@@ -319,7 +216,7 @@ export default {
     })
   },
   personnelInfo(row) {
-    const id = row["userId"]
+    const id = row["personnelId"]
     return this.$toPage({
       name: "personDetail",
       params: { 
@@ -329,48 +226,39 @@ export default {
   },
 
 
-  async editPassword(){
+  //async editPassword(){
+  editPassword(){
     this.form1.id = this.dialogId
 
     if(this.form1.oldPassWord == ''||this.form1.newPassWord == ''||this.form1.confirmPassWord == '')
     {
-      this.$alert('您的输入有为空的部分，请继续输入', '输入为空', {
-        confirmButtonText: '确定',
-        callback: action => {
-          this.$message({
-            type: 'info',
-            message: `action: ${ action }`
-          });
-        }
-      });
-      return false;
+      this.$message({
+        message: '您的输入有为空的部分，请继续输入',
+        type: 'warning'
+      })
+      return false
     }
     if((this.form1.newPassWord+"") != (this.form1.confirmPassWord+""))
     {
-      this.$alert('您的密码不一致，请继续输入', {
-        confirmButtonText: '确定',
-        callback: action => {
-          this.$message({
-            type: 'info',
-            message: `action: ${ action }`
-          });
-        }
-      });
-      return false;
+      this.$message({
+        message: '您的密码不一致，请继续输入',
+        type: 'warning'
+      })
+      return false
     }
-    accountService.resetPassword({id: this.form1.id, oldPassWord: this.form1.oldPassWord, newPassWord: this.form1.newPassWord}).then(res => {
-      if(res.status === 200) {
-        this.$message({
-          message: '重置密码成功,还要判断',
-          type: 'success'
-        });
-      } else {
-        this.$message({
-          message: '重置失败:'+res.message,
-          type: 'error'
-        });
-      }
-    })
+    // accountService.resetPassword({id: this.form1.id, oldPassWord: this.form1.oldPassWord, newPassWord: this.form1.newPassWord}).then(res => {
+    //   if(res.status === 200) {
+    //     this.$message({
+    //       message: '重置密码成功,还要判断',
+    //       type: 'success'
+    //     });
+    //   } else {
+    //     this.$message({
+    //       message: '重置失败:'+res.message,
+    //       type: 'error'
+    //     });
+    //   }
+    // })
     this.dialogVisible = false
   }
 
