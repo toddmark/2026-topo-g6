@@ -12,7 +12,7 @@ export default {
         createdTime: "",
         description: "",
         flag: "",
-        id: 0,
+        id: null,
         label: "",
         name: "",
         updatedBy: "",

@@ -57,7 +57,7 @@ export default {
         },
         rolesPrivilsSeq: 0, // 角色权限记录的序列，只增不减，防止重复
         form: {
-          id: -1,
+          id: null,
           name: "",
           title: "",
           type: "",

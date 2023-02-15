@@ -12,8 +12,8 @@ export default {
         createdBy: "",
         createdTime: "",
         description: "",
-        flag: "",
-        id: 0,
+        flag: "1",
+        id: null,
         label: "",
         name: "",
         updatedBy: "",
@@ -25,12 +25,11 @@ export default {
 
       //这里是存放新增的数据并传回Role界面的
       tableDataBackToRole: {
-        //肯定是自定义？
-        flag: "1",
-        accountIdList: [],
-        description: "",
-        label: "",
-        name: ""
+        flag: null,
+        accountIdList: null,
+        description: null,
+        label: null,
+        name: null
         //permission:[]
       },
 
@@ -179,6 +178,7 @@ export default {
       this.tableDataBackToRole["name"] = this.form.name;
       this.tableDataBackToRole["label"] = this.form.label;
       this.tableDataBackToRole["description"] = this.form.description;
+      this.tableDataBackToRole["flag"] = this.form.flag;
       this.tableDataBackToRole["accountIdList"] = []
       for (let i = 0; i < this.tableAccountSelected.length; i++) {
         this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)

@@ -11,7 +11,6 @@ export default {
         dataType: '',
         flag: '',
         description: '',
-        //updatedTime: '',
         options: [],
       },
       rules: {

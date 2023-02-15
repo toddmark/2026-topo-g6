@@ -12,13 +12,13 @@ export default {
         ding: "",
         email: "",
         flag: "1",
-        id: -1,
+        id: null,
         mobile: "",
         name: "",
         status: "0",
         updatedBy: "",
         updatedTime: "",
-        userId: -1,
+        userId: null,
         userName: "",
         wechat: ""
       },
@@ -31,16 +31,16 @@ export default {
 
       tableDataBackToAccount:
       {
-        description: "",
-        ding: "",
-        email: "",
-        flag: "1",
-        mobile: "",
-        name: "",
-        roleIdList: [],
-        status: "0",
-        userId: -1,
-        wechat: ""
+        description: null,
+        ding: null,
+        email: null,
+        flag: null,
+        mobile: null,
+        name: null,
+        roleIdList: null,
+        status: null,
+        userId: null,
+        wechat: null
       },
       currentPageSelected: 1,
       totalCountSelected: 0,
@@ -233,6 +233,7 @@ export default {
       this.tableDataBackToAccount["email"] = this.form.email;
       this.tableDataBackToAccount["description"] = this.form.description;
       this.tableDataBackToAccount["status"] = this.form.status;
+      this.tableDataBackToAccount["flag"] = this.form.flag;
 
       this.tableDataBackToAccount["roleIdList"] = []
       for (let i = 0; i < this.tableRoleSelected.length; i++) {

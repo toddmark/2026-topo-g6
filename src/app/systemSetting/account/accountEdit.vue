@@ -89,7 +89,8 @@
                           slot="append"
                           style="width: 16px; height: 16px"
                           class-name="icon-search"
-                          @click="dialogPersonVisible"
+                          @click="dialogPersonVisible=true"
+                          clearable
                         />
                       </hite-input>
                     </hite-form-item>
@@ -100,13 +101,13 @@
                         @click="(dialogQRCodeVisible = true), (weiXin = true)"
                         style="color: #39adff"
                         v-show="false === weiXin"
-                        >绑定</a
+                        >未绑定</a
                       >
                       <a
                         @click="weiXin = false"
                         style="color: #39adff"
                         v-show="true === weiXin"
-                        >解绑</a
+                        >已绑定</a
                       >
                     </hite-form-item>
                   </el-col>
@@ -123,13 +124,13 @@
                         @click="(dialogQRCodeVisible = true), (dingDing = true)"
                         style="color: #39adff"
                         v-show="false === dingDing"
-                        >绑定</a
+                        >未绑定</a
                       >
                       <a
                         @click="dingDing = false"
                         style="color: #39adff"
                         v-show="true === dingDing"
-                        >解绑</a
+                        >已绑定</a
                       >
                     </hite-form-item>
                   </el-col>
@@ -157,7 +158,7 @@
               <div class="handle-box">
                 <hite-button
                   class="button-before"
-                  @click="dialogTableVisible = true"
+                  @click="dialogRoleVisible = true"
                 >
                   <span class="fonts-add"> 选择 </span>
                 </hite-button>
@@ -202,10 +203,10 @@
     <hite-dialog
       destroy-on-close
       title="角色表"
-      :visible.sync="dialogTableVisible"
+      :visible.sync="dialogRoleVisible"
       width="90%"
       height="80%"
-      @close="dialogTableVisible = false"
+      @close="dialogRoleVisible = false"
       append-to-body
     >
       <hite-main-table
@@ -221,7 +222,7 @@
           <span class="fonts-add"> 提交 </span>
         </hite-button>
 
-        <hite-button class="button-before" @click="dialogTableVisible = false">
+        <hite-button class="button-before" @click="dialogRoleVisible = false">
           <span class="fonts-add"> 取消 </span>
         </hite-button>
       </div>
@@ -235,8 +236,8 @@
       width="90%"
       height="80%"
       @close="dialogPersonVisible = false"
+      append-to-body
     >
-      <main class="content">
         <hite-main-table
           ref="tablePerson"
           v-model="tableConfigPerson"
@@ -249,15 +250,13 @@
           <hite-button class="button-before" @click="choosePerson()">
             <span class="fonts-add"> 提交 </span>
           </hite-button>
-
           <hite-button
             class="button-before"
-            @click="dialogTableVisible = false"
+            @click="dialogPersonVisible = false"
           >
             <span class="fonts-add"> 取消 </span>
           </hite-button>
         </div>
-      </main>
     </hite-dialog>
 
     <hite-dialog

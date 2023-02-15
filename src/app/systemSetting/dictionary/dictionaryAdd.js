@@ -7,10 +7,17 @@ export default {
       form: {
         name: '',
         label: '',
-        dataType: 'string',
-        //flag: '2',
+        dataType: '',
+        flag: '自定义',
         description: '',
         options: [],
+      },
+      back: {
+        name: null,
+        label: null,
+        dataType: null,
+        description: null,
+        options: null
       },
       rules: {
         name: [
@@ -150,9 +157,13 @@ export default {
 
           if (this.form.label == '')
             this.form.label = this.form.name
-          dictionaryService.addDictionary(this.form).then(res => {
-            //console.log("2出来addDictionary")
-            //console.log(res)
+
+            this.back.name = this.form.name
+            this.back.label = this.form.label
+            this.back.dataType = this.form.dataType
+            this.back.description = this.form.description
+            this.back.options = this.form.options
+          dictionaryService.addDictionary(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: res.message,

@@ -14,13 +14,11 @@ export default {
         options: [],
       },
       back: {
-        name: '',
-        label: '',
-        dataType: '',
-        //flag: '',
-        description: '',
-        //updatedTime: '',
-        options: [],
+        name: null,
+        label: null,
+        dataType: null,
+        description: null,
+        options: null
       },
       rules: {
         name: [
@@ -179,10 +177,7 @@ export default {
             this.back.description = this.form.description
             this.back.options = this.form.options
 
-            console.log(this.back.options)
           dictionaryService.editDictionary(this.back).then(res => {
-            //console.log("2出来editDictionary")
-            //console.log(res)
             if (res.status === 200) {
               this.$message({
                 message: res.message,

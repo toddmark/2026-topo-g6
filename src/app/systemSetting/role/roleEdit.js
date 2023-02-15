@@ -9,7 +9,7 @@ export default {
         createdTime: "",
         description: "",
         flag: "",
-        id: 0,
+        id: null,
         label: "",
         name: "",
         updatedBy: "",
@@ -21,12 +21,12 @@ export default {
 
       //这里是存放新增的数据并传回Role界面的
       tableDataBackToRole: {
-        accountIdList: [],
-        description: "",
-        id: -1,
-        label: "",
-        name: ""
-        //permission:[]
+        accountIdList: null,
+        description: null,
+        id: null,
+        label: null,
+        name: null
+        //permission:null
       },
 
 

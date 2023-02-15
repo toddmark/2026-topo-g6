@@ -97,13 +97,13 @@
                         @click="(dialogQRCodeVisible = true), (weiXin = true)"
                         style="color: #39adff"
                         v-show="false === weiXin"
-                        >绑定</a
+                        >未绑定</a
                       >
                       <a
                         @click="weiXin = false"
                         style="color: #39adff"
                         v-show="true === weiXin"
-                        >解绑</a
+                        >已绑定</a
                       >
                     </hite-form-item>
                   </el-col>
@@ -120,13 +120,13 @@
                         @click="(dialogQRCodeVisible = true), (dingDing = true)"
                         style="color: #39adff"
                         v-show="false === dingDing"
-                        >绑定</a
+                        >未绑定</a
                       >
                       <a
                         @click="dingDing = false"
                         style="color: #39adff"
                         v-show="true === dingDing"
-                        >解绑</a
+                        >已绑定</a
                       >
                     </hite-form-item>
                   </el-col>

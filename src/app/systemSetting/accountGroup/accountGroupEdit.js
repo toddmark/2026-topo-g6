@@ -10,18 +10,18 @@ export default {
         createdTime: "",
         description: "",
         flag: "",
-        id: -1,
+        id: null,
         name: "",
         updatedBy: "",
         updatedTime: ""
       },
 
       tableDataBackToAccountGroup: {
-        accountIdList: [],
-        description: "",
-        id: -1,
-        name: "",
-        roleIdList: []
+        accountIdList: null,
+        description: null,
+        id: null,
+        name: null,
+        roleIdList: null
       },
       
       activeName1: ['1', '2'],
