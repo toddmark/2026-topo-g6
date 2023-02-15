@@ -81,7 +81,6 @@
     width: 24px;
     height: 18px;
     font-size: 12px;
-    font-family: PingFang SC-Regular, PingFang SC;
     font-weight: 400;
     color: #FFFFFF;
     line-height: 18px;

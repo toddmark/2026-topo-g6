@@ -139,7 +139,6 @@
   opacity: 1;
 
   font-size: 14px;
-  font-family: PingFang SC-Regular, PingFang SC;
   font-weight: 400;
   color: #39adff;
   line-height: 48px;
