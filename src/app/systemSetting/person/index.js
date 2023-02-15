@@ -32,9 +32,9 @@ export default {
           selectMode: "multi",
           columns:[
             { name: "name", label: "姓名", width:120, type:"router", router: {name: "personDetail", params: "id"}}, 
-            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:100}, 
-            { name: "departmentId", label: "部门", type: 'orgnav', width:100}, 
-            { name: "accountName", label: "账户", width:120, type:"router", router: {name: "accountInfo", params: "accountId"}}, 
+            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:80}, 
+            { name: "departmentId", label: "部门", type: 'orgnav', width:150},
+            { name: "accountName", label: "账户", width:120, type:"router", router: {name: "accountInfo", params: {paramKey:"id", key:"accountId"}}}, 
             { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
             { name: "updatedTime", label: "更新时间", type: Date, width:100}],
           operation:{

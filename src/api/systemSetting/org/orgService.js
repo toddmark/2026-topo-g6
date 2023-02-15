@@ -4,18 +4,15 @@ import {ssoRequest} from '@/api/restful-api'
 
 const queryOrgTree = () => {
   return ssoRequest({
-    url: 'api/system/orgtree',
+    url: 'api/v1/sso/department/getTree',
     method: 'get',
     params: {}
   })
 }
 const queryOrgInfo = (id) => {
   return ssoRequest({
-    url: 'api/system/orginfo',
+    url: '/api/v1/sso/department/'+id,
     method: 'get',
-    params: {
-      id
-    }
   })
 }
 const saveOrg = (params) => {
@@ -28,19 +25,17 @@ const saveOrg = (params) => {
 
 const saveOrgTree = (params) => {
   return ssoRequest({
-    url: 'api/system/saveOrgTree',
-    method: 'post',
+    url: 'api/v1/sso/department',
+    method: 'put',
     data: params
   })
 }
 
-const deleteOrg = (id) => {
+const deleteOrg = (idList) => {
   return ssoRequest({
-    url: 'api/system/deleteOrg',
-    method: 'get',
-    params: {
-      id
-    }
+    url: '/api/v1/sso/department',
+    method: 'delete',
+    data: idList
   })
 }
 

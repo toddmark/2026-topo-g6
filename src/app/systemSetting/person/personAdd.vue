@@ -88,6 +88,46 @@
     <hite-dialog title="账户表" :visible.sync="dialogAccountVisible" width="90%" height="80%" append-to-body>
       <div class="dialog-wrapper">
         <div class="account-table">
+          <hite-main-table
+            ref="table"
+            v-model="tableConfig"
+            :page="page"
+            @load="loadPage"
+          >
+          <template slot-scope="scope" slot="row">
+              <div
+                :class="changeStatusColor(scope.row.status)"
+                style="display: flex; justify-content: left; align-items: center"
+              >
+                <i
+                  class="dotClass"
+                  v-show="scope.row.status == '0'"
+                  style="
+                    background-color: #59e443;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    margin-right: 5px;
+                  "
+                ></i>
+                <i
+                  class="dotClass"
+                  v-show="scope.row.status == '1'"
+                  style="
+                    background-color: #e46043;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    margin-right: 5px;
+                  "
+                ></i>
+                <hite-enum
+                  :value="scope.row.status"
+                  :enum="'account_status'"
+                ></hite-enum>
+              </div>
+            </template>
+          </hite-main-table>
         </div>
       
         <div class="handle-box">

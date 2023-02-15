@@ -23,6 +23,7 @@ export default {
     return {
       form: {
         name: '',
+        accountId: null,
         accountName: '',
         avatar: '',
         gender: '1',
@@ -42,9 +43,21 @@ export default {
       activeNames: ['1'],
       dialogAccountVisible: false,
       dialogDepartmentVisible: false,
-      accountTableData: [],
-      accountNO: null,
-      tempDepartmentId: null
+      tempDepartmentId: null,
+      selectedAccount: null,
+      tableConfig: {
+        selectMode: "single",
+        columns: [
+          { name: "name", label: "账户", width: 20, sortable: false },
+          { name: "mobile", label: "手机号", width: 20, sortable: false },
+          { name: "status", label: "状态", width: 10, type: 'template' },
+          { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 10 }
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+        stripe: false
+      },
+      page: [],
     }
   },
   created() {
@@ -55,15 +68,19 @@ export default {
   },
 
   methods: {
-    getAccountData() {
-      accountService.queryAccount({currentPage: this.accountCurrentPage, pageSize: this.accountPageSize}).then(res => {
-        if(res.status == 200){
-          this.accountTableData = res.data.list
-          this.accountTotalCount = res.data.total
+    loadPage(config) {
+      accountService.queryAccount(config).then(res => {
+        if (res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total;
         } else {
           this.$message.error(res.message);
         }
       })
+    },
+    changeStatusColor(status) {
+      if (status == "0") return "green-column";
+      else return "red-column";
     },
     goback() {
       this.$router.go(-1)
@@ -94,21 +111,20 @@ export default {
       });
     },
     confirmAccount() {
-      if (this.accountNO == null) {
+      this.selectedAccount = this.$refs.table.getSelection()
+      if (this.selectedAccount == null) {
         this.$message({
           message: '请选择账户',
           type: 'warning'
         });
         return
       }
-      this.form.account = this.accountNO
+      this.form.accountId = this.selectedAccount.id
+      this.form.accountName = this.selectedAccount.name
       this.dialogAccountVisible = false
     },
     getOrgS(data) {
       this.tempDepartmentId = data.id
-    },
-    openDepartDialog() {
-      this.dialogDepartmentVisible = true
     },
     confirmDepartment() {
       if (this.tempDepartmentId == null) {
