@@ -34,6 +34,8 @@ import CheckboxGroup from './checkbox-group/index.js';
 import Row from './row/index.js';
 import Col from './col/index.js';
 import Switch from './switch/index.js';
+import OrgNav from './org-nav/index.js';
+import OrgInput from './org-input/index.js';
 
 const components = [
   Container,
@@ -71,6 +73,8 @@ const components = [
   Row,
   Col,
   Switch,
+  OrgNav,
+  OrgInput,
 ]
 
 const install = function(Vue) {
@@ -120,4 +124,6 @@ export default {
   Row,
   Col,
   Switch,
+  OrgNav,
+  OrgInput,
 }

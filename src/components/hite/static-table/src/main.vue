@@ -21,6 +21,9 @@
           <span v-else-if="column.type === 'enum'">
             <hite-enum v-model="scope.row[column.name]" :enum="column.enum" :options="column.options"></hite-enum>
           </span>
+          <span v-else-if="column.type === 'orgnav'">
+            <hite-org-nav :orgId="scope.row[column.name]"></hite-org-nav>
+          </span>
           <span v-else-if="column.type === 'router'">
             <a @click="linkClick(scope.row, column)" style="color:#18AFFF">{{ getCellValue(scope.row, column.name) }}</a>
           </span>

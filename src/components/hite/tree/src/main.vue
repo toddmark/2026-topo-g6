@@ -109,6 +109,15 @@
       remove (val) {
         this.$refs.tree.remove(val)
       },
+      setChecked(data, checked, deep) {
+        this.$refs.tree.setChecked(data, checked, deep);
+      },
+      setCurrentKey(key) {
+        this.$refs.tree.setCurrentKey(key);
+      },
+      setCurrentNode(node) {
+        this.$refs.tree.setCurrentNode(node)
+      }
     }
   };
 </script>

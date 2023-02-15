@@ -3,53 +3,47 @@ import {ssoRequest} from '@/api/restful-api'
 
 const queryPersonList = (params) => {
   return ssoRequest({
-    url: 'api/system/personList',
-    method: 'get',
-    params
+    url: 'api/v1/sso/user/list',
+    method: 'post',
+    data: params
   })
 }
-const deletePersons = (ids) => {
+const deletePersons = (idList) => {
   return ssoRequest({
-    url: 'api/system/batchDeletePerson',
-    method: 'get',
-    params: {
-      ids
-    }
+    url: '/api/v1/sso/user',
+    method: 'delete',
+    data: idList
   })
 }
 
-const deletePerson = (id) => {
-  return ssoRequest({
-    url: 'api/system/deletePerson',
-    method: 'get',
-    params: {
-      id
-    }
-  })
-}
 
 const savePerson = (params) => {
   return ssoRequest({
-    url: 'api/system/savePerson',
+    url: '/api/v1/sso/user',
     method: 'post',
     data: params
   })
 }
 
-const getPersonInfo = (uuid) => {
+const editPerson = (params) => {
   return ssoRequest({
-    url: 'api/system/getPersonInfo',
+    url: '/api/v1/sso/user',
+    method: 'put',
+    data: params
+  })
+}
+
+const getPersonInfo = (id) => {
+  return ssoRequest({
+    url: '/api/v1/sso/user/'+id,
     method: 'get',
-    params: {
-      uuid
-    }
   })
 }
 
 export default {
   queryPersonList,
   deletePersons,
-  deletePerson,
   savePerson,
+  editPerson,
   getPersonInfo,
 }

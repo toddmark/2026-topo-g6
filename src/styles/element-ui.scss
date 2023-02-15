@@ -77,6 +77,9 @@
     background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
   }
 }
+.el-tree-node:focus > .el-tree-node__content {
+  background-color: transparent;
+}
 // ####### element tree组件样式结束 ##########
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
@@ -98,10 +101,12 @@
   color: #fff;
   background: #21242C;
   border: 1px solid #495778;
+  height: 32px;
+  line-height: 32px;
 }
 .el-input__suffix {
   border: 1px solid #495778;
-  height: 28px;
+  height: 32px;
   right: 0;
   border-radius: 0 4px 4px 0;
   background-color: #2C303B;
@@ -119,8 +124,8 @@
   border: 1px solid #495778;
 }
 .el-input--mini .el-input__inner {
-  // height: 28px;
-  // line-height: 28px;
+  height: 32px;
+  line-height: 32px;
   color: #fff;
   background: #21242C;
   border: 1px solid #495778;
