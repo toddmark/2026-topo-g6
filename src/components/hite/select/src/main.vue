@@ -99,14 +99,16 @@ export default {
 
       //读不到option属性
       }else if(this.enum != "failed" && this.options.length ==0){
-        //console.log("2")
         const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-        this.finalOptions = dictionaryCache[this.enum].options
-        for(let i=0;i<this.finalOptions.length;i++){
-          if(this.selValue == this.finalOptions[i].value){
-            this.selValue = this.finalOptions[i].label
+        let temp = dictionaryCache[this.enum].options
+        this.finalOptions = []
+        for (let val of temp){
+          if(typeof val === "object"){
+            this.finalOptions.push({label:val.label,value:val.value});
+          }else{
+            this.finalOptions.push({label:val,value:val});
           }
-      }
+        }
       }else if(this.enum == "failed" && this.options.length ==0){
         console.log("建议不要这样使用hiteselect组件:")
       }
