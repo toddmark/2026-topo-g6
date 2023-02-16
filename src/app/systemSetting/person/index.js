@@ -22,7 +22,7 @@ export default {
       return {
         tableData: [],
         config: {
-          departmentId: '',
+          departmentId: [],
           currentPage: 1,
           pageSize: 10
         },
@@ -34,7 +34,7 @@ export default {
             { name: "name", label: "姓名", width:120, type:"router", router: {name: "personDetail", params: "id"}}, 
             { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:80}, 
             { name: "departmentId", label: "部门", type: 'orgnav', width:150},
-            { name: "accountName", label: "账户", width:120, type:"router", router: {name: "accountInfo", params: {paramKey:"id", key:"accountId"}}}, 
+            { name: "accountName", label: "账户", width:120, type:"router", search: false, router: {name: "accountInfo", params: {paramKey:"id", key:"accountId"}}}, 
             { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
             { name: "updatedTime", label: "更新时间", type: Date, width:100}],
           operation:{
@@ -52,8 +52,8 @@ export default {
     },
     methods: {
       getOrgPersons(data) {
-        this.config.departmentId = data.id == -1? null: data.id
-        this.getPersonList()
+        this.config.departmentId = [data.id]
+        this.$refs.table.reloadData();
       },
       getPersonList(config) {
         if(!config) {

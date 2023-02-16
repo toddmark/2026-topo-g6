@@ -92,12 +92,12 @@ export default {
           })
         })
         this.rulesData[0].label = `所有(${totalCount})`
-        this.loadPage()
+        this.$refs.table.reloadData();
       })
     },
     nodeClick(data,node) {
       this.config.category = data.id == -1? null: data.id
-      this.loadPage()
+      this.$refs.table.reloadData();
     },
     filterNode(value, data) {
       if (!value) return true;

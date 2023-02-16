@@ -19,15 +19,14 @@
                     </el-row>
                     <el-row>
                       <hite-form-item label="账户" prop="accountName">
-                        <hite-input v-model="form.accountName" readonly="readonly">
+                        <hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount">
                           <svg-icon
                             icon-class="select"
-                            slot="append"
                             style="width: 16px; height: 16px"
                             class-name="icon-search"
                             @click="dialogAccountVisible=true"
                           />
-                        </hite-input>
+                        </hite-mul-clear-input>
                       </hite-form-item>
                     </el-row>
                   </el-col>

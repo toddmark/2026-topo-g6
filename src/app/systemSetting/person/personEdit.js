@@ -31,6 +31,7 @@ export default {
           { validator: validateIdCard, trigger: 'blur' }
         ],
       },
+      accountItems: null,
       activeNames: ['1'],
       dialogAccountVisible: false,
       dialogDepartmentVisible: false,
@@ -40,8 +41,8 @@ export default {
         selectMode: "single",
         columns: [
           { name: "name", label: "账户", width: 20, sortable: false },
-          { name: "mobile", label: "手机号", width: 20, sortable: false },
           { name: "status", label: "状态", width: 10, type: 'template' },
+          { name: "mobile", label: "手机号", width: 20, sortable: false },
           { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
           { name: "updatedTime", label: "更新时间", type: Date, width: 10 }
         ],
@@ -79,6 +80,14 @@ export default {
       personService.getPersonInfo(this.id).then(res => {
         if(res.status === 200) {
           this.form = res.data? res.data: {}
+          if(this.form.accountId == null) {
+            this.accountItems = null
+          } else {
+            this.accountItems = {
+              accountId: this.form.accountId,
+              accountName: this.form.accountName
+            }
+          }
         } else {
           this.$message.error(res.message);
         }
@@ -142,7 +151,16 @@ export default {
       }
       this.form.accountId = this.selectedAccount.id
       this.form.accountName = this.selectedAccount.name
+      this.accountItems = {
+        accountId: this.form.accountId,
+        accountName: this.form.accountName
+      }
       this.dialogAccountVisible = false
     },
+    closeAccount(e) {
+      this.form.accountId = null
+      this.form.accountName = null
+      this.accountItems = null
+    }
   },
 };

@@ -36,6 +36,7 @@ import Col from './col/index.js';
 import Switch from './switch/index.js';
 import OrgNav from './org-nav/index.js';
 import OrgInput from './org-input/index.js';
+import MulClearInput from './mul-clear-input/index.js';
 
 const components = [
   Container,
@@ -75,6 +76,7 @@ const components = [
   Switch,
   OrgNav,
   OrgInput,
+  MulClearInput,
 ]
 
 const install = function(Vue) {
@@ -126,4 +128,5 @@ export default {
   Switch,
   OrgNav,
   OrgInput,
+  MulClearInput,
 }
