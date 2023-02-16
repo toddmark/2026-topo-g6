@@ -85,7 +85,7 @@ export default {
   },
   activated() {
     this.getData()
-    this.$refs.tableAll.reloadData();
+    //this.$refs.tableAll.reloadData();
   },
   methods: {
 

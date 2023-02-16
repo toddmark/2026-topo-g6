@@ -81,7 +81,7 @@ export default {
   created() {
   },
   activated() {
-    this.$refs.tableAll.reloadData();
+    //this.$refs.tableAll.reloadData();
   },
   methods: {
 

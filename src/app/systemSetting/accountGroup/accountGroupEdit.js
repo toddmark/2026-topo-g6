@@ -113,8 +113,8 @@ export default {
   },
   activated() {
     this.getData()
-    this.$refs.tableAccountAll.reloadData();
-    this.$refs.tableRoleAll.reloadData();
+    //this.$refs.tableAccountAll.reloadData();
+    //this.$refs.tableRoleAll.reloadData();
   },
   methods: {
 

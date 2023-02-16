@@ -221,9 +221,23 @@ export default {
     editPassword() {
       this.form1.id = this.dialogId
 
-      if (this.form1.oldPassWord == '' || this.form1.newPassWord == '' || this.form1.confirmPassWord == '') {
+      if (this.form1.oldPassWord == '') {
         this.$message({
-          message: '您的输入有为空的部分，请继续输入',
+          message: '您的原密码输入为空',
+          type: 'warning'
+        })
+        return false
+      }
+      if (this.form1.newPassWord == '') {
+        this.$message({
+          message: '您的新密码输入为空',
+          type: 'warning'
+        })
+        return false
+      }
+      if (this.form1.confirmPassWord == '') {
+        this.$message({
+          message: '您的确认密码输入为空',
           type: 'warning'
         })
         return false

@@ -97,10 +97,13 @@ export default {
       tableConfigPerson: {
         selectMode: "single",
         columns: [
-          { name: "name", label: "姓名", width: 120 },
-          //。。。。
-        ],
-        //sort: { column: 'updatedTime',order: 'desc'},
+          { name: "name", label: "姓名", width: 120, type: "router", router: { name: "personDetail", params: "id" } },
+          { name: "gender", label: "性别", type: "enum", enum: "system_sex", width: 100 },
+          { name: "departmentId", label: "部门", type: 'orgnav', width: 100 },
+          { name: "accountName", label: "账户", search: false, width: 120, type: "router", router: { name: "accountInfo", params: { paramKey: "id", key: "accountId" } } },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
       pagePerson: [],
@@ -111,35 +114,36 @@ export default {
   created() {
   },
   activated() {
-    this.$refs.tableAll.reloadData();
-    this.$refs.tablePerson.reloadData();
+    //this.$refs.tableAll.reloadData();
+    //this.$refs.tablePerson.reloadData();
   },
   methods: {
     loadPagePerson(config) {
-      //personService....,等person
-      // reportTemplateService.queryReportTemplateList(config).then(res => {
-      //   if(res.status == 200) {
-      //     this.page = res.data.rows
-      //     this.tableConfig.total = res.data.total
-      //   } else {
-      //     this.$message.error(res.message);
-      //   }
-      // })
+      config.filter.column = "accountId";
+      config.filter.comparison = "is_null";
+      config.filter.condition = "and";
+      personService.queryPersonList(config).then(res => {
+        if (res.status == 200) {
+          this.pagePerson = res.data.rows
+          this.tableConfigPerson.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
     },
 
     choosePerson() {
-      //传userid，显示username
-      //this.selectionPerson = this.$refs.table.getSelection()
-      // if (this.selectedTemplate == null) {
-      //   this.$message({
-      //     message: '请选择模板',
-      //     type: 'warning'
-      //   });
-      //   return
-      // }
-      // this.form.reportTemplateId = this.selectedTemplate.id
-      // this.reportTemplateName = this.selectedTemplate.name
-      // this.dialogReportTemplateVisible = false
+      this.selectionPerson = null
+      this.selectionPerson = this.$refs.tablePerson.getSelection()
+      if (this.selectionPerson == null) {
+        this.form.userName = ''
+        this.form.userId = ''
+        this.dialogPersonVisible = false
+      } else {
+        this.form.userName = this.selectionPerson.name
+        this.form.userId = this.selectionPerson.id
+        this.dialogPersonVisible = false
+      }
     },
 
     loadPageAll(config) {
@@ -226,13 +230,23 @@ export default {
       }
 
       //判断为空
-      if (
-        this.tableDataBackToAccount["roleIdList"].length == 0 ||
-        this.tableDataBackToAccount["name"] == "" ||
-        this.tableDataBackToAccount["mobile"] == ""
-      ) {
+      if (this.tableDataBackToAccount["roleIdList"].length == 0 ) {
         this.$message({
-          message: '您的输入有为空的部分，请继续输入',
+          message: '您未选择角色',
+          type: 'warning'
+        })
+        return false;
+      }
+      if (this.tableDataBackToAccount["name"] == "") {
+        this.$message({
+          message: '您的账户名称为空',
+          type: 'warning'
+        })
+        return false;
+      }
+      if (this.tableDataBackToAccount["mobile"] == "") {
+        this.$message({
+          message: '您的手机号为空',
           type: 'warning'
         })
         return false;
@@ -292,7 +306,6 @@ export default {
       //给pagination用的
       this.totalCountSelected = this.tableRoleSelected.length;
       this.dialogRoleVisible = false
-      //this.$refs.tableSelected.clearSelection()
     },
   },
 };
