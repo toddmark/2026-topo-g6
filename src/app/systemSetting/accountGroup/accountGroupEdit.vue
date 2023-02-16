@@ -192,7 +192,7 @@
     <hite-dialog
       destroy-on-close
       append-to-body
-      title="账户表"
+      title="选择账户"
       :visible.sync="dialogAccountVisible"
       @close="dialogAccountVisible = false"
       width="90%"
@@ -241,7 +241,7 @@
 
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseAccountAll()">
-          <span class="fonts-add"> 提交 </span>
+          <span class="fonts-add"> 确定 </span>
         </hite-button>
 
         <hite-button
@@ -257,7 +257,7 @@
     <hite-dialog
       destroy-on-close
       append-to-body
-      title="角色表"
+      title="选择角色"
       :visible.sync="dialogRoleVisible"
       @close="dialogRoleVisible = false"
       width="90%"
@@ -273,7 +273,7 @@
 
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseRoleAll()">
-          <span class="fonts-add"> 提交 </span>
+          <span class="fonts-add"> 确定 </span>
         </hite-button>
 
         <hite-button class="button-before" @click="dialogRoleVisible = false">

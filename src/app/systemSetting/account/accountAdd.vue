@@ -205,7 +205,7 @@
     <!-- 显示全部role的表格 -->
     <hite-dialog
       destroy-on-close
-      title="角色表"
+      title="选择角色"
       :visible.sync="dialogRoleVisible"
       width="90%"
       height="80%"
@@ -221,7 +221,7 @@
       </hite-main-table>
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseRoleAll()">
-          <span class="fonts-add"> 提交 </span>
+          <span class="fonts-add"> 确定 </span>
         </hite-button>
 
         <hite-button class="button-before" @click="dialogRoleVisible = false">
@@ -233,7 +233,7 @@
     <!-- 显示全部人员的表格 -->
     <hite-dialog
       destroy-on-close
-      title="人员表"
+      title="选择人员"
       :visible.sync="dialogPersonVisible"
       width="90%"
       height="80%"
@@ -250,7 +250,7 @@
 
       <div class="handle-box">
         <hite-button class="button-before" @click="choosePerson()">
-          <span class="fonts-add"> 提交 </span>
+          <span class="fonts-add"> 确定 </span>
         </hite-button>
         <hite-button class="button-before" @click="dialogPersonVisible = false">
           <span class="fonts-add"> 取消 </span>

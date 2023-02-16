@@ -161,7 +161,7 @@
     <hite-dialog
       append-to-body
       destroy-on-close
-      title="账户表"
+      title="选择账户"
       :visible.sync="dialogTableVisible"
       @close="dialogTableVisible = false"
       width="90%"
@@ -210,7 +210,7 @@
 
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseAccountAll()">
-          <span class="fonts-add"> 提交 </span>
+          <span class="fonts-add"> 确定 </span>
         </hite-button>
 
         <hite-button class="button-before" @click="dialogTableVisible = false">

@@ -1,7 +1,5 @@
 import accountService from "@/api/systemSetting/account/accountService";
-//只要提交全局账户数据
 export default {
-  // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
   name: 'account',
   data() {
     return {
@@ -30,9 +28,9 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params:"id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },        
         { name: "mobile", label: "手机号", width: 20, sortable: false },
         { name: "userName", label: "人员", search: false, width: 10, type: "router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}}, sortable: false },
-        { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {

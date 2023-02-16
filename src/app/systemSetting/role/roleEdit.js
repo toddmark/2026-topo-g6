@@ -49,9 +49,9 @@ export default {
       tableConfigSelected: {
         selectMode: "multi",
         columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
-        { name: "mobile", label: "手机号", width: 20, sortable: false },
-        { name: "userName", label: "人员", width: 10, type: "router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}}, sortable: false },
         { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
@@ -66,9 +66,9 @@ export default {
       tableConfigAll: {
         selectMode: "multi",
         columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
-        { name: "mobile", label: "手机号", width: 20, sortable: false },
-        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}}, sortable: false },
         { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         sort: { column: 'updatedTime', order: 'desc' },
@@ -137,7 +137,7 @@ export default {
     },
 
     roleBack() {
-      return this.$toPage("role");
+      this.$router.go(-1)
     },
     roleAdd() {
       return this.$toPage("roleAdd");
@@ -227,7 +227,6 @@ export default {
 
     },
 
-    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleIdList"]
     chooseAccountAll() {
 
       this.multipleSelectionAll = []

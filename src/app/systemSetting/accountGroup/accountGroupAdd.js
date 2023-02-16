@@ -23,7 +23,7 @@ export default {
         flag: null,
         roleIdList: null
       },
-      
+
       activeName1: ['1', '2'],
       rules: { name: [{ required: true }] },
 
@@ -37,17 +37,17 @@ export default {
       multipleSelectionAccountSelected: [],
       tableConfigAccountSelected: {
         selectMode: "multi",
-        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:'template'}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        operation:{
-          actions: [{name:"delete", label: "删除", icon: "account-del", act: this.accountDel}],
+        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        operation: {
+          actions: [{ name: "delete", label: "删除", icon: "account-del", act: this.accountDel }],
           width: 100
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
 
@@ -55,13 +55,13 @@ export default {
       multipleSelectionAccountAll: [],
       tableConfigAccountAll: {
         selectMode: "multi",
-        columns:[{ name: "name", label: "账户",search: false, width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员",search: false, width:10, type:"router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:'template'}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
       pageAccountAll: [],
@@ -78,15 +78,15 @@ export default {
       multipleSelectionRoleSelected: [],
       tableConfigRoleSelected: {
         selectMode: "multi",
-        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
-          { name: "description", label: "描述", width:20 , sortable:false}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        operation:{
-          actions: [{name:"delete", label: "删除", icon: "account-del", act: this.roleDel}],
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" }, sortable: false },
+        { name: "description", label: "描述", width: 20, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        operation: {
+          actions: [{ name: "delete", label: "删除", icon: "account-del", act: this.roleDel }],
           width: 100
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
 
@@ -94,11 +94,11 @@ export default {
       multipleSelectionRoleAll: [],
       tableConfigRoleAll: {
         selectMode: "multi",
-        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
-          { name: "description", label: "描述", width:20 , sortable:false}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" }, sortable: false },
+        { name: "description", label: "描述", width: 20, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
       pageRoleAll: [],
@@ -114,31 +114,31 @@ export default {
   },
   methods: {
 
-    loadPageAccountAll(config){
+    loadPageAccountAll(config) {
       accountService.queryAccount(config).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.pageAccountAll = res.data.rows
           this.tableConfigAccountAll.total = res.data.total;
-        }else{
+        } else {
           this.$message.error(res.message);
         }
       })
-    }, 
+    },
 
-    loadPageRoleAll(config){
+    loadPageRoleAll(config) {
       roleService.queryRole(config).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.pageRoleAll = res.data.rows
           this.tableConfigRoleAll.total = res.data.total;
-        }else{
+        } else {
           this.$message.error(res.message);
         }
       })
-    }, 
+    },
 
 
     accountGroupBack() {
-      return this.$toPage("accountGroup");
+      this.$router.go(-1)
     },
 
 
@@ -201,8 +201,8 @@ export default {
       this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
       this.totalCountRole = this.totalCountRole - 1;
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      let totalPage = Math.ceil((this.totalCountRole) / this.pageSizeRole)   
-      let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole 
+      let totalPage = Math.ceil((this.totalCountRole) / this.pageSizeRole)
+      let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole
       this.currentPageRole = currentPage < 1 ? 1 : currentPage
     },
     //多选删除
@@ -218,11 +218,11 @@ export default {
         this.totalCountRole = this.totalCountRole - 1;
       }
       //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      let totalPage = Math.ceil((this.totalCountRole) / this.pageSizeRole)   
-      let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole 
+      let totalPage = Math.ceil((this.totalCountRole) / this.pageSizeRole)
+      let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole
       this.currentPageRole = currentPage < 1 ? 1 : currentPage
     },
-    //暂时只有多选框选角色,这里是选角色然后提交给this.tableDataBackToAccount["roleIdList"]
+
     chooseAccountAll() {
 
       this.multipleSelectionAccountAll = []
@@ -266,7 +266,7 @@ export default {
 
     //保存账号信息并跳转Account界面并传数据过去
     saveAccountGroup() {
-      
+
       this.tableDataBackToAccountGroup["name"] = this.form.name;
       this.tableDataBackToAccountGroup["flag"] = this.form.flag;
       this.tableDataBackToAccountGroup["description"] = this.form.description;
@@ -287,8 +287,8 @@ export default {
         })
         return false;
       }
-      if(this.tableDataBackToAccountGroup["accountIdList"].length == 0 
-      && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
+      if (this.tableDataBackToAccountGroup["accountIdList"].length == 0
+        && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
         this.$message({
           message: '角色和账户至少选择一项填写',
           type: 'warning'
@@ -302,7 +302,7 @@ export default {
             message: '新增成功,还要判断是否重复',
             type: 'success',
             onClose: () => {
-              this.$toPage({name: "accountGroup",}, true);
+              this.$toPage({ name: "accountGroup", }, true);
             }
           })
         } else {

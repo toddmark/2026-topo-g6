@@ -13,7 +13,7 @@ export default {
         updatedBy: "",
         updatedTime: ""
       },
-      
+
       activeName1: ['1', '2'],
 
 
@@ -25,13 +25,13 @@ export default {
       tableAccountSelected: [],
       tableConfigAccountSelected: {
         selectMode: "null",
-        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:'template'}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
 
@@ -44,11 +44,11 @@ export default {
       tableRoleSelected: [],
       tableConfigRoleSelected: {
         selectMode: "null",
-        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
-          { name: "description", label: "描述", width:20 , sortable:false}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" }, sortable: false },
+        { name: "description", label: "描述", width: 20, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
 
@@ -68,14 +68,14 @@ export default {
           this.$message({
             message: res.message,
             type: 'success',
-          });        
-        if(res.data == null)
-          return false
+          });
+          if (res.data == null)
+            return false
           this.tableAccountSelected = []
-        for(let i=0;i<res.data.length;i++)
-          this.tableAccountSelected.push(res.data[i])
-        this.totalCountAccount = this.tableAccountSelected.length
-        }else {
+          for (let i = 0; i < res.data.length; i++)
+            this.tableAccountSelected.push(res.data[i])
+          this.totalCountAccount = this.tableAccountSelected.length
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -87,14 +87,14 @@ export default {
           this.$message({
             message: res.message,
             type: 'success',
-          });        
-        if(res.data == null)
-          return false
+          });
+          if (res.data == null)
+            return false
           this.tableRoleSelected = []
-        for(let i=0;i<res.data.length;i++)
-          this.tableRoleSelected.push(res.data[i])
-        this.totalCountRole = this.tableRoleSelected.length
-        }else {
+          for (let i = 0; i < res.data.length; i++)
+            this.tableRoleSelected.push(res.data[i])
+          this.totalCountRole = this.tableRoleSelected.length
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -108,7 +108,7 @@ export default {
             type: 'success',
           });
           this.form = res.data ? res.data : {}
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -118,7 +118,7 @@ export default {
 
 
     accountGroupBack() {
-      return this.$toPage("accountGroup");
+      this.$router.go(-1)
     },
     accountGroupAdd() {
       return this.$toPage("accountGroupAdd");

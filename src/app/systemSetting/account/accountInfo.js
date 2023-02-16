@@ -94,7 +94,7 @@ export default {
 
 
     accountBack() {
-      return this.$toPage("account");
+      this.$router.go(-1)
     },
     accountAdd() {
       return this.$toPage("accountAdd");
