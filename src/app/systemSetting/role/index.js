@@ -145,16 +145,6 @@ export default {
         },
       });
     },
-    roleInfo(id) {
-      //console.log("进入roleInfo")
-      return this.$toPage({
-        name: "roleInfo",
-        params: {
-          id
-          //id: row["id"],
-        },
-      })
-    },
 
 
 

@@ -29,9 +29,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
-        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params:"id" }, sortable: false },
         { name: "mobile", label: "手机号", width: 20, sortable: false },
-        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personnelInfo", params: "id" }, sortable: false },
+        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}}, sortable: false },
         { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
@@ -213,23 +213,6 @@ export default {
         params: {
           id: row["id"],
         },
-      })
-    },
-    accountInfo(row) {
-      return this.$toPage({
-        name: "accountInfo",
-        params: {
-          id: row["id"],
-        },
-      })
-    },
-    personnelInfo(row) {
-      const id = row["personnelId"]
-      return this.$toPage({
-        name: "personDetail",
-        params: {
-          id
-        }
       })
     },
 

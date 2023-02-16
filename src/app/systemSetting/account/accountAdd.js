@@ -158,15 +158,6 @@ export default {
     accountBack() {
       return this.$toPage("account");
     },
-    roleInfo(row) {
-      //console.log("进入roleInfo")
-      return this.$toPage({
-        name: "roleInfo",
-        params: {
-          id: row["id"],
-        },
-      })
-    },
 
 
 

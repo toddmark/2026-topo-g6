@@ -150,14 +150,6 @@ export default {
         },
       });
     },
-    accountGroupInfo(row) {
-      return this.$toPage({
-        name: "accountGroupInfo",
-        params: {
-          id: row["id"],
-        },
-      })
-    },
 
 
 
