@@ -21,6 +21,7 @@ export default {
         description: null,
         id: null,
         name: null,
+        flag: null,
         roleIdList: null
       },
       
@@ -55,9 +56,9 @@ export default {
       multipleSelectionAccountAll: [],
       tableConfigAccountAll: {
         selectMode: "multi",
-        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
+        columns:[{ name: "name", label: "账户",search: false, width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
           { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
+          { name: "userName", label: "人员",search: false, width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
           { name: "status", label: "状态", width:10, type:'template'}, 
           { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:10}],
@@ -107,10 +108,13 @@ export default {
     }
   },
   created() {
-    this.getData();
+    //会查两遍getdata，但是还是需要！！！！！
+    this.getData()
   },
   activated() {
     this.getData()
+    this.$refs.tableAccountAll.reloadData();
+    this.$refs.tableRoleAll.reloadData();
   },
   methods: {
 
@@ -349,9 +353,10 @@ export default {
 
     //保存账号信息并跳转Account界面并传数据过去
     saveAccountGroup() {
-
+      
       this.tableDataBackToAccountGroup["id"] = parseInt(this.$route.params.id)
-      this.tableDataBackToAccountGroup["name"] = this.form.accountGroup;
+      this.tableDataBackToAccountGroup["name"] = this.form.name;
+      this.tableDataBackToAccountGroup["flag"] = this.form.flag;
       this.tableDataBackToAccountGroup["description"] = this.form.description;
 
       this.tableDataBackToAccountGroup["accountIdList"] = []

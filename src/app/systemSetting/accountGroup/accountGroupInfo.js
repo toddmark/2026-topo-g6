@@ -1,127 +1,186 @@
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
 export default {
-  name: 'accountGroupEdit',
+  name: 'accountGroupInfo',
   data() {
     return {
       form: {
-        accountGroup: "",
+        createdBy: "",
+        createdTime: "",
         description: "",
-        flag:"",
+        flag: "",
+        id: null,
+        name: "",
+        updatedBy: "",
+        updatedTime: ""
       },
-        tableAccountSelected : [],
-
-        currentPageSelected: 1,
-        totalCountSelected: 0,
-        pageSizesSelected: [10, 20, 30, 40],
-        pageSizeSelected: 10,
-        multipleSelectionSelected: [],
+      
+      activeName1: ['1', '2'],
 
 
-        tableRoleSelected : [],
-        currentPageSelected2: 1,
-        totalCountSelected2: 0,
-        pageSizesSelected2: [2,4,6,10],
-        pageSizeSelected2: 10,
-        multipleSelectionSelected2: [],
+      //账户selected表      
+      currentPageAccount: 1,
+      totalCountAccount: 0,
+      pageSizesAccount: [10, 20, 30, 40],
+      pageSizeAccount: 10,
+      tableAccountSelected: [],
+      tableConfigAccountSelected: {
+        selectMode: "null",
+        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
+          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
+          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
+          { name: "status", label: "状态", width:10, type:'template'}, 
+          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
 
+      //角色selected表
+      tableRoleSelected: [],
+      currentPageRole: 1,
+      totalCountRole: 0,
+      pageSizesRole: [2, 4, 6, 10],
+      pageSizeRole: 10,
+      tableRoleSelected: [],
+      tableConfigRoleSelected: {
+        selectMode: "null",
+        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
+          { name: "description", label: "描述", width:20 , sortable:false}, 
+          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
 
-        activeName1: ['1','2'],
     }
   },
   created() {
-    this.getData();
+    //会查两遍getdata，但是还是需要！！！！！
+    this.getData()
+  },
+  activated() {
+    this.getData()
   },
   methods: {
-
-    async getData() {
-      const id = this.$route.params.id
-      //把this.$route.params.id给后台、
-      let res3 = await accountGroupService.queryAccountGroupById(id);
-      this.form.accountGroup = res3.data.groupName
-      this.form.flag = res3.data.flag
-      this.form.description = res3.data.description
-
-      for(let i=0;i<res3.data.account.length;i++)
-        this.tableAccountSelected.push(res3.data.account[i])
-      this.totalCountSelected = this.tableAccountSelected.length
-
-      for(let i=0;i<res3.data.role.length;i++)
-        this.tableRoleSelected.push(res3.data.role[i])
-      this.totalCountSelected2 = this.tableRoleSelected.length
+    loadPageAccountSelected() {
+      accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });        
+        if(res.data == null)
+          return false
+          this.tableAccountSelected = []
+        for(let i=0;i<res.data.length;i++)
+          this.tableAccountSelected.push(res.data[i])
+        this.totalCountAccount = this.tableAccountSelected.length
+        }else {
+          this.$message.error(res.message);
+        }
+      })
     },
+
+    loadPageRoleSelected() {
+      accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });        
+        if(res.data == null)
+          return false
+          this.tableRoleSelected = []
+        for(let i=0;i<res.data.length;i++)
+          this.tableRoleSelected.push(res.data[i])
+        this.totalCountRole = this.tableRoleSelected.length
+        }else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+
+    getData() {
+      accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });
+          this.form = res.data ? res.data : {}
+        }else {
+          this.$message.error(res.message);
+        }
+      })
+      this.loadPageAccountSelected()
+      this.loadPageRoleSelected()
+    },
+
+
     accountGroupBack() {
       return this.$toPage("accountGroup");
     },
-    accountGroupAdd() {     
-      return this.$toPage("accountGroupAdd");  
+    accountGroupAdd() {
+      return this.$toPage("accountGroupAdd");
     },
     accountGroupEdit() {
-        return this.$toPage({
-          name: "accountGroupEdit",
-          params: { id: this.$route.params.id,
-          },
-        })
-      },
-      accountInfo(row) {
-        //console.log("进入accountInfo")
-        return this.$toPage({
-          name: "accountInfo",
-          params: { id: row["id"],
-          },
-        })
-      },
-      roleInfo(row) {
-        //console.log("进入roleInfo")
-        return this.$toPage({
-          name: "roleInfo",
-          params: { id: row["id"],
-          },
-        })
-      },
-      personnelInfo(row) {
-        const id = row["userId"]
-        return this.$toPage({
-          name: "personDetail",
-          params: { 
-            id
-          }
-        })
-      },
-    handleSizeChangeSelected(val) {
-      this.pageSizeSelected = val;
-      this.currentPageSelected = 1;
+      return this.$toPage({
+        name: "accountGroupEdit",
+        params: {
+          id: this.$route.params.id,
+        },
+      })
     },
-    handleCurrentChangeSelected(val) {
-      this.currentPageSelected = val;
+    accountInfo(row) {
+      //console.log("进入accountInfo")
+      return this.$toPage({
+        name: "accountInfo",
+        params: {
+          id: row["id"],
+        },
+      })
     },
-    handleSelectionChangeSelected(val) {
-      this.multipleSelectionSelected = val;
+    roleInfo(row) {
+      //console.log("进入roleInfo")
+      return this.$toPage({
+        name: "roleInfo",
+        params: {
+          id: row["id"],
+        },
+      })
     },
-    //改变状态颜色
+    personnelInfo(row) {
+      const id = row["userId"]
+      return this.$toPage({
+        name: "personDetail",
+        params: {
+          id
+        }
+      })
+    },
+
+
+
+    handleSizeChangeAccountSelected(val) {
+      this.pageSizeAccount = val;
+      this.currentPageAccount = 1;
+    },
+    handleCurrentChangeAccountSelected(val) {
+      this.currentPageAccount = val;
+    },
+
+    handleSizeChangeRoleSelected(val) {
+      this.pageSizeRole = val;
+      this.currentPageRole = 1;
+    },
+    handleCurrentChangeRoleSelected(val) {
+      this.currentPageRole = val;
+    },
+
     changeStatusColor(status) {
-    if (status == "正常") return "green-column";
-    else return "red-column";
+      if (status == "0") return "green-column";
+      else return "red-column";
     },
-
-
-    // 每页显示的条数
-    handleSizeChangeSelected2(val) {
-      // 改变每页显示的条数
-      this.pageSizeSelected2 = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
-      this.currentPageSelected2 = 1;
-    },
-    // 显示第几页
-    handleCurrentChangeSelected2(val) {
-      // 改变默认的页数
-      this.currentPageSelected2 = val;
-    },
-    handleSelectionChangeSelected2(val) {
-      this.multipleSelectionSelected2 = val;
-    },
-
-
-
 
   },
 };

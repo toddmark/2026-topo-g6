@@ -42,18 +42,8 @@ export default {
         userId: null,
         wechat: null
       },
-      currentPageSelected: 1,
-      totalCountSelected: 0,
-      pageSizesSelected: [2, 4, 8, 30],
-      pageSizeSelected: 8,
 
-      multipleSelectionAll: [],
-
-
-      //对话框显示全部role是否显示
-      dialogTableVisible: false,
       dialogQRCodeVisible: false,
-      dialogPersonVisible: false,
       weiXin: false,
       dingDing: false,
       activeName1: ['1', '2'],
@@ -69,7 +59,10 @@ export default {
       },
 
 
-
+      currentPageSelected: 1,
+      totalCountSelected: 0,
+      pageSizesSelected: [2, 4, 8, 30],
+      pageSizeSelected: 8,
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
@@ -85,6 +78,7 @@ export default {
         stripe: false
       },
 
+      dialogRoleVisible: false,
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
@@ -97,7 +91,8 @@ export default {
       },
       pageAll: [],
 
-
+      //会出一个接口显示不包含已选择的人员的表
+      dialogPersonVisible: false,
       selectionPerson: null,
       tableConfigPerson: {
         selectMode: "single",
@@ -116,6 +111,8 @@ export default {
   created() {
   },
   activated() {
+    this.$refs.tableAll.reloadData();
+    this.$refs.tablePerson.reloadData();
   },
   methods: {
     loadPagePerson(config) {
@@ -187,9 +184,6 @@ export default {
       // 改变默认的页数
       this.currentPageSelected = val;
     },
-    // handleSelectionChangeSelected(val) {
-    //   this.multipleSelectionSelected = val;
-    // },
 
     //删除全部和删除单个分开
     roleDel(row) {
@@ -306,7 +300,7 @@ export default {
           this.tableRoleSelected.push(this.multipleSelectionAll[i])
       //给pagination用的
       this.totalCountSelected = this.tableRoleSelected.length;
-      this.dialogTableVisible = false
+      this.dialogRoleVisible = false
       //this.$refs.tableSelected.clearSelection()
     },
   },

@@ -21,44 +21,39 @@ export default {
         wechat: ""
       },
 
-      
+
       //这个是当前accountName选择了什么role角色
-      tableRoleSelected : [],
-
-      currentPageSelected: 1,     
-      totalCountSelected: 0,
-      pageSizesSelected: [2, 4, 8, 30],
-      pageSizeSelected: 8,
-
-      multipleSelectionAll: [],
+      tableRoleSelected: [],
 
 
 
       weiXin: false,
       dingDing: false,
-      activeName1: ['1','2'],
+      activeName1: ['1', '2'],
 
 
-
-      multipleSelectionSelected: [],
+      currentPageSelected: 1,
+      totalCountSelected: 0,
+      pageSizesSelected: [2, 4, 8, 30],
+      pageSizeSelected: 8,
       tableConfigSelected: {
         selectMode: "null",
-        columns:[{ name: "label", label: "角色", width:20, type:"router", router: {name: "roleInfo", params: "id"} , sortable:false},
-          { name: "description", label: "描述", width:20 , sortable:false}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" }, sortable: false },
+        { name: "description", label: "描述", width: 20, sortable: false },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
-      },      
+      },
 
     }
   },
   created() {
-    this.getData()   
+    //会查两遍getdata，但是还是需要！！！！！
+    this.getData()
   },
   activated() {
     this.getData()
-    //this.$refs.table.reloadData();
   },
   methods: {
     getData() {
@@ -70,7 +65,7 @@ export default {
           });
           this.form = res.data ? res.data : {}
           //this.loadPageSelected()
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -83,15 +78,15 @@ export default {
           this.$message({
             message: res.message,
             type: 'success',
-          });        
-        if(res.data == null)
-          return false
+          });
+          if (res.data == null)
+            return false
           this.tableRoleSelected = []
-        for(let i=0;i<res.data.length;i++)
-          this.tableRoleSelected.push(res.data[i])
-        this.totalCountSelected = this.tableRoleSelected.length
+          for (let i = 0; i < res.data.length; i++)
+            this.tableRoleSelected.push(res.data[i])
+          this.totalCountSelected = this.tableRoleSelected.length
 
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -107,7 +102,8 @@ export default {
     accountEdit() {
       return this.$toPage({
         name: "accountEdit",
-        params: { id: this.$route.params.id,
+        params: {
+          id: this.$route.params.id,
         },
       })
     },
@@ -115,7 +111,8 @@ export default {
       //console.log("进入roleInfo")
       return this.$toPage({
         name: "roleInfo",
-        params: { id: row["id"],
+        params: {
+          id: row["id"],
         },
       })
     },
@@ -123,6 +120,7 @@ export default {
 
 
 
+    
     // 每页显示的条数
     handleSizeChangeSelected(val) {
       // 改变每页显示的条数

@@ -23,7 +23,11 @@
         <hite-collapse v-model="activeName1">
           <hite-collapse-item title="基本信息" name="1">
             <main class="content">
-              <hite-form ref="form" :model="form" label-width="100px">
+              <hite-form 
+              ref="form" 
+              :model="form" 
+              label-width="100px"
+              >
                 <!-- 每行24分栏 -->
                 <el-row>
                   <el-col :span="12">
@@ -41,6 +45,7 @@
                         v-model="form.flag"
                         :enum="'system_flag'"
                         :disabled="true"
+                        placeholder=""
                       ></hite-select>
                     </hite-form-item>
                   </el-col>
@@ -56,8 +61,6 @@
                         type="text"
                         readonly="readonly"
                       />
-                      <!-- oninput="value=value.replace(/[^\d]/g,'')"
-                    clearable  -->
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -66,6 +69,7 @@
                         v-model="form.status"
                         :enum="'account_status'"
                         :disabled="true"
+                        placeholder=""
                       ></hite-select>
                     </hite-form-item>
                   </el-col>
@@ -85,7 +89,11 @@
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item> -->
                     <hite-form-item label="人员" prop="userName">
-                      <hite-input v-model="form.userName" readonly="readonly">
+                      <hite-input 
+                      v-model="form.userName" 
+                      readonly="readonly"
+                      placeholder=""
+                      >
                         <svg-icon
                           icon-class="select"
                           slot="append"
@@ -132,8 +140,7 @@
                     <hite-form-item label="描述" prop="description">
                       <hite-input
                         autosize
-                        placeholder="请输入
-                    "
+                        placeholder=""
                         v-model="form.description"
                         type="textarea"
                         maxlength="255"
@@ -151,11 +158,11 @@
               <hite-static-table
                 ref="tableSelected"
                 :value="
-                    tableRoleSelected.slice(
-                      (currentPageSelected - 1) * pageSizeSelected,
-                      currentPageSelected * pageSizeSelected
-                    )
-                  "
+                  tableRoleSelected.slice(
+                    (currentPageSelected - 1) * pageSizeSelected,
+                    currentPageSelected * pageSizeSelected
+                  )
+                "
                 :config="tableConfigSelected"
               >
               </hite-static-table>

@@ -21,6 +21,7 @@ export default {
 
       //这里是存放新增的数据并传回Role界面的
       tableDataBackToRole: {
+        flag: null,
         accountIdList: null,
         description: null,
         id: null,
@@ -41,8 +42,6 @@ export default {
       dialogTableVisible: false,
       activeName1: ['1', '2', '3'],
       rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
-
-
 
 
 
@@ -81,11 +80,12 @@ export default {
     }
   },
   created() {
-    this.getData();
+    //会查两遍getdata，但是还是需要！！！！！
+    this.getData()
   },
   activated() {
     this.getData()
-    //this.$refs.table.reloadData();
+    this.$refs.tableAll.reloadData();
   },
   methods: {
 
@@ -219,6 +219,7 @@ export default {
       this.tableDataBackToRole["name"] = this.form.name;
       this.tableDataBackToRole["label"] = this.form.label;
       this.tableDataBackToRole["description"] = this.form.description;
+      this.tableDataBackToRole["flag"] = this.form.flag;
       this.tableDataBackToRole["accountIdList"] = []
       for (let i = 0; i < this.tableAccountSelected.length; i++) {
         this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)

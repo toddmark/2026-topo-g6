@@ -33,7 +33,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="账户组" prop="name">
-                      <hite-input v-model="form.name" placeholder="" />
+                      <hite-input v-model="form.name" placeholder="请输入" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -42,6 +42,7 @@
                         v-model="form.flag"
                         :enum="'system_flag'"
                         :disabled="true"
+                        placeholder="自定义"
                       ></hite-select>
                     </hite-form-item>
                   </el-col>
@@ -82,11 +83,11 @@
               <hite-static-table
                 ref="tableAccountSelected"
                 :value="
-                tableAccountSelected.slice(
-                  (currentPageAccount - 1) * pageSizeAccount,
-                  currentPageAccount * pageSizeAccount
-                )
-              "
+                  tableAccountSelected.slice(
+                    (currentPageAccount - 1) * pageSizeAccount,
+                    currentPageAccount * pageSizeAccount
+                  )
+                "
                 :config="tableConfigAccountSelected"
               >
                 <template slot-scope="scope" slot="row">
@@ -159,11 +160,11 @@
               <hite-static-table
                 ref="tableRoleSelected"
                 :value="
-                tableRoleSelected.slice(
-                  (currentPageRole - 1) * pageSizeRole,
-                  currentPageRole * pageSizeRole
-                )
-              "
+                  tableRoleSelected.slice(
+                    (currentPageRole - 1) * pageSizeRole,
+                    currentPageRole * pageSizeRole
+                  )
+                "
                 :config="tableConfigRoleSelected"
               >
               </hite-static-table>
@@ -243,7 +244,10 @@
           <span class="fonts-add"> 提交 </span>
         </hite-button>
 
-        <hite-button class="button-before" @click="dialogAccountVisible = false">
+        <hite-button
+          class="button-before"
+          @click="dialogAccountVisible = false"
+        >
           <span class="fonts-add"> 取消 </span>
         </hite-button>
       </div>
@@ -285,4 +289,50 @@
 
 <style lang="scss">
 @import "@/app/systemSetting/account/account.scss";
+//分页部分
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+}
+
+//按钮部分
+.button-before {
+  z-index: 999;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  background: #147bf4;
+  border-radius: 4px 4px 4px 4px;
+  opacity: 1;
+  border: 1px solid #1890ff;
+}
+
+.button-before:focus {
+  z-index: 999;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  background: #18afff;
+  border-radius: 4px 4px 4px 4px;
+  opacity: 1;
+}
+
+.button-before:hover {
+  z-index: 999;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  background: #18afff;
+  border-radius: 4px 4px 4px 4px;
+  opacity: 1;
+}
+//按钮字体部分
+.fonts-add {
+  width: 24px;
+  height: 18px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 18px;
+}
 </style>

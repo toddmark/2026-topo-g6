@@ -12,13 +12,13 @@ export default {
         ding: "",
         email: "",
         flag: "",
-        id: -1,
+        id: null,
         mobile: "",
         name: "",
         status: "",
         updatedBy: "",
         updatedTime: "",
-        userId: -1,
+        userId: null,
         userName: "",
         wechat: ""
       },
@@ -31,27 +31,20 @@ export default {
 
       tableDataBackToAccount:
       {
-        description: "",
-        ding: "",
-        email: "",
-        id: -1,
-        mobile: "",
-        name: "",
-        roleIdList: [],
-        status: "",
-        userId: -1,
-        wechat: ""
+        description: null,
+        ding: null,
+        email: null,
+        flag: null,
+        id: null,
+        mobile: null,
+        name: null,
+        roleIdList: null,
+        status: null,
+        userId: null,
+        wechat: null
       },
-      currentPageSelected: 1,
-      totalCountSelected: 0,
-      pageSizesSelected: [2, 4, 8, 30],
-      pageSizeSelected: 8,
 
-
-      //对话框显示全部role是否显示
-      dialogTableVisible: false,
       dialogQRCodeVisible: false,
-      dialogPersonVisible: false,
       weiXin: false,
       dingDing: false,
       activeName1: ['1', '2'],
@@ -67,7 +60,10 @@ export default {
       },
 
 
-
+      currentPageSelected: 1,
+      totalCountSelected: 0,
+      pageSizesSelected: [2, 4, 8, 30],
+      pageSizeSelected: 8,
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
@@ -83,6 +79,7 @@ export default {
         stripe: false
       },
 
+      dialogRoleVisible: false,
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
@@ -95,16 +92,20 @@ export default {
       },
       pageAll: [],
 
-
+      //会出一个接口显示不包含已选择的人员的表
+      dialogPersonVisible: false,
       selectionPerson: null,
       tableConfigPerson: {
         selectMode: "single",
         columns: [
-          { name: "name", label: "姓名", width: 120 },
-          //。。。。
-        ],
-        //sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
+          { name: "name", label: "姓名", width: 120, type: "router", router: { name: "personDetail", params: "id" } },
+          { name: "gender", label: "性别", type: "enum", enum: "system_sex", width: 100 },
+          { name: "departmentId", label: "部门", type: 'orgnav', width: 100 },
+          { name: "accountName", label: "账户", search: false, width: 120, type: "router", router: { name: "accountInfo", params: "accountId" } },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
+          sort: { column: 'updatedTime', order: 'desc' },
+          stripe: false
       },
       pagePerson: [],
 
@@ -112,38 +113,39 @@ export default {
     }
   },
   created() {
+    //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
   activated() {
     this.getData()
-    //this.$refs.table.reloadData();
+    this.$refs.tableAll.reloadData();
+    this.$refs.tablePerson.reloadData();
   },
   methods: {
     loadPagePerson(config) {
-      //personService....,等person
-      // reportTemplateService.queryReportTemplateList(config).then(res => {
-      //   if(res.status == 200) {
-      //     this.page = res.data.rows
-      //     this.tableConfig.total = res.data.total
-      //   } else {
-      //     this.$message.error(res.message);
-      //   }
-      // })
+      //不用queryPersonList这个接口了
+      personService.queryPersonList(config).then(res => {
+        if(res.status == 200) {
+          this.pagePerson = res.data.rows
+          this.tableConfigPerson.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
     },
 
     choosePerson() {
-      //传userid，显示username
-      //this.selectionPerson = this.$refs.table.getSelection()
-      // if (this.selectedTemplate == null) {
-      //   this.$message({
-      //     message: '请选择模板',
-      //     type: 'warning'
-      //   });
-      //   return
-      // }
-      // this.form.reportTemplateId = this.selectedTemplate.id
-      // this.reportTemplateName = this.selectedTemplate.name
-      // this.dialogReportTemplateVisible = false
+      this.selectionPerson = null
+      this.selectionPerson = this.$refs.tablePerson.getSelection()
+      if (this.selectionPerson == null) {
+        this.form.userName = ''
+        this.form.userId = ''
+        this.dialogPersonVisible = false
+      }else {
+        this.form.userName = this.selectionPerson.name
+        this.form.userId = this.selectionPerson.id
+        this.dialogPersonVisible = false
+      }
     },
 
     loadPageAll(config) {
@@ -216,7 +218,6 @@ export default {
 
     // 每页显示的条数
     handleSizeChangeSelected(val) {
-      console.log("进入handleSizeChangeSelected")
       // 改变每页显示的条数
       this.pageSizeSelected = val;
       // 注意：在改变每页显示的条数时，要将页码显示到第一页
@@ -227,9 +228,6 @@ export default {
       // 改变默认的页数
       this.currentPageSelected = val;
     },
-    // handleSelectionChangeSelected(val) {
-    //   this.multipleSelectionSelected = val;
-    // },
 
     //删除全部和删除单个分开
     roleDel(row) {
@@ -274,6 +272,7 @@ export default {
       this.tableDataBackToAccount["email"] = this.form.email;
       this.tableDataBackToAccount["description"] = this.form.description;
       this.tableDataBackToAccount["status"] = this.form.status;
+      this.tableDataBackToAccount["flag"] = this.form.flag;
 
       this.tableDataBackToAccount["roleIdList"] = []
       for (let i = 0; i < this.tableRoleSelected.length; i++) {
@@ -346,7 +345,7 @@ export default {
           this.tableRoleSelected.push(this.multipleSelectionAll[i])
       //给pagination用的
       this.totalCountSelected = this.tableRoleSelected.length;
-      this.dialogTableVisible = false
+      this.dialogRoleVisible = false
       //this.$refs.tableSelected.clearSelection()
     },
   },

@@ -54,7 +54,9 @@
                   <el-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
-                        placeholder="请输入"
+                      autosize
+                        placeholder="请输入
+                    "
                         v-model="form.description"
                         type="textarea"
                         maxlength="255"

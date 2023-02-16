@@ -33,7 +33,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="账户" prop="name">
-                      <hite-input v-model="form.name" placeholder="" />
+                      <hite-input v-model="form.name" placeholder="请输入" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -42,6 +42,7 @@
                         v-model="form.flag"
                         :enum="'system_flag'"
                         :disabled="true"
+                        placeholder="自定义"
                       ></hite-select>
                     </hite-form-item>
                   </el-col>
@@ -51,7 +52,7 @@
                     <hite-form-item label="手机号" prop="mobile">
                       <hite-input
                         v-model="form.mobile"
-                        placeholder=""
+                        placeholder="请输入"
                         maxlength="11"
                         name="mobile"
                         type="text"
@@ -64,6 +65,7 @@
                         v-model="form.status"
                         :enum="'account_status'"
                         :disabled="true"
+                        placeholder="正常"
                       ></hite-select>
                     </hite-form-item>
                   </el-col>
@@ -83,13 +85,17 @@
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item> -->
                     <hite-form-item label="人员" prop="userName">
-                      <hite-input v-model="form.userName" readonly="readonly">
+                      <hite-input
+                        v-model="form.userName"
+                        readonly="readonly"
+                        placeholder="请输入"
+                      >
                         <svg-icon
                           icon-class="select"
                           slot="append"
                           style="width: 16px; height: 16px"
                           class-name="icon-search"
-                          @click="dialogPersonVisible=true"
+                          @click="dialogPersonVisible = true"
                           clearable
                         />
                       </hite-input>
@@ -115,7 +121,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
-                      <hite-input v-model="form.email" placeholder="" />
+                      <hite-input v-model="form.email" placeholder="请输入" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -170,11 +176,11 @@
               <hite-static-table
                 ref="tableSelected"
                 :value="
-                    tableRoleSelected.slice(
-                      (currentPageSelected - 1) * pageSizeSelected,
-                      currentPageSelected * pageSizeSelected
-                    )
-                  "
+                  tableRoleSelected.slice(
+                    (currentPageSelected - 1) * pageSizeSelected,
+                    currentPageSelected * pageSizeSelected
+                  )
+                "
                 :config="tableConfigSelected"
               >
               </hite-static-table>
@@ -216,7 +222,6 @@
         @load="loadPageAll"
       >
       </hite-main-table>
-
       <div class="handle-box">
         <hite-button class="button-before" @click="chooseRoleAll()">
           <span class="fonts-add"> 提交 </span>
@@ -238,25 +243,22 @@
       @close="dialogPersonVisible = false"
       append-to-body
     >
-        <hite-main-table
-          ref="tablePerson"
-          v-model="tableConfigPerson"
-          :page="pagePerson"
-          @load="loadPagePerson"
-        >
-        </hite-main-table>
+      <hite-main-table
+        ref="tablePerson"
+        v-model="tableConfigPerson"
+        :page="pagePerson"
+        @load="loadPagePerson"
+      >
+      </hite-main-table>
 
-        <div class="handle-box">
-          <hite-button class="button-before" @click="choosePerson()">
-            <span class="fonts-add"> 提交 </span>
-          </hite-button>
-          <hite-button
-            class="button-before"
-            @click="dialogPersonVisible = false"
-          >
-            <span class="fonts-add"> 取消 </span>
-          </hite-button>
-        </div>
+      <div class="handle-box">
+        <hite-button class="button-before" @click="choosePerson()">
+          <span class="fonts-add"> 提交 </span>
+        </hite-button>
+        <hite-button class="button-before" @click="dialogPersonVisible = false">
+          <span class="fonts-add"> 取消 </span>
+        </hite-button>
+      </div>
     </hite-dialog>
 
     <hite-dialog

@@ -1,10 +1,10 @@
-import roleService from "@/api/systemSetting/role/roleService"; 
+import roleService from "@/api/systemSetting/role/roleService";
 export default {
   name: 'roleInfo',
   // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
 
 
-//这里是不能修改account的
+  //这里是不能修改account的
   data() {
     return {
       form: {
@@ -19,31 +19,29 @@ export default {
         updatedTime: ""
       },
 
-        //这个是当前账户选择了什么role角色
-        tableAccountSelected : [],
+      //这个是当前账户选择了什么role角色
+      tableAccountSelected: [],
 
 
-        currentPageSelected: 1,
-        totalCountSelected: 0,
-        pageSizesSelected: [10, 20, 30, 40],
-        pageSizeSelected: 10,
-  
-        activeName1: ['1','2','3'],
-        rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
-        
+      currentPageSelected: 1,
+      totalCountSelected: 0,
+      pageSizesSelected: [10, 20, 30, 40],
+      pageSizeSelected: 10,
 
-        
+      activeName1: ['1', '2', '3'],
+      rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
 
-        multipleSelectionSelected: [],
+
+
       tableConfigSelected: {
         selectMode: "null",
-        columns:[{ name: "name", label: "账户", width:20, type:"router", router: {name: "accountInfo", params: "id"} , sortable:false},
-          { name: "mobile", label: "手机号", width:20 , sortable:false}, 
-          { name: "userName", label: "人员", width:10, type:"router", router: {name: "personnelInfo", params: "id"} , sortable:false}, 
-          { name: "status", label: "状态", width:10, type:'template'}, 
-          { name: "flag", label: "标记", width:5, type:"enum", options:[{value:0, label: "系统"},{value:1, label: "自定义"}]}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:10}],
-        sort: { column: 'updatedTime',order: 'desc'},
+        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "mobile", label: "手机号", width: 20, sortable: false },
+        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personnelInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
 
@@ -52,11 +50,11 @@ export default {
     }
   },
   created() {
-    this.getData();
+    //会查两遍getdata，但是还是需要！！！！！
+    this.getData()
   },
   activated() {
     this.getData()
-    //this.$refs.tableSelected.reloadData();
   },
   methods: {
 
@@ -70,7 +68,7 @@ export default {
           });
           this.form = res.data ? res.data : {}
           //this.loadPageSelected()
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -83,15 +81,15 @@ export default {
           this.$message({
             message: res.message,
             type: 'success',
-          });        
-        if(res.data == null)
-          return false
-        this.tableAccountSelected = []
-        for(let i=0;i<res.data.length;i++)
-          this.tableAccountSelected.push(res.data[i])
-        this.totalCountSelected = this.tableAccountSelected.length
+          });
+          if (res.data == null)
+            return false
+          this.tableAccountSelected = []
+          for (let i = 0; i < res.data.length; i++)
+            this.tableAccountSelected.push(res.data[i])
+          this.totalCountSelected = this.tableAccountSelected.length
 
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -106,7 +104,8 @@ export default {
     roleEdit() {
       return this.$toPage({
         name: "roleEdit",
-        params: { id: this.$route.params.id,
+        params: {
+          id: this.$route.params.id,
         },
       })
     },
@@ -114,7 +113,8 @@ export default {
       //console.log("进入accountInfo")
       return this.$toPage({
         name: "accountInfo",
-        params: { id: row["id"],
+        params: {
+          id: row["id"],
         },
       })
     },
@@ -122,7 +122,7 @@ export default {
       const id = row["userId"]
       return this.$toPage({
         name: "personDetail",
-        params: { 
+        params: {
           id
         }
       })
@@ -142,8 +142,8 @@ export default {
     },
     //改变状态颜色
     changeStatusColor(status) {
-    if (status == "0") return "green-column";
-    else return "red-column";
+      if (status == "0") return "green-column";
+      else return "red-column";
     },
   },
 };

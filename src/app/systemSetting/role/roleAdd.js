@@ -2,10 +2,6 @@ import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 export default {
   name: 'roleAdd',
-  // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
-
-
-  //这里是不能修改account的
   data() {
     return {
       form: {
@@ -30,7 +26,7 @@ export default {
         description: null,
         label: null,
         name: null
-        //permission:[]
+        //permission:null
       },
 
 
@@ -85,6 +81,7 @@ export default {
   created() {
   },
   activated() {
+    this.$refs.tableAll.reloadData();
   },
   methods: {
 
@@ -231,7 +228,6 @@ export default {
       //给pagination用的
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
-      //this.$refs.multipleTableAll.clearSelection()
     }
   },
 };

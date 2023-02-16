@@ -34,7 +34,7 @@
                     <hite-form-item label="角色标识" prop="name">
                       <hite-input
                         v-model="form.name"
-                        placeholder=""
+                        placeholder="请输入"
                         :disabled="true"
                       />
                     </hite-form-item>
@@ -52,7 +52,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="角色名称" prop="label">
-                      <hite-input v-model="form.label" placeholder="" />
+                      <hite-input v-model="form.label" placeholder="请输入" />
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -92,11 +92,11 @@
               <hite-static-table
                 ref="tableSelected"
                 :value="
-                tableAccountSelected.slice(
-                  (currentPageSelected - 1) * pageSizeSelected,
-                  currentPageSelected * pageSizeSelected
-                )
-              "
+                  tableAccountSelected.slice(
+                    (currentPageSelected - 1) * pageSizeSelected,
+                    currentPageSelected * pageSizeSelected
+                  )
+                "
                 :config="tableConfigSelected"
               >
                 <template slot-scope="scope" slot="row">
@@ -153,7 +153,6 @@
               </div>
             </main>
           </hite-collapse-item>
-
           <hite-collapse-item title="权限信息" name="3"> </hite-collapse-item>
         </hite-collapse>
       </div>
