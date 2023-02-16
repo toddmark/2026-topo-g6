@@ -62,7 +62,7 @@ export default {
       this.loadPage();
     },
     addFilter() {
-      this.search.filters.push({ column: "", comparison: "", params: "" });
+      this.search.filters.push({ column: "", comparison: "", params: "", condition: "and" });
     },
     onSortChange(sort) {
       this.sort = sort;
@@ -95,22 +95,21 @@ export default {
       let config = {
         pageNum: this.config.pageNum || 1,
         pageSize: this.config.pageSize || 10,
-        filters: [],
-        condition: "and",
+        filter: {filters: []},
         order: "",
       }
       if(this.search.columns != null && this.search.columns.length > 0){
         if(this.search.mode == "keywords"){
           if(!this.isNullOrBlank(this.search.keywords)){
             for(let col of this.search.columns){
-              config.filters.push({column: col.value, comparison: "like", params: this.search.keywords});
+              config.filter.filters.push({column: col.value, comparison: "like", params: this.search.keywords, condition: "or"});
             }
-            config.condition = "or";
+            // config.condition = "or";
           }
         }else{
           for(let ft of this.search.filters){
             if(!this.isNullOrBlank(ft.column) && !this.isNullOrBlank(ft.comparison)){
-              config.filters.push(JSON.parse(JSON.stringify(ft)));
+              config.filter.filters.push(JSON.parse(JSON.stringify(ft)));
             }
           }
         }
