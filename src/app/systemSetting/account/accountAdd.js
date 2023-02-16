@@ -113,6 +113,11 @@ export default {
   },
   created() {
   },
+  deactivated() {
+    this.dialogQRCodeVisible = false
+    this.dialogRoleVisible = false
+    this.dialogPersonVisible = false
+  },
   activated() {
     //this.$refs.tableAll.reloadData();
     //this.$refs.tablePerson.reloadData();

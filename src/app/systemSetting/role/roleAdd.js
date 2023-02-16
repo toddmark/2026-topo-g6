@@ -83,6 +83,9 @@ export default {
   activated() {
     //this.$refs.tableAll.reloadData();
   },
+  deactivated() {
+    this.dialogTableVisible = false
+  },
   methods: {
 
     loadPageAll(config) {

@@ -108,6 +108,10 @@ export default {
   },
   created() {
   },
+  deactivated() {
+    this.dialogRoleVisible = false
+    this.dialogAccountVisible = false
+  },
   activated() {
     //this.$refs.tableAccountAll.reloadData();
     //this.$refs.tableRoleAll.reloadData();

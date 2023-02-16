@@ -83,6 +83,9 @@ export default {
     //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
+  deactivated() {
+    this.dialogTableVisible = false
+  },
   activated() {
     this.getData()
     //this.$refs.tableAll.reloadData();

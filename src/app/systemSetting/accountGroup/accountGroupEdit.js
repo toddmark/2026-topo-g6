@@ -111,6 +111,10 @@ export default {
     //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
+  deactivated() {
+    this.dialogRoleVisible = false
+    this.dialogAccountVisible = false
+  },
   activated() {
     this.getData()
     //this.$refs.tableAccountAll.reloadData();

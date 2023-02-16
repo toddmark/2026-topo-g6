@@ -132,13 +132,14 @@
 @import "@/app/systemSetting/account/account.scss";
 
 .passwordAlert {
-  width: 528px;
-  height: 48px;
+  position: relative;
+  //width: 528px;
+  height: 44px;
   background: rgba(20, 123, 244, 0.3);
   border-radius: 2px 2px 2px 2px;
   opacity: 1;
 
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   color: #39adff;
   line-height: 48px;

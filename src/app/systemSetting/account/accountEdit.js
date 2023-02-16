@@ -116,6 +116,11 @@ export default {
     //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
+  deactivated() {
+    this.dialogQRCodeVisible = false
+    this.dialogRoleVisible = false
+    this.dialogPersonVisible = false
+  },
   activated() {
     this.getData()
     //this.$refs.tableAll.reloadData();
