@@ -107,7 +107,7 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: res.message,
+            message: "获取此角色详细信息成功",
             type: 'success',
           });
           this.form = res.data ? res.data : {}
@@ -123,7 +123,7 @@ export default {
       roleService.getAccountsByRoleId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: res.message,
+            message: "获取此角色有哪些账户成功",
             type: 'success',
           });
           if (res.data == null)

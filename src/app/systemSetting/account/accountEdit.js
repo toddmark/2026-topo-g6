@@ -170,7 +170,7 @@ export default {
       accountService.queryAccountById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: res.message,
+            message: "编辑账户获取信息成功",
             type: 'success',
           });
           this.form = res.data ? res.data : {}
@@ -186,7 +186,7 @@ export default {
       accountService.getRolesByAccountId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: res.message,
+            message: "获取此账户有哪些role成功",
             type: 'success',
           });
           if (res.data == null)

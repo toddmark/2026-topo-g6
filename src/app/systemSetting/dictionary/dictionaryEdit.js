@@ -82,7 +82,7 @@ export default {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: res.message,
+            message: "获取此常数字典详细信息成功",
             type: 'success',
           });
           this.form = res.data ? res.data : {}
