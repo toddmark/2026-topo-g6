@@ -23,16 +23,24 @@
                       </hite-form-item>
                     </el-row>
                   </el-col>
-                  <el-col :span="12" class="avater-col">
+                  <el-col :span="12">
                     <el-row>
                       <hite-form-item label="头像">
                         <div class="avater">
                           <div class="avater-img">
-                            <!-- <img :src="form.avatar"  style=" height: 90%; width: 90%;"> -->
-                            <svg-icon icon-class="user" style=" height: 90%; width: 90%;"></svg-icon>
+                            <!-- <svg-icon icon-class="user" style=" height: 90%; width: 90%;"></svg-icon> -->
+                            <img src="@/icons/img/avatar.png" alt="默认头像" style="height: 100%; width: 100%;" />
+                            <!-- <div class="img-cover">
+                              <span>上传头像</span>
+                            </div> -->
                           </div>
                           <div class="avater-sex">
-                            <i :class="form.gender === '1'? 'el-icon-male': 'el-icon-female'"></i>
+                            <div class="sex-div" :style="{background: form.gender == '2'? '#EC5959': ''}">
+                              <svg-icon icon-class="female"></svg-icon>
+                            </div>
+                            <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': ''}">
+                              <svg-icon icon-class="male"></svg-icon>
+                            </div>
                           </div>
                         </div>
                       </hite-form-item>
@@ -100,16 +108,41 @@
           display: flex;
           justify-content: center;
           align-items: center;
+          position: relative;
+          // cursor: pointer;
+          .img-cover {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: #151515;
+            opacity: 0.6;
+          }
+          &:hover {
+            .img-cover {
+              display: flex;
+              font-size: 16px;
+            }
+          }
         }
         .avater-sex {
           margin-left: 10px;
-          width: 16px;
-          height: 16px;
-          font-size: 14px;
-          line-height: 16px;
-          // background-color: rgb(236, 232, 232);
-          border: 1px solid rgb(201, 178, 178);
+          border: 1px solid #495778;
           align-self: flex-end;
+          border-radius: 2px 2px 2px 2px;
+          padding: 2px;
+          line-height: 20px;
+          // cursor: pointer;
+          display: flex;
+          .sex-div {
+            width: 20px; 
+            height: 20px; 
+            vertical-align: middle;
+            text-align: center;
+            border-radius: 2px 2px 2px 2px;
+          }
         }
       }
     }

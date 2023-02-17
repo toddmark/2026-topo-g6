@@ -31,6 +31,14 @@
             <template #headers>     
               <hite-button type="primary" @click="batchDelReportItems">删除</hite-button>
             </template>
+            <template v-slot:row="data">
+              <hite-enum 
+                v-if="data.column.name =='status'"
+                :class="getExecStatusColor(data.row.status)"
+                :value="data.row.status"
+                enum="report_exec_status"
+              ></hite-enum>
+            </template>
           </hite-main-table>
         </div>
       </div>

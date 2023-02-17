@@ -30,42 +30,6 @@ html {
   background: #2C3140;
 }
 
-.header_menu {
-  flex: 1;
-  padding-right: 120px;
-  position: relative;
-  // minwidth是设置段落的最小宽度,使用该属性是设置一个最小的限制,设置的元素可以比指定的元素宽
-  .header_menu_items {
-    height: 70px;
-    display: flex;
-    // margin-left: 15px;
-    // justify-content: space-between;
-    // div是for循环位置
-    div {
-      height: 100%;
-      padding-left: 20px;
-      padding-right: 20px;
-      min-width: 50px;
-      //cwt22.12.5修改的地方      
-      &:hover{
-        background: linear-gradient(180deg, #006EF0 0%, #0459BD 100%);
-        color:#FFFFFF; 
-        cursor:pointer;
-      }
-      // span是字体位置
-      span {
-        height: 70px;
-        overflow-wrap: break-word;
-        color: rgba(255, 255, 255, 1);
-        font-size: 16px;
-        text-align: left;
-        white-space: nowrap;
-        line-height: 70px;
-      }
-    }
-  }
-}
-
 .header_logo {
   width: 240px;
   height: 70px;
@@ -407,7 +371,7 @@ aside {
 
  //决定字体颜色
 .blue-column {
-  color: #18AFFF !important;
+  color: #67C8FF !important;
 }
 
 .white-column {
@@ -428,6 +392,10 @@ aside {
 
 .red-column {
   color: #E46043 !important;
+}
+
+.yellow-column {
+  color: #FFF84F !important;
 }
 
 //分页部分

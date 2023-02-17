@@ -11,6 +11,10 @@ export default {
 
   data() {
     const validateIdCard = (rule, value, callback) => {
+      if(value === null) {
+        callback();
+        return
+      }
       const reg = /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}$)/
       if (value === '' || (value.length !== 15 && value.length !== 18)) {
         callback(new Error('身份证号为15位或18位'));
@@ -28,7 +32,7 @@ export default {
         avatar: '',
         gender: '1',
         departmentId: null,
-        idCard: '',
+        idCard: null,
         address: '',
         residence: '',
       },
