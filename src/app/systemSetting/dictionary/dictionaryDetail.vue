@@ -75,11 +75,13 @@
             </hite-collapse-item>
             <hite-collapse-item title="选项信息" name="2">
               <main class="content">
-
-
-
-                <hite-static-table ref="table" :readonly="true" :value="form.options" :config="tableConfig">
-                  <template slot-scope="scope" slot='row'>
+                <hite-static-table
+                  ref="table"
+                  :readonly="true"
+                  :value="form.options"
+                  :config="tableConfig"
+                >
+                  <template slot-scope="scope" slot="row">
                     <div>
                       <hite-select
                         v-if="form.dataType == 'boolean'"
@@ -95,67 +97,8 @@
                         :readonly="true"
                       ></hite-input>
                     </div>
-                </template>
+                  </template>
                 </hite-static-table>
-                
-                <!-- <el-table
-                  max-height="650"
-                  :data="form.options"
-                  :header-cell-style="headerrowClass"
-                  :row-key="getRowKeys"
-                  :border="true"
-                >
-                  <el-table-column
-                    prop="label"
-                    label="选项名称"
-                    min-width="25%"
-                    class-name="blue-column"
-                    label-class-name="label-column"
-                  >
-                    <template slot-scope="scope">
-                      <hite-input
-                        v-model="scope.row.label"
-                        readonly="readonly"
-                      ></hite-input>
-                    </template>
-                  </el-table-column>
-                  <el-table-column
-                    prop="value"
-                    label="选项值"
-                    min-width="25%"
-                    label-class-name="label-column"
-                  >
-                    <template slot-scope="scope">
-                      <hite-select
-                        v-if="form.dataType == 'boolean'"
-                        v-model="scope.row.value"
-                        :options="boolean_options"
-                        placeholder="false"
-                      ></hite-select>
-                      <hite-input
-                        v-else
-                        v-model="scope.row.value"
-                        readonly="readonly"
-                      ></hite-input>
-                    </template>
-                  </el-table-column>
-                  <el-table-column
-                    prop="description"
-                    label="描述"
-                    min-width="25%"
-                    label-class-name="label-column"
-                  >
-                    <template slot-scope="scope">
-                      <hite-input
-                        v-model="scope.row.description"
-                        readonly="readonly"
-                      ></hite-input>
-                    </template>
-                  </el-table-column>
-                </el-table> -->
-
-
-
               </main>
             </hite-collapse-item>
           </hite-collapse>
@@ -188,46 +131,5 @@
 
 .table_first {
   color: #1890ff;
-}
-
-//按钮部分
-.button-before {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #147bf4;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-  border: 1px solid #1890ff;
-}
-
-.button-before:focus {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #18afff;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-}
-
-.button-before:hover {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #18afff;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-}
-
-.fonts-add {
-  width: 24px;
-  height: 18px;
-  font-size: 12px;
-  font-weight: 400;
-  color: #ffffff;
-  line-height: 18px;
 }
 </style>

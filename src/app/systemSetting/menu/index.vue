@@ -1,33 +1,36 @@
 <template>
   <div class="container menu-container">
-    <left-right-template :leftWidth="284" height="100%" containerBackGroundColor="#14161A">
-      <div class="leftsideBody"  slot="leftside">
+    <left-right-template
+      :leftWidth="284"
+      height="100%"
+      containerBackGroundColor="#14161A"
+    >
+      <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
           <hite-input
             placeholder="关键词搜索"
             v-model="filterText"
-            style="flex: 1; height: 32px;"
+            style="flex: 1; height: 32px"
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div style="margin-left:5px">
-          <a @click="saveMenu" margin-left="5px">
-          <svg-icon
-                          icon-class="save"
-                          style="width: 16px; height: 16px"
-                          class-name="save"
-
-                        /></a>
-                      </div>
-                      <div style="margin-left:5px">
+          <div style="margin-left: 5px">
+            <a @click="saveMenu" margin-left="5px">
+              <svg-icon
+                icon-class="save"
+                style="width: 16px; height: 16px"
+                class-name="save"
+            /></a>
+          </div>
+          <div style="margin-left: 5px">
             <a @click="getData">
-          <svg-icon
-                          icon-class="refresh"
-                          style="width: 16px; height: 16px"
-                          class-name="refresh"           
-                        />
-                      </a>
-                    </div>
+              <svg-icon
+                icon-class="refresh"
+                style="width: 16px; height: 16px"
+                class-name="refresh"
+              />
+            </a>
+          </div>
           <!-- <i class="save" @click="saveMenu"></i> -->
         </div>
         <div class="left-flexible-wrapper">
@@ -44,7 +47,7 @@
             ref="tree">
           </el-tree> -->
           <!--             v-else-->
-          <hite-tree           
+          <hite-tree
             class="filter-tree"
             :data="treeData"
             :props="defaultProps"
@@ -57,7 +60,8 @@
             :filter-node-method="filterNode"
             @node-click="getMenuInfo"
             :render-content="renderContent"
-            ref="tree">
+            ref="tree"
+          >
           </hite-tree>
         </div>
       </div>
@@ -66,48 +70,80 @@
           <!-- <hite-button type="primary" @click="saveMenu">保存</hite-button> -->
         </div>
         <section class="right-flexible-wrapper">
-          <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
+          <hite-form
+            :model="form"
+            :rules="rules"
+            label-position="right"
+            label-width="120px"
+            ref="form"
+            class="content-form"
+          >
             <hite-collapse v-model="activeNames">
               <!-- :title="toAdd? '新建菜单': '基本信息'" -->
               <hite-collapse-item :title="'基本信息'" name="1">
                 <main class="content">
-                    <hite-row>
-                      <hite-col :span="12">
-                        <hite-row>
-                          <hite-form-item label="菜单标识" prop="name">
-                            <hite-input v-model="form.name" ref="form1" :disabled="true" placeholder="请输入"></hite-input>
-                          </hite-form-item>
-                        </hite-row>
-                        <hite-row>
-                          <hite-form-item label="菜单名称" prop="title">
-                            <hite-input v-model="form.title" placeholder="请输入"></hite-input>
-                          </hite-form-item>
-                        </hite-row>
-                      </hite-col>
-                      <hite-col :span="12" class="avater-col">
-                        <hite-row>
-                          <hite-form-item label="菜单图标">
-                            <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
-                            <div class="avater">
-                              <div class="avater-img" v-if="form.icon != ''">                         
-                                <svg-icon :icon-class="form.icon" style=" height: 90%; width: 90%;"></svg-icon>
-                              </div>
-                              <div class="avater-noImg" v-else>                         
-                                <svg-icon icon-class="close" style=" transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
-                              </div>
+                  <hite-row>
+                    <hite-col :span="12">
+                      <hite-row>
+                        <hite-form-item label="菜单标识" prop="name">
+                          <hite-input
+                            v-model="form.name"
+                            ref="form1"
+                            :disabled="true"
+                            placeholder="请输入"
+                          ></hite-input>
+                        </hite-form-item>
+                      </hite-row>
+                      <hite-row>
+                        <hite-form-item label="菜单名称" prop="title">
+                          <hite-input
+                            v-model="form.title"
+                            placeholder="请输入"
+                          ></hite-input>
+                        </hite-form-item>
+                      </hite-row>
+                    </hite-col>
+                    <hite-col :span="12" class="avater-col">
+                      <hite-row>
+                        <hite-form-item label="菜单图标">
+                          <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
+                          <div class="avater">
+                            <div class="avater-img" v-if="form.icon != ''">
+                              <svg-icon
+                                :icon-class="form.icon"
+                                style="height: 90%; width: 90%"
+                              ></svg-icon>
                             </div>
-                          </hite-form-item>
-                        </hite-row>
-                      </hite-col>
-                    </hite-row>
-                    <hite-row>
-                      <hite-form-item label="描述" prop="description">
-                        <hite-input v-model="form.description" placeholder="请输入"></hite-input>
-                      </hite-form-item>
-                    </hite-row>
-                </main> 
+                            <div class="avater-noImg" v-else>
+                              <svg-icon
+                                icon-class="close"
+                                style="
+                                  transform: rotate(45deg);
+                                  width: 16px;
+                                  height: 16px;
+                                "
+                              ></svg-icon>
+                            </div>
+                          </div>
+                        </hite-form-item>
+                      </hite-row>
+                    </hite-col>
+                  </hite-row>
+                  <hite-row>
+                    <hite-form-item label="描述" prop="description">
+                      <hite-input
+                        v-model="form.description"
+                        placeholder="请输入"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-row>
+                </main>
               </hite-collapse-item>
-              <hite-collapse-item title="界面信息" name="2" v-if="toAdd || isSelectNodeLeaf">
+              <hite-collapse-item
+                title="界面信息"
+                name="2"
+                v-if="toAdd || isSelectNodeLeaf"
+              >
                 <main class="content">
                   <hite-row>
                     <hite-col :span="12">
@@ -118,33 +154,62 @@
                             <el-option label="仪表盘" value="仪表盘"></el-option>
                             <el-option label="外部页面" value="外部页面"></el-option>
                           </el-select> v-else -->
-                          <hite-select v-model="form.type" :enum="'system_menu_type'"  placeholder="请选择"></hite-select>
+                          <hite-select
+                            v-model="form.type"
+                            :enum="'system_menu_type'"
+                            placeholder="请选择"
+                          ></hite-select>
                           <!-- <el-select v-model="form.type">
                             <el-option label="内部页面" value="内部页面"></el-option>
                             <el-option label="仪表盘" value="仪表盘" :disabled="true"></el-option>
                             <el-option label="外部页面" value="外部页面"></el-option>
                           </el-select> -->
                         </hite-form-item>
-                        <hite-form-item label="仪表盘" prop="dashBoardId" v-if="form.type === 'dashboard'">
-                          <hite-input v-model="form.dashBoardId" type="hidden" v-show="false"/>
-                          <hite-input v-model="form.dashBoardName" readonly="readonly">
-                            <hite-button slot="append" icon="el-icon-search" @click="openDashBoard"></hite-button>
+                        <hite-form-item
+                          label="仪表盘"
+                          prop="dashBoardId"
+                          v-if="form.type === 'dashboard'"
+                        >
+                          <hite-input
+                            v-model="form.dashBoardId"
+                            type="hidden"
+                            v-show="false"
+                          />
+                          <hite-input
+                            v-model="form.dashBoardName"
+                            readonly="readonly"
+                          >
+                            <hite-button
+                              slot="append"
+                              icon="el-icon-search"
+                              @click="openDashBoard"
+                            ></hite-button>
                           </hite-input>
                         </hite-form-item>
-                        <hite-form-item label="PATH" prop="path" v-if="form.type === 'outer'">
+                        <hite-form-item
+                          label="PATH"
+                          prop="path"
+                          v-if="form.type === 'outer'"
+                        >
                           <hite-input v-model="form.path" placeholder="请输入">
-                            <hite-button slot="append" icon="el-icon-view" @click="toReviewPATH"></hite-button>
+                            <hite-button
+                              slot="append"
+                              icon="el-icon-view"
+                              @click="toReviewPATH"
+                            ></hite-button>
                           </hite-input>
                         </hite-form-item>
                       </hite-row>
-                    </hite-col>    
+                    </hite-col>
                   </hite-row>
-                </main> 
+                </main>
               </hite-collapse-item>
               <hite-collapse-item title="权限信息" name="3">
                 <main class="content">
                   <div class="btns-wrapper">
-                    <hite-button type="primary" @click="createAuth">新增</hite-button>
+                    <hite-button type="primary" @click="createAuth"
+                      >新增</hite-button
+                    >
                   </div>
                   <el-table
                     :data="form.rolesPrivilsList"
@@ -163,13 +228,28 @@
                       <template slot-scope="scope">
                         <div class="role-wrapper">
                           <div class="role-input">
-                            <span v-for="item in scope.row.roles" :key="item.id">
-                              {{ item['角色'] }}<i class="el-icon el-icon-circle-close" @click="delRoleItem(scope.row.roles, item)"></i>
-                            </span>                          
+                            <span
+                              v-for="item in scope.row.roles"
+                              :key="item.id"
+                            >
+                              {{ item["角色"]
+                              }}<i
+                                class="el-icon el-icon-circle-close"
+                                @click="delRoleItem(scope.row.roles, item)"
+                              ></i>
+                            </span>
                           </div>
-                          <hite-button slot="append" icon="el-icon-search" @click="openRole(scope.row)"></hite-button>
+                          <hite-button
+                            slot="append"
+                            icon="el-icon-search"
+                            @click="openRole(scope.row)"
+                          ></hite-button>
                         </div>
-                        <hite-input v-model="form.rolesPrivilsList.roles" type="hidden" v-show="false"></hite-input>
+                        <hite-input
+                          v-model="form.rolesPrivilsList.roles"
+                          type="hidden"
+                          v-show="false"
+                        ></hite-input>
                       </template>
                     </el-table-column>
                     <el-table-column
@@ -179,11 +259,13 @@
                       label-class-name="label-column"
                     >
                       <template slot-scope="scope">
-                        <hite-checkbox-group 
+                        <hite-checkbox-group
                           v-model="scope.row.privils"
                           @change="handleCheckedAuthsChange"
+                        >
+                          <hite-checkbox label="running" disabled
+                            >运行</hite-checkbox
                           >
-                          <hite-checkbox label="running" disabled>运行</hite-checkbox>
                           <hite-checkbox label="new">新增</hite-checkbox>
                           <hite-checkbox label="del">删除</hite-checkbox>
                         </hite-checkbox-group>
@@ -199,7 +281,7 @@
                         <hite-tooltip content="删除" placement="top">
                           <hite-button
                             @click="delRolesPrivils(scope.row)"
-                            type="text"           
+                            type="text"
                           >
                             <svg-icon
                               icon-class="account-del"
@@ -211,16 +293,23 @@
                       </template>
                     </el-table-column>
                   </el-table>
-                </main> 
+                </main>
               </hite-collapse-item>
             </hite-collapse>
           </hite-form>
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" destroy-on-close @close="dialogDashBoardVisible = false" width="80%" height="80%" append-to-body>
+    <hite-dialog
+      title="仪表盘"
+      :visible.sync="dialogDashBoardVisible"
+      destroy-on-close
+      @close="dialogDashBoardVisible = false"
+      width="80%"
+      height="80%"
+      append-to-body
+    >
       <div class="dialog-wrapper">
-
         <div class="dashBoard-table">
           <el-table
             :data="dashBoardTableData"
@@ -236,20 +325,26 @@
               class-name="blue-column"
               label-class-name="label-column"
             >
-            </el-table-column>            
+            </el-table-column>
           </el-table>
         </div>
-
-        <div class="handle-box">
-          <hite-button class="button-before" @click="confirmDashBoard">
-            <span class="fonts-add"> 提交 </span>
-          </hite-button>
+        <div slot="footer" class="dialog-footer">
+          <hite-button type="primary" @click="confirmDashBoard"
+            >提交</hite-button
+          >
         </div>
       </div>
     </hite-dialog>
-    <hite-dialog title="角色" :visible.sync="dialogRoleVisible" destroy-on-close @close="dialogRoleVisible = false" width="80%" height="80%" append-to-body>
+    <hite-dialog
+      title="角色"
+      :visible.sync="dialogRoleVisible"
+      destroy-on-close
+      @close="dialogRoleVisible = false"
+      width="80%"
+      height="80%"
+      append-to-body
+    >
       <div class="dialog-wrapper">
-
         <div class="dashBoard-table">
           <el-table
             :data="roleTableData"
@@ -259,10 +354,7 @@
             ref="roleTable"
             border
           >
-            <el-table-column
-              type="selection"
-              column-key="id"
-              width="55">
+            <el-table-column type="selection" column-key="id" width="55">
             </el-table-column>
             <el-table-column
               prop="角色"
@@ -296,10 +388,10 @@
               label-class-name="label-column"
               sortable
             >
-            </el-table-column>  
+            </el-table-column>
           </el-table>
         </div>
-        
+
         <div class="pagination">
           <el-pagination
             @size-change="roleHandleSizeChange"
@@ -313,26 +405,28 @@
           >
           </el-pagination>
         </div>
-        <div class="handle-box">
-          <hite-button class="button-before" @click="confirmRole">
-            <span class="fonts-add"> 提交 </span>
-          </hite-button>
+        <div slot="footer" class="dialog-footer">
+          <hite-button type="primary" @click="confirmRole">提交</hite-button>
         </div>
       </div>
     </hite-dialog>
 
-    <hite-dialog title="预览" :visible.sync="dialogReviewVisible" destroy-on-close  width="80%" height="80%" @close="dialogReviewVisible=false" append-to-body>
+    <hite-dialog
+      title="预览"
+      :visible.sync="dialogReviewVisible"
+      destroy-on-close
+      width="80%"
+      height="80%"
+      @close="dialogReviewVisible = false"
+      append-to-body
+    >
       <div class="dialog-wrapper">
-        <iframe :src="form.path" style="height: 100%; width: 100%;" />
+        <iframe :src="form.path" style="height: 100%; width: 100%" />
       </div>
-      <div class="handle-box">
-          <hite-button class="button-before" @click="dialogReviewVisible = false">
-            <span class="fonts-add"> 取消 </span>
-          </hite-button>
-        </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogReviewVisible = false">取消</hite-button>
+      </div>
     </hite-dialog>
-
-
 
     <hite-dialog
       title="提示"
@@ -342,29 +436,34 @@
       :close-on-click-modal="false"
       @close="dialogAddVisible = false"
       :close-on-press-escape="false"
-      destroy-on-close>
-
+      destroy-on-close
+    >
       <!-- <hite-row>
       <hite-col :span="12">
         <hite-row> -->
-      <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form1" class="content-form">
+      <hite-form
+        :model="form"
+        :rules="rules"
+        label-position="right"
+        label-width="120px"
+        ref="form1"
+        class="content-form"
+      >
         <hite-form-item label="菜单标识" prop="name">
-            <hite-input v-model="form.name" placeholder="请输入"></hite-input>
+          <hite-input v-model="form.name" placeholder="请输入"></hite-input>
         </hite-form-item>
-                <!-- </hite-row>
+        <!-- </hite-row>
                 <hite-row> -->
         <hite-form-item label="菜单名称" prop="title">
-            <hite-input v-model="form.title" placeholder="请输入"></hite-input>
+          <hite-input v-model="form.title" placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
       <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       <hite-button type="primary" @click="dialogDel()">取消</hite-button>
-        <!-- </hite-row>
+      <!-- </hite-row>
       </hite-col>
       </hite-row>                                   -->
     </hite-dialog>
-
-
   </div>
 </template>
 
@@ -372,172 +471,131 @@
 </script>
 
 <style lang="scss">
-  .menu-container {
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-      .el-icon {
-        font-size: 16px;
-        padding: 5px;
-        margin-left: 5px;
-      }
+.menu-container {
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+    .el-icon {
+      font-size: 16px;
+      padding: 5px;
+      margin-left: 5px;
     }
-    .left-flexible-wrapper {
-      .filter-tree {
-        background-color: transparent;
-      }
+  }
+  .left-flexible-wrapper {
+    .filter-tree {
+      background-color: transparent;
     }
-      
-      .menuSideTop {
-        // width: 259px;
-        height: 48px;
-        background: #3A5A98;
-        border-radius: 0px 0px 0px 0px;
-        opacity: 1;
-        
-        font-size: 14px;
-        font-weight: 400;
-        color: #FFFFFF;
-        line-height: 22px;
-        padding-top: 11px;
-        padding-left: 24px;
-      }
-      .btns-wrapper {
-        margin-bottom: 12px;
-      }
-      .right-flexible-wrapper {
-        .content {
-          .role-wrapper {
-            display: flex;
-            .role-input {
-              color: #fff;
-              background: #21242C;
-              width: 300px; 
-              height: 40px;
-              line-height: 40px;
-              padding: 2px 4px;
-              white-space:nowrap;
-              border-radius: 2px 2px 2px 2px;
-              overflow-x:auto;
-              scrollbar-width: none;
-              -ms-overflow-style: none;
-              &::-webkit-scrollbar {
-                display: none;
-              }
-              &:hover {
-                border-color: #C0C4CC;
-              }
-              span {
-                display: inline-block;
-                border: 1px solid #b3d8ff;
-                border-radius: 2px;
-                padding-left: 4px;
-                padding-right: 4px;
-                font-size: 14px;
-                height: 20px;
-                line-height: 20px;
-                color: #409eff;
-                background: #ecf5ff;
-                &:not(:first-child) {
-                  margin-left: 5px;
-                }
-                .el-icon {
-                  margin-left: 5px;
-                  cursor: pointer;
-                }
-              }
+  }
+
+  .menuSideTop {
+    // width: 259px;
+    height: 48px;
+    background: #3a5a98;
+    border-radius: 0px 0px 0px 0px;
+    opacity: 1;
+
+    font-size: 14px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 22px;
+    padding-top: 11px;
+    padding-left: 24px;
+  }
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
+  .right-flexible-wrapper {
+    .content {
+      .role-wrapper {
+        display: flex;
+        .role-input {
+          color: #fff;
+          background: #21242c;
+          width: 300px;
+          height: 40px;
+          line-height: 40px;
+          padding: 2px 4px;
+          white-space: nowrap;
+          border-radius: 2px 2px 2px 2px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          &::-webkit-scrollbar {
+            display: none;
+          }
+          &:hover {
+            border-color: #c0c4cc;
+          }
+          span {
+            display: inline-block;
+            border: 1px solid #b3d8ff;
+            border-radius: 2px;
+            padding-left: 4px;
+            padding-right: 4px;
+            font-size: 14px;
+            height: 20px;
+            line-height: 20px;
+            color: #409eff;
+            background: #ecf5ff;
+            &:not(:first-child) {
+              margin-left: 5px;
+            }
+            .el-icon {
+              margin-left: 5px;
+              cursor: pointer;
             }
           }
         }
-        
-        .avater-col {
-          // position: relative;
-        }
-        .avater {
-          display: flex;
-          align-items: center;
-        }
-        .avater-img {
-          width: 75px;
-          height: 75px;
-          border: 1px solid rgb(201, 178, 178);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-        .avater-noImg {
-          width: 75px;
-          height: 75px;
-          border: 1px dashed rgb(201, 178, 178);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-    }
-    .custom-tree-node {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
-    }
-    .node-btns {
-      font-size: 16px;
-      .btn-icon {
-        padding: 3px 3px;
       }
     }
+
+    .avater-col {
+      // position: relative;
+    }
+    .avater {
+      display: flex;
+      align-items: center;
+    }
+    .avater-img {
+      width: 75px;
+      height: 75px;
+      border: 1px solid rgb(201, 178, 178);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .avater-noImg {
+      width: 75px;
+      height: 75px;
+      border: 1px dashed rgb(201, 178, 178);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
   }
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  .node-btns {
+    font-size: 16px;
+    .btn-icon {
+      padding: 3px 3px;
+    }
+  }
+}
 </style>
 <style lang="scss" scoped>
 .dialog-wrapper {
   height: 100%;
 }
 .dashBoard-table {
-      margin-left: 24px;
-      margin-right: 24px;
-      flex: 1;
-      overflow: auto;
+  margin-left: 24px;
+  margin-right: 24px;
+  flex: 1;
+  overflow: auto;
 }
-
-.button-before {
-        z-index: 999;
-        position: relative;
-        width: 56px;
-        height: 32px;
-        background: #147BF4;
-        border-radius: 4px 4px 4px 4px;
-        opacity: 1;
-        border: 1px solid #1890FF;
-    }
-    
-    
-    .button-before:focus {
-        z-index: 999;
-        position: relative;
-        width: 56px;
-        height: 32px;
-        background: #18AFFF;
-        border-radius: 4px 4px 4px 4px;
-        opacity: 1;
-    
-    }
-    
-    .button-before:hover {
-        z-index: 999;
-        position: relative;
-        width: 56px;
-        height: 32px;
-        background: #18AFFF;
-        border-radius: 4px 4px 4px 4px;
-        opacity: 1;
-    
-    }
-    .fonts-add {
-        height: 18px;
-        font-size: 12px;
-        font-weight: 400;
-        color: #FFFFFF;
-        line-height: 18px;
-    }
 </style>

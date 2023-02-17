@@ -1,11 +1,18 @@
 <template>
-    <div class="container dictionary-container">
-  <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
-    <template #headers>     
+  <div class="container dictionary-container">
+    <hite-main-table
+      ref="table"
+      v-model="tableConfig"
+      :page="page"
+      @load="loadPage"
+    >
+      <template #headers>
         <hite-button type="primary" @click="goAdd">新增</hite-button>
-        <hite-button type="primary" @click="batchDelDictionary">删除</hite-button>
-    </template>
-  </hite-main-table>
+        <hite-button type="primary" @click="batchDelDictionary"
+          >删除</hite-button
+        >
+      </template>
+    </hite-main-table>
   </div>
 </template>
 
@@ -39,53 +46,7 @@
   }
 
   .table_first {
-    color: #1890FF;
+    color: #1890ff;
   }
-
-  //按钮部分
-  .button-before {
-    z-index: 999;
-    position: relative;
-    width: 56px;
-    height: 32px;
-    background: #147BF4;
-    border-radius: 4px 4px 4px 4px;
-    opacity: 1;
-    border: 1px solid #1890FF;
-  }
-
-
-  .button-before:focus {
-    z-index: 999;
-    position: relative;
-    width: 56px;
-    height: 32px;
-    background: #18AFFF;
-    border-radius: 4px 4px 4px 4px;
-    opacity: 1;
-
-  }
-
-  .button-before:hover {
-    z-index: 999;
-    position: relative;
-    width: 56px;
-    height: 32px;
-    background: #18AFFF;
-    border-radius: 4px 4px 4px 4px;
-    opacity: 1;
-
-  }
-
-  .fonts-add {
-    width: 24px;
-    height: 18px;
-    font-size: 12px;
-    font-weight: 400;
-    color: #FFFFFF;
-    line-height: 18px;
-  }
-
-
 }
 </style>

@@ -1,21 +1,12 @@
 <template>
   <div class="container account-container">
     <div class="main-collapse-wrapper">
-      <div class="handle-box">
-        <hite-button class="button-before" @click="accountGroupBack()">
-          <span class="fonts-add"> 返回 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 上一条 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 下一条 </span>
-        </hite-button>
-        <hite-button class="button-before" @click="saveAccountGroup()">
-          <span class="fonts-add"> 保存 </span>
-        </hite-button>
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
+        <hite-button type="primary">上一条</hite-button>
+        <hite-button type="primary">下一条</hite-button>
+        <hite-button type="primary" @click="saveAccountGroup">保存</hite-button>
       </div>
-
       <div class="main-content">
         <!-- 这里是账户组的新增的表单 -->
         <hite-collapse v-model="activeName1">
@@ -64,19 +55,14 @@
 
           <hite-collapse-item title="账户信息" name="2">
             <main class="content">
-              <div class="handle-box">
-                <hite-button
-                  class="button-before"
-                  @click="dialogAccountVisible = true"
+              <div class="btns-wrapper">
+                <hite-button type="primary" @click="dialogAccountVisible = true"
+                  >选择</hite-button
                 >
-                  <span class="fonts-add"> 选择 </span>
-                </hite-button>
-                <!-- chooseRoleAll -->
-                <hite-button class="button-before" @click="accountDelAll()">
-                  <span class="fonts-add"> 删除 </span>
-                </hite-button>
+                <hite-button type="primary" @click="accountDelAll"
+                  >删除</hite-button
+                >
               </div>
-
               <hite-static-table
                 ref="tableAccountSelected"
                 :value="
@@ -141,19 +127,14 @@
               </div>
 
               <!-- 这里是role的表单 -->
-              <div class="handle-box">
-                <hite-button
-                  class="button-before"
-                  @click="dialogRoleVisible = true"
+              <div class="btns-wrapper">
+                <hite-button type="primary" @click="dialogRoleVisible = true"
+                  >选择</hite-button
                 >
-                  <span class="fonts-add"> 选择 </span>
-                </hite-button>
-                <!-- chooseRoleAll -->
-                <hite-button class="button-before" @click="roleDelAll()">
-                  <span class="fonts-add"> 删除 </span>
-                </hite-button>
+                <hite-button type="primary" @click="roleDelAll"
+                  >删除</hite-button
+                >
               </div>
-
               <hite-static-table
                 ref="tableRoleSelected"
                 :value="
@@ -235,18 +216,9 @@
           </div>
         </template>
       </hite-main-table>
-
-      <div class="handle-box">
-        <hite-button class="button-before" @click="chooseAccountAll()">
-          <span class="fonts-add"> 确定 </span>
-        </hite-button>
-
-        <hite-button
-          class="button-before"
-          @click="dialogAccountVisible = false"
-        >
-          <span class="fonts-add"> 取消 </span>
-        </hite-button>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogAccountVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
 
@@ -267,15 +239,9 @@
         @load="loadPageRoleAll"
       >
       </hite-main-table>
-
-      <div class="handle-box">
-        <hite-button class="button-before" @click="chooseRoleAll()">
-          <span class="fonts-add"> 确定 </span>
-        </hite-button>
-
-        <hite-button class="button-before" @click="dialogRoleVisible = false">
-          <span class="fonts-add"> 取消 </span>
-        </hite-button>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogRoleVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="chooseRoleAll">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -286,50 +252,4 @@
 
 <style lang="scss">
 @import "@/app/systemSetting/account/account.scss";
-//分页部分
-.pagination {
-  display: flex;
-  justify-content: flex-end;
-}
-
-//按钮部分
-.button-before {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #147bf4;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-  border: 1px solid #1890ff;
-}
-
-.button-before:focus {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #18afff;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-}
-
-.button-before:hover {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #18afff;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-}
-//按钮字体部分
-.fonts-add {
-  width: 24px;
-  height: 18px;
-  font-size: 12px;
-  font-weight: 400;
-  color: #ffffff;
-  line-height: 18px;
-}
 </style>

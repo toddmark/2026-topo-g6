@@ -1,24 +1,13 @@
 <template>
   <div class="container account-container">
     <div class="main-collapse-wrapper">
-      <div class="handle-box">
-        <hite-button class="button-before" @click="roleBack()">
-          <span class="fonts-add"> 返回 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 上一条 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 下一条 </span>
-        </hite-button>
-        <hite-button class="button-before" @click="roleEdit()">
-          <span class="fonts-add"> 编辑 </span>
-        </hite-button>
-        <hite-button class="button-before" @click="roleAdd()">
-          <span class="fonts-add"> 新增 </span>
-        </hite-button>
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="roleBack">返回</hite-button>
+        <hite-button type="primary">上一条</hite-button>
+        <hite-button type="primary">下一条</hite-button>
+        <hite-button type="primary" @click="roleEdit">编辑</hite-button>
+        <hite-button type="primary" @click="roleAdd">新增</hite-button>
       </div>
-
       <div class="main-content">
         <hite-collapse v-model="activeName1">
           <hite-collapse-item title="基本信息" name="1">
@@ -32,11 +21,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="角色标识" prop="name">
-                      <hite-input
-                        v-model="form.name"
-                        placeholder=""
-                        readonly="readonly"
-                      />
+                      <hite-input v-model="form.name" readonly="readonly" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -52,11 +37,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="角色名称" prop="label">
-                      <hite-input
-                        v-model="form.label"
-                        placeholder=""
-                        readonly="readonly"
-                      />
+                      <hite-input v-model="form.label" readonly="readonly" />
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -65,8 +46,6 @@
                     <hite-form-item label="描述" prop="description">
                       <hite-input
                         autosize
-                        placeholder="请输入
-                    "
                         v-model="form.description"
                         type="textarea"
                         maxlength="255"
@@ -151,10 +130,10 @@
     </div>
   </div>
 </template>
-  
-  <script src="./roleInfo.js">
+
+<script src="./roleInfo.js">
 </script>
-  
-  <style lang="scss">
+
+<style lang="scss">
 @import "@/app/systemSetting/account/account.scss";
 </style>

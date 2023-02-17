@@ -185,7 +185,7 @@ export default {
             type: 'success',
           });
           this.form = res.data ? res.data : {}
-          if(this.form.userId == null) {
+          if (this.form.userId == null) {
             this.userItems = null
           } else {
             this.userItems = {
@@ -296,7 +296,7 @@ export default {
       }
 
       //判断为空
-      if (this.tableDataBackToAccount["roleIdList"].length == 0 ) {
+      if (this.tableDataBackToAccount["roleIdList"].length == 0) {
         this.$message({
           message: '您未选择角色',
           type: 'warning'

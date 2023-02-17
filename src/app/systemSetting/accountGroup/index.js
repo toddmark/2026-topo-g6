@@ -14,9 +14,9 @@ export default {
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "account-edit", act: this.accountGroupEdit }
             , {
-              name: "delete", label: "删除", icon: "account-del", act: this.accountGroupDel, validate: (row, index) => {
-                return row.flag == "1";
-              }
+            name: "delete", label: "删除", icon: "account-del", act: this.accountGroupDel, validate: (row, index) => {
+              return row.flag == "1";
+            }
           }],
           width: 100
         },

@@ -27,29 +27,29 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
-        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params:"id" }, sortable: false },
-        { name: "status", label: "状态", width: 10, type: 'template' },        
+        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
+        { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "mobile", label: "手机号", width: 20, sortable: false },
-        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: {name: "personDetail", params: {paramKey:"id", key:"userId"}}, sortable: false },
+        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "account-edit", act: this.accountEdit }
             , {
-              name: "lock", label: "锁定", icon: "account-lock", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-                return row.status == "0";
-              }
+            name: "lock", label: "锁定", icon: "account-lock", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+              return row.status == "0";
+            }
           }
             , {
-              name: "unLock", label: "解锁", icon: "account-unlock", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-                return row.status == "1";
-              }
+            name: "unLock", label: "解锁", icon: "account-unlock", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+              return row.status == "1";
+            }
           }
             , { name: "unLock", label: "重置密码", icon: "account-resetpasswd", act: this.visible }
             , {
-              name: "delete", label: "删除", icon: "account-del", act: this.accountDel, validate: (row, index) => {
-                return row.flag == "1" && row.status == "0";
-              }
+            name: "delete", label: "删除", icon: "account-del", act: this.accountDel, validate: (row, index) => {
+              return row.flag == "1" && row.status == "0";
+            }
           }],
           width: 100
         },

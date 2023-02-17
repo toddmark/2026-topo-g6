@@ -287,7 +287,7 @@ export default {
       let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole
       this.currentPageRole = currentPage < 1 ? 1 : currentPage
     },
-    
+
     chooseAccountAll() {
 
       this.multipleSelectionAccountAll = []

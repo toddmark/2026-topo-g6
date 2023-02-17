@@ -42,28 +42,36 @@ export default {
 
       tableConfig: {
         selectMode: false,
-        columns:[{ name: "label", label: "选项名称", width:100, type:'input' , sortable:false},
-          { name: "value", label: "选项值", width:100, type:'template' , sortable:false}, 
-          { name: "description", label: "描述", width:100 , type:'input' , sortable:false}],  
-        operation:{
+        columns: [{ name: "label", label: "选项名称", width: 100, type: 'input', sortable: false },
+        { name: "value", label: "选项值", width: 100, type: 'template', sortable: false },
+        { name: "description", label: "描述", width: 100, type: 'input', sortable: false }],
+        operation: {
           width: 200,
-          actions: [ {name:"delete", label: "删除", icon: "account-del", act: this.delOption},
-          {name:"moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate:(row, index)=>{
-            if(index == 0) return false 
-            else return true
-          }},
-          {name:"toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate:(row, index)=>{
-            if(index == 0) return false 
-            else return true
-          }},
-          {name:"moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate:(row, index)=>{
-            if(index == this.form.options.length - 1) return false 
-            else return true
-          }},
-          {name:"toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate:(row, index)=>{
-            if(index == this.form.options.length - 1) return false 
-            else return true
-          }}]
+          actions: [{ name: "delete", label: "删除", icon: "account-del", act: this.delOption },
+          {
+            name: "moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate: (row, index) => {
+              if (index == 0) return false
+              else return true
+            }
+          },
+          {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate: (row, index) => {
+              if (index == 0) return false
+              else return true
+            }
+          },
+          {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate: (row, index) => {
+              if (index == this.form.options.length - 1) return false
+              else return true
+            }
+          },
+          {
+            name: "toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate: (row, index) => {
+              if (index == this.form.options.length - 1) return false
+              else return true
+            }
+          }]
         },
         sort: {},
         stripe: false
@@ -90,9 +98,9 @@ export default {
             this.form.flag = "系统"
           if (this.form.flag == "1")
             this.form.flag = "自定义"
-          if (!this.form.options) 
+          if (!this.form.options)
             this.form.options = []
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })
@@ -114,7 +122,7 @@ export default {
             this.$message({
               message: '请填写至少一个选项',
               type: 'warning',
-            });      
+            });
             return false;
           }
           //console.log("进入save")
@@ -144,7 +152,7 @@ export default {
               });
               return false;
             }
-            if (this.form.dataType == "boolean" && val.value !="true" && val.value !="false") {
+            if (this.form.dataType == "boolean" && val.value != "true" && val.value != "false") {
               this.$message({
                 message: '数据类型为boolean时,选项值需要为boolean',
                 type: 'warning',
@@ -152,8 +160,8 @@ export default {
               return false;
             }
 
-            if(val.description == null)
-              val.description =''
+            if (val.description == null)
+              val.description = ''
           }
 
           let new_optionValue = Array.from(new Set(optionValue))
@@ -163,7 +171,7 @@ export default {
             this.$message({
               message: '有选项值或选项名称重复',
               type: 'warning',
-            });          
+            });
             return false;
           }
 
@@ -171,11 +179,11 @@ export default {
           if (this.form.label == '')
             this.form.label = this.form.name
 
-            this.back.name = this.form.name
-            this.back.label = this.form.label
-            this.back.dataType = this.form.dataType
-            this.back.description = this.form.description
-            this.back.options = this.form.options
+          this.back.name = this.form.name
+          this.back.label = this.form.label
+          this.back.dataType = this.form.dataType
+          this.back.description = this.form.description
+          this.back.options = this.form.options
 
           dictionaryService.editDictionary(this.back).then(res => {
             if (res.status === 200) {
@@ -204,7 +212,7 @@ export default {
       //const temp = this.form.options.length
       //this.form.options.push({id: temp+1})
     },
-    delOption( row,index) {
+    delOption(row, index) {
       console.log("看一看")
       console.log(index)
       // if (row.optionType == '1') {
@@ -216,7 +224,7 @@ export default {
       // }
       this.form.options.splice(index, 1)
     },
-    toTop(row,index) {
+    toTop(row, index) {
       console.log("看一看")
       if (index == 0) {
         return
@@ -227,14 +235,14 @@ export default {
       this.form.options.splice(index, 1)
       this.form.options.splice(0, 0, row)
     },
-    moveUp(row, index ) {
+    moveUp(row, index) {
       if (index == 0) {
         return
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(index - 1, 0, row)
     },
-    moveDown(row, index ) {
+    moveDown(row, index) {
       if (index == this.form.options.length - 1) {
         return
       }

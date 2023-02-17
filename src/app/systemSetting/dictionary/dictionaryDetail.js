@@ -33,11 +33,11 @@ export default {
       boolean_options: ["true", "false"],
 
 
-      tableConfig: { 
+      tableConfig: {
         selectMode: false,
-        columns:[{ name: "label", label: "选项名称", width:100, type:'input' , sortable:false},
-          { name: "value", label: "选项值", width:100, type:'template' , sortable:false}, 
-          { name: "description", label: "描述", width:100 , type:'input' , sortable:false}],  
+        columns: [{ name: "label", label: "选项名称", width: 100, type: 'input', sortable: false },
+        { name: "value", label: "选项值", width: 100, type: 'template', sortable: false },
+        { name: "description", label: "描述", width: 100, type: 'input', sortable: false }],
         sort: {},
         stripe: false
       },
@@ -62,9 +62,9 @@ export default {
             this.form.flag = "系统"
           if (this.form.flag == "1")
             this.form.flag = "自定义"
-          if (!this.form.options) 
+          if (!this.form.options)
             this.form.options = []
-        }else {
+        } else {
           this.$message.error(res.message);
         }
       })

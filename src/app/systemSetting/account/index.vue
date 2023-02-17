@@ -114,12 +114,9 @@
         </hite-form-item>
       </hite-form>
       <div style="text-align: right; margin: 0">
-        <hite-button class="button-before" @click="dialogVisible = false"
-          ><span class="fonts-add"> 取消 </span></hite-button
-        >
-        <hite-button class="button-before" @click="editPassword()"
-          ><span class="fonts-add"> 确定 </span></hite-button
-        >
+        <!-- <div slot="footer" class="dialog-footer"> -->
+        <hite-button @click="dialogVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="editPassword">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

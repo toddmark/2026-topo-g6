@@ -1,21 +1,12 @@
 <template>
   <div class="container account-container">
     <div class="main-collapse-wrapper">
-      <div class="handle-box">
-        <hite-button class="button-before" @click="roleBack()">
-          <span class="fonts-add"> 返回 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 上一条 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 下一条 </span>
-        </hite-button>
-        <hite-button class="button-before" @click="saveRole()">
-          <span class="fonts-add"> 保存 </span>
-        </hite-button>
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="roleBack">返回</hite-button>
+        <hite-button type="primary">上一条</hite-button>
+        <hite-button type="primary">下一条</hite-button>
+        <hite-button type="primary" @click="saveRole">保存</hite-button>
       </div>
-
       <div class="main-content">
         <hite-collapse v-model="activeName1">
           <hite-collapse-item title="基本信息" name="1">
@@ -54,7 +45,7 @@
                   <el-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
-                      autosize
+                        autosize
                         placeholder="请输入
                     "
                         v-model="form.description"
@@ -70,27 +61,22 @@
 
           <hite-collapse-item title="账户信息" name="2">
             <main class="content">
-              <div class="handle-box">
-                <hite-button
-                  class="button-before"
-                  @click="dialogTableVisible = true"
+              <div class="btns-wrapper">
+                <hite-button type="primary" @click="dialogTableVisible = true"
+                  >选择</hite-button
                 >
-                  <span class="fonts-add"> 选择 </span>
-                </hite-button>
-                <!-- chooseRoleAll -->
-                <hite-button class="button-before" @click="accountDelAll()">
-                  <span class="fonts-add"> 删除 </span>
-                </hite-button>
+                <hite-button type="primary" @click="accountDelAll"
+                  >删除</hite-button
+                >
               </div>
-
               <hite-static-table
                 ref="tableSelected"
                 :value="
-                tableAccountSelected.slice(
-                  (currentPageSelected - 1) * pageSizeSelected,
-                  currentPageSelected * pageSizeSelected
-                )
-              "
+                  tableAccountSelected.slice(
+                    (currentPageSelected - 1) * pageSizeSelected,
+                    currentPageSelected * pageSizeSelected
+                  )
+                "
                 :config="tableConfigSelected"
               >
                 <template slot-scope="scope" slot="row">
@@ -201,15 +187,9 @@
           </div>
         </template>
       </hite-main-table>
-
-      <div class="handle-box">
-        <hite-button class="button-before" @click="chooseAccountAll()">
-          <span class="fonts-add"> 确定 </span>
-        </hite-button>
-
-        <hite-button class="button-before" @click="dialogTableVisible = false">
-          <span class="fonts-add"> 取消 </span>
-        </hite-button>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogTableVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -220,50 +200,4 @@
 
 <style lang="scss">
 @import "@/app/systemSetting/account/account.scss";
-//分页部分
-.pagination {
-  display: flex;
-  justify-content: flex-end;
-}
-
-//按钮部分
-.button-before {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #147bf4;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-  border: 1px solid #1890ff;
-}
-
-.button-before:focus {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #18afff;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-}
-
-.button-before:hover {
-  z-index: 999;
-  position: relative;
-  width: 56px;
-  height: 32px;
-  background: #18afff;
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-}
-//按钮字体部分
-.fonts-add {
-  width: 24px;
-  height: 18px;
-  font-size: 12px;
-  font-weight: 400;
-  color: #ffffff;
-  line-height: 18px;
-}
 </style>

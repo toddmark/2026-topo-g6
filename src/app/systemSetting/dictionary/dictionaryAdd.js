@@ -40,28 +40,36 @@ export default {
 
       tableConfig: {
         selectMode: false,
-        columns:[{ name: "label", label: "选项名称", width:100, type:'input' , sortable:false},
-          { name: "value", label: "选项值", width:100, type:'template' , sortable:false}, 
-          { name: "description", label: "描述", width:100 , type:'input' , sortable:false}],  
-        operation:{
+        columns: [{ name: "label", label: "选项名称", width: 100, type: 'input', sortable: false },
+        { name: "value", label: "选项值", width: 100, type: 'template', sortable: false },
+        { name: "description", label: "描述", width: 100, type: 'input', sortable: false }],
+        operation: {
           width: 200,
-          actions: [ {name:"delete", label: "删除", icon: "account-del", act: this.delOption},
-          {name:"moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate:(row, index)=>{
-            if(index == 0) return false 
-            else return true
-          }},
-          {name:"toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate:(row, index)=>{
-            if(index == 0) return false 
-            else return true
-          }},
-          {name:"moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate:(row, index)=>{
-            if(index == this.form.options.length - 1) return false 
-            else return true
-          }},
-          {name:"toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate:(row, index)=>{
-            if(index == this.form.options.length - 1) return false 
-            else return true
-          }}]
+          actions: [{ name: "delete", label: "删除", icon: "account-del", act: this.delOption },
+          {
+            name: "moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate: (row, index) => {
+              if (index == 0) return false
+              else return true
+            }
+          },
+          {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate: (row, index) => {
+              if (index == 0) return false
+              else return true
+            }
+          },
+          {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate: (row, index) => {
+              if (index == this.form.options.length - 1) return false
+              else return true
+            }
+          },
+          {
+            name: "toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate: (row, index) => {
+              if (index == this.form.options.length - 1) return false
+              else return true
+            }
+          }]
         },
         sort: {},
         stripe: false
@@ -89,7 +97,7 @@ export default {
           //字典标识重复是由后端判断的对吗？
           var numReg = /^[a-zA-Z_]+$/
           var numRe = new RegExp(numReg)
-          if(this.form.name != '' && !numRe.test(this.form.name)){
+          if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
               message: '标识必须为全英文或下划线',
               type: 'warning',
@@ -131,7 +139,7 @@ export default {
               });
               return false;
             }
-            if (this.form.dataType == "boolean" && val.value !="true" && val.value !="false") {
+            if (this.form.dataType == "boolean" && val.value != "true" && val.value != "false") {
               this.$message({
                 message: '数据类型为boolean时,选项值需要为boolean',
                 type: 'warning',
@@ -139,8 +147,8 @@ export default {
               return false;
             }
 
-            if(val.description == null)
-              val.description =''
+            if (val.description == null)
+              val.description = ''
           }
 
           let new_optionValue = Array.from(new Set(optionValue))
@@ -158,11 +166,11 @@ export default {
           if (this.form.label == '')
             this.form.label = this.form.name
 
-            this.back.name = this.form.name
-            this.back.label = this.form.label
-            this.back.dataType = this.form.dataType
-            this.back.description = this.form.description
-            this.back.options = this.form.options
+          this.back.name = this.form.name
+          this.back.label = this.form.label
+          this.back.dataType = this.form.dataType
+          this.back.description = this.form.description
+          this.back.options = this.form.options
           dictionaryService.addDictionary(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -173,7 +181,7 @@ export default {
                   this.$toPage({ name: 'dictionary' }, true)
                 }
               });
-            }else {
+            } else {
               this.$message.error(res.message);
             }
           })

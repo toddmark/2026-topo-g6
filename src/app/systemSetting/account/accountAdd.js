@@ -245,7 +245,7 @@ export default {
       }
 
       //判断为空
-      if (this.tableDataBackToAccount["roleIdList"].length == 0 ) {
+      if (this.tableDataBackToAccount["roleIdList"].length == 0) {
         this.$message({
           message: '您未选择角色',
           type: 'warning'

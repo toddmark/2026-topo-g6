@@ -1,33 +1,18 @@
 <template>
   <div class="container account-container">
     <div class="main-collapse-wrapper">
-      <div class="handle-box">
-        <hite-button class="button-before" @click="accountBack()">
-          <span class="fonts-add"> 返回 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 上一条 </span>
-        </hite-button>
-        <hite-button class="button-before" style="width: 68px">
-          <span class="fonts-add"> 下一条 </span>
-        </hite-button>
-        <hite-button class="button-before" @click="accountEdit()">
-          <span class="fonts-add"> 编辑 </span>
-        </hite-button>
-        <hite-button class="button-before" @click="accountAdd()">
-          <span class="fonts-add"> 新增 </span>
-        </hite-button>
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="accountBack">返回</hite-button>
+        <hite-button type="primary">上一条</hite-button>
+        <hite-button type="primary">下一条</hite-button>
+        <hite-button type="primary" @click="accountEdit">编辑</hite-button>
+        <hite-button type="primary" @click="accountAdd">新增</hite-button>
       </div>
-
       <div class="main-content">
         <hite-collapse v-model="activeName1">
           <hite-collapse-item title="基本信息" name="1">
             <main class="content">
-              <hite-form 
-              ref="form" 
-              :model="form" 
-              label-width="100px"
-              >
+              <hite-form ref="form" :model="form" label-width="100px">
                 <!-- 每行24分栏 -->
                 <el-row>
                   <el-col :span="12">
@@ -76,27 +61,14 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <!-- <hite-form-item label="报表模板" prop="reportTemplateId">
-                      <hite-input :value="reportTemplateName" readonly="readonly">
-                        <svg-icon
-                          icon-class="select"
-                          slot="append"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="openReportTemplateDialog"
-                        />
-                      </hite-input>
-                      <input v-model="form.reportTemplateId" type="hidden" />
-                    </hite-form-item> -->
                     <hite-form-item label="人员" prop="userName">
-                      <hite-input 
-                      v-model="form.userName" 
-                      readonly="readonly"
-                      placeholder=""
+                      <hite-input
+                        v-model="form.userName"
+                        readonly="readonly"
+                        placeholder=""
                       >
                         <svg-icon
                           icon-class="select"
-                          slot="append"
                           style="width: 16px; height: 16px"
                           class-name="icon-search"
                         />
