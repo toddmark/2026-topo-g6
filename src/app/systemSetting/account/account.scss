@@ -9,23 +9,9 @@
     content: '--';
   }
 
-
-
 .btns-wrapper {
   margin-bottom: 12px;
 }
-
-//表格部分
-.account-table {
-    //margin-left: 24px;
-    //margin-right: 24px;
-    flex: 1;
-    overflow: auto;
-}
-// overflow：auto；如果内容被修剪，则浏览器会显示滚动条，以便查看其余内容
-// flex:1用作自适应布局，内容区会自动放大或缩小占满剩余空间
-
-
 
 //分页部分
 .pagination {
