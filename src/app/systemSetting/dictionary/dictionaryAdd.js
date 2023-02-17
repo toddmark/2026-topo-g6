@@ -46,11 +46,11 @@ export default {
         operation:{
           width: 200,
           actions: [ {name:"delete", label: "删除", icon: "account-del", act: this.delOption},
-          {name:"toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate:(row, index)=>{
+          {name:"moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate:(row, index)=>{
             if(index == 0) return false 
             else return true
           }},
-          {name:"moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate:(row, index)=>{
+          {name:"toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate:(row, index)=>{
             if(index == 0) return false 
             else return true
           }},

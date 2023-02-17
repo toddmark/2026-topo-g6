@@ -57,7 +57,7 @@ export default {
           //{ type:'number',message: "手机号需为数字", trigger: "blur"}
         ]
       },
-
+      userItems: null,
 
       currentPageSelected: 1,
       totalCountSelected: 0,
@@ -123,6 +123,12 @@ export default {
     //this.$refs.tablePerson.reloadData();
   },
   methods: {
+    closePerson(e) {
+      this.form.userId = null
+      this.form.userName = null
+      this.userItems = null
+    },
+
     loadPagePerson(config) {
       config.filter.column = "accountId";
       config.filter.comparison = "is_null";
@@ -147,6 +153,10 @@ export default {
       } else {
         this.form.userName = this.selectionPerson.name
         this.form.userId = this.selectionPerson.id
+        this.userItems = {
+          userId: this.form.userId,
+          userName: this.form.userName
+        }
         this.dialogPersonVisible = false
       }
     },

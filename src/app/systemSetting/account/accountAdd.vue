@@ -69,33 +69,20 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <!-- <hite-form-item label="报表模板" prop="reportTemplateId">
-                      <hite-input :value="reportTemplateName" readonly="readonly">
-                        <svg-icon
-                          icon-class="select"
-                          slot="append"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="openReportTemplateDialog"
-                        />
-                      </hite-input>
-                      <input v-model="form.reportTemplateId" type="hidden" />
-                    </hite-form-item> -->
                     <hite-form-item label="人员" prop="userName">
-                      <hite-input
-                        v-model="form.userName"
-                        readonly="readonly"
-                        placeholder="请输入"
+                      <hite-mul-clear-input
+                        :items="userItems"
+                        paramKey="userId"
+                        paramLabel="userName"
+                        @closeItem="closePerson"
                       >
                         <svg-icon
                           icon-class="select"
-                          slot="append"
                           style="width: 16px; height: 16px"
                           class-name="icon-search"
                           @click="dialogPersonVisible = true"
-                          clearable
                         />
-                      </hite-input>
+                      </hite-mul-clear-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">

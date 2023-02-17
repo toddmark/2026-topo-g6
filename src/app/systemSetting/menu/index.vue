@@ -68,7 +68,8 @@
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
             <hite-collapse v-model="activeNames">
-              <hite-collapse-item :title="toAdd? '新建菜单': '基本信息'" name="1">
+              <!-- :title="toAdd? '新建菜单': '基本信息'" -->
+              <hite-collapse-item :title="'基本信息'" name="1">
                 <main class="content">
                     <hite-row>
                       <hite-col :span="12">
