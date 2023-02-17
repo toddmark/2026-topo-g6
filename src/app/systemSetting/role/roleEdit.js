@@ -106,10 +106,10 @@ export default {
     getData() {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          this.$message({
-            message: "获取此角色详细信息成功",
-            type: 'success',
-          });
+          // this.$message({
+          //   message: "获取此角色详细信息成功",
+          //   type: 'success',
+          // });
           this.form = res.data ? res.data : {}
           //this.loadPageSelected()
         } else {
@@ -122,10 +122,10 @@ export default {
     loadPageSelected() {
       roleService.getAccountsByRoleId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          this.$message({
-            message: "获取此角色有哪些账户成功",
-            type: 'success',
-          });
+          // this.$message({
+          //   message: "获取此角色有哪些账户成功",
+          //   type: 'success',
+          // });
           if (res.data == null)
             return false
           this.tableAccountSelected = []

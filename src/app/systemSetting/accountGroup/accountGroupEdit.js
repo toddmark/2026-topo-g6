@@ -147,10 +147,10 @@ export default {
     loadPageAccountSelected() {
       accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          this.$message({
-            message: "获取此账户组有哪些account成功",
-            type: 'success',
-          });
+          // this.$message({
+          //   message: "获取此账户组有哪些account成功",
+          //   type: 'success',
+          // });
           if (res.data == null)
             return false
           this.tableAccountSelected = []
@@ -166,10 +166,10 @@ export default {
     loadPageRoleSelected() {
       accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          this.$message({
-            message: "获取此账户组有哪些role成功",
-            type: 'success',
-          });
+          // this.$message({
+          //   message: "获取此账户组有哪些role成功",
+          //   type: 'success',
+          // });
           if (res.data == null)
             return false
           this.tableRoleSelected = []
@@ -185,10 +185,10 @@ export default {
     getData() {
       accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          this.$message({
-            message: "获取此账户组详细信息成功",
-            type: 'success',
-          });
+          // this.$message({
+          //   message: "获取此账户组详细信息成功",
+          //   type: 'success',
+          // });
           this.form = res.data ? res.data : {}
         } else {
           this.$message.error(res.message);

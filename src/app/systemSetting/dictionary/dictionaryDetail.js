@@ -53,10 +53,10 @@ export default {
     getData() {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
-          this.$message({
-            message: "获取此常数字典详细信息成功",
-            type: 'success',
-          });
+          // this.$message({
+          //   message: "获取此常数字典详细信息成功",
+          //   type: 'success',
+          // });
           this.form = res.data ? res.data : {}
           if (this.form.flag == "0")
             this.form.flag = "系统"
