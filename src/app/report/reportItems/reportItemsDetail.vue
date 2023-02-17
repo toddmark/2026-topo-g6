@@ -51,14 +51,10 @@
             <hite-radio label="PDF" v-if="reportType.includes('PDF')">PDF</hite-radio>
           </hite-radio-group>
         </div>
-        <div class="handle-box">
-          <hite-button class="button-before" @click="closeDownloadDialog">
-            <span class="fonts-add"> 取消 </span>
-          </hite-button>
-          <hite-button class="button-before" @click="download">
-            <span class="fonts-add"> 下载 </span>
-          </hite-button>
-        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeDownloadDialog">取消</hite-button>
+        <hite-button type="primary" @click="download">下载</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -102,51 +98,6 @@
         margin-right: 30px;
       }
     }
-    .handle-box {
-      margin-top: 10px;
-    }
-  }
-  .button-before {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #147BF4;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-      border: 1px solid #1890FF;
-  }
-  
-  
-  .button-before:focus {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #18AFFF;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-  }
-  
-  .button-before:hover {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #18AFFF;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-  
-  }
-  
-  .fonts-add {
-      width: 24px;
-      height: 18px;
-      font-size: 12px;
-      font-family: PingFang SC-Regular, PingFang SC;
-      font-weight: 400;
-      color: #FFFFFF;
-      line-height: 18px;
   }
 
 </style>

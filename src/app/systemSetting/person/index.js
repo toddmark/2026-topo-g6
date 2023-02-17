@@ -22,7 +22,7 @@ export default {
       return {
         tableData: [],
         config: {
-          departmentId: [],
+          departmentId: null,
           currentPage: 1,
           pageSize: 10
         },

@@ -121,12 +121,10 @@
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           </hite-main-table>
         </div>
-
-        <div class="handle-box">
-          <hite-button class="button-before" @click="confirmAccount">
-            <span class="fonts-add"> 提交 </span>
-          </hite-button>
-        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogReportTemplateVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" append-to-body @close="cronPopover=false" destroy-on-close>
@@ -168,8 +166,6 @@
     }
   }
   .account-table {
-      margin-left: 24px;
-      margin-right: 24px;
       flex: 1;
       overflow: auto;
   }
@@ -178,48 +174,4 @@
       color: #1890FF;
   }
   
-  //按钮部分
-  .button-before {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #147BF4;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-      border: 1px solid #1890FF;
-  }
-  
-  
-  .button-before:focus {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #18AFFF;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-  
-  }
-  
-  .button-before:hover {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #18AFFF;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-  
-  }
-  
-  .fonts-add {
-      width: 24px;
-      height: 18px;
-      font-size: 12px;
-      font-family: PingFang SC-Regular, PingFang SC;
-      font-weight: 400;
-      color: #FFFFFF;
-      line-height: 18px;
-  }
 </style>

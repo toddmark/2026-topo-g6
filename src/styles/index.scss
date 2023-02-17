@@ -12,7 +12,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  font-family: Microsoft YaHei;
 }
 
 label {
@@ -58,7 +58,6 @@ html {
         overflow-wrap: break-word;
         color: rgba(255, 255, 255, 1);
         font-size: 16px;
-        font-family: PingFang SC-Semibold;
         text-align: left;
         white-space: nowrap;
         line-height: 70px;
@@ -81,7 +80,6 @@ html {
     overflow-wrap: break-word;
     color: rgba(255, 255, 255, 1);
     font-size: 24px;
-    font-family: PingFang SC-Semibold;
     text-align: right;
     white-space: nowrap;
     line-height: 70px;
@@ -101,7 +99,6 @@ html {
     height: 40px;
     overflow-wrap: break-word;
     font-size: 0;
-    font-family: PingFang SC-Regular;
     text-align: left;
     white-space: nowrap;
     line-height: 40px;
@@ -112,7 +109,6 @@ html {
       overflow-wrap: break-word;
       color: rgba(255, 255, 255, 0.6);
       font-size: 14px;
-      font-family: PingFang SC-Regular;
       text-align: left;
       white-space: nowrap;
       line-height: 22px;
@@ -265,7 +261,6 @@ aside {
   display: block;
   line-height: 32px;
   font-size: 16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   color: #2c3e50;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

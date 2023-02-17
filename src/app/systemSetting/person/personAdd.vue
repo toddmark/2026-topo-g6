@@ -84,7 +84,7 @@
       </section>
     </section>
 
-    <hite-dialog title="账户表" :visible.sync="dialogAccountVisible" width="90%" height="80%" append-to-body>
+    <hite-dialog title="账户表" :visible.sync="dialogAccountVisible" width="90%" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
         <div class="account-table">
           <hite-main-table
@@ -128,24 +128,21 @@
             </template>
           </hite-main-table>
         </div>
-      
-        <div class="handle-box">
-          <hite-button class="button-before" @click="confirmAccount">
-            <span class="fonts-add"> 提交 </span>
-          </hite-button>
-        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogAccountVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" append-to-body>
+    <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
         <org-tree 
           :nodeClick="getOrgS"
         />
-        <div class="handle-box">
-          <hite-button class="button-before" @click="confirmDepartment">
-            <span class="fonts-add"> 提交 </span>
-          </hite-button>
-        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogDepartmentVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmDepartment">确定</hite-button>
       </div>
     </hite-dialog>
 </div>
@@ -203,58 +200,12 @@
     flex-direction: column;
   }
   .account-table {
-      margin-left: 24px;
-      margin-right: 24px;
       flex: 1;
       overflow: auto;
   }
   
   .table_first {
       color: #1890FF;
-  }
-  
-  //按钮部分
-  .button-before {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #147BF4;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-      border: 1px solid #1890FF;
-  }
-  
-  
-  .button-before:focus {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #18AFFF;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-  }
-  
-  .button-before:hover {
-      z-index: 999;
-      position: relative;
-      width: 56px;
-      height: 32px;
-      background: #18AFFF;
-      border-radius: 4px 4px 4px 4px;
-      opacity: 1;
-  
-  }
-  
-  .fonts-add {
-      width: 24px;
-      height: 18px;
-      font-size: 12px;
-      font-family: PingFang SC-Regular, PingFang SC;
-      font-weight: 400;
-      color: #FFFFFF;
-      line-height: 18px;
   }
   
 </style>
