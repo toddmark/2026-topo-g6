@@ -183,11 +183,12 @@
               </hite-collapse-item>
               <hite-collapse-item title="权限信息" name="3">
                 <main class="content">
-                  <div class="btns-wrapper">
+                  <!-- 新增按钮 -->
+                  <!-- <div class="btns-wrapper">
                     <hite-button type="primary" @click="createAuth"
                       >新增</hite-button
                     >
-                  </div>
+                  </div> -->
                   <!-- 角色权限 -->
                   <!-- <el-table
                     :data="form.rolesPrivilsList"
