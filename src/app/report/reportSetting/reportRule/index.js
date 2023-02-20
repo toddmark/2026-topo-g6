@@ -14,12 +14,12 @@ export default {
         selectMode: "multi",
         columns:[
           { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}}, 
-          { name: "enable", label: "管理状态", type:"enum", enum: "report_rule_status", width:80}, 
+          { name: "enable", label: "管理状态", type:"template", width:80}, 
           { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:80}, 
           { name: "nextTime", label: "下次执行时间", type: Date, width:100}, 
           { name: "lastTime", label: "最近执行时间", type: Date, width:100}, 
-          { name: "status", label: "最近执行状态", type:"enum", enum: "report_exec_status", width:100}, 
+          { name: "status", label: "最近执行状态", type:"template", width:100}, 
           { name: "updatedBy", label: "执行人", width:100 , sortable:false}
         ],
         operation:{
@@ -63,6 +63,24 @@ export default {
           this.$message.error(res.message);
         }
       })
+    },
+    getRuleStatusColor(status) {
+      if (status == "1") {
+        return "green-column"
+      } else {
+        return "red-column"
+      }
+    },
+    getExecStatusColor(status) {
+      if (status == "0") {
+        return "blue-column"
+      } else if (status == "1") {
+        return "yellow-column"
+      } else if (status == "2") {
+        return "green-column"
+      } else if (status == "3") {
+        return "red-column"
+      }
     },
     addReportRule() {
       this.$toPage({

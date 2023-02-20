@@ -34,7 +34,7 @@ export default {
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 
           { name: "endTime", label: "结束时间", type: Date, width:100}, 
           { name: "duration", label: "总耗时(秒)", width:100}, 
-          { name: "status", label: "执行状态", type:"enum", enum: "report_exec_status", width:100}, 
+          { name: "status", label: "执行状态", type:"template", width:100}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
           { name: "updatedBy", label: "执行人", width:100 , sortable:false}],
         operation:{
@@ -103,12 +103,17 @@ export default {
       if (!value) return true;
       return data.label.indexOf(value) !== -1;
     },
-    // getReportItemsList() {
-    //   reportItemsService.queryReportItemsList(this.form).then(res => {
-    //     this.tableData = res.data.rows
-    //     this.totalCount = res.data.total
-    //   })
-    // },
+    getExecStatusColor(status) {
+      if (status == "0") {
+        return "blue-column"
+      } else if (status == "1") {
+        return "yellow-column"
+      } else if (status == "2") {
+        return "green-column"
+      } else if (status == "3") {
+        return "red-column"
+      }
+    },
     batchDelReportItems() {
       let selection = this.$refs.table.getSelection();
       if(selection.length == 0) {

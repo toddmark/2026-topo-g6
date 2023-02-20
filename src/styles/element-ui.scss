@@ -133,6 +133,28 @@
 .el-checkbox__label, .el-radio__label {
   color: #fff;
 }
+.el-button--default {
+  background: #5F6B7A;
+  border: 1px solid #5F6B7A;
+  border-radius: 4px 4px 4px 4px;
+  color: #FFFFFF;
+  &:hover, &:focus {
+    background: #76818D;
+    border: 1px solid #76818D;
+    color: #FFFFFF;
+  }
+}
+.el-button--primary {
+  background: #147BF4;
+  border: 1px solid #147BF4;
+  border-radius: 4px 4px 4px 4px;
+  color: #FFFFFF;
+  &:hover, &:focus {
+    background: #3F97FF;
+    border: 1px solid #3F97FF;
+    color: #FFFFFF;
+  }
+}
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
 // ####### element dialog组件样式开始 ##########
@@ -163,7 +185,7 @@
     }
   }
   .el-dialog__body {
-    padding: 20px 24px 0px;
+    padding: 20px 24px 10px;
     background: #363A43;
   }
   .el-dialog__footer {
@@ -173,18 +195,6 @@
     padding: 0 24px;
     border-top: 1px solid #2024;
     border-radius: 0 0 8px 8px;
-    .el-button--default {
-      background: #5F6B7A;
-      border: 1px solid #5F6B7A;
-      border-radius: 4px 4px 4px 4px;
-      color: #FFFFFF;
-    }
-    .el-button--primary {
-      background: #147BF4;
-      border: 1px solid #147BF4;
-      border-radius: 4px 4px 4px 4px;
-      color: #FFFFFF;
-    }
   }
 
 }
@@ -273,17 +283,25 @@
 // ####### element菜单组件样式开始 ##########
 .el-menu {
   background-color: transparent;
-  .el-menu-item.is-active {
+  .el-menu-item {
     outline: none;
-    background-color: #e8f4ff;
+    &.is-active {
+      background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+      box-shadow: inset -2px 0px 0px 0px #147BF4;
+    }
+    &:hover:not(.is-active), &:focus:not(.is-active) {
+      background: #323543;
+    }
+  }
+  .el-submenu .el-submenu__title:hover, .el-submenu .el-submenu__title:focus {
+    background: #323543;
   }
 }
 // ####### element菜单组件样式结束 ##########
 
 // ####### element分页组件样式开始 ##########
 .el-pagination {
-  margin-top: 11px;
-  margin-bottom: 11px;
+  margin-top: 10px;
   .el-pagination__total {
       color: #FFFFFF;
   }

@@ -15,6 +15,7 @@
         <div class="header_menu flex-row">
           <div class="header_menu_items">
             <div
+              :class="[{isActive: item.name === currentTopNav}, 'top-nav']"
               v-for="(item, index) in categories"
               @click="setLeftMenu(item, index)"
               :key="index" >
@@ -77,6 +78,46 @@
     top: 50%;
     transform: translateY(-50%);
     cursor: pointer;
+  }
+}
+
+.header_menu {
+  flex: 1;
+  padding-right: 120px;
+  position: relative;
+  // minwidth是设置段落的最小宽度,使用该属性是设置一个最小的限制,设置的元素可以比指定的元素宽
+  .header_menu_items {
+    height: 70px;
+    display: flex;
+    // margin-left: 15px;
+    // justify-content: space-between;
+    // div是for循环位置
+    .top-nav {
+      height: 100%;
+      padding-left: 20px;
+      padding-right: 20px;
+      min-width: 50px;
+      cursor:pointer;
+      //cwt22.12.5修改的地方      
+      &:hover{
+        background: #393F50;
+        color:#FFFFFF; 
+      }
+      // span是字体位置
+      span {
+        height: 70px;
+        overflow-wrap: break-word;
+        color: rgba(255, 255, 255, 1);
+        font-size: 16px;
+        text-align: left;
+        white-space: nowrap;
+        line-height: 70px;
+      }
+      &.isActive {
+        background: linear-gradient(180deg, #006EF0 0%, #0459BD 100%);
+        border-bottom: 2px solid #147BF4;
+      }
+    }
   }
 }
 </style>

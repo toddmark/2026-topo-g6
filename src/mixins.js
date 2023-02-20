@@ -138,7 +138,6 @@ Vue.mixin({
       for (let i = 0; i < vvs.length; i++) {
         if (vvs[i].path === rt.path) {
           vvs.splice(i, 1);
-          console.log("vvs deleted");
           break;
         }
       }
@@ -146,7 +145,6 @@ Vue.mixin({
       for (let i = 0; i < cvs.length; i++) {
         if (cvs[i] === rt.name) {
           cvs.splice(i, 1)
-          console.log("cvs deleted");
           break
         }
       }

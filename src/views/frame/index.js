@@ -22,6 +22,7 @@ export default {
   data() {
     return {
       currentItems: [],
+      currentTopNav: null,
       childrenMenus: {},
       menuItem: homePageMenu,
       tabData: {},
@@ -56,6 +57,7 @@ export default {
     initLeftMenu() {
       const topRouteName = this.$route?.meta?.routeNames?.[0]
       if (topRouteName) {
+        this.currentTopNav = topRouteName
         for (const item of this.categories.values()) {
           if (item.name === topRouteName) {
             this.childrenMenus[item.name] = item;
@@ -102,6 +104,7 @@ export default {
       }
     },
     setLeftMenu(item, index) {
+      this.currentTopNav = item.name
       // this.secondCategories = [];
       this.childrenMenus[item.name] = item;
       this.$store.state.menus.childrenMenus = item;
