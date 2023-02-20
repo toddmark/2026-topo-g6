@@ -1,5 +1,6 @@
 <template>
   <el-select
+    v-if="!disabled"
     v-model="selValue"
     :placeholder="placeholder"
     :size="size"
@@ -7,7 +8,6 @@
     :multiple="multiple"
     :disabled="disabled"
     :clearable="clearable"
-
   >
     <el-option
       v-for="item in finalOptions"
@@ -17,6 +17,17 @@
     ></el-option>
     <slot></slot>
   </el-select>
+  <el-input
+    v-else
+    v-model="selValue"
+    :placeholder="placeholder"
+    :size="size"
+    @change="changeHandle"
+    :multiple="multiple"
+    :disabled="disabled"
+    :clearable="clearable"
+  >
+  </el-input>
 </template>
 
 <script>
@@ -25,31 +36,31 @@ export default {
   props: {
     multiple: {
       type: Boolean,
-      default: false
+      default: false,
     },
     clearable: {
       type: Boolean,
-      default: false
+      default: false,
     },
     disabled: {
       type: Boolean,
-      default: false
+      default: false,
     },
     placeholder: {
       type: String,
-      default: ""
+      default: "",
     },
     size: {
       type: String,
-      default: "mini"
+      default: "mini",
     },
     enum: {
       type: String,
-      default: "failed"
+      default: "failed",
     },
     options: {
       type: Array,
-      default: () => []
+      default: () => [],
     },
     value: {
       type: String | Number | Boolean,
@@ -60,7 +71,7 @@ export default {
   data() {
     return {
       finalOptions: [],
-      selValue: this.value
+      selValue: this.value,
     };
   },
 
@@ -72,53 +83,69 @@ export default {
     },
     options(val) {
       this.listDict();
-    }
+    },
   },
-  mounted(){
+  mounted() {
     this.listDict();
   },
   methods: {
     changeHandle(val) {
       this.$emit("input", val); //值回显父组件
-      this.$emit("change", val);// change事件
+      this.$emit("change", val); // change事件
     },
     listDict() {
-      
-      
-      //读不到enum属性，暂时没加key属性
-      if(this.enum == "failed" && this.options.length !=0){
-        //console.log("1")
-        this.finalOptions=[];
-        for (let val of this.options){
-          if(typeof val === "object"){
-            this.finalOptions.push({label:val.label,value:val.value});
-          }else{
-            this.finalOptions.push({label:val,value:val});
+      //如果disabled则使用input样式
+      if (this.disabled) {
+        if (this.enum != "failed"){
+          const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
+          let temp = dictionaryCache[this.enum].options;
+          this.finalOptions = [];
+          for (let val of temp) {
+            if (val.value === this.selValue) {
+              this.selValue = val.label;
+            }
           }
+        }else{
+          console.log("建议使用enum");
         }
+      } else {
+        //读不到enum属性，暂时没加key属性
+        if (this.enum == "failed" && this.options.length != 0) {
+          //console.log("1")
+          this.finalOptions = [];
+          for (let val of this.options) {
+            if (typeof val === "object") {
+              this.finalOptions.push({ label: val.label, value: val.value });
+            } else {
+              this.finalOptions.push({ label: val, value: val });
+            }
+          }
 
-      //读不到option属性
-      }else if(this.enum != "failed" && this.options.length ==0){
-        const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-        let temp = dictionaryCache[this.enum].options
-        this.finalOptions = []
-        for (let val of temp){
-          if(typeof val === "object"){
-            this.finalOptions.push({label:val.label,value:val.value});
-          }else{
-            this.finalOptions.push({label:val,value:val});
+          //读不到option属性
+        } else if (this.enum != "failed" && this.options.length == 0) {
+          const dictionaryCache = JSON.parse(
+            localStorage.getItem("dictionary")
+          );
+          let temp = dictionaryCache[this.enum].options;
+          this.finalOptions = [];
+          for (let val of temp) {
+            if (typeof val === "object") {
+              this.finalOptions.push({ label: val.label, value: val.value });
+            } else {
+              this.finalOptions.push({ label: val, value: val });
+            }
           }
+        } else if (this.enum == "failed" && this.options.length == 0) {
+          console.log("建议不要这样使用hiteselect组件:");
         }
-      }else if(this.enum == "failed" && this.options.length ==0){
-        console.log("建议不要这样使用hiteselect组件:")
-      }
-      //this.selValue = this.value;
-      else{
-        //console.log("4")
-        this.$message({
-              message: 'hiteselect组件使用错误:',
-              type: 'error'
-            });
+        //this.selValue = this.value;
+        else {
+          //console.log("4")
+          this.$message({
+            message: "hiteselect组件使用错误:",
+            type: "error",
+          });
+        }
       }
     },
   },

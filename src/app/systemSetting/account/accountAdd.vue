@@ -237,12 +237,18 @@
       @close="dialogQRCodeVisible = false"
       class="weixin"
     >
-    <div class="QRCode">
-      <el-image
-                style="width: 156px; height: 156px; text-align:center;margin-top: 23px;"
-                :src="require('@/icons/img/海得二维码(cwt测试用).png')"
-                title="点击查看图片"/>
-    </div>
+      <div class="QRCode">
+        <el-image
+          style="
+            width: 156px;
+            height: 156px;
+            text-align: center;
+            margin-top: 23px;
+          "
+          :src="require('@/icons/img/海得二维码(cwt测试用).png')"
+          title="点击查看图片"
+        />
+      </div>
     </hite-dialog>
   </div>
 </template>
