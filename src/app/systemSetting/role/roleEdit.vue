@@ -18,8 +18,8 @@
                 label-width="100px"
                 :rules="rules"
               >
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="角色标识" prop="name">
                       <hite-input
                         v-model="form.name"
@@ -27,8 +27,8 @@
                         :disabled="true"
                       />
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select
                         v-model="form.flag"
@@ -37,17 +37,17 @@
                         placeholder="自定义"
                       ></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="角色名称" prop="label">
                       <hite-input v-model="form.label" placeholder="请输入" />
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="24">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
                         autosize
@@ -58,8 +58,8 @@
                         maxlength="255"
                       />
                     </hite-form-item>
-                  </el-col>
-                </el-row>
+                  </hite-col>
+                </hite-row>
               </hite-form>
             </main>
           </hite-collapse-item>

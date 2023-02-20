@@ -18,13 +18,13 @@
                 :rules="rules"
               >
                 <!-- 每行24分栏 -->
-                <el-row>
-                  <el-col :span="12">
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="账户" prop="name">
                       <hite-input v-model="form.name" placeholder="请输入" />
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="标记">
                       <hite-select
                         v-model="form.flag"
@@ -33,10 +33,10 @@
                         placeholder="自定义"
                       ></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="手机号" prop="mobile">
                       <hite-input
                         v-model="form.mobile"
@@ -46,8 +46,8 @@
                         type="text"
                       />
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="状态" prop="status">
                       <hite-select
                         v-model="form.status"
@@ -56,10 +56,10 @@
                         placeholder="正常"
                       ></hite-select>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="人员" prop="userName">
                       <hite-mul-clear-input
                         :items="userItems"
@@ -75,8 +75,8 @@
                         />
                       </hite-mul-clear-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="微信">
                       <a
                         @click="(dialogQRCodeVisible = true), (weiXin = true)"
@@ -91,15 +91,15 @@
                         >已绑定</a
                       >
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
                       <hite-input v-model="form.email" placeholder="请输入" />
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="钉钉">
                       <a
                         @click="(dialogQRCodeVisible = true), (dingDing = true)"
@@ -114,10 +114,10 @@
                         >已绑定</a
                       >
                     </hite-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="24">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
                         autosize
@@ -128,8 +128,8 @@
                         maxlength="255"
                       />
                     </hite-form-item>
-                  </el-col>
-                </el-row>
+                  </hite-col>
+                </hite-row>
               </hite-form>
             </main>
           </hite-collapse-item>
