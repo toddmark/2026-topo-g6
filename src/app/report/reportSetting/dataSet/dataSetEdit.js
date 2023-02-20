@@ -24,9 +24,6 @@ export default {
         alias: [
           { required: true, message: '请输入数据集标识', trigger: 'blur' }
         ],
-        name: [
-          { required: true, message: '请输入数据集名称', trigger: 'blur' }
-        ],
         reportDataSourceId: [
           { required: true, message: '请选择数据源', trigger: 'change' }
         ],
@@ -149,6 +146,9 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
+          if(!this.form.name) {
+            this.form.name = this.form.alias
+          }
           dataSetService.editDataSet(this.form).then(res => {
             if(res.status === 200) {
               this.$message({

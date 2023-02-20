@@ -155,6 +155,17 @@
     color: #FFFFFF;
   }
 }
+.el-switch__label {
+  display: none;
+  &.el-switch__label--left {
+    position: absolute;
+    left: 50px;
+    white-space: nowrap;
+  }
+  &.is-active {
+    display: block;
+  }
+}
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
 // ####### element dialog组件样式开始 ##########

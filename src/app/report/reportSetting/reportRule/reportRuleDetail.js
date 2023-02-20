@@ -48,7 +48,7 @@ export default {
           { required: true, message: '请选择报表模板', trigger: 'change' }
         ],
         reportType: [
-          { validator: checkReportType, trigger: 'change' }
+          { validator: checkReportType, required: true, trigger: 'change' }
         ]
       },
       activeNames: ['1', '2', '3'],
@@ -65,14 +65,6 @@ export default {
   },
 
   computed: {
-    enableSwitch: {
-      get() {
-        return this.form.enable == 1
-      },
-      set(v) {
-        this.form.enable = v? 1: 2
-      }
-    },
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
       get() {
         return !this.form.reportType? []: this.form.reportType.split(',')
@@ -132,6 +124,14 @@ export default {
     },
     goback() {
       this.$router.go(-1)
+    },
+    goEdit() {
+      this.$toPage({
+        name: 'reportRuleEdit',
+        params: {
+          id: this.id
+        }
+      }, true)
     },
     reportRuleAdd() {
       this.$toPage({

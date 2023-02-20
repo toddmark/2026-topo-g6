@@ -40,7 +40,7 @@ export default {
           { required: true, message: '请输入模板内容', trigger: 'blur' }
         ],
       },
-      activeNames: ['1'],
+      activeNames: ['1', '2'],
       editorOption: {
         enableBasicAutocompletion: true,
         enableSnippets: true,
@@ -107,6 +107,14 @@ export default {
     },
     goback() {
       this.$router.go(-1)
+    },
+    goEdit() {
+      this.$toPage({
+        name: 'reportTemplateEdit',
+        params: {
+          id: this.id
+        }
+      }, true)
     },
     reportTemplateAdd() {
       this.$toPage({

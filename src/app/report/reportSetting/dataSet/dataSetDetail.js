@@ -24,9 +24,6 @@ export default {
         alias: [
           { required: true, message: '请输入数据集标识', trigger: 'blur' }
         ],
-        name: [
-          { required: true, message: '请输入数据集名称', trigger: 'blur' }
-        ],
         reportDataSourceId: [
           { required: true, message: '请选择数据源', trigger: 'change' }
         ],
@@ -70,6 +67,14 @@ export default {
     },
     goback() {
       this.$router.go(-1)
+    },
+    goEdit() {
+      this.$toPage({
+        name: 'dataSetEdit',
+        params: {
+          id: this.id
+        }
+      }, true)
     },
     dataSetAdd() {
       this.$toPage({

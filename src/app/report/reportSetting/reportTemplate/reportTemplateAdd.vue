@@ -9,7 +9,7 @@
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
-              <main class="content">
+              <main class="content"> 
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="模板名称" prop="name">
@@ -35,16 +35,20 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="模板内容" prop="file">
-                    <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="150"></editor>
+                  <hite-form-item label="描述" prop="description">
+                    <hite-input v-model="form.description" type="textarea"></hite-input>
                   </hite-form-item>
                 </hite-row>
-                <hite-row>
-                    <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea"></hite-input>
-                    </hite-form-item>
-                </hite-row>
               </main> 
+            </hite-collapse-item>
+            <hite-collapse-item title="模板内容" name="2">
+              <main class="content">
+                <hite-row>
+                  <hite-form-item label="模板内容" prop="file">
+                    <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="400"></editor>
+                  </hite-form-item>
+                </hite-row>
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>

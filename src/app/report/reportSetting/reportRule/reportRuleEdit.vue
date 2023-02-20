@@ -25,17 +25,21 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="管理状态">
-                      <hite-switch
-                        v-model="enableSwitch"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949">
-                      </hite-switch>
+                    <hite-form-item label="报表类型" prop="category">
+                      <hite-select v-model="form.category" enum="report_category"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="报表类型" prop="category">
-                      <hite-select v-model="form.category" enum="report_category"></hite-select>
+                    <hite-form-item label="管理状态">
+                      <hite-switch
+                        v-model="form.enable"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-value="1"
+                        inactive-value="2"
+                        active-text="启用"
+                        inactive-text="停用">
+                      </hite-switch>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -73,7 +77,7 @@
                   </hite-col>
                   <hite-col :span="12" v-if="form.mode == 2">
                     <hite-form-item label="定时设置">
-                      <hite-input :value="form.cron" readonly="readonly">
+                      <hite-input :value="form.cron" readonly="readonly" placeholder="请输入Cron表达式">
                         <i slot="suffix" class="el-input__icon el-icon-date" @click="cronPopover=true"></i>
                       </hite-input>
                     </hite-form-item>
@@ -108,7 +112,6 @@
                       <hite-select v-model="form.num" :options="cycleOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
-
                 </hite-row>
               </main> 
             </hite-collapse-item>
@@ -130,7 +133,7 @@
     </hite-dialog>
     <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" append-to-body @close="cronPopover=false" destroy-on-close>
       <div class="dialog-wrapper">
-        <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab"></vcrontab>
+        <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab" :hideComponent="['year']"></vcrontab>
       </div>
     </hite-dialog>
 </div>
@@ -163,26 +166,85 @@
     }
   }
   .cron-tab {
+    color: #fff;
     ::v-deep {
+      .el-tabs--border-card {
+        border: 0 none;
+      }
       .el-radio__label {
-        color: #909399;
+        color: #FFFFFF;
       }
       .el-radio__input.is-checked + .el-radio__label {
-        color: #1890ff;
+        color: #FFFFFF;
       }
       .el-input__inner {
         background-color: transparent;
         color: #909399;
+      }
+      .el-tabs__header {
+        background: #2C303B;
+        border-bottom: 1px solid #495778;
+        .el-tabs__item {
+          background: transparent;
+          margin-left: 0 !important;
+          border-bottom: 1px solid #495778;
+          &:last-child {
+            flex: 1;
+          }
+          &.is-active {
+            background: transparent;
+            border: 1px solid #495778;
+            border-bottom: 1px solid #2C303B;
+            border-top: 2px solid #147BF4;
+            color: #fff;
+          }
+        }
+      }
+      .el-tabs__content {
+        background: #363A43;
+      }
+      .popup-main {
+        background: #363A43;
+        .popup-result {
+          border: 0 none;
+          background: #424753;
+          margin-top: 30px;
+          .title {
+            color: #fff;
+            background: transparent;
+            top: -30px;
+            left: 0;
+            margin: 0;
+            text-align: left;
+          }
+        }
+        table span {
+          background: #21242C;
+          border: 1px solid #495778;
+          border-radius: 2px;
+        }
+        .pop_btn {
+          text-align: right;
+          .el-button--warning {
+            background: #5F6B7A;
+            border: 1px solid #5F6B7A;
+          }
+        }
+      }
+      .el-input-number__decrease, .el-input-number__increase {
+        background: #21242C;
+        border-color: #556487;
+      }
+      .el-input-number {
+        .el-input {
+          background: #21242C;
+        }
       }
     }
   }
   .account-table {
       flex: 1;
       overflow: auto;
-  }
-  
-  .table_first {
-      color: #1890FF;
   }
   
 </style>

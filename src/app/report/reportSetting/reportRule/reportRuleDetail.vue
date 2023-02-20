@@ -3,6 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button type="primary" @click="goEdit">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -23,19 +24,22 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="管理状态">
-                      <hite-switch
-                        v-model="enableSwitch"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
-                        disabled
-                        >
-                      </hite-switch>
+                    <hite-form-item label="报表类型" prop="category">
+                      <hite-select v-model="form.category" enum="report_category" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="报表类型" prop="category">
-                      <hite-select v-model="form.category" enum="report_category" disabled></hite-select>
+                    <hite-form-item label="管理状态">
+                      <hite-switch
+                        v-model="form.enable"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-value="1"
+                        inactive-value="2"
+                        active-text="启用"
+                        inactive-text="停用"
+                        disabled>
+                      </hite-switch>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -98,7 +102,6 @@
                       <hite-select v-model="form.num" :options="cycleOptions" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
-
                 </hite-row>
               </main> 
             </hite-collapse-item>
@@ -134,10 +137,6 @@
       height: 100%;
       overflow: auto;
     }
-  }
-  
-  .table_first {
-      color: #1890FF;
   }
   
 </style>

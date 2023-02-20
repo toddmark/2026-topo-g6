@@ -37,16 +37,20 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="模板内容" prop="file">
-                    <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="150"></editor>
-                  </hite-form-item>
-                </hite-row>
-                <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea"></hite-input>
                     </hite-form-item>
                 </hite-row>
               </main> 
+            </hite-collapse-item>
+            <hite-collapse-item title="模板内容" name="2">
+              <main class="content">
+                <hite-row>
+                  <hite-form-item label="模板内容" prop="file">
+                    <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="400"></editor>
+                  </hite-form-item>
+                </hite-row>
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
