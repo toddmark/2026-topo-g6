@@ -34,19 +34,6 @@
           <!-- <i class="save" @click="saveMenu"></i> -->
         </div>
         <div class="left-flexible-wrapper">
-          <!-- <el-tree
-            v-if="isRepeated() == false && form.type != '' "
-            class="filter-tree"
-            :data="treeData"
-            :props="defaultProps"
-            :highlight-current="true"
-            :expand-on-click-node="false"
-            node-key="id"
-            default-expand-all
-            :filter-node-method="filterNode"
-            ref="tree">
-          </el-tree> -->
-          <!--             v-else-->
           <hite-tree
             class="filter-tree"
             :data="treeData"
@@ -149,21 +136,11 @@
                     <hite-col :span="12">
                       <hite-row>
                         <hite-form-item label="界面类型">
-                          <!-- <el-select v-model="form.type" v-if="form.type === '内部页面'" :disabled="true">
-                            <el-option label="内部页面" value="内部页面"></el-option>
-                            <el-option label="仪表盘" value="仪表盘"></el-option>
-                            <el-option label="外部页面" value="外部页面"></el-option>
-                          </el-select> v-else -->
                           <hite-select
                             v-model="form.type"
                             :enum="'system_menu_type'"
                             placeholder="请选择"
                           ></hite-select>
-                          <!-- <el-select v-model="form.type">
-                            <el-option label="内部页面" value="内部页面"></el-option>
-                            <el-option label="仪表盘" value="仪表盘" :disabled="true"></el-option>
-                            <el-option label="外部页面" value="外部页面"></el-option>
-                          </el-select> -->
                         </hite-form-item>
                         <hite-form-item
                           label="仪表盘"
@@ -211,7 +188,8 @@
                       >新增</hite-button
                     >
                   </div>
-                  <el-table
+                  <!-- 角色权限 -->
+                  <!-- <el-table
                     :data="form.rolesPrivilsList"
                     :highlight-current-row="true"
                     :row-key="getRowKeys"
@@ -292,7 +270,7 @@
                         </hite-tooltip>
                       </template>
                     </el-table-column>
-                  </el-table>
+                  </el-table> -->
                 </main>
               </hite-collapse-item>
             </hite-collapse>
@@ -300,7 +278,8 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog
+    <!-- 仪表盘 -->
+    <!-- <hite-dialog
       title="仪表盘"
       :visible.sync="dialogDashBoardVisible"
       destroy-on-close
@@ -334,8 +313,31 @@
           >
         </div>
       </div>
-    </hite-dialog>
-    <hite-dialog
+    </hite-dialog> -->
+    <!-- 角色 -->
+    <!-- 显示全部role的表格 -->
+    <!-- <hite-dialog
+      destroy-on-close
+      title="选择角色"
+      :visible.sync="dialogRoleVisible"
+      width="90%"
+      height="80%"
+      @close="dialogRoleVisible = false"
+      append-to-body
+    >
+      <hite-main-table
+        ref="tableAll"
+        v-model="tableConfigAll"
+        :page="pageAll"
+        @load="loadPageAll"
+      >
+      </hite-main-table>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogRoleVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmRole">确定</hite-button>
+      </div>
+    </hite-dialog> -->
+    <!-- <hite-dialog
       title="角色"
       :visible.sync="dialogRoleVisible"
       destroy-on-close
@@ -409,8 +411,8 @@
           <hite-button type="primary" @click="confirmRole">提交</hite-button>
         </div>
       </div>
-    </hite-dialog>
-
+    </hite-dialog> -->
+    <!-- 外部界面预览 -->
     <hite-dialog
       title="预览"
       :visible.sync="dialogReviewVisible"
@@ -427,7 +429,7 @@
         <hite-button @click="dialogReviewVisible = false">取消</hite-button>
       </div>
     </hite-dialog>
-
+    <!-- 新增时提示必填项 -->
     <hite-dialog
       title="提示"
       :visible.sync="dialogAddVisible"
@@ -438,9 +440,6 @@
       :close-on-press-escape="false"
       destroy-on-close
     >
-      <!-- <hite-row>
-      <hite-col :span="12">
-        <hite-row> -->
       <hite-form
         :model="form"
         :rules="rules"
@@ -452,17 +451,14 @@
         <hite-form-item label="菜单标识" prop="name">
           <hite-input v-model="form.name" placeholder="请输入"></hite-input>
         </hite-form-item>
-        <!-- </hite-row>
-                <hite-row> -->
         <hite-form-item label="菜单名称" prop="title">
           <hite-input v-model="form.title" placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
-      <hite-button type="primary" @click="dialogAdd">保存</hite-button>
-      <hite-button type="primary" @click="dialogDel()">取消</hite-button>
-      <!-- </hite-row>
-      </hite-col>
-      </hite-row>                                   -->
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="dialogDel()">取消</hite-button>
+        <hite-button type="primary" @click="dialogAdd">保存</hite-button>
+      </div>
     </hite-dialog>
   </div>
 </template>
