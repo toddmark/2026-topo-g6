@@ -35,6 +35,24 @@
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree
+            v-if="isReadonly"
+            class="filter-tree"
+            :data="treeData"
+            :props="defaultProps"
+            :highlight-current="true"
+            :expand-on-click-node="false"
+            :draggable="false"
+            :allow-drop="allowDrop"
+            node-key="name"
+            default-expand-all
+            :filter-node-method="filterNode"
+            @node-click="getMenuInfo"
+            :render-content="renderContent"
+            ref="tree"
+          >
+          </hite-tree>
+          <hite-tree
+            v-else
             class="filter-tree"
             :data="treeData"
             :props="defaultProps"
@@ -54,7 +72,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <!-- <hite-button type="primary" @click="saveMenu">保存</hite-button> -->
+          <hite-button type="primary" v-if="isReadonly" @click="canEditor">编辑</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form
@@ -85,6 +103,7 @@
                         <hite-form-item label="菜单名称" prop="title">
                           <hite-input
                             v-model="form.title"
+                            :readonly="isReadonly"
                             placeholder="请输入"
                           ></hite-input>
                         </hite-form-item>
@@ -119,8 +138,13 @@
                   <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input
+                        autosize
                         v-model="form.description"
-                        placeholder="请输入"
+                        placeholder="请输入                    
+                        "
+                        type="textarea"
+                        maxlength="255"
+                        :readonly="isReadonly"
                       ></hite-input>
                     </hite-form-item>
                   </hite-row>
@@ -140,6 +164,7 @@
                             v-model="form.type"
                             :enum="'system_menu_type'"
                             placeholder="请选择"
+                            :readonly="isReadonly"
                           ></hite-select>
                         </hite-form-item>
                         <hite-form-item
@@ -168,7 +193,7 @@
                           prop="path"
                           v-if="form.type === 'outer'"
                         >
-                          <hite-input v-model="form.path" placeholder="请输入">
+                          <hite-input v-model="form.path" placeholder="请输入" :readonly="isReadonly">
                             <hite-button
                               slot="append"
                               icon="el-icon-view"

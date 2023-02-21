@@ -1,5 +1,5 @@
 <template>
-  <div class="container account-container">
+  <div class="container accountGroup-container">
     <hite-main-table
       ref="table"
       v-model="tableConfig"
@@ -20,6 +20,17 @@
 </script>
 
 <style lang="scss" >
-//@import "@/styles/person.scss";
-@import "@/app/systemSetting/account/account.scss";
+.accountGroup-container {
+  .el-table .el-table__body td .cell:empty::after,
+  .el-table .el-table__body td .cell > span:empty::after,
+  .el-table .el-table__body td .cell .approval:empty::after,
+  .el-table .el-table__body td .cell div:empty::after,
+  .el-table .el-table__body td .cell .line-limit-length:empty::after {
+    content: "--";
+  }
+
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
+}
 </style>

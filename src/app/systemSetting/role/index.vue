@@ -1,5 +1,5 @@
 <template>
-  <div class="container account-container">
+  <div class="container role-container">
     <!-- 修改表头样式:header-cell-style -->
     <hite-main-table
       ref="table"
@@ -19,5 +19,17 @@
 </script>
 
 <style lang="scss">
-@import "@/app/systemSetting/account/account.scss";
+.role-container {
+    .el-table .el-table__body td .cell:empty::after,
+    .el-table .el-table__body td .cell > span:empty::after,
+    .el-table .el-table__body td .cell .approval:empty::after,
+    .el-table .el-table__body td .cell div:empty::after,
+    .el-table .el-table__body td .cell .line-limit-length:empty::after {
+      content: "--";
+    }
+
+    .btns-wrapper {
+      margin-bottom: 12px;
+    }
+}
 </style>

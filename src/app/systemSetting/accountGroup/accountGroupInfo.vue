@@ -1,5 +1,5 @@
 <template>
-  <div class="container account-container">
+  <div class="container accountGroupInfo-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
@@ -19,7 +19,7 @@
                     <hite-form-item label="账户组" prop="name">
                       <hite-input
                         v-model="form.name"
-                        placeholder="请输入"
+                        placeholder=""
                         readonly="readonly"
                       />
                     </hite-form-item>
@@ -40,8 +40,7 @@
                     <hite-form-item label="描述" prop="description">
                       <hite-input
                         autosize
-                        placeholder="请输入
-                    "
+                        placeholder=""
                         v-model="form.description"
                         type="textarea"
                         maxlength="255"
@@ -121,6 +120,7 @@
 
               <!-- 这里是role的表单 -->
               <hite-static-table
+                style="margin-top: 20px;"
                 ref="tableRoleSelected"
                 :value="
                   tableRoleSelected.slice(
@@ -157,5 +157,17 @@
 </script>
 
 <style lang="scss">
-@import "@/app/systemSetting/account/account.scss";
+.accountGroupInfo-container {
+  .el-table .el-table__body td .cell:empty::after,
+  .el-table .el-table__body td .cell > span:empty::after,
+  .el-table .el-table__body td .cell .approval:empty::after,
+  .el-table .el-table__body td .cell div:empty::after,
+  .el-table .el-table__body td .cell .line-limit-length:empty::after {
+    content: "--";
+  }
+
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
+}
 </style>

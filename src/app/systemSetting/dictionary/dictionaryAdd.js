@@ -22,6 +22,9 @@ export default {
       rules: {
         name: [
           { required: true, message: '请输入字典标识', trigger: 'blur' }
+        ],
+        options: [
+          { required: true }
         ]
       },
       activeNames: ['1', '2'],

@@ -55,6 +55,9 @@ export default {
           { required: true, message: "手机号不能为空", trigger: "blur" },
           { min: 11, message: "手机号要为11位", trigger: "blur" },
           //{ type:'number',message: "手机号需为数字", trigger: "blur"}
+        ],
+        role: [
+          { required: true }
         ]
       },
       userItems: null,

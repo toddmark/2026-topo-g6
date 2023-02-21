@@ -25,7 +25,11 @@ export default {
       },
 
       activeName1: ['1', '2'],
-      rules: { name: [{ required: true }] },
+      rules: {
+        name: [{ required: true }],
+        role: [{ required: true }],
+        account: [{ required: true }]
+      },
 
 
       //账户selected表      

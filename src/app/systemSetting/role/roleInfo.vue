@@ -1,5 +1,5 @@
 <template>
-  <div class="container account-container">
+  <div class="container roleInfo-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="roleBack">返回</hite-button>
@@ -135,5 +135,17 @@
 </script>
 
 <style lang="scss">
-@import "@/app/systemSetting/account/account.scss";
+.roleInfo-container {
+  .el-table .el-table__body td .cell:empty::after,
+  .el-table .el-table__body td .cell > span:empty::after,
+  .el-table .el-table__body td .cell .approval:empty::after,
+  .el-table .el-table__body td .cell div:empty::after,
+  .el-table .el-table__body td .cell .line-limit-length:empty::after {
+    content: "--";
+  }
+
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
+}
 </style>

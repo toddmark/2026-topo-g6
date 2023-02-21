@@ -77,33 +77,45 @@
             </hite-collapse-item>
             <hite-collapse-item title="选项信息" name="2">
               <main class="content">
-                <div class="btns-wrapper">
-                  <hite-button type="primary" @click="createOption"
-                    >新增</hite-button
-                  >
-                </div>
-
-                <hite-static-table
-                  ref="table"
-                  :value="form.options"
-                  :config="tableConfig"
-                >
-                  <template slot-scope="scope" slot="row">
-                    <div>
-                      <hite-select
-                        v-if="form.dataType == 'boolean'"
-                        v-model="scope.row.value"
-                        :options="boolean_options"
-                        placeholder="false"
-                      ></hite-select>
-                      <hite-input
-                        v-else
-                        v-model="scope.row.value"
-                        placeholder="请输入"
-                      ></hite-input>
+                <hite-form-item label="选项" prop="options">
+                  <div style="border: 1px solid #20242f">
+                    <div class="btns-wrapper">
+                      <a
+                        @click="createOption"
+                        style="margin-left: 10px; color: #39adff"
+                      >
+                        <svg-icon
+                          icon-class="add"
+                          style="width: 16px; height: 16px"
+                          class-name="add"
+                        />
+                        新增</a
+                      >
                     </div>
-                  </template>
-                </hite-static-table>
+
+                    <hite-static-table
+                      ref="table"
+                      :value="form.options"
+                      :config="tableConfig"
+                    >
+                      <template slot-scope="scope" slot="row">
+                        <div>
+                          <hite-select
+                            v-if="form.dataType == 'boolean'"
+                            v-model="scope.row.value"
+                            :options="boolean_options"
+                            placeholder="false"
+                          ></hite-select>
+                          <hite-input
+                            v-else
+                            v-model="scope.row.value"
+                            placeholder="请输入"
+                          ></hite-input>
+                        </div>
+                      </template>
+                    </hite-static-table>
+                  </div>
+                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>

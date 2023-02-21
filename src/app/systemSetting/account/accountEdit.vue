@@ -1,5 +1,5 @@
 <template>
-  <div class="container account-container">
+  <div class="container accountEdit-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
@@ -10,14 +10,14 @@
       </div>
       <div class="main-content">
         <hite-collapse v-model="activeName1">
-          <hite-collapse-item title="基本信息" name="1">
-            <main class="content">
-              <hite-form
-                ref="form"
-                :model="form"
-                label-width="100px"
-                :rules="rules"
-              >
+          <hite-form
+            ref="form"
+            :model="form"
+            label-width="100px"
+            :rules="rules"
+          >
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
                 <!-- 每行24分栏 -->
                 <hite-row>
                   <hite-col :span="12">
@@ -67,6 +67,7 @@
                         paramKey="userId"
                         paramLabel="userName"
                         @closeItem="closePerson"
+                        placeholder="请输入"
                       >
                         <svg-icon
                           icon-class="select"
@@ -131,47 +132,64 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </hite-form>
-            </main>
-          </hite-collapse-item>
+              </main>
+            </hite-collapse-item>
 
-          <hite-collapse-item title="角色信息" name="2">
-            <main class="content">
-              <div class="btns-wrapper">
-                <hite-button type="primary" @click="dialogRoleVisible = true"
-                  >选择</hite-button
-                >
-                <hite-button type="primary" @click="roleDelAll"
-                  >删除</hite-button
-                >
-              </div>
-              <hite-static-table
-                ref="tableSelected"
-                :value="
-                  tableRoleSelected.slice(
-                    (currentPageSelected - 1) * pageSizeSelected,
-                    currentPageSelected * pageSizeSelected
-                  )
-                "
-                :config="tableConfigSelected"
-              >
-              </hite-static-table>
+            <hite-collapse-item title="角色信息" name="2">
+              <main class="content">
+                <hite-form-item label="角色" prop="role">
+                  <div style="border: 1px solid #20242f">
+                    <div class="btns-wrapper">
+                      <a
+                        @click="dialogRoleVisible = true"
+                        style="margin-left: 10px; color: #39adff"
+                      >
+                        <svg-icon
+                          icon-class="select-blue"
+                          style="width: 16px; height: 16px"
+                          class-name="select-blue"
+                        />
+                        选择</a
+                      >
+                      <a @click="roleDelAll" style="color: #39adff">
+                      <svg-icon
+                        icon-class="account-del"
+                        style="width: 16px; height: 16px"
+                        class-name="account-del"
+                      />
+                      删除</a>
+                    </div>
 
-              <div class="pagination">
-                <el-pagination
-                  @size-change="handleSizeChangeSelected"
-                  @current-change="handleCurrentChangeSelected"
-                  :current-page="currentPageSelected"
-                  :page-sizes="pageSizesSelected"
-                  :page-size="pageSizeSelected"
-                  layout="total, sizes, prev, pager, next, jumper"
-                  :total="totalCountSelected"
-                  popper-class="select_bottom"
-                >
-                </el-pagination>
-              </div>
-            </main>
-          </hite-collapse-item>
+                    <hite-static-table
+                      ref="tableSelected"
+                      :value="
+                        tableRoleSelected.slice(
+                          (currentPageSelected - 1) * pageSizeSelected,
+                          currentPageSelected * pageSizeSelected
+                        )
+                      "
+                      :config="tableConfigSelected"
+                    >
+                    </hite-static-table>
+                  </div>
+                </hite-form-item>
+
+                <div class="pagination">
+                  <el-pagination
+                    @size-change="handleSizeChangeSelected"
+                    @current-change="handleCurrentChangeSelected"
+                    :current-page="currentPageSelected"
+                    :page-sizes="pageSizesSelected"
+                    :page-size="pageSizeSelected"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="totalCountSelected"
+                    popper-class="select_bottom"
+                  >
+                  </el-pagination>
+                </div>
+              </main>
+            </hite-collapse-item>
+          </hite-form>
         </hite-collapse>
       </div>
     </div>
@@ -225,11 +243,23 @@
 
     <hite-dialog
       destroy-on-close
-      title="扫码绑定账号"
+      title="微信扫码绑定账号"
       :visible.sync="dialogQRCodeVisible"
       @close="dialogQRCodeVisible = false"
+      class="weixin"
     >
-      <img src="@/icons/img/海得二维码(cwt测试用).png" />
+      <div class="QRCode">
+        <el-image
+          style="
+            width: 156px;
+            height: 156px;
+            text-align: center;
+            margin-top: 23px;
+          "
+          :src="require('@/icons/img/海得二维码(cwt测试用).png')"
+          title="点击查看图片"
+        />
+      </div>
     </hite-dialog>
   </div>
 </template>
@@ -238,5 +268,59 @@
 </script>
 
 <style lang="scss">
-@import "@/app/systemSetting/account/account.scss";
+.accountEdit-container {
+  .el-table {
+    background-color: #2c303b;
+    border: none;
+    border-collapse: collapse;
+  }
+  .el-table .el-table__body td .cell:empty::after,
+  .el-table .el-table__body td .cell > span:empty::after,
+  .el-table .el-table__body td .cell .approval:empty::after,
+  .el-table .el-table__body td .cell div:empty::after,
+  .el-table .el-table__body td .cell .line-limit-length:empty::after {
+    content: "--";
+  }
+
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
+
+  //需要起名不同于account-container
+  .QRCode {
+    height: 200px;
+    width: 200px;
+    background: white;
+    display: inline-block;
+    border-radius: 8px 8px 8px 8px;
+  }
+  .el-dialog__wrapper {
+    text-align: center;
+    .el-dialog {
+      width: 360px;
+      height: 400px;
+      background: transparent;
+    }
+    .el-dialog__header {
+      height: 100px;
+      background-color: #363a43;
+      border: none;
+      padding: 0 24px;
+      .el-dialog__title {
+        font-size: 24px;
+        font-weight: 500;
+        color: #ffffff;
+        line-height: 100px;
+        text-align: center;
+        display: inline-block;
+      }
+    }
+    .el-dialog__body {
+      height: 300px;
+      padding: 20px 24px 0px;
+      background: #363a43;
+      //text-align:center;
+    }
+  }
+}
 </style>

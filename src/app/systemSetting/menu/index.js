@@ -144,6 +144,7 @@ export default {
         roles: [],
         privils: []
       },
+      edite: false,
 
       // dialogRoleVisible: false,
       // multipleSelectionAll: [],
@@ -166,6 +167,9 @@ export default {
     },
   },
   computed: {
+    isReadonly() {
+      return !this.toAdd && !this.edite
+    }
   },
   created() {
     //暂时不考虑权限和仪表盘
@@ -174,6 +178,9 @@ export default {
     //this.getRoles()
   },
   methods: {
+    canEditor() {
+      this.edite = true
+    },
     allowDrop(draggingNode, dropNode, type) {
       if (dropNode.data.type != "group" && dropNode.data.flag == 0 && type != "prev") {
         return false
@@ -192,6 +199,7 @@ export default {
         }
         this.form = this.treeData[0]
       })
+      this.edite = false
       this.toAdd = false
       this.isSelectNodeLeaf = false
       //debugger
@@ -366,10 +374,10 @@ export default {
         <span class="custom-tree-node" on-mouseover={() => { this.$set(data, 'is_show', true) }} on-mouseout={() => { this.$set(data, 'is_show', false) }}>
           <span>{node.label}</span>
           <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
-            {(data.flag == '0' && data.type == 'group') && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
-            {data.flag != '0' && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
+            {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
+            {(!this.toAdd && !this.edite) || data.flag != '0' && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
             {/* <i class="btn-icon el-icon-edit" on-click={(e) => this.newMenu(e, data.name)}></i> */}
-            {data.flag !== '0' && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMenu(e, data.name, node, data)}></i>}
+            {(!this.toAdd && !this.edite) || data.flag !== '0' && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMenu(e, data.name, node, data)}></i>}
           </span>
         </span>
       );

@@ -1,12 +1,13 @@
 <template>
   <el-select
-    v-if="!disabled"
+    v-if="!disabled && !readonly"
     v-model="selValue"
     :placeholder="placeholder"
     :size="size"
     @change="changeHandle"
     :multiple="multiple"
     :disabled="disabled"
+    :readonly="readonly"
     :clearable="clearable"
   >
     <el-option
@@ -25,6 +26,7 @@
     @change="changeHandle"
     :multiple="multiple"
     :disabled="disabled"
+    :readonly="readonly"
     :clearable="clearable"
   >
   </el-input>
@@ -43,6 +45,10 @@ export default {
       default: false,
     },
     disabled: {
+      type: Boolean,
+      default: false,
+    },
+    readonly: {
       type: Boolean,
       default: false,
     },
@@ -84,6 +90,12 @@ export default {
     options(val) {
       this.listDict();
     },
+    disabled(val) {
+      this.listDict();
+    },
+    readonly(val) {
+      this.listDict();
+    },
   },
   mounted() {
     this.listDict();
@@ -95,7 +107,7 @@ export default {
     },
     listDict() {
       //如果disabled则使用input样式
-      if (this.disabled) {
+      if (this.disabled || this.readonly) {
         if (this.enum != "failed"){
           const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
           let temp = dictionaryCache[this.enum].options;

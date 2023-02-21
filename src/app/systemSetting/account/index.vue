@@ -126,8 +126,18 @@
 </script>
 
 <style lang="scss">
-@import "@/app/systemSetting/account/account.scss";
+.account-container{
+  .el-table .el-table__body td .cell:empty::after,
+  .el-table .el-table__body td .cell > span:empty::after,
+  .el-table .el-table__body td .cell .approval:empty::after,
+  .el-table .el-table__body td .cell div:empty::after,
+  .el-table .el-table__body td .cell .line-limit-length:empty::after {
+    content: "--";
+  }
 
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
 .passwordAlert {
   position: relative;
   //width: 528px;
@@ -141,5 +151,7 @@
   color: #39adff;
   line-height: 48px;
   text-align: center;
+}
+  
 }
 </style>
