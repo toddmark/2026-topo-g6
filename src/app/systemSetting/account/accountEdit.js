@@ -20,7 +20,8 @@ export default {
         updatedTime: "",
         userId: null,
         userName: "",
-        wechat: ""
+        wechat: "",
+        role: ""
       },
 
 
@@ -279,6 +280,8 @@ export default {
     //保存账号信息并跳转Account界面并传数据过去
     //暂时就id不能变！！！！！！！！！！！！！！！！
     saveAccount() {
+      //为了防止rules报错跳出来
+      this.form.role="success"
       this.tableDataBackToAccount["name"] = this.form.name;
       this.tableDataBackToAccount["mobile"] = "" + this.form.mobile;
       this.tableDataBackToAccount["userId"] = this.form.userId;

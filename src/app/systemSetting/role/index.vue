@@ -1,17 +1,19 @@
 <template>
   <div class="container role-container">
     <div class="main-wrapper">
-      <hite-main-table
-        ref="table"
-        v-model="tableConfig"
-        :page="page"
-        @load="loadPage"
-      >
-        <template #headers>
-          <hite-button type="primary" @click="roleAdd">新增</hite-button>
-          <hite-button type="primary" @click="roleDelAll">删除</hite-button>
-        </template>
-      </hite-main-table>
+      <div class="main-content">
+        <hite-main-table
+          ref="table"
+          v-model="tableConfig"
+          :page="page"
+          @load="loadPage"
+        >
+          <template #headers>
+            <hite-button type="primary" @click="roleAdd">新增</hite-button>
+            <hite-button type="primary" @click="roleDelAll">删除</hite-button>
+          </template>
+        </hite-main-table>
+      </div>
     </div>
   </div>
 </template>
