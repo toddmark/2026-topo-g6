@@ -85,9 +85,11 @@ export default {
 
     lockUnlockStatus(row) {
       //暂时只有两个状态
-      if (row.status == "1") row.status = "0"
-      else row.status = "1"
-      accountService.accountStatus(row.id, row.status).then(res => {
+      let temp = ''
+      if (row.status == "1") 
+        temp = "0"
+      else temp = "1"
+      accountService.accountStatus(row.id, temp).then(res => {
         if (res.status === 200) {
           this.$message({
             message: row.status == 1 ? '锁定成功' : '解锁成功',
