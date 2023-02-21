@@ -72,7 +72,9 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" v-if="isReadonly" @click="canEditor">编辑</hite-button>
+          <hite-button type="primary" v-if="isReadonly" @click="canEditor"
+            >编辑</hite-button
+          >
         </div>
         <section class="right-flexible-wrapper">
           <hite-form
@@ -122,13 +124,16 @@
                             </div>
                             <div class="avater-noImg" v-else>
                               <svg-icon
-                                icon-class="close"
+                                icon-class="close-white"
                                 style="
                                   transform: rotate(45deg);
                                   width: 16px;
                                   height: 16px;
                                 "
                               ></svg-icon>
+                            </div>
+                            <div class="avater-word">
+                              <span>(请上传png格式图片,尺寸16*16像素)</span>
                             </div>
                           </div>
                         </hite-form-item>
@@ -193,7 +198,11 @@
                           prop="path"
                           v-if="form.type === 'outer'"
                         >
-                          <hite-input v-model="form.path" placeholder="请输入" :readonly="isReadonly">
+                          <hite-input
+                            v-model="form.path"
+                            placeholder="请输入"
+                            :readonly="isReadonly"
+                          >
                             <hite-button
                               slot="append"
                               icon="el-icon-view"
@@ -576,7 +585,7 @@
     }
     .avater {
       display: flex;
-      align-items: center;
+      //align-items: center;
     }
     .avater-img {
       width: 75px;
@@ -585,6 +594,13 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .avater-word {
+      margin-left: 10px;
+      padding: 2px;
+      display: flex;
     }
     .avater-noImg {
       width: 75px;
@@ -593,6 +609,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      cursor: pointer;
     }
   }
   .custom-tree-node {
