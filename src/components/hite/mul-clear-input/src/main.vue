@@ -19,6 +19,7 @@
       ref="reference"
       type="text"
       class="input-box"
+      :placeholder="currPlaceHolder"
       :readonly="true">
       <template v-slot:append>
         <slot></slot>
@@ -46,7 +47,8 @@ export default {
     multiple: {
       type: Boolean,
       default: false
-    }
+    },
+    placeholder: String
   },
   model: {},
   data() {
@@ -57,6 +59,13 @@ export default {
     };
   },
   computed: {
+    currPlaceHolder() {
+      if(this.getItems !=null && this.getItems.length > 0) {
+        return ''
+      } else {
+        return this.placeholder
+      }
+    },
     getItems() {
       if(this.multiple) { // 多选
         if(typeof this.items[0] == 'object') { // 数组每一项是对象类型
@@ -91,7 +100,6 @@ export default {
     }
   },
   mounted() {
-    console.log('this.seriItems:', this.seriItems);
     const input = this.$refs.reference.$el.querySelector('input');
     this.initialInputHeight = input.getBoundingClientRect().height
     this.$nextTick(() => {
