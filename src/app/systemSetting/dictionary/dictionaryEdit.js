@@ -8,7 +8,7 @@ export default {
       form: {
         name: '',
         label: '',
-        dataType: '',
+        dataType: 'string',
         flag: '',
         description: '',
         options: [],

@@ -7,7 +7,7 @@ export default {
       form: {
         name: '',
         label: '',
-        dataType: '',
+        dataType: 'string',
         flag: '自定义',
         description: '',
         options: [],

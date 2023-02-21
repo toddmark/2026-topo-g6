@@ -101,9 +101,9 @@ export default {
         return
       }
       dictionaryService.deleteDictionarys(row.name).then(res => {
-        if (res.status === 200) {
+        if (res.status === 200) {         
           this.$message({
-            message: '删除成功' + res.message,
+            message: '删除成功',
             type: 'success',
             onClose: () => {
               this.$refs.table.reloadData();
