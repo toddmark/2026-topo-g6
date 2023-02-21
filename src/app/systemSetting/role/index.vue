@@ -1,17 +1,18 @@
 <template>
   <div class="container role-container">
-    <!-- 修改表头样式:header-cell-style -->
-    <hite-main-table
-      ref="table"
-      v-model="tableConfig"
-      :page="page"
-      @load="loadPage"
-    >
-      <template #headers>
-        <hite-button type="primary" @click="roleAdd">新增</hite-button>
-        <hite-button type="primary" @click="roleDelAll">删除</hite-button>
-      </template>
-    </hite-main-table>
+    <div class="main-wrapper">
+      <hite-main-table
+        ref="table"
+        v-model="tableConfig"
+        :page="page"
+        @load="loadPage"
+      >
+        <template #headers>
+          <hite-button type="primary" @click="roleAdd">新增</hite-button>
+          <hite-button type="primary" @click="roleDelAll">删除</hite-button>
+        </template>
+      </hite-main-table>
+    </div>
   </div>
 </template>
   
@@ -20,16 +21,16 @@
 
 <style lang="scss">
 .role-container {
-    .el-table .el-table__body td .cell:empty::after,
-    .el-table .el-table__body td .cell > span:empty::after,
-    .el-table .el-table__body td .cell .approval:empty::after,
-    .el-table .el-table__body td .cell div:empty::after,
-    .el-table .el-table__body td .cell .line-limit-length:empty::after {
-      content: "--";
-    }
+  .el-table .el-table__body td .cell:empty::after,
+  .el-table .el-table__body td .cell > span:empty::after,
+  .el-table .el-table__body td .cell .approval:empty::after,
+  .el-table .el-table__body td .cell div:empty::after,
+  .el-table .el-table__body td .cell .line-limit-length:empty::after {
+    content: "--";
+  }
 
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
+  .btns-wrapper {
+    margin-bottom: 12px;
+  }
 }
 </style>
