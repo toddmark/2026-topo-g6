@@ -282,7 +282,6 @@ export default {
 
       //判断是否重复要传入后台
       this.$refs.form.validate((valid) => {
-        if (valid) {
           accountService.addAccount(this.tableDataBackToAccount).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -297,10 +296,6 @@ export default {
               this.$message.error(res.message);
             }
           })
-        }
-        else {
-          return false
-        }
       })
     },
 
