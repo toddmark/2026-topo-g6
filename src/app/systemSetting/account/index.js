@@ -92,7 +92,7 @@ export default {
       accountService.accountStatus(row.id, temp).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: row.status == 1 ? '锁定成功' : '解锁成功',
+            message: row.status == 0 ? '锁定成功' : '解锁成功',
             type: 'success',
             onClose: () => {
               this.$refs.table.reloadData();
@@ -100,7 +100,7 @@ export default {
           });
         } else {
           this.$message({
-            message: (row.status == 1 ? '锁定失败：' : '解锁失败：') + res.message,
+            message: (row.status == 0 ? '锁定失败：' : '解锁失败：') + res.message,
             type: 'error'
           });
         }
