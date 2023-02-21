@@ -48,7 +48,7 @@ export default {
             , { name: "unLock", label: "重置密码", icon: "account-resetpasswd", act: this.visible }
             , {
             name: "delete", label: "删除", icon: "account-del", act: this.accountDel, validate: (row, index) => {
-              return row.flag == "1" && row.status == "0";
+              return row.flag == "1";
             }
           }],
           width: 100
