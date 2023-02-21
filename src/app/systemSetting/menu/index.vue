@@ -132,7 +132,7 @@
                                 "
                               ></svg-icon>
                             </div>
-                            <div class="avater-word">
+                            <div class="avater-word" v-if="form.icon == ''">
                               <span>(请上传png格式图片,尺寸16*16像素)</span>
                             </div>
                           </div>
