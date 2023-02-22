@@ -71,12 +71,13 @@
                         选择</a
                       >
                       <a @click="accountDelAll" style="color: #39adff">
-                      <svg-icon
-                        icon-class="account-del"
-                        style="width: 16px; height: 16px"
-                        class-name="account-del"
-                      />
-                      删除</a>
+                        <svg-icon
+                          icon-class="account-del"
+                          style="width: 16px; height: 16px"
+                          class-name="account-del"
+                        />
+                        删除</a
+                      >
                     </div>
 
                     <hite-static-table
@@ -144,7 +145,11 @@
                 </div>
 
                 <!-- 这里是role的表单 -->
-                <hite-form-item label="角色" prop="role" style="margin-top: 20px;">
+                <hite-form-item
+                  label="角色"
+                  prop="role"
+                  style="margin-top: 20px"
+                >
                   <div style="border: 1px solid #20242f">
                     <div class="btns-wrapper">
                       <a
@@ -159,12 +164,13 @@
                         选择</a
                       >
                       <a @click="roleDelAll" style="color: #39adff">
-                      <svg-icon
-                        icon-class="account-del"
-                        style="width: 16px; height: 16px"
-                        class-name="account-del"
-                      />
-                      删除</a>
+                        <svg-icon
+                          icon-class="account-del"
+                          style="width: 16px; height: 16px"
+                          class-name="account-del"
+                        />
+                        删除</a
+                      >
                     </div>
                     <hite-static-table
                       ref="tableRoleSelected"

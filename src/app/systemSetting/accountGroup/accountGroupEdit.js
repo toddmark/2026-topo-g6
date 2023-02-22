@@ -27,9 +27,9 @@ export default {
 
       activeName1: ['1', '2'],
       rules: {
-        name: [{ required: true }],
-        role: [{ required: true }],
-        account: [{ required: true }]
+        name: [{ required: true, message: '请输入账户组名称', trigger: 'blur'  }],
+        role: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }],
+        account: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }]
       },
 
 
