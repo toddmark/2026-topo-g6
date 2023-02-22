@@ -288,7 +288,7 @@ export default {
           accountService.addAccount(this.tableDataBackToAccount).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: '新增成功,还要判断是否重复',
+                message: '新增成功',
                 type: 'success',
                 onClose: () => {
                   // this.$router.go(-1)

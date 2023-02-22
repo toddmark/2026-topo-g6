@@ -10,9 +10,9 @@
       </div>
       <div class="main-content">
         <hite-collapse v-model="activeName1">
-          <hite-collapse-item title="基本信息" name="1">
-            <main class="content">
-              <hite-form ref="form" :model="form" label-width="100px">
+          <hite-form ref="form" :model="form" label-width="100px">
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
                 <!-- 每行24分栏 -->
                 <hite-row>
                   <hite-col :span="12">
@@ -121,39 +121,40 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </hite-form>
-            </main>
-          </hite-collapse-item>
+              </main>
+            </hite-collapse-item>
 
-          <hite-collapse-item title="角色信息" name="2">
-            <main class="content">
-              <hite-static-table
-                ref="tableSelected"
-                :value="
-                  tableRoleSelected.slice(
-                    (currentPageSelected - 1) * pageSizeSelected,
-                    currentPageSelected * pageSizeSelected
-                  )
-                "
-                :config="tableConfigSelected"
-              >
-              </hite-static-table>
-
-              <div class="pagination">
-                <el-pagination
-                  @size-change="handleSizeChangeSelected"
-                  @current-change="handleCurrentChangeSelected"
-                  :current-page="currentPageSelected"
-                  :page-sizes="pageSizesSelected"
-                  :page-size="pageSizeSelected"
-                  layout="total, sizes, prev, pager, next, jumper"
-                  :total="totalCountSelected"
-                  popper-class="select_bottom"
-                >
-                </el-pagination>
-              </div>
-            </main>
-          </hite-collapse-item>
+            <hite-collapse-item title="角色信息" name="2">
+              <main class="content">
+                <hite-form-item label="角色">
+                  <hite-static-table
+                    ref="tableSelected"
+                    :value="
+                      tableRoleSelected.slice(
+                        (currentPageSelected - 1) * pageSizeSelected,
+                        currentPageSelected * pageSizeSelected
+                      )
+                    "
+                    :config="tableConfigSelected"
+                  >
+                  </hite-static-table>
+                </hite-form-item>
+                <div class="pagination">
+                  <el-pagination
+                    @size-change="handleSizeChangeSelected"
+                    @current-change="handleCurrentChangeSelected"
+                    :current-page="currentPageSelected"
+                    :page-sizes="pageSizesSelected"
+                    :page-size="pageSizeSelected"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="totalCountSelected"
+                    popper-class="select_bottom"
+                  >
+                  </el-pagination>
+                </div>
+              </main>
+            </hite-collapse-item>
+          </hite-form>
         </hite-collapse>
       </div>
     </div>

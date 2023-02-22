@@ -154,26 +154,38 @@ export default {
 
     //保存账号信息并跳转Account界面并传数据过去
     saveRole() {
-      if (this.form.label == "")
-        this.form.label = this.form.name
-      //this.tableDataBackToRole["id"] = parseInt(this.$route.params.id)
-      this.tableDataBackToRole["name"] = this.form.name;
-      this.tableDataBackToRole["label"] = this.form.label;
-      this.tableDataBackToRole["description"] = this.form.description;
-      this.tableDataBackToRole["flag"] = this.form.flag;
-      this.tableDataBackToRole["accountIdList"] = []
-      for (let i = 0; i < this.tableAccountSelected.length; i++) {
-        this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
-      }
-      //this.tableDataBackToRole["permission"] = [];      
       this.$refs.form.validate((valid) => {
         if (valid) {
+
+          var numReg = /^[a-zA-Z_]+$/
+          var numRe = new RegExp(numReg)
+          if (this.form.name != '' && !numRe.test(this.form.name)) {
+            this.$message({
+              message: '标识必须为全英文或下划线',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.form.label == "") {
+            this.form.label = this.form.nam
+          }
+          //this.tableDataBackToRole["id"] = parseInt(this.$route.params.id)
+          this.tableDataBackToRole["name"] = this.form.name;
+          this.tableDataBackToRole["label"] = this.form.label;
+          this.tableDataBackToRole["description"] = this.form.description;
+          this.tableDataBackToRole["flag"] = this.form.flag;
+          this.tableDataBackToRole["accountIdList"] = []
+          this.tableDataBackToRole["label"] = this.form.label
+          for (let i = 0; i < this.tableAccountSelected.length; i++) {
+            this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
+          }
+          //this.tableDataBackToRole["permission"] = [];  
           //判断是否重复要传入后台
           roleService.addRole(this.tableDataBackToRole).then(res => {
 
             if (res.status === 200) {
               this.$message({
-                message: '新增成功,还要判断是否重复',
+                message: '新增成功',
                 type: 'success',
                 onClose: () => {
                   // this.$router.go(-1)

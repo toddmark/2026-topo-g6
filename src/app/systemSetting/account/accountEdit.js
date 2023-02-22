@@ -338,7 +338,7 @@ export default {
           accountService.editAccount(this.tableDataBackToAccount).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: '编辑成功,还要判断是否重复',
+                message: '编辑成功',
                 type: 'success',
                 onClose: () => {
                   // this.$router.go(-1)

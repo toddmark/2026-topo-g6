@@ -75,30 +75,32 @@
             </hite-collapse-item>
             <hite-collapse-item title="选项信息" name="2">
               <main class="content">
-                <hite-static-table
-                  ref="table"
-                  :readonly="true"
-                  :value="form.options"
-                  :config="tableConfig"
-                >
-                  <template slot-scope="scope" slot="row">
-                    <div>
-                      <hite-select
-                        v-if="form.dataType == 'boolean'"
-                        v-model="scope.row.value"
-                        :options="boolean_options"
-                        placeholder="false"
-                        :readonly="true"
-                      ></hite-select>
-                      <hite-input
-                        v-else
-                        v-model="scope.row.value"
-                        placeholder=""
-                        :readonly="true"
-                      ></hite-input>
-                    </div>
-                  </template>
-                </hite-static-table>
+                <hite-form-item label="选项">
+                  <hite-static-table
+                    ref="table"
+                    :readonly="true"
+                    :value="form.options"
+                    :config="tableConfig"
+                  >
+                    <template slot-scope="scope" slot="row">
+                      <div>
+                        <hite-select
+                          v-if="form.dataType == 'boolean'"
+                          v-model="scope.row.value"
+                          :options="boolean_options"
+                          placeholder="false"
+                          :readonly="true"
+                        ></hite-select>
+                        <hite-input
+                          v-else
+                          v-model="scope.row.value"
+                          placeholder=""
+                          :readonly="true"
+                        ></hite-input>
+                      </div>
+                    </template>
+                  </hite-static-table>
+                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>

@@ -13,11 +13,6 @@ export default {
         description: '',
         options: [],
       },
-      rules: {
-        name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
-        ]
-      },
       activeNames: ['1', '2'],
       // dictionaryTableData: [],
       dictionaryTotalCount: 0,

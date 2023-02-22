@@ -369,7 +369,7 @@ export default {
       accountGroupService.editAccountGroup(this.tableDataBackToAccountGroup).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: '编辑成功,还要判断是否重复',
+            message: '编辑成功',
             type: 'success',
             onClose: () => {
               this.$toPage({ name: "accountGroup", }, true);

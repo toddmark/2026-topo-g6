@@ -13,7 +13,7 @@ export default {
         id: null,
         name: "",
         updatedBy: "",
-        updatedTime: ""
+        updatedTime: "",
       },
 
       tableDataBackToAccountGroup: {
@@ -307,7 +307,7 @@ export default {
       accountGroupService.addAccountGroup(this.tableDataBackToAccountGroup).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: '新增成功,还要判断是否重复',
+            message: '新增成功',
             type: 'success',
             onClose: () => {
               this.$toPage({ name: "accountGroup", }, true);

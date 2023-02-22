@@ -108,7 +108,7 @@
                           <hite-input
                             v-else
                             v-model="scope.row.value"
-                            placeholder="请输入"
+                            placeholder=""
                           ></hite-input>
                         </div>
                       </template>

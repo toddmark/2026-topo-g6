@@ -24,7 +24,7 @@ export default {
           { required: true, message: '请输入字典标识', trigger: 'blur' }
         ],
         options: [
-          { required: true }
+          { required: true, message: '请新增选项', trigger: 'blur'  }
         ]
       },
       activeNames: ['1', '2'],
@@ -177,7 +177,7 @@ export default {
           dictionaryService.addDictionary(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: res.message,
+                message: "保存成功",
                 type: 'success',
                 onClose: () => {
                   // this.$router.go(-1)
