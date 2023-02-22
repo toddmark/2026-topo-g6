@@ -1,64 +1,143 @@
 <template>
-    <div class="main-wrapper">
-        <div style="padding-bottom: 12px;">
-        <el-row ref="filter">
-            <el-row>
-                <el-col :span="6">
-                    <el-radio-group v-model="search.mode">
-                        <el-radio-button :label="'keywords'">模糊搜索</el-radio-button>
-                        <el-radio-button :label="'advanced'">高级搜索</el-radio-button>
-                    </el-radio-group>
-                </el-col>
-                <el-col :span="6" v-if="search.mode == 'keywords'">
-                    <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select">
-                        <el-button slot="append" icon="el-icon-search" @click="onKeywordSearch"></el-button>
-                    </el-input>
-                </el-col>
-                <el-col :span="12">
-                    <slot name="headers"></slot>
-                </el-col>
-            </el-row>
-            <template v-if="search.mode == 'advanced'">
-                <el-row v-for="(filter, index) in search.filters" :key="index">
-                    <el-col :span="6">
-                        <hite-select v-model="filter.column" :options="search.columns">
-                        </hite-select>
-                    </el-col>
-                    <el-col :span="4">
-                        <hite-select v-model="filter.comparison" :enum="'system_comparison'">
-                        </hite-select>
-                    </el-col>
-                    <el-col :span="10">
-                        <el-input v-model="filter.params"></el-input>
-                    </el-col>
-                    <el-col :span="4"><i v-if="index == (search.filters.length-1)" class="el-icon-plus" @click="addFilter"></i></el-col>
-                </el-row>
-                <el-row>
-                    <el-button @click="onFilterSearch">确认搜索</el-button>
-                </el-row>
-            </template>
-        </el-row>
-        </div>
-        <div class="main-content">
-        <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange"
-            @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick">
-            <template v-slot:row="{ row, column, index }">
-                <div>
-                    <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
-                </div>
-            </template>
-        </hite-static-table>
-        </div>
-        <div class="pagination">
-        <el-pagination ref="pagination" :page-sizes="[10, 20, 50, 100]" layout="total, sizes, prev, pager, next, jumper"
-             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
-            @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom"></el-pagination>
-            </div>
+  <div class="table-wrapper">
+    <div class="btn-group">
+      <el-radio-group v-model="search.mode">
+        <el-radio-button :label="'keywords'" :border="false">模糊搜索</el-radio-button>
+        <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
+      </el-radio-group>
+      <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-if="search.mode == 'keywords'">
+          <el-button slot="append" icon="el-icon-search" @click="onKeywordSearch"></el-button>
+      </el-input>
+      <div class="split-line"></div>
+      <div style="display: inline-block;margin-left: 8px;">
+        <slot name="headers"></slot>
+      </div>
     </div>
+    <div class="filter-group" v-if="search.mode == 'advanced'">
+      <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
+        <el-col :span="6">
+          <hite-select v-model="filter.column" :options="search.columns">
+          </hite-select>
+        </el-col>
+        <el-col :span="4">
+          <hite-select v-model="filter.comparison" :enum="'system_comparison'">
+          </hite-select>
+        </el-col>
+        <el-col :span="10">
+          <el-input v-model="filter.params"></el-input>
+        </el-col>
+        <el-col :span="4">
+          <i v-if="index == (search.filters.length-1)" class="add-row el-icon-plus" @click="addFilter"></i>
+          <i class="add-row el-icon-minus" @click="delFilter(index)"></i>
+        </el-col>
+      </el-row>
+    </div>
+    <div class="search-group" v-if="search.mode == 'advanced'">
+      <el-button type="primary" @click="onFilterSearch">确认搜索</el-button>
+    </div>
+    <div class="table-content">
+      <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange"
+          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick">
+          <template v-slot:row="{ row, column, index }">
+              <div>
+                  <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
+              </div>
+          </template>
+      </hite-static-table>
+    </div>
+    <div class="pagination">
+      <el-pagination ref="pagination" :page-sizes="[10, 20, 50, 100]" layout="total, sizes, prev, pager, next, jumper"
+            :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
+          @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom">
+      </el-pagination>
+    </div>
+  </div>
 </template>
 
 <script src="./main.js"></script>
 
 <style lang="scss" scoped>
-
+.table-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+  .btn-group {
+    margin-bottom: 10px;
+    .input-with-select {
+      width: 400px;
+    }
+    .el-radio-group {
+      border-radius: 4px;
+      border: 1px solid #495778;
+      background: #2C303B;
+      padding: 3px;
+    }
+    .el-radio-button {
+      
+      ::v-deep .el-radio-button__inner {
+        color: #fff;
+        background: transparent;
+        opacity: 0.6;
+        border-radius: 2px;
+        border: 0 none;
+      }
+      &.is-active {
+        ::v-deep .el-radio-button__inner {
+          background: #147BF4;
+          opacity: 1;
+        }
+      }
+    }
+    .split-line {
+      display: inline-block;
+      width: 1px;
+      height: 16px;
+      margin-left: 8px;
+      background: #3D4355;
+      vertical-align: middle;
+    }
+  }
+  .search-group {
+    margin: 10px 0;
+  }
+  .filter-group {
+    .el-row {
+      margin-top: 8px;
+      .add-row {
+        height: 32px;
+        width: 32px;
+        line-height: 32px;
+        color: #fff;
+        text-align: center;
+        font-size: 14px;
+        border-radius: 4px 4px 4px 4px;
+        border: 1px solid #495778;
+      }
+    }
+  }
+  .table-content {
+    flex: 1;
+    overflow: auto;
+    .content {
+      padding: 24px 79px 0px 20px;
+    }
+  }
+  .pagination {
+    padding: 0px 24px;
+    margin-top: 10px;
+    // border-top: 1px solid #3D4355;
+    display: flex;
+    justify-content: flex-end;
+    &::before {
+      content: '';
+      height: 1px;
+      position: absolute;
+      bottom: 47px;
+      left: 0px;
+      right: 0px;
+      background: #3D4355;
+    }
+  }
+}
 </style>

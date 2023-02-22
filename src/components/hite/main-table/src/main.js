@@ -64,6 +64,9 @@ export default {
     addFilter() {
       this.search.filters.push({ column: "", comparison: "", params: "", condition: "and" });
     },
+    delFilter(index) {
+      this.search.filters.splice(index, 1);
+    },
     onSortChange(sort) {
       this.sort = sort;
       this.loadPage();

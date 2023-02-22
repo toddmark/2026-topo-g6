@@ -13,9 +13,14 @@
           <div class="btn-wrapper">
             <svg-icon icon-class="save" style="width: 16px; height: 16px;" class-name="save" @click="saveOrgTree" />
           </div>
-          <div class="btn-wrapper">
-            <svg-icon icon-class="refresh" style="width: 16px; height: 16px" class-name="refresh" @click="refreshOrgTree" />
+          <div class="btn-wrapper" v-if="edite">
+            <svg-icon icon-class="revoke" style="width: 16px; height: 16px" class-name="revoke" @click="refreshOrgTree" />
           </div>
+          <div class="btn-wrapper" v-else>
+            <svg-icon icon-class="white-edit" style="width: 16px; height: 16px" class-name="white-edit" @click="canEditor" />
+          </div>
+          <!-- <div class="btn-wrapper">
+          </div> -->
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree
@@ -24,7 +29,7 @@
             :props="defaultProps"
             :highlight-current="true"
             :expand-on-click-node="false"
-            :draggable="true"
+            :draggable="edite"
             node-key="id"
             default-expand-all
             :filter-node-method="filterNode"
@@ -36,9 +41,6 @@
 
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <div class="btns-wrapper">
-          <hite-button type="primary" v-if="isReadonly" @click="canEditor">编辑</hite-button>
-        </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
             <hite-collapse v-model="activeNames">
@@ -47,14 +49,14 @@
                   <el-row>
                     <el-col :span="12">
                       <hite-form-item label="组织名称"  prop="name">
-                        <hite-input v-model="form.name" placeholder="请输入" :readonly="isReadonly"></hite-input>
+                        <hite-input v-model="form.name" placeholder="请输入" :readonly="!edite"></hite-input>
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item label="负责人">
                         <hite-input v-model="form.userName" readonly="readonly">
                           <svg-icon
-                            v-if="!isReadonly"
+                            v-if="edite"
                             icon-class="select"
                             slot="append"
                             style="width: 16px; height: 16px"
@@ -67,7 +69,7 @@
                     </el-col>
                   </el-row>
                   <hite-form-item label="组织分类"  prop="orgType">
-                    <hite-select v-model="form.category" enum="system_org_type" :disabled="isReadonly"></hite-select>
+                    <hite-select v-model="form.category" enum="system_org_type" :disabled="!edite"></hite-select>
                   </hite-form-item>
                   <hite-form-item label="描述">
                     <hite-input
@@ -75,7 +77,7 @@
                       :rows="2"
                       placeholder="请输入内容"
                       v-model="form.description"
-                      :readonly="isReadonly">
+                      :readonly="!edite">
                     </hite-input>
                   </hite-form-item>
                 </main> 
@@ -108,6 +110,7 @@
     .search-wrapper {
       display: flex;
       align-items: center;
+      margin-bottom: 11px;
       .el-icon {
         font-size: 16px;
         padding: 5px;

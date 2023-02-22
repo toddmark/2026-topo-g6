@@ -12,10 +12,12 @@
                 <svg-icon class="icon-item fullscreen" icon-class="fullscreen" title="全屏" @click="fullScreen(tag)"/>
               </span>
               <span class="tab-item-btn" v-if="isActive(tag.path)">
-                <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i>
+                <!-- <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i> -->
+                <svg-icon class="icon-item white-refresh" icon-class="white-refresh" title="刷新" @click="refresh(tag)"/>
               </span>
               <span class="tab-item-btn">
-                <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i>
+                <!-- <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i> -->
+                <svg-icon class="icon-item white-close" icon-class="white-close" title="关闭" @click="handleClose(tag)"/>
               </span>
             </div>
         </div>
@@ -126,7 +128,7 @@
               }
               let {
                   name,
-                  fullPath
+                  path
               } = this.$route;
               let params = {
                   ...this.$route,
@@ -137,8 +139,8 @@
                   },
               };
               let flag = false;
-              this.$store.state.tagsView.visitedViews.map((x) => {
-                  if (x.fullPath === fullPath) {
+              this.$store.state.tagsView.visitedViews.forEach((x) => {
+                  if (x.path === path) {
                       flag = true;
                   }
               });

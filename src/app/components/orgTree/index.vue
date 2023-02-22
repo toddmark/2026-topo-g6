@@ -100,17 +100,18 @@
     margin-right: 5px;
     border-radius: 8px 8px 8px 8px;
     opacity: 1;
-    border: 1px solid #3D4355;
+    // border: 1px solid #3D4355;
     font-size: 14px;
     font-weight: 400;
     color: #FFFFFF;
     line-height: 22px;
-    padding: 20px 16px;
+    // padding: 20px 16px;
     display: flex;
     flex-direction: column;
     .search-wrapper {
       display: flex;
       align-items: center;
+      margin-bottom: 11px;
       .el-icon {
         font-size: 16px;
         padding: 5px;
@@ -122,12 +123,6 @@
       overflow: auto;
       .filter-tree {
         background-color: transparent;
-      }
-    }
-    .el-tree-node__content {
-      color: #fff;
-      &:hover {
-        background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
       }
     }
   }

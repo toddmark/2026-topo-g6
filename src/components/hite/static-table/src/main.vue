@@ -1,8 +1,14 @@
 <template>
-  <el-table ref="table" style="width: 100%" fit :stripe="config.stripe" lazy :data="value" :default-sort="config.sort"
+  <el-table ref="table" style="width: 100%" fit :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort"
     @sort-change="sortChange" 
     @current-change="onSingleSelect" @selection-change="onSelectionChange" 
-    @row-click="rowClick" @row-dblclick="rowDBClick">
+    @row-click="rowClick" @row-dblclick="rowDBClick"
+    header-row-class-name="headerRowClassName"
+    header-cell-class-name="headerCellClassName"
+    row-class-name="rowClassName"
+    cell-class-name="cellClassName"
+    class="static-table-wrapper"
+    >
     <template v-if="!readonly">
       <el-table-column type="selection" fixed="left" label width="50" align="center" v-if="config.selectMode == 'multi'">
 			</el-table-column>
@@ -58,7 +64,7 @@
                     style="width: 16px; height: 16px"
                     class-name="account-deltrans"
                   />
-            <el-button style="margin-left:1px" size="mini" type="text" 
+            <el-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
               :icon="action.icon" :disabled="action.disabled" @click="onRowAction(scope.row, scope.$index, action.act)">
               <span v-if="!action.icon">{{action.label}}</span>
               <svg-icon v-else-if="action.icon.indexOf('el-') != 0" :icon-class="action.icon" style="width: 16px; height: 16px"/>
@@ -71,3 +77,49 @@
 </template>
 
 <script src="./main.js"></script>
+
+<style lang="scss" scoped>
+.static-table-wrapper {
+  &::before {
+    background: #20242F;
+  }
+  ::v-deep {
+    border-color: #20242F;
+    .el-table__body tr.hover-row > td, .el-table__body tr.hover-row.current-row > td, .el-table__body tr.hover-row.el-table__row--striped > td, .el-table__body tr.hover-row.el-table__row--striped.current-row > td {
+      background-color: #3A3F4F;
+    }
+    .el-table__fixed::before, .el-table__fixed-right::before {
+      background-color: #20242F;
+    }
+    td {
+      border-color: #20242F;
+    }
+    .headerRowClassName {
+      background: #414654;
+      color: #FFFFFF;
+      font-size: 14px;
+      th {
+        background: #414654;
+        border-color: #20242F;
+      }
+    }
+    .headerCellClassName {
+      padding: 0;
+      height: 40px;
+      line-height: 40px;
+    }
+    .rowClassName {
+      background: #2C303B;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+    .cellClassName {
+      border-color: #20242F;
+      padding: 0;
+      height: 36px;
+      line-height: 36px;
+    }
+  
+  }
+}
+</style>

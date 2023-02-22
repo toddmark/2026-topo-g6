@@ -8,9 +8,6 @@
         />
       </div>
       <div class="rightsideBody" slot="rightside">
-        <div class="btns-wrapper">
-        </div>
-        
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList">
             <template #headers>     

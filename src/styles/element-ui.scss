@@ -73,18 +73,26 @@
 // ####### element tree组件样式开始 ##########
 .el-tree-node__content {
   color: #fff;
+  height: 32px;
   &:hover {
-    background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+    background: #3B404D;
   }
 }
 .el-tree-node:focus > .el-tree-node__content {
   background-color: transparent;
+}
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: #234E85;
 }
 // ####### element tree组件样式结束 ##########
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
 .el-select {
   width: 100%;
+  .el-input__suffix {
+    border: 0 none;
+    background: transparent;
+  }
 }
 .el-form-item__label {
   font-size: 14px;
@@ -102,11 +110,11 @@
   background: #21242C;
   border: 1px solid #495778;
   height: 32px;
-  line-height: 32px;
+  line-height: 30px;
 }
 .el-input__suffix {
   border: 1px solid #495778;
-  height: 32px;
+  height: 30px;
   right: 0;
   border-radius: 0 4px 4px 0;
   background-color: #2C303B;
@@ -125,7 +133,7 @@
 }
 .el-input--mini .el-input__inner {
   height: 32px;
-  line-height: 32px;
+  line-height: 30px;
   color: #fff;
   background: #21242C;
   border: 1px solid #495778;
@@ -212,83 +220,7 @@
 // ####### element dialog组件样式结束 ##########
 
 // ####### element表格组件样式开始 ##########
-.el-table {
-  background-color: #2C303B;
-  border: 1px solid #20242F;
-  border-collapse: collapse;
-  
-  .el-table__header {
-    background-color: #414654;
-    tr th{
-     border: 0 none;
-    //  background-color: #313540;
-     border: 1px solid #20242F;
-     border-collapse: collapse;
-     background-color: transparent;
-   }
-  }
-  .el-table__body tr td {
-    // &:not(:last-child) {
-    //   border-right: 1px solid #20242F;;
-    // }
-    border: 1px solid #20242F;
-    border-collapse: collapse;
-  }
-  tr{
-    background-color: transparent;
-    &.current-row td, &:hover td {
-      background-color: #5993e3;
-    }
-    color: white;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-  }
 
-  td {
-    border: 0 none;
-    border-bottom: 1px solid #2F3137;
-    font-size: 14px;
-    font-weight: 400;
-    color: #FFFFFF;
-  }
-
-  &::before {
-    height: 0px;
-  }
-  &::after {
-    width: 0px;
-  }
-  .el-table__fixed-right {
-    &::before {
-      height: 0px;
-    }
-    &::after {
-      width: 0px;
-    }
-  }
-  .el-table__fixed{
-    &::before {
-      height: 0px;
-    }
-    &::after {
-      width: 0px;
-    }
-  }
-
-  &.el-table--enable-row-hover .el-table__body tr:hover > td {
-    background-color: #5993e3;
-  }
-
-  &.el-table--striped .el-table__body tr.el-table__row--striped td {
-    background-color: #575E6B;
-  }
-  // .el-table__body tr:nth-child(even).current-row > td {
-  //   background-color: #323640;
-  // }
-  // .el-table__body tr:nth-child(odd).current-row > td {
-  //   background-color: transparent;
-  // }
-}
 // ####### element表格组件样式结束 ##########
 
 // ####### element菜单组件样式开始 ##########
@@ -312,31 +244,42 @@
 
 // ####### element分页组件样式开始 ##########
 .el-pagination {
-  margin-top: 10px;
+  padding: 0;
   .el-pagination__total {
-      color: #FFFFFF;
+      color: rgba(255,255,255,0.6);
   }
   .el-pager li {
-      background: transparent;
-      color: #FFFFFF; //字体颜色
-      &.active {
-          //选中时字体颜色、背景色变化
-          color: #3395FF;
-          background: transparent;
-      }
+    height: 32px;
+    line-height: 32px;
+    background: transparent;
+    color: rgba(255,255,255,0.6); //字体颜色
+    &.active {
+        //选中时字体颜色、背景色变化
+        color: #FFFFFF;
+        background: transparent;
+    }
   }
   .btn-next {
-      color: #FFFFFF;
+      color: rgba(255,255,255,0.6);
       background: transparent;
   }
   .btn-prev {
-      color: #FFFFFF;
+      color: rgba(255,255,255,0.6);
       background: transparent;
   }
   button:disabled {
-  color: #FFFFFF;
-  background-color: transparent;
-  cursor: not-allowed;
+    color: rgba(255,255,255,0.6);
+    background-color: transparent;
+    cursor: not-allowed;
+  }
+  span:not([class*=suffix]), button {
+    height: 32px;
+    line-height: 32px;
+  }
+  .el-pagination__sizes {
+    .el-input__inner {
+      color: rgba(255,255,255,0.6);
+    }
   }
 }
 .el-pagination .el-input__suffix {
@@ -350,7 +293,11 @@
 .el-pagination__jump {
   margin-left: 24px;
   font-weight: normal;
-  color: #ffffff;
+  color: rgba(255,255,255,0.6);
+}
+.el-pagination__editor.el-input .el-input__inner {
+  height: 32px;
+  color: rgba(255,255,255,0.6);
 }
 //前往xx页
 .el-pagination__editor.el-input {

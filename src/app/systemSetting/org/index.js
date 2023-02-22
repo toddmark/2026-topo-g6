@@ -15,7 +15,7 @@ export default {
     computed: {
     },
     created() {
-      this.getData();
+      this.init();
     },
     data(){
       return {
@@ -29,7 +29,6 @@ export default {
           category: '',
           description: '',
           name: '',
-          parentId: -1,
           userId: -1,
           userName: '',
           id: '',
@@ -38,9 +37,8 @@ export default {
         seq: 1,
         edite: false,
         activeNames: ['1'],
-        rightId: null,
-        menuVisible: false,
         toAdd: false,
+        currId: null,
         rules: {
           name: [
             { required: true, message: '请输入组织名称', trigger: 'blur' }
@@ -68,12 +66,37 @@ export default {
       }
 
     },
-    computed: {
-      isReadonly() {
-        return !this.toAdd && !this.edite
-      }
-    },
     methods: {
+      init() {
+        orgService.queryOrgTree().then(res => {
+          if(res.status === 200) {
+            this.treeData = res.data
+            if(this.treeData && this.treeData.length > 0) {
+              this.currId = this.treeData[0].id
+              orgService.queryOrgInfo(this.currId).then(res => {
+                if(res.status === 200) {
+                  this.form = this.searchNodeData(this.treeData, this.currId)
+                  this.form.category = res.data.category
+                  this.form.description = res.data.description
+                  this.form.name = res.data.name
+                  this.form.parentId = res.data.parentId
+                  this.form.userId = res.data.userId
+                  this.form.userName = res.data.userName
+                  this.form.id = res.data.id
+                  this.form.parentId = res.data.parentId
+                } else {
+                  this.$message.error(res.message);
+                }
+              })
+              this.$nextTick(() => {
+                this.$refs.tree.setCurrentKey(this.currId);
+              })
+            }
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
       getPersonList(config) {
         personService.queryPersonList(config).then(res => {
           if(res.status == 200){
@@ -88,10 +111,33 @@ export default {
         this.edite = true
       },
       refreshOrgTree() {
-        this.getData()
+        this.getData().then(() => {
+          if(this.toAdd) {
+            this.init()
+          } else {
+            orgService.queryOrgInfo(this.currId).then(res => {
+              if(res.status === 200) {
+                this.form = this.searchNodeData(this.treeData, this.currId)
+                this.form.category = res.data.category
+                this.form.description = res.data.description
+                this.form.name = res.data.name
+                this.form.parentId = res.data.parentId
+                this.form.userId = res.data.userId
+                this.form.userName = res.data.userName
+                this.form.id = res.data.id
+                this.form.parentId = res.data.parentId
+                this.$nextTick(() => {
+                  this.$refs.tree.setCurrentKey(this.currId);
+                })
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          }
+        })
       },
       getData() {
-        orgService.queryOrgTree().then(res => {
+        return orgService.queryOrgTree().then(res => {
           if(res.status === 200) {
             this.treeData = res.data
           } else {
@@ -101,11 +147,11 @@ export default {
       },
       getOrgInfo(data) {
         this.toAdd = false
-        const id = data.id
-        if(typeof data.id !== 'string' || !data.id.startsWith('SEQ_')) {
-          orgService.queryOrgInfo(id).then(res => {
+        this.currId = data.id
+        if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
+          orgService.queryOrgInfo(this.currId).then(res => {
             if(res.status === 200) {
-              this.form = data
+              this.form = this.searchNodeData(this.treeData, this.currId)
               this.form.category = res.data.category
               this.form.description = res.data.description
               this.form.name = res.data.name
@@ -127,20 +173,6 @@ export default {
         if (!value) return true;
         return data.name.indexOf(value) !== -1;
       },
-      contextMenu(event, data) {
-        this.menuVisible = true;
-        this.rightId = data.id
-        let menu = document.querySelector("#menu");
-        // menu.style.cssText = "position: fixed; left: " + (MouseEvent.clientX - 10) + 'px' + "; top: " + (MouseEvent.clientY - 25) + 'px; z-index: 999; cursor:pointer;';
-        menu.style.left = event.clientX + 20 + 'px'
-        menu.style.top = event.clientY + 'px'
-        this.$refs.tree.setCurrentKey(data.id);
-        document.addEventListener('click', this.closeRightMenu)
-      },
-      closeRightMenu() {
-        this.menuVisible = false;
-        document.removeEventListener('click', this.closeRightMenu)
-      },
       newOrg(e, data) {
         e.cancelBubble = true
         this.toAdd = true
@@ -159,6 +191,7 @@ export default {
           id: 'SEQ_'+this.seq
         }
         data.children.push(this.form)
+        this.currId = this.form.id
         this.$nextTick(() => {
           this.$refs.tree.setCurrentKey(this.form.id)
         })
@@ -177,6 +210,17 @@ export default {
           }
         }
       },
+      searchNodeData(datas, id) {
+        for(let i = 0; i < datas.length; i++) {
+          const data = datas[i]
+          if(data.id === id) {
+            return data
+          }
+          if(data.children && data.children.length > 0) {
+            return this.searchNodeData(data.children, id)
+          }
+        }
+      },
       saveOrgTree() {
         const newTreeData = JSON.parse(JSON.stringify(this.treeData))
         this.delFlagIds(newTreeData)
@@ -186,6 +230,7 @@ export default {
               message: '保存成功',
               type: 'success',
               onClose: () => {
+                this.edite = false
                 this.refreshOrgTree()
               }
             });
@@ -205,6 +250,13 @@ export default {
             return
           }
           this.$refs.tree.remove(data)
+          if(this.currId === data.id) { 
+            this.form = this.treeData[0]
+            this.currId = this.treeData[0].id
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.currId);
+            })
+          }
         } else {
           if(node.level == 1 && this.treeData.length === 1) {
             this.$message({
@@ -219,12 +271,18 @@ export default {
             type: 'warning'
           }).then(() => {
             this.$refs.tree.remove(data)
-            .catch(() => {
-              this.$message({
-                type: 'info',
-                message: '已取消操作'
-              })        
-            })
+            if(this.currId === data.id) { 
+              this.form = this.treeData[0]
+              this.currId = this.treeData[0].id
+              this.$nextTick(() => {
+                this.$refs.tree.setCurrentKey(this.currId);
+              })
+            }
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })        
           })
         }
       },
@@ -233,7 +291,7 @@ export default {
         return (
           <span class="custom-tree-node" on-mouseover={()=>{this.$set(data, 'is_show', true)}}  on-mouseout={()=>{this.$set(data, 'is_show', false)}}>
             <span>{node.label}</span>
-            <span class="node-btns" style={{'visibility': data.is_show? 'visible': 'hidden'}}>
+            <span class="node-btns" style={{'visibility': (data.is_show && this.edite)? 'visible': 'hidden'}}>
               <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newOrg(e, data)}></i>
               <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delOrg(e, node, data)}></i>
             </span>
