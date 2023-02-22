@@ -133,14 +133,21 @@
   .btns-wrapper {
     margin-bottom: 12px;
   }
-}
-.dialog-wrapper {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
+  .pagination {
+    margin-left: 24px;
+    margin-right: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
 
-.table_first {
-  color: #1890ff;
+  .dialog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .table_first {
+    color: #1890ff;
+  }
 }
 </style>

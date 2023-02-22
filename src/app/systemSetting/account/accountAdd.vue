@@ -151,12 +151,13 @@
                         选择</a
                       >
                       <a @click="roleDelAll" style="color: #39adff">
-                      <svg-icon
-                        icon-class="account-del"
-                        style="width: 16px; height: 16px"
-                        class-name="account-del"
-                      />
-                      删除</a>
+                        <svg-icon
+                          icon-class="account-del"
+                          style="width: 16px; height: 16px"
+                          class-name="account-del"
+                        />
+                        删除</a
+                      >
                     </div>
 
                     <hite-static-table
@@ -283,6 +284,12 @@
 
   .btns-wrapper {
     margin-bottom: 12px;
+  }
+  .pagination {
+    margin-left: 24px;
+    margin-right: 24px;
+    display: flex;
+    justify-content: flex-end;
   }
 
   //需要起名不同于account-container

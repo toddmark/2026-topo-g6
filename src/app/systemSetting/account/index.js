@@ -51,7 +51,7 @@ export default {
               return row.flag == "1";
             }
           }],
-          width: 100
+          width: 150
         },
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
