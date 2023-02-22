@@ -167,7 +167,7 @@ export default {
             return false
           }
           if (this.form.label == "") {
-            this.form.label = this.form.nam
+            this.form.label = this.form.name
           }
           //this.tableDataBackToRole["id"] = parseInt(this.$route.params.id)
           this.tableDataBackToRole["name"] = this.form.name;
