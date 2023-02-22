@@ -136,7 +136,7 @@
       content: '';
       height: 1px;
       position: absolute;
-      bottom: 47px;
+      bottom: 48px;
       left: 0px;
       right: 0px;
       background: #3D4355;

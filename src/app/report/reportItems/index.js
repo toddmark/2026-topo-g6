@@ -29,14 +29,14 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
-        columns:[{ name: "reportRuleName", label: "报表规则", width:120, sortable: false, search: false},
+        columns:[{ name: "reportRuleName", label: "报表规则", width:120, search: false},
           { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 
           { name: "endTime", label: "结束时间", type: Date, width:100}, 
           { name: "duration", label: "总耗时(秒)", width:100}, 
           { name: "status", label: "执行状态", type:"template", width:100}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
-          { name: "updatedBy", label: "执行人", width:100 , sortable:false}],
+          { name: "updatedBy", label: "执行人", width:100}],
         operation:{
           actions: [{label: "删除", icon: "account-del", act: this.delReportItems}]
         },

@@ -20,7 +20,7 @@ export default {
           { name: "nextTime", label: "下次执行时间", type: Date, width:100}, 
           { name: "lastTime", label: "最近执行时间", type: Date, width:100}, 
           { name: "status", label: "最近执行状态", type:"template", width:100}, 
-          { name: "updatedBy", label: "执行人", width:100 , sortable:false}
+          { name: "updatedBy", label: "执行人", width:100}
         ],
         operation:{
           width: 150,
