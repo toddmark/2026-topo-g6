@@ -64,6 +64,10 @@
   border: 1px solid transparent;
   .btn-group {
     margin-bottom: 10px;
+
+    > div {
+      vertical-align: middle;
+    }
     .input-with-select {
       width: 400px;
     }
@@ -71,7 +75,7 @@
       border-radius: 4px;
       border: 1px solid #495778;
       background: #2C303B;
-      padding: 3px;
+      padding: 2px;
     }
     .el-radio-button {
       
@@ -95,7 +99,6 @@
       height: 16px;
       margin-left: 8px;
       background: #3D4355;
-      vertical-align: middle;
     }
   }
   .search-group {
