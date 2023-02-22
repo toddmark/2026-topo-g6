@@ -301,5 +301,11 @@
   .btns-wrapper {
     margin-bottom: 12px;
   }
+  .pagination {
+    margin-left: 24px;
+    margin-right: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
 }
 </style>

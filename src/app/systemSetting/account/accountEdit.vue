@@ -285,7 +285,12 @@
   .btns-wrapper {
     margin-bottom: 12px;
   }
-
+  .pagination {
+    margin-left: 24px;
+    margin-right: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
   //需要起名不同于account-container
   .QRCode {
     height: 200px;
