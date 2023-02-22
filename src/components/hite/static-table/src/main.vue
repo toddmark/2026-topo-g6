@@ -73,6 +73,16 @@
         </el-tooltip>
       </template>
     </el-table-column>
+    <template v-slot:empty>
+      <div class="no-data">
+        <svg-icon
+          icon-class="noData"
+          class-name="noData"
+          style="width: 120px; height: 120px;"
+        />
+        <p class="no-data-text">暂无数据</p>
+      </div>
+    </template>
   </el-table>
 </template>
 
@@ -80,11 +90,27 @@
 
 <style lang="scss" scoped>
 .static-table-wrapper {
-  &::before {
+  &::before, &::after {
     background: #20242F;
+  }
+  .no-data {
+    padding: 36px 0px 20px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    .no-data-text {
+      font-size: 14px;
+      height: 24px;
+      line-height: 24px;
+      margin: 11px auto;
+    }
   }
   ::v-deep {
     border-color: #20242F;
+    .el-table__empty-block {
+      background: #2C303B;
+    }
     .el-table__body tr.hover-row > td, .el-table__body tr.hover-row.current-row > td, .el-table__body tr.hover-row.el-table__row--striped > td, .el-table__body tr.hover-row.el-table__row--striped.current-row > td {
       background-color: #3A3F4F;
     }
