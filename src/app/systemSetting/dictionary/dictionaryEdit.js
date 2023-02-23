@@ -228,13 +228,9 @@ export default {
       this.form.options.splice(index, 1)
     },
     toTop(row, index) {
-      console.log("看一看")
       if (index == 0) {
         return
       }
-
-      console.log(index)
-      console.log(row)
       this.form.options.splice(index, 1)
       this.form.options.splice(0, 0, row)
     },

@@ -71,7 +71,7 @@ export default {
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
-        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" }, sortable: false },
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
@@ -87,7 +87,7 @@ export default {
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
-        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" }, sortable: false },
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
