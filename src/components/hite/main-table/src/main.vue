@@ -5,13 +5,13 @@
         <el-radio-button :label="'keywords'" :border="false">模糊搜索</el-radio-button>
         <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
       </el-radio-group>
-      <div style="display: inline-block;" v-on:keyup.enter="onKeywordSearch">
+      <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch">
         <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
             <svg-icon icon-class="search" slot="suffix" class-name="icon-search"/>
         </el-input>
       </div>
       <div class="split-line"></div>
-      <div style="display: inline-block;margin-left: 8px;">
+      <div class="header-wrapper clearfix">
         <slot name="headers"></slot>
       </div>
     </div>
@@ -66,7 +66,7 @@
   border: 1px solid transparent;
   .btn-group {
     margin-bottom: 10px;
-
+    font-size: 0;
     > div {
       vertical-align: middle;
     }
@@ -100,7 +100,18 @@
       width: 1px;
       height: 16px;
       margin-left: 8px;
+      margin-right: 8px;
       background: #3D4355;
+    }
+    .header-wrapper {
+      display: inline-block;
+      .el-button {
+        float: left;
+        height: 32px;
+      }
+      .el-button + .el-button {
+        margin-left: 8px;
+      }
     }
   }
   .search-group {

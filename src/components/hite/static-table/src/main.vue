@@ -134,6 +134,8 @@
       .cell {
         height: 40px;
         line-height: 40px;
+        padding-left: 12px;
+        padding-right: 12px;
       }
     }
     .rowClassName {
@@ -146,6 +148,10 @@
       padding: 0;
       height: 36px;
       line-height: 36px;
+      .cell {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
     }
   
   }
