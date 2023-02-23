@@ -1,9 +1,9 @@
 <template>
-  <div class="app-breadcrumb" separator="/">
-      <template v-for="(crumb, index) in navs">
-        <span class="bread_title" :key="crumb" v-if="index != 0">&gt;</span>
-        <span class="bread_title">{{ crumb }}</span>
-      </template>
+  <div class="app-breadcrumb">
+      <div style="display: contents;" v-for="(crumb, index) in navs" :key="crumb">
+        <span class="bread_split" v-if="index != 0">/</span>
+        <span :class="[{'last-title': (index === navs.length -1)}, 'bread_title']">{{ crumb }}</span>
+      </div>
     </div>
 </template>
 
@@ -77,16 +77,30 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
-.bread_title {
+.app-breadcrumb {
   width: 88px;
-  height: 22px;
+  height: 40px;
   overflow-wrap: break-word;
-  color: rgba(255, 255, 255, 1);
-  font-size: 14px;
-  font-family: PingFang SC-Regular;
+  font-size: 0;
   text-align: left;
   white-space: nowrap;
   line-height: 40px;
+  .bread_title {
+    color: #9F9F9F;
+    font-size: 14px;
+    height: 22px;
+    line-height: 40px;
+    &.last-title {
+      color: #FFFFFF;
+    }
+  }
+  .bread_split {
+    color: #9F9F9F;
+    font-size: 14px;
+    height: 22px;
+    line-height: 40px;
+    margin: 0 7px;
+  }
 }
+
 </style>

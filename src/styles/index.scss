@@ -51,56 +51,6 @@ html {
   }
 }
 
-.breadcrumb {
-  margin: 0;
-  padding: 0;
-  // background-color: rgba(8, 30, 60, 1);
-  height: 40px;
-  // width: calc(100% - 240px);
-
-  .item {
-    width: 88px;
-    height: 40px;
-    overflow-wrap: break-word;
-    font-size: 0;
-    text-align: left;
-    white-space: nowrap;
-    line-height: 40px;
-
-    .text {
-      width: 88px;
-      height: 22px;
-      overflow-wrap: break-word;
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 14px;
-      text-align: left;
-      white-space: nowrap;
-      line-height: 22px;
-    }
-  }
-}
-
-.left_menu_container {
-  position: relative;
-  width: 240px;
-  height: calc(100vh - 70px);
-  background: #22242F;
-  overflow: hidden;
-  .left_menu_footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 40px;
-    width: 100%;
-    background: rgba(217,217,217,0);
-    font-size: 16px;
-    color: #FFFFFF;
-    line-height: 40px;
-    padding-left: 6px;
-    border-top: 1px solid #343A45;
-  }
-}
-
 .app_main_container {
   // height: calc(100vh - 156px);
   height: 100%;
@@ -221,7 +171,6 @@ aside {
   background: #eef1f6;
   padding: 8px 24px;
   margin-bottom: 20px;
-  border-radius: 2px;
   display: block;
   line-height: 32px;
   font-size: 16px;

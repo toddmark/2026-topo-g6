@@ -6,7 +6,7 @@
           v-model="filterText"
           style="flex: 1; height: 32px;"
         >
-          <i slot="suffix" class="el-input__icon el-icon-search"></i>
+          <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
         </hite-input>
       </div>
       <div class="tree-wrapper">

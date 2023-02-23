@@ -3,7 +3,9 @@
         <div class="left-side" :style="{width: lwidth + 'px'}">
             <slot name="leftside"></slot>
         </div>
-        <div class="split-line"></div>
+        <div class="hidden-middle">
+          <div class="hidden-middle-inner"></div>
+        </div>
         <div class="right-side" :style="{}">
             <slot name="rightside"></slot>
         </div>
@@ -58,7 +60,7 @@
     },
     methods: {
         updateWidth() {
-            let resize= document.querySelector('.split-line')
+            let resize= document.querySelector('.hidden-middle')
             const _this = this
             resize.onmousedown = function(e) {
                 // resize.style.background = "#818181"
@@ -89,15 +91,22 @@
         flex: 1;
         overflow: hidden;
       }
-      .split-line {
+      .hidden-middle {
         width: 3px;
         height: 100%;
-        background-color: #534e58;
-        text-align: center;
-        position: relative;
-        font-size: 40px;
+        padding-left: 1px;
+        padding-right: 1px;
+        background-color: transparent;
+        .hidden-middle-inner {
+          height: 100%;
+          width: 1px;
+          background: transparent;
+        }
         &:hover {
-            cursor: col-resize;
+          cursor: col-resize;
+          .hidden-middle-inner {
+            background: #343A45;
+          }
         }
       }
   }

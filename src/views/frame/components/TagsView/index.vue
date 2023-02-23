@@ -3,7 +3,7 @@
     <div ref="scrollPane" class="tags-view-wrapper">
       <vuedraggable class="drag-wrapper" v-model="visitedViews" chosen-class="chosen" force-fallback="true" group="people" animation="1000">
         <div class="tab-item" :class="tag.path === $route.path?'active':''" v-for="(tag, index) in visitedViews" :key="tag.fullPath" @contextmenu.prevent="openMenu(tag, $event)">
-            <router-link style="display: inline-block;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
+            <router-link style="display: inline-block; margin-right: 4px;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
               <span class="tab-item-title">{{ tag.title }}</span>                      
             </router-link>
             <div class="tab-item-btns">
@@ -198,20 +198,21 @@
     .drag-wrapper {
       display: flex;
       .tab-item {
-        // display: inline-block;
-        // border-radius: 2px 2px 2px 2px;
-        // border: 1px solid #5495D2;
-        // padding: 0;
-        // margin-right: 10px;
         white-space: nowrap;
         opacity: 1;
         background: rgba(70,77,90,0.6);
+        border: 1px solid #21262E;
+        border-bottom: 0 none;
+        padding: 0 12px 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         &.active {
           background: #464D5A;
         }
       }
       .tab-item:nth-child(n + 1) {
-        border-left: 1px solid #21262E;
+        border-left: 0 none;
       }
       .tab-item:first-child {
         border-top-left-radius: 4px;
@@ -225,21 +226,17 @@
         font-size: 14px;
         font-weight: 400;
         color: #FFFFFF;
-        line-height: 30px;
-        padding-left: 10px;
-        padding-right: 0px;
-        margin-right: 4px;
+        line-height: 38px;
       }
       .tab-item-btns {
-        display: inline-block;
+        // display: inline-block;
         font-size: 0;
       }
       .tab-item-btn {
         display: inline-block;
         cursor: pointer;
-        padding-left: 3px;
-        padding-right: 3px;
-        margin-right: 2px;
+        padding-left: 4px;
+        padding-right: 4px;
         .icon-item {
           font-size: 14px;
           font-weight: 400;

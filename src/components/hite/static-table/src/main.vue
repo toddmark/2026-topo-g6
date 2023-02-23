@@ -131,8 +131,10 @@
     }
     .headerCellClassName {
       padding: 0;
-      height: 40px;
-      line-height: 40px;
+      .cell {
+        height: 40px;
+        line-height: 40px;
+      }
     }
     .rowClassName {
       background: #2C303B;

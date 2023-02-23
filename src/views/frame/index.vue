@@ -26,14 +26,21 @@
       </div>
       <userbar />
     </el-header>
-    <el-container style="padding: 0; height: calc(100vh - 70px)">
+    <el-container style="position: relative; padding: 0; height: calc(100vh - 70px)">
       <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
-        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" v-show="isUnfold" style="height: calc(100% - 40px)"/>
-        <div class="left_menu_footer">
-          <i :class="[isUnfold?'el-icon-s-fold': 'el-icon-s-unfold', 'fold-icon']" @click="closeLeft"></i>
+        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" v-show="isUnfold"/>
+        <div class="hidden-right">
+          <div class="hidden-right-inner"></div>
         </div>
       </el-aside>
-      <div class="divider">
+      <div class="divider" :style="{left: lwidth+'px'}">
+        <div class="switch-div" @click="closeLeft">
+          <svg-icon
+              :icon-class="switchIcon"
+              :key="switchIcon"
+              style="width: 10px; height: 120px;"
+            />
+        </div>
       </div>
       <el-main style="padding: 0">
         <el-container style="padding: 0; height: 100%;">
@@ -62,23 +69,64 @@
 <style lang="scss" scoped>
 @import "@/styles/index.scss";
 
-.divider {
-  width: 4px;
-  height: 100%;
-  background-color: rgba(83, 78, 88, 1);
-  text-align: center;
+.left_menu_container {
   position: relative;
-  font-size: 40px;
-  &:hover {
+  width: 240px;
+  height: calc(100vh - 70px);
+  background: #22242F;
+  overflow: hidden;
+  .left_menu_footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 40px;
+    width: 100%;
+    background: rgba(217,217,217,0);
+    font-size: 16px;
+    color: #FFFFFF;
+    line-height: 40px;
+    padding-left: 6px;
+    border-top: 1px solid #343A45;
+  }
+  .hidden-right {
+    position: absolute; 
+    height: 100%;
+    width: 3px;
+    padding-left: 2px;
+    top: 0; 
+    right: 0px; 
+    background-color: transparent;
     cursor: col-resize;
   }
-  .fold-icon {
+  .hidden-right-inner {
+    height: 100%;
+    width: 1px;
+    background: #343A45;
+  }
+}
+
+.divider {
+  width: 10px;
+  height: 100%;
+  background: transparent;
+  position: absolute;
+  .switch-div {
+    width: 10px;
+    height: 120px;
     position: absolute;
-    left: -30px;
     top: 50%;
     transform: translateY(-50%);
     cursor: pointer;
+    z-index: 999;
   }
+}
+
+.breadcrumb {
+  margin: 0;
+  padding: 0;
+  // background-color: rgba(8, 30, 60, 1);
+  // height: 30px;
+  // width: calc(100% - 240px);
 }
 
 .header_menu {
@@ -109,6 +157,7 @@
         overflow-wrap: break-word;
         color: rgba(255, 255, 255, 1);
         font-size: 16px;
+        font-weight: 600;
         text-align: left;
         white-space: nowrap;
         line-height: 70px;

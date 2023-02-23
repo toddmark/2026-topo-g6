@@ -5,9 +5,11 @@
         <el-radio-button :label="'keywords'" :border="false">模糊搜索</el-radio-button>
         <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
       </el-radio-group>
-      <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-if="search.mode == 'keywords'">
-          <el-button slot="append" icon="el-icon-search" @click="onKeywordSearch"></el-button>
-      </el-input>
+      <div style="display: inline-block;" v-on:keyup.enter="onKeywordSearch">
+        <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
+            <svg-icon icon-class="search" slot="suffix" class-name="icon-search"/>
+        </el-input>
+      </div>
       <div class="split-line"></div>
       <div style="display: inline-block;margin-left: 8px;">
         <slot name="headers"></slot>

@@ -28,8 +28,9 @@ export default {
       tabData: {},
       includeViews: [],
       lwidth: 240,
-      isUnfold: true,
-      beforeLastCloseWidth: -1
+      isUnfold: true, // 是否展开状态
+      beforeLastCloseWidth: -1,
+      switchIcon: 'to-left'
     }
   },
   mixins: [ResizeMixin],
@@ -43,6 +44,9 @@ export default {
     },
   },
   watch: {
+    switchIcon(v) {
+      console.log('switchIcon v:', this.switchIcon);
+    }
   },
   created() {
     // if(this.$route.meta && this.$route.meta.navs && this.$route.meta.navs.length > 0) {
@@ -72,9 +76,16 @@ export default {
       }
     },
     updateWidth() {
-      let resize = document.querySelector('.divider');
+      let hiddenRight = document.querySelector('.hidden-right')
+      let switchDiv = document.querySelector('.switch-div')
       const _this = this
-      resize.onmousedown = function (e) {
+      switchDiv.onmouseenter = function(e) {
+        _this.switchIcon = _this.isUnfold? 'to-left-hover': 'to-right-hover'
+      }
+      switchDiv.onmouseleave = function(e) {
+        _this.switchIcon = _this.isUnfold? 'to-left': 'to-right'
+      }
+      hiddenRight.onmousedown = function (e) {
         let startX = e.clientX;
         document.onmousemove = function (e) {
           let endX = e.clientX;
@@ -87,7 +98,7 @@ export default {
         };
         document.onmouseup = function () {
           // 颜色恢复
-          resize.style.background = "";
+          hiddenRight.style.background = "";
           document.onmousemove = null;
           document.onmouseup = null;
         };
@@ -96,9 +107,10 @@ export default {
     },
     closeLeft() {
       this.isUnfold = !this.isUnfold
+      this.switchIcon = this.isUnfold? 'to-left': 'to-right'
       if (!this.isUnfold) {
         this.beforeLastCloseWidth = this.lwidth
-        this.lwidth = 28
+        this.lwidth = 0
       } else {
         this.lwidth = this.beforeLastCloseWidth
       }

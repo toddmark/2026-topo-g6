@@ -54,8 +54,9 @@
       font-weight: 400;
       color: #FFFFFF;
       padding-left: 20px;
+      border-color: #3D4355;
       &.is-active {
-          border-bottom: 1px solid #000;
+          border-bottom: 1px solid #3D4355;
       }
   }
   .el-collapse-item__wrap {
@@ -113,11 +114,18 @@
   line-height: 30px;
 }
 .el-input__suffix {
-  border: 1px solid #495778;
   height: 30px;
   right: 0;
   border-radius: 0 4px 4px 0;
-  background-color: #2C303B;
+  top: 1px;
+  line-height: 30px;
+  padding-right: 8px;
+  .el-input__suffix-inner {
+    .svg-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
 }
 .el-input-group__append {
   background: transparent;
@@ -140,6 +148,9 @@
 }
 .el-checkbox__label, .el-radio__label {
   color: #fff;
+}
+.el-button, .el-button:hover, .el-button:focus {
+  border: 0 none !important;
 }
 .el-button--default {
   background: #5F6B7A;
@@ -185,7 +196,7 @@
     height: 49px;
     background-color: #363A43;
     padding: 0 24px;
-    border-bottom: 1px solid #2024;
+    border-bottom: 1px solid #20242F;
     border-radius: 8px 8px 0 0;
     .el-dialog__title {
       font-size: 16px;
@@ -206,13 +217,16 @@
   .el-dialog__body {
     padding: 20px 24px 10px;
     background: #363A43;
+    .pagination::before {
+      display: none;
+    }
   }
   .el-dialog__footer {
     background: #363A43;
     height: 49px;
     line-height: 48px;
     padding: 0 24px;
-    border-top: 1px solid #2024;
+    border-top: 1px solid #20242F;
     border-radius: 0 0 8px 8px;
   }
 
