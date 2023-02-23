@@ -79,17 +79,16 @@
               <main class="content">
                 <hite-form-item label="选项" prop="options">
                   <div style="border: 1px solid #20242f">
-                    <div class="btns-wrapper">
+                    <div class="a-wrapper">
                       <a
                         @click="createOption"
-                        style="margin-left: 10px; color: #39adff"
+                        style="margin-left: 12px; color: #39adff"
                       >
                         <svg-icon
                           icon-class="add"
                           style="width: 16px; height: 16px"
                           class-name="add"
-                        />
-                        新增</a
+                        /><span style="margin-left: 4px">新增</span></a
                       >
                     </div>
 
@@ -132,6 +131,9 @@
 .dictionaryEdit-container {
   .btns-wrapper {
     margin-bottom: 12px;
+  }
+  .a-wrapper {
+    line-height: 36px;
   }
   .pagination {
     margin-left: 24px;

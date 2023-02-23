@@ -598,7 +598,8 @@
     .avater-img {
       width: 75px;
       height: 75px;
-      border: 1px solid rgb(201, 178, 178);
+      border: 1px solid #55617D;
+      border-radius: 8px 8px 8px 8px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -609,11 +610,13 @@
       margin-left: 10px;
       padding: 2px;
       display: flex;
+      color: #A8A8A8;
     }
     .avater-noImg {
       width: 75px;
       height: 75px;
-      border: 1px dashed rgb(201, 178, 178);
+      border: 1px dashed #55617D;
+      border-radius: 8px 8px 8px 8px;
       display: flex;
       justify-content: center;
       align-items: center;

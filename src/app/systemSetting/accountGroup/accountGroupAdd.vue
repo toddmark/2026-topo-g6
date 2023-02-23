@@ -57,25 +57,25 @@
                 <!-- 这里是account的表单 -->
                 <hite-form-item label="账户" prop="account">
                   <div style="border: 1px solid #20242f">
-                    <div class="btns-wrapper">
+                    <div class="a-wrapper">
                       <a
                         @click="dialogAccountVisible = true"
-                        style="margin-left: 10px; color: #39adff"
+                        style="margin-left: 12px; color: #39adff"
                       >
                         <svg-icon
                           icon-class="select-blue"
                           style="width: 16px; height: 16px"
                           class-name="select-blue"
-                        />
-                        选择</a
+                        /><span style="margin-left: 4px">选择</span></a
+                      ><a
+                        @click="accountDelAll"
+                        style="margin-left: 6px; color: #39adff"
                       >
-                      <a @click="accountDelAll" style="color: #39adff">
                         <svg-icon
                           icon-class="account-del"
                           style="width: 16px; height: 16px"
                           class-name="account-del"
-                        />
-                        删除</a
+                        /><span style="margin-left: 4px">删除</span></a
                       >
                     </div>
 
@@ -150,25 +150,25 @@
                   style="margin-top: 20px"
                 >
                   <div style="border: 1px solid #20242f">
-                    <div class="btns-wrapper">
+                    <div class="a-wrapper">
                       <a
                         @click="dialogRoleVisible = true"
-                        style="margin-left: 10px; color: #39adff"
+                        style="margin-left: 12px; color: #39adff"
                       >
                         <svg-icon
                           icon-class="select-blue"
                           style="width: 16px; height: 16px"
                           class-name="select-blue"
-                        />
-                        选择</a
+                        /><span style="margin-left: 4px">选择</span></a
+                      ><a
+                        @click="roleDelAll"
+                        style="margin-left: 6px; color: #39adff"
                       >
-                      <a @click="roleDelAll" style="color: #39adff">
                         <svg-icon
                           icon-class="account-del"
                           style="width: 16px; height: 16px"
                           class-name="account-del"
-                        />
-                        删除</a
+                        /><span style="margin-left: 4px">删除</span></a
                       >
                     </div>
                     <hite-static-table
@@ -300,6 +300,9 @@
 
   .btns-wrapper {
     margin-bottom: 12px;
+  }
+  .a-wrapper {
+    line-height: 36px;
   }
   .pagination {
     margin-left: 24px;
