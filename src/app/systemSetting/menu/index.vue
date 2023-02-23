@@ -14,24 +14,30 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div style="margin-left: 5px">
-            <a @click="saveMenu" margin-left="5px">
-              <svg-icon
-                icon-class="save"
-                style="width: 16px; height: 16px"
-                class-name="save"
-            /></a>
+          <div class="btn-wrapper">
+            <svg-icon
+              icon-class="save"
+              style="width: 16px; height: 16px"
+              class-name="save"
+              @click="saveMenu"
+            />
           </div>
-          <div style="margin-left: 5px">
-            <a @click="getData">
-              <svg-icon
-                icon-class="refresh"
-                style="width: 16px; height: 16px"
-                class-name="refresh"
-              />
-            </a>
+          <div class="btn-wrapper" v-if="isReadonly">
+            <svg-icon
+              icon-class="white-edit"
+              style="width: 16px; height: 16px"
+              class-name="white-edit"
+              @click="canEditor"
+            />
           </div>
-          <!-- <i class="save" @click="saveMenu"></i> -->
+          <div class="btn-wrapper" v-else>
+            <svg-icon
+              icon-class="refresh-white"
+              style="width: 16px; height: 16px"
+              class-name="refresh-white"
+              @click="getData"
+            />
+          </div>
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree
@@ -71,11 +77,6 @@
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <div class="btns-wrapper">
-          <hite-button type="primary" v-if="isReadonly" @click="canEditor"
-            >编辑</hite-button
-          >
-        </div>
         <section class="right-flexible-wrapper">
           <hite-form
             :model="form"
@@ -506,10 +507,20 @@
   .search-wrapper {
     display: flex;
     align-items: center;
+    margin-bottom: 11px;
     .el-icon {
       font-size: 16px;
       padding: 5px;
       margin-left: 5px;
+    }
+    .btn-wrapper {
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      line-height: 32px;
+      background: rgba(199, 208, 229, 0.1);
+      border-radius: 4px 4px 4px 4px;
+      margin-left: 8px;
     }
   }
   .left-flexible-wrapper {
@@ -531,9 +542,6 @@
     line-height: 22px;
     padding-top: 11px;
     padding-left: 24px;
-  }
-  .btns-wrapper {
-    margin-bottom: 12px;
   }
   .right-flexible-wrapper {
     .content {
