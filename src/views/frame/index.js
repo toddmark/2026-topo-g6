@@ -44,9 +44,6 @@ export default {
     },
   },
   watch: {
-    switchIcon(v) {
-      console.log('switchIcon v:', this.switchIcon);
-    }
   },
   created() {
     // if(this.$route.meta && this.$route.meta.navs && this.$route.meta.navs.length > 0) {

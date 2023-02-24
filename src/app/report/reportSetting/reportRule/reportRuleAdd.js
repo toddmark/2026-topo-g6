@@ -30,7 +30,7 @@ export default {
         mode: "1",
         name: "",
         nextTime: "",
-        num: "",
+        num: 0,
         reportTemplateId: null,
         reportType: "",
         status: "",
@@ -50,6 +50,9 @@ export default {
         ],
         reportType: [
           { validator: checkReportType, required: true, trigger: 'change' }
+        ],
+        num: [
+          { required: true, message: '请选择范围', trigger: 'change' }
         ]
       },
       cronPopover: false,

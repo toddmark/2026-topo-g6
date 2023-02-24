@@ -284,7 +284,7 @@
     outline: none;
     &.is-active {
       background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
-      box-shadow: inset -2px 0px 0px 0px #147BF4;
+      box-shadow: inset -3px 0px 0px 0px #147BF4;
     }
     &:hover:not(.is-active), &:focus:not(.is-active) {
       background: #323543;

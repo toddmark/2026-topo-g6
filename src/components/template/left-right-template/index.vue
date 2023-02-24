@@ -71,7 +71,6 @@
                     let moveLen = endX - startX
                     startX = endX
                     _this.lwidth += moveLen
-                    console.log('_this.lwidth:', _this.lwidth);
                 }
                 document.onmouseup = function() {
                     document.onmousemove = null

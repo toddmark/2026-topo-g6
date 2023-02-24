@@ -108,7 +108,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="范围">
+                    <hite-form-item label="范围" prop="num">
                       <hite-select v-model="form.num" :options="cycleOptions" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>

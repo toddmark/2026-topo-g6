@@ -94,9 +94,6 @@ export default {
     items(v) {
       this.resetInputHeight();
       this.seriItems = (this.multiple || (!this.multiple && typeof this.items == 'object'))? (this.items == null?  null: JSON.parse(JSON.stringify(this.items))): this.items
-    },
-    seriItems(v) {
-      console.log('seriItems v:', v);
     }
   },
   mounted() {

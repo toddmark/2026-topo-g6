@@ -98,7 +98,6 @@ export default {
         if(res.status == 200){
           let minEx = 0
           let retJson = JSON.parse(res.data)
-          console.log('retJson:', retJson);
           this.elements = retJson.elements
           this.dataList = retJson.dataList
           const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
