@@ -77,8 +77,7 @@ export default {
       dialogAddVisible: false,
       isNameRepeated: false,
       tempData: {},
-
-
+      tempNode: {},
       rightId: null,
       dialogReviewVisible: false,
       dialogDashBoardVisible: false,
@@ -190,7 +189,6 @@ export default {
 
     //ok，获取菜单树并获取最大id
     getData() {
-      //console.log("执行一次getdata")
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
           this.treeData = res.data
@@ -198,16 +196,17 @@ export default {
           this.$message.error(res.message);
         }
         this.form = this.treeData[0]
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(this.form.name);
+        })
       })
       this.edite = false
       this.toAdd = false
       this.isSelectNodeLeaf = false
-      //debugger
     },
 
     //ok，获取单个菜单，点击按钮时的方法
     getMenuInfo(data, node) {
-
       if (this.form.title == '')
         this.form.title = this.form.name
 
@@ -246,7 +245,7 @@ export default {
       return data.title.indexOf(value) !== -1;
     },
     //ok，新增菜单
-    newMenu(e, data) {
+    newMenu(e, data, node) {
       if (this.form.title == '')
         this.form.title = this.form.name
       this.dialogAddVisible = true
@@ -266,6 +265,7 @@ export default {
       this.toAdd = true
       //将新增的节点的父节点浅拷贝给tempData
       this.tempData = data
+      this.tempNode = node
     },
     //ok,根据node的name判断是否重复
     nameIsRepeated(node = []) {
@@ -312,6 +312,7 @@ export default {
         //this.getMenuInfo(this.form)
         this.dialogAddVisible = false
       }
+      this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.form.name) })
 
       // {
       //   if(data.children.length == 0){
@@ -337,6 +338,10 @@ export default {
       this.isSelectNodeLeaf = true
       this.toAdd = true
       this.form.type = ''
+      this.getMenuInfo(this.tempData,this.tempNode)
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(this.tempData.name)
+      })
     },
     //下面删除节点的子函数,看看子节点的删除项有没有系统
     checkChsIsSysType(nodeData, checkObj) {
@@ -364,6 +369,10 @@ export default {
         return
       }
       this.$refs.tree.remove(data)
+      this.getMenuInfo(this.treeData[0])
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(this.treeData[0].name)
+      })
     },
     //对树添加节点，删除节点的方法。。。。树节点的内容区的渲染 Function
     //!!!!!data.flag !== '0'要用枚举
@@ -375,7 +384,7 @@ export default {
           <span>{node.label}</span>
           <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
             {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
-            {(!this.toAdd && !this.edite) || data.flag != '0' && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
+            {(!this.toAdd && !this.edite) || data.flag != '0' && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data, node)}></i>}
             {/* <i class="btn-icon el-icon-edit" on-click={(e) => this.newMenu(e, data.name)}></i> */}
             {(!this.toAdd && !this.edite) || data.flag !== '0' && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMenu(e, data.name, node, data)}></i>}
           </span>
