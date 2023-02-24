@@ -25,32 +25,6 @@
 
 <style lang="scss">
 .dictionary-container {
-  .btns-wrapper {
-    padding-bottom: 12px;
-    display: flex;
 
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-
-      .el-icon {
-        border: 1px solid #495778;
-        padding: 5px;
-        margin: 0 5px;
-      }
-    }
-  }
-
-  .node-btns {
-    font-size: 16px;
-
-    .btn-icon {
-      padding: 3px 3px;
-    }
-  }
-
-  .table_first {
-    color: #1890ff;
-  }
 }
 </style>

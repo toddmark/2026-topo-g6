@@ -291,8 +291,10 @@
 
 <style lang="scss">
 .accountGroupEdit-container {
-  .btns-wrapper {
-    margin-bottom: 12px;
+  .el-table {
+    background-color: #2c303b;
+    border: none;
+    border-collapse: collapse;
   }
   .a-wrapper {
     line-height: 36px;

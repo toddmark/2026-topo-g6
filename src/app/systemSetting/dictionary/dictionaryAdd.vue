@@ -133,9 +133,6 @@
     border: none;
     border-collapse: collapse;
   }
-  .btns-wrapper {
-    margin-bottom: 12px;
-  }
   .a-wrapper {
     line-height: 36px;
   }
