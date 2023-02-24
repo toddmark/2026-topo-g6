@@ -222,14 +222,6 @@
     border: none;
     border-collapse: collapse;
   }
-  .el-table .el-table__body td .cell:empty::after,
-  .el-table .el-table__body td .cell > span:empty::after,
-  .el-table .el-table__body td .cell .approval:empty::after,
-  .el-table .el-table__body td .cell div:empty::after,
-  .el-table .el-table__body td .cell .line-limit-length:empty::after {
-    content: "--";
-  }
-
   .btns-wrapper {
     margin-bottom: 12px;
   }
