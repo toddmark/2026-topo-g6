@@ -210,6 +210,9 @@
         &.active {
           background: #464D5A;
         }
+        &:hover {
+          background: #464D5A;
+        }
       }
       .tab-item:nth-child(n + 1) {
         border-left: 0 none;

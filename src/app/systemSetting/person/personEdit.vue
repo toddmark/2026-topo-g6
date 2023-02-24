@@ -15,12 +15,12 @@
                   <el-col :span="12">
                     <el-row>
                       <hite-form-item label="姓名" prop="name">
-                        <hite-input v-model="form.name"></hite-input>
+                        <hite-input v-model="form.name" placeholder="请输入"></hite-input>
                       </hite-form-item>
                     </el-row>
                     <el-row>
                       <hite-form-item label="账户" prop="accountName">
-                        <hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount">
+                        <hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
                           <svg-icon
                             icon-class="select"
                             style="width: 16px; height: 16px"
@@ -58,7 +58,7 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="部门" prop="departmentId">
-                      <hite-org-input v-model="form.departmentId">
+                      <hite-org-input v-model="form.departmentId" placeholder="请选择">
                         <svg-icon
                           icon-class="select"
                           slot="append"
@@ -71,19 +71,19 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="身份证号" prop="idCard">
-                      <hite-input v-model="form.idCard" maxlength="18"></hite-input>
+                      <hite-input v-model="form.idCard" maxlength="18" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="通讯地址" prop="address">
-                      <hite-input v-model="form.address"></hite-input>
+                      <hite-input v-model="form.address" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="户籍地址" prop="residence">
-                      <hite-input v-model="form.residence"></hite-input>
+                      <hite-input v-model="form.residence" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>

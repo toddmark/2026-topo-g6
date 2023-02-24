@@ -94,6 +94,14 @@
     border: 0 none;
     background: transparent;
   }
+  .el-input.is-disabled {
+    .el-input__suffix {
+      display: none;
+    }
+    .el-input__inner:hover {
+      border-color: #556487;
+    }
+  }
 }
 .el-form-item__label {
   font-size: 14px;
@@ -134,17 +142,32 @@
   padding-left: 9px;
   padding-right: 9px;
 }
-.el-input.is-disabled .el-input__inner {
-  color: #fff;
-  background: #21242C;
-  border: 1px solid #495778;
-}
 .el-input--mini .el-input__inner {
   height: 32px;
   line-height: 30px;
   color: #fff;
   background: #21242C;
   border: 1px solid #495778;
+}
+.el-input .el-input__inner[readonly] {
+  color: rgba(255, 255, 255, 0.6);
+  background: #323640;
+  border: 1px solid #556487;
+}
+.el-select .el-input .el-input__inner[readonly] {
+  color: #fff;
+  background: #21242C;
+  border: 1px solid #495778;
+}
+.el-input.is-disabled .el-input__inner[disabled] {
+  color: rgba(255, 255, 255, 0.6);
+  background: #323640;
+  border: 1px solid #556487;
+}
+.el-textarea .el-textarea__inner[readonly] {
+  color: rgba(255, 255, 255, 0.6);
+  background: #323640;
+  border: 1px solid #556487;
 }
 .el-checkbox__label, .el-radio__label {
   color: #fff;

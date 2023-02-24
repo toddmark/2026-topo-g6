@@ -1,7 +1,6 @@
 <template>
   <el-input
     :value="orgNames"
-    :readonly="true"
     :validateEvent="false"
     :suffixIcon="suffixIcon"
     :prefixIcon="prefixIcon"
@@ -43,6 +42,7 @@
     },
     data() {
       return {
+        node: null,
         orgNames: '',
         treeData: []
       }
@@ -65,9 +65,9 @@
         this.$refs.elInput.focus()
       },
       init() {
-        const node = this.getNode(this.treeData)
-        if(node) {
-          this.orgNames = this.getOrgNames(node)
+        this.getNode(this.treeData)
+        if(this.node) {
+          this.orgNames = this.getOrgNames(this.node)
         }
       },
       initNodeParent(p, datas) {
@@ -82,13 +82,13 @@
         for(let i = 0; i < datas.length; i++) {
           const data = datas[i]
           if(data.id == this.orgId) {
-            return data
+            this.node = data
+            break
           }
           if(data.children && data.children.length > 0) {
-            return this.getNode(data.children)
+            this.getNode(data.children)
           }
         }
-        return null
       },
       getOrgNames(node) {
         let tempDepartFormat = node.name

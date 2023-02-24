@@ -29,8 +29,8 @@
           <el-input v-model="filter.params"></el-input>
         </el-col>
         <el-col :span="4">
-          <i v-if="index == (search.filters.length-1)" class="add-row el-icon-plus" @click="addFilter"></i>
-          <i class="add-row el-icon-minus" @click="delFilter(index)"></i>
+          <i v-if="index === (search.filters.length-1)" class="add-row el-icon-plus" @click="addFilter"></i>
+          <i v-if="search.filters.length !== 1" class="add-row el-icon-minus" @click="delFilter(index)"></i>
         </el-col>
       </el-row>
     </div>

@@ -14,7 +14,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="规则名称" prop="name">
-                      <hite-input v-model="form.name"></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -26,7 +26,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="报表类型" prop="category">
-                      <hite-select v-model="form.category" enum="report_category"></hite-select>
+                      <hite-select v-model="form.category" enum="report_category" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -46,7 +46,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="报表模板" prop="reportTemplateId">
-                      <hite-input :value="reportTemplateName" readonly="readonly">
+                      <hite-input :value="reportTemplateName" placeholder="请选择">
                         <svg-icon
                           icon-class="select"
                           slot="append"
@@ -61,7 +61,7 @@
                 </hite-row>
                 <hite-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea"></hite-input>
+                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
               </main> 
@@ -109,7 +109,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="范围">
-                      <hite-select v-model="form.num" :options="cycleOptions"></hite-select>
+                      <hite-select v-model="form.num" :options="cycleOptions" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

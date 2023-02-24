@@ -15,19 +15,19 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="模板名称" prop="name">
-                      <hite-input v-model="form.name"></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="模板版本" prop="version">
-                      <hite-input v-model="form.version"></hite-input>
+                      <hite-input v-model="form.version" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="模板来源" prop="source">
-                      <hite-select v-model="form.source" enum="report_temp_source"></hite-select>
+                      <hite-select v-model="form.source" enum="report_temp_source" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -38,7 +38,7 @@
                 </hite-row>
                 <hite-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea"></hite-input>
+                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
               </main> 

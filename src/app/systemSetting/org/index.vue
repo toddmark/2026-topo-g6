@@ -49,12 +49,12 @@
                   <el-row>
                     <el-col :span="12">
                       <hite-form-item label="组织名称"  prop="name">
-                        <hite-input v-model="form.name" placeholder="请输入" :readonly="!edite"></hite-input>
+                        <hite-input v-model="form.name" :placeholder="edite? '请输入':''" :readonly="!edite"></hite-input>
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item label="负责人">
-                        <hite-input v-model="form.userName" readonly="readonly">
+                        <hite-input v-model="form.userName" readonly="readonly" :placeholder="edite? '请选择':''">
                           <svg-icon
                             v-if="edite"
                             icon-class="select"
@@ -69,13 +69,13 @@
                     </el-col>
                   </el-row>
                   <hite-form-item label="组织分类"  prop="orgType">
-                    <hite-select v-model="form.category" enum="system_org_type" :disabled="!edite"></hite-select>
+                    <hite-select v-model="form.category" enum="system_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
                   </hite-form-item>
                   <hite-form-item label="描述">
                     <hite-input
                       type="textarea"
                       :rows="2"
-                      placeholder="请输入内容"
+                      :placeholder="edite? '请输入':''"
                       v-model="form.description"
                       :readonly="!edite">
                     </hite-input>

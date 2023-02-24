@@ -14,7 +14,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据源名称" prop="name">
-                      <hite-input v-model="form.name"></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -26,31 +26,31 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据源类型" prop="dsType">
-                      <hite-select v-model="form.dsType" enum="report_ds_type"></hite-select>
+                      <hite-select v-model="form.dsType" enum="report_ds_type" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据库" prop="dbType">
-                      <hite-select v-model="form.dbType" enum="report_db_type"></hite-select>
+                      <hite-select v-model="form.dbType" enum="report_db_type" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="URL" prop="url">
-                    <hite-input v-model="form.url"></hite-input>
+                    <hite-input v-model="form.url" placeholder="请输入"></hite-input>
                   </hite-form-item>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="用户名" prop="username">
-                      <hite-input v-model="form.username"></hite-input>
+                      <hite-input v-model="form.username" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="密码" prop="password">
-                      <hite-input v-model="form.password" :type="showPwd? 'text': 'password'">
+                      <hite-input v-model="form.password" :type="showPwd? 'text': 'password'" placeholder="请输入">
                         <svg-icon
                           :icon-class="showPwd? 'eye-see': 'eye-hidden'"
                           slot="append"
@@ -64,7 +64,7 @@
                 </hite-row>
                 <hite-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea"></hite-input>
+                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
               </main> 

@@ -12,7 +12,7 @@
     <template v-if="!readonly">
       <el-table-column type="selection" fixed="left" label width="50" align="center" v-if="config.selectMode == 'multi'">
 			</el-table-column>
-      <el-table-column label="选择" width="55" v-else-if="config.selectMode == 'single'">
+      <el-table-column label="选择" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
         <template slot-scope="scope">
           <el-radio v-model="selection" :label="scope.row"><i></i></el-radio>
         </template>

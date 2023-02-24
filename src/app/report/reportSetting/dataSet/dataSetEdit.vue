@@ -15,7 +15,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据集标识" prop="alias">
-                      <hite-input v-model="form.alias"></hite-input>
+                      <hite-input v-model="form.alias" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -27,12 +27,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据集名称" prop="name">
-                      <hite-input v-model="form.name"></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="数据源" prop="reportDataSourceId">
-                      <hite-input :value="reportDataSourceName" readonly="readonly">
+                      <hite-input :value="reportDataSourceName" placeholder="请选择">
                         <svg-icon
                           icon-class="select"
                           slot="append"
@@ -47,12 +47,12 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="SQL" prop="script">
-                    <hite-input v-model="form.script" type="textarea"></hite-input>
+                    <hite-input v-model="form.script" type="textarea" placeholder="请输入"></hite-input>
                   </hite-form-item>
                 </hite-row>
                 <hite-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea"></hite-input>
+                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
               </main> 
