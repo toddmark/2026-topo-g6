@@ -47,26 +47,40 @@
     margin-top: 16px;
   }
   .el-collapse-item__header {
-      height: 48px;
-      background: #2C303B;
-      border: 0 none;
+    height: 48px;
+    background: #2C303B;
+    border: 0 none;
+    border-radius: 8px 8px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #FFFFFF;
+    padding-left: 20px;
+    border-color: #3D4355;
+    position: relative;
+    &.is-active {
+        border-bottom: 1px solid #3D4355;
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 15px;
+      background: #1890FF;
+    }
+  }
+  .el-collapse-item__wrap {
+    border-bottom: 0 none;
+    background: #2C303B;
+    border-radius: 0 0 8px 8px;
+    .el-collapse-item__content {
       font-size: 14px;
       font-weight: 400;
       color: #FFFFFF;
-      padding-left: 20px;
-      border-color: #3D4355;
-      &.is-active {
-          border-bottom: 1px solid #3D4355;
-      }
-  }
-  .el-collapse-item__wrap {
-      border-bottom: 0 none;
-      background: #2C303B;
-      .el-collapse-item__content {
-          font-size: 14px;
-          font-weight: 400;
-          color: #FFFFFF;
-      }
+      padding-bottom: 8px;
+    }
   }
 }
 // ####### element collapse组件样式结束 ##########
@@ -107,6 +121,9 @@
   font-size: 14px;
   font-weight: 400;
   color: #FFFFFF;
+}
+.el-row .el-form-item {
+  margin-bottom: 16px;
 }
 
 .el-textarea__inner {

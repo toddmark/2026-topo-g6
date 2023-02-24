@@ -1,8 +1,6 @@
 <template>
   <div class="container dataSet-container">
     <div class="main-wrapper">
-      <div class="btns-wrapper">
-      </div>
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSetList">
           <template #headers>     
@@ -20,19 +18,6 @@
 
 <style lang="scss">
   .dataSet-container {
-    .btns-wrapper {
-      padding-bottom: 12px;
-      display: flex;
-      .search-wrapper {
-        display: flex;
-        align-items: center;
-        .el-icon {
-          border: 1px solid #495778;
-          padding: 5px;
-          margin: 0 5px;
-        }
-      }
-    }
     
     .node-btns {
       font-size: 16px;

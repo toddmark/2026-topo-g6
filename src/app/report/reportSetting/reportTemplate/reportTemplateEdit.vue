@@ -102,9 +102,6 @@
 
 <style lang="scss" scoped>
   .reportTemplateEdit-container {
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
   }
   .dialog-wrapper {
     height: 100%;

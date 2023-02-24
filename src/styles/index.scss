@@ -318,6 +318,15 @@ aside {
   align-items: flex-end;
 }
 
+.btns-wrapper {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  .el-button + .el-button {
+    margin-left: 8px;
+  }
+}
  //决定字体颜色
 .blue-column {
   color: #67C8FF !important;

@@ -165,9 +165,6 @@
 
 <style lang="scss" scoped>
   .personEdit-container {
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
     .main-collapse-wrapper {
       .main-content {
         .avater-col {

@@ -51,9 +51,6 @@
 
 <style lang="scss">
   .reportItems-container {
-    .btns-wrapper {
-      padding-bottom: 12px;
-    }
     .scrollbar-wrapper {
       overflow-x: hidden;
     }

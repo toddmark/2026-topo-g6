@@ -145,9 +145,6 @@
 
 <style lang="scss" scoped>
   .reportRuleAdd-container {
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
   }
   .dialog-wrapper {
     height: 100%;

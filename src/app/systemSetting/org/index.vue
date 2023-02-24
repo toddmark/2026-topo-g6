@@ -132,9 +132,6 @@
       }
     }
     
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
     .text {
       font-size: 14px;
     }

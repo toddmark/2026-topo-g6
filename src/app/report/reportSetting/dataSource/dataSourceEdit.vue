@@ -83,9 +83,6 @@
 
 <style lang="scss" scoped>
   .dataSourceEdit-container {
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
   }
   .dialog-wrapper {
     height: 100%;

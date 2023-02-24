@@ -66,9 +66,6 @@
 
 <style lang="scss" scoped>
   .reportItemsDetail-container {
-    .btns-wrapper {
-      margin-bottom: 12px;
-    }
     .main-content {
       padding-bottom: 25px;
     }

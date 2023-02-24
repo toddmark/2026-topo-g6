@@ -28,9 +28,6 @@
 
 <style lang="scss">
   .person-container {
-    .btns-wrapper {
-      padding-bottom: 12px;
-    }
     .scrollbar-wrapper {
       overflow-x: hidden;
     }
