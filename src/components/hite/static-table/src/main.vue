@@ -67,7 +67,7 @@
             <el-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
               :icon="action.icon" :disabled="action.disabled" @click="onRowAction(scope.row, scope.$index, action.act)">
               <span v-if="!action.icon">{{action.label}}</span>
-              <svg-icon v-else-if="action.icon.indexOf('el-') != 0" :icon-class="action.icon" style="width: 16px; height: 16px"/>
+              <svg-icon v-else-if="action.icon.indexOf('el-') != 0" :icon-class="action.icon" style="width: 16px; height: 16px" :style="{opacity: action.disabled? '0.6': '1'}"/>
               <i v-else :class="action.icon" style="width: 16px; height: 16px"/>
             </el-button>
         </el-tooltip>
@@ -111,8 +111,15 @@
     .el-table__empty-block {
       background: #2C303B;
     }
+
+    .el-table__body tr:hover > td {
+      background-color: #3A3F4F;
+    }
     .el-table__body tr.hover-row > td, .el-table__body tr.hover-row.current-row > td, .el-table__body tr.hover-row.el-table__row--striped > td, .el-table__body tr.hover-row.el-table__row--striped.current-row > td {
       background-color: #3A3F4F;
+    }
+    .el-table__fixed, .el-table__fixed-right {
+      height: 100% !important;
     }
     .el-table__fixed::before, .el-table__fixed-right::before {
       background-color: #20242F;

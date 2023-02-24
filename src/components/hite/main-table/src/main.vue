@@ -116,6 +116,9 @@
   }
   .search-group {
     margin: 10px 0;
+    .el-button {
+      height: 32px;
+    }
   }
   .filter-group {
     .el-row {
@@ -125,10 +128,12 @@
         width: 32px;
         line-height: 32px;
         color: #fff;
+        font-weight: 600;
         text-align: center;
         font-size: 14px;
         border-radius: 4px 4px 4px 4px;
         border: 1px solid #495778;
+        cursor: pointer;
       }
     }
   }

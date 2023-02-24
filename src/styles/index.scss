@@ -323,6 +323,9 @@ aside {
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  .el-button {
+    height: 32px;
+  }
   .el-button + .el-button {
     margin-left: 8px;
   }
