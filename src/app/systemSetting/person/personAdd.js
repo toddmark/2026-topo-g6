@@ -74,6 +74,9 @@ export default {
 
   methods: {
     loadPage(config) {
+      config.filter.column = "userId";
+      config.filter.comparison = "is_n";
+      config.filter.condition = "and";
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
