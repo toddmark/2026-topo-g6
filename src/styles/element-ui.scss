@@ -142,30 +142,30 @@
   margin-bottom: 16px;
 }
 
-.el-textarea__inner {
-  color: #fff;
-  background: #21242C;
-  border: 1px solid #495778;
-  &:hover {
-    border-color:#8B9CC2;
+.el-textarea {
+  .el-textarea__inner {
+    color: #fff;
+    font-size: 14px;
+    background: #21242C;
+    border: 1px solid #495778;
+    &:hover {
+      border-color:#8B9CC2;
+    }
+    &:focus {
+      border-color: #147BF4;
+    }
+    &[disabled], &[readonly] {
+      color: rgba(255, 255, 255, 0.6);
+      background-color: #323640;
+      border-color: #556487;
+      cursor: default;
+    }
   }
-  &:focus {
-    border-color: #147BF4;
-  }
-  &[readonly] {
-    color: rgba(255, 255, 255, 0.6);
-    background-color: #323640;
-    border-color: #556487;
-  }
-}
-.el-textarea.is-disabled .el-textarea__inner {
-  color: rgba(255, 255, 255, 0.6);
-  background-color: #323640;
-  border-color: #556487;
 }
 .el-input {
   .el-input__inner {
     color: #fff;
+    font-size: 14px;
     background: #21242C;
     border: 1px solid #495778;
     height: 32px;
@@ -180,6 +180,7 @@
       color: rgba(255, 255, 255, 0.6);
       background: #323640;
       border-color: #556487;
+      cursor: default;
     }
   }
 }
@@ -200,6 +201,7 @@
   .el-input {
     .el-input__inner {
       color: #fff;
+      font-size: 14px;
       background: #21242C;
       border: 1px solid #495778;
       height: 32px;
@@ -219,6 +221,7 @@
         color: rgba(255, 255, 255, 0.6);
         background: #323640;
         border-color: #556487;
+        cursor: default;
       }
     }
   }
