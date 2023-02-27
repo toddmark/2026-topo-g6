@@ -65,7 +65,6 @@ export default {
         this.config.operation = {}
       }
       if(this.config.selection != null){
-        debugger;
         this.defaultSelection = this.config.selection;
       }
     }
