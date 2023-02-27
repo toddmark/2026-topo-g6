@@ -3,8 +3,6 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
-        <hite-button type="primary">上一条</hite-button>
-        <hite-button type="primary">下一条</hite-button>
         <hite-button type="primary" @click="saveAccountGroup">保存</hite-button>
       </div>
       <div class="main-content">

@@ -47,7 +47,13 @@ export default {
     listDict() {
       if (this.enum != "failed" && this.options.length == 0) {
         const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-        this.finalOptions = dictionaryCache[this.enum].options
+        //做个判断是否不存在
+        //try{
+          this.finalOptions = dictionaryCache[this.enum].options
+        // }       
+        // catch (error) {
+        //   console.log("options不存在")
+        // }
         for (let i = 0; i < this.finalOptions.length; i++) {
           if (this.selValue == this.finalOptions[i].value) 
             this.selValue = this.finalOptions[i].label;

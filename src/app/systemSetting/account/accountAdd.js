@@ -135,7 +135,7 @@ export default {
 
     loadPagePerson(config) {
       config.filter.column = "accountId";
-      config.filter.comparison = "is_null";
+      config.filter.comparison = "is_n";
       config.filter.condition = "and";
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {
