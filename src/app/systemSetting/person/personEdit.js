@@ -70,7 +70,6 @@ export default {
       config.filter.column = "userId";
       config.filter.comparison = "is_n";
       config.filter.condition = "or";
-      config.filter.params = this.id;
       config.filter.filters = [{
         column: "userId",
         comparison: "eq",
