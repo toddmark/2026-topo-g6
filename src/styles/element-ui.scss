@@ -102,6 +102,78 @@
 // ####### element tree组件样式结束 ##########
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
+.el-select-dropdown.el-popper {
+  background-color: #21242C;
+  border: 1px solid #495778;
+  .el-scrollbar {
+    .el-select-dropdown__item {
+      margin-left: 5px;
+      margin-right: 5px;
+      border-radius: 4px 4px 4px 4px;
+      color: #fff;
+      background-color: #21242C;
+      &:hover {
+        background-color: rgba(20,123,244,0.4);
+      }
+    }
+  }
+  .popper__arrow {
+    border-bottom-color: #495778;
+    &::after {
+      border-bottom-color: #21242C;
+    }
+  }
+}
+.el-form-item__label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #FFFFFF;
+}
+.el-row .el-form-item {
+  margin-bottom: 16px;
+}
+
+.el-textarea__inner {
+  color: #fff;
+  background: #21242C;
+  border: 1px solid #495778;
+  &:hover {
+    border-color:#8B9CC2;
+  }
+  &:focus {
+    border-color: #147BF4;
+  }
+  &[readonly] {
+    color: rgba(255, 255, 255, 0.6);
+    background-color: #323640;
+    border-color: #556487;
+  }
+}
+.el-textarea.is-disabled .el-textarea__inner {
+  color: rgba(255, 255, 255, 0.6);
+  background-color: #323640;
+  border-color: #556487;
+}
+.el-input {
+  .el-input__inner {
+    color: #fff;
+    background: #21242C;
+    border: 1px solid #495778;
+    height: 32px;
+    line-height: 30px;
+    &:hover {
+      border-color: #8B9CC2;
+    }
+    &:focus {
+      border-color: #147BF4;
+    }
+    &[disabled], &[readonly] {
+      color: rgba(255, 255, 255, 0.6);
+      background: #323640;
+      border-color: #556487;
+    }
+  }
+}
 .el-select {
   width: 100%;
   .el-input__suffix {
@@ -116,27 +188,31 @@
       border-color: #556487;
     }
   }
-}
-.el-form-item__label {
-  font-size: 14px;
-  font-weight: 400;
-  color: #FFFFFF;
-}
-.el-row .el-form-item {
-  margin-bottom: 16px;
-}
-
-.el-textarea__inner {
-  background: #21242C;
-  border: 1px solid #495778;
-  color: #fff;
-}
-.el-input__inner {
-  color: #fff;
-  background: #21242C;
-  border: 1px solid #495778;
-  height: 32px;
-  line-height: 30px;
+  .el-input {
+    .el-input__inner {
+      color: #fff;
+      background: #21242C;
+      border: 1px solid #495778;
+      height: 32px;
+      line-height: 30px;
+      &[readonly] {
+        color: #fff;
+        background: #21242C;
+        border: 1px solid #495778;
+      }
+      &:hover {
+        border-color: #8B9CC2;
+      }
+      &:focus {
+        border-color: #147BF4;
+      }
+      &[disabled] {
+        color: rgba(255, 255, 255, 0.6);
+        background: #323640;
+        border-color: #556487;
+      }
+    }
+  }
 }
 .el-input__suffix {
   height: 30px;
@@ -158,33 +234,6 @@
   border-left: 0 none;
   padding-left: 9px;
   padding-right: 9px;
-}
-.el-input--mini .el-input__inner {
-  height: 32px;
-  line-height: 30px;
-  color: #fff;
-  background: #21242C;
-  border: 1px solid #495778;
-}
-.el-input .el-input__inner[readonly] {
-  color: rgba(255, 255, 255, 0.6);
-  background: #323640;
-  border: 1px solid #556487;
-}
-.el-select .el-input .el-input__inner[readonly] {
-  color: #fff;
-  background: #21242C;
-  border: 1px solid #495778;
-}
-.el-input.is-disabled .el-input__inner[disabled] {
-  color: rgba(255, 255, 255, 0.6);
-  background: #323640;
-  border: 1px solid #556487;
-}
-.el-textarea .el-textarea__inner[readonly] {
-  color: rgba(255, 255, 255, 0.6);
-  background: #323640;
-  border: 1px solid #556487;
 }
 .el-checkbox__label, .el-radio__label {
   color: #fff;
