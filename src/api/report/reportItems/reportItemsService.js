@@ -30,7 +30,7 @@ const queryByRuleName = (reportRuleName) => {
   })
 }
 const downloadRecord = (id, type) => {
-  const href = server.getServer().ops + 'api/v1/report/record/download/' + id + '/' + type
+  const href = server.getServer().ops + '/api/v1/report/record/download/' + id + '/' + type
   const a = document.createElement('a')
   a.href = href
   a.click()
