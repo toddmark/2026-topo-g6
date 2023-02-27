@@ -105,6 +105,12 @@
 .el-select-dropdown.el-popper {
   background-color: #21242C;
   border: 1px solid #495778;
+  &[x-placement^=bottom] {
+    margin-top: 8px;
+  }
+  &[x-placement^=top] {
+    margin-bottom: 8px;
+  }
   .el-scrollbar {
     .el-select-dropdown__item {
       margin-left: 5px;
@@ -119,8 +125,10 @@
   }
   .popper__arrow {
     border-bottom-color: #495778;
+    border-top-color: #495778;
     &::after {
       border-bottom-color: #21242C;
+      border-top-color: #21242C;
     }
   }
 }
@@ -317,6 +325,18 @@
     padding: 0 24px;
     border-top: 1px solid #20242F;
     border-radius: 0 0 8px 8px;
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      height: 48px;
+      .el-button {
+        height: 32px;
+      }
+      .el-button + .el-button {
+        margin-left: 8px;
+      }
+    }
   }
 
 }

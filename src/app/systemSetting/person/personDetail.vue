@@ -35,11 +35,11 @@
                             </div> -->
                           </div>
                           <div class="avater-sex">
-                            <div class="sex-div" :style="{background: form.gender == '2'? '#EC5959': ''}">
-                              <svg-icon icon-class="female"></svg-icon>
-                            </div>
                             <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': ''}">
                               <svg-icon icon-class="male"></svg-icon>
+                            </div>
+                            <div class="sex-div" :style="{background: form.gender == '2'? '#EC5959': ''}">
+                              <svg-icon icon-class="female"></svg-icon>
                             </div>
                           </div>
                         </div>
@@ -101,7 +101,9 @@
         .avater-img {
           width: 75px;
           height: 75px;
-          border: 1px solid rgb(201, 178, 178);
+          border: 1px solid #495778;
+          border-radius: 8px;
+          overflow: hidden;
           display: flex;
           justify-content: center;
           align-items: center;
