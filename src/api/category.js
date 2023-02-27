@@ -49,7 +49,6 @@ export default {
       redirect: homePage,
     }]
     router.addRoutes(routes);
-
     var infoStr = JSON.stringify(routes);
 
     sessionStorage.setItem("route_info", infoStr);
@@ -85,16 +84,17 @@ const queryCategory = async (route, categories, item, pNavs, pRouteNames) => {
       children: []
     };
     // let data = [];
-    subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
     if (!selectable) {
       category.url = "public";
-    } else {
-      if (category.url == null || category.url == "") {
-        category.url = "@/views/frame/components/blank.vue";
-        subRoute.component = () => import(`@/views/frame/components/blank.vue`);
-      }
-      // data = menuService.getChildren(category.name);
     }
+
+    if (selectable && category.url == null || category.url == "") {
+      category.url = "@/views/frame/components/blank.vue";
+      subRoute.component = () => import(`@/views/frame/components/blank.vue`);
+    } else {
+      subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
+    }
+    
     if (category.parameters != null) {
       if (category.parameters.props != null) {
         subRoute.props = category.parameters.props;
