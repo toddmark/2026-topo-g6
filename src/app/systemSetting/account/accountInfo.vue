@@ -3,8 +3,6 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
-        <hite-button type="primary">上一条</hite-button>
-        <hite-button type="primary">下一条</hite-button>
         <hite-button type="primary" @click="accountEdit">编辑</hite-button>
         <hite-button type="primary" @click="accountAdd">新增</hite-button>
       </div>
