@@ -462,7 +462,7 @@ export default {
     //wait，获取分页角色
     getRoles() {
       roleService.queryRole({
-        currentPage: this.roleCurrentPage,
+        pageNum: this.roleCurrentPage,
         pageSize: this.rolePageSize
       }).then(res => {
         this.roleTableData = res.data.data
