@@ -23,8 +23,6 @@ export default {
         tableData: [],
         config: {
           departmentId: null,
-          currentPage: 1,
-          pageSize: 10
         },
         rightId: null,
         multipleSelection: [],

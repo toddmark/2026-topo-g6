@@ -33,8 +33,26 @@ function init() {
     }
     xhr.send(null);
   });
+
+  let p3 = new Promise((resolve,reject)=>{
+    let xhr= new XMLHttpRequest();
+    xhr.open('get','hideSubMenus.json',true);
+    xhr.onload=function(){
+        if(xhr.status==200){
+          localStorage.setItem('hiteHideSubMenu', xhr.responseText);
+          resolve(xhr.responseText);
+        }else{
+            reject(null);
+        }
+    }
+    xhr.onerror = function(){
+        reject(null);
+    }
+    xhr.send(null);
+  });
   promises.push(p1);
   promises.push(p2);
+  promises.push(p3);
   return new Promise((resolve,reject)=>{
     Promise.all(promises).then(() =>
     resolve(true)
@@ -53,8 +71,13 @@ function getConfig(){
   return getSystemConfig().services;
 }
 
+function getHideMenu() {
+  let text = localStorage.getItem('hiteHideSubMenu');
+  return JSON.parse(text);
+}
 
 export default {
   init,
-  getServer
+  getServer,
+  getHideMenu
 }

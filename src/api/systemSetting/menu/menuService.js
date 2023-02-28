@@ -1,8 +1,5 @@
 import { opsRequest } from '@/api/restful-api'
-
-const mockHideSubMenus = require('./hideSubMenus.json');
-
-
+import server from '../../server.js'
 
 //保存全部
 const saveMenu = (params) => {
@@ -22,7 +19,8 @@ const queryMenu = () => {
 }
 
 const getChildren = (name) => {
-  return mockHideSubMenus[name] ? mockHideSubMenus[name] : null
+  const mockHideSubMenus = server.getHideMenu()
+  return mockHideSubMenus[name]? mockHideSubMenus[name]: null
 }
 
 export default {

@@ -58,12 +58,6 @@
         <el-tooltip effect="dark" :hide-after="2000" placement="top"
           v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index"
           :content="action.label" :enterable="false" >
-          <svg-icon
-                    v-if="scope.row.flag == '0'"
-                    icon-class="account-deltrans"
-                    style="width: 16px; height: 16px"
-                    class-name="account-deltrans"
-                  />
             <el-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
               :icon="action.icon" :disabled="action.disabled" @click="onRowAction(scope.row, scope.$index, action.act)">
               <span v-if="!action.icon">{{action.label}}</span>

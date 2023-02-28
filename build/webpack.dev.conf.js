@@ -30,6 +30,11 @@ var createConfig = function (compilation) {
   return systemConfig;
 }
 
+var createHideMenuConfig = function (compilation) {
+  var menuConfig = require('../config/data/hideSubMenus.json')
+  return menuConfig;
+}
+
 function walkPath(configPath,  systemConfig) {
   let currentDirPath = path.join(systemPath, configPath);
   fs.readdirSync(currentDirPath).forEach(function (name) {
@@ -79,6 +84,16 @@ const devWebpackConfig = merge(baseWebpackConfig, {
         try{
 
           res.json(createConfig());
+        }catch(ex){
+          res.json(JSON.stringify(ex));
+        }
+      }, (err) => {
+        console.log(err)
+      });
+      app.get('/hideSubMenus.json', (req, res) => {
+        try{
+
+          res.json(createHideMenuConfig());
         }catch(ex){
           res.json(JSON.stringify(ex));
         }

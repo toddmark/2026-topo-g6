@@ -26,6 +26,10 @@ var createConfigConfig = function (compilation) {
   return JSON.stringify(systemConfig, null, 2);
 }
 
+var createHideMenuConfig = function (compilation) {
+  var menuConfig = require('../config/data/hideSubMenus.json')
+  return menuConfig;
+}
 
 function walkPath(configPath,  systemConfig) {
   let currentDirPath = path.join(systemPath, configPath);
@@ -141,6 +145,13 @@ const webpackConfig = merge(baseWebpackConfig, {
       filename: 'config.json',
       fn: (compilation, cb) => {
         cb(null, createConfigConfig(compilation));
+      },
+      extraFiles: []
+    }),
+    new GenerateAssetPlugin({
+      filename: 'hideSubMenus.json',
+      fn: (compilation, cb) => {
+        cb(null, createHideMenuConfig(compilation));
       },
       extraFiles: []
     }),

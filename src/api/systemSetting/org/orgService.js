@@ -15,13 +15,6 @@ const queryOrgInfo = (id) => {
     method: 'get',
   })
 }
-const saveOrg = (params) => {
-  return ssoRequest({
-    url: 'api/system/saveOrg',
-    method: 'post',
-    data: params
-  })
-}
 
 const saveOrgTree = (params) => {
   return ssoRequest({
@@ -31,18 +24,8 @@ const saveOrgTree = (params) => {
   })
 }
 
-const deleteOrg = (idList) => {
-  return ssoRequest({
-    url: '/api/v1/sso/department',
-    method: 'delete',
-    data: idList
-  })
-}
-
 export default {
   queryOrgTree,
   queryOrgInfo,
-  saveOrg,
   saveOrgTree,
-  deleteOrg,
 }
