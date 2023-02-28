@@ -141,13 +141,13 @@ export default {
       config.filter.column = "accountId";
       config.filter.comparison = "is_n";
       config.filter.condition = "or";
-      config.filter.filters.push({
+      config.filter.filters = [{
         column: "accountId",
         comparison: "eq",
         condition: "or",
         filters: [],
         params: this.$route.params.id
-      })
+      }]
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {
           this.pagePerson = res.data.rows

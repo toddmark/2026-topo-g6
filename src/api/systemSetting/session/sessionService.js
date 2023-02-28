@@ -17,17 +17,7 @@ const querySession = (params) => {
     params
   })
 }
-const sessionSearch = (search) => {
-  return ssoRequest({
-    url: 'api/system/searchSession',
-    method: 'get',
-    params: {
-      search
-    }
-  })
-}
 export default {
   querySession,
-  deleteSession,
-  sessionSearch
+  deleteSession
 }
