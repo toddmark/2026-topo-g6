@@ -28,7 +28,7 @@ var createConfigConfig = function (compilation) {
 
 var createHideMenuConfig = function (compilation) {
   var menuConfig = require('../config/data/hideSubMenus.json')
-  return menuConfig;
+  return JSON.stringify(menuConfig, null, 2);
 }
 
 function walkPath(configPath,  systemConfig) {
