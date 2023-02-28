@@ -9,7 +9,7 @@ const saveMenu = (params) => {
   return opsRequest({
     url: '/api/v1/system/menu',
     method: 'put',
-    data:params
+    data: params
   })
 }
 //查询全部
@@ -22,7 +22,7 @@ const queryMenu = () => {
 }
 
 const getChildren = (name) => {
-  return mockHideSubMenus[name]? mockHideSubMenus[name]: null
+  return mockHideSubMenus[name] ? mockHideSubMenus[name] : null
 }
 
 export default {

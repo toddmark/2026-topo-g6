@@ -1,10 +1,10 @@
 'use strict';
-import {ssoRequest} from '@/api/restful-api'
+import { ssoRequest } from '@/api/restful-api'
 
 //修改状态
-const accountStatus = (id,status) => {
+const accountStatus = (id, status) => {
   return ssoRequest({
-    url: 'api/v1/sso/account/' + id + '/' + status, 
+    url: 'api/v1/sso/account/' + id + '/' + status,
     method: 'put'
   })
 }
@@ -14,7 +14,7 @@ const queryAccount = (pgeSelectModel) => {
   return ssoRequest({
     url: 'api/v1/sso/account/list',
     method: 'post',
-    data: pgeSelectModel 
+    data: pgeSelectModel
   })
 }
 //删除
@@ -44,7 +44,7 @@ const editAccount = (accountEditModel) => {
 //通过ID查询账户
 const queryAccountById = (id) => {
   return ssoRequest({
-    url: 'api/v1/sso/account/'+id,
+    url: 'api/v1/sso/account/' + id,
     method: 'get',
     id
   })
@@ -52,7 +52,7 @@ const queryAccountById = (id) => {
 //通过id查询角色信息
 const getRolesByAccountId = (id) => {
   return ssoRequest({
-    url: 'api/v1/sso/account/getRolesByAccountId/'+id,
+    url: 'api/v1/sso/account/getRolesByAccountId/' + id,
     method: 'get',
     id
   })

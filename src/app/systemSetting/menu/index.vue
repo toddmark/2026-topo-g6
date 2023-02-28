@@ -170,7 +170,7 @@
                             v-model="form.type"
                             :enum="'system_menu_type'"
                             placeholder="请选择"
-                            :readonly="isReadonly"
+                            :disabled="isReadonly"
                           ></hite-select>
                         </hite-form-item>
                         <hite-form-item

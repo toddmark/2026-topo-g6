@@ -1,10 +1,10 @@
-import {opsRequest} from '@/api/restful-api'
+import { opsRequest } from '@/api/restful-api'
 
 //传到后端的参数
 //单个查询
 const getDictionaryInfo = (name) => {
   return opsRequest({
-    url: 'api/v1/system/enum/'+name,
+    url: 'api/v1/system/enum/' + name,
     method: 'get',
     name
   })
@@ -20,7 +20,7 @@ const page = (parameters) => {
 
 const deleteDictionarys = (names) => {
   return opsRequest({
-    url: 'api/v1/system/enum/'+names,
+    url: 'api/v1/system/enum/' + names,
     method: 'delete',
     data: names
   })
@@ -37,7 +37,7 @@ const addDictionary = (enumData) => {
 
 const editDictionary = (params) => {
   return opsRequest({
-    url: 'api/v1/system/enum/'+params.name,
+    url: 'api/v1/system/enum/' + params.name,
     method: 'put',
     data: params
   })
@@ -46,7 +46,7 @@ const editDictionary = (params) => {
 const cacheDictionary = async () => {
   //可以在这里判断是否res=200
   //console.log("执行一次常熟字典缓存,看dicObj是啥")
-  const res = await page({pageNum: 1,pageSize: 10000})
+  const res = await page({ pageNum: 1, pageSize: 10000 })
   const dicObj = {}
   ////console.log(res.data.list)
   res.data.rows.forEach(dic => {

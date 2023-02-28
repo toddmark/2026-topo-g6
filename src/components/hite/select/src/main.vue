@@ -6,7 +6,6 @@
     @change="changeHandle"
     :multiple="multiple"
     :disabled="disabled"
-    :readonly="readonly"
     :clearable="clearable"
     ref="selectEnum"
     :filterable="filterable"
@@ -43,10 +42,6 @@ export default {
       default: false,
     },
     disabled: {
-      type: Boolean,
-      default: false,
-    },
-    readonly: {
       type: Boolean,
       default: false,
     },
@@ -91,9 +86,6 @@ export default {
     disabled(val) {
       this.listDict();
     },
-    readonly(val) {
-      this.listDict();
-    },
   },
   mounted() {
     this.listDict();
@@ -105,7 +97,7 @@ export default {
     },
     listDict() {
       //dom去除el-icon-arrow-up的方法
-      // if (this.disabled || this.readonly) {
+      // if (this.disabled) {
       //   let rulesDom = this.$refs.selectEnum.$el.querySelector(
       //     ".el-input .el-input__suffix .el-input__suffix-inner .el-input__icon"
       //   );

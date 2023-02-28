@@ -1,12 +1,12 @@
 'use strict';
-import {ssoRequest} from '@/api/restful-api'
+import { ssoRequest } from '@/api/restful-api'
 
 //分页
 const queryAccountGroup = (pgeSelectModel) => {
   return ssoRequest({
     url: 'api/v1/sso/group/list',
     method: 'post',
-    data: pgeSelectModel 
+    data: pgeSelectModel
   })
 }
 
@@ -15,7 +15,7 @@ const deleteAccountGroup = (idList) => {
   return ssoRequest({
     url: 'api/v1/sso/group',
     method: 'delete',
-    data: idList 
+    data: idList
   })
 }
 //新增
@@ -38,7 +38,7 @@ const editAccountGroup = (groupEditModel) => {
 //通过ID查询
 const queryAccountGroupById = (id) => {
   return ssoRequest({
-    url: 'api/v1/sso/group/'+id,
+    url: 'api/v1/sso/group/' + id,
     method: 'get',
     id
   })
@@ -47,7 +47,7 @@ const queryAccountGroupById = (id) => {
 //通过账户组Id查询账户信息
 const getAccountsByGroupId = (id) => {
   return ssoRequest({
-    url: 'api/v1/sso/group/getAccountsByGroupId/'+id,
+    url: 'api/v1/sso/group/getAccountsByGroupId/' + id,
     method: 'get',
     id
   })
@@ -55,18 +55,18 @@ const getAccountsByGroupId = (id) => {
 //通过账户组Id查询角色信息
 const getRolesByGroupId = (id) => {
   return ssoRequest({
-    url: 'api/v1/sso/group/getRolesByGroupId/'+id,
+    url: 'api/v1/sso/group/getRolesByGroupId/' + id,
     method: 'get',
     id
   })
 }
 
 export default {
-    queryAccountGroup,
-    deleteAccountGroup,
-    addAccountGroup,
-    editAccountGroup,
-    queryAccountGroupById,
-    getAccountsByGroupId,
-    getRolesByGroupId
+  queryAccountGroup,
+  deleteAccountGroup,
+  addAccountGroup,
+  editAccountGroup,
+  queryAccountGroupById,
+  getAccountsByGroupId,
+  getRolesByGroupId
 }
