@@ -448,3 +448,33 @@
 }
 
 // ####### element分页组件样式结束 ##########
+
+// ####### element级联选择器组件样式开始 ##########
+
+//将el-radio覆盖在label上
+.el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  //放在上层
+  //z-index: 10;
+  position: absolute;
+  //top: 0px;
+  right: 0px;
+}
+
+// .el-cascader-node__label {
+//   width: 157px;
+// }
+
+//隐藏input即圆圈
+.el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+//隐藏右边小箭头
+.el-cascader-panel .el-cascader-node__postfix {
+  //top: 10px;
+  visibility: hidden;
+}
+
+// ####### element级联选择器组件样式结束 ##########
