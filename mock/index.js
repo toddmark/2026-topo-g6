@@ -33,7 +33,7 @@ const mocks = [
   //...accountGroup,
   //...account,
   //...role,
-  ...user,
+  // ...user,
   // ...routerService,
   ...menu,
   // ...dictionary,

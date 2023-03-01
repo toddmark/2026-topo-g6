@@ -1,10 +1,10 @@
-import request from '@/utils/request'
+import {ssoRequest} from '@/api/restful-api'
 
-export function login(data) {
-  return request({
-    url: '/vue-element-admin/user/login',
+export function login(params) {
+  return ssoRequest({
+    url: '/api/v1/sso/login',
     method: 'post',
-    data
+    data: params
   })
 }
 
@@ -17,8 +17,15 @@ export function getInfo(token) {
 }
 
 export function logout() {
-  return request({
-    url: '/vue-element-admin/user/logout',
-    method: 'post'
+  return ssoRequest({
+    url: '/api/v1/sso/logout',
+    method: 'get',
+  })
+}
+
+export function ping() {
+  return ssoRequest({
+    url: '/api/v1/sso/ping',
+    method: 'get',
   })
 }

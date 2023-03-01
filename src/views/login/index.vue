@@ -6,15 +6,15 @@
         <h3 class="title">Hite Monitor System</h3>
       </div>
 
-      <hite-form-item prop="username">
+      <hite-form-item prop="name">
         <span class="svg-container">
           <svg-icon icon-class="user" />
         </span>
         <hite-input
-          ref="username"
-          v-model="loginForm.username"
-          placeholder="Username"
-          name="username"
+          ref="name"
+          v-model="loginForm.name"
+          placeholder="账户"
+          name="name"
           type="text"
           tabindex="1"
           autocomplete="on"
@@ -31,7 +31,7 @@
             ref="password"
             v-model="loginForm.password"
             :type="passwordType"
-            placeholder="Password"
+            placeholder="密码"
             name="password"
             tabindex="2"
             autocomplete="on"
@@ -59,20 +59,16 @@
 </template>
 
 <script>
-import { validUsername } from '@/utils/validate'
 import SocialSign from './components/SocialSignin'
+import category from "@/api/category.js";
+import server from "@/api/server.js";
+import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
+import {ping} from "@/api/user.js";
 
 export default {
   name: 'Login',
   components: { SocialSign },
   data() {
-    const validateUsername = (rule, value, callback) => {
-      if (!validUsername(value)) {
-        callback(new Error('Please enter the correct user name'))
-      } else {
-        callback()
-      }
-    }
     const validatePassword = (rule, value, callback) => {
       if (value.length < 6) {
         callback(new Error('The password can not be less than 6 digits'))
@@ -82,11 +78,11 @@ export default {
     }
     return {
       loginForm: {
-        username: '',
-        password: '111111'
+        name: 'string',
+        password: 'string'
       },
       loginRules: {
-        username: [{ required: true, trigger: 'blur', validator: validateUsername }],
+        name: [{ required: true, trigger: 'blur', message: '请输入账户' }],
         password: [{ required: true, trigger: 'blur', validator: validatePassword }]
       },
       passwordType: 'password',
@@ -113,8 +109,8 @@ export default {
     // window.addEventListener('storage', this.afterQRScan)
   },
   mounted() {
-    if (this.loginForm.username === '') {
-      this.$refs.username.focus()
+    if (this.loginForm.name === '') {
+      this.$refs.name.focus()
     } else if (this.loginForm.password === '') {
       this.$refs.password.focus()
     }
@@ -142,12 +138,19 @@ export default {
         if (valid) {
           this.loading = true
           this.$store.dispatch('user/login', this.loginForm)
-            .then(() => {
+            .then(async () => {
+              await server.init();
+              await category.init();
+              await dictionaryService.cacheDictionary();
+              setInterval(() => {
+                ping()
+              }, 600000)
               this.$router.push({ path: this.redirect || '/', query: this.otherQuery })
               this.loading = false
             })
-            .catch(() => {
+            .catch((err) => {
               this.loading = false
+              this.$message.error(err);
             })
         } else {
           console.log('error submit!!')

@@ -23,11 +23,13 @@ import "./icons"; // icon
 import "./utils/error-log"; // error log
 
 import * as filters from "./filters"; // global filters
-import category from "./api/category.js";
+import { getToken } from '@/utils/auth'
+import category from "@/api/category.js";
 import server from "@/api/server.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 
 import store from "@/store/index.js";
+import {ping} from "@/api/user.js";
 
 //cwt新加的获取当前时间、
 //同时还npm install moment --save
@@ -89,9 +91,30 @@ Date.prototype.format = function (fmt) {
 init();
 
 async function init() {
-  await server.init();
-  await category.init();
-  await dictionaryService.cacheDictionary();
+  const token = getToken()
+  if(token) {
+    const res = await ping() // 如果不返回响应，说明响应被拦截，token失效
+    if(typeof res === 'undefined' || res.status === -1) {
+      store.dispatch('user/resetToken').then(() => {
+        router.push({
+          path: '/login'
+        })
+      })
+    } else {
+      await server.init();
+      await category.init();
+      await dictionaryService.cacheDictionary();
+      setInterval(() => {
+        ping()
+      }, 600000)
+    }
+  } else {
+    store.dispatch('user/resetToken').then(() => {
+      router.push({
+        path: '/login'
+      })
+    })
+  }
   Vue.nextTick(() => {
     new Vue({
       el: "#app",
@@ -99,11 +122,5 @@ async function init() {
       store,
       render: (h) => h(App),
     });
-    // new Vue({
-    //   router,
-    //   store,
-    //   i18n,
-    //   render: h => h(App)
-    // }).$mount("#app")
   });
 }
