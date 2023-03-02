@@ -41,6 +41,7 @@
     "script-loader": "0.7.2",
     "shelljs": "^0.8.5",
     "sortablejs": "1.8.4",
+    "text-security": "^3.2.1",
     "uglifyjs-webpack-plugin": "^2.2.0",
     "vcrontab": "^0.3.5",
     "vue": "2.6.10",

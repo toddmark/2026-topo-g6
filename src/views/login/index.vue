@@ -24,7 +24,8 @@
               :key="passwordType"
               ref="password"
               v-model="loginForm.password"
-              :type="passwordType"
+              type="text"
+              :class="[{ pshide: passwordType === 'password' }, 'password']"
               placeholder="密码"
               name="password"
               tabindex="2"
@@ -71,8 +72,8 @@ export default {
   components: { SocialSign },
   data() {
     const validatePassword = (rule, value, callback) => {
-      if (value.length < 6) {
-        callback(new Error('The password can not be less than 6 digits'))
+      if (value.length < 4) {
+        callback(new Error('密码不能少于4位'))
       } else {
         callback()
       }
@@ -244,7 +245,16 @@ export default {
             color: #211F1F;
             font-size: 14px;
             padding-left: 32px;
-            &::input-placeholder {
+            &::placeholder {
+              color: #565656;
+            }
+            &::-webkit-input-placeholder {
+              color: #565656;
+            }
+            &::-moz-placeholder {
+              color: #565656;
+            }
+            &::-ms-input-placeholder {
               color: #565656;
             }
           }
@@ -269,7 +279,31 @@ export default {
           background: #147BF4;
           color: #FFFFFF;
           font-size: 16px;
-        }    
+        }
+        .password {
+          &.pshide {
+            .el-input__inner {
+              font-family: text-security-disc;
+              -webkit-text-security:disc;
+              -ms-text-security:disc;
+              -moz-text-security:disc;
+              -o-text-security:disc;
+              &::placeholder {
+                font-family: Microsoft YaHei;
+              }
+              &::-webkit-input-placeholder {
+                font-family: Microsoft YaHei;
+              }
+              &::-moz-placeholder {
+                font-family: Microsoft YaHei;
+              }
+              &::-ms-input-placeholder {
+                font-family: Microsoft YaHei;
+              }
+
+            }
+          }
+        }   
       }
     }
     .version {
