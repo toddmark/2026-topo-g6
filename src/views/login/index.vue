@@ -1,69 +1,70 @@
 <template>
   <div class="login-container">
-    <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
-
-      <div class="title-container">
-        <h3 class="title">Hite Monitor System</h3>
-      </div>
-
-      <hite-form-item prop="name">
-        <span class="svg-container">
-          <svg-icon icon-class="user" />
-        </span>
-        <hite-input
-          ref="name"
-          v-model="loginForm.name"
-          placeholder="账户"
-          name="name"
-          type="text"
-          tabindex="1"
-          autocomplete="on"
-        />
-      </hite-form-item>
-
-      <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-        <hite-form-item prop="password">
-          <span class="svg-container">
-            <svg-icon icon-class="password" />
-          </span>
+    <div class="login-block">
+      <p class="login-title">
+        HMS工业网管软件
+      </p>
+      <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
+        <hite-form-item prop="name">
           <hite-input
-            :key="passwordType"
-            ref="password"
-            v-model="loginForm.password"
-            :type="passwordType"
-            placeholder="密码"
-            name="password"
-            tabindex="2"
-            autocomplete="on"
-            @keyup.native="checkCapslock"
-            @blur="capsTooltip = false"
-            @keyup.enter.native="handleLogin"
-          />
-          <span class="show-pwd" @click="showPwd">
-            <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
-          </span>
+            ref="name"
+            v-model="loginForm.name"
+            placeholder="账户"
+            name="name"
+            type="text"
+            tabindex="1"
+            autocomplete="on">
+            <svg-icon slot="prefix" icon-class="user" />
+          </hite-input>
         </hite-form-item>
-      </hite-tooltip>
-
-      <hite-button :loading="loading" type="primary" style="width:100%;margin-bottom:30px;" @click.native.prevent="handleLogin">登 录</hite-button>
-    </hite-form>
-
-    <hite-dialog title="Or connect with" :visible.sync="showDialog">
-      Can not be simulated on local, so please combine you own business simulation! ! !
-      <br>
-      <br>
-      <br>
-      <social-sign />
-    </hite-dialog>
+  
+        <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
+          <hite-form-item prop="password">
+            <hite-input
+              :key="passwordType"
+              ref="password"
+              v-model="loginForm.password"
+              :type="passwordType"
+              placeholder="密码"
+              name="password"
+              tabindex="2"
+              autocomplete="on"
+              @keyup.native="checkCapslock"
+              @blur="capsTooltip = false"
+              @keyup.enter.native="handleLogin">
+              <svg-icon slot="prefix" icon-class="password" />
+              <span slot="suffix" class="show-pwd" @click="showPwd">
+                <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
+              </span>
+            </hite-input>
+          </hite-form-item>
+        </hite-tooltip>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item prop="name">
+              <hite-checkbox v-model="remember"></hite-checkbox>
+              <span style="height: 22px;font-size: 14px;font-weight: 400;color: #565656;line-height: 22px;">记住密码</span>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12" style="text-align: right;">
+            <el-link type="primary">忘记密码?</el-link>
+          </hite-col>
+        </hite-row>
+  
+        <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登 录</hite-button>
+      </hite-form>
+      <p class="version">版本号：1.0.0</p>
+    </div>
   </div>
 </template>
 
 <script>
 import SocialSign from './components/SocialSignin'
 import category from "@/api/category.js";
-import server from "@/api/server.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
-import {ping} from "@/api/user.js";
+import Cookies from 'js-cookie'
+import userService from "@/api/userService";
+import { setUserInfo } from '@/utils/auth'
 
 export default {
   name: 'Login',
@@ -78,8 +79,8 @@ export default {
     }
     return {
       loginForm: {
-        name: 'string',
-        password: 'string'
+        name: '',
+        password: ''
       },
       loginRules: {
         name: [{ required: true, trigger: 'blur', message: '请输入账户' }],
@@ -88,7 +89,7 @@ export default {
       passwordType: 'password',
       capsTooltip: false,
       loading: false,
-      showDialog: false,
+      remember: false,
       redirect: undefined,
       otherQuery: {}
     }
@@ -106,7 +107,14 @@ export default {
     }
   },
   created() {
-    // window.addEventListener('storage', this.afterQRScan)
+    this.remember = Cookies.get('remember') === 'true'? true: false
+    if(this.remember) {
+      this.loginForm.name = Cookies.get('userName')
+      this.loginForm.password = Cookies.get('password')
+    } else {
+      Cookies.remove('userName')
+      Cookies.remove('password')
+    }
   },
   mounted() {
     if (this.loginForm.name === '') {
@@ -137,18 +145,28 @@ export default {
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true
-          this.$store.dispatch('user/login', this.loginForm)
+          this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
-              await server.init();
               await category.init();
               await dictionaryService.cacheDictionary();
+              const userInfo = await this.$store.dispatch('user/getUserInfo')
+              setUserInfo(userInfo)
               setInterval(() => {
-                ping()
+                userService.ping()
               }, 600000)
               this.$router.push({ path: this.redirect || '/', query: this.otherQuery })
               this.loading = false
+              Cookies.set('remember', this.remember)
+              if(this.remember) {
+                Cookies.set('userName', this.loginForm.name)
+                Cookies.set('password', this.loginForm.password)
+              } else {
+                Cookies.remove('userName')
+                Cookies.remove('password')
+              }
             })
             .catch((err) => {
+              console.log('handleLogin err:', err);
               this.loading = false
               this.$message.error(err);
             })
@@ -166,147 +184,108 @@ export default {
         return acc
       }, {})
     }
-    // afterQRScan() {
-    //   if (e.key === 'x-admin-oauth-code') {
-    //     const code = getQueryObject(e.newValue)
-    //     const codeMap = {
-    //       wechat: 'code',
-    //       tencent: 'code'
-    //     }
-    //     const type = codeMap[this.auth_type]
-    //     const codeName = code[type]
-    //     if (codeName) {
-    //       this.$store.dispatch('LoginByThirdparty', codeName).then(() => {
-    //         this.$router.push({ path: this.redirect || '/' })
-    //       })
-    //     } else {
-    //       alert('第三方登录失败')
-    //     }
-    //   }
-    // }
   }
 }
 </script>
 
-<style lang="scss">
-/* 修复input 背景不协调 和光标变色 */
-/* Detail see https://github.com/PanJiaChen/vue-element-admin/pull/927 */
-
-$bg:#283443;
-$light_gray:#fff;
-$cursor: #fff;
-
-@supports (-webkit-mask: none) and (not (cater-color: $cursor)) {
-  .login-container .el-input input {
-    color: $cursor;
-  }
-}
-
-/* reset element-ui css */
-.login-container {
-  .el-input {
-    display: inline-block;
-    height: 47px;
-    width: 85%;
-
-    input {
-      background: transparent;
-      border: 0px;
-      -webkit-appearance: none;
-      border-radius: 0px;
-      padding: 12px 5px 12px 15px;
-      color: $light_gray;
-      height: 47px;
-      caret-color: $cursor;
-
-      &:-webkit-autofill {
-        box-shadow: 0 0 0px 1000px $bg inset !important;
-        -webkit-text-fill-color: $cursor !important;
-      }
-    }
-  }
-
-  .el-form-item {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    color: #454545;
-  }
-}
-</style>
-
 <style lang="scss" scoped>
-$bg:#2d3a4b;
-$dark_gray:#889aa4;
-$light_gray:#eee;
 
 .login-container {
-  min-height: 100%;
+  height: 100vh;
+  min-height: 100px;
   width: 100%;
-  background-color: $bg;
-  overflow: hidden;
-
-  .login-form {
-    position: relative;
-    width: 520px;
-    max-width: 100%;
-    padding: 160px 35px 0;
-    margin: 0 auto;
-    overflow: hidden;
-  }
-
-  .tips {
-    font-size: 14px;
-    color: #fff;
-    margin-bottom: 10px;
-
-    span {
-      &:first-of-type {
-        margin-right: 16px;
+  background: url(../../icons/img/bg.png) no-repeat;
+  // background-size: cover;
+  background-size: 100% 100%;
+  position: relative;
+  .login-block{
+    height: 60%;
+    min-height: 480px;
+    max-height: 600px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 226px;
+    width: 500px;
+    background: #FBFDFF;
+    border-radius: 8px 8px 8px 8px;
+    padding: 140px 50px 16px 50px;
+    .login-title {
+      font-size: 36px;
+      font-weight: 600;
+      color: #211F1F;
+      height: 44px;
+      width: 100%;
+      line-height: 44px;
+      text-align: center;
+      position: absolute;
+      margin: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 96px;
+    }
+    .login-form {
+      position: absolute;
+      top: 140px;
+      bottom: 38px;
+      left: 50px;
+      right: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      ::v-deep {
+        .el-input {
+          .el-input__inner {
+            border-radius: 0;
+            background: #FFFFFF;
+            border: 1px solid #AAAEB9;
+            height: 40px;
+            line-height: 38px;
+            color: #211F1F;
+            font-size: 14px;
+            padding-left: 32px;
+            &::input-placeholder {
+              color: #565656;
+            }
+          }
+          .el-input__prefix, .el-input__suffix {
+            line-height: 40px;
+            .svg-icon {
+              width: 14px;
+              height: 14px;
+            }
+          }
+          .el-input__prefix {
+            left: 12px;
+          }
+          .el-input__suffix {
+            right: 8px;
+          }
+        }
+        .login-btn {
+          height: 40px;
+          width: 100%;
+          margin-top: 40px;
+          background: #147BF4;
+          color: #FFFFFF;
+          font-size: 16px;
+        }    
       }
     }
-  }
-
-  .svg-container {
-    padding: 6px 5px 6px 15px;
-    color: $dark_gray;
-    vertical-align: middle;
-    width: 30px;
-    display: inline-block;
-  }
-
-  .title-container {
-    position: relative;
-
-    .title {
-      font-size: 26px;
-      color: $light_gray;
-      margin: 0px auto 40px auto;
+    .version {
+      height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #565656;
+      line-height: 22px;
       text-align: center;
-      font-weight: bold;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 16px;
+      margin: 0;
     }
   }
 
-  .show-pwd {
-    position: absolute;
-    right: 10px;
-    top: 7px;
-    font-size: 16px;
-    color: $dark_gray;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .thirdparty-button {
-    position: absolute;
-    right: 0;
-    bottom: 6px;
-  }
-
-  @media only screen and (max-width: 470px) {
-    .thirdparty-button {
-      display: none;
-    }
-  }
 }
 </style>

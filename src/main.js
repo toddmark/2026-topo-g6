@@ -29,7 +29,7 @@ import server from "@/api/server.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 
 import store from "@/store/index.js";
-import {ping} from "@/api/user.js";
+import userService from "@/api/userService";
 
 //cwt新加的获取当前时间、
 //同时还npm install moment --save
@@ -91,9 +91,10 @@ Date.prototype.format = function (fmt) {
 init();
 
 async function init() {
+  await server.init(); // 系统配置，必须先执行
   const token = getToken()
   if(token) {
-    const res = await ping() // 如果不返回响应，说明响应被拦截，token失效
+    const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
       store.dispatch('user/resetToken').then(() => {
         router.push({
@@ -101,11 +102,10 @@ async function init() {
         })
       })
     } else {
-      await server.init();
       await category.init();
       await dictionaryService.cacheDictionary();
       setInterval(() => {
-        ping()
+        userService.ping()
       }, 600000)
     }
   } else {

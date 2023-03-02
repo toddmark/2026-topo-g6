@@ -1,6 +1,7 @@
+'use strict';
 import {ssoRequest} from '@/api/restful-api'
 
-export function login(params) {
+const login = (params) => {
   return ssoRequest({
     url: '/api/v1/sso/login',
     method: 'post',
@@ -8,24 +9,30 @@ export function login(params) {
   })
 }
 
-export function getInfo(token) {
-  return request({
-    url: '/vue-element-admin/user/info',
+const getInfo = () => {
+  return ssoRequest({
+    url: '/api/v1/sso/userDetail',
     method: 'get',
-    params: { token }
   })
 }
 
-export function logout() {
+const logout = () => {
   return ssoRequest({
     url: '/api/v1/sso/logout',
     method: 'get',
   })
 }
 
-export function ping() {
+const ping = () => {
   return ssoRequest({
     url: '/api/v1/sso/ping',
     method: 'get',
   })
+}
+
+export default {
+  login,
+  getInfo,
+  logout,
+  ping,
 }

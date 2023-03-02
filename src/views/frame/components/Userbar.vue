@@ -1,10 +1,25 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
-    <hite-badge :value="3" class="userbar-badge">
-      <svg-icon icon-class="hite-msg" style="vertical-align:bottom"></svg-icon>
+    <hite-badge :value="10" class="userbar-badge">
+      <div class="msg-wrapper">
+        <svg-icon icon-class="hite-msg"></svg-icon>
+      </div>
     </hite-badge>
-    <img referrerpolicy="no-referrer" src="static/images/user.png" />
+    <div class="avater-img">
+      <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" style="height: 100%; width: 100%;" />
+    </div>
+    <el-dropdown>
+      <span class="el-dropdown-link" style="padding: 10px;">
+        <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
+      </span>
+      <el-dropdown-menu slot="dropdown" class="login-logout">
+        <el-dropdown-item>{{name}}</el-dropdown-item>
+        <el-dropdown-item>重置密码</el-dropdown-item>
+        <el-dropdown-item>个人偏好</el-dropdown-item>
+        <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
   </div>
 </template>
 
@@ -12,11 +27,17 @@
 import { mapGetters } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
+import { getUserInfo } from '@/utils/auth'
 
 export default {
   components: {
     Breadcrumb,
     Hamburger,
+  },
+  data() {
+    return {
+      name: ''
+    }
   },
   computed: {
     ...mapGetters([
@@ -25,13 +46,26 @@ export default {
       'device'
     ])
   },
+  created() {
+    const userInfo = JSON.parse(getUserInfo())
+    this.name = userInfo.name
+  },
   methods: {
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
     async logout() {
-      await this.$store.dispatch('user/logout')
+      await this.$store.dispatch('user/userLogout')
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+    },
+    popLogout() {
+      this.$confirm('确认退出登录吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.logout()
+      })
     }
   }
 }
@@ -40,14 +74,29 @@ export default {
 <style lang="scss" scoped>
 .userbar-container {
   position:fixed; 
-  right: 26px; 
+  right: 22px; 
   top: 18px; 
-  width: 90px; 
+  width: 136px; 
   display: flex; 
   justify-content:space-between; 
   align-items: center;
   .userbar-badge {
-   
+   .msg-wrapper {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background: rgba(199,208,229,0.1);
+    border-radius: 4px 4px 4px 4px;
+   }
+  }
+  .avater-img {
+    width: 40px;
+    height: 40px;
+    margin-left: 15px;
+    background: #404451;
+    border-radius: 20px;
+    overflow: hidden;
   }
   .userbar {
     float: right;
@@ -130,6 +179,32 @@ export default {
           }
         }
       }
+    }
+  }
+}
+.login-logout {
+  background: #474D5C;
+  border-radius: 4px 4px 4px 4px;
+  border: 1px solid #3D4355;
+  padding: 6px 0px 3px;
+  .el-dropdown-menu__item {
+    height: 32px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #39ADFF;
+    line-height: 32px;
+    padding: 0 24px;
+    &:not(.is-disabled):hover, &:focus {
+      background-color: #3A3F4F;
+      // color: #46a6ff;
+    }
+  }
+  ::v-deep .popper__arrow {
+    border-bottom-color: #495778;
+    border-top-color: #495778;
+    &::after {
+      border-bottom-color: #3D4355;
+      border-top-color: #3D4355;
     }
   }
 }

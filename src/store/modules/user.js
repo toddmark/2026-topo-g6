@@ -1,12 +1,12 @@
-import { login, logout, getInfo } from '@/api/user'
-import { getToken, setToken, removeToken } from '@/utils/auth'
+import userService from '@/api/userService'
+import { getToken, setToken, removeToken, removeUserInfo } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 
 const state = {
   token: getToken(),
   name: '',
   avatar: '',
-  introduction: '',
+  permissions: '',
   roles: []
 }
 
@@ -14,8 +14,8 @@ const mutations = {
   SET_TOKEN: (state, token) => {
     state.token = token
   },
-  SET_INTRODUCTION: (state, introduction) => {
-    state.introduction = introduction
+  SET_PERMISSIONS: (state, permissions) => {
+    state.permissions = permissions
   },
   SET_NAME: (state, name) => {
     state.name = name
@@ -30,10 +30,10 @@ const mutations = {
 
 const actions = {
   // user login
-  login({ commit }, userInfo) {
+  userLogin({ commit }, userInfo) {
     const { name, password } = userInfo
     return new Promise((resolve, reject) => {
-      login({ name: name.trim(), password: password }).then(response => {
+      userService.login({ name: name.trim(), password: password }).then(response => {
         if(response.status === 200) {
           const token = response.data
           commit('SET_TOKEN', token)
@@ -47,42 +47,42 @@ const actions = {
   },
 
   // get user info
-  getInfo({ commit, state }) {
+  getUserInfo({ commit, state }) {
     return new Promise((resolve, reject) => {
-      getInfo(state.token).then(response => {
+      userService.getInfo().then(response => {
         const { data } = response
 
         if (!data) {
           reject('Verification failed, please Login again.')
         }
 
-        const { roles, name, avatar, introduction } = data
+        const { roles, name, avatar, permissions } = data
 
         // roles must be a non-empty array
-        if (!roles || roles.length <= 0) {
-          reject('getInfo: roles must be a non-null array!')
-        }
+        // if (!roles || roles.length <= 0) {
+        //   reject('getInfo: roles must be a non-null array!')
+        // }
 
         commit('SET_ROLES', roles)
         commit('SET_NAME', name)
-        commit('SET_AVATAR', avatar)
-        commit('SET_INTRODUCTION', introduction)
+        // commit('SET_AVATAR', avatar)
+        commit('SET_PERMISSIONS', permissions)
         resolve(data)
       }).catch(error => {
+        console.log('getUserInfo error:', error);
         reject(error)
       })
     })
   },
 
   // user logout
-  logout({ commit, state, dispatch }) {
+  userLogout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
-      logout(state.token).then(() => {
+      userService.logout().then(() => {
         commit('SET_TOKEN', '')
-        commit('SET_ROLES', [])
         removeToken()
         resetRouter()
-
+        removeUserInfo()
         // reset visited views and cached views
         // to fixed https://github.com/PanJiaChen/vue-element-admin/issues/2485
         dispatch('tagsView/delAllViews', null, { root: true })
@@ -111,7 +111,7 @@ const actions = {
     commit('SET_TOKEN', token)
     setToken(token)
 
-    const { roles } = await dispatch('getInfo')
+    const { roles } = await dispatch('getUserInfo')
 
     resetRouter()
 
