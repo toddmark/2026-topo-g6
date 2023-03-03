@@ -34,7 +34,7 @@
             <img src="@/icons/img/avatar.png" style="width: 100%; height: 100%;" />
           </div>
         </div>
-        <hite-form :model="personForm" label-position="right" label-width="120px" ref="personForm" class="content-form">
+        <hite-form :model="personForm" label-position="right" label-width="98px" ref="personForm" class="content-form">
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="姓名">
@@ -463,5 +463,6 @@ export default {
 }
 .content-form {
   margin-top: 24px;
+  padding-right: 34px;
 }
 </style>
