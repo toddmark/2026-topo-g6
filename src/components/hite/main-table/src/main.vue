@@ -47,7 +47,7 @@
           </template>
       </hite-static-table>
     </div>
-    <div class="pagination" v-if="page && page.length > 0">
+    <div class="pagination" v-if="page && config.total > 10">
       <el-pagination ref="pagination" :page-sizes="[10, 20, 50, 100]" layout="total, sizes, prev, pager, next, jumper"
             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
           @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom">

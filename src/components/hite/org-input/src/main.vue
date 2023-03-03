@@ -4,6 +4,7 @@
     :validateEvent="false"
     :suffixIcon="suffixIcon"
     :prefixIcon="prefixIcon"
+    :readonly="readonly"
     :label="label"
     v-on="$listeners"
     v-bind="$attrs"
@@ -32,6 +33,10 @@
       suffixIcon: String,
       prefixIcon: String,
       label: String,
+      readonly: {
+        type: Boolean,
+        default: false
+      },
       orgId: {
         type: Number
       }
