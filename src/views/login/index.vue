@@ -1,5 +1,12 @@
 <template>
   <div class="login-container">
+    <div class="login-logo">
+      <svg-icon
+        icon-class="logo"
+        style="width: 156; height: 32; vertical-align: middle;"
+        class-name="logo"
+      />
+    </div>
     <div class="login-block">
       <p class="login-title">
         HMS工业网管软件
@@ -55,6 +62,9 @@
         <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登 录</hite-button>
       </hite-form>
       <p class="version">版本号：1.0.0</p>
+    </div>
+    <div class="copy-right">
+      <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
     </div>
   </div>
 </template>
@@ -199,6 +209,24 @@ export default {
   // background-size: cover;
   background-size: 100% 100%;
   position: relative;
+  .login-logo {
+    position: absolute;
+    top: 37px;
+    left: 40px;
+  }
+  .copy-right {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 24px;
+    > p {
+      height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 22px;
+    }
+  }
   .login-block{
     height: 60%;
     min-height: 480px;
