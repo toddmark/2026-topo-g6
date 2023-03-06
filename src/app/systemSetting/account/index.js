@@ -4,23 +4,23 @@ export default {
   data() {
     return {
 
+
+      rules: {
+        password: [{ required: true }],
+        updatePwd: [{ required: true }],
+        confirmPwd: [{ required: true }]
+      },
       dialogVisible: false,
       dialogId: -1,
-
-      form1: {
-        id: -1,
-        oldPassWord: '',
-        newPassWord: '',
-        confirmPassWord: ''
-      },
-      rules: {
-        oldPassWord: [{ required: true }],
-        newPassWord: [{ required: true }],
-        confirmPassWord: [{ required: true }]
-      },
       showPwd: false,
-      showPwd1: false,
-      showPwd2: false,
+      showUpdatePwd: false,
+      showConfirmPwd: false,
+      form: {
+        id: -1,
+        password: '',
+        updatePwd: '',
+        confirmPwd: ''
+      },
 
 
 
@@ -217,39 +217,39 @@ export default {
     },
 
 
-    //async editPassword(){
-    editPassword() {
-      this.form1.id = this.dialogId
+    //async confirmPassword(){
+      confirmPassword() {
+      this.form.id = this.dialogId
 
-      if (this.form1.oldPassWord == '') {
+      if (this.form.password == '') {
         this.$message({
           message: '您的原密码输入为空',
           type: 'warning'
         })
         return false
       }
-      if (this.form1.newPassWord == '') {
+      if (this.form.updatePwd == '') {
         this.$message({
           message: '您的新密码输入为空',
           type: 'warning'
         })
         return false
       }
-      if (this.form1.confirmPassWord == '') {
+      if (this.form.confirmPwd == '') {
         this.$message({
           message: '您的确认密码输入为空',
           type: 'warning'
         })
         return false
       }
-      if ((this.form1.newPassWord + "") != (this.form1.confirmPassWord + "")) {
+      if ((this.form.updatePwd + "") != (this.form.confirmPwd + "")) {
         this.$message({
           message: '您的密码不一致，请继续输入',
           type: 'warning'
         })
         return false
       }
-      // accountService.resetPassword({id: this.form1.id, oldPassWord: this.form1.oldPassWord, newPassWord: this.form1.newPassWord}).then(res => {
+      // accountService.resetPassword({id: this.form.id, oldPassWord: this.form.oldPassWord, newPassWord: this.form.newPassWord}).then(res => {
       //   if(res.status === 200) {
       //     this.$message({
       //       message: '重置密码成功,还要判断',
