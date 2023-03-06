@@ -20,8 +20,8 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {label: "编辑", icon: "account-edit", act: this.dataSourceEdit},
-            {label: "删除", icon: "account-del", act: this.delDataSource, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "account-edit", act: this.dataSourceEdit},
+            {name: "delete", label: "删除", icon: "account-del", act: this.delDataSource, validate:(row, index)=>{
               return row.flag == "1";
             }}
           ]

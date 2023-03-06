@@ -38,7 +38,7 @@ export default {
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
           { name: "updatedBy", label: "执行人", width:100}],
         operation:{
-          actions: [{label: "删除", icon: "account-del", act: this.delReportItems}]
+          actions: [{name: "delete", label: "删除", icon: "account-del", act: this.delReportItems}]
         },
         sort: { column: 'createdTime',order: 'desc'},
         stripe: false

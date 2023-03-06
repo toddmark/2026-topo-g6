@@ -25,17 +25,17 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {label: "报表生成", icon: "gen-report", act: this.execReportRule},
-            {label: "启用", icon: "start", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
+            {name: "gen-report", label: "报表生成", icon: "gen-report", act: this.execReportRule},
+            {name: "start", label: "启用", icon: "start", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "2";
             }},
-            {label: "停用", icon: "stop", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
+            {name: "edistopt", label: "停用", icon: "stop", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "1";
             }},
-            {name: 'edit', label: "编辑", icon: "account-edit", act: this.reportRuleEdit, validate:(row, index)=>{
+            {name: "edit", name: 'edit', label: "编辑", icon: "account-edit", act: this.reportRuleEdit, validate:(row, index)=>{
               return row.enable == "2";
             }},
-            {label: "删除", icon: "account-del", act: this.delReportRule, validate:(row, index)=>{
+            {name: "delete", label: "删除", icon: "account-del", act: this.delReportRule, validate:(row, index)=>{
               return row.enable == "2";
             }}
           ]

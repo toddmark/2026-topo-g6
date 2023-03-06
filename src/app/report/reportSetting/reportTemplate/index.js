@@ -31,9 +31,9 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {label: "预览", icon: "preview", act: this.reportTemplatePreview},
-            {label: "编辑", icon: "account-edit", act: this.reportTemplateEdit},
-            {label: "删除", icon: "account-del", act: this.delReportTemplate, validate:(row, index)=>{
+            {name: "preview", label: "预览", icon: "preview", act: this.reportTemplatePreview},
+            {name: "edit", label: "编辑", icon: "account-edit", act: this.reportTemplateEdit},
+            {name: "delete", label: "删除", icon: "account-del", act: this.delReportTemplate, validate:(row, index)=>{
               return row.flag == "1";
             }}
           ]

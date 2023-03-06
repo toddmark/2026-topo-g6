@@ -37,8 +37,8 @@ export default {
             { name: "updatedTime", label: "更新时间", type: Date, width:100}],
           operation:{
             actions: [
-              {label: "编辑", icon: "account-edit", act: this.personEdit},
-              {label: "删除", icon: "account-del", act: this.delPerson}
+              {name: "edit", label: "编辑", icon: "account-edit", act: this.personEdit},
+              {name: "delete", label: "删除", icon: "account-del", act: this.delPerson}
             ]
           },
           sort: { column: 'updatedTime',order: 'desc'},
