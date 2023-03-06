@@ -63,7 +63,7 @@ module.exports = {
         }
       },
       {
-        test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
+        test: /\.(jpe?g|gif|svg)(\?.*)?$/,
         loader: 'url-loader',
         exclude: [resolve('static/images'),resolve('src/icons')],
         options: {
@@ -73,7 +73,11 @@ module.exports = {
       },
       {
         test: /\.png$/,
-        loader: 'file-loader',
+        loader: 'url-loader',
+        options: {
+          limit: 10000000,
+          name: utils.assetsPath('img/[name].[hash:7].[ext]')
+        }
       },
       {
         test: /\.(mp4|webm|ogg|mp3|wav|flac|aac)(\?.*)?$/,

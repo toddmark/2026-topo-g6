@@ -37,7 +37,12 @@ exports.cssLoaders = function(options) {
     // Extract CSS when that option is specified
     // (which is the case during production build)
     if (options.extract) {
-      loaders.push(MiniCssExtractPlugin.loader)
+      loaders.push({
+        loader: MiniCssExtractPlugin.loader,
+        options: {
+          publicPath: '../../'
+        }
+      })
     } else {
       loaders.push('vue-style-loader')
     }
@@ -85,7 +90,7 @@ exports.styleLoaders = function(options) {
       use: loader
     })
   }
-
+  console.log('styleLoaders output:', JSON.stringify(output));
   return output
 }
 
