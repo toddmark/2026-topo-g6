@@ -186,5 +186,25 @@
       "url": "report/reportSetting/dataSet/dataSetDetail.vue",
       "title": "数据集详情"
     }
+  ],
+  "program": [
+    {
+      "name": "programAdd",
+      "path": "programAdd",
+      "url": "monitor/moSetting/program/programAdd.vue",
+      "title": "新增程序"
+    },
+    {
+      "name": "programEdit",
+      "path": "programEdit/:id",
+      "url": "monitor/moSetting/program/programEdit.vue",
+      "title": "编辑程序"
+    },
+    {
+      "name": "programDetail",
+      "path": "programDetail/:id",
+      "url": "monitor/moSetting/program/programDetail.vue",
+      "title": "程序详情"
+    }
   ]
 }
