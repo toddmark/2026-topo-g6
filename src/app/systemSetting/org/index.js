@@ -37,6 +37,7 @@ export default {
         seq: 1,
         edite: false,
         activeNames: ['1'],
+        visible: false,
         toAdd: false,
         currId: null,
         rules: {
@@ -96,6 +97,17 @@ export default {
             this.$message.error(res.message);
           }
         })
+        // const permissions = JSON.parse(localStorage.getItem("permissions"))
+        const permissions = this.$store.getters.permissions
+        const permissionItem = permissions['org']
+        if(permissionItem) {
+          for(let i = 0; i < permissionItem.length; i++) {
+            const action = permissionItem[i]
+            if(action.permission == 'org:save') {
+              this.visible = true
+            }
+          }
+        }
       },
       getPersonList(config) {
         personService.queryPersonList(config).then(res => {
@@ -151,7 +163,7 @@ export default {
         if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
           orgService.queryOrgInfo(this.currId).then(res => {
             if(res.status === 200) {
-              this.searchNodeData(this.treeData, this.currId, this.form)
+              this.form = this.searchNodeData(this.treeData, this.currId)
               this.form.category = res.data.category
               this.form.description = res.data.description
               this.form.name = res.data.name
@@ -210,15 +222,16 @@ export default {
           }
         }
       },
-      searchNodeData(datas, id, form) {
+      searchNodeData(datas, id) {
         for(let i = 0; i < datas.length; i++) {
           const data = datas[i]
           if(data.id === id) {
-            form = data
-            break
-          }
-          if(data.children && data.children.length > 0) {
-            this.searchNodeData(data.children, id, form)
+            return data
+          }else if(data.children && data.children.length > 0) {
+            const ret = this.searchNodeData(data.children, id)
+            if(ret) {
+              return ret
+            }
           }
         }
       },

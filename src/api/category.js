@@ -1,6 +1,8 @@
 
 import router from '../router';
 import menuService from './systemSetting/menu/menuService.js';
+import store from '@/store'
+
 let homePage = '';
 export default {
   async init() {
@@ -8,6 +10,9 @@ export default {
     if (res != null && res.status == 200) {
       let menu = res.data;
       localStorage.setItem("menu",JSON.stringify(menu));
+      let permissionObj = {}
+      searchPermissionData(menu, permissionObj)
+      store.dispatch('permission/addPermissions', permissionObj)
       this.setRouterData(menu);
     } else {
       this.$message.error("读取菜单失败：" + res.status + res.message);
@@ -49,6 +54,18 @@ export default {
       redirect: homePage,
     }]
     router.addRoutes(routes);
+  }
+}
+
+const searchPermissionData = (datas, permissionObj) => {
+  for(let i = 0; i < datas.length; i++) {
+    const data = datas[i]
+    let selectable = (data.children == null || data.children.length == 0)
+    if(selectable) {
+      permissionObj[data.name] = data.actions
+    } else if(data.children && data.children.length > 0) {
+      searchPermissionData(data.children, permissionObj)
+    }
   }
 }
 

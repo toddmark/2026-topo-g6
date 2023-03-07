@@ -28,8 +28,8 @@
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="loadPage">
-            <template #headers>     
-              <hite-button type="primary" @click="batchDelReportItems">删除</hite-button>
+            <template #headers>
+              <hite-permission-button type="primary" permission="report:items:del" actionName="reportItems" @click="batchDelReportItems">删除</hite-permission-button>
             </template>
             <template v-slot:row="data">
               <hite-enum 

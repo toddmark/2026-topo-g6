@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           <template #headers>     
-            <hite-button type="primary" @click="addReportTemplate">新增</hite-button>
-            <hite-button type="primary" @click="batchDelReportTemplate">删除</hite-button>
+            <hite-permission-button type="primary" permission="report:template:add" actionName="reportTemplate" @click="addReportTemplate">新增</hite-permission-button>
+            <hite-permission-button type="primary" permission="report:template:del" actionName="reportTemplate" @click="batchDelReportTemplate">删除</hite-permission-button>
           </template>
         </hite-main-table>
       </div>

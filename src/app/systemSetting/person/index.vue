@@ -10,9 +10,9 @@
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList">
-            <template #headers>     
-              <hite-button type="primary" @click="addPerson">新增</hite-button>
-              <hite-button type="primary" @click="batchDelPerson">删除</hite-button>
+            <template #headers>
+              <hite-permission-button type="primary" permission="person:add" actionName="person" @click="addPerson">新增</hite-permission-button>
+              <hite-permission-button type="primary" permission="person:del" actionName="person" @click="batchDelPerson">删除</hite-permission-button>
               <!-- <hite-button type="primary" @click="importPerson">导入</hite-button>
               <hite-button type="primary" @click="exportPerson">导出</hite-button> -->
             </template>
