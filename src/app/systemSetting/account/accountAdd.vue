@@ -129,6 +129,16 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+<!-- cas-cader使用案例
+                <hite-row>
+                  <hite-col :span="24">
+                    <cas-cader
+                      v-model="test"
+                      :root="root"                   
+                    ></cas-cader>
+                  </hite-col>
+                </hite-row>
+                 -->
               </main>
             </hite-collapse-item>
 

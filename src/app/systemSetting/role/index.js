@@ -13,9 +13,9 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", act: this.roleEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "role:edit", actionName: "role", act: this.roleEdit }
             , {
-            name: "delete", label: "删除", icon: "account-del", act: this.roleDel, validate: (row, index) => {
+            name: "del", label: "删除", icon: "account-del", permission: "role:del", actionName: "role", act: this.roleDel, validate: (row, index) => {
               return row.flag == "1";
             }
           }],

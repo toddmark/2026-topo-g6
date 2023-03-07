@@ -14,7 +14,7 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div class="btn-wrapper">
+          <div class="btn-wrapper" v-if="visible">
             <svg-icon
               icon-class="save"
               style="width: 16px; height: 16px"
@@ -22,7 +22,7 @@
               @click="saveMenu"
             />
           </div>
-          <div class="btn-wrapper" v-if="isReadonly">
+          <div class="btn-wrapper" v-if="isReadonly && visible">
             <svg-icon
               icon-class="white-edit"
               style="width: 16px; height: 16px"
@@ -30,7 +30,7 @@
               @click="canEditor"
             />
           </div>
-          <div class="btn-wrapper" v-else>
+          <div class="btn-wrapper" v-else-if="visible">
             <svg-icon
               icon-class="refresh-white"
               style="width: 16px; height: 16px"

@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
         <hite-button type="primary" @click="accountEdit">编辑</hite-button>
-        <hite-button type="primary" @click="accountAdd">新增</hite-button>
+        <hite-permission-button type="primary" permission="account:add" actionName="account" @click="accountAdd">新增</hite-permission-button>
       </div>
       <div class="main-content">
         <hite-collapse v-model="activeName1">

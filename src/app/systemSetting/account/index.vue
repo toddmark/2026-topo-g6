@@ -9,9 +9,19 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button type="primary" @click="accountAdd">新增</hite-button>
-            <hite-button type="primary" @click="accountDelAll"
-              >删除</hite-button
+            <hite-permission-button
+              type="primary"
+              permission="account:add"
+              actionName="account"
+              @click="accountAdd"
+              >新增</hite-permission-button
+            >
+            <hite-permission-button
+              type="primary"
+              permission="account:del"
+              actionName="account"
+              @click="accountDelAll"
+              >删除</hite-permission-button
             >
             <hite-button type="primary">导入</hite-button>
             <hite-button type="primary">导出</hite-button>

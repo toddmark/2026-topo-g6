@@ -9,11 +9,19 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button type="primary" @click="accountGroupAdd"
-              >新增</hite-button
+            <hite-permission-button
+              type="primary"
+              permission="account:group:add"
+              actionName="accountGroup"
+              @click="accountGroupAdd"
+              >新增</hite-permission-button
             >
-            <hite-button type="primary" @click="accountGroupDelAll"
-              >删除</hite-button
+            <hite-permission-button
+              type="primary"
+              permission="account:group:del"
+              actionName="accountGroup"
+              @click="accountGroupDelAll"
+              >删除</hite-permission-button
             >
           </template>
         </hite-main-table>
