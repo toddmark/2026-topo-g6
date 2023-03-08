@@ -2,6 +2,7 @@
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
 import OrgTree from '@/app/components/orgTree'
+import { f } from "vue-grid-layout";
 
 export default {
   name: 'personEdit',
@@ -67,15 +68,19 @@ export default {
 
   methods: {
     loadPage(config) {
-      config.filter.column = "userId";
-      config.filter.comparison = "is_n";
-      config.filter.condition = "or";
-      config.filter.filters = [{
+      let filters = [];
+      let staticFilter = {filters: [{column: "userId", comparison: "is_n",condition: "or"}, {
         column: "userId",
         comparison: "eq",
         condition: "or",
         params: this.id
-      }]
+      }], condition: "and"};
+      filters.push(staticFilter);
+      if(config.filters != null && config.filters.length > 0){
+        let filter = {filters: config.filters, condition: "and"};
+        filters.push(filter);
+      }
+      config.filters = filters;
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows

@@ -9,6 +9,7 @@ export default {
   // },
   data() {
     return {
+      xx: null,
       // root:"test0228",
       // test:"shejiyuanze",      
       form: {

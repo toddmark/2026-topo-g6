@@ -42,7 +42,19 @@
 
 ## events
 * load: 加载回调, 回调参数:config(通用的分页查询参数), 手动完成数据加载，需要修改 config.total 
-* selectionChange: 选择事件回调，回调参数 selection, 当单选时为object, 多选时为数组
+    EQ("=","等于"),
+    NE("!=","不等于"),
+    LT("<","小于"),
+    GT(">","大于"),
+    LE("<=","小于等于"),
+    GE(">=","大于等于"),
+    LIKE("like","包含"),
+    NOT_LIKE("not like","包含"),
+    IN("in","是"),
+    N_I("not in","是"),
+    BT("between","是"),
+    IS_N("is null","是"),
+    IS_NN("is not null", "不是");
 
 ## methods
 * reloadData: 手动刷新数据，执行此method回触发 load event 

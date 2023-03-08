@@ -62,9 +62,6 @@ export default {
   },
   methods: {
     loadPage(config){
-      if(!config) {
-        config = {filters: []}
-      }
       config = {...this.config, ...config}
       reportItemsService.queryReportItemsList(config).then(res => {
         if(res.status == 200) {

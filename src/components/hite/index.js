@@ -38,6 +38,7 @@ import OrgNav from './org-nav/index.js';
 import OrgInput from './org-input/index.js';
 import MulClearInput from './mul-clear-input/index.js';
 import PermissionButton from './permission-button/index.js';
+import filterPanel from './filter-panel/index.js';
 
 const components = [
   Container,
@@ -79,6 +80,7 @@ const components = [
   OrgInput,
   MulClearInput,
   PermissionButton,
+  filterPanel,
 ]
 
 const install = function(Vue) {
@@ -132,4 +134,5 @@ export default {
   OrgInput,
   MulClearInput,
   PermissionButton,
+  filterPanel,
 }
