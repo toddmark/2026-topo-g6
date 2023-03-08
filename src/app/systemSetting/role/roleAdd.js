@@ -1,5 +1,9 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
+import menuService from '@/api/systemSetting/menu/menuService.js';
+import cmdbService from '@/api/cmdb/cmdbService.js';
+import permissionService from '@/api/permission/permissionService.js';
+
 export default {
   name: 'roleAdd',
   data() {
@@ -25,8 +29,9 @@ export default {
         accountIdList: null,
         description: null,
         label: null,
-        name: null
-        //permission:null
+        name: null,
+        permissionIdList: [],
+        dataPermissionList: []
       },
 
 
@@ -74,11 +79,23 @@ export default {
         stripe: false
       },
       pageAll: [],
-
-
+      menuTreeData: [],
+      resourceTreeData: [],
+      treeType: 'menu',
+      allPermissions: {}
     }
   },
   created() {
+    permissionService.getPermissionByType({}).then(res => {
+      if (res.status == 200) {
+        this.allPermissions = {}
+        res.data.forEach(item => {
+          this.allPermissions[item.name] = item
+        })
+      } else {
+        this.$message.error(res.message);
+      }
+    })
   },
   activated() {
     //this.$refs.tableAll.reloadData();
@@ -86,8 +103,114 @@ export default {
   deactivated() {
     this.dialogTableVisible = false
   },
+  mounted() {
+    this.init()
+  },
   methods: {
-
+    init() {
+      this.getMenuTree()
+      this.getResourceTree()
+      document.querySelectorAll('.tree-type li').forEach(item => {
+        item.onclick = e => {
+          document.querySelectorAll('.tree-type li').forEach(li => {
+            li.classList.remove('active')
+          })
+          this.treeType = item.dataset['type']
+          item.classList.add('active')
+        }
+      })
+    },
+    getResourceTree() {
+      cmdbService.getReourceTree().then(res => {
+        if (res.status == 200) {
+          if(res.data && res.data.children && res.data.children.length > 0) {
+            this.resourceTreeData = res.data.children
+            this.addPermissionId(this.resourceTreeData)
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+        this.$nextTick(() => {
+          // this.$refs.tree.setCurrentKey(this.form.name);
+        })
+      })
+    },
+    getMenuTree() {
+      menuService.queryMenu().then(res => {
+        if (res.status == 200) {
+          this.menuTreeData = res.data
+          this.addPermissionId(this.menuTreeData)
+        } else {
+          this.$message.error(res.message);
+        }
+        this.$nextTick(() => {
+          // this.$refs.tree.setCurrentKey(this.form.name);
+        })
+      })
+    },
+    addPermissionId(datas) {
+      for(let i = 0; i < datas.length; i++) {
+        const data = datas[i]
+        if(data.actions && data.actions.length > 0) {
+          data.actions.forEach(item => {
+            if(item.permission) {
+              const action = this.allPermissions[item.permission]
+              action && (item.id = action.id)
+            }
+          })
+        }
+        if(data.children && data.children.length > 0) {
+          this.addPermissionId(data.children)
+        }
+      }
+    },
+    renderMenuContent(h, { node, data, store }) {
+      return (
+        <span class="custom-tree-node">
+          {/* <hite-tooltip content={node.label} placement="top"> */}
+            <span class="node-label" style={'width:' + (114 + (3 - node.level)*24) + 'px'}>{node.label}</span>
+          {/* </hite-tooltip> */}
+          {
+            node.isLeaf && data.actions && data.actions.length > 0 &&
+            <span class="node-btns">
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}} onChange={v => this.checkMenu(v, data)}>
+                {
+                  data.actions.map(action => (
+                    <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
+                  ))
+                }
+              </hite-checkbox-group>
+              <hite-link type="primary" class="row-permission">行权限配置</hite-link>
+            </span>
+          }
+        </span>
+      );
+    },
+    renderResourceContent(h, { node, data, store }) {
+      return (
+        <span class="custom-tree-node">
+          {/* <hite-tooltip content={node.label} placement="top"> */}
+            <span class="node-label">{node.label}</span>
+          {/* </hite-tooltip> */}
+          {
+            data.actions && data.actions.length > 0 && 
+            <span class="node-btns">
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}} onChange={v => {console.log('onChange v:', v)}}>
+                {
+                  data.actions.map(action => (
+                    <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
+                  ))
+                }
+              </hite-checkbox-group>
+              <hite-link type="primary" class="row-permission">行权限配置</hite-link>
+            </span>
+          }
+        </span>
+      );
+    },
+    checkMenu(v, data) {
+      this.$refs.menutree.setChecked(data.id, v.length > 0, false);
+    },
     loadPageAll(config) {
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {

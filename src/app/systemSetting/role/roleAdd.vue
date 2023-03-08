@@ -147,7 +147,54 @@
                 </div>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="权限信息" name="3"> </hite-collapse-item>
+            <hite-collapse-item title="权限信息" name="3">
+              <main class="content">
+                <hite-form-item label="权限" prop="account">
+                  <div class="tree-wrapper">
+                    <div class="left-tab">
+                      <ul class="tree-type">
+                        <li data-type="menu" class="active">菜单</li>
+                        <li data-type="resource">资源</li>
+                      </ul>
+                    </div>
+                    <div class="tree-main">
+                      <hite-tree
+                        v-if="treeType=='menu'"
+                        key="menu"
+                        class="filter-tree"
+                        :indent="24"
+                        :data="menuTreeData"
+                        :props="{ children: 'children', label: 'title' }"
+                        :highlight-current="true"
+                        :expand-on-click-node="false"
+                        node-key="id"
+                        show-checkbox
+                        default-expand-all
+                        :render-content="renderMenuContent"
+                        ref="menutree"
+                      >
+                      </hite-tree>
+                      <hite-tree
+                        v-if="treeType=='resource'"
+                        key="resource"
+                        class="filter-tree"
+                        :indent="24"
+                        :data="resourceTreeData"
+                        :props="{children: 'children', label: 'label'}"
+                        :highlight-current="true"
+                        :expand-on-click-node="false"
+                        node-key="id"
+                        show-checkbox
+                        default-expand-all
+                        :render-content="renderResourceContent"
+                        ref="menutree"
+                      >
+                      </hite-tree>
+                    </div>
+                  </div>
+                </hite-form-item>
+              </main>
+            </hite-collapse-item>
           </hite-form>
         </hite-collapse>
       </div>
@@ -228,6 +275,64 @@
     margin-right: 24px;
     display: flex;
     justify-content: flex-end;
+  }
+  .tree-wrapper {
+    display: flex;
+    height: 450px;
+    border: 1px solid #20242F;
+    .left-tab {
+      background: #414654;
+      margin-right: 32px;
+      ul {
+        width: 88px;
+        padding: 0;
+        margin: 0;
+      }
+      ul li {
+        text-align: center;
+        height: 36px;
+        line-height: 36px;
+        font-size: 14px;
+        color: #FFFFFF;
+        &.active {
+          background: #2C303B;
+          border-left: 2px solid #39ADFF;
+          color: #39ADFF;
+        }
+      }
+    }
+    .tree-main {
+      height: 100%;
+      overflow: auto;
+      flex: 1;
+      .filter-tree {
+        background: transparent;
+      }
+      .custom-tree-node {
+        height: 32px;
+        line-height: 32px;
+        .check-group {
+          display: inline;
+          .el-checkbox {
+            margin-right: 10px;
+            .el-checkbox__label {
+              padding-left: 5px;
+            }
+          }
+        }
+        .node-label {
+          display: inline-block;
+          // width: 114px;
+          overflow:hidden;
+          white-space:nowrap;
+          text-overflow:ellipsis;
+          vertical-align: middle;
+        }
+        .row-permission {
+          margin-left: 15px;
+        }
+      }
+    }
   }
 }
 </style>

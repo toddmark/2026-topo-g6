@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "name": "root",
+  "label": "根节点",
+  "parent": null,
+  "category": "string",
+  "children": [
+    {
+      "id": 1,
+      "name": "network",
+      "label": "网络设备",
+      "parent": "string",
+      "category": "string",
+      "children": [
+        {
+          "id": 2,
+          "name": "tplink",
+          "label": "路由器",
+          "parent": "string",
+          "category": "string",
+          "children": []
+        },
+        {
+          "id": 3,
+          "name": "switch",
+          "label": "交换机",
+          "parent": "string",
+          "category": "string",
+          "children": []
+        },
+        {
+          "id": 4,
+          "name": "indusSwitch",
+          "label": "工业交换机",
+          "parent": "string",
+          "category": "string",
+          "children": []
+        }
+      ],
+      "fields": [
+      ]
+    },
+    {
+      "id": 5,
+      "name": "server",
+      "label": "服务器",
+      "parent": "string",
+      "category": "string",
+      "children": [
+        {
+          "id": 6,
+          "name": "windows",
+          "label": "Windows",
+          "parent": "string",
+          "category": "string",
+          "children": []
+        },
+        {
+          "id": 7,
+          "name": "linux",
+          "label": "Linux",
+          "parent": "string",
+          "category": "string",
+          "children": []
+        }
+      ],
+      "fields": [
+      ]
+    }
+  ]
+}
