@@ -13,9 +13,9 @@ export function opsRequest(config) {
   }))
 }
 
-export function resourceRequest(config) {
+export function cmdbRequest(config) {
   return request(Object.assign(config, {
-    baseURL: server.getServer().resource
+    baseURL: server.getServer().cmdb
   }))
 }
 

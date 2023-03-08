@@ -33,7 +33,10 @@ const actions = {
   userLogin({ commit }, userInfo) {
     const { name, password } = userInfo
     return new Promise((resolve, reject) => {
-      userService.login({ name: name.trim(), password: password }).then(response => {
+      const form = new FormData()
+      form.append('name', name.trim())
+      form.append('password', password)
+      userService.login(form).then(response => {
         if(response.status === 200) {
           const token = response.data
           commit('SET_TOKEN', token)
