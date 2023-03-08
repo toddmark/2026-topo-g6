@@ -7,24 +7,26 @@
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
         :props="defaultProps">
         <span slot-scope="{node, data}">
-          <el-row :gutter="20">
-            <el-col :span="2" style="width:200px">
+          <el-row :gutter="20" :span="24">
+            <el-col :span="2" style="width:100px">
               <span style="padding-right: 20px;">{{ aliasMap[data.index] }}</span>
-              <hite-select v-if="data.sc" v-model="data.condition" :options="[{'value':'and', 'label': '且'}, {'value':'or', 'label': '或'}]"  style="width:80px">
-              </hite-select>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="5">
               <hite-select v-model="data.column" :options="columns"></hite-select>
             </el-col>
-            <el-col :span="4">
+            <el-col :span="3">
               <hite-select v-model="data.comparison" :enum="'system_comparison'">
               </hite-select>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="5">
               <el-input  v-model="data.params"></el-input>
             </el-col>
+            <el-col :span="3">
+              <hite-select v-model="data.condition" :options="[{'value':'and', 'label': '且'}, {'value':'or', 'label': '或'}]">
+              </hite-select>
+            </el-col>
             <el-col :span="1">
-              <i class="el-icon-plus" @click="addFilter(data)">
+              <i class="el-icon-plus" @click="addFilter(data)" v-if="mode=='tree'">
               </i>
             </el-col>
             <el-col :span="1">
