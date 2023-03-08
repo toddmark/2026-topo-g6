@@ -209,7 +209,14 @@ export default {
       );
     },
     checkMenu(v, data) {
-      this.$refs.menutree.setChecked(data.id, v.length > 0, false);
+      let isCheck = false
+      for(let i = 0; i < data.actions.length; i++) {
+        if(v.includes(data.actions[i].id)) {
+          isCheck = true
+          break
+        }
+      }
+      this.$refs.menutree.setChecked(data.id, isCheck, false);
     },
     loadPageAll(config) {
       accountService.queryAccount(config).then(res => {
