@@ -2,5 +2,5 @@
   "sso": "/sso",
   "ops": "/ops/",
   "monitor": "/monitor",
-  "resource": "/resource"
+  "cmdb": "/cmdb"
 }
