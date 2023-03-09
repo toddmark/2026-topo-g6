@@ -144,7 +144,7 @@ export default {
         if (res.status == 200) {
           if(res.data && res.data.children && res.data.children.length > 0) {
             this.resourceTreeData = res.data.children
-            this.addPermissionId(this.resourceTreeData)
+            this.addPermissionId(this.resourceTreeData, true)
             this.$nextTick(() => {
               this.initCheckMenu(this.resourceTreeData, 'resource')
             })
@@ -186,9 +186,16 @@ export default {
         }
       }
     },
-    addPermissionId(datas) {
+    addPermissionId(datas, needAdd) {
       for(let i = 0; i < datas.length; i++) {
         const data = datas[i]
+        if(needAdd) {
+          data.actions = [
+            {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
+            {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
+            {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
+          ]
+        }
         if(data.actions && data.actions.length > 0) {
           data.actions.forEach(item => {
             if(item.permission) {
@@ -198,7 +205,7 @@ export default {
           })
         }
         if(data.children && data.children.length > 0) {
-          this.addPermissionId(data.children)
+          this.addPermissionId(data.children, needAdd)
         }
       }
     },
@@ -238,7 +245,7 @@ export default {
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
-            <span class="node-label">{node.label}</span>
+            <span class="node-label" style={'width:' + (114 + (3 - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
             data.actions && data.actions.length > 0 && 
