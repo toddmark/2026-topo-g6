@@ -216,13 +216,13 @@
     },
     {
       "name": "visitKeyEdit",
-      "path": "visitKeyEdit/:id",
+      "path": "visitKeyEdit/:name",
       "url": "monitor/moSetting/visitKey/visitKeyEdit.vue",
       "title": "编辑访问凭据"
     },
     {
       "name": "visitKeyDetail",
-      "path": "visitKeyDetail/:id",
+      "path": "visitKeyDetail/:name",
       "url": "monitor/moSetting/visitKey/visitKeyDetail.vue",
       "title": "访问凭据详情"
     }
