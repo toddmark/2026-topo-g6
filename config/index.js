@@ -39,19 +39,25 @@ module.exports = {
         }
       },
       '/ops': {
-        target: 'http://192.168.7.25:8082/',
+        target: 'http://192.168.7.27:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
         }
       },
       '/sso': {
-        target: 'http://192.168.7.25:8082/',
+        target: 'http://192.168.7.27:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
         }
-      }
+      },
+      '/monitor': {
+        target: 'http://192.168.7.25:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/monitor': ''
+        }
     },
 
     // Various Dev Server settings

@@ -1,6 +1,6 @@
 {
-  "sso": "http://localhost:8888/sso",
-  "ops": "/ops/",
+  "sso": "/sso",
+  "ops": "/ops",
   "monitor": "http://localhost:8888/monitor",
-  "cmdb": "http://localhost:8888/cmdb"
+  "cmdb": "/cmdb"
 }

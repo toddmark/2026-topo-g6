@@ -1,17 +1,21 @@
 # hite-filter-panel控件
 
 ## 功能和职责
-* 
+* 行筛选设置面板，负责设置行筛选条件
 
 ## props
+* value 数据，v-model双向绑定 类型对象 格式 {filters:[]}
+* columns 可筛选列，格式参照 hite-select 的options
+* mode 模式，默认值list,当为tree时，可配置复杂的嵌套条件
+* readonly 只读，默认值false
 
-* 
-* 
+
 
 ## events
-* 
+* change 数据变化
 
 ## methods
 * 
 
 ## demo
+<hite-filter-panel v-model="{filters:[]}" :columns="[{value:'c1', label:'c1'},{value:'c2', label:'c2'}]" :mode="'tree'""></hite-filter-panel>

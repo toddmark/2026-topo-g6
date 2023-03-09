@@ -12,6 +12,10 @@ export default {
       type: Array,
       required: true
     },
+    mode: {
+      type: String,
+      default: "list"
+    },
     readonly: {
       type: Boolean,
       default() {
@@ -24,50 +28,65 @@ export default {
       currentValue: null,
       showExpression: "",
       cIndex: -1,
-      aliasMap: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      aliasMap: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
       defaultProps: { children: 'filters' }
     }
   },
   created() {
     if (this.value == null) {
-      this.currentValue = { name: "", condition: 'and', params: "", filters: [] };
+      this.currentValue = { filters: [] };
+    }else{
+      this.currentValue = this.walk(this.value);
     }
   },
   mounted() {
   },
   methods: {
+    walk(data){
+      data.index = this.cIndex;
+      this.cIndex ++;
+      if(data.filters != null && data.filters.length > 0){
+        for(let f of data.filters){
+          this.walk(f);
+        }
+      }
+      return data;
+    },
     addFilter(data) {
       this.cIndex++;
       let index = this.cIndex;
       if (data.filters == null) {
         data.filters = [];
       }
-      let sc = data.filters.length != 0;
-      data.filters.push({ column: "", comparison: "eq", params: "", condition: "and", index: index, sc: sc, filters: [] });
+      data.filters.push({ column: "", comparison: "eq", params: "", condition: "and", index: index, filters: [] });
     },
     deleteFilter(node, data) {
       const parent = node.parent;
       const children = parent.data.children || parent.data;
       const index = children.findIndex(d => d.index === data.index);
       children.splice(index, 1);
-      if (children.length > 0) {
-        children[0].sc = false;
-      }
     },
     calExpression(filters) {
-      if (filters == null || filters.length == 0) {
-        return "";
-      }
       let res = "";
-      for (let filter of filters) {
-        let alias = this.aliasMap[filter.index];
-        if (res == "") {
-          res = alias;
-        } else {
-          res = res + " " + filter.condition + " " + alias;
+      if(filters != null && filters.length > 0){
+        let lastCondition = "and";
+        for(let filter of filters){
+          let section = this.aliasMap[filter.index];
+          if(section != ""){
+            if(res == ""){
+              res = section;
+            }else{
+              res = res + " " + lastCondition + " " + section;
+            }
+            lastCondition = filter.condition;
+            let childExpression = this.calExpression(filter.filters);
+            if(childExpression != ""){
+              res = res + " " + lastCondition + " (" + childExpression + ")";
+            }
+          }
         }
       }
-      return "( " + res + " )";
+      return res;
     },
   },
   watch: {
@@ -79,8 +98,7 @@ export default {
   },
   computed: {
     expressionShow() {
-      debugger;
-      return this.calExpression(this.currentValue.filters);
+      return this.calExpression(this.currentValue.filters);;
     }
   }
 }
