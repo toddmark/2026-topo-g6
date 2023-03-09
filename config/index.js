@@ -58,6 +58,13 @@ module.exports = {
         pathRewrite: {
           '^/monitor': ''
         }
+      },
+      '/cmdb': {
+        target: 'http://192.168.7.25:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/cmdb': ''
+        }
       }
     },
 

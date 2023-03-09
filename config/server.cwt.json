@@ -2,5 +2,5 @@
   "sso": "/sso/",
   "ops": "/ops/",
   "monitor": "/monitor/",
-  "cmdb": "http://localhost:8888/cmdb"
+  "cmdb": "/cmdb/"
 }
