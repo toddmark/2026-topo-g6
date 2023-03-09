@@ -198,6 +198,9 @@
               </main>
             </hite-collapse-item>
             
+            <hite-collapse-item title="xxxx" name="3">
+              <hite-filter-panel v-model="xx" :columns="[{value:'c1', label:'c1'},{value:'c2', label:'c2'}]" :mode="'tree'"></hite-filter-panel>
+            </hite-collapse-item>
           </hite-form>
         </hite-collapse>
       </div>

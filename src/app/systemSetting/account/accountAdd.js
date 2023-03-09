@@ -9,6 +9,7 @@ export default {
   // },
   data() {
     return {
+      xx: {filters: [{condition:"and",filters: []},{condition:"or",filters: []},{condition:"and",filters: []}]},
       // root:"test0228",
       // test:"shejiyuanze",      
       form: {
