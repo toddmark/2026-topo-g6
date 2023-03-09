@@ -286,6 +286,47 @@
     display: block;
   }
 }
+// 常态checkbox
+.el-checkbox__inner {
+  background: #E4EAEF;
+  border-radius: 2px 2px 2px 2px;
+  border: 1px solid #495778;
+  &::after {
+    border-color: #F0F7FE;
+  }
+}
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: #147BF4;
+  border-color: #147BF4;
+}
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color: #147BF4;
+  border-color: #147BF4;
+  &::before {
+    background-color: #F0F7FE;
+    border-color: #F0F7FE;
+  }
+}
+// 禁止态checkbox
+.el-checkbox__input.is-disabled .el-checkbox__inner {
+  background-color: #C3C3C3;
+  border-color: #7B7B7B;
+}
+.el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
+  background-color: #5485BF;
+  border-color: #5485BF;
+  &::after {
+    border-color: #BACBE0;
+  }
+}
+.el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
+  background-color: #5485BF;
+  border-color: #5485BF;
+  &::before {
+    background-color: #BACBE0;
+    border-color: #BACBE0;
+  }
+}
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
 // ####### element dialog组件样式开始 ##########

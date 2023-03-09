@@ -133,7 +133,7 @@
                     </div>
                     <div class="tree-main">
                       <hite-tree
-                        v-if="treeType=='menu'"
+                        v-show="treeType=='menu'"
                         key="menu"
                         class="filter-tree"
                         :indent="24"
@@ -149,7 +149,7 @@
                       >
                       </hite-tree>
                       <hite-tree
-                        v-if="treeType=='resource'"
+                        v-show="treeType=='resource'"
                         key="resource"
                         class="filter-tree"
                         :indent="24"
@@ -161,7 +161,7 @@
                         show-checkbox
                         default-expand-all
                         :render-content="renderResourceContent"
-                        ref="menutree"
+                        ref="resourcetree"
                       >
                       </hite-tree>
                     </div>

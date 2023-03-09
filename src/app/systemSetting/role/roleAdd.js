@@ -173,7 +173,7 @@ export default {
           {
             node.isLeaf && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}} onChange={v => this.checkMenu(v, data)}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}} onChange={v => this.checkMenu(v, data, 'menu')}>
                 {
                   data.actions.map(action => (
                     <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
@@ -208,7 +208,7 @@ export default {
         </span>
       );
     },
-    checkMenu(v, data) {
+    checkMenu(v, data, type) {
       let isCheck = false
       for(let i = 0; i < data.actions.length; i++) {
         if(v.includes(data.actions[i].id)) {
@@ -216,7 +216,11 @@ export default {
           break
         }
       }
-      this.$refs.menutree.setChecked(data.id, isCheck, false);
+      if(type == 'menu') {
+        this.$refs.menutree.setChecked(data.id, isCheck, false);
+      } else {
+        this.$refs.resourcetree.setChecked(data.id, isCheck, false);
+      }
     },
     loadPageAll(config) {
       accountService.queryAccount(config).then(res => {

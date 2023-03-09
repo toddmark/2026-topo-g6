@@ -93,7 +93,7 @@ export default {
         if (res.status == 200) {
           this.rolePermissions = {}
           this.permissionIdList = []
-          res.data.forEach(item => {
+          res.data && res.data.forEach(item => {
             this.permissionIdList.push(item.id)
           })
           this.getMenuTree()
@@ -110,7 +110,7 @@ export default {
             this.resourceTreeData = res.data.children
             this.addPermissionId(this.resourceTreeData)
             this.$nextTick(() => {
-              this.initCheckMenu(this.resourceTreeData)
+              this.initCheckMenu(this.resourceTreeData, 'resource')
             })
           }
         } else {
@@ -127,7 +127,7 @@ export default {
           this.menuTreeData = res.data
           this.addPermissionId(this.menuTreeData)
           this.$nextTick(() => {
-            this.initCheckMenu(this.menuTreeData)
+            this.initCheckMenu(this.menuTreeData, 'menu')
           })
         } else {
           this.$message.error(res.message);
@@ -137,16 +137,16 @@ export default {
         })
       })
     },
-    initCheckMenu(datas) {
+    initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
         const data = datas[i]
         if(data.actions && data.actions.length > 0) {
           this.$nextTick(() => {
-            this.checkMenu(this.permissionIdList, data)
+            this.checkMenu(this.permissionIdList, data, type)
           })
         }
         if(data.children && data.children.length > 0) {
-          this.initCheckMenu(data.children)
+          this.initCheckMenu(data.children, type)
         }
       }
     },
@@ -211,7 +211,7 @@ export default {
         </span>
       );
     },
-    checkMenu(v, data) {
+    checkMenu(v, data, type) {
       let isCheck = false
       for(let i = 0; i < data.actions.length; i++) {
         if(v.includes(data.actions[i].id)) {
@@ -219,7 +219,11 @@ export default {
           break
         }
       }
-      this.$refs.menutree.setChecked(data.id, isCheck, false);
+      if(type == 'menu') {
+        this.$refs.menutree.setChecked(data.id, isCheck, false);
+      } else {
+        this.$refs.resourcetree.setChecked(data.id, isCheck, false);
+      }
     },
     getData() {
       roleService.queryRoleById(this.$route.params.id).then(res => {
