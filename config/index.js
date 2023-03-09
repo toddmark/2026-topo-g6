@@ -58,6 +58,7 @@ module.exports = {
         pathRewrite: {
           '^/monitor': ''
         }
+      }
     },
 
     // Various Dev Server settings

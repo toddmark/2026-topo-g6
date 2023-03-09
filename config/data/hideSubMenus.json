@@ -206,5 +206,25 @@
       "url": "monitor/moSetting/program/programDetail.vue",
       "title": "程序详情"
     }
+  ],
+  "visitKey": [
+    {
+      "name": "visitKeyAdd",
+      "path": "visitKeyAdd",
+      "url": "monitor/moSetting/visitKey/visitKeyAdd.vue",
+      "title": "新增访问凭据"
+    },
+    {
+      "name": "visitKeyEdit",
+      "path": "visitKeyEdit/:id",
+      "url": "monitor/moSetting/visitKey/visitKeyEdit.vue",
+      "title": "编辑访问凭据"
+    },
+    {
+      "name": "visitKeyDetail",
+      "path": "visitKeyDetail/:id",
+      "url": "monitor/moSetting/visitKey/visitKeyDetail.vue",
+      "title": "访问凭据详情"
+    }
   ]
 }
