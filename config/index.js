@@ -51,7 +51,13 @@ module.exports = {
         pathRewrite: {
           '^/sso': ''
         }
-      }
+      },
+      '/monitor': {
+        target: 'http://192.168.7.25:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/monitor': ''
+        }
     },
 
     // Various Dev Server settings

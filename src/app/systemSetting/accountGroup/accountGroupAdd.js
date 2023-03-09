@@ -2,7 +2,7 @@ import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupSe
 import accountService from "@/api/systemSetting/account/accountService";
 import roleService from "@/api/systemSetting/role/roleService";
 export default {
-  name: 'accountGroupEdit',
+  name: 'accountGroupAdd',
   data() {
     return {
       form: {
