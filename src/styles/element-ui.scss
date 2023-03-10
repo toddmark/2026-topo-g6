@@ -548,4 +548,17 @@
 
 }
 
+.el-cascader{
+  .el-input{
+      .el-input__inner {
+        &[disabled], &[readonly] {
+          color: rgba(255, 255, 255, 0.6);
+          background: #21242C;
+          border-color: #556487;
+          cursor: default;
+        }
+      }    
+  }
+}
+
 // ####### element级联选择器组件样式结束 ##########
