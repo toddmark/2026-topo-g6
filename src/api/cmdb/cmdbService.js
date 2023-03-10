@@ -6,7 +6,9 @@ const getResourceTree = (root) => {
   return cmdbRequest({
     url: '/api/v1/resource/meta/class',
     method: 'get',
-    root: root
+    params: {
+      root
+    }
   })
 }
 
