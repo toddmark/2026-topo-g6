@@ -45,7 +45,8 @@
     },
     methods: {
       init() {
-        const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
+        //const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
+        const dictionaryCache = this.$store.getters.dictionaryInfo
         this.radioOptions = dictionaryCache[this.enum].options
         for(let i=0;i<this.radioOptions.length;i++){
             if(this.selValue == this.radioOptions[i].value){

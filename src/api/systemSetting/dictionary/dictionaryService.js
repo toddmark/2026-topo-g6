@@ -1,5 +1,5 @@
 import { opsRequest } from '@/api/restful-api'
-
+import store from '@/store/index.js';
 //传到后端的参数
 //单个查询
 const getDictionaryInfo = (name) => {
@@ -44,31 +44,17 @@ const editDictionary = (params) => {
 }
 
 const cacheDictionary = async () => {
-  //可以在这里判断是否res=200
-  //console.log("执行一次常熟字典缓存,看dicObj是啥")
   const res = await page({ pageNum: 1, pageSize: 10000 })
-  const dicObj = {}
-  ////console.log(res.data.list)
-  res.data.rows.forEach(dic => {
-    // if(dic.options != null){
-    //   //传过来的options里的value都是string
-    //   //根据datatype，如果是number，就把value的值变为number属性
-    //   if(dic.dataType=="number"){
-    //     for(let i=0;i<dic.options.length;i++){
-    //       dic.options[i].value = Number(dic.options[i].value)
-    //       //console.log(typeof(dic.options[i].value))
-    //     }
-    //   }else if(dic.dataType=="boolean"){
-    //     for(let i=0;i<dic.options.length;i++){
-    //       dic.options[i].value = JSON.parse(dic.options[i].value)
-    //       //console.log(typeof(dic.options[i].value))
-    //     }
-    //   }
-    // }
-    dicObj[dic.name] = dic;
-  })
-  //console.log(dicObj)
-  localStorage.setItem('dictionary', JSON.stringify(dicObj))
+  if (res.status == 200) {
+    const dicObj = {}
+    res.data.rows.forEach(dic => {
+      dicObj[dic.name] = dic;
+    })
+    store.dispatch('dictionary/addictionaryInfo', dicObj)
+    //localStorage.setItem('dictionary', JSON.stringify(dicObj))
+  } else {
+    this.$message.error(res.message);
+  }
 }
 
 export default {

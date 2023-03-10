@@ -46,7 +46,8 @@ export default {
   methods: {
     listDict() {
       if (this.enum != "failed" && this.options.length == 0) {
-        const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
+        //const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
+        const dictionaryCache = this.$store.getters.dictionaryInfo
         //做个判断是否不存在
         //try{
           this.finalOptions = dictionaryCache[this.enum].options
