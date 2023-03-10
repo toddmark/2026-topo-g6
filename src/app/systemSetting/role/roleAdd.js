@@ -82,7 +82,11 @@ export default {
       menuTreeData: [],
       resourceTreeData: [],
       treeType: 'menu',
-      allPermissions: {}
+      allPermissions: {},
+      dialogRowPermissonVisible: false,
+      vmodel: null,
+      columns: [],
+      rowPermission: null,
     }
   },
   created() {
@@ -209,11 +213,21 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <hite-link type="primary" class="row-permission">行权限配置</hite-link>
+              <hite-link type="primary" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</hite-link>
             </span>
           }
         </span>
       );
+    },
+    openRowPermission(data) {
+      this.rowPermission = data
+      this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
+      this.vmodel = null
+      this.dialogRowPermissonVisible = true
+    },
+    closeRowPermisson(){
+      this.vmodel = null
+      this.dialogRowPermissonVisible = false;
     },
     checkMenu(v, data, type) {
       let isCheck = false
@@ -228,6 +242,17 @@ export default {
       } else {
         this.$refs.resourcetree.setChecked(data.id, isCheck, false);
       }
+    },
+    confirmRowPermission() {
+      this.dialogRowPermissonVisible = false
+      if(this.vmodel) {
+        this.tableDataBackToRole.dataPermissionList.push({
+          dataExpression: JSON.parse(JSON.stringify(this.vmodel)),
+          label: this.rowPermission.label,
+          name: 'cmdb:resource:'+this.rowPermission.name+':view'
+        })
+      }
+      this.vmodel = null
     },
     loadPageAll(config) {
       accountService.queryAccount(config).then(res => {

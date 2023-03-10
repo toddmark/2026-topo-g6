@@ -44,7 +44,7 @@ const mocks = [
   // ...reportRule,
   // ...dataSet,
   // ...reportItems,
-  ...cmdb,
+  // ...cmdb,
 ]
 
 // for front mock

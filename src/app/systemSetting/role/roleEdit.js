@@ -84,7 +84,12 @@ export default {
       resourceTreeData: [],
       treeType: 'menu',
       allPermissions: {},
-      rolePermissions: {}
+      rolePermissions: {},
+      dialogRowPermissonVisible: false,
+      vmodel: null,
+      columns: [],
+      dataPermissionObj: {},
+      rowPermission: null,
     }
   },
   created() {
@@ -129,8 +134,20 @@ export default {
         if (res.status == 200) {
           this.rolePermissions = {}
           this.tableDataBackToRole.permissionIdList = []
+          this.tableDataBackToRole.dataPermissionList = []
           res.data && res.data.forEach(item => {
-            this.tableDataBackToRole.permissionIdList.push(item.id)
+            if(item.type !== 'data') {
+              this.tableDataBackToRole.permissionIdList.push(item.id)
+            } else {
+              const dataObj = {
+                dataExpression: item.dataExpression,
+                id: item.id,
+                label: item.label,
+                name: item.name
+              }
+              this.tableDataBackToRole.dataPermissionList.push(dataObj)
+              this.dataPermissionObj[item.name] = dataObj
+            }
           })
           this.getMenuTree()
           this.getResourceTree()
@@ -257,11 +274,22 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <hite-link type="primary" class="row-permission">行权限配置</hite-link>
+              <hite-link type="primary" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</hite-link>
             </span>
           }
         </span>
       );
+    },
+    openRowPermission(data) {
+      this.rowPermission = data
+      this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
+      const permissionObj = this.dataPermissionObj['cmdb:resource:'+this.rowPermission.name+':view']
+      this.vmodel = permissionObj? permissionObj.dataExpression: null
+      this.dialogRowPermissonVisible = true
+    },
+    closeRowPermisson(){
+      this.vmodel = null
+      this.dialogRowPermissonVisible = false;
     },
     checkMenu(v, data, type) {
       let isCheck = false
@@ -276,6 +304,22 @@ export default {
       } else {
         this.$refs.resourcetree.setChecked(data.id, isCheck, false);
       }
+    },
+    confirmRowPermission() {
+      this.dialogRowPermissonVisible = false
+      if(this.vmodel) {
+        const findPermisson = this.tableDataBackToRole.dataPermissionList.find(item => item.name === 'cmdb:resource:'+this.rowPermission.name+':view')
+        if(!findPermisson) { // 新增的
+          this.tableDataBackToRole.dataPermissionList.push({
+            dataExpression: JSON.parse(JSON.stringify(this.vmodel)),
+            label: this.rowPermission.label,
+            name: 'cmdb:resource:'+this.rowPermission.name+':view'
+          })
+        } else { // 编辑的
+          findPermisson.dataExpression = JSON.parse(JSON.stringify(this.vmodel))
+        }
+      }
+      this.vmodel = null
     },
     getData() {
       roleService.queryRoleById(this.$route.params.id).then(res => {

@@ -33,7 +33,7 @@ export default {
     }
   },
   created() {
-    if (this.value == null) {
+    if (this.value == null || !this.value.filters) {
       this.currentValue = { filters: [] };
     }else{
       this.currentValue = this.walk(this.value);

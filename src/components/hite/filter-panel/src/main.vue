@@ -1,6 +1,6 @@
 <template>
   <el-container>
-    <el-header>
+    <el-header v-if="!readonly">
       <el-button type="text" @click="addFilter(currentValue)">新增</el-button>
     </el-header>
     <el-main>
@@ -12,27 +12,29 @@
               <span style="padding-right: 20px;">{{ aliasMap[data.index] }}</span>
             </el-col>
             <el-col :span="5">
-              <hite-select v-model="data.column" :options="columns"></hite-select>
+              <hite-select v-model="data.column" :options="columns" :disabled="readonly"></hite-select>
             </el-col>
             <el-col :span="3">
-              <hite-select v-model="data.comparison" :enum="'system_comparison'">
+              <hite-select v-model="data.comparison" :enum="'system_comparison'" :disabled="readonly">
               </hite-select>
             </el-col>
             <el-col :span="5">
-              <el-input  v-model="data.params"></el-input>
+              <el-input  v-model="data.params" :readonly="readonly"></el-input>
             </el-col>
             <el-col :span="3">
-              <hite-select v-model="data.condition" :options="[{'value':'and', 'label': '且'}, {'value':'or', 'label': '或'}]">
+              <hite-select v-model="data.condition" :options="[{'value':'and', 'label': '且'}, {'value':'or', 'label': '或'}]"  :disabled="readonly">
               </hite-select>
             </el-col>
-            <el-col :span="1">
-              <i class="el-icon-plus" @click="addFilter(data)" v-if="mode=='tree'">
-              </i>
-            </el-col>
-            <el-col :span="1">
-              <i class="el-icon-minus" @click="deleteFilter(node, data)">
-              </i>
-            </el-col>
+            <template  v-if="!readonly">
+              <el-col :span="1">
+                <i class="el-icon-plus" @click="addFilter(data)" v-if="mode=='tree'">
+                </i>
+              </el-col>
+              <el-col :span="1">
+                <i class="el-icon-minus" @click="deleteFilter(node, data)">
+                </i>
+              </el-col>
+            </template>
           </el-row>
         </span>
       </el-tree></el-main>
