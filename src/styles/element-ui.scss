@@ -86,6 +86,9 @@
 // ####### element collapse组件样式结束 ##########
 
 // ####### element tree组件样式开始 ##########
+.el-tree {
+  background: transparent;
+}
 .el-tree-node__content {
   color: #fff;
   height: 32px;
@@ -516,6 +519,33 @@
 .el-cascader-panel .el-cascader-node__postfix {
   //top: 10px;
   visibility: hidden;
+}
+
+.el-cascader__dropdown.el-popper {
+  background-color: #21242C;
+  border: 1px solid #495778;
+  &[x-placement^=bottom] {
+    margin-top: 8px;
+  }
+  &[x-placement^=top] {
+    margin-bottom: 8px;
+  }
+  .el-cascader-panel{
+    .el-scrollbar {
+      .el-cascader-node {
+        margin-left: 5px;
+        margin-right: 5px;
+        padding: 0 11px;
+        border-radius: 4px 4px 4px 4px;
+        color: #fff;
+        background-color: #21242C;
+        &:hover {
+          background-color: rgba(20,123,244,0.4);
+        }
+      }
+    }
+  }
+
 }
 
 // ####### element级联选择器组件样式结束 ##########

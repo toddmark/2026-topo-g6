@@ -27,6 +27,7 @@ import { getToken } from '@/utils/auth'
 import category from "@/api/category.js";
 import server from "@/api/server.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
+import cmdbService from "./api/cmdb/cmdbService";
 
 import store from "@/store/index.js";
 import userService from "@/api/userService";
@@ -104,6 +105,7 @@ async function init() {
     } else {
       await category.init();
       await dictionaryService.cacheDictionary();
+      await cmdbService.cacheResourceTree();
       setInterval(() => {
         userService.ping()
       }, 600000)

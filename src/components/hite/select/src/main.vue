@@ -108,8 +108,10 @@ export default {
         //console.log("1")
         this.finalOptions = [];
         for (let val of this.options) {
-          if (typeof val === "object") {
+          if (typeof val === "object" && 'value' in val) {
             this.finalOptions.push({ label: val.label, value: val.value });
+          }else if (typeof val === "object" && 'name' in val) {
+            this.finalOptions.push({ label: val.label, value: val.name });
           } else {
             this.finalOptions.push({ label: val, value: val });
           }

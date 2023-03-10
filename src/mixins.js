@@ -1,7 +1,6 @@
 import Vue from 'vue';
 import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
-//import dictionaryService from './api/systemSetting/dictionary/dictionaryService';
 // 全局混入，关闭tab时清除组件缓存
 Vue.mixin({
   beforeRouteLeave(to, from, next) {
@@ -23,9 +22,6 @@ Vue.mixin({
     //console.log("enter to", to);
     next();
   },
-  // created(){
-  //   this.getAllDictionary()
-  // },
   data() {
     return {
       $pageDirty: false,
@@ -389,30 +385,5 @@ Vue.mixin({
     copyObject(obj) {
       return utils.copy(obj);
     },
-    // getAllDictionary(){
-    //   console.log("进来：")
-    //   //dictionaryService.cacheDictionary();
-    //   // const dicObj = {}
-    //   // res.data.forEach(dic => {
-    //   //   dicObj[dic.identify] = dic
-    //   // })
-    //   // localStorage.setItem('dictionary', JSON.stringify(dicObj))
-    //   const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-    //   console.log("数据字典是：")
-    //   console.log(dictionaryCache)
-    // },
-    // $getDict(key){
-    //   const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
-    //   console.log("数据字典是：")
-    //   console.log(dictionaryCache)
-
-    //   if (typeof key === "string") {
-    //     return dictionaryCache[key]
-    //   }
-
-    //   return dictionaryCache[key]
-      
-    // }
-
   },
 })

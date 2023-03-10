@@ -1,15 +1,47 @@
 'use strict';
-import {cmdbRequest} from '@/api/restful-api'
+import { cmdbRequest } from '@/api/restful-api'
+import store from '@/store/index.js';
 
-const getReourceTree = (params) => {
+const getResourceTree = (root) => {
   return cmdbRequest({
     url: '/api/v1/resource/meta/class',
     method: 'get',
-    params: params
+    root: root
+  })
+}
+
+const getResourceInfo = (name) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/meta/class/' + name,
+    method: 'get'
+  })
+}
+
+const cacheResourceTree = async () => {
+  const res = await getResourceTree("Resource")
+  let obj = {}
+  resourceInfo(res.data.children, obj)
+  obj[res.data.name] = res.data
+  store.dispatch('resourceTree/addResourceInfo', obj)
+  //store.dispatch('resourceTree/addResourceInfo', JSON.stringify(obj))
+  //this.$store.commit( "resourceTree/SET_RESOURCEINFO",JSON.stringify(obj))
+  //localStorage.setItem('ResourceInfo', JSON.stringify(obj))
+}
+
+const resourceInfo = (res, obj) => {
+  res.forEach(item => {
+    obj[item.name] = item;
+    if (item.children) 
+      resourceInfo(item.children, obj);
   })
 }
 
 
+
+
 export default {
-  getReourceTree,
+  getResourceTree,
+  getResourceInfo,
+  cacheResourceTree,
+  resourceInfo
 }
