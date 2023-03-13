@@ -92,16 +92,7 @@ export default {
     }
   },
   created() {
-    permissionService.getPermissionByType({}).then(res => {
-      if (res.status == 200) {
-        this.allPermissions = {}
-        res.data.forEach(item => {
-          this.allPermissions[item.name] = item
-        })
-      } else {
-        this.$message.error(res.message);
-      }
-    })
+    
   },
   activated() {
     //this.$refs.tableAll.reloadData();
@@ -114,15 +105,25 @@ export default {
   },
   methods: {
     init() {
-      this.getMenuTree()
-      this.getResourceTree()
-      document.querySelectorAll('.tree-type li').forEach(item => {
-        item.onclick = e => {
-          document.querySelectorAll('.tree-type li').forEach(li => {
-            li.classList.remove('active')
+      permissionService.getPermissionByType({}).then(res => {
+        if (res.status == 200) {
+          this.allPermissions = {}
+          res.data.forEach(item => {
+            this.allPermissions[item.name] = item
           })
-          this.treeType = item.dataset['type']
-          item.classList.add('active')
+          this.getMenuTree()
+          this.getResourceTree()
+          document.querySelectorAll('.tree-type li').forEach(item => {
+            item.onclick = e => {
+              document.querySelectorAll('.tree-type li').forEach(li => {
+                li.classList.remove('active')
+              })
+              this.treeType = item.dataset['type']
+              item.classList.add('active')
+            }
+          })
+        } else {
+          this.$message.error(res.message);
         }
       })
     },
@@ -170,6 +171,13 @@ export default {
             {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
             {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
           ]
+          if(this.allPermissions['cmdb:resource:'+data.name+':view']) {
+            data.viewId = this.allPermissions['cmdb:resource:'+data.name+':view'].id
+          }
+        } else {
+          if(this.allPermissions[data.permission]) {
+            data.viewId = this.allPermissions[data.permission].id
+          }
         }
         if(data.actions && data.actions.length > 0) {
           data.actions.forEach(item => {
@@ -264,6 +272,24 @@ export default {
         })
       }
       this.vmodel = null
+    },
+    menuCheckChange(data, checks) {
+      if(checks) {
+        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) 
+          this.tableDataBackToRole.permissionIdList.push(data.viewId)
+      } else {
+        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId))
+          this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
+      }
+    },
+    resourceCheckChange(data, checks) {
+      if(checks) {
+        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) 
+          this.tableDataBackToRole.permissionIdList.push(data.viewId)
+      } else {
+        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId))
+          this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
+      }
     },
     loadPageAll(config) {
       accountService.queryAccount(config).then(res => {

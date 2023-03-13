@@ -28,6 +28,7 @@
     :iconClass="iconClass"
     ref="tree"
     @node-click="nodeClick"
+    @check-change="checkChange"
   >
   </el-tree>
 </template>
@@ -105,6 +106,9 @@
       },
       nodeClick(...args) {
         this.$emit('node-click', ...args);
+      },
+      checkChange(...args) {
+        this.$emit('check-change', ...args);
       },
       remove (val) {
         this.$refs.tree.remove(val)

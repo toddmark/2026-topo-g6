@@ -228,6 +228,10 @@
       .filter-tree {
         background: transparent;
       }
+      .el-tree-node {
+        margin-top: 4px;
+        margin-bottom: 4px;
+      }
       .custom-tree-node {
         height: 32px;
         line-height: 32px;

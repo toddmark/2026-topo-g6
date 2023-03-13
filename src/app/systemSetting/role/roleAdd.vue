@@ -172,6 +172,7 @@
                         default-expand-all
                         :render-content="renderMenuContent"
                         ref="menutree"
+                        @check-change="menuCheckChange"
                       >
                       </hite-tree>
                       <hite-tree
@@ -188,6 +189,7 @@
                         default-expand-all
                         :render-content="renderResourceContent"
                         ref="resourcetree"
+                        @check-change="resourceCheckChange"
                       >
                       </hite-tree>
                     </div>
@@ -316,6 +318,10 @@
       flex: 1;
       .filter-tree {
         background: transparent;
+      }
+      .el-tree-node {
+        margin-top: 4px;
+        margin-bottom: 4px;
       }
       .custom-tree-node {
         height: 32px;

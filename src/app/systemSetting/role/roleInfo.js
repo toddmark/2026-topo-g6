@@ -63,16 +63,6 @@ export default {
     }
   },
   created() {
-    permissionService.getPermissionByType({}).then(res => {
-      if (res.status == 200) {
-        this.allPermissions = {}
-        res.data.forEach(item => {
-          this.allPermissions[item.name] = item
-        })
-      } else {
-        this.$message.error(res.message);
-      }
-    })
     //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
@@ -85,15 +75,6 @@ export default {
   methods: {
     init() {
       this.getPermissionByRoleId()
-      document.querySelectorAll('.tree-type li').forEach(item => {
-        item.onclick = e => {
-          document.querySelectorAll('.tree-type li').forEach(li => {
-            li.classList.remove('active')
-          })
-          this.treeType = item.dataset['type']
-          item.classList.add('active')
-        }
-      })
     },
     getPermissionByRoleId() {
       permissionService.getPermissionByRoleId([this.$route.params.id]).then(res => {
@@ -115,8 +96,27 @@ export default {
               this.dataPermissionObj[item.name] = dataObj
             }
           })
-          this.getMenuTree()
-          this.getResourceTree()
+          permissionService.getPermissionByType({}).then(res => {
+            if (res.status == 200) {
+              this.allPermissions = {}
+              res.data.forEach(item => {
+                this.allPermissions[item.name] = item
+              })
+              this.getMenuTree()
+              this.getResourceTree()
+              document.querySelectorAll('.tree-type li').forEach(item => {
+                item.onclick = e => {
+                  document.querySelectorAll('.tree-type li').forEach(li => {
+                    li.classList.remove('active')
+                  })
+                  this.treeType = item.dataset['type']
+                  item.classList.add('active')
+                }
+              })
+            } else {
+              this.$message.error(res.message);
+            }
+          })
         } else {
           this.$message.error(res.message);
         }
@@ -153,6 +153,13 @@ export default {
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
         const data = datas[i]
+        if(data.viewId) {
+          if(type == 'menu') {
+            this.permissionIdList.includes(data.viewId) && this.$refs.menutree.setChecked(data.id, true, false);
+          } else {
+            this.permissionIdList.includes(data.viewId) && this.$refs.resourcetree.setChecked(data.id, true, false);
+          }
+        }
         if(data.actions && data.actions.length > 0) {
           this.$nextTick(() => {
             this.checkMenu(this.permissionIdList, data, type)
@@ -182,6 +189,13 @@ export default {
             {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
             {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
           ]
+          if(this.allPermissions['cmdb:resource:'+data.name+':view']) {
+            data.viewId = this.allPermissions['cmdb:resource:'+data.name+':view'].id
+          }
+        } else {
+          if(this.allPermissions[data.permission]) {
+            data.viewId = this.allPermissions[data.permission].id
+          }
         }
         if(data.actions && data.actions.length > 0) {
           data.actions.forEach(item => {
