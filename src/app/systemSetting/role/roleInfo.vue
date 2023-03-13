@@ -256,10 +256,10 @@
           margin-left: 15px;
         }
       }
-      .menu-tree .el-tree-node.is-checked .el-tree-node__content:has(.el-icon-caret-right.is-leaf) {
+      .menu-tree .el-tree-node .el-tree-node__content:has(.el-icon-caret-right.is-leaf):has(.el-checkbox.is-checked) {
         background: #363B48;
       }
-      .resource-tree .el-tree-node.is-checked .el-tree-node__content {
+      .resource-tree .el-tree-node.is-checked .el-tree-node__content:has(.el-checkbox.is-checked) {
         background: #363B48;
       }
     }
