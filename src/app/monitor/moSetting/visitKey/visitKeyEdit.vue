@@ -42,17 +42,18 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="协议类型" prop="protocol">
-                      <hite-input
+                      <hite-select
                         v-model="form.protocol"
-                        placeholder="请选择"
-                      ></hite-input>
+                        enum="credential_protocol"
+                      >
+                      </hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <cas-cader
                         v-model="form.resourceClass"
-                        :root="root" 
+                        :root="root"
                         @fields="receive"
                       ></cas-cader>
                     </hite-form-item>
@@ -92,11 +93,15 @@
 
             <hite-collapse-item title="资源范围" name="2">
               <!-- columns -->
-              <hite-filter-panel v-model="form.conditions" :columns="fields" :mode="'tree'" v-if="isFilterPanel(form.conditions)"></hite-filter-panel>
+              <hite-filter-panel
+                v-model="form.conditions"
+                :columns="fields"
+                :mode="'tree'"
+                v-if="isFilterPanel(form.conditions)"
+              ></hite-filter-panel>
             </hite-collapse-item>
 
-            <hite-collapse-item title="资源清单" name="3">
-            </hite-collapse-item>
+            <hite-collapse-item title="资源清单" name="3"> </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>

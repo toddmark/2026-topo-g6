@@ -9,19 +9,15 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-permission-button
+            <hite-button
               type="primary"
-              permission="program:add"
-              actionName="program"
               @click="goAdd"
-              >新增</hite-permission-button
+              >新增</hite-button
             >
-            <hite-permission-button
+            <hite-button
               type="primary"
-              permission="program:del"
-              actionName="program"
               @click="batchDelProgram"
-              >删除</hite-permission-button
+              >删除</hite-button
             >
           </template>
         </hite-main-table>

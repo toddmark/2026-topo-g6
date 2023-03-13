@@ -96,30 +96,22 @@ export default {
       this.$emit("change", val); // change事件
     },
     listDict() {
-      //dom去除el-icon-arrow-up的方法
-      // if (this.disabled) {
-      //   let rulesDom = this.$refs.selectEnum.$el.querySelector(
-      //     ".el-input .el-input__suffix .el-input__suffix-inner .el-input__icon"
-      //   );
-      //   rulesDom.classList.remove("el-icon-arrow-up");
-      // }
       //读不到enum属性，暂时没加key属性
       if (this.enum == "failed" && this.options.length != 0) {
-        //console.log("1")
         this.finalOptions = [];
         for (let val of this.options) {
-          if (typeof val === "object" && 'value' in val) {
+          if (typeof val === "object" && "value" in val) {
             this.finalOptions.push({ label: val.label, value: val.value });
-          }else if (typeof val === "object" && 'name' in val) {
+          } else if (typeof val === "object" && "name" in val) {
             this.finalOptions.push({ label: val.label, value: val.name });
           } else {
             this.finalOptions.push({ label: val, value: val });
           }
         }
-
         //读不到option属性
       } else if (this.enum != "failed" && this.options.length == 0) {
-        const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
+        //const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
+        const dictionaryCache = this.$store.getters.dictionaryInfo;
         let temp = dictionaryCache[this.enum].options;
         this.finalOptions = [];
         for (let val of temp) {
@@ -131,10 +123,7 @@ export default {
         }
       } else if (this.enum == "failed" && this.options.length == 0) {
         console.log("建议不要这样使用hiteselect组件:");
-      }
-      //this.selValue = this.value;
-      else {
-        //console.log("4")
+      } else {
         this.$message({
           message: "hiteselect组件使用错误:",
           type: "error",
