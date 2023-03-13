@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-permission-button type="primary" permission="role:add" actionName="role" @click="roleAdd">新增</hite-permission-button>
-            <hite-permission-button type="primary" permission="role:del" actionName="role" @click="roleDelAll">删除</hite-permission-button>
+            <hite-permission-button type="primary" permission="sso:role:add" actionName="role" @click="roleAdd">新增</hite-permission-button>
+            <hite-permission-button type="primary" permission="sso:role:del" actionName="role" @click="roleDelAll">删除</hite-permission-button>
           </template>
         </hite-main-table>
       </div>
