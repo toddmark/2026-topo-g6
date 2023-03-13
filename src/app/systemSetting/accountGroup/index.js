@@ -12,9 +12,9 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "account:group:edit", actionName: "accountGroup",  act: this.accountGroupEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:group:edit", actionName: "accountGroup",  act: this.accountGroupEdit }
             , {
-            name: "del", label: "删除", icon: "account-del", permission: "account:group:del", actionName: "accountGroup",  act: this.accountGroupDel, validate: (row, index) => {
+            name: "del", label: "删除", icon: "account-del", permission: "sso:group:del", actionName: "accountGroup",  act: this.accountGroupDel, validate: (row, index) => {
               return row.flag == "1";
             }
           }],

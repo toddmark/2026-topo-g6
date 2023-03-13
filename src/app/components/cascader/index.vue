@@ -8,6 +8,7 @@
       :root="casroot"
       :placeholder="placeholder"
       :clearable="clearable"
+      :readonly="readonly"
       :props="{
         checkStrictly: true,
         emitPath: false,
@@ -34,6 +35,10 @@ export default {
       default: false,
     },
     disabled: {
+      type: Boolean,
+      default: false,
+    },
+    readonly: {
       type: Boolean,
       default: false,
     },
@@ -98,7 +103,7 @@ export default {
     //需要去循环封装好的数据，将没有值的children设置为undefined，这样就可以解决显示"没有数据"的问题
     getTreeData(data) {
       for (var i = 0; i < data.length; i++) {
-        if (data[i].children.length < 1) {
+        if (!data[i].children || data[i].children.length < 1) {
           // children若为空数组，则将children设为undefined
           data[i].children = undefined;
         } else {

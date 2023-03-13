@@ -551,13 +551,27 @@
 .el-cascader{
   .el-input{
       .el-input__inner {
-        &[disabled], &[readonly] {
-          color: rgba(255, 255, 255, 0.6);
+        &[readonly] {
+          color: #fff;
           background: #21242C;
           border-color: #556487;
           cursor: default;
         }
+        &[disabled] {
+          color: rgba(255, 255, 255, 0.6);
+          background: #323640;
+          border-color: #556487;
+          cursor: default;
+        }
       }    
+  }
+  .el-input.is-disabled {
+    .el-input__suffix {
+      display: none;
+    }
+    .el-input__inner:hover {
+      border-color: #556487;
+    }
   }
 }
 

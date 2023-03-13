@@ -1,0 +1,112 @@
+<template>
+  <div class="container visitKeyAdd-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button type="primary" @click="save">保存</hite-button>
+        <!-- <hite-button type="primary" @click="test">测试</hite-button> -->
+      </div>
+      <section class="main-content">
+        <hite-form
+          :model="form"
+          :rules="rules"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse v-model="activeNames">
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="访问凭据标识" prop="name">
+                      <hite-input
+                        v-model="form.name"
+                        placeholder="请输入"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="标记" prop="flag">
+                      <hite-select
+                        v-model="form.flag"
+                        enum="system_flag"
+                        :disabled="true"
+                        placeholder="自定义"
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="协议类型" prop="protocol">
+                      <hite-input
+                        v-model="form.protocol"
+                        placeholder="请选择"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="资源类型" prop="resourceClass">
+                      <cas-cader
+                        v-model="form.resourceClass"
+                        :root="root" 
+                        @fields="receive"
+                      ></cas-cader>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="用户名" prop="username">
+                      <hite-input
+                        v-model="form.parameters.username"
+                        placeholder="请选择"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="密码" prop="password">
+                      <hite-input
+                        v-model="form.parameters.password"
+                        placeholder="请选择"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-form-item label="描述" prop="description">
+                    <hite-input
+                      v-model="form.description"
+                      type="textarea"
+                      autosize
+                      placeholder="请输入
+                        "
+                    ></hite-input>
+                  </hite-form-item>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+
+            <hite-collapse-item title="资源范围" name="2">
+              <!-- columns -->
+              <hite-filter-panel v-model="form.conditions" :columns="fields" :mode="'tree'"></hite-filter-panel>
+            </hite-collapse-item>
+
+            <hite-collapse-item title="资源清单" name="3">
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section>
+  </div>
+</template>
+
+<script src="./visitKeyAdd.js">
+</script>
+
+<style lang="scss" scoped>
+.visitKeyAdd-container {
+}
+</style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="container programEdit-container">
+  <div class="container programDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
@@ -92,6 +92,6 @@
 </script>
 
 <style lang="scss" scoped>
-.programEdit-container {
+.programDetail-container {
 }
 </style>

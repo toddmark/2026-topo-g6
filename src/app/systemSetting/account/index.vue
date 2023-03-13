@@ -11,14 +11,14 @@
           <template #headers>
             <hite-permission-button
               type="primary"
-              permission="account:add"
+              permission="sso:account:add"
               actionName="account"
               @click="accountAdd"
               >新增</hite-permission-button
             >
             <hite-permission-button
               type="primary"
-              permission="account:del"
+              permission="sso:account:del"
               actionName="account"
               @click="accountDelAll"
               >删除</hite-permission-button
