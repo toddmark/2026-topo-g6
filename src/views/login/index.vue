@@ -75,6 +75,7 @@ import category from "@/api/category.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 import Cookies from 'js-cookie'
 import userService from "@/api/userService";
+import cmdbService from "@/api/cmdb/cmdbService";
 import { setUserInfo } from '@/utils/auth'
 
 export default {
@@ -160,6 +161,7 @@ export default {
             .then(async () => {
               await category.init();
               await dictionaryService.cacheDictionary();
+              await cmdbService.cacheResourceTree();
               const userInfo = await this.$store.dispatch('user/getUserInfo')
               setUserInfo(userInfo)
               setInterval(() => {

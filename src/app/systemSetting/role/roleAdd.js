@@ -87,6 +87,8 @@ export default {
       vmodel: null,
       columns: [],
       rowPermission: null,
+      menuLevel: 1,
+      resourceLevel: 1
     }
   },
   created() {
@@ -125,25 +127,14 @@ export default {
       })
     },
     getResourceTree() {
-      cmdbService.getReourceTree().then(res => {
-        if (res.status == 200) {
-          if(res.data && res.data.children && res.data.children.length > 0) {
-            this.resourceTreeData = res.data.children
-            this.addPermissionId(this.resourceTreeData, true)
-          }
-        } else {
-          this.$message.error(res.message);
-        }
-        this.$nextTick(() => {
-          // this.$refs.tree.setCurrentKey(this.form.name);
-        })
-      })
+      this.resourceTreeData = this.$store.getters.resourceInfo["Resource"].children? this.$store.getters.resourceInfo["Resource"].children: []
+      this.addPermissionId(this.resourceTreeData, 'resource', 1)
     },
     getMenuTree() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
           this.menuTreeData = res.data
-          this.addPermissionId(this.menuTreeData)
+          this.addPermissionId(this.menuTreeData, 'menu', 1)
         } else {
           this.$message.error(res.message);
         }
@@ -152,10 +143,19 @@ export default {
         })
       })
     },
-    addPermissionId(datas, needAdd) {
+    addPermissionId(datas, type, level) {
+      if(type === 'menu') {
+        if(this.menuLevel < level) {
+          this.menuLevel = level
+        }
+      } else {
+        if(this.resourceLevel < level) {
+          this.resourceLevel = level
+        }
+      }
       for(let i = 0; i < datas.length; i++) {
         const data = datas[i]
-        if(needAdd) {
+        if(type === 'resource') {
           data.actions = [
             {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
             {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
@@ -171,7 +171,7 @@ export default {
           })
         }
         if(data.children && data.children.length > 0) {
-          this.addPermissionId(data.children, needAdd)
+          this.addPermissionId(data.children, type, level + 1)
         }
       }
     },
@@ -179,7 +179,7 @@ export default {
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
-            <span class="node-label" style={'width:' + (114 + (3 - node.level)*24) + 'px'}>{node.label}</span>
+            <span class="node-label" style={'width:' + (114 + (this.menuLevel - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
             node.isLeaf && data.actions && data.actions.length > 0 &&
@@ -201,7 +201,7 @@ export default {
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
-            <span class="node-label" style={'width:' + (114 + (3 - node.level)*24) + 'px'}>{node.label}</span>
+            <span class="node-label" style={'width:' + (114 + (this.resourceLevel - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
             data.actions && data.actions.length > 0 && 
