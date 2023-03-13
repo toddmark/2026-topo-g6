@@ -166,7 +166,7 @@
                       <hite-tree
                         v-show="treeType=='menu'"
                         key="menu"
-                        class="filter-tree"
+                        class="filter-tree menu-tree"
                         :indent="24"
                         :data="menuTreeData"
                         :props="{ children: 'children', label: 'title' }"
@@ -182,7 +182,7 @@
                       <hite-tree
                         v-show="treeType=='resource'"
                         key="resource"
-                        class="filter-tree"
+                        class="filter-tree resource-tree"
                         :indent="24"
                         :data="resourceTreeData"
                         :props="{children: 'children', label: 'label'}"
@@ -345,6 +345,12 @@
         .row-permission {
           margin-left: 15px;
         }
+      }
+      .menu-tree .el-tree-node.is-checked .el-tree-node__content:has(.el-icon-caret-right.is-leaf) {
+        background: #363B48;
+      }
+      .resource-tree .el-tree-node.is-checked .el-tree-node__content {
+        background: #363B48;
       }
     }
   }

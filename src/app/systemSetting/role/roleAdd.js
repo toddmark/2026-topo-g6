@@ -129,18 +129,27 @@ export default {
     getResourceTree() {
       this.resourceTreeData = this.$store.getters.resourceInfo["Resource"].children? this.$store.getters.resourceInfo["Resource"].children: []
       this.addPermissionId(this.resourceTreeData, 'resource', 1)
+      this.$nextTick(() => {
+        document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
+          item.style.marginLeft = item.style.paddingLeft
+          item.style.paddingLeft = '0px'
+        })
+      })
     },
     getMenuTree() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
           this.menuTreeData = res.data
           this.addPermissionId(this.menuTreeData, 'menu', 1)
+          this.$nextTick(() => {
+            document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
+              item.style.marginLeft = item.style.paddingLeft
+              item.style.paddingLeft = '0px'
+            })
+          })
         } else {
           this.$message.error(res.message);
         }
-        this.$nextTick(() => {
-          // this.$refs.tree.setCurrentKey(this.form.name);
-        })
       })
     },
     addPermissionId(datas, type, level) {
@@ -176,15 +185,16 @@ export default {
       }
     },
     renderMenuContent(h, { node, data, store }) {
+      let isCheck = node.checked
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
             <span class="node-label" style={'width:' + (114 + (this.menuLevel - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
-            node.isLeaf && data.actions && data.actions.length > 0 &&
+            node.isLeaf && isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}} onChange={v => this.checkMenu(v, data, 'menu')}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}}>
                 {
                   data.actions.map(action => (
                     <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
@@ -198,15 +208,16 @@ export default {
       );
     },
     renderResourceContent(h, { node, data, store }) {
+      let isCheck = node.checked
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
             <span class="node-label" style={'width:' + (114 + (this.resourceLevel - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
-            data.actions && data.actions.length > 0 && 
+            isCheck && data.actions && data.actions.length > 0 && 
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}} onChange={v => this.checkMenu(v, data, 'resource')}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}}>
                 {
                   data.actions.map(action => (
                     <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
