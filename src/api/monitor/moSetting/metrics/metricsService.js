@@ -1,0 +1,56 @@
+'use strict';
+import {monitorRequest} from '@/api/restful-api'
+
+const queryMetricsList = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/page',
+    method: 'post',
+    data: params
+  })
+}
+const deleteMetrics = (ids) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/'+ids,
+    method: 'delete',
+  })
+}
+
+
+const saveMetrics = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator',
+    method: 'post',
+    data: params
+  })
+}
+
+const editMetrics = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/'+params.id,
+    method: 'put',
+    data: params
+  })
+}
+
+const getMetricsByProgramId = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/program/'+id,
+    method: 'get',
+  })
+}
+
+const getMetrics = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/'+id,
+    method: 'get',
+  })
+}
+
+export default {
+  queryMetricsList,
+  deleteMetrics,
+  saveMetrics,
+  editMetrics,
+  getMetrics,
+  getMetricsByProgramId,
+}
