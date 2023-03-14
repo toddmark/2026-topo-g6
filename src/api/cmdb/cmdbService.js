@@ -1,6 +1,7 @@
 'use strict';
 import { cmdbRequest } from '@/api/restful-api'
 import store from '@/store/index.js';
+import { Message } from 'element-ui'
 
 const getResourceTree = (root) => {
   return cmdbRequest({
@@ -30,7 +31,7 @@ const cacheResourceTree = async () => {
     //this.$store.commit( "resourceTree/SET_RESOURCEINFO",JSON.stringify(obj))
     //localStorage.setItem('ResourceInfo', JSON.stringify(obj))
   } else {
-    this.$message.error(res.message);
+    Message.error(res.message);
   }
 }
 

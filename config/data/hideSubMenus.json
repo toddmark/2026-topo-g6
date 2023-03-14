@@ -226,5 +226,25 @@
       "url": "monitor/moSetting/visitKey/visitKeyDetail.vue",
       "title": "访问凭据详情"
     }
+  ],
+  "metrics": [
+    {
+      "name": "metricsAdd",
+      "path": "metricsAdd",
+      "url": "monitor/moSetting/metrics/metricsAdd.vue",
+      "title": "新增指标"
+    },
+    {
+      "name": "metricsEdit",
+      "path": "metricsEdit/:id",
+      "url": "monitor/moSetting/metrics/metricsEdit.vue",
+      "title": "编辑指标"
+    },
+    {
+      "name": "metricsDetail",
+      "path": "metricsDetail/:id",
+      "url": "monitor/moSetting/metrics/metricsDetail.vue",
+      "title": "指标详情"
+    }
   ]
 }

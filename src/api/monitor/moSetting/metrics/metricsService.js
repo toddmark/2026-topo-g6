@@ -46,6 +46,13 @@ const getMetrics = (id) => {
   })
 }
 
+const inheritMetrics = (id, resourceClass) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/inherit/' + id + '/' + resourceClass,
+    method: 'post',
+  })
+}
+
 export default {
   queryMetricsList,
   deleteMetrics,
@@ -53,4 +60,5 @@ export default {
   editMetrics,
   getMetrics,
   getMetricsByProgramId,
+  inheritMetrics,
 }

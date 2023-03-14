@@ -2,6 +2,7 @@
 import router from '../router';
 import menuService from './systemSetting/menu/menuService.js';
 import store from '@/store'
+import { Message } from 'element-ui'
 
 let homePage = '';
 export default {
@@ -10,12 +11,12 @@ export default {
     if (res != null && res.status == 200) {
       let menu = res.data;
       localStorage.setItem("menu",JSON.stringify(menu));
-      let permissionObj = {}
-      searchPermissionData(menu, permissionObj)
-      store.dispatch('permission/addPermissions', permissionObj)
+      // let permissionObj = {}
+      // searchPermissionData(menu, permissionObj)
+      // store.dispatch('permission/addPermissions', permissionObj)
       this.setRouterData(menu);
     } else {
-      this.$message.error("读取菜单失败：" + res.status + res.message);
+      Message.error("读取菜单失败：" + res.status + res.message);
     }
   },
   async setRouterData(categories) {

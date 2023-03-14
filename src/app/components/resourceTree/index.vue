@@ -60,20 +60,23 @@
         this.treeData = []
         this.treeData = this.$store.getters.resourceInfo["Resource"].children
         if (this.treeData && this.treeData.length > 0) {
-          const firstLeafId = this.getFirstLeafId(this.treeData[0])
-          this.$emit('getFirstLeafId', firstLeafId)
+          const firstLeaf = this.getFirstLeaf(this.treeData[0])
+          this.$emit('getFirstLeaf', firstLeaf)
         } 
      },
-     getFirstLeafId(data) {
+     getFirstLeaf(data) {
        if (!data.children || data.children.length === 0 ) {
-         return data.id
+         return data
        } else {
-         return this.getFirstLeafId(data.children[0])
+         return this.getFirstLeaf(data.children[0])
        }
      },
      filterNode(value, data) {
        if (!value) return true;
        return data.label.indexOf(value) !== -1;
+     },
+     setCurrentKey(key) {
+       this.$refs.tree.setCurrentKey(key);
      },
    }
  }

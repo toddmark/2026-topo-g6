@@ -1,0 +1,197 @@
+import LeftRightTemplate from '@/components/template/left-right-template';
+import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
+import ResourceTree from '@/app/components/resourceTree'
+
+export default {
+  name: 'metrics',
+  components: {
+    LeftRightTemplate,
+    ResourceTree
+  },
+  computed: {
+  },
+  activated() {
+    this.$refs.table.reloadData();
+    this.$refs.resourceTree.reload()
+  },
+  created() {
+    this.resourceList = this.$store.getters.resourceInfo
+  },
+  data(){
+    return {
+      tableData: [],
+      config: {
+        selectClass: null,
+      },
+      rightId: null,
+      multipleSelection: [],
+      resourceList: null,
+      tableConfig: {
+        selectMode: "multi",
+        columns:[
+          { name: "name", label: "指标标识", width:100},
+          { name: "label", label: "指标名称", width:120, type:"template" }, 
+          { name: "type", label: "指标分类", type:"enum", enum: "indicator_type", width:80}, 
+          { name: "resourceClass", label: "来源", type: 'template', width:80}, 
+          { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100}],
+        operation:{
+          width: 150,
+          actions: [
+            {name: "edit", label: "编辑", icon: "account-edit", permission: "metrics:edit", isPermission: false, act: this.metricsEdit},
+            {name: "edit", label: "继承", icon: "account-edit", permission: "metrics:inherit", isPermission: false, act: this.metricsInherit},
+            {name: "del", label: "删除", icon: "account-del", permission: "metrics:del", isPermission: false, act: this.delMetrics}
+          ]
+        },
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
+    }
+
+  },
+  methods: {
+
+    getFirstLeaf(data) {
+      this.config.selectClass = data.name
+      this.$nextTick(() => {
+        this.$refs.resourceTree.setCurrentKey(data.id)
+      })
+    },
+    getResourceMetrics(data) {
+      this.config.selectClass = data.name
+      this.$refs.table.reloadData();
+    },
+    getMetricsList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      config = {...this.config, ...config}
+      metricsService.queryMetricsList(config).then(res => {
+        if(res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    goDetail(id) {
+      this.$toPage({
+        name: 'metricsDetail',
+        query: {
+          selectClass: this.config.selectClass
+        },
+        params: {
+          id
+        }
+      })
+    },
+    addMetrics() {
+      this.$toPage({
+        name: 'metricsAdd',
+        query: {
+          selectClass: this.config.selectClass
+        }
+      });
+    },
+    batchDelMetrics() {
+      let selection = this.$refs.table.getSelection();
+      if(selection == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.multipleSelection = selection.map(item => item.id);
+        metricsService.deleteMetrics(this.multipleSelection.join(',')).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })        
+        })
+      })
+    },
+    metricsEdit({id}) {
+      this.$toPage({
+        name: 'metricsEdit',
+        query: {
+          selectClass: this.config.selectClass
+        },
+        params: {
+          id
+        }
+      })
+    },
+    metricsInherit({id}) {
+      metricsService.inheritMetrics(id, this.config.selectClass).then(res => {
+        if(res.status === 200) {
+          this.$message({
+            message: '继承成功',
+            type: 'success',
+            onClose: () => {
+              this.$refs.table.reloadData();
+            }
+          });
+        } else {
+          this.$message({
+            message: '继承失败:'+res.message,
+            type: 'error'
+          });
+        }
+      })
+    },
+    delMetrics({id}) {
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        metricsService.deleteMetrics(id).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })        
+        })
+      })
+    },
+
+  },
+};

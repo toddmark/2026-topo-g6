@@ -17,18 +17,7 @@ const getPermissionByType = (params) => {
   })
 }
 
-const cachePermission = (params) => {
-  return getPermissionByRoleId(params).then(res => {
-    if (res.status == 200) {
-      store.dispatch('permission/addPermissions', res.data)
-    } else {
-      this.$message.error(res.message);
-    }
-  })
-}
-
 export default {
   getPermissionByRoleId,
   getPermissionByType,
-  cachePermission,
 }

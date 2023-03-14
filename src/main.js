@@ -21,6 +21,7 @@ import "./mixins";
 import "./icons"; // icon
 // import './permission' // permission control
 import "./utils/error-log"; // error log
+import { getQueryObject } from "./utils"; // error log
 
 import * as filters from "./filters"; // global filters
 import { getToken } from '@/utils/auth'
@@ -28,9 +29,11 @@ import category from "@/api/category.js";
 import server from "@/api/server.js";
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 import cmdbService from "@/api/cmdb/cmdbService";
+import permissionService from "@/api/permission/permissionService.js";
 
 import store from "@/store/index.js";
 import userService from "@/api/userService";
+import { setUserInfo } from '@/utils/auth'
 
 //cwt新加的获取当前时间、
 //同时还npm install moment --save
@@ -91,8 +94,25 @@ Date.prototype.format = function (fmt) {
 
 init();
 
+function getOtherQuery(query) {
+  return Object.keys(query).reduce((acc, cur) => {
+    if (cur !== 'redirect') {
+      acc[cur] = query[cur]
+    }
+    return acc
+  }, {})
+}
+
 async function init() {
   await server.init(); // 系统配置，必须先执行
+  Vue.nextTick(() => {
+    new Vue({
+      el: "#app",
+      router,
+      store,
+      render: (h) => h(App),
+    });
+  });
   const token = getToken()
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
@@ -106,9 +126,14 @@ async function init() {
       await category.init();
       await dictionaryService.cacheDictionary();
       await cmdbService.cacheResourceTree();
+      const userInfo = await store.dispatch('user/getUserInfo')
+      setUserInfo(userInfo)
       setInterval(() => {
         userService.ping()
       }, 600000)
+      const queryObj= getQueryObject()
+      const hash = location.hash? location.hash.substring(1): '/'
+      router.push({ path: queryObj.redirect || hash || '/', query: queryObj? getOtherQuery(queryObj): {}})
     }
   } else {
     store.dispatch('user/resetToken').then(() => {
@@ -117,12 +142,5 @@ async function init() {
       })
     })
   }
-  Vue.nextTick(() => {
-    new Vue({
-      el: "#app",
-      router,
-      store,
-      render: (h) => h(App),
-    });
-  });
+  
 }

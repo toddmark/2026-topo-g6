@@ -16,9 +16,6 @@
         type: String,
         default: 'default'
       },
-      actionName: {
-        type: String
-      },
       permission: String
     },
     data() {
@@ -31,14 +28,9 @@
         return
       }
       const permissions = this.$store.getters.permissions
-      const permissionActions = permissions[this.actionName]
-      if(permissionActions) {
-        for(let i = 0; i < permissionActions.length; i++) {
-          const action = permissionActions[i]
-          if(action.permission == this.permission) {
-            this.visible = true
-            break
-          }
+      if(permissions) {
+        if(permissions.includes(this.permission)) {
+          this.visible = true
         }
       }
     },

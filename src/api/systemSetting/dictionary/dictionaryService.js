@@ -1,5 +1,6 @@
 import { opsRequest } from '@/api/restful-api'
 import store from '@/store/index.js';
+import { Message } from 'element-ui'
 //传到后端的参数
 //单个查询
 const getDictionaryInfo = (name) => {
@@ -53,7 +54,7 @@ const cacheDictionary = async () => {
     store.dispatch('dictionary/addictionaryInfo', dicObj)
     //localStorage.setItem('dictionary', JSON.stringify(dicObj))
   } else {
-    this.$message.error(res.message);
+    Message.error(res.message);
   }
 }
 

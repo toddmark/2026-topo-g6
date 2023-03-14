@@ -13,7 +13,7 @@
   >
     <el-option
       v-for="item in finalOptions"
-      :key="item.id"
+      :key="item.value"
       :label="item.label"
       :value="item.value"
     ></el-option>

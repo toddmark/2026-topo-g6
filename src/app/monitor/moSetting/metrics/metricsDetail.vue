@@ -1,0 +1,146 @@
+<template>
+  <div class="container metricsDetail-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button type="primary" @click="goEdit">编辑</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form
+          :model="form"
+          :rules="rules"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse v-model="activeNames">
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="指标标识" prop="name">
+                      <hite-input v-model="form.name" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="标记">
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="指标名称" prop="label">
+                      <hite-input v-model="form.label" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="来源" prop="resourceClass">
+                      <hite-input v-model="form.resourceClass" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="指标分类" prop="type">
+                      <hite-select v-model="form.type" enum="indicator_type" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="程序" prop="programDataId">
+                      <hite-input v-model="form.programData.label" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col>
+                    <hite-form-item label="描述" prop="description">
+                      <hite-input v-model="form.description" type="textarea" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="指标项" name="2">
+              <main class="content">
+                <hite-form-item label="指标项" prop="items">
+                  <div style="border: 1px solid #20242f">
+                    <hite-static-table
+                      ref="table"
+                      :readonly="true"
+                      :value="form.items"
+                      :config="form.type == 'struct'? tableConfig: tableConfigCollection"
+                    >
+                      <template v-slot:row="scope">
+                        <hite-select
+                          v-if="scope.column.name === 'dataType'"
+                          v-model="scope.row.dataType"
+                          :options="data_type_options"
+                          :readonly="true"
+                        ></hite-select>
+                        <hite-select
+                          v-if="scope.column.name === 'isCounter'"
+                          v-model="scope.row.isCounter"
+                          :options="is_counter_options"
+                          :readonly="true"
+                        ></hite-select>
+                        <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey" disabled></hite-checkbox>
+                        <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" disabled></hite-checkbox>
+                        <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" disabled></hite-checkbox>
+                      </template>
+                    </hite-static-table>
+                  </div>
+                </hite-form-item>
+              </main>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section>
+    <hite-dialog title="程序" :visible.sync="dialogProgramVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+      <div class="dialog-wrapper">
+        <div class="account-table">
+          <hite-main-table ref="table" v-model="programTableConfig" :page="programPage" @load="getProgramList">
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogProgramVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmProgram">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script src="./metricsDetail.js">
+</script>
+
+<style lang="scss" scoped>
+.metricsDetail-container {
+  .el-table {
+    background-color: #2c303b;
+    border: none;
+    border-collapse: collapse;
+  }
+  .a-wrapper {
+    line-height: 36px;
+  }
+  .pagination {
+    margin-left: 24px;
+    margin-right: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .dialog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .table_first {
+    color: #1890ff;
+  }
+}
+</style>
