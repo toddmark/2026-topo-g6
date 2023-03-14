@@ -2,23 +2,13 @@
 import {ssoRequest} from '@/api/restful-api'
 
 
-const queryAudit = (params) => {
+const queryAudit = (pgeSelectModel) => {
   return ssoRequest({
-    url: 'api/system/audit',
-    method: 'get',
-    params
-  })
-}
-const auditSearch = (search) => {
-  return ssoRequest({
-    url: 'api/system/searchAudit',
-    method: 'get',
-    params: {
-      search
-    }
+    url: 'api/v1/sso/log/list',
+    method: 'post',
+    data: pgeSelectModel
   })
 }
 export default {
-  queryAudit,
-  auditSearch
+  queryAudit
 }
