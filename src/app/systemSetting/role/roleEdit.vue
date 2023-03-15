@@ -318,14 +318,14 @@
       }
     }
     .tree-main {
-      height: 100%;
+      height: calc(100% - 15px);
+      margin-top: 15px;
       overflow: auto;
       flex: 1;
       .filter-tree {
         background: transparent;
       }
-      .el-tree-node {
-        margin-top: 4px;
+      .el-tree-node__content {
         margin-bottom: 4px;
       }
       .custom-tree-node {
