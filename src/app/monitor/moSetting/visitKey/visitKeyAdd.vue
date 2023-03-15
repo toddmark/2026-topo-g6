@@ -52,8 +52,8 @@
                       <cas-cader
                         v-model="form.resourceClass"
                         :root="root"
-                        @fields="receive"
                       ></cas-cader>
+                      <!-- @fields="receive" -->
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

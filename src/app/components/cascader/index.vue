@@ -17,9 +17,9 @@
         label: 'label',
       }"
       :show-all-levels="false"
-      @change="change"
-      :fields="casFields"
+      @change="changeHandle"
     >
+    <!-- :fields="casFields" -->
       <slot></slot>
     </el-cascader>
   </div>
@@ -60,7 +60,7 @@ export default {
       casValue: "",
       casroot: this.root,
       options: [],
-      casFields: [],
+      //casFields: [],
     };
   },
   watch: {
@@ -76,25 +76,33 @@ export default {
   },
   mounted() {},
   methods: {
-    change(val) {
+    changeHandle(val) {
+      //debugger;
       // 自动收到下拉框
       this.$refs.cascaderRef.dropDownVisible = false;
       this.$emit("input", val);
       this.$emit("change", val);
+      // debugger;
 
-      let res = this.$store.getters.resourceInfo[val];
-      this.casFields.splice(0, this.casFields.length);
-      for (let val of res.fields)
-        this.casFields.push({ label: val.label, value: val.name });
-      this.$emit("fields", this.casFields);
+      // let res = this.$store.getters.resourceInfo[val];
+      // this.casFields.splice(0, this.casFields.length);
+      // if (res.fields.length < 1){
+      //   console.log("没有field不用传值");
+      //   this.$emit("fields", []);
+      // }
+      // else {
+      //   for (let val of res.fields)
+      //     this.casFields.push({ label: val.label, value: val.name });
+      //   this.$emit("fields", this.casFields);
+      // }
+
+      // debugger;
     },
     getData() {
-      let res = null
-      if(this.root != "")
-        res = this.$store.getters.resourceInfo[this.root];
-      else
-        res = this.$store.getters.resourceInfo["Resource"];
-      this.casFields.splice(0, this.casFields.length);
+      let res = null;
+      if (this.root != "") res = this.$store.getters.resourceInfo[this.root];
+      else res = this.$store.getters.resourceInfo["Resource"];
+      //this.casFields.splice(0, this.casFields.length);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
         this.options = this.getTreeData(res.children);

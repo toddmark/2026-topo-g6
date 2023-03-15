@@ -39,11 +39,27 @@ export default {
   },
   activated() {
   },
+  watch: {
+    "form.resourceClass": {
+      handler(val) {
+        let res = this.$store.getters.resourceInfo[val];
+        this.fields.splice(0, this.fields.length);
+        if (res.fields.length < 1) {
+          this.$message.error(val + "里没有field值")
+        }
+        else {
+          for (let val of res.fields)
+            this.fields.push({ label: val.label, value: val.name });
+        }
+      }
+    }
+  },
   methods: {
-    receive(val) {
-      this.fields = []
-      this.fields = val
-    },
+    // receive(val) {
+    //   this.fields = []
+    //   this.fields = val
+    //   debugger
+    // },
     goback() {
       this.$router.go(-1)
     },

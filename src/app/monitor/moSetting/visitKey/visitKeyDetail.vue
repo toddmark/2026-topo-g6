@@ -51,7 +51,6 @@
                       <cas-cader
                         v-model="form.resourceClass"
                         :root="root"
-                        @fields="receive"
                         :disabled="true"
                       ></cas-cader>
                     </hite-form-item>

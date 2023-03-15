@@ -2,19 +2,18 @@
 import {ssoRequest} from '@/api/restful-api'
 
 
-const deleteSession = (id) => {
+const deleteSession = (idList) => {
   return ssoRequest({
-    url: 'api/system/deleteSession',
-    method: 'post',
-    data: id
+    url: 'api/v1/sso/session/',
+    method: 'delete',
+    data: idList
   })
 }
 
-const querySession = (params) => {
+const querySession = () => {
   return ssoRequest({
-    url: 'api/system/session',
-    method: 'get',
-    params
+    url: 'api/v1/sso/session/list',
+    method: 'post'
   })
 }
 export default {

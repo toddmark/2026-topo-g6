@@ -45,8 +45,7 @@
                       <hite-select
                         v-model="form.protocol"
                         enum="credential_protocol"
-                      >
-                      </hite-select>
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -54,8 +53,8 @@
                       <cas-cader
                         v-model="form.resourceClass"
                         :root="root"
-                        @fields="receive"
                       ></cas-cader>
+                      <!-- @fields="receive" -->
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

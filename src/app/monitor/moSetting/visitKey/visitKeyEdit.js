@@ -48,6 +48,21 @@ export default {
     //this.form.conditions会被重新赋值，会和filter-panel解绑
     //this.getData()
   },
+  watch: {
+    "form.resourceClass": {
+      handler(val) {
+        let res = this.$store.getters.resourceInfo[val];
+        this.fields.splice(0, this.fields.length);
+        if (res.fields.length < 1) {
+          this.$message.error(val + "里没有field值")
+        }
+        else {
+          for (let val of res.fields)
+            this.fields.push({ label: val.label, value: val.name });
+        }
+      }
+    }
+  },
   methods: {
     isFilterPanel(data) {
       if (data == null || data.filters == null)
@@ -55,10 +70,10 @@ export default {
       else
         return true
     },
-    receive(val) {
-      this.fields = []
-      this.fields = val
-    },
+    // receive(val) {
+    //   this.fields = []
+    //   this.fields = val
+    // },
     getData() {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {

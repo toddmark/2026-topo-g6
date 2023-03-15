@@ -73,13 +73,40 @@
 
             <hite-collapse-item title="程序信息" name="2">
               <main class="content">
-                <snmp v-if="form.type=='oid'" :params = form.parameters.params :script = form.script :readonly=true></snmp>
-                <shell v-if="form.type=='shell'" :params = form.parameters.params :script = form.script :readonly=true></shell>
-                <sql v-if="form.type=='sql'" :params = form.parameters.params :script = form.script :readonly=true></sql>
+                <snmp
+                  v-if="form.type == 'oid'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  :readonly="true"
+                ></snmp>
+                <shell
+                  v-if="form.type == 'shell'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  :readonly="true"
+                ></shell>
+                <sql
+                  v-if="form.type == 'sql'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  :readonly="true"
+                ></sql>
               </main>
             </hite-collapse-item>
 
             <hite-collapse-item title="指标信息" name="3">
+              <main class="content">
+                <hite-form-item label="指标">
+                  <div style="border: 1px solid #20242f">
+                    <hite-static-table
+                      ref="table"
+                      :value="table"
+                      :config="tableConfig"
+                    >
+                    </hite-static-table>
+                  </div>
+                </hite-form-item>
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
