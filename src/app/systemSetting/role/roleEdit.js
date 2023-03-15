@@ -305,7 +305,7 @@ export default {
       this.rowPermission = data
       this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
       const permissionObj = this.dataPermissionObj['cmdb:resource:'+this.rowPermission.name+':view']
-      this.vmodel = permissionObj? permissionObj.dataExpression: null
+      this.vmodel = permissionObj? JSON.parse(JSON.stringify(permissionObj.dataExpression)): null
       this.dialogRowPermissonVisible = true
     },
     closeRowPermisson(){

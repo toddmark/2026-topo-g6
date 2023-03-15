@@ -29,7 +29,8 @@ export default {
       showExpression: "",
       cIndex: -1,
       aliasMap: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
-      defaultProps: { children: 'filters' }
+      defaultProps: { children: 'filters' },
+      level: 1,
     }
   },
   created() {
@@ -62,13 +63,16 @@ export default {
     },
     deleteFilter(node, data) {
       const parent = node.parent;
-      const children = parent.data.children || parent.data;
-      const index = children.findIndex(d => d.index === data.index);
+      const children = parent.childNodes;
+      const index = children.findIndex(d => d.id === node.id);
       children.splice(index, 1);
     },
-    calExpression(filters) {
+    calExpression(filters, level) {
       let res = "";
       if(filters != null && filters.length > 0){
+        if(this.level < level) {
+          this.level = level
+        }
         let lastCondition = "and";
         for(let filter of filters){
           let section = this.aliasMap[filter.index];
@@ -79,7 +83,7 @@ export default {
               res = res + " " + lastCondition + " " + section;
             }
             lastCondition = filter.condition;
-            let childExpression = this.calExpression(filter.filters);
+            let childExpression = this.calExpression(filter.filters, level+1);
             if(childExpression != ""){
               res = res + " " + lastCondition + " (" + childExpression + ")";
             }
@@ -98,7 +102,7 @@ export default {
   },
   computed: {
     expressionShow() {
-      return this.calExpression(this.currentValue.filters);;
+      return this.calExpression(this.currentValue.filters, 1);;
     }
   }
 }
