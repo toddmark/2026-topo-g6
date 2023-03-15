@@ -256,7 +256,7 @@
         <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1275px" height="80%" append-to-body destroy-on-close :before-close="closeRowPermisson">
+    <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" append-to-body destroy-on-close :before-close="closeRowPermisson">
       <div class="dialog-wrapper">
         <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :mode="'tree'"></hite-filter-panel>
       </div>

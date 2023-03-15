@@ -31,41 +31,45 @@ export default {
       aliasMap: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
       defaultProps: { children: 'filters' },
       level: 1,
+      levelData: {}
     }
   },
   created() {
     if (this.value == null || !this.value.filters) {
       this.currentValue = { filters: [] };
     }else{
-      this.currentValue = this.walk(this.value);
+      this.currentValue = this.walk(this.value, 1);
+      this.computeLevelObj(this.currentValue.filters)
     }
   },
   mounted() {
   },
   methods: {
-    walk(data){
+    walk(data, level){
       data.index = this.cIndex;
       this.cIndex ++;
       if(data.filters != null && data.filters.length > 0){
         for(let f of data.filters){
-          this.walk(f);
+          f.level = level
+          this.walk(f, level + 1);
         }
       }
       return data;
     },
-    addFilter(data) {
+    addFilter(data, level) {
       this.cIndex++;
       let index = this.cIndex;
       if (data.filters == null) {
         data.filters = [];
       }
-      data.filters.push({ column: "", comparison: "eq", params: "", condition: "and", index: index, filters: [] });
+      data.filters.push({ column: "", comparison: "eq", params: "", condition: "and", index: index, level: level + 1, filters: [] });
     },
     deleteFilter(node, data) {
-      const parent = node.parent;
-      const children = parent.childNodes;
-      const index = children.findIndex(d => d.id === node.id);
-      children.splice(index, 1);
+      if(this.levelData[data.level].includes(data.index)) {
+        this.levelData[data.level].splice(this.levelData[data.level].findIndex(item=>item === data.index), 1)
+        this.$set(this.levelData, data.level, this.levelData[data.level])
+      }
+      this.$refs.tree.remove(node)
     },
     calExpression(filters, level) {
       let res = "";
@@ -92,12 +96,31 @@ export default {
       }
       return res;
     },
+    computeLevelObj(datas) {
+      if(datas && datas.length > 0) {
+        for(let data of datas) {
+          if(!this.levelData[data.level]) {
+            this.$set(this.levelData, data.level, [])
+          }
+          if(!this.levelData[data.level].includes(data.index)) {
+            this.levelData[data.level].push(data.index)
+            this.$set(this.levelData, data.level, this.levelData[data.level])
+          }
+          if(data.filters && data.filters.length > 0) {
+            this.computeLevelObj(data.filters)
+          }
+        }
+      }
+    }
   },
   watch: {
     currentValue: {
       handler(val) {
+        this.levelData = {}
+        this.computeLevelObj(val.filters)
         this.$emit("change", val);
-      }
+      },
+      deep: true
     }
   },
   computed: {

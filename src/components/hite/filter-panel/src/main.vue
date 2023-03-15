@@ -1,11 +1,11 @@
 <template>
   <section class="filter-panel-container">
     <header v-if="!readonly" class="filter-panel-header">
-      <el-button type="text" class="add-filter" @click="addFilter(currentValue)"><span class="add-text">+</span><span class="add-text">新增</span></el-button>
+      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">+</span><span class="add-text">新增</span></el-button>
     </header>
     <main class="filter-panel-main">
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
-        :props="defaultProps" class="filter-panel-tree" :indent="36">
+        :props="defaultProps" class="filter-panel-tree" :indent="36" ref="tree">
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
             <div class="node-label" :style="'margin-right:' + (140 + (level - node.level) * 36)   + 'px;'">
@@ -21,13 +21,13 @@
             <div style="width:200px; margin-left: 8px;">
               <el-input  v-model="data.params" :readonly="readonly"></el-input>
             </div>
-            <div style="width:100px; margin-left: 8px;">
+            <div style="width:100px; margin-left: 8px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index">
               <hite-select v-model="data.condition" :options="[{'value':'and', 'label': '且'}, {'value':'or', 'label': '或'}]"  :disabled="readonly">
               </hite-select>
             </div>
-            <template  v-if="!readonly">
+            <template v-if="!readonly">
               <div class="row-btn">
-                <i class="row-icon el-icon-plus" @click="addFilter(data)" v-if="mode=='tree' && node.level < 5"></i>
+                <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < 5"></i>
                 <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
               </div>
             </template>
