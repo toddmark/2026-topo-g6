@@ -25,17 +25,17 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "gen", label: "报表生成", icon: "gen-report", permission: "report:rule:gen", actionName: "reportRule", act: this.execReportRule},
-            {name: "start", label: "启用", icon: "start", permission: "report:rule:start", actionName: "reportRule", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
+            {name: "gen", label: "报表生成", icon: "gen-report", permission: "report:rule:exec", act: this.execReportRule},
+            {name: "start", label: "启用", icon: "start", permission: "report:rule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "2";
             }},
-            {name: "stop", label: "停用", icon: "stop", permission: "report:rule:stop", actionName: "reportRule", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
+            {name: "stop", label: "停用", icon: "stop", permission: "report:rule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "1";
             }},
-            {name: "edit", name: 'edit', label: "编辑", icon: "account-edit", permission: "report:rule:edit", actionName: "reportRule", act: this.reportRuleEdit, validate:(row, index)=>{
+            {name: "edit", name: 'edit', label: "编辑", icon: "account-edit", permission: "report:rule:edit", act: this.reportRuleEdit, validate:(row, index)=>{
               return row.enable == "2";
             }},
-            {name: "del", label: "删除", icon: "account-del", permission: "report:rule:del", actionName: "reportRule", act: this.delReportRule, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "account-del", permission: "report:rule:del", act: this.delReportRule, validate:(row, index)=>{
               return row.enable == "2";
             }}
           ]

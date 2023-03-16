@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSourceList">
           <template #headers>     
-            <hite-permission-button type="primary" permission="data:source:add" actionName="dataSource" @click="addDataSource">新增</hite-permission-button>
-            <hite-permission-button type="primary" permission="data:source:del" actionName="dataSource" @click="batchDelDataSource">删除</hite-permission-button>
+            <hite-permission-button type="primary" permission="data:source:add" @click="addDataSource">新增</hite-permission-button>
+            <hite-permission-button type="primary" permission="data:source:del" @click="batchDelDataSource">删除</hite-permission-button>
           </template>
         </hite-main-table>
       </div>
