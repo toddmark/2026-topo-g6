@@ -142,7 +142,6 @@ export default {
         if(res.status == 200) {
           this.dialogPreviewVisible = true
           this.$nextTick(() => {
-            debugger
             let retJson = JSON.parse(res.data)
             this.elements = retJson.elements
             this.elements.forEach((item, index) => {
