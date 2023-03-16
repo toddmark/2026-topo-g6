@@ -58,7 +58,6 @@ export default {
       layout: [],
       maxEx: 0,
       maxEy: 0,
-      minEy: 0,
       elements: [],
       testTableConfig: {
         selectMode: 'null',
@@ -85,8 +84,20 @@ export default {
           this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
           const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
           document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-          this.colWidth = containerWidth / this.colNum
-          this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
+          this.layout = []
+          this.elements.forEach((item, index) => {
+            let x = item.x * this.scaleRatio
+            let y = item.y * this.scaleRatio 
+            let w = item.width * this.scaleRatio 
+            let h = item.height * this.scaleRatio 
+            this.layout.push({
+              x,
+              y,
+              w,
+              h,
+              i: index
+            })
+          })
         }
       })
     },
@@ -131,25 +142,15 @@ export default {
         if(res.status == 200) {
           this.dialogPreviewVisible = true
           this.$nextTick(() => {
-            let minEx = 0
+            debugger
             let retJson = JSON.parse(res.data)
             this.elements = retJson.elements
             this.elements.forEach((item, index) => {
-              if(index === 0) {
-                this.minEy = item.y + item.height
-                minEx = item.x + item.width
-              }
               if(this.maxEy < (item.y + item.height)) {
                 this.maxEy = item.y + item.height
               }
-              if(this.minEy > (item.y + item.height)) {
-                this.minEy = item.y + item.height
-              }
               if(this.maxEx < (item.x + item.width)) {
                 this.maxEx = item.x + item.width
-              }
-              if(minEx > (item.x + item.width)) {
-                minEx = item.x + item.width
               }
               if(item.type == 'table') {
                 const propLabel = []
@@ -166,13 +167,15 @@ export default {
                 item.tableConfig = this.testTableConfig
               }
             })
-            const originalColWidth = this.maxEx / this.colNum
-            const originalRowHeight = Math.floor(this.minEy / 10)
+            const containerWidth = document.querySelector('.echarts-container').offsetWidth
+            this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
+            const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+            document.querySelector('.echarts-container').style.height = containerHeight + 'px'
             this.elements.forEach((item, index) => {
-              let x = Math.floor(item.x / originalColWidth)
-              let y = Math.floor(item.y / originalRowHeight)
-              let w = Math.floor(item.width / originalColWidth) <=0 ? 1: Math.floor(item.width / originalColWidth)
-              let h = Math.floor(item.height / originalRowHeight) <=0 ? 1: Math.floor(item.height / originalRowHeight)
+              let x = item.x * this.scaleRatio
+              let y = item.y * this.scaleRatio
+              let w = item.width * this.scaleRatio
+              let h = item.height * this.scaleRatio
               this.layout.push({
                 x,
                 y,
@@ -181,12 +184,6 @@ export default {
                 i: index
               })
             })
-            const containerWidth = document.querySelector('.echarts-container').offsetWidth
-            this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-            const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-            document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-            this.colWidth = containerWidth / this.colNum
-            this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
           })
         } else {
           this.$message.error(res.message);

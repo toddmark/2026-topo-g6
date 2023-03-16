@@ -8,33 +8,16 @@
       <section class="main-content">
         <div class="echarts-wrapper">
           <div class="echarts-container" id="echarts-container">
-            <grid-layout
-              :layout.sync="layout"
-              :col-num="colNum"
-              :row-height="rowHeight"
-              :vertical-compact="false"
-              :use-css-transforms="true"
-              :is-draggable="false"
-              :is-resizable="false"
-              :margin="[0, 0]"
-              >
-              <grid-item v-for="(item, index) in layout"
-                :x="item.x"
-                :y="item.y"
-                :w="item.w"
-                :h="item.h"
-                :i="item.i"
-                :key="item.i">
-                <span v-if="elements[index].type=='text'">{{ elements[index].dataSource? elements[index].dataSource: " " }}</span>
-                <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
-                <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
-                <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
-                <div v-if="elements[index].type=='table'" class="table-wrapper">
-                  <hite-static-table ref="accountTable" v-model="elements[index].dataSource" :config="elements[index].tableConfig">
-                  </hite-static-table>
-                </div>
-              </grid-item>
-            </grid-layout>
+            <template v-for="(item, index) in layout">
+              <span v-if="elements[index].type=='text'" :key="item.i" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">{{ elements[index].dataSource? elements[index].dataSource: " " }}</span>
+              <pie-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+              <bar-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+              <line-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+              <div v-if="elements[index].type=='table'" class="table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
+                <hite-static-table ref="accountTable" v-model="elements[index].dataSource" :config="elements[index].tableConfig">
+                </hite-static-table>
+              </div>
+            </template>
           </div>
         </div>
       </section>
@@ -72,6 +55,8 @@
     .echarts-wrapper {
       background: #fff;
       padding: 20px;
+      height: 100%;
+      overflow: auto;
     }
     .echarts-container {
       width: 100%;

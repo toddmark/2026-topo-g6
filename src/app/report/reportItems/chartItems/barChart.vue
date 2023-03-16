@@ -1,6 +1,6 @@
 <template>
   <div class="barChart-container">
-    <div :id="'main' + index" style="width: 100%;" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
+    <div :id="'main' + index" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
   </div>
 </template>
 <script>
@@ -36,7 +36,7 @@
             top: 60,
             left: 20,
             right: 20,
-            bottom: 80,
+            bottom: 20,
             containLabel: true
           },
           axisPointer: {

@@ -56,36 +56,19 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="70%" height="70%" destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="echarts-container">
-          <grid-layout
-            :layout.sync="layout"
-            :col-num="colNum"
-            :row-height="rowHeight"
-            :vertical-compact="false"
-            :use-css-transforms="true"
-            :is-draggable="false"
-            :is-resizable="false"
-            :margin="[0, 0]"
-            >
-            <grid-item v-for="(item, index) in layout"
-              :x="item.x"
-              :y="item.y"
-              :w="item.w"
-              :h="item.h"
-              :i="item.i"
-              :key="item.i">
-              <span v-if="elements[index].type=='text'">这是文字</span>
-              <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
-              <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
-              <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
-              <div v-if="elements[index].type=='table'" class="table-wrapper">
-                <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
-                </hite-static-table>
-              </div>
-            </grid-item>
-          </grid-layout>
+        <div class="echarts-container" id="echarts-container">
+          <template v-for="(item, index) in layout">
+            <span v-if="elements[index].type=='text'" :key="item.i" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">这是文字</span>
+            <pie-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+            <bar-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+            <line-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+            <div v-if="elements[index].type=='table'" class="table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
+              <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
+              </hite-static-table>
+            </div>
+          </template>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -104,6 +87,7 @@
   .reportTemplateEdit-container {
   }
   .dialog-wrapper {
+    width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -119,8 +103,5 @@
     }
   }
   
-  .table_first {
-      color: #1890FF;
-  }
   
 </style>

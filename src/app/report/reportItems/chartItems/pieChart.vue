@@ -1,6 +1,6 @@
 <template>
   <div class="pieChart-container">
-    <div :id="'main' + index" style="width: 100%;" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
+    <div :id="'main' + index" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
   </div>
 </template>
 <script>
