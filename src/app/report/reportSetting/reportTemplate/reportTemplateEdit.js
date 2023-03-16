@@ -1,6 +1,5 @@
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
 import Editor from 'vue2-ace-editor'
-import VueGridLayout from 'vue-grid-layout';
 import BarChart from './chartItems/barChart.vue'
 import LineChart from './chartItems/lineChart.vue'
 import PieChart from './chartItems/pieChart.vue'
@@ -9,8 +8,6 @@ export default {
   name: 'reportTemplateEdit',
   components: {
     Editor,
-    GridLayout: VueGridLayout.GridLayout,
-    GridItem: VueGridLayout.GridItem,
     BarChart,
     LineChart,
     PieChart,
