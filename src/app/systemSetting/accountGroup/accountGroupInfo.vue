@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
         <hite-button type="primary" @click="accountGroupEdit">编辑</hite-button>
-        <hite-permission-button type="primary" permission="sso:group:add" actionName="accountGroup" @click="accountGroupAdd">新增</hite-permission-button>
+        <hite-permission-button type="primary" permission="sso:group:add" @click="accountGroupAdd">新增</hite-permission-button>
       </div>
       <div class="main-content">
         <!-- 这里是账户组的新增的表单 -->

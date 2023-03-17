@@ -12,14 +12,12 @@
             <hite-permission-button
               type="primary"
               permission="sso:account:add"
-              actionName="account"
               @click="accountAdd"
               >新增</hite-permission-button
             >
             <hite-permission-button
               type="primary"
               permission="sso:account:del"
-              actionName="account"
               @click="accountDelAll"
               >删除</hite-permission-button
             >

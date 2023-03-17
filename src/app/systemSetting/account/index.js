@@ -34,20 +34,20 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", actionName: "account",  act: this.accountEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", act: this.accountEdit }
             , {
-            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", actionName: "account", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
               return row.status == "0";
             }
           }
             , {
-            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", actionName: "account", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
               return row.status == "1";
             }
           }
-            , { name: "unLock", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", actionName: "account", act: this.visible }
+            , { name: "unLock", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
             , {
-            name: "del", label: "删除", icon: "account-del", permission: "sso:account:del", actionName: "account", act: this.accountDel, validate: (row, index) => {
+            name: "del", label: "删除", icon: "account-del", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
               return row.flag == "1";
             }
           }],
