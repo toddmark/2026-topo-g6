@@ -123,10 +123,12 @@ async function init() {
         })
       })
     } else {
-      await category.init();
-      await dictionaryService.cacheDictionary();
-      await cmdbService.cacheResourceTree();
-      const userInfo = await store.dispatch('user/getUserInfo')
+      const p1 = category.init()
+      const p2 = dictionaryService.cacheDictionary()
+      const p3 = cmdbService.cacheResourceTree()
+      const p4 = store.dispatch('user/getUserInfo')
+      const retArr = await Promise.all([p1, p2, p3, p4])
+      const userInfo = retArr[3]
       setUserInfo(userInfo)
       setInterval(() => {
         userService.ping()
