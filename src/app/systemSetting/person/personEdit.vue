@@ -36,10 +36,14 @@
                       <hite-form-item label="头像">
                         <div class="avater">
                           <div class="avater-img">
-                            <!-- <svg-icon icon-class="user" style=" height: 90%; width: 90%;"></svg-icon> -->
-                            <img src="@/icons/img/avatar.png" alt="默认头像" style="height: 100%; width: 100%;" />
-                            <div class="img-cover">
+                            <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%;" />
+                            <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%;" />
+                            <input type="file" ref="fileInput" style="display: none;" @change="fileChange">
+                            <div class="img-cover" @click="uploadImg">
                               <span>上传头像</span>
+                            </div>
+                            <div class="img-cover2" @click="deleteImg">
+                              <span>删除头像</span>
                             </div>
                           </div>
                           <div class="avater-sex">
@@ -179,6 +183,7 @@
           height: 75px;
           border: 1px solid #495778;
           border-radius: 8px;
+          background: #222631;
           overflow: hidden;
           display: flex;
           justify-content: center;
@@ -187,18 +192,38 @@
           cursor: pointer;
           .img-cover {
             position: absolute;
-            height: 100%;
+            height: 50%;
             width: 100%;
+            top: 0;
             display: none;
             justify-content: center;
             align-items: center;
-            background: #151515;
-            opacity: 0.6;
+            background: rgba(21,21,21,0.8);
+            > span {
+              color: #FFFFFF;
+              font-weight: 400;
+            }
+          }
+          .img-cover2 {
+            position: absolute;
+            height: 50%;
+            width: 100%;
+            top: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(21,21,21,0.8);
+            > span {
+              color: #F84040;
+              font-weight: 400;
+            }
           }
           &:hover {
             .img-cover {
               display: flex;
-              font-size: 16px;
+            }
+            .img-cover2 {
+              display: flex;
             }
           }
         }

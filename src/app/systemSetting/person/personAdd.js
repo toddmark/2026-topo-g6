@@ -1,6 +1,7 @@
 
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
+import iconService from "@/api/icon/iconService.js";
 import OrgTree from '@/app/components/orgTree'
 
 export default {
@@ -11,12 +12,12 @@ export default {
 
   data() {
     const validateIdCard = (rule, value, callback) => {
-      if(value === null) {
+      if(value === null || value === '') {
         callback();
         return
       }
       const reg = /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}$)/
-      if (value === '' || (value.length !== 15 && value.length !== 18)) {
+      if ((value.length !== 15 && value.length !== 18)) {
         callback(new Error('身份证号为15位或18位'));
       } else if (!reg.test(value)) {
         callback(new Error('请输入正确的身份证号'));
@@ -44,6 +45,7 @@ export default {
           { validator: validateIdCard, trigger: 'blur' }
         ],
       },
+      code: '',
       accountItems: null,
       activeNames: ['1'],
       dialogAccountVisible: false,
@@ -73,6 +75,28 @@ export default {
   },
 
   methods: {
+    uploadImg() {
+      this.$refs.fileInput.click()
+    },
+    deleteImg() {
+      this.code = ''
+      this.form.avatar = ''
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        const formData = new FormData()
+        formData.append('file', file)
+        iconService.upload(formData).then(res => {
+          if (res.status == 200) {
+            this.code = res.data
+            this.form.avatar =  this.code
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      }
+    },
     loadPage(config) {
       config.filter.column = "userId";
       config.filter.comparison = "is_n";
@@ -97,8 +121,12 @@ export default {
       this.dialogDepartmentVisible = true
     },
     save() {
-      this.$refs.form.validate((valid) => {
+      this.$refs.form.validate(async (valid) => {
         if (valid) {
+          if(this.code) {
+            await iconService.confirmUpload(this.code)
+            this.form.avatar = this.code
+          }
           personService.savePerson(this.form).then(res => {
             if(res.status === 200) {
               this.$message({
