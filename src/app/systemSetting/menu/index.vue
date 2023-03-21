@@ -168,7 +168,7 @@
                         <hite-form-item label="界面类型">
                           <hite-select
                             v-model="form.type"
-                            :enum="'system_menu_type'"
+                            :enum="'sso_menu_type'"
                             placeholder="请选择"
                             :disabled="isReadonly"
                           ></hite-select>

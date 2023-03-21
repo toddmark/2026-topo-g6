@@ -125,7 +125,7 @@
                           ></i>
                           <hite-enum
                             :value="scope.row.status"
-                            :enum="'account_status'"
+                            :enum="'sso_account_status'"
                           ></hite-enum>
                         </div>
                       </template>
@@ -246,7 +246,7 @@
             ></i>
             <hite-enum
               :value="scope.row.status"
-              :enum="'account_status'"
+              :enum="'sso_account_status'"
             ></hite-enum>
           </div>
         </template>

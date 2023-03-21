@@ -34,7 +34,7 @@ export default {
         columns: [{ name: "resourceClass", label: "资源类型"},
         { name: "name", label: "指标标识", type: "router", router: { name: "metricsDetail", params: "id" }  },
         { name: "label", label: "指标名称" },
-        { name: "type", label: "指标分类",type: "enum", enum: "indicator_type" },
+        { name: "type", label: "指标分类",type: "enum", enum: "monitor_indi_type" },
         { name: "description", label: "描述", sortable: false }],
         stripe: false
       },

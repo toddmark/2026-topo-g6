@@ -50,7 +50,7 @@
                     <hite-form-item label="类型" prop="type">
                       <hite-select
                         v-model="form.type"
-                        enum="program_type"
+                        enum="monitor_prog_type"
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>

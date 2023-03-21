@@ -41,7 +41,7 @@
                     <hite-form-item label="协议类型" prop="protocol">
                       <hite-select
                         v-model="form.protocol"
-                        enum="credential_protocol"
+                        enum="monitor_cre_protocol"
                         :disabled="true"
                       ></hite-select>
                     </hite-form-item>

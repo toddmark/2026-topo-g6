@@ -21,7 +21,7 @@ export default {
         id: null,
         mobile: "",
         name: "",
-        status: "0",
+        status: "1",
         updatedBy: "",
         updatedTime: "",
         userId: null,

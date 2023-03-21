@@ -69,7 +69,7 @@
                     </el-col>
                   </el-row>
                   <hite-form-item label="组织分类"  prop="orgType">
-                    <hite-select v-model="form.category" enum="system_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
+                    <hite-select v-model="form.category" enum="sso_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
                   </hite-form-item>
                   <hite-form-item label="描述">
                     <hite-input

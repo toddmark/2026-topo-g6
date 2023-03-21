@@ -41,6 +41,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    first: {
+      type: Boolean,
+      default: false,
+    },
     disabled: {
       type: Boolean,
       default: false,
@@ -120,6 +124,9 @@ export default {
           } else {
             this.finalOptions.push({ label: val, value: val });
           }
+        }
+        if(this.first==true){
+          this.selValue = temp[0].label
         }
       } else if (this.enum == "failed" && this.options.length == 0) {
         console.log("建议不要这样使用hiteselect组件:");

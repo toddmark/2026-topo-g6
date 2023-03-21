@@ -50,7 +50,7 @@
                     <hite-form-item label="状态" prop="status">
                       <hite-select
                         v-model="form.status"
-                        :enum="'account_status'"
+                        :enum="'sso_account_status'"
                         :disabled="true"
                         placeholder=""
                       ></hite-select>
