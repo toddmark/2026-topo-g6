@@ -33,7 +33,6 @@ import permissionService from "@/api/permission/permissionService.js";
 
 import store from "@/store/index.js";
 import userService from "@/api/userService";
-import { setUserInfo } from '@/utils/auth'
 
 //cwt新加的获取当前时间、
 //同时还npm install moment --save
@@ -127,9 +126,7 @@ async function init() {
       const p2 = dictionaryService.cacheDictionary()
       const p3 = cmdbService.cacheResourceTree()
       const p4 = store.dispatch('user/getUserInfo')
-      const retArr = await Promise.all([p1, p2, p3, p4])
-      const userInfo = retArr[3]
-      setUserInfo(userInfo)
+      await Promise.all([p1, p2, p3, p4])
       setInterval(() => {
         userService.ping()
       }, 600000)

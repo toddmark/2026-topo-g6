@@ -1,5 +1,5 @@
 import userService from '@/api/userService'
-import { getToken, setToken, removeToken, removeUserInfo } from '@/utils/auth'
+import { getToken, setToken, removeToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 
 const state = {
@@ -7,7 +7,8 @@ const state = {
   name: '',
   avatar: '',
   permissions: '',
-  roles: []
+  roles: [],
+  userInfo: ''
 }
 
 const mutations = {
@@ -25,7 +26,10 @@ const mutations = {
   },
   SET_ROLES: (state, roles) => {
     state.roles = roles
-  }
+  },
+  SET_USERINFO: (state, userInfo) => {
+    state.userInfo = userInfo
+  },
 }
 
 const actions = {
@@ -68,6 +72,7 @@ const actions = {
 
         commit('SET_ROLES', roles)
         commit('SET_NAME', name)
+        commit('SET_USERINFO', data)
         // commit('SET_AVATAR', avatar)
         // commit('SET_PERMISSIONS', permissions)
         dispatch('permission/addPermissions', permissions, { root: true })
@@ -84,9 +89,9 @@ const actions = {
     return new Promise((resolve, reject) => {
       userService.logout().then(() => {
         commit('SET_TOKEN', '')
+        commit('SET_USERINFO', '')
         removeToken()
         resetRouter()
-        removeUserInfo()
         // reset visited views and cached views
         // to fixed https://github.com/PanJiaChen/vue-element-admin/issues/2485
         dispatch('tagsView/delAllViews', null, { root: true })

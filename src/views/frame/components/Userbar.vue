@@ -17,7 +17,7 @@
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="login-logout">
-          <el-dropdown-item>{{userInfo.name}}</el-dropdown-item>
+          <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
           <el-dropdown-item>个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
@@ -189,7 +189,6 @@
 import { mapGetters } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
-import { getUserInfo } from '@/utils/auth'
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 
@@ -247,7 +246,9 @@ export default {
     ])
   },
   created() {
-    this.userInfo = JSON.parse(getUserInfo())
+  },
+  mounted() {
+    this.userInfo = this.$store.getters.userInfo
   },
   methods: {
     openUserInfoDialog() {
