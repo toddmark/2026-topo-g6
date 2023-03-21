@@ -97,16 +97,9 @@ export default {
             this.$message.error(res.message);
           }
         })
-        // const permissions = JSON.parse(localStorage.getItem("permissions"))
         const permissions = this.$store.getters.permissions
-        const permissionItem = permissions['org']
-        if(permissionItem) {
-          for(let i = 0; i < permissionItem.length; i++) {
-            const action = permissionItem[i]
-            if(action.permission == 'org:save') {
-              this.visible = true
-            }
-          }
+        if(permissions.includes('sso:department:save')) {
+          this.visible = true
         }
       },
       getPersonList(config) {
@@ -236,6 +229,10 @@ export default {
         }
       },
       saveOrgTree() {
+        if(this.treeData.length === 0 && this.form) {
+          this.toAdd = true
+          this.treeData.push(this.form)
+        }
         const newTreeData = JSON.parse(JSON.stringify(this.treeData))
         this.delFlagIds(newTreeData)
         orgService.saveOrgTree(newTreeData).then(res => {

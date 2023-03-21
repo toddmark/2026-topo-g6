@@ -74,7 +74,7 @@ export default {
         // //权限信息的表格
         // rolesPrivilsList: []
       },
-      visible: false,
+      visible: true,
       dialogAddVisible: false,
       isNameRepeated: false,
       tempData: {},
@@ -205,16 +205,10 @@ export default {
       this.toAdd = false
       this.isSelectNodeLeaf = false
 
-      const permissions = this.$store.getters.permissions
-        const permissionItem = permissions['menu']
-        if(permissionItem) {
-          for(let i = 0; i < permissionItem.length; i++) {
-            const action = permissionItem[i]
-            if(action.permission == 'menu:save') {
-              this.visible = true
-            }
-          }
-        }
+      // const permissions = this.$store.getters.permissions
+      // if(permissions.includes('sso:menu:save')) {
+      //   this.visible = true
+      // }
     },
 
     //ok，获取单个菜单，点击按钮时的方法

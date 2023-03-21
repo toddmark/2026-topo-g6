@@ -27,7 +27,7 @@ export default {
           { required: true, message: '请输入字典标识', trigger: 'blur' }
         ],
         items: [
-          { required: true, message: '请新增选项', trigger: 'blur'  }
+          { required: true, message: '请输入指标项', trigger: 'blur'  }
         ]
       },
       activeNames: ['1', '2'],
@@ -40,8 +40,8 @@ export default {
           { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
           { name: "isCounter", label: "计算类型", width: 100, type: 'template', sortable: false },
           { name: "unit", label: "单位", width: 100, type: 'input', sortable: false },
-          { name: "isConfig", label: "配置项", width: 100, type: 'template', sortable: false },
-          { name: "isPerformance", label: "性能项", width: 100, type: 'template', sortable: false },
+          { name: "isConfig", label: "配置项", width: 70, type: 'template', sortable: false },
+          { name: "isPerformance", label: "性能项", width: 70, type: 'template', sortable: false },
           { name: "description", label: "描述", width: 100, type: 'input', sortable: false }
         ],
         operation: {
@@ -80,12 +80,12 @@ export default {
         columns: [
           { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
           { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
-          { name: "isKey", label: "唯一", width: 100, type: 'template', sortable: false },
+          { name: "isKey", label: "唯一", width: 70, type: 'template', sortable: false },
           { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
           { name: "isCounter", label: "计算类型", width: 100, type: 'template', sortable: false },
           { name: "unit", label: "单位", width: 100, type: 'input', sortable: false },
-          { name: "isConfig", label: "配置项", width: 100, type: 'template', sortable: false },
-          { name: "isPerformance", label: "性能项", width: 100, type: 'template', sortable: false },
+          { name: "isConfig", label: "配置项", width: 70, type: 'template', sortable: false },
+          { name: "isPerformance", label: "性能项", width: 70, type: 'template', sortable: false },
           { name: "description", label: "描述", width: 100, type: 'input', sortable: false }
         ],
         operation: {

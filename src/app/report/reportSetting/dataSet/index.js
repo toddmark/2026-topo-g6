@@ -20,8 +20,8 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "edit", label: "编辑", icon: "account-edit", permission: "data:set:edit",  act: this.dataSetEdit},
-            {name: "del", label: "删除", icon: "account-del", permission: "data:set:del",  act: this.delDataSet, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "account-edit", permission: "report:dataSet:edit",  act: this.dataSetEdit},
+            {name: "del", label: "删除", icon: "account-del", permission: "report:dataSet:del",  act: this.delDataSet, validate:(row, index)=>{
               return row.flag == "1";
             }}
           ]
