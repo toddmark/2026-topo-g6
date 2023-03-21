@@ -13,7 +13,7 @@ export default {
         { name: "ip", label: "登录IP" },
         { name: "loginDuration", label: "登录时长", type: "template", search: false }],
         operation: {
-          actions: [{ name: "delete", label: "删除", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
+          actions: [{ name: "delete", label: "退出", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
           width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
@@ -212,7 +212,7 @@ export default {
     },
 
     sessionExit(row) {
-      this.$confirm('确认删除吗?', '提示', {
+      this.$confirm('确认退出吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -220,7 +220,7 @@ export default {
         sessionService.deleteSession([row.id]).then(res => {
           if (res.status === 200) {
             this.$message({
-              message: '删除成功',
+              message: '退出成功',
               type: 'success',
               onClose: () => {
                 location.reload()
@@ -228,7 +228,7 @@ export default {
             });
           } else {
             this.$message({
-              message: '删除失败:' + res.message,
+              message: '退出失败:' + res.message,
               type: 'error'
             });
           }

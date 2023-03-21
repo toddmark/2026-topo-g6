@@ -37,12 +37,12 @@ export default {
           actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", act: this.accountEdit }
             , {
             name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-              return row.status == "0";
+              return row.status == "1";
             }
           }
             , {
             name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-              return row.status == "1";
+              return row.status == "2";
             }
           }
             , { name: "unLock", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
@@ -84,26 +84,32 @@ export default {
     },
 
     lockUnlockStatus(row) {
-      //暂时只有两个状态
-      let temp = ''
-      if (row.status == "1") 
-        temp = "0"
-      else temp = "1"
-      accountService.accountStatus(row.id, temp).then(res => {
-        if (res.status === 200) {
-          this.$message({
-            message: row.status == 0 ? '锁定成功' : '解锁成功',
-            type: 'success',
-            onClose: () => {
-              this.$refs.table.reloadData();
-            }
-          });
-        } else {
-          this.$message({
-            message: (row.status == 0 ? '锁定失败：' : '解锁失败：') + res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm(`确认${row.status == 1 ? "锁定" : "解锁"}账户吗?`, '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        //暂时只有两个状态
+        let temp = ''
+        if (row.status == "1") 
+          temp = "2"
+        else temp = "1"
+        accountService.accountStatus(row.id, temp).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: row.status == 1 ? '锁定成功' : '解锁成功',
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: (row.status == 1 ? '锁定失败：' : '解锁失败：') + res.message,
+              type: 'error'
+            });
+          }
+        })
       })
     },
 
@@ -193,7 +199,7 @@ export default {
     },
     //改变状态颜色
     changeStatusColor(status) {
-      if (status == "0") return "green-column";
+      if (status == "1") return "green-column";
       else return "red-column";
     },
 

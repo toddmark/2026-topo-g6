@@ -138,16 +138,18 @@ export default {
     },
 
     loadPagePerson(config) {
-      config.filter.column = "accountId";
-      config.filter.comparison = "is_n";
-      config.filter.condition = "or";
-      config.filter.filters = [{
+      let filters = [];
+      let staticFilter = {filters: [{column: "accountId", comparison: "is_n",condition: "and"}, {
         column: "accountId",
         comparison: "eq",
         condition: "or",
-        filters: [],
         params: this.$route.params.id
-      }]
+      }], condition: "and"};
+      filters.push(staticFilter);
+      if(config.filters != null && config.filters.length > 0){
+        let filter = {filters: config.filters, condition: "and"};
+        filters.push(filter);
+      }
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {
           this.pagePerson = res.data.rows

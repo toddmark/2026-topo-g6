@@ -187,11 +187,13 @@
                             v-model="form.dashBoardName"
                             readonly="readonly"
                           >
-                            <hite-button
+                            <svg-icon
+                              icon-class="select"
                               slot="append"
-                              icon="el-icon-search"
+                              style="width: 16px; height: 16px"
+                              class-name="icon-search"
                               @click="openDashBoard"
-                            ></hite-button>
+                            />
                           </hite-input>
                         </hite-form-item>
                         <hite-form-item
@@ -204,11 +206,13 @@
                             placeholder="请输入"
                             :readonly="isReadonly"
                           >
-                            <hite-button
+                            <svg-icon
+                              icon-class="eye-open"
                               slot="append"
-                              icon="el-icon-view"
+                              style="width: 16px; height: 16px"
+                              class-name="eye-open"
                               @click="toReviewPATH"
-                            ></hite-button>
+                            />
                           </hite-input>
                         </hite-form-item>
                       </hite-row>

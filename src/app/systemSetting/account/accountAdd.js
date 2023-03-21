@@ -9,7 +9,6 @@ export default {
   // },
   data() {
     return {
-      xx: {filters: [{condition:"and",filters: []},{condition:"or",filters: []},{condition:"and",filters: []}]},
       // root:"test0228",
       // test:"shejiyuanze",      
       form: {
@@ -141,9 +140,14 @@ export default {
     },
 
     loadPagePerson(config) {
-      config.filter.column = "accountId";
-      config.filter.comparison = "is_n";
-      config.filter.condition = "and";
+      let filters = [];
+      let staticFilter = {filters: [{column: "accountId", comparison: "is_n",condition: "and"}]};
+      filters.push(staticFilter);
+      if(config.filters != null && config.filters.length > 0){
+        let filter = {filters: config.filters, condition: "and"};
+        filters.push(filter);
+      }
+      config.filters = filters;
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {
           this.pagePerson = res.data.rows

@@ -488,9 +488,9 @@ export default {
     },
     //wait,选择仪表盘的部分
     openDashBoard() {
-      this.dialogDashBoardVisible = true
-      this.selectDashBoard = null
-      this.$refs.dashBoardTable.setCurrentRow()
+      // this.dialogDashBoardVisible = true
+      // this.selectDashBoard = null
+      // this.$refs.dashBoardTable.setCurrentRow()
     },
     //wait,选择角色的部分
     openRole(row) {

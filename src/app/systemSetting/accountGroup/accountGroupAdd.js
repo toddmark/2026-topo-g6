@@ -59,7 +59,7 @@ export default {
       multipleSelectionAccountAll: [],
       tableConfigAccountAll: {
         selectMode: "multi",
-        columns: [{ name: "name", label: "账户", search: false, width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
+        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
         { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "mobile", label: "手机号", width: 20 },
         { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
