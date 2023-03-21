@@ -24,7 +24,6 @@ export default {
         flag: "",
         id: 0,
         name: "",
-        source: "",
         updatedBy: "",
         updatedTime: "",
         version: ""

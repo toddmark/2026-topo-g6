@@ -18,7 +18,6 @@ export default {
         file: "",
         flag: "1",
         name: "",
-        source: "",
         updatedBy: "",
         updatedTime: "",
         version: ""
