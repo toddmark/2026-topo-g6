@@ -31,7 +31,7 @@ export default {
         columns:[
           { name: "name", label: "指标标识", width:100},
           { name: "label", label: "指标名称", width:120, type:"template" }, 
-          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indi_type", width:80}, 
+          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80}, 
           { name: "resourceClass", label: "来源", type: 'template', width:80}, 
           { name: "description", label: "描述", width:150, sortable:false }, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
