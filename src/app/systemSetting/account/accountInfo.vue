@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
-        <hite-button type="primary" @click="accountEdit">编辑</hite-button>
+        <hite-permission-button type="primary" permission="sso:account:edit" @click="accountEdit">编辑</hite-permission-button>
         <hite-permission-button type="primary" permission="sso:account:add" @click="accountAdd">新增</hite-permission-button>
       </div>
       <div class="main-content">
