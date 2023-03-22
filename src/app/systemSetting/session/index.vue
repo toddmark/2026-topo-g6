@@ -4,20 +4,20 @@
       <div class="main-content">
         <div class="table-wrapper">
           <div class="btn-group">
-            <el-radio-group v-model="search.mode">
-              <el-radio-button :label="'keywords'" :border="false"
-                >模糊搜索</el-radio-button
+            <hite-radio-group v-model="search.mode">
+              <hite-radio-button :label="'keywords'" :border="false"
+                >模糊搜索</hite-radio-button
               >
-              <el-radio-button :label="'advanced'" :border="false"
-                >高级搜索</el-radio-button
+              <hite-radio-button :label="'advanced'" :border="false"
+                >高级搜索</hite-radio-button
               >
-            </el-radio-group>
+            </hite-radio-group>
             <div
               style="display: inline-block; margin-left: 8px"
               v-on:keyup.enter="onKeywordSearch"
               v-if="search.mode == 'keywords'"
             >
-              <el-input
+              <hite-input
                 placeholder="关键字查询"
                 v-model="search.keywords"
                 class="input-with-select"
@@ -28,37 +28,35 @@
                   slot="suffix"
                   class-name="icon-search"
                 />
-              </el-input>
+              </hite-input>
             </div>
             <div class="split-line"></div>
             <div class="header-wrapper clearfix">
               <!-- 修改 -->
-              <hite-button type="primary" @click="sessionExitAll"
-                >强制退出</hite-button
-              >
+              <hite-permission-button type="primary" permission="sso:session:del" @click="sessionExitAll">强制退出</hite-permission-button>
             </div>
           </div>
           <div class="filter-group" v-if="search.mode == 'advanced'">
-            <el-row
+            <hite-row
               v-for="(filter, index) in search.filters"
               :key="index"
               :gutter="20"
             >
-              <el-col :span="6">
+              <hite-col :span="6">
                 <hite-select v-model="filter.column" :options="search.columns">
                 </hite-select>
-              </el-col>
-              <el-col :span="4">
+              </hite-col>
+              <hite-col :span="4">
                 <hite-select
                   v-model="filter.comparison"
                   :enum="'system_comparison'"
                 >
                 </hite-select>
-              </el-col>
-              <el-col :span="10">
-                <el-input v-model="filter.params"></el-input>
-              </el-col>
-              <el-col :span="4">
+              </hite-col>
+              <hite-col :span="10">
+                <hite-input v-model="filter.params"></hite-input>
+              </hite-col>
+              <hite-col :span="4">
                 <i
                   v-if="index === search.filters.length - 1"
                   class="add-row el-icon-plus"
@@ -69,12 +67,12 @@
                   class="add-row el-icon-minus"
                   @click="delFilter(index)"
                 ></i>
-              </el-col>
-            </el-row>
+              </hite-col>
+            </hite-row>
           </div>
           <div class="search-group" v-if="search.mode == 'advanced'">
-            <el-button type="primary" @click="onFilterSearch"
-              >确认搜索</el-button
+            <hite-button type="primary" @click="onFilterSearch"
+              >确认搜索</hite-button
             >
           </div>
           <div class="table-content">
@@ -123,7 +121,7 @@
   <script src="./index.js">
 </script>
   
-  <style lang="scss">
+  <style lang="scss" scoped>
 .session-container {
   .table-wrapper {
     height: 100%;
