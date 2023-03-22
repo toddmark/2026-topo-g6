@@ -196,11 +196,11 @@ export default {
             this.tableDataBackToRole.permissionIdList.includes(data.viewId) && this.$refs.resourcetree.setChecked(data.id, true, false);
           }
         }
-        if(data.actions && data.actions.length > 0) {
-          this.$nextTick(() => {
-            this.checkMenu(this.tableDataBackToRole.permissionIdList, data, type)
-          })
-        }
+        // if(data.actions && data.actions.length > 0) {
+        //   this.$nextTick(() => {
+        //     this.checkMenu(this.tableDataBackToRole.permissionIdList, data, type)
+        //   })
+        // }
         if(data.children && data.children.length > 0) {
           this.initCheckMenu(data.children, type)
         }
