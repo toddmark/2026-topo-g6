@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-button type="primary" @click="reportTemplateAdd">新增</hite-button>
+        <hite-permission-button type="primary" permission="report:template:add" @click="reportTemplateAdd">新增</hite-permission-button>
         <hite-button type="primary" @click="previewReportTemplate">预览</hite-button>
       </div>
       <section class="main-content">

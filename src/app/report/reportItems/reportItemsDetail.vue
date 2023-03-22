@@ -3,7 +3,7 @@
     <section class="main-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="downloadDialog">下载</hite-button>
+        <hite-permission-button type="primary" permission="report:record:download"  @click="downloadDialog">下载</hite-permission-button>
       </div>
       <section class="main-content">
         <div class="echarts-wrapper">

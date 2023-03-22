@@ -4,8 +4,8 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-button type="primary" @click="dataSetAdd">新增</hite-button>
-        <hite-button type="primary" @click="testDataSet">测试</hite-button>
+        <hite-permission-button type="primary" permission="report:dataSet:add" @click="dataSetAdd">新增</hite-permission-button>
+        <hite-permission-button type="primary" permission="report:dataSet:test" @click="testDataSet">测试</hite-permission-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
