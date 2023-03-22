@@ -3,11 +3,13 @@ import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
 import iconService from "@/api/icon/iconService.js";
 import OrgTree from '@/app/components/orgTree'
+import imgSeleUpload from '@/app/components/imgSeleUpload'
 
 export default {
   name: 'personEdit',
   components: {
-    OrgTree
+    OrgTree,
+    imgSeleUpload,
   },
   data() {
     const validateIdCard = (rule, value, callback) => {
@@ -67,27 +69,16 @@ export default {
   activated(){
   },
   methods: {
+    upfinish(code) {
+      this.code = code
+      this.form.avatar =  this.code
+    },
     uploadImg() {
       this.$refs.fileInput.click()
     },
     deleteImg() {
       this.code = ''
       this.form.avatar = ''
-    },
-    fileChange(e) {
-      const file = e.target.files[0]
-      if(file) {
-        const formData = new FormData()
-        formData.append('file', file)
-        iconService.upload(formData).then(res => {
-          if (res.status == 200) {
-            this.code = res.data
-            this.form.avatar =  this.code
-          } else {
-            this.$message.error(res.message);
-          }
-        })
-      }
     },
     loadPage(config) {
       let filters = [];

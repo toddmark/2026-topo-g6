@@ -35,17 +35,18 @@
                     <el-row>
                       <hite-form-item label="头像">
                         <div class="avater">
-                          <div class="avater-img">
-                            <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%;" />
-                            <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%;" />
-                            <input type="file" ref="fileInput" style="display: none;" @change="fileChange">
-                            <div class="img-cover" @click="uploadImg">
-                              <span>上传头像</span>
+                          <img-sele-upload @finish="upfinish">
+                            <div class="avater-img">
+                              <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%;" />
+                              <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%;" />
+                              <div class="img-cover">
+                                <span>上传头像</span>
+                              </div>
+                              <div class="img-cover2" @click.stop="deleteImg">
+                                <span>删除头像</span>
+                              </div>
                             </div>
-                            <div class="img-cover2" @click="deleteImg">
-                              <span>删除头像</span>
-                            </div>
-                          </div>
+                          </img-sele-upload>                     
                           <div class="avater-sex">
                             <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': ''}" @click="form.gender = '1'">
                               <svg-icon icon-class="male"></svg-icon>

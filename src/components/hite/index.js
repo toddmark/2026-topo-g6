@@ -39,6 +39,7 @@ import OrgInput from './org-input/index.js';
 import MulClearInput from './mul-clear-input/index.js';
 import PermissionButton from './permission-button/index.js';
 import filterPanel from './filter-panel/index.js';
+import Popover from './popover/index.js';
 
 const components = [
   Container,
@@ -81,6 +82,7 @@ const components = [
   MulClearInput,
   PermissionButton,
   filterPanel,
+  Popover,
 ]
 
 const install = function(Vue) {
@@ -135,4 +137,5 @@ export default {
   MulClearInput,
   PermissionButton,
   filterPanel,
+  Popover,
 }
