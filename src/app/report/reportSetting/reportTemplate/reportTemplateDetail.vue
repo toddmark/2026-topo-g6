@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-permission-button type="primary" permission="report:template:edit" @click="goEdit">编辑</hite-permission-button>
-        <hite-button type="primary" @click="previewReportTemplate">预览</hite-button>
+        <hite-permission-button type="primary" permission="report:template:view" @click="previewReportTemplate">预览</hite-permission-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">

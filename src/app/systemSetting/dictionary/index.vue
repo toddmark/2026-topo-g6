@@ -11,15 +11,13 @@
           <template #headers>
             <hite-permission-button
               type="primary"
-              permission="dictionary:add"
-              actionName="dictionary"
+              permission="sso:dictionary:add"
               @click="goAdd"
               >新增</hite-permission-button
             >
             <hite-permission-button
               type="primary"
-              permission="dictionary:del"
-              actionName="dictionary"
+              permission="sso:dictionary:del"
               @click="batchDelDictionary"
               >删除</hite-permission-button
             >

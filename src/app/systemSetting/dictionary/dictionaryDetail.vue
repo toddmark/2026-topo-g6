@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="goEdit">编辑</hite-button>
-        <hite-permission-button type="primary" permission="dictionary:add" actionName="dictionary" @click="dictionaryAdd">新增</hite-permission-button>
+        <hite-permission-button type="primary" permission="sso:dictionary:edit" @click="goEdit">编辑</hite-permission-button>
+        <hite-permission-button type="primary" permission="sso:dictionary:add" @click="dictionaryAdd">新增</hite-permission-button>
       </div>
       <section class="main-content">
         <hite-form
