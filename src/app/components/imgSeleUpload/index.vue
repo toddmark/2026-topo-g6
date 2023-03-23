@@ -40,6 +40,10 @@
     imgSize: {
       type: Number,
       default: 56
+    },
+    category: {
+      type: String,
+      default: ''
     }
    },
    watch: {
@@ -69,7 +73,7 @@
       if(file) {
         const formData = new FormData()
         formData.append('file', file)
-        iconService.upload(formData).then(res => {
+        iconService.upload(formData, this.category).then(res => {
           if (res.status == 200) {
             this.cusCode = res.data
             this.$emit('finish', this.cusCode)

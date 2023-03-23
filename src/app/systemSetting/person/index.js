@@ -38,7 +38,9 @@ export default {
           operation:{
             actions: [
               {name: "edit", label: "编辑", icon: "account-edit", permission: "sso:user:edit", act: this.personEdit},
-              {name: "del", label: "删除", icon: "account-del", permission: "sso:user:del", act: this.delPerson}
+              {name: "del", label: "删除", icon: "account-del", permission: "sso:user:del", act: this.delPerson, validate: (row, index) => {
+                return row.flag == "1" && row.accountId !== this.$store.getters.userInfo.id;
+              }}
             ]
           },
           sort: { column: 'updatedTime',order: 'desc'},

@@ -34,21 +34,21 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", act: this.accountEdit }
-            , {
-            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-              return row.status == "1";
-            }
-          }
-            , {
-            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-              return row.status == "2";
-            }
-          }
-            , { name: "unLock", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
+          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", act: this.accountEdit }, 
+            {
+              name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+                return row.status == "1" && row.id !== this.$store.getters.userInfo.id;;
+              }
+            },
+            {
+              name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+                return row.status == "2" && row.id !== this.$store.getters.userInfo.id;;
+              }
+            },
+            { name: "unLock", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
             , {
             name: "del", label: "删除", icon: "account-del", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
-              return row.flag == "1";
+              return row.flag == "1" && row.id !== this.$store.getters.userInfo.id;
             }
           }],
           width: 150
@@ -69,8 +69,18 @@ export default {
   },
   methods: {
     visible(row, index) {
-      this.dialogVisible = true
-      this.dialogId = row.id
+      this.$confirm('确认重置密码吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        console.log('重置密码！')
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
     },
     loadPage(config) {
       accountService.queryAccount(config).then(res => {

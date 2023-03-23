@@ -2,11 +2,14 @@
 import {opsRequest} from '@/api/restful-api'
 import server from '@/api/server.js'
 
-const upload = (data) => {
+const upload = (data, category) => {
   return opsRequest({
     url: '/api/v1/icon/upload',
     method: 'post',
-    data: data
+    data: data,
+    params: {
+      category
+    }
   })
 }
 
