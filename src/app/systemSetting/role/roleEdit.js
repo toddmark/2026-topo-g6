@@ -218,6 +218,7 @@ export default {
       }
       for(let i = 0; i < datas.length; i++) {
         const data = datas[i]
+        data.disabled = false
         if(type === 'resource') {
           data.actions = [
             {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
