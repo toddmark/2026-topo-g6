@@ -39,9 +39,9 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "edit", label: "编辑", icon: "account-edit", permission: "metrics:edit", isPermission: false, act: this.metricsEdit},
-            {name: "edit", label: "继承", icon: "account-edit", permission: "metrics:inherit", isPermission: false, act: this.metricsInherit},
-            {name: "del", label: "删除", icon: "account-del", permission: "metrics:del", isPermission: false, act: this.delMetrics}
+            {name: "edit", label: "编辑", icon: "account-edit", permission: "monitor:indicator:edit", act: this.metricsEdit},
+            {name: "edit", label: "继承", icon: "account-edit", permission: "monitor:indicator:edit", act: this.metricsInherit},
+            {name: "del", label: "删除", icon: "account-del", permission: "monitor:indicator:del", act: this.delMetrics}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},

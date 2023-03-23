@@ -9,17 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <!-- permission要修改！！！！ -->
-            <hite-button
-              type="primary"
-              @click="goAdd"
-              >新增</hite-button
-            >
-            <hite-button
-              type="primary"
-              @click="batchDelVisitKey"
-              >删除</hite-button
-            >
+            <hite-permission-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
+            <hite-permission-button type="primary" permission="monitor:credential:del" @click="batchDelProgram">删除</hite-permission-button>
           </template>
         </hite-main-table>
       </div>

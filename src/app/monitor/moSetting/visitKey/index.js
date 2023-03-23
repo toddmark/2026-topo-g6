@@ -25,9 +25,9 @@ export default {
           width: 150,
           actions: [
             // <!-- permission要修改！！！！ -->
-            { label: "编辑", icon: "account-edit", isPermission: "false", act: this.goEdit },
+            { label: "编辑", icon: "account-edit", permission: "monitor:credential:edit", act: this.goEdit },
             {
-              label: "删除", icon: "account-del", isPermission: "false", act: this.delVisitKey, validate: (row, index) => {
+              label: "删除", icon: "account-del", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
                 return row.flag == "1";
               }
           }]
