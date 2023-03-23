@@ -476,6 +476,7 @@ export default {
             message: '编辑成功',
             type: 'success',
             onClose: () => {
+              roleService.refreshCache(this.$route.params.id)
               // this.$router.go(-1)
               this.$toPage({ name: "role", }, true)
             }
