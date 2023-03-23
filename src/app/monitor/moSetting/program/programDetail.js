@@ -70,5 +70,13 @@ export default {
     goback() {
       this.$router.go(-1)
     },
+    goEdit() {
+      this.$toPage({
+        name: 'programEdit',
+        params: {
+          id: this.form.id
+        }
+      })
+    },
   },
 };

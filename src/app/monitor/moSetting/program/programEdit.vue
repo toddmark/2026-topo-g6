@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-permission-button type="primary" permission="monitor:program:add" @click="goAdd">新增</hite-permission-button>
       </div>
       <section class="main-content">
         <hite-form

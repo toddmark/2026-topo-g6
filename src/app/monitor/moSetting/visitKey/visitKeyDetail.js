@@ -76,5 +76,13 @@ export default {
     goback() {
       this.$router.go(-1)
     },
+    goEdit() {
+      this.$toPage({
+        name: 'visitKeyEdit',
+        params: {
+          name: this.name
+        }
+      })
+    },
   },
 };

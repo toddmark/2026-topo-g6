@@ -90,6 +90,11 @@ export default {
     goback() {
       this.$router.go(-1)
     },
+    goAdd() {
+      this.$toPage({
+        name: 'visitKeyAdd'
+      });
+    },
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {

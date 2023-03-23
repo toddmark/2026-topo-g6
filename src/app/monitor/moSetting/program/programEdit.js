@@ -82,6 +82,11 @@ export default {
     goback() {
       this.$router.go(-1)
     },
+    goAdd() {
+      this.$toPage({
+        name: 'programAdd'
+      });
+    },
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
