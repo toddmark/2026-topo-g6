@@ -49,11 +49,18 @@ const getAccountsByRoleId = (id) => {
     id
   })
 }
+const refreshCache = (id) => {
+  return ssoRequest({
+    url: 'api/v1/sso/role/refresh/cache/' + id,
+    method: 'get',
+  })
+}
 export default {
   queryRole,
   deleteRole,
   addRole,
   editRole,
   queryRoleById,
-  getAccountsByRoleId
+  getAccountsByRoleId,
+  refreshCache,
 }
