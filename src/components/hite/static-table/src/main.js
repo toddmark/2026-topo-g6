@@ -71,6 +71,13 @@ export default {
   },
 
   methods: {
+    getPersonName(id) {
+      if(id == null || id == '') {
+        return ''
+      } else {
+        return this.$store.getters.accountMap[id]
+      }
+    },
     sortChange(params) {
       let sort = null;
       if (params.order != null) {

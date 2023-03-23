@@ -76,6 +76,7 @@ import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.
 import Cookies from 'js-cookie'
 import userService from "@/api/userService";
 import cmdbService from "@/api/cmdb/cmdbService";
+import accountService from "@/api/systemSetting/account/accountService";
 
 export default {
   name: 'Login',
@@ -162,7 +163,8 @@ export default {
               const p2 = dictionaryService.cacheDictionary()
               const p3 = cmdbService.cacheResourceTree()
               const p4 = this.$store.dispatch('user/getUserInfo')
-              await Promise.all([p1, p2, p3, p4])
+              const p5 = accountService.cacheAccountMap()
+              await Promise.all([p1, p2, p3, p4, p5])
               setInterval(() => {
                 userService.ping()
               }, 600000)

@@ -47,6 +47,7 @@
             <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
             <!-- <span v-else>{{ getCellValue(scope.row, column.name) }}</span> -->
           </span>
+          <span v-else-if="column.type === 'person'">{{ getPersonName(scope.row[column.name]) }}</span>
           <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
         </template>
       </el-table-column>

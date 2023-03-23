@@ -10,6 +10,7 @@ const getters = {
   userInfo: state => state.user.userInfo,
   introduction: state => state.user.introduction,
   roles: state => state.user.roles,
+  accountMap: state => state.user.accountMap,
   permissions: state => state.permission.permissions,
   errorLogs: state => state.errorLog.logs,
   categories: state => state.menu.categories,

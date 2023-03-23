@@ -8,7 +8,8 @@ const state = {
   avatar: '',
   permissions: '',
   roles: [],
-  userInfo: ''
+  userInfo: '',
+  accountMap: ''
 }
 
 const mutations = {
@@ -29,6 +30,9 @@ const mutations = {
   },
   SET_USERINFO: (state, userInfo) => {
     state.userInfo = userInfo
+  },
+  SET_ACCOUNT_MAP: (state, accountMap) => {
+    state.accountMap = accountMap
   },
 }
 
@@ -112,6 +116,13 @@ const actions = {
       resolve()
     })
   },
+
+  setAccountMap({ commit }, accountMap) {
+    return new Promise(resolve => {
+      commit('SET_ACCOUNT_MAP', accountMap)
+      resolve()
+    })
+  }
 
 }
 

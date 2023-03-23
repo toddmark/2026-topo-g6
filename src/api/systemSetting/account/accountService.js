@@ -1,5 +1,7 @@
 'use strict';
 import { ssoRequest } from '@/api/restful-api'
+import store from '@/store/index.js';
+import { Message } from 'element-ui'
 
 //修改状态
 const accountStatus = (id, status) => {
@@ -57,6 +59,22 @@ const getRolesByAccountId = (id) => {
     id
   })
 }
+
+const queryMap = () => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/queryMap',
+    method: 'get',
+  })
+}
+
+const cacheAccountMap = async () => {
+  let res = await queryMap()
+  if (res.status == 200) {
+    store.dispatch('user/setAccountMap', res.data)
+  } else {
+    Message.error(res.message);
+  }
+}
 export default {
   queryAccount,
   deleteAccount,
@@ -64,5 +82,6 @@ export default {
   editAccount,
   getRolesByAccountId,
   queryAccountById,
-  accountStatus
+  accountStatus,
+  cacheAccountMap,
 }
