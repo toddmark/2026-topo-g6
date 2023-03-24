@@ -1,12 +1,14 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
-import { data } from 'vue2-ace-editor';
+import imgSeleUpload from '@/app/components/imgSeleUpload'
+import iconService from "@/api/icon/iconService.js";
 
 export default {
   name: 'menu',
   components: {
-    LeftRightTemplate
+    LeftRightTemplate,
+    imgSeleUpload
   },
   data() {
     //没有保存按钮了，不好判断
@@ -145,6 +147,7 @@ export default {
         privils: []
       },
       edite: false,
+      iconList: {}
 
       // dialogRoleVisible: false,
       // multipleSelectionAll: [],
@@ -172,12 +175,17 @@ export default {
     }
   },
   created() {
+    this.iconList = {}
     //暂时不考虑权限和仪表盘
     //this.rolesPrivilsSeq = this.form.rolesPrivilsList.length
     this.getData()
     //this.getRoles()
   },
   methods: {
+    upfinish(code) {
+      this.form.icon = code
+      this.iconList[this.form.name] = code
+    },
     canEditor() {
       this.edite = true
     },
@@ -213,21 +221,20 @@ export default {
 
     //ok，获取单个菜单，点击按钮时的方法
     getMenuInfo(data, node) {
-      if (this.form.title == '')
-        this.form.title = this.form.name
-
       this.toAdd = false
       //判断是不是叶子节点决定是否隐藏界面信息
       if (data.type == "group")
-        this.isSelectNodeLeaf = false
+      this.isSelectNodeLeaf = false
       else if (data.type != "group" && node.isLeaf)
-        this.isSelectNodeLeaf = true
+      this.isSelectNodeLeaf = true
       else if (data.type != "group" && !node.isLeaf)
-        this.isSelectNodeLeaf = false
+      this.isSelectNodeLeaf = false
       //深拷贝
       //this.form =JSON.parse(JSON.stringify(data))
       //浅拷贝
       this.form = data
+      if (this.form.title == '')
+        this.form.title = this.form.name
       //this.changeForm(this.treeData)       
     },
     //根据id将form与treedata中的节点绑定
@@ -252,8 +259,6 @@ export default {
     },
     //ok，新增菜单
     newMenu(e, data, node) {
-      if (this.form.title == '')
-        this.form.title = this.form.name
       this.dialogAddVisible = true
       this.form = {
         name: "",
@@ -374,6 +379,8 @@ export default {
         });
         return
       }
+      Reflect.deleteProperty(this.iconList, this.form.name) // 如果删除失败，无关紧要，最多就是多确认下icon
+
       this.$refs.tree.remove(data)
       this.getMenuInfo(this.treeData[0])
       this.$nextTick(() => {
@@ -403,18 +410,25 @@ export default {
 
     //关键词搜索的右边，保存菜单树
     saveMenu() {
-      //console.log("执行一次saveMenu")
-      //console.log(this.treeData)
-      menuService.saveMenu(this.treeData).then(res => {
-        if (res.status === 200) {
-          this.$message({
-            message: res.message,
-            type: 'success'
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          if(Object.keys(this.iconList).length > 0) {
+            await iconService.batchConfirmUpload(Object.values(this.iconList))
+          }
+          menuService.saveMenu(this.treeData).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: res.message,
+                type: 'success'
+              })
+            } else
+              this.$message.error(res.message)
           })
-        } else
-          this.$message.error(res.message)
+          location.reload()
+        } else {
+          return false;
+        }
       })
-      location.reload()
       //this.$refreshPage()
 
       //this.$router.go(0)         

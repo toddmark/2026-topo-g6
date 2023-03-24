@@ -5,6 +5,7 @@
     width="400"
     v-model="show"
     trigger="click"
+    :disabled="disabled"
     @hide="hidePopover"
     >
     <div class="title">
@@ -14,7 +15,7 @@
     <input type="file" ref="fileInput" style="display: none;" @change="fileChange">
     <div class="main">
       <div class="main-pic">
-        <div v-for="item in codeList" :key="item"  class="pic-frame" :style="'width:'+imgSize+'px;height:'+imgSize+'px;'" :class="{active: sysCode == item}" @click="e => picClick(item, e)">
+        <div v-for="item in codeList" :key="item"  class="pic-frame" :style="'width:'+imgSize+'px;height:'+imgSize+'px; padding:'+ Math.ceil(imgSize/7)+'px;'" :class="{active: sysCode == item}" @click="e => picClick(item, e)">
           <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
         </div>
       </div>
@@ -30,7 +31,7 @@
  export default {
    data() {
      return {
-       codeList: ['42e1e51299c449298f289747c45920ee', '9248719ea6a8421da1089f338b8b3fb6', '5d8a56547a854e8088c8252da9f0b5c6', '6a29bf69a1674c71a232ed0652a8c4ba','819fac7d20f648c5946599d394b3872a', 'bd672f70f69d40c799017aee6bc9c148', '246630fdd9ba4c688b1f4e2db1f4a560', '870d1a10cba64fa1b46deaeb354477d2'],
+       codeList: ['e02f8e5588714085980ba2db50625bd4', '9248719ea6a8421da1089f338b8b3fb6', '5d8a56547a854e8088c8252da9f0b5c6', '6a29bf69a1674c71a232ed0652a8c4ba','819fac7d20f648c5946599d394b3872a', 'bd672f70f69d40c799017aee6bc9c148', '246630fdd9ba4c688b1f4e2db1f4a560', '870d1a10cba64fa1b46deaeb354477d2'],
        cusCode: '',
        sysCode: '',
        show: false
@@ -44,6 +45,10 @@
     category: {
       type: String,
       default: ''
+    },
+    disabled: {
+      type: Boolean,
+      default: false
     }
    },
    watch: {
@@ -123,6 +128,7 @@
         font-weight: 400;
         color: #39ADFF;
         line-height: 22px;
+        cursor: pointer;
       }
       .syscomfirm {
         color: rgba(57,173,255,0.6);
@@ -141,7 +147,6 @@
         flex-wrap: wrap;
         margin: -4px;
         .pic-frame {
-          padding: 8px;
           margin: 4px;
           cursor: pointer;
           &.active {

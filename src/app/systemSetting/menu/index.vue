@@ -14,7 +14,7 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div class="btn-wrapper" v-if="visible">
+          <div class="btn-wrapper" v-if="!isReadonly &&visible">
             <svg-icon
               icon-class="save"
               style="width: 16px; height: 16px"
@@ -30,7 +30,7 @@
               @click="canEditor"
             />
           </div>
-          <div class="btn-wrapper" v-else-if="visible">
+          <div class="btn-wrapper" v-else-if="!isReadonly && visible">
             <svg-icon
               icon-class="refresh-white"
               style="width: 16px; height: 16px"
@@ -117,22 +117,21 @@
                         <hite-form-item label="菜单图标">
                           <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
                           <div class="avater">
-                            <div class="avater-img" v-if="form.icon != ''">
-                              <svg-icon
-                                :icon-class="form.icon"
-                                style="height: 90%; width: 90%"
-                              ></svg-icon>
-                            </div>
-                            <div class="avater-noImg" v-else>
-                              <svg-icon
-                                icon-class="close-white"
-                                style="
-                                  transform: rotate(45deg);
-                                  width: 16px;
-                                  height: 16px;
-                                "
-                              ></svg-icon>
-                            </div>
+                            <img-sele-upload @finish="upfinish" category="menu.icon" :imgSize="24" :disabled="isReadonly">
+                              <div class="avater-img" v-if="form.icon != ''">
+                                <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
+                              </div>
+                              <div class="avater-noImg" v-else>
+                                <svg-icon
+                                  icon-class="close-white"
+                                  style="
+                                    transform: rotate(45deg);
+                                    width: 16px;
+                                    height: 16px;
+                                  "
+                                ></svg-icon>
+                              </div>
+                            </img-sele-upload>
                             <div class="avater-word" v-if="form.icon == ''">
                               <span>(请上传图片,尺寸16*16像素)</span>
                             </div>

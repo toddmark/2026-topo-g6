@@ -20,7 +20,16 @@ const confirmUpload = (code) => {
   })
 }
 
+const batchConfirmUpload = (codeList) => {
+  return opsRequest({
+    url: '/api/v1/icon/batchConfirm',
+    method: 'post',
+    data: codeList
+  })
+}
+
 export default {
   upload,
   confirmUpload,
+  batchConfirmUpload,
 }
