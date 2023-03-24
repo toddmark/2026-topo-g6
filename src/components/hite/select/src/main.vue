@@ -127,6 +127,8 @@ export default {
         }
         if(this.first==true){
           this.selValue = temp[0].label
+          this.$emit("input", this.selValue); //值回显父组件
+          this.$emit("change", this.selValue); // change事件
         }
       } else if (this.enum == "failed" && this.options.length == 0) {
         console.log("建议不要这样使用hiteselect组件:");
