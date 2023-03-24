@@ -139,7 +139,7 @@ export default {
 
     loadPagePerson(config) {
       let filters = [];
-      let staticFilter = {filters: [{column: "accountId", comparison: "is_n",condition: "and"}, {
+      let staticFilter = {filters: [{column: "accountId", comparison: "is_n",condition: "or"}, {
         column: "accountId",
         comparison: "eq",
         condition: "or",
@@ -150,6 +150,7 @@ export default {
         let filter = {filters: config.filters, condition: "and"};
         filters.push(filter);
       }
+      config.filters = filters;
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {
           this.pagePerson = res.data.rows
