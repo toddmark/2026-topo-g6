@@ -124,11 +124,7 @@
                               <div class="avater-noImg" v-else>
                                 <svg-icon
                                   icon-class="close-white"
-                                  style="
-                                    transform: rotate(45deg);
-                                    width: 16px;
-                                    height: 16px;
-                                  "
+                                  style="transform: rotate(45deg); width: 16px; height: 16px;"
                                 ></svg-icon>
                               </div>
                             </img-sele-upload>
