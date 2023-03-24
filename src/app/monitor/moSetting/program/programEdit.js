@@ -74,7 +74,6 @@ export default {
         if (res.status === 200) {
           this.table = res.data ? res.data : {}
         } else {
-          debugger
           this.$message.error(res.message);
         }
       })
