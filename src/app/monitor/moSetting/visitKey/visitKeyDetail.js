@@ -8,7 +8,7 @@ export default {
   data() {
     return {
       root: "",
-      fields: [],
+      properties: [],
       //temp: { filters: [{ column: "name", comparison: "NE", params: "1", condition: "and", filters: [{ column: "label", comparison: "LT", params: "2", condition: "or", filters: [] }] }, { column: "label", comparison: "LT", params: "2", condition: "or", filters: [] }, { column: "name", comparison: "NE", params: "1", condition: "and", filters: [] }] },
       //filter:{},
       name: "",
@@ -38,13 +38,13 @@ export default {
     "form.resourceClass": {
       handler(val) {
         let res = this.$store.getters.resourceInfo[val];
-        this.fields.splice(0, this.fields.length);
-        if (res.fields.length < 1) {
+        this.properties.splice(0, this.properties.length);
+        if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")
         }
         else {
-          for (let val of res.fields)
-            this.fields.push({ label: val.label, value: val.name });
+          for (var key in res.properties)
+            this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
         }
       }
     }
@@ -57,17 +57,18 @@ export default {
         return true
     },
     // receive(val) {
-    //   this.fields = []
-    //   this.fields = val
+    //   this.properties = []
+    //   this.properties = val
     // },
     getData() {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
           let sto = this.$store.getters.resourceInfo[this.form.resourceClass]
-          this.fields.splice(0, this.fields.length)
-          for (let val of sto.fields)
-            this.fields.push({ label: val.label, value: val.name })
+          this.properties.splice(0, this.properties.length)
+          for (var key in sto.properties){
+            this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });
+          }
         } else {
           this.$message.error(res.message);
         }

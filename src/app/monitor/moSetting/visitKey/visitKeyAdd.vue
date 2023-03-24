@@ -54,7 +54,7 @@
                         v-model="form.resourceClass"
                         :root="root"
                       ></cas-cader>
-                      <!-- @fields="receive" -->
+                      <!-- @properties="receive" -->
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -94,7 +94,7 @@
               <!-- columns -->
               <hite-filter-panel
                 v-model="form.conditions"
-                :columns="fields"
+                :columns="properties"
                 :mode="'tree'"
               ></hite-filter-panel>
             </hite-collapse-item>

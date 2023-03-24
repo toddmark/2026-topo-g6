@@ -97,7 +97,7 @@
               <hite-filter-panel
                 readonly
                 v-model="form.conditions"
-                :columns="fields"
+                :columns="properties"
                 :mode="'tree'"
                 v-if="isFilterPanel(form.conditions)"
               ></hite-filter-panel>

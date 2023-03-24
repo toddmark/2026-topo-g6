@@ -27,7 +27,7 @@
 					"updatedTime": 1678277942000,
 					"children": [],
 					"description": "",
-					"fields": [{
+					"properties": [{
 							"dataType": "STRING",
 							"defaultValue": "",
 							"description": "",
@@ -82,7 +82,7 @@
 					"updatedTime": 1678277942000,
 					"children": [],
 					"description": "",
-					"fields": [{
+					"properties": [{
 							"dataType": "STRING",
 							"defaultValue": "",
 							"description": "",
@@ -128,7 +128,7 @@
 				}
 			],
 			"description": "",
-			"fields": [{
+			"properties": [{
 					"dataType": "STRING",
 					"defaultValue": "",
 					"description": "",
@@ -193,7 +193,7 @@
 					"updatedTime": 1678277942000,
 					"children": [],
 					"description": "",
-					"fields": [{
+					"properties": [{
 							"dataType": "STRING",
 							"defaultValue": "",
 							"description": "",
@@ -248,7 +248,7 @@
 					"updatedTime": 1678277942000,
 					"children": [],
 					"description": "",
-					"fields": [{
+					"properties": [{
 							"dataType": "STRING",
 							"defaultValue": "",
 							"description": "",
@@ -294,7 +294,7 @@
 				}
 			],
 			"description": "",
-			"fields": [{
+			"properties": [{
 					"dataType": "STRING",
 					"defaultValue": "",
 					"description": "",
@@ -340,7 +340,7 @@
 		}
 	],
 	"description": "",
-	"fields": [{
+	"properties": [{
 			"dataType": "STRING",
 			"defaultValue": "",
 			"description": "",

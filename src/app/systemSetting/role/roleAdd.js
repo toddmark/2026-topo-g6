@@ -240,7 +240,10 @@ export default {
     },
     openRowPermission(data) {
       this.rowPermission = data
-      this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
+      for (var key in data.properties){
+        this.columns.push({ label: data.properties[key].label, value: data.properties[key].name });
+      }
+      //this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
       this.vmodel = null
       this.dialogRowPermissonVisible = true
     },

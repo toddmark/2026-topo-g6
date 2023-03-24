@@ -19,7 +19,7 @@
       :show-all-levels="false"
       @change="changeHandle"
     >
-    <!-- :fields="casFields" -->
+    <!-- :properties="casProperties" -->
       <slot></slot>
     </el-cascader>
   </div>
@@ -60,7 +60,7 @@ export default {
       casValue: "",
       casroot: this.root,
       options: [],
-      //casFields: [],
+      //casProperties: [],
     };
   },
   watch: {
@@ -85,15 +85,15 @@ export default {
       // debugger;
 
       // let res = this.$store.getters.resourceInfo[val];
-      // this.casFields.splice(0, this.casFields.length);
-      // if (res.fields.length < 1){
+      // this.casProperties.splice(0, this.casProperties.length);
+      // if (res.properties.length < 1){
       //   console.log("没有field不用传值");
-      //   this.$emit("fields", []);
+      //   this.$emit("properties", []);
       // }
       // else {
-      //   for (let val of res.fields)
-      //     this.casFields.push({ label: val.label, value: val.name });
-      //   this.$emit("fields", this.casFields);
+      //   for (let val of res.properties)
+      //     this.casProperties.push({ label: val.label, value: val.name });
+      //   this.$emit("properties", this.casProperties);
       // }
 
       // debugger;
@@ -102,10 +102,11 @@ export default {
       let res = null;
       if (this.root != "") res = this.$store.getters.resourceInfo[this.root];
       else res = this.$store.getters.resourceInfo["Resource"];
-      //this.casFields.splice(0, this.casFields.length);
+      //this.casProperties.splice(0, this.casProperties.length);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
         this.options = this.getTreeData(res.children);
+        //this.options = this.getTreeData([res]);
       }
     },
     //需要去循环封装好的数据，将没有值的children设置为undefined，这样就可以解决显示"没有数据"的问题
