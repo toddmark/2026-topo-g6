@@ -2,7 +2,7 @@ const mockResourceTree = require('./resourceTree.json');
 
 module.exports = [
   {
-    url: '/cmdb/api/v1/resource/meta/class',
+    url: '/cmdb/api/v1/resource/class',
     type: 'get',
     response: c => {
       return {

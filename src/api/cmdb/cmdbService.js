@@ -5,7 +5,7 @@ import { Message } from 'element-ui'
 
 const getResourceTree = (root) => {
   return cmdbRequest({
-    url: '/api/v1/resource/meta/class',
+    url: '/api/v1/resource/class',
     method: 'get',
     params: {
       root
@@ -15,7 +15,7 @@ const getResourceTree = (root) => {
 
 const getResourceInfo = (name) => {
   return cmdbRequest({
-    url: '/api/v1/resource/meta/class/' + name,
+    url: '/api/v1/resource/class/' + name,
     method: 'get'
   })
 }
