@@ -108,13 +108,17 @@
         this.addViewTags();
         this.initContextMenu()
     },
+    beforeDestroy() {
+      window.removeEventListener('click', this.hideCustomMenu)
+    },
     methods: {
         initContextMenu() {
               // 鼠标点击其他位置时隐藏菜单
-              document.onclick = function() {
-                  let _menu = document.querySelector('#custom-menu');
-                  _menu.style.display = 'none';
-              }
+              window.addEventListener('click', this.hideCustomMenu)
+          },
+          hideCustomMenu() {
+            let _menu = document.querySelector('#custom-menu');
+            _menu.style.display = 'none';
           },
           isActive(path) {
               return path === this.$route.path;
