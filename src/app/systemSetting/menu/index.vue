@@ -139,7 +139,7 @@
                   <hite-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input
-                        autosize
+                        :rows="3"
                         v-model="form.description"
                         placeholder="请输入                    
                         "

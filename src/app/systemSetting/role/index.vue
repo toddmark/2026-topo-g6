@@ -2,6 +2,7 @@
   <div class="container role-container">
     <div class="main-wrapper">
       <div class="main-content">
+        <object data="static/images/dataView/techno.svg" type="image/svg+xml"/>
         <hite-main-table
           ref="table"
           v-model="tableConfig"

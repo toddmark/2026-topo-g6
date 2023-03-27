@@ -82,7 +82,7 @@
                     <hite-input
                       v-model="form.description"
                       type="textarea"
-                      autosize
+                      :rows="3"
                       placeholder="请输入
                         "
                       readonly="readonly"

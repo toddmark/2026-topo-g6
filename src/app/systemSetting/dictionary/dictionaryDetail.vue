@@ -65,7 +65,7 @@
                       <hite-input
                         v-model="form.description"
                         type="textarea"
-                        autosize
+                        :rows="3"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>

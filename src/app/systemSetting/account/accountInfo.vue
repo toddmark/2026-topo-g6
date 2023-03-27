@@ -109,7 +109,7 @@
                   <hite-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
-                        autosize
+                        :rows="3"
                         placeholder=""
                         v-model="form.description"
                         type="textarea"
