@@ -43,8 +43,12 @@
 // ####### element collapse组件样式开始 ##########
 .el-collapse {
   border: 0 none;
-  .el-collapse-item:not(:first-child) {
-    margin-top: 16px;
+  .el-collapse-item {
+    border: 1px solid #3D4355;
+    border-radius: 8px;
+    &:not(:first-child) {
+      margin-top: 16px;
+    }
   }
   .el-collapse-item__header {
     height: 48px;
@@ -331,6 +335,44 @@
   }
 }
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
+
+// ####### element tab组件样式开始 ##########
+.el-tabs {
+
+  &.el-tabs--left {
+    .el-tabs__header {
+      background: #414654;
+      margin-right: 0;
+      .el-tabs__nav-wrap.is-left::after {
+        display: none;
+      }
+      .el-tabs__active-bar.is-left {
+        display: none;
+      }
+      
+      .el-tabs__item {
+        padding: 0 16px;
+        height: 36px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #FFFFFF;
+        line-height: 36px;
+        &.is-active {
+          background: #2C303B;
+          color: #39ADFF;
+        }
+      }
+    }
+    .el-tabs__content {
+      padding: 8px;
+      background: #2C303B;
+    }
+
+  }
+
+}
+
+// ####### element tab组件样式结束 ##########
 
 // ####### element dialog组件样式开始 ##########
 .el-dialog__wrapper {

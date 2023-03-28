@@ -61,7 +61,7 @@
   
         <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登 录</hite-button>
       </hite-form>
-      <p class="version">版本号：1.0.0</p>
+      <p class="version">版本号：2.0.0</p>
     </div>
     <div class="copy-right">
       <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>

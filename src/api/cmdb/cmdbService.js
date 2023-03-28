@@ -20,6 +20,22 @@ const getResourceInfo = (name) => {
   })
 }
 
+const updateResourceInfo = (name, params) => {
+  return cmdbRequest({
+    url: 'api/v1/resource/class/' + name,
+    method: 'put',
+    data: params
+  })
+}
+
+const addResourceInfo = (parent, params) => {
+  return cmdbRequest({
+    url: 'api/v1/resource/class/' + parent,
+    method: 'post',
+    data: params
+  })
+}
+
 const cacheResourceTree = async () => {
   const res = await getResourceTree("Resource")
   if (res.status == 200) {
@@ -50,5 +66,7 @@ export default {
   getResourceTree,
   getResourceInfo,
   cacheResourceTree,
-  resourceInfo
+  resourceInfo,
+  updateResourceInfo,
+  addResourceInfo,
 }
