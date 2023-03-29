@@ -22,11 +22,11 @@ export default {
         { name: "flag", label: "标记", type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }], width: 100 },
         { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:dictionary:edit", actionName: "dictionary",  act: this.goEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:dictionary:edit", actionName: "dictionary", act: this.goEdit }
             , {
-              name: "del", label: "删除", icon: "account-del", permission: "sso:dictionary:del", actionName: "dictionary", act: this.delDictionary, validate: (row, index) => {
-                return row.flag == "1";
-              }
+            name: "del", label: "删除", icon: "account-del", permission: "sso:dictionary:del", actionName: "dictionary", act: this.delDictionary, validate: (row, index) => {
+              return row.flag == "1";
+            }
           }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
@@ -54,6 +54,15 @@ export default {
     },
     batchDelDictionary() {
       let selection = this.$refs.table.getSelection();
+      for (let i = 0; i < selection.length; i++) {
+        if (selection[i].flag == "0") {
+          this.$message({
+            message: '系统账户不能删除',
+            type: 'warning'
+          });
+          return
+        }
+      }
       let names = "";
       if (selection != null && selection.length > 0) {
         for (let o of selection) {
@@ -66,21 +75,32 @@ export default {
       } else {
         this.$message.error("请至少选择一条记录");
       }
-      dictionaryService.deleteDictionarys(names).then(res => {
-        if (res.status === 200) {
-          this.$message({
-            message: '删除成功:' + res.message,
-            type: 'success',
-            onClose: () => {
-              this.$refs.table.reloadData();
-            }
-          });
-        } else {
-          this.$message({
-            message: '删除失败:' + res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        dictionaryService.deleteDictionarys(names).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: res.message,
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
       })
       this.$refreshPage()
     },
@@ -100,21 +120,32 @@ export default {
         });
         return
       }
-      dictionaryService.deleteDictionarys(row.name).then(res => {
-        if (res.status === 200) {         
-          this.$message({
-            message: '删除成功',
-            type: 'success',
-            onClose: () => {
-              this.$refs.table.reloadData();
-            }
-          });
-        } else {
-          this.$message({
-            message: '删除失败:' + res.message,
-            type: 'error'
-          });
-        }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        dictionaryService.deleteDictionarys(row.name).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: res.message,
+              type: 'success',
+              onClose: () => {
+                this.$refs.table.reloadData();
+              }
+            });
+          } else {
+            this.$message({
+              message: res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
       })
       this.$refreshPage()
     },
