@@ -3,7 +3,8 @@ import formService from "@/api/form/formService";
 export default {
   name: 'form',
   props: {
-    category: {}
+    category: {},
+    name: ""
   },
   components: {
   },
@@ -19,7 +20,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
-        { name: "label", label: "表单名称", width: 100, type: "router", router: { name: "formDetail", params: "name" } },
+        { name: "label", label: "表单名称", width: 100, type: "router", router: { name: this.name + "Detail", params: "name" } },
         { name: "category", label: "表单分类", width: 100 },
         { name: "dataSource", label: "数据来源", width: 100 },
         { name: "description", label: "描述", width: 100 },
@@ -37,7 +38,8 @@ export default {
         stripe: false
       },
       page: [],
-      localCategory: this.category
+      localCategory: this.category,
+      localName :this.name
     }
   },
   methods: {
@@ -54,11 +56,19 @@ export default {
     },
     goAdd() {
       this.$toPage({
-        name: 'formAdd',
+        name: this.localName + 'Add',
         params: {
           data: this.localCategory
         }
       });
+    },
+    goEdit(row, rowIndex) {
+      this.$toPage({
+        name: this.localName + 'Edit',
+        params: {
+          name: row.name
+        }
+      })
     },
     batchDel() {
       let selection = this.$refs.table.getSelection();
@@ -109,14 +119,6 @@ export default {
           type: 'info',
           message: '已取消操作'
         })
-      })
-    },
-    goEdit(row, rowIndex) {
-      this.$toPage({
-        name: 'formEdit',
-        params: {
-          name: row.name
-        }
       })
     },
     del(row) {

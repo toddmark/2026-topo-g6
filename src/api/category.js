@@ -10,7 +10,7 @@ export default {
     let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
       let menu = res.data;
-      localStorage.setItem("menu",JSON.stringify(menu));
+      localStorage.setItem("menu", JSON.stringify(menu));
       // let permissionObj = {}
       // searchPermissionData(menu, permissionObj)
       // store.dispatch('permission/addPermissions', permissionObj)
@@ -21,7 +21,7 @@ export default {
   },
   async setRouterData(categories) {
     let routes = [];
-    for (let i = 0; i<categories.length; i++) {
+    for (let i = 0; i < categories.length; i++) {
       let item = categories[i]
       let selectable = (item.children == null || item.children.length == 0);
       let route = {
@@ -30,7 +30,7 @@ export default {
         name: item.name,
         title: item.title,
         alwaysShow: true,
-        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url, navs: [item.title], routeNames: [item.name], isLeaf: false},
+        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url, navs: [item.title], routeNames: [item.name], isLeaf: false },
         children: []
       };
 
@@ -59,12 +59,12 @@ export default {
 }
 
 const searchPermissionData = (datas, permissionObj) => {
-  for(let i = 0; i < datas.length; i++) {
+  for (let i = 0; i < datas.length; i++) {
     const data = datas[i]
     let selectable = (data.children == null || data.children.length == 0)
-    if(selectable) {
+    if (selectable) {
       permissionObj[data.name] = data.actions
-    } else if(data.children && data.children.length > 0) {
+    } else if (data.children && data.children.length > 0) {
       searchPermissionData(data.children, permissionObj)
     }
   }
@@ -82,10 +82,10 @@ const firstChild = (routes) => {
 }
 
 const queryCategory = async (route, categories, pNavs, pRouteNames) => {
-  for(let i=0; i< categories.length; i++) {
-    let category= categories[i]
+  for (let i = 0; i < categories.length; i++) {
+    let category = categories[i]
     let selectable = (category.children == null || category.children.length == 0);
-    if(!selectable) {
+    if (!selectable) {
       await queryCategory(route, category.children, [...pNavs, category.title], [...pRouteNames, category.name]);
     } else {
       let subRoute = {
@@ -104,12 +104,19 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
       if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
-      } else {
+      } else if (category.url == "form/designer/index.vue") {
+        subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
+        subRoute.props = category.parameters.props;
+        Object.assign(subRoute.props, {name: subRoute.name})
+        buildFormChild(route,subRoute, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames);
+      }
+      else {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
       }
       if (category.parameters != null) {
         if (category.parameters.props != null) {
           subRoute.props = category.parameters.props;
+          Object.assign(subRoute.props, {name: subRoute.name})
         }
       }
       route.push(subRoute);
@@ -119,6 +126,63 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
       })
     }
 
+  }
+}
+
+function buildFormChild(route,subRoute, path, navs, pRouteNames) {
+  route.push(buildAdd(subRoute, path, navs, pRouteNames));
+  route.push(buildEdit(subRoute, path, navs, pRouteNames));
+  route.push(buildDetail(subRoute, path, navs, pRouteNames));
+}
+
+function buildAdd(subRoute, path, navs, pRouteNames) {
+  return {
+    path: path + "/" + path + "Add",
+    component: (resolve) => require([`@/app/${"form/designer/formAdd.vue"}`], resolve),
+    name: subRoute.name + "Add",
+    alwaysShow: true,
+    meta: {
+      title: "新增" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Add"], isLeaf: true
+    },
+    props: {
+      category: subRoute.props.category,
+      name: subRoute.props.name + "Add"
+    },
+    hidden: true
+  }
+}
+
+function buildEdit(subRoute, path, navs, pRouteNames) {
+  return {
+    path: path + "/" + path + "Edit/:name",
+    component: (resolve) => require([`@/app/${"form/designer/formEdit.vue"}`], resolve),
+    name: subRoute.name + "Edit",
+    alwaysShow: true,
+    meta: {
+      title: "编辑" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Edit"], isLeaf: true
+    },
+    props: {
+      category: subRoute.props.category,
+      name: subRoute.props.name + "Edit"
+    },
+    hidden: true
+  }
+}
+
+function buildDetail(subRoute, path, navs, pRouteNames) {
+  return {
+    path: path + "/" + path + "Detail/:name",
+    component: (resolve) => require([`@/app/${"form/designer/formDetail.vue"}`], resolve),
+    name: subRoute.name + "Detail",
+    alwaysShow: true,
+    meta: {
+      title: "表单" + subRoute.name + "详情", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Detail"], isLeaf: true
+    },
+    props: {
+      category: subRoute.props.category,
+      name: subRoute.props.name + "Detail"
+    },
+    hidden: true
   }
 }
 

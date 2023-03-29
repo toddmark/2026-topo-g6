@@ -2,9 +2,12 @@ import formService from "@/api/form/formService";
 
 export default {
   name: 'formEdit',
+  props: {
+    name: ""
+  },
   data() {
     return {
-      name: null,
+      routeName: null,
       form: {
       },
       // back: {
@@ -17,15 +20,16 @@ export default {
           { required: true, message: '请输入表单标识', trigger: 'blur' }
         ]
       },
+      localName :this.name
     }
   },
   created() {
-    this.name = this.$route.params.name
+    this.routeName = this.$route.params.name
     this.getData()
   },
   methods: {
     getData() {
-      formService.queryFormByName(this.name).then(res => {
+      formService.queryFormByName(this.routeName).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {
@@ -38,7 +42,7 @@ export default {
     },
     goAdd() {
       this.$toPage({
-        name: 'formAdd'
+        name: this.localName.replace('Edit','Add')
       });
     },
     save() {

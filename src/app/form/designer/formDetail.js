@@ -2,11 +2,15 @@ import formService from "@/api/form/formService";
 
 export default {
     name: 'formDetail',
+    props: {
+        name: ""
+    },
     data() {
         return {
             name: null,
             form: {
             },
+            localName: this.name
         }
     },
     created() {
@@ -28,12 +32,12 @@ export default {
         },
         goAdd() {
             this.$toPage({
-                name: 'formAdd'
+                name: this.localName.replace('Detail', 'Add')
             });
         },
         goEdit() {
             this.$toPage({
-                name: 'formEdit',
+                name: this.localName.replace('Detail', 'Edit'),
                 params: {
                     name: this.name
                 }
