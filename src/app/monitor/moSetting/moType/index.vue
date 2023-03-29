@@ -169,6 +169,7 @@
                                   >
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -186,6 +187,7 @@
                                   >
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
                                     </template>
                                   </hite-static-table>
                                 </div>
