@@ -25,7 +25,7 @@
             node-key="name"
             default-expand-all
             :filter-node-method="filterNode"
-            @node-click="getMoTypeInfo"
+            @node-click="moNodeClick"
             :render-content="renderContent"
             ref="tree"
           >
@@ -57,7 +57,7 @@
                               <hite-row>
                                 <hite-col :span="12">
                                   <hite-row>
-                                    <hite-form-item label="菜单标识" prop="name">
+                                    <hite-form-item label="类型标识" prop="name">
                                       <hite-input
                                         v-model="form.name"
                                         ref="form1"
@@ -67,7 +67,7 @@
                                     </hite-form-item>
                                   </hite-row>
                                   <hite-row>
-                                    <hite-form-item label="菜单名称" prop="label">
+                                    <hite-form-item label="类型名称" prop="label">
                                       <hite-input
                                         v-model="form.label"
                                         placeholder="请输入"
@@ -77,10 +77,10 @@
                                 </hite-col>
                                 <hite-col :span="12" class="avater-col">
                                   <hite-row>
-                                    <hite-form-item label="菜单图标">
+                                    <hite-form-item label="类型图标">
                                       <div class="avater">
-                                        <img-sele-upload @finish="upfinish" category="motype.icon" :imgSize="24">
-                                          <div class="avater-img" v-if="form.icon != ''">
+                                        <img-sele-upload @finish="upfinish" category="motype.icon">
+                                          <div class="avater-img" v-if="form.icon">
                                             <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
                                           </div>
                                           <div class="avater-noImg" v-else>
@@ -90,7 +90,7 @@
                                             ></svg-icon>
                                           </div>
                                         </img-sele-upload>
-                                        <div class="avater-word" v-if="form.icon == ''">
+                                        <div class="avater-word" v-if="!form.icon">
                                           <span>(请上传图片,尺寸24*24像素)</span>
                                         </div>
                                       </div>
@@ -129,7 +129,7 @@
                         <hite-collapse v-model="activeNames">
                           <hite-collapse-item :title="form.label" name="2">
                             <main class="content">
-                              <hite-form-item label="属性" prop="items">
+                              <hite-form-item label="属性">
                                 <div style="border: 1px solid #20242f">
                                   <div class="a-wrapper">
                                     <a

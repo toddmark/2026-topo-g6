@@ -59,11 +59,14 @@ export default {
       },
       propRules: {
         name: [
-          { required: true, message: '请输入类型标识', trigger: 'blur' }
+          { required: true, message: '请输入属性标识', trigger: 'blur' }
+        ],
+        dataType: [
+          { required: true, message: '请选择数据类型', trigger: 'change' }
         ],
       },
       activeNames: ['1', '2', '3'],
-      iconList: {},
+      code: '',
       tableConfigBase: {
         selectMode: false,
         columns: [
@@ -140,7 +143,8 @@ export default {
       ownPropertiesValues: [],
       isPropEdit: false,
       propDetailVisible: false,
-      propDetailData: {}
+      propDetailData: {},
+      originalData: ''
     }
 
   },
@@ -151,7 +155,6 @@ export default {
   },
   created() {
     this.resourceList = this.$store.getters.resourceInfo
-    this.iconList = {}
     this.getData()
   },
   methods: {
@@ -166,7 +169,7 @@ export default {
     },
     upfinish(code) {
       this.form.icon = code
-      this.iconList[this.form.name] = code
+      this.code = code
     },
     getData(hasForm) {
       cmdbService.getResourceTree("Resource").then(res => {
@@ -179,6 +182,7 @@ export default {
         cmdbService.getResourceInfo(name).then(res => {
           if (res.status == 200) {
             this.form = res.data
+            this.originalData = JSON.stringify(this.form)
             const propertiesArray = Object.values(this.form.properties)
             this.propertiesValues = {}
             this.systemPropertiesValues = []
@@ -209,11 +213,33 @@ export default {
         this.toAdd = false
       })
     },
-    getMoTypeInfo(data) {
+    moNodeClick(data) {
+      if(data.name !== this.form.name && this.originalData !== JSON.stringify(this.form)) {
+        this.$confirm('有数据未保存，要继续吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => { 
+          this.getNodeInfo(data.name)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.form.name);
+          })     
+        })
+      } else if(data.name !== this.form.name) {
+        this.getNodeInfo(data.name)
+      }
+    },
+    getNodeInfo(name) {
       this.toAdd = false
-      cmdbService.getResourceInfo(data.name).then(res => {
+      cmdbService.getResourceInfo(name).then(res => {
         if (res.status == 200) {
           this.form = res.data
+          this.originalData = JSON.stringify(this.form)
           const propertiesArray = Object.values(this.form.properties)
           this.propertiesValues = {}
           this.systemPropertiesValues = []
@@ -319,9 +345,6 @@ export default {
         if (this.form.label == '') {
           this.form.label = this.form.name
         }
-        //确定当前新增的node在树中的具体位置是this.tempData的子节点
-        // this.tempData.children.push(this.form)
-
 
         // 调一下新增接口
         cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
@@ -337,6 +360,7 @@ export default {
             this.propertiesValues = {}
             this.systemPropertiesValues = []
             this.ownPropertiesValues = []
+            this.tempData = {}
             this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.form.name) })
           } else
             this.$message.error(res.message)
@@ -348,7 +372,7 @@ export default {
     dialogDel() {
       this.dialogAddVisible = false
       this.toAdd = true
-      this.getMoTypeInfo(this.tempData)
+      this.getNodeInfo(this.tempData.name)
       this.$nextTick(() => {
         this.$refs.tree.setCurrentKey(this.tempData.name)
       })
@@ -369,18 +393,24 @@ export default {
       }
     },
     dialogPropertiesAdd() {
-      if(!this.isPropEdit) { // 新增属性
-        if(Object.keys(this.form.properties).includes(this.propForm.name)) {
-          this.$message({
-            message: '属性标识不能重复',
-            type: 'warning',
-          });
-          return
+      this.$refs.form2.validate(async (valid) => {
+        if (valid) {
+          if(!this.isPropEdit) { // 新增属性
+            if(Object.keys(this.form.properties).includes(this.propForm.name)) {
+              this.$message({
+                message: '属性标识不能重复',
+                type: 'warning',
+              });
+              return
+            }
+            this.ownPropertiesValues.push(this.propForm)
+          }
+          this.form.properties[this.propForm.name] = this.propForm
+          this.addPropertiesVisible = false
+        } else {
+          return false
         }
-        this.ownPropertiesValues.push(this.propForm)
-      }
-      this.form.properties[this.propForm.name] = this.propForm
-      this.addPropertiesVisible = false
+      })
     },
     renderContent(h, { node, data, store }) {
       return (
@@ -398,8 +428,9 @@ export default {
     saveMoType() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(Object.keys(this.iconList).length > 0) {
-            await iconService.batchConfirmUpload(Object.values(this.iconList))
+          if(this.code) {
+            await iconService.confirmUpload(this.code)
+            this.form.icon = this.code
           }
           if(this.toAdd) {
             cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
@@ -409,6 +440,7 @@ export default {
                   type: 'success'
                 })
                 this.refreshResourceTree()
+                this.tabName = 'overview'
               } else
                 this.$message.error(res.message)
             })
@@ -420,6 +452,7 @@ export default {
                   type: 'success'
                 })
                 this.refreshResourceTree()
+                this.tabName = 'overview'
               } else
                 this.$message.error(res.message)
             })
