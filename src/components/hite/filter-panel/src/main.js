@@ -121,6 +121,12 @@ export default {
         this.$emit("change", val);
       },
       deep: true
+    },
+    columns: {
+      handler(val) {
+        this.currentValue.filters.column = val
+      },
+      deep: true
     }
   },
   computed: {

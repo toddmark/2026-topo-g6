@@ -131,6 +131,7 @@ export default {
           this.$emit("change", this.selValue); // change事件
         }
       } else if (this.enum == "failed" && this.options.length == 0) {
+        this.finalOptions = [];
         console.log("建议不要这样使用hiteselect组件:");
       } else {
         this.$message({

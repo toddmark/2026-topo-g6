@@ -2,11 +2,11 @@
 import { ssoRequest } from '@/api/restful-api'
 
 //分页
-const queryAccountGroup = (pgeSelectModel) => {
+const queryAccountGroup = (model) => {
   return ssoRequest({
     url: 'api/v1/sso/group/list',
     method: 'post',
-    data: pgeSelectModel
+    data: model
   })
 }
 

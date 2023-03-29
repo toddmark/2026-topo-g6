@@ -2,11 +2,11 @@
 import {ssoRequest} from '@/api/restful-api'
 
 
-const queryAudit = (pgeSelectModel) => {
+const queryAudit = (model) => {
   return ssoRequest({
     url: 'api/v1/sso/log/list',
     method: 'post',
-    data: pgeSelectModel
+    data: model
   })
 }
 export default {

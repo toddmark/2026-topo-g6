@@ -2,11 +2,11 @@
 import { ssoRequest } from '@/api/restful-api'
 
 //分页
-const queryRole = (pgeSelectModel) => {
+const queryRole = (model) => {
   return ssoRequest({
     url: 'api/v1/sso/role/list',
     method: 'post',
-    data: pgeSelectModel
+    data: model
   })
 }
 //删除

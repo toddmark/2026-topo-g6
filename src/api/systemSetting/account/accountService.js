@@ -12,11 +12,11 @@ const accountStatus = (id, status) => {
 }
 
 //分页
-const queryAccount = (pgeSelectModel) => {
+const queryAccount = (model) => {
   return ssoRequest({
     url: 'api/v1/sso/account/list',
     method: 'post',
-    data: pgeSelectModel
+    data: model
   })
 }
 //删除

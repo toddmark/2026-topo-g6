@@ -46,7 +46,6 @@ export default {
   methods: {
     listDict() {
       if (this.enum != "failed" && this.options.length == 0) {
-        //const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
         const dictionaryCache = this.$store.getters.dictionaryInfo
         //做个判断是否不存在
         //try{
@@ -64,11 +63,10 @@ export default {
             if (this.selValue == val.value) 
               this.selValue = val.label;
       }else if(this.enum == "failed" && this.options.length ==0){
-        console.log("建议不要这样使用hiteselect组件:")
+        console.log("建议不要这样使用hiteenum组件:")
       }else{
-        //console.log("4")
         this.$message({
-              message: 'hiteselect组件使用错误:',
+              message: 'hiteenum组件使用错误:',
               type: 'error'
             });
       }
