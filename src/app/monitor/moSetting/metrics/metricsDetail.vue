@@ -77,13 +77,13 @@
                           v-if="scope.column.name === 'dataType'"
                           v-model="scope.row.dataType"
                           :options="data_type_options"
-                          :readonly="true"
+                          :disabled="true"
                         ></hite-select>
                         <hite-select
                           v-if="scope.column.name === 'isCounter'"
                           v-model="scope.row.isCounter"
                           :options="is_counter_options"
-                          :readonly="true"
+                          :disabled="true"
                         ></hite-select>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey" disabled></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" disabled></hite-checkbox>
