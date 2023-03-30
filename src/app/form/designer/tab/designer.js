@@ -1,0 +1,85 @@
+import draggable from "vuedraggable";
+import warehouse from "@/app/form/material/warehouse.js";
+import dragPad from "@/app/form/pad/drag.vue";
+import setting from "@/app/form/pad/setting.vue";
+
+export default {
+  components: {
+    dragPad,
+    draggable,
+    setting,
+  },
+  model: {
+    prop: "form",
+    event: ["change"],
+  },
+  props: {
+    form: {
+      required: false,
+    },
+    metaClass: {
+      type: Object,
+    },
+  },
+  data() {
+    return {
+      selectElement: null,
+      buttonRules: {},
+      value: ""
+    };
+  },
+  created() {
+  },
+  methods: {
+    onSelect(element) {
+      this.selectElement = element;
+    },
+    onDelete(item) {
+      this.selectElement = null;
+    },
+    clone(select) {
+      let result = warehouse.getMaterial(select, this.form);
+      result.name = result.name + "_" + this.randomName(6);
+      return result;
+    },
+    end(evt){
+      let selectIndex = evt.newIndex;
+      let selectItem = this.form.elements[selectIndex];
+      console.log(selectItem);
+      this.selectItem = selectItem;
+    },
+    isCurrent(element){
+      if(this.selectElement != null){
+        return element.name == this.selectElement.name;
+      }
+      return false;
+    },
+  },
+  watch: {},
+  computed: {
+    warehouseOptions() {
+      return {
+        animation: 0,
+        ghostClass: "ghost",
+        group: {
+          name: "warehouse",
+          pull: "clone",
+          put: false
+        }
+      }
+    },
+    designerOptions() {
+      return {
+        animation: 0,
+        ghostClass: "ghost",
+        group: {
+          name: "designer",
+          put: ["warehouse", "designer"]
+        }
+      };
+    },
+    boxes(){
+      return warehouse.boxes;
+    }
+  }
+};

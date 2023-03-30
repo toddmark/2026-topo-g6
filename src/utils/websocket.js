@@ -41,7 +41,7 @@ function connectWS(){
     if (!url) {
       url = server.getServer.ops + "/ws/notify";
     }
-    let sessionId = store.getters.currTenantId + "_" + utils.uuid(8) + "_" + store.getters.passportId;
+    let sessionId = store.getters.token;
     cache.sessionId = sessionId;
     sock = new SockJS(url, [], {
         sessionId: () => {
@@ -50,8 +50,7 @@ function connectWS(){
      });
     stomp = Stomp.over(sock);
     let headers = {
-      "TenantId": store.getters.passportId,
-      "user-id": store.getters.tenantId
+      "": store.getters.token
     };
     stomp.connect(headers);
     sock.onopen = function () {

@@ -104,7 +104,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
       if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
-      } else if (category.url == "form/designer/index.vue") {
+      } else if (category.url == "form/config/index.vue") {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         subRoute.props = category.parameters.props;
         Object.assign(subRoute.props, {name: subRoute.name})
@@ -138,7 +138,7 @@ function buildFormChild(route,subRoute, path, navs, pRouteNames) {
 function buildAdd(subRoute, path, navs, pRouteNames) {
   return {
     path: path + "/" + path + "Add",
-    component: (resolve) => require([`@/app/${"form/designer/formAdd.vue"}`], resolve),
+    component: (resolve) => require([`@/app/${"form/config/formAdd.vue"}`], resolve),
     name: subRoute.name + "Add",
     alwaysShow: true,
     meta: {
@@ -155,7 +155,7 @@ function buildAdd(subRoute, path, navs, pRouteNames) {
 function buildEdit(subRoute, path, navs, pRouteNames) {
   return {
     path: path + "/" + path + "Edit/:name",
-    component: (resolve) => require([`@/app/${"form/designer/formEdit.vue"}`], resolve),
+    component: (resolve) => require([`@/app/${"form/config/formEdit.vue"}`], resolve),
     name: subRoute.name + "Edit",
     alwaysShow: true,
     meta: {
@@ -172,7 +172,7 @@ function buildEdit(subRoute, path, navs, pRouteNames) {
 function buildDetail(subRoute, path, navs, pRouteNames) {
   return {
     path: path + "/" + path + "Detail/:name",
-    component: (resolve) => require([`@/app/${"form/designer/formDetail.vue"}`], resolve),
+    component: (resolve) => require([`@/app/${"form/config/formDetail.vue"}`], resolve),
     name: subRoute.name + "Detail",
     alwaysShow: true,
     meta: {

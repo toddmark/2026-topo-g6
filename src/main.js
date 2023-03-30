@@ -6,6 +6,7 @@ import "normalize.css/normalize.css";
 import Element from "element-ui";
 import "./styles/element-variables.scss";
 import Hite from "@/components/hite";
+import wh from "@/app/form/material/warehouse.js";
 Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 
