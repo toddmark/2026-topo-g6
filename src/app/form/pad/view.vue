@@ -4,17 +4,17 @@
       <div class="blank">表单嵌套深度超过10, 不予显示</div>
     </el-col>
     <el-col v-else>
-      <el-col v-if="bind">aa
+      <el-col v-if="bind">
       <component :is="element.view" v-model="currentValue[element.property]" :formData="currentValue"
         :element="element" :form="form" :mode="mode" :depth="depth"
         v-show="localHidden" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
     </el-col>
-      <el-col v-else>bb
+      <el-col v-else>
       <component :is="element.view" v-model="currentValue" :formData="currentValue"
         :element="element" :form="form" :mode="mode" :depth="depth"
-        v-show="localHidden" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
+        :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
       </el-col>
@@ -73,6 +73,7 @@ export default {
     return {
       currentValue: null,
       scriptMap: {},
+      tp:null,
     };
   },
   created() {
