@@ -10,10 +10,10 @@ const material = {
     },
     style: {
     },
-    children: []
-  },
-  rules: {
-  },
+    children: [],
+    rules: {
+    },
+  }
 };
 
 export default material;

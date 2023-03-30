@@ -33,7 +33,7 @@ export default {
     element: {
       type: Object,
     },
-    metaClass: {
+    formClass: {
       type: Object,
     },
   },

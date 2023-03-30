@@ -7,26 +7,12 @@
             <el-collapse-item :title="field.properties.title" :key="field.name" :name="field.name">
               <div>
                 <el-col v-for="(child,index) in field.children" :key="index" :span="child.width">
-                  <view-pad v-if="child.type=='group' || child.type=='tab'" v-show="itemShow(child)" :ref="child.name"
-                    :mode="mode" :inSight="inSight" :data-id="dataId" :data-class="dataClass" :field="child"
-                    :label="child.label" :formData="formData" :scripts="getScripts(child.name)" :fields="fields"
-                    :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)" :acl="acl"
-                    :isWorkflow="isWorkflow" :orphanage.sync="orphanageL" @change="onChange" @delete="onDelete"
-                    @action="customAction">
-                  </view-pad>
-                  <view-pad v-else-if="child.bindName != null && child.bindName != ''"
+                  <view-pad
                     v-model="formData[child.bindName]" :property-name="child.bindName" v-show="itemShow(child)"
-                    :ref="child.name" :mode="mode" :inSight="inSight" :data-id="dataId" :data-class="dataClass"
+                    :ref="child.name" :mode="mode" :data-id="dataId"
                     :field="child" :label="child.label" :formData="formData" :scripts="getScripts(child.name)"
-                    :fields="fields" :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)" :acl="acl"
-                    :isWorkflow="isWorkflow" :orphanage.sync="orphanageL" @change="onChange" @delete="onDelete"
-                    @action="customAction">
-                  </view-pad>
-                  <view-pad v-else v-model="orphanageL[child.name]" v-show="itemShow(child)" :ref="child.name"
-                    :mode="mode" :inSight="inSight" :data-id="dataId" :data-class="dataClass" :field="child"
-                    :label="child.label" :formData="formData" :scripts="getScripts(child.name)" :fields="fields"
-                    :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)" :acl="acl"
-                    :isWorkflow="isWorkflow" :orphanage.sync="orphanageL" @change="onChange" @delete="onDelete"
+                    :fields="fields" :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)"
+                    @change="onChange" @delete="onDelete"
                     @action="customAction">
                   </view-pad>
                 </el-col>
@@ -62,19 +48,6 @@ export default {
       required: false,
       type: Object,
     },
-    inSight: {
-      type: Boolean,
-      required: false,
-      default: function () {
-        return true;
-      },
-    },
-    acl: {
-      required: false,
-    },
-    isWorkflow: {
-      required: false,
-    },
     mode: {
       required: false,
     },
@@ -92,14 +65,10 @@ export default {
         return 1;
       },
     },
-    orphanage: {
-      required: false,
-    },
   },
   data() {
     return {
       expandName: "",
-      orphanageL: this.orphanage,
     };
   },
   created() {
@@ -108,76 +77,9 @@ export default {
     }
   },
   watch: {
-    orphanage: {
-      handler(val) {
-        this.orphanageL = val;
-      },
-      deep: true,
-    },
-    orphanageL: {
-      handler(val) {
-        this.$emit("update:orphanage", val);
-      },
-      deep: true,
-      immediate: true,
-    },
   },
   methods: {
     onChange(val, info) {},
-    onDelete() {},
-    onChoose(evt) {
-      let selectIndex = evt.oldIndex;
-      let item = this.field.children[selectIndex];
-      this.$emit("selectItem", item);
-    },
-    customAction(action, info) {
-      this.$emit("action", action, info);
-    },
-    getScripts(name) {
-      if (this.scriptTree != null) {
-        let result = this.scriptTree[name];
-        if (result != null) {
-          return result;
-        } else {
-          return {};
-        }
-      }
-      return {};
-    },
-    itemReadonly(field) {
-      if (this.field.readonly) {
-        return true;
-      }
-
-      if (this.mode.type == "view") {
-        return true;
-      } else if (
-        this.mode.type != "add" &&
-        field.bindName != null &&
-        field.bindName != "" &&
-        this.isWorkflow
-      ) {
-        if (this.acl.write == null) {
-          return false;
-        } else {
-          let result = this.acl.write[field.bindName];
-          return result != true;
-        }
-      } else {
-        return false;
-      }
-    },
-    itemShow(field) {
-      if (field.hidden) {
-        return false;
-      }
-      if(field.bind == true && field.bindName != null && field.bindName != ""){
-        if(this.formData == null){
-          return this.formData.hasOwnProperty(field.bindName);
-        }
-      }
-      return true;
-    },
     validate() {
       return new Promise((resolve, reject) => {
         let left = this.field.children.length;

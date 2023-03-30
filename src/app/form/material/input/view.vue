@@ -1,19 +1,17 @@
 <template>
   <el-form ref="control_view" :model="shell" :rules="rules">
     <el-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="label">
-      <el-input v-model="shell.currentValue"
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         type="textarea" :autosize="autosize">
       </el-input>
     </el-form-item>
     <el-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="label">
-      <el-input v-model="shell.currentValue" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         show-password></el-input>
     </el-form-item>
     <el-form-item v-else prop="currentValue" :label="label">
-      <el-input v-model="shell.currentValue" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"></el-input>
+      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange"></el-input>
     </el-form-item>
   </el-form>
 </template>
@@ -33,15 +31,32 @@ export default {
     element: {
       required: false,
     },
+    mode: {
+      required: true,
+    },
+    form: {
+      required: false,
+    },
     formData: {
-      default: function () {
-        return {};
-      },
+      required: false,
+    },
+    parameters: {
+      required: false,
+      type: Object
     },
     readonly: {
       type: Boolean,
       required: false,
-      default: false,
+      default: function () {
+        return false;
+      },
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
     },
   },
   data() {
@@ -52,7 +67,7 @@ export default {
     };
   },
   created() {
-    this.setCurrentValue(v);
+      this.setCurrentValue(this.value);
   },
   watch: {
     value(val) {
@@ -73,10 +88,6 @@ export default {
     },
     onBlur(event) {
       this.$emit("blur", event);
-    },
-    onChange(val) {
-      this.$emit("change", val);
-      this.setDirty();
     },
     validate() {
       return new Promise((resolve, reject) => {

@@ -1,59 +1,33 @@
-function runOnLoad(mode, user, form, formData, orphanage, callback, sys) {
-  let name = "PAGE/onLoad";
-  if (form.scriptMap != null && form.scriptMap.hasOwnProperty(name)
-    && form.scriptMap[name] != null && form.scriptMap[name] != "") {
-    let scriptText = getScriptText(form.scriptMap[name], form.scriptTree.custom_functions);
-    if (scriptText != "") {
-      let fields = {}
-      try {
-        (new Function("mode", "user", "fields", "formData", "sysServices", "temp",
-          scriptText)(mode, user, fields, formData, buildSysServices(callback, sys), orphanage));
-      } catch (err) {
-        console.warn("form page onLoad script error", err);
-      }
-    }
-  }
-}
-
-function getScriptText(scriptText, customFunctions) {
-  if (customFunctions != null) {
-    let ks = Object.keys(customFunctions);
-    for (let k of ks) {
-      let f = customFunctions[k];
-      if (f != null && f.trim() != "") {
-        f = "\nfunction " + k + "{\n" + f + "\n}\n";
-        scriptText = scriptText + f;
-      }
-    }
-  }
-  return scriptText;
-}
-
-function runBeforeValidate(mode, user, form, formData, sys) {
-  let name = "PAGE/beforeValidate";
-  if (form.scriptMap != null && form.scriptMap.hasOwnProperty(name)
-    && form.scriptMap[name] != null && form.scriptMap[name] != "") {
-    let scriptText = getScriptText(form.scriptMap[name], form.scriptTree.custom_functions);
-    let fields = {}
+function onLoad(form, data, mode) {
+  let scriptText = getScriptText("onLoad", form.scripts, form.scripts);
+  if (scriptText != null) {
     try {
-      (new Function("mode", "user", "fields", "formData", "sysServices",
-        scriptText)(mode, user, fields, formData, buildSysServices(null, sys)));
+      (new Function("form", "data", "mode", "sysServices",
+        scriptText)(form, data, mode, buildSysServices(null)));
     } catch (err) {
-      console.warn("form page runBeforeValidate script error", err);
+      console.warn("form page onLoad script error", err);
     }
   }
 }
 
-function runPageValidate(mode, user, form, formData, sys) {
+function beforeValidate(form, data, mode) {
+  let scriptText = getScriptText("beforeValidate", form.scripts, form.scripts);
+  try {
+    (new Function("form", "data", "mode", "sysServices",
+      scriptText)(form, data, mode, buildSysServices(null)));
+  } catch (err) {
+    console.warn("form page beforeValidate script error", err);
+  }
+}
+
+function formValidate(form, data, mode) {
   return new Promise((resolve, reject) => {
     try {
-      let name = "PAGE/validate";
-      if (form.scriptMap != null && form.scriptMap.hasOwnProperty(name) && form.scriptMap[name] != null && form.scriptMap[name] != "") {
-        let scriptText = getScriptText(form.scriptMap[name], form.scriptTree.custom_functions);
-        let fields = {}
+      let scriptText = getScriptText("validate", form.scripts, form.scripts);
+      if (scriptText != null) {
         try {
-          (new Function("mode", "user", "fields", "formData", "sysServices", "resolve", "reject",
-            scriptText)(mode, user, fields, formData, buildSysServices(null, sys), resolve, reject));
+          (new Function("form", "data", "mode", "sysServices", "resolve", "reject",
+            scriptText)(form, data, mode, buildSysServices(null), resolve, reject));
         } catch (err) {
           console.warn("form page validate script error", err);
         }
@@ -61,109 +35,86 @@ function runPageValidate(mode, user, form, formData, sys) {
         resolve(true);
       }
     } catch (err) {
-      console.warn(name + " script error", err);
+      console.warn("form page validate script error", err);
       reject(err);
     }
   });
 }
 
-function runBeforeSubmit(mode, user, form, formData, sys) {
-  let name = "PAGE/beforeSubmit";
-  if (form.scriptMap != null && form.scriptMap.hasOwnProperty(name)
-    && form.scriptMap[name] != null && form.scriptMap[name] != "") {
-    let scriptText = getScriptText(form.scriptMap[name], form.scriptTree.custom_functions);
-    let fields = {};
+function beforeSubmit(form, data, mode) {
+  let scriptText = getScriptText("beforeSubmit", form.scripts, form.scripts);
+  if (scriptText != null) {
     try {
-      (new Function("mode", "user", "fields", "formData", "sysServices",
-        scriptText)(mode, user, fields, formData, buildSysServices(null, sys)));
+      (new Function("form", "data", "mode", "sysServices",
+        scriptText)(form, data, mode, buildSysServices(null)));
     } catch (err) {
       console.warn("form page beforeSubmit script error", err);
     }
   }
 }
 
-function runScript(customFunctions, scriptMap, name, mode, user, formFields, formData, argName, arg, info, orphanage, callback, sys) {
+function elementScript(element, method, params, formScripts, data, mode) {
   try {
-    if (
-      scriptMap.hasOwnProperty(name) &&
-      scriptMap[name] != null &&
-      scriptMap[name] != ""
-    ) {
-      let scriptText = getScriptText(scriptMap[name], customFunctions);
-      let fields = {};
-      new Function("mode", "user", "fields", "formData", "sysServices", argName, "info", "temp", scriptText)(
-        mode,
-        user,
-        fields,
-        formData,
-        buildSysServices(callback, sys),
-        arg,
-        info,
-        orphanage
-      );
+    let scriptText = getScriptText(method, element.scripts, formScripts);
+    if (scriptText != null) {
+      new Function("params", "data", "mode", "sysServices",
+        scriptText)(params, data, mode, buildSysServices(null),
+        );
     }
   } catch (err) {
-    console.warn(name + " script error", err);
+    console.warn(method + " script error", err);
   }
 }
 
-function runCustomFunction(scriptText, name, mode, user, formFields, formData, argName, arg, info, orphanage, callback, sys) {
-  try {
-    let fields = {}
-    new Function("mode", "user", "fields", "formData", "sysServices", argName, "info", "temp", scriptText)(
-      mode,
-      user,
-      fields,
-      formData,
-      buildSysServices(callback, sys),
-      arg,
-      info,
-      orphanage
-    );
-  } catch (err) {
-    console.warn(name + " script error", err);
-  }
-}
-
-function runValidate(scriptText, mode, user, formFields, formData, orphanage, sys) {
-  return new Promise((resolve, reject) => {
+function validate(element, data, formScripts, mode, resolve, reject) {
     try {
-      let fields = {}
-      let result = new Function("mode", "user", "fields", "formData", "sysServices", "temp", scriptText)(
-        mode,
-        user,
-        fields,
-        formData,
-        buildSysServices(null, sys),
-        orphanage
-      );
-      if (result != null) {
-        if (result.valid == true) {
-          resolve(true);
-        } else {
-          reject(result.message);
-        }
-      } else {
+      let scriptText = getScriptText("validate", element.scripts, formScripts);
+      if(scriptText != null){
+        new Function("data", "mode", "sysServices", "resolve", "reject",
+          scriptText)(data, mode, buildSysServices(null), resolve, reject);
+      }else{
         resolve(true);
       }
     } catch (err) {
-      console.warn(name + " script error", err);
+      console.warn("validate script error", err);
       reject(false);
     }
-  });
 }
 
-function buildSysServices(callback, sys) {
-  return {
+function getScriptText(key, scripts, formScripts) {
+  if (scripts == null || scripts[key] == null || scripts[key].trim().length == 0) {
+    return null;
   }
+  let scriptText = scripts[key];
+  if (scripts != null) {
+    let methods = Object.keys(formScripts);
+    for (let method of methods) {
+      if (method == "onLoad" || method == "beforeValidate" || method == "validate" || method == "beforeSubmit") {
+        continue;
+      }
+      let script = formScripts[method];
+      if (script != null) {
+        let text = script.script;
+        if (text != null && text.length > 0) {
+          text = "\nfunction " + method + "(" + script.parameters + "){\n" + text + "\n}\n";
+          scriptText = scriptText + text;
+        }
+      }
+    }
+  }
+  return scriptText;
+}
+
+function buildSysServices(callback) {
+  let sys = {callback: callback, message: this.$message, fresh: this.$forceUpdate };
+  return sys;
 }
 
 export default {
-  runOnLoad: runOnLoad,
-  runBeforeValidate: runBeforeValidate,
-  runPageValidate: runPageValidate,
-  runBeforeSubmit: runBeforeSubmit,
-  runScript: runScript,
-  runCustomFunction: runCustomFunction,
-  runValidate: runValidate,
+  onLoad,
+  beforeValidate,
+  formValidate,
+  beforeSubmit,
+  elementScript: elementScript,
+  validate: validate,
 }

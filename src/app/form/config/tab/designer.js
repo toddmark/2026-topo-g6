@@ -17,7 +17,7 @@ export default {
     form: {
       required: false,
     },
-    metaClass: {
+    formClass: {
       type: Object,
     },
   },

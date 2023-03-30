@@ -67,7 +67,7 @@
                   </hite-row>
                 </main>
               </el-tab-pane>
-              <el-tab-pane label="设计器">设计器</el-tab-pane>
+              <el-tab-pane label="预览">预览</el-tab-pane>
               <el-tab-pane label="脚本">脚本</el-tab-pane>
             </el-tabs>
           </hite-form>

@@ -4,16 +4,26 @@
       <div class="blank">表单嵌套深度超过10, 不予显示</div>
     </el-col>
     <el-col v-else>
-      <component :is="element.view" ref="viewpad" v-show="show" :inSight="inSight" :element="element" :depth="depth" 
-        v-model="currentValue" :data-id="dataId" :data-class="dataClass" :formData="formData"
-        :fields="fields" :scriptTree="scriptTree" :isWorkflow="isWorkflow" :mode="mode" :orphanage.sync="orphanageL" :readonly="localReadonly"
-        @delete="onDelete" @focus="onFocus" @blur="onBlur" @change="onChange" @action="customAction" @dirty="onDirty">
+      <el-col v-if="bind">aa
+      <component :is="element.view" v-model="currentValue[element.property]" :formData="currentValue"
+        :element="element" :form="form" :mode="mode" :depth="depth"
+        v-show="localHidden" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
+    </el-col>
+      <el-col v-else>bb
+      <component :is="element.view" v-model="currentValue" :formData="currentValue"
+        :element="element" :form="form" :mode="mode" :depth="depth"
+        v-show="localHidden" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange" @dirty="onDirty" ref="viewpad">
+      </component>
+      </el-col>
     </el-col>
   </el-col>
 </template>
 
 <script>
+import formUtils from "@/app/form/service/formUtils";
 import scriptUtils from "@/app/form/service/scriptUtils";
 
 export default {
@@ -23,34 +33,25 @@ export default {
   },
   props: {
     value: {},
-    propertyName: {},
     element: {
       required: false,
       type: Object,
+    },
+    mode: {
+      required: true,
+    },
+    form: {
+      required: false,
+    },
+    parameters: {
+      required: false,
+      type: Object,
+
     },
     depth: {
       type: Number,
       default() {
         return 1;
-      },
-    },
-    fields: {
-      required: false,
-    },
-    acl: {
-      required: false,
-    },
-    isWorkflow: {
-      required: false,
-    },
-    mode: {
-      required: false,
-    },
-    inSight: {
-      type: Boolean,
-      required: false,
-      default: function () {
-        return true;
       },
     },
     readonly: {
@@ -60,32 +61,18 @@ export default {
         return false;
       },
     },
-    scripts: {
+    hidden: {
+      type: Boolean,
       required: false,
-      type: Object,
-    },
-    scriptTree: {
-      required: false,
-      type: Object,
-    },
-    formData: {
-      type: Object,
-    },
-    dataId: {
-      required: false,
-    },
-    dataClass: {
-      required: false,
-    },
-    orphanage: {
-      required: false,
+      default: function () {
+        return false;
+      },
     },
   },
   data() {
     return {
       currentValue: null,
       scriptMap: {},
-      orphanageL: this.orphanage,
     };
   },
   created() {
@@ -93,181 +80,79 @@ export default {
     if (this.scripts != null) {
       this.scriptMap = this.scripts;
     }
-    this.field.value = this.currentValue;
   },
   watch: {
     value: {
       handler(val) {
         this.currentValue = val;
-        this.field.value = val;
       },
       deep: true,
     },
     currentValue(val) {
-      this.field.value = val;
-      this.$emit("change", val, this.field.bindName);
-    },
-    orphanage: {
-      handler(val) {
-        this.orphanageL = val;
-      },
-      deep: true,
-    },
-    orphanageL: {
-      handler(val) {
-        this.$emit("update:orphanage", val);
-      },
-      deep: true,
+      this.$emit("change", val);
     },
   },
   components: {},
   methods: {
-    onDelete(item) {
-      this.$emit("delete", item, this.propertyName);
-    },
     onFocus(event) {
-      scriptUtils.runScript(
-        this.scriptTree,
-        this.scriptMap,
-        "focus",
-        this.getMode(),
-        this.$store.state.user,
-        this.fields,
-        this.formData,
-        "event",
-        event,
-        null,
-        this.orphanage,
-        this.callback,
-        { message: this.$message, fresh: this.$forceUpdate }
-      );
+      scriptUtils.elementScript(this.element, "focus", event, this.form.scripts, this.currentValue, this.getMode());
     },
     onBlur(event) {
-      scriptUtils.runScript(
-        this.scriptTree,
-        this.scriptMap,
-        "blur",
-        this.getMode(),
-        this.$store.state.user,
-        this.fields,
-        this.formData,
-        "event",
-        event,
-        null,
-        this.orphanage,
-        this.callback,
-        { message: this.$message, fresh: this.$forceUpdate }
-      );
+      scriptUtils.elementScript(this.element, "blur", event, this.form.scripts, this.currentValue, this.getMode());
     },
-    onChange(val, info) {
-      scriptUtils.runScript(
-        this.scriptTree.custom_functions,
-        this.scriptMap,
-        "change",
-        this.getMode(),
-        this.$store.state.user,
-        this.fields,
-        this.formData,
-        "val",
-        val,
-        info,
-        this.orphanage,
-        this.callback,
-        { message: this.$message, fresh: this.$forceUpdate }
-      );
-      let o = JSON.parse(JSON.stringify(this.orphanage));
-      this.$emit("update:orphanage", o);
+    onChange(val) {
+      // scriptUtils.elementScript(this.element, "change", val, this.form.scripts, this.currentValue, this.getMode());
       this.$emit("dirty", val);
     },
-    onDirty(){
+    onDirty() {
       this.$emit("dirty");
     },
-    customAction(action, info) {
-      let start = action + "(";
-      let text = null;
-      if(this.scriptTree != null && this.scriptTree.custom_functions != null){
-        let ks = Object.keys(this.scriptTree.custom_functions);
-        for(let k of ks){
-          if(k.startsWith(start)){
-            text = this.scriptTree.custom_functions[k];
-            break;
-          }
-        }
-      }
-      if (text != null) {
-        scriptUtils.runCustomFunction(
-          text,
-          "custom",
-          this.getMode(),
-          this.$store.state.user,
-          this.fields,
-          this.formData,
-          "action",
-          action,
-          info,
-          this.orphanage,
-          this.callback,
-          { message: this.$message, fresh: this.$forceUpdate }
-        );
-      }
-    },
     validate() {
-      if (
-        this.scriptMap != null &&
-        this.scriptMap.validate != null &&
-        this.scriptMap.validate != ""
-      ) {
-        let scriptText = scriptUtils.getScriptText(
-          this.scriptMap["validate"],
-          this.scriptTree.custom_functions
-        );
-        return scriptUtils.runValidate(
-          scriptText,
-          this.getMode(),
-          this.$store.state.user,
-          this.fields,
-          this.formData,
-          this.orphanage,
-          { message: this.$message, fresh: this.$forceUpdate }
-        );
-      } else if (
-        this.$refs.viewpad != null &&
-        this.$refs.viewpad.validate != null &&
-        this.field.hidden != true
-      ) {
-        return this.$refs.viewpad.validate();
-      } else {
-        return new Promise((resolve, reject) => {
-          resolve(true);
-        });
-      }
-    },
-    callback(name, val) {
-      this.orphanageL = Object.assign(this.orphanageL, val);
-    },
-    getMode() {
-      let formMode = {
-        id: this.formData.id,
-      };
-      if (this.mode != null) {
-        if (typeof this.mode === "string") {
-          formMode.type = this.mode;
+      return new Promise((resolve, reject) => {
+        if (this.$refs.viewpad != null && this.$refs.viewpad.validate != null && this.localHidden != true) {
+          scriptUtils.validate(this.element, this.currentValue, this.form.scripts, this.getMode(), resolve, reject);
         } else {
-          formMode = this.mode;
+          resolve(true);
         }
+      });
+    },
+    getMode(action) {
+      let mode = JSON.parse(JSON.stringify(this.mode));
+      if (mode.type == "edit") {
+        mode.id = this.currentValue.id;
       }
-      return formMode;
+      mode.action = action;
     },
   },
   computed: {
-    show() {
-      return this.field.hidden != true;
+    bind(){
+      if(formUtils.isGroupType(this.element.type)){
+        return false;
+      }
+      if(this.element.property == null || this.element.property == ""){
+        return false;
+      }
+      return true;
     },
-    localReadonly(){
-      return this.readonly;
+    localHidden() {
+      if(this.hidden == true){
+        return true;
+      }
+
+      if(this.element.hidden == true){
+        return true;
+      }
+      return false;
     },
-    currentUserName() {
-      return this.$store.state.user.username;
+    localReadonly() {
+      if(this.readonly == true){
+        return true;
+      }
+
+      if(this.element.readonly == true){
+        return true;
+      }
+      return false;
     },
   },
 };

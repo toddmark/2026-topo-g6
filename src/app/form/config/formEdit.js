@@ -1,9 +1,10 @@
 import formService from "@/api/form/formService";
 import designer from "./tab/designer.vue";
+import overview from "./tab/overview.vue";
 
 export default {
   name: 'formEdit',
-  components: {designer},
+  components: {designer, overview},
   props: {
     name: ""
   },

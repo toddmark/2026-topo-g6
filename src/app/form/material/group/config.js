@@ -1,7 +1,7 @@
 const material = {
   label: "组",
   index: 20,
-  category:"layout",
+  category: "layout",
   disabled: true,
 
   data: {
@@ -11,8 +11,8 @@ const material = {
     style: {
     },
     children: [],
-  },
-  rules: {
+    rules: {
+    },
   },
 };
 

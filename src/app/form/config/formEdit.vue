@@ -69,7 +69,10 @@
             <el-tab-pane label="设计器">
               <designer v-if="form.id != null" v-model="form"></designer>
             </el-tab-pane>
-            <el-tab-pane label="脚本">脚本</el-tab-pane>
+            <el-tab-pane label="脚本">脚本</el-tab-pane>            
+            <el-tab-pane label="预览">
+              <overview v-if="form.id != null" :form="form"></overview>
+            </el-tab-pane>
           </el-tabs>
         </hite-form>
       </section>
@@ -78,6 +81,7 @@
 </template>
   
   <script src="./formEdit.js">
+import overview from '../editor/tab/overview.vue';
 </script>
 
 <style lang="scss" scoped>

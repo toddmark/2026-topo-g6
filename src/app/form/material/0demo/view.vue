@@ -33,11 +33,6 @@ export default {
     element: {
       required: false,
     },
-    formData: {
-      default: function () {
-        return {};
-      },
-    },
     readonly: {
       type: Boolean,
       required: false,

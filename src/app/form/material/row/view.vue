@@ -19,15 +19,32 @@ export default {
     element: {
       required: false,
     },
+    mode: {
+      required: true,
+    },
+    form: {
+      required: false,
+    },
     formData: {
-      default: function () {
-        return {};
-      },
+      required: false,
+    },
+    parameters: {
+      required: false,
+      type: Object
     },
     readonly: {
       type: Boolean,
       required: false,
-      default: false,
+      default: function () {
+        return false;
+      },
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
     },
   },
   data() {
