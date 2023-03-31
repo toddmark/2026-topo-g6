@@ -3,7 +3,7 @@
     <div ref="scrollPane" class="tags-view-wrapper">
       <vuedraggable class="drag-wrapper" v-model="visitedViews" chosen-class="chosen" force-fallback="true" group="people" animation="1000">
         <div class="tab-item" :class="tag.path === $route.path?'active':''" v-for="(tag, index) in visitedViews" :key="tag.fullPath" @contextmenu.prevent="openMenu(tag, $event)">
-            <router-link style="display: inline-block; padding-left: 16px; padding-right: 4px;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
+            <router-link class="tab-title" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
               <span class="tab-item-title">{{ tag.title }}</span>                      
             </router-link>
             <div class="tab-item-btns">
@@ -229,9 +229,14 @@
       .tab-item:last-child {
         border-top-right-radius: 4px;
       }
+      .tab-title {
+        display: inline-block; 
+        padding-left: 16px; 
+        padding-right: 4px;
+        cursor: pointer;
+      }
       .tab-item-title {
         display: inline-block;
-        cursor: pointer;
         font-size: 14px;
         font-weight: 400;
         color: #FFFFFF;
