@@ -3,19 +3,19 @@
     <div ref="scrollPane" class="tags-view-wrapper">
       <vuedraggable class="drag-wrapper" v-model="visitedViews" chosen-class="chosen" force-fallback="true" group="people" animation="1000">
         <div class="tab-item" :class="tag.path === $route.path?'active':''" v-for="(tag, index) in visitedViews" :key="tag.fullPath" @contextmenu.prevent="openMenu(tag, $event)">
-            <router-link style="display: inline-block; margin-right: 4px;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
+            <router-link style="display: inline-block; padding-left: 16px; padding-right: 4px;" :to="{ path: tag.path, query: querys(tag), fullPath: tag.fullPath }" tag="span">
               <span class="tab-item-title">{{ tag.title }}</span>                      
             </router-link>
             <div class="tab-item-btns">
-              <span class="tab-item-btn" v-if="isActive(tag.path)">
+              <span class="tab-item-btn" v-if="isActive(tag.path)" @click="fullScreen(tag)">
                 <!-- <i class="icon-item el-icon-view" title="全屏" @click="fullScreen(tag)"></i> -->
-                <svg-icon class="icon-item fullscreen" icon-class="fullscreen" title="全屏" @click="fullScreen(tag)"/>
+                <svg-icon class="icon-item fullscreen" icon-class="fullscreen" title="全屏"/>
               </span>
-              <span class="tab-item-btn" v-if="isActive(tag.path)">
+              <span class="tab-item-btn" v-if="isActive(tag.path)" @click="refresh(tag)">
                 <!-- <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i> -->
-                <svg-icon class="icon-item white-refresh" icon-class="white-refresh" title="刷新" @click="refresh(tag)"/>
+                <svg-icon class="icon-item white-refresh" icon-class="white-refresh" title="刷新"/>
               </span>
-              <span class="tab-item-btn">
+              <span class="tab-item-btn" @click="handleClose(tag)">
                 <!-- <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i> -->
                 <svg-icon class="icon-item white-close" icon-class="white-close" title="关闭" @click="handleClose(tag)"/>
               </span>
@@ -172,12 +172,14 @@
           },
           openMenu(tag, e) {
             this.activeMenu = tag
-            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
-            let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
+            // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
+            // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
             let _menu = document.querySelector('#custom-menu');
             _menu.style.display = 'block';
-            _menu.style.left = e.clientX + scrollLeft + 'px';
-            _menu.style.top = e.clientY + scrollTop + 'px';
+            // _menu.style.left = e.clientX + scrollLeft + 'px';
+            // _menu.style.top = e.clientY + scrollTop + 'px';
+            _menu.style.left = e.clientX + 10 + 'px';
+            _menu.style.top = e.clientY + 10 + 'px';
           },
           closeMenu() {
               this.visible = false;
@@ -207,7 +209,7 @@
         background: rgba(70,77,90,0.6);
         border: 1px solid #21262E;
         border-bottom: 0 none;
-        padding: 0 12px 0 16px;
+        padding: 0 12px 0 0px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -234,6 +236,7 @@
         font-weight: 400;
         color: #FFFFFF;
         line-height: 38px;
+        height: 38px;
       }
       .tab-item-btns {
         // display: inline-block;
@@ -244,12 +247,14 @@
         cursor: pointer;
         padding-left: 4px;
         padding-right: 4px;
+        line-height: 38px;
+        height: 38px;
         .icon-item {
           font-size: 14px;
           font-weight: 400;
           color: #FFFFFF;
           line-height: 24px;
-    
+          vertical-align: middle;
         }
       }
     }
@@ -258,7 +263,7 @@
 /* 自定义右键菜单 */
 #custom-menu {
     display: none;
-    position: absolute;
+    position: fixed;
     z-index: 999;
     width: 150px;
     border: 1px solid #ccc;
