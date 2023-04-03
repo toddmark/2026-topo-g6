@@ -247,11 +247,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success',
-                onClose: () => {
-                  this.$toPage({ name: 'metrics' }, true)
-                }
+                type: 'success'                                
               });
+              this.$toPage({ name: 'metrics' }, true)
             } else {
               this.$message.error(res.message);
             }

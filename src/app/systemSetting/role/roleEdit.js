@@ -478,13 +478,10 @@ export default {
         if (res.status === 200) {
           this.$message({
             message: '编辑成功',
-            type: 'success',
-            onClose: () => {
-              roleService.refreshCache(this.$route.params.id)
-              // this.$router.go(-1)
-              this.$toPage({ name: "role", }, true)
-            }
+            type: 'success'
           });
+          roleService.refreshCache(this.$route.params.id)
+          this.$toPage({ name: "role", }, true)
         } else {
           this.$message.error(res.message);
         }

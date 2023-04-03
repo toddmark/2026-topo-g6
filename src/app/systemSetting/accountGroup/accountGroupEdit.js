@@ -370,11 +370,9 @@ export default {
         if (res.status === 200) {
           this.$message({
             message: '编辑成功',
-            type: 'success',
-            onClose: () => {
-              this.$toPage({ name: "accountGroup", }, true);
-            }
+            type: 'success'
           })
+          this.$toPage({ name: "accountGroup", }, true);
         } else {
           this.$message.error(res.message)
         }

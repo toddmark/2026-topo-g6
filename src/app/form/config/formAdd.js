@@ -5,7 +5,8 @@ export default {
   components: {classSelector},
   name: 'formAdd',
   props: {
-    category: {}
+    category: {},
+    name: ""
   },
   data() {
     return {
@@ -19,21 +20,12 @@ export default {
         flag: '1',
         dataSource: {}
       },
-      // back: {
-      //   name: null,
-      //   label: null,
-      //   category: null,
-      //   style: {},
-      //   parameters: {},
-      //   description: null,
-      //   flag: '1'
-      // },
       rules: {
         name: [
           { required: true, message: '请输入表单标识', trigger: 'blur' }
         ]
       },
-      localCategory: this.category
+      localName :this.name
     }
   },
   created() {
@@ -49,18 +41,13 @@ export default {
           if (this.form.label == '')
             this.form.label = this.form.name
 
-          // this.back.name = this.form.name
-          // this.back.label = this.form.label
-          // this.back.dataSource = this.form.dataSource
-          // this.back.category =  this.localCategory
-          // this.back.description = this.form.description
           formService.addForm(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "新增成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'resourceForm' }, true)
+              this.$toPage({ name: this.localName.replace('Add','') }, true)
             } else
               this.$message.error(res.message)
           })
