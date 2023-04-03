@@ -49,6 +49,9 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
+                      <hite-form-item label="资源类型">
+                        <class-selector v-model="form.source"></class-selector>
+                    </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>

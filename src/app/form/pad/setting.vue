@@ -7,6 +7,10 @@
       <style-setting v-model="value.style">
       </style-setting>
     </el-tab-pane>
+    <el-tab-pane label="脚本" name="script">
+      <style-setting v-model="value.script">
+      </style-setting>
+    </el-tab-pane>
   </el-tabs>
 </template>
 

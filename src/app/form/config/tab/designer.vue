@@ -37,7 +37,7 @@
             <el-header>
               <span>预留的按钮区域</span>
             </el-header>
-            <draggable v-model="form.elements" v-bind="designerOptions">
+            <draggable v-model="form.elements" v-bind="designerOptions" @choose="onChoose">
               <transition-group type="transition" :name="'flip-list'" tag="el-row" style="padding:4px;min-height: calc(100vh - 390px);">
                 <el-col v-for="(element, index) in form.elements" :key="'form_comp' + index">
                   <drag-pad v-model="value" :element="element" @select="onSelect">
@@ -53,7 +53,13 @@
       <el-row>
         <setting v-if="selectElement !=null" v-model="selectElement" :form-class="formClass">
         </setting>
-        <span v-else>设置区域</span>
+        <span v-else>
+          <el-form label-width="70px">
+            <el-form-item>
+              <el-input v-model="form.parameters.labelWidth"></el-input>
+            </el-form-item>
+          </el-form>
+        </span>
       </el-row>
     </el-col>
   </el-row>

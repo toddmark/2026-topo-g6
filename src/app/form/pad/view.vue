@@ -1,18 +1,18 @@
 <template>
-  <el-col>
+  <el-col v-show="!localHidden">
     <el-col v-if="depth > 10" class="blank_pad">
       <div class="blank">表单嵌套深度超过10, 不予显示</div>
     </el-col>
     <el-col v-else>
       <el-col v-if="bind">
-      <component :is="element.view" v-model="currentValue[element.property]" :formData="currentValue"
+      <component :is="element.view" v-model="currentValue[element.property]" :data="currentValue"
         :element="element" :form="form" :mode="mode" :depth="depth"
-        v-show="localHidden" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
+        :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
     </el-col>
       <el-col v-else>
-      <component :is="element.view" v-model="currentValue" :formData="currentValue"
+      <component :is="element.view" v-model="currentValue" :data="currentValue"
         :element="element" :form="form" :mode="mode" :depth="depth"
         :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" @dirty="onDirty" ref="viewpad">
@@ -42,11 +42,6 @@ export default {
     },
     form: {
       required: false,
-    },
-    parameters: {
-      required: false,
-      type: Object,
-
     },
     depth: {
       type: Number,

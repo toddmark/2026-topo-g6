@@ -8,9 +8,9 @@
               <div>
                 <el-col v-for="(child,index) in field.children" :key="index" :span="child.width">
                   <view-pad
-                    v-model="formData[child.bindName]" :property-name="child.bindName" v-show="itemShow(child)"
+                    v-model="data[child.bindName]" :property-name="child.bindName"
                     :ref="child.name" :mode="mode" :data-id="dataId"
-                    :field="child" :label="child.label" :formData="formData" :scripts="getScripts(child.name)"
+                    :field="child" :label="child.label" :data="data" :scripts="getScripts(child.name)"
                     :fields="fields" :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)"
                     @change="onChange" @delete="onDelete"
                     @action="customAction">
@@ -27,7 +27,7 @@
 
 <script>
 import viewPad from "@/app/form/pad/view.vue";
-import mixins from "../mixins.js";
+import mixins from "@/app/form/material/viewMixins.js";
 
 export default {
   mixins: [mixins],
@@ -35,7 +35,7 @@ export default {
     viewPad,
   },
   props: {
-    formData: {
+    data: {
       default: function () {
         return {};
       },

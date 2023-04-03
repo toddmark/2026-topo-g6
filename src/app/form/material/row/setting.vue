@@ -11,6 +11,9 @@
         <el-form-item label="只读">
           <el-switch v-model="element.readonly"></el-switch>
         </el-form-item>
+        <el-form-item label="隐藏">
+          <el-switch v-model="element.hidden"></el-switch>
+        </el-form-item>
         <el-form-item label="布局">
           <el-radio-group v-model="element.parameters.columns">
             <el-radio :label="1">一行一列</el-radio><el-radio :label="2">一行两列</el-radio>

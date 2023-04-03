@@ -31,6 +31,11 @@ export default {
   created() {
   },
   methods: {
+    onChoose(evt) {
+        let selectIndex = evt.oldIndex;
+        let element = this.form.elements[selectIndex];
+        this.selectElement = element;
+    },
     onSelect(element) {
       this.selectElement = element;
     },

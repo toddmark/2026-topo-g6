@@ -8,7 +8,7 @@
                             <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
                                 <el-col v-for="(child, index) in element.children"
                                     :key="child.name" :span="child.width">
-                                    <drag-pad v-model="child.defaultValue" :element="child" @select="onSelect">
+                                    <drag-pad v-model="value" :element="child" @select="onSelect">
                                     </drag-pad>
                                 </el-col>
                             </transition-group>
@@ -32,6 +32,7 @@ export default {
         draggable
     },
     props: {
+        value:{},
         element: {
             required: false
         },

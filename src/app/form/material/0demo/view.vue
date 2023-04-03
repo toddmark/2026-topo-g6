@@ -1,17 +1,17 @@
 <template>
   <el-form ref="control_view" :model="shell" :rules="rules">
-    <el-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="label">
+    <el-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue"
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         type="textarea" :autosize="autosize">
       </el-input>
     </el-form-item>
-    <el-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="label">
+    <el-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" 
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         show-password></el-input>
     </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="label">
+    <el-form-item v-else prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" 
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"></el-input>
     </el-form-item>
@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import mixins from "../mixins.js";
+import mixins from "@/app/form/material/viewMixins.js";
 
 export default {
   mixins: [mixins],

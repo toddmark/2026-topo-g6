@@ -1,15 +1,19 @@
 <template>
-  <el-row>
-    <el-col style="background: #e5e9f2;"></el-col>
+  <el-row :gutter="20" style="background: #e5e9f2; min-height: 50px;">
+    <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12">
+      <view-pad v-model="value" :mode="mode" :element="child" :form="form">
+      </view-pad>
+    </el-col>
   </el-row>
 </template>
 
 <script>
-import mixins from "../mixins.js";
+import mixins from "@/app/form/material/viewMixins.js";
+import viewPad from "@/app/form/pad/view.vue";
 
 export default {
   mixins: [mixins],
-  components: {},
+  components: {viewPad},
   model: {
     prop: "value",
     event: ["change"],
@@ -25,12 +29,8 @@ export default {
     form: {
       required: false,
     },
-    formData: {
+    data: {
       required: false,
-    },
-    parameters: {
-      required: false,
-      type: Object
     },
     readonly: {
       type: Boolean,
@@ -55,7 +55,7 @@ export default {
     };
   },
   created() {
-    this.setCurrentValue(v);
+    this.setCurrentValue(this.value);
   },
   watch: {
     value(val) {
@@ -101,8 +101,8 @@ export default {
   computed: {
     autosize() {
       return {
-        minRows: this.element.parameters.rows,
-        maxRows: this.element.parameters.rows,
+        minRows: localParameters.rows,
+        maxRows: localParameters.rows,
       };
     },
     rules() {
@@ -111,7 +111,7 @@ export default {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);
         }
-        if (this.element.parameters.required) {
+        if (this.localParameters.required) {
           rules.currentValue[0].required = true;
         }
       }

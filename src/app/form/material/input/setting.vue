@@ -7,6 +7,7 @@
         </el-form-item>
         <el-form-item label="名称">
           <el-input v-model="element.label"></el-input>
+          <el-input v-model="element.parameters.labelWidth" size="mini" />
         </el-form-item>
         <el-form-item label="只读">
           <el-switch v-model="element.readonly"></el-switch>

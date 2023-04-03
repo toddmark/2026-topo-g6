@@ -1,7 +1,7 @@
 <template>
   <el-row>
     <div @mouseenter="() => { showDelete = true; }" @mouseleave="() => { showDelete = false; }">
-      <el-col :span="24" @click.native="onSelect">
+      <el-col :span="24">
         <component :is="element.drag" :value="value" :element="element" @select="onSelect">
         </component>
       </el-col>
@@ -35,8 +35,8 @@ export default {
   },
   created() { },
   methods: {
-    onSelect() {
-      this.$emit("select", this.element);
+    onSelect(element) {
+      this.$emit("select", element);
     },
     onDelete() {
       this.$emit("delete", this.element);

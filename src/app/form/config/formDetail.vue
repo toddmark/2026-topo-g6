@@ -12,8 +12,7 @@
             label-position="right"
             label-width="120px"
             ref="form"
-            class="content-form"
-          >
+            class="content-form">
             <el-tabs type="border-card">
               <el-tab-pane>
                 <span slot="label"><i class="el-icon-date"></i> 概况</span>
@@ -49,6 +48,9 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
+                      <hite-form-item label="资源类型">
+                        <class-selector v-model="form.dataSource"></class-selector>
+                    </hite-form-item>
                     </hite-col>
                   </hite-row>
                   <hite-row>

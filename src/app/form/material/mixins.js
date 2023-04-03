@@ -24,9 +24,6 @@ export default {
     }
   },
   computed: {
-    label(){
-      return this.element.label;
-    },
     localHidden() {
       if(this.hidden == true){
         return true;
@@ -46,6 +43,9 @@ export default {
         return true;
       }
       return false;
+    },
+    localParameters() {
+      return Object.assign(this.form.parameters, this.element.parameters);
     },
   },
 }

@@ -1,6 +1,8 @@
 import formService from "@/api/form/formService";
+import classSelector from "@/app/components/cascader/index.vue";
 
 export default {
+  components: {classSelector},
   name: 'formAdd',
   props: {
     category: {}

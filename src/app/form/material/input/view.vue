@@ -1,15 +1,15 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules">
-    <el-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="label">
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="localParameters.labelWidth">
+    <el-form-item v-if="localParameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         type="textarea" :autosize="autosize">
       </el-input>
     </el-form-item>
-    <el-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="label">
+    <el-form-item v-else-if="localParameters.inputType == 'password'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         show-password></el-input>
     </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="label">
+    <el-form-item v-else prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange"></el-input>
     </el-form-item>
@@ -17,10 +17,11 @@
 </template>
 
 <script>
-import mixins from "../mixins.js";
+import viewMixins from "@/app/form/material/viewMixins.js";
+import mixins from "@/app/form/material/mixins.js";
 
 export default {
-  mixins: [mixins],
+  mixins: [mixins, viewMixins],
   components: {},
   model: {
     prop: "value",
@@ -37,12 +38,8 @@ export default {
     form: {
       required: false,
     },
-    formData: {
+    data: {
       required: false,
-    },
-    parameters: {
-      required: false,
-      type: Object
     },
     readonly: {
       type: Boolean,
@@ -81,7 +78,9 @@ export default {
   },
   methods: {
     setCurrentValue(val) {
-      this.shell.currentValue = val;
+      if(val != null){
+        this.shell.currentValue = this.data[this.element.property];
+      }
     },
     onFocus(event) {
       this.$emit("focus", event);
@@ -109,8 +108,8 @@ export default {
   computed: {
     autosize() {
       return {
-        minRows: this.element.parameters.rows,
-        maxRows: this.element.parameters.rows,
+        minRows: this.localParameters.rows,
+        maxRows: this.localParameters.rows,
       };
     },
     rules() {
@@ -119,7 +118,7 @@ export default {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);
         }
-        if (this.element.parameters.required) {
+        if (this.localParameters.required) {
           rules.currentValue[0].required = true;
         }
       }
