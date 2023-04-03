@@ -1,5 +1,5 @@
 <template>
-  <el-row :gutter="20" style="background: #e5e9f2; min-height: 50px;">
+  <el-row :gutter="20" :style="localStyle">
     <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12">
       <view-pad v-model="value" :mode="mode" :element="child" :form="form">
       </view-pad>
@@ -8,11 +8,12 @@
 </template>
 
 <script>
-import mixins from "@/app/form/material/viewMixins.js";
+import viewMixins from "@/app/form/material/viewMixins.js";
+import mixins from "@/app/form/material/mixins.js";
 import viewPad from "@/app/form/pad/view.vue";
 
 export default {
-  mixins: [mixins],
+  mixins: [mixins, viewMixins],
   components: {viewPad},
   model: {
     prop: "value",

@@ -9,6 +9,9 @@ const advanced = [];
 
 const warehouse = {
   boxes: {"layout": layout, "basic": basic ,"advanced": advanced },
+  getConfig(type){
+    return cache.get(type);
+  },
   getMaterial(select, form) {
     let config = cache.get(select.type);
     let data = config.data;

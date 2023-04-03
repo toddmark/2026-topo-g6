@@ -1,14 +1,14 @@
 <template>
   <el-tabs v-model="activeName" type="card">
     <el-tab-pane label="基本信息" name="basic">
-      <component :is="value.setting" :element="value" :form-class="formClass"></component>
+      <component :is="setting" :element="value" :form-class="formClass"></component>
     </el-tab-pane>
     <el-tab-pane label="样式信息" name="style">
       <style-setting v-model="value.style">
       </style-setting>
     </el-tab-pane>
-    <el-tab-pane label="脚本" name="script">
-      <style-setting v-model="value.script">
+    <el-tab-pane label="脚本" name="scripts">
+      <style-setting v-model="value.scripts">
       </style-setting>
     </el-tab-pane>
   </el-tabs>
@@ -16,6 +16,7 @@
 
 <script>
 import styleSetting from "../item/style.vue"
+import warehouse from "@/app/form/material/warehouse.js";
 
 export default {
   model: {
@@ -35,6 +36,12 @@ export default {
     return {
       activeName: 'basic'
     };
+  },
+  computed: {
+    setting(){
+      let config = warehouse.getConfig(this.value.type);
+      return config.setting;
+    }
   }
 };
 </script>

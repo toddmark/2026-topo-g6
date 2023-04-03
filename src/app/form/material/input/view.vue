@@ -2,16 +2,17 @@
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="localParameters.labelWidth">
     <el-form-item v-if="localParameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        type="textarea" :autosize="autosize">
+        type="textarea" :autosize="autosize" :style="localStyle">
       </el-input>
     </el-form-item>
     <el-form-item v-else-if="localParameters.inputType == 'password'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+      :style="localStyle"
         show-password></el-input>
     </el-form-item>
     <el-form-item v-else prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange"></el-input>
+        @change="onChange"  :style="localStyle"></el-input>
     </el-form-item>
   </el-form>
 </template>

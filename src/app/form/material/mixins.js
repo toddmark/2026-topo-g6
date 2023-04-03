@@ -24,15 +24,11 @@ export default {
     }
   },
   computed: {
-    localHidden() {
-      if(this.hidden == true){
-        return true;
+    localStyle() {
+      if(this.element != null && this.element.style != null){
+        return this.element.style;
       }
-
-      if(this.element.hidden == true){
-        return true;
-      }
-      return false;
+      return {};
     },
     localReadonly() {
       if(this.readonly == true){
