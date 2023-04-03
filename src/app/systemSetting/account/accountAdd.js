@@ -300,12 +300,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: '新增成功',
-                type: 'success',
-                onClose: () => {
-                  // this.$router.go(-1)
-                  this.$toPage({ name: "account", }, true)
-                }
+                type: 'success'
               });
+              this.$toPage({ name: "account", }, true)
             } else {
               this.$message.error(res.message);
             }

@@ -182,12 +182,9 @@ export default {
             if(res.status === 200) {
               this.$message({
                 message: '保存成功',
-                type: 'success',
-                onClose: () => {
-                  // this.$router.go(-1)
-                  this.$toPage({name: 'reportTemplate'}, true)
-                }
+                type: 'success'
               });
+              this.$toPage({name: 'reportTemplate'}, true)
             } else {
               this.$message.error(res.message);
             }

@@ -178,12 +178,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success',
-                onClose: () => {
-                  // this.$router.go(-1)
-                  this.$toPage({ name: 'dictionary' }, true)
-                }
+                type: 'success'
               });
+              this.$toPage({ name: 'dictionary' }, true)
             } else {
               this.$message.error(res.message);
             }

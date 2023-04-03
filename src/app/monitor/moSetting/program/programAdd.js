@@ -97,11 +97,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success',
-                onClose: () => {
-                  this.$toPage({ name: 'program' }, true)
-                }
+                type: 'success'                  
               });
+              this.$toPage({ name: 'program' }, true)
             } else
               this.$message.error(res.message)
           })
