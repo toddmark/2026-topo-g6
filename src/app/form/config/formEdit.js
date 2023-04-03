@@ -14,11 +14,6 @@ export default {
       routeName: null,
       form: {
       },
-      // back: {
-      //   name: '',
-      //   label: '',
-      //   description: ''
-      // },
       rules: {
         name: [
           { required: true, message: '请输入表单标识', trigger: 'blur' }
@@ -57,19 +52,13 @@ export default {
           if (this.form.label == '')
             this.form.label = this.form.name
 
-
-          // this.back.name = this.form.name
-          // this.back.label = this.form.label
-          // this.back.description = this.form.description
           formService.editForm(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success',
-                onClose: () => {
-                  this.$toPage({ name: 'resourceForm' }, true)
-                }
+                type: 'success'     
               });
+              this.$toPage({ name: this.localName.replace('Edit','') }, true)
             } else
               this.$message.error(res.message)
           })
