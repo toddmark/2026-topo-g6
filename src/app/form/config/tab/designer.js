@@ -17,12 +17,10 @@ export default {
     form: {
       required: false,
     },
-    formClass: {
-      type: Object,
-    },
   },
   data() {
     return {
+      activeNames: ["layout", "basic"],
       selectElement: null,
       buttonRules: {},
       value: ""

@@ -16,29 +16,34 @@ export default {
   data() {
     return {
       currentValue: null,
-      options: null
+      options: null,
     };
   },
   created() {
-    this.currentValue = this.value;
+    let formClass = this.$store.getters.resourceInfo[this.formClass];
+    if(formClass != null && formClass.properties != null){
+      let ops = [];
+      for(let k of Object.keys(formClass.properties)){
+        ops.push({value: k, label: formClass.properties[k].label});
+      }
+      this.options = ops;
+    }
   },
   watch: {
-    value:{
-      handler(val){
+    value: {
+      handler(val) {
         this.currentValue = val;
       },
       immediate: true
     },
     currentValue: {
-      handler(val){
+      handler(val) {
         this.$emit("change", val);
       },
     }
   },
   components: {},
-  methods: {
-  },
-  computed: {
-  }
+  methods: {},
+  computed: {}
 };
 </script>

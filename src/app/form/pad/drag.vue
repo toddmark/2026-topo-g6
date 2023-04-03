@@ -2,7 +2,7 @@
   <el-row>
     <div @mouseenter="() => { showDelete = true; }" @mouseleave="() => { showDelete = false; }">
       <el-col :span="24">
-        <component :is="element.drag" :value="value" :element="element" @select="onSelect">
+        <component :is="drag" :value="value" :element="element" @select="onSelect">
         </component>
       </el-col>
       <el-button type="danger" v-if="showDelete == true" size="mini" plain icon="el-icon-close" @click="onDelete"
@@ -13,6 +13,7 @@
 
 <script>
 import draggable from "vuedraggable";
+import warehouse from "@/app/form/material/warehouse.js";
 
 export default {
   components: {
@@ -45,6 +46,10 @@ export default {
   watch: {
   },
   computed: {
+    drag(){
+      let config = warehouse.getConfig(this.element.type);
+      return config.drag;
+    }
   },
 };
 </script>

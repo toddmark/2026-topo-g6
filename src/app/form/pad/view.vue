@@ -5,14 +5,14 @@
     </el-col>
     <el-col v-else>
       <el-col v-if="bind">
-      <component :is="element.view" v-model="currentValue[element.property]" :data="currentValue"
+      <component :is="view" v-model="currentValue[element.property]" :data="currentValue"
         :element="element" :form="form" :mode="mode" :depth="depth"
         :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
     </el-col>
       <el-col v-else>
-      <component :is="element.view" v-model="currentValue" :data="currentValue"
+      <component :is="view" v-model="currentValue" :data="currentValue"
         :element="element" :form="form" :mode="mode" :depth="depth"
         :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" @dirty="onDirty" ref="viewpad">
@@ -25,6 +25,7 @@
 <script>
 import formUtils from "@/app/form/service/formUtils";
 import scriptUtils from "@/app/form/service/scriptUtils";
+import warehouse from "@/app/form/material/warehouse.js";
 
 export default {
   model: {
@@ -129,6 +130,10 @@ export default {
         return false;
       }
       return true;
+    },
+    view(){
+      let config = warehouse.getConfig(this.element.type);
+      return config.view;
     },
     localHidden() {
       if(this.hidden == true){

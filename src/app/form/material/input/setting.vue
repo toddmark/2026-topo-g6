@@ -32,7 +32,7 @@
           <el-switch v-model="element.parameters.required"></el-switch>
         </el-form-item>
         <el-form-item label="关联字段">
-          <el-input v-model="element.property"></el-input>
+          <property-select v-model="element.property" :form-class="formClass"></property-select>
         </el-form-item>
         <el-form-item v-if="element.parameters.inputType == 'textarea'" label="行数">
           <el-input-number size="mini" controls-position="right" v-model="properties.parameters.rows" :min="1" :max="20">
@@ -59,10 +59,11 @@
 </template>
 
 <script>
+import propertySelect from "../../item/propertySelect.vue";
 import mixins from "../settingMixins.js";
 export default {
   mixins: [mixins],
-  components: {},
+  components: {propertySelect},
   props: {
     element: {
       type: Object,
