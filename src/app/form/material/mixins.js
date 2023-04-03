@@ -43,5 +43,9 @@ export default {
     localParameters() {
       return Object.assign(this.form.parameters, this.element.parameters);
     },
+    labelWidth() {
+      let params = this.localParameters;
+      return (params.labelWidth == null ? 120:params.labelWidth) + "px";
+    },
   },
 }

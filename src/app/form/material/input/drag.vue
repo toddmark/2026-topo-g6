@@ -1,25 +1,28 @@
 <template>
-  <el-form ref="control_view" label-width="80px">
+  <el-form ref="control_view" :label-width="labelWidth">
     <el-form-item :label="element.label">
       <el-input v-if="element.parameters.inputType == 'textarea'" v-model="value" type="textarea" :autosize="autosize" @click.native="onSelect(element)">
       </el-input>
       <el-input v-else-if="element.parameters.inputType == 'password'" v-model="value" @click.native="onSelect(element)"
         :disabled="localReadonly" show-password></el-input>
-      <el-input v-model="value" @click.native="onSelect(element)"></el-input>
+      <el-input v-else v-model="value" @click.native="onSelect(element)"></el-input>
     </el-form-item>
   </el-form>
 </template>
 
 <script>
-import mixins from "../dragMixins.js";
+import mixins from "../mixins.js";
+import dragMixins from "../dragMixins.js";
 
 export default {
-  mixins: [mixins],
+  mixins: [mixins, dragMixins],
   components: {},
   props: {
     value: {},
     element: {
       required: false,
+    },
+    form:{
     },
     readonly: {
       type: Boolean,

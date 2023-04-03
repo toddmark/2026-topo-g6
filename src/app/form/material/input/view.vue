@@ -1,5 +1,5 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="localParameters.labelWidth">
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <el-form-item v-if="localParameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         type="textarea" :autosize="autosize" :style="localStyle">

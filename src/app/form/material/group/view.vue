@@ -12,7 +12,7 @@
                     :ref="child.name" :mode="mode" :data-id="dataId"
                     :field="child" :label="child.label" :data="data" :scripts="getScripts(child.name)"
                     :fields="fields" :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)"
-                    @change="onChange" @delete="onDelete"
+                    @change="onChange"
                     @action="customAction">
                   </view-pad>
                 </el-col>

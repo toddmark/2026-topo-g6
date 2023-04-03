@@ -37,7 +37,8 @@ export default {
     onSelect(element) {
       this.selectElement = element;
     },
-    onDelete(item) {
+    onDelete(index) {
+      this.form.elements.splice(index, 1)
       this.selectElement = null;
     },
     clone(select) {

@@ -13,6 +13,7 @@ export default {
     return {
       routeName: null,
       form: {
+        dataSource: {}
       },
       // back: {
       //   name: '',

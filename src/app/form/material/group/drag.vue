@@ -8,7 +8,7 @@
                             <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
                                 <el-col v-for="(child, index) in element.children"
                                     :key="child.name" :span="child.width">
-                                    <drag-pad v-model="value" :element="child" @select="onSelect">
+                                    <drag-pad v-model="value" :element="child" @select="onSelect" @delete="()=> {onDelete(index);}">
                                     </drag-pad>
                                 </el-col>
                             </transition-group>
@@ -45,6 +45,9 @@ export default {
     watch: {
     },
     methods: {
+        onDelete(index){
+            this.element.children.splice(index, 1);
+        }
     },
     computed: {
         designerOptions() {

@@ -2,7 +2,7 @@
   <el-row>
     <div @mouseenter="() => { showDelete = true; }" @mouseleave="() => { showDelete = false; }">
       <el-col :span="24">
-        <component :is="drag" :value="value" :element="element" @select="onSelect">
+        <component :is="drag" :value="value" :element="element" :form="form" @select="onSelect">
         </component>
       </el-col>
       <el-button type="danger" v-if="showDelete == true" size="mini" plain icon="el-icon-close" @click="onDelete"
@@ -24,7 +24,7 @@ export default {
       required: false,
       type: Object
     },
-    current: {
+    form: {
       default: false
     }
   },
