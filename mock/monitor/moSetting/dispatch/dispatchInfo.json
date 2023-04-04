@@ -1,0 +1,19 @@
+[
+  {
+    "createdBy": "Jack",
+    "createdTime": "2022-12-28 01:40:44",
+    "flag": 1,
+    "id": 1,
+    "name": "OA系统月报",
+    "ruleId": 1,
+    "ruleName": "规则1",
+    "status": "1",
+    "startTime": "2023-01-28 01:40:44",
+    "endTime": "2023-04-28 01:40:44",
+    "totalTime": 30,
+    "progress": 0.3,
+    "description": "报表规则详情",
+    "updatedBy": "TOM",
+    "updatedTime": "2023-01-28 01:40:44"
+  }
+]

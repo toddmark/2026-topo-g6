@@ -246,5 +246,13 @@
       "url": "monitor/moSetting/metrics/metricsDetail.vue",
       "title": "指标详情"
     }
+  ],
+  "dispatch": [
+    {
+      "name": "dispatchDetail",
+      "path": "dispatchDetail/:id",
+      "url": "monitor/moSetting/dispatch/dispatchDetail.vue",
+      "title": "发现结果详情"
+    }
   ]
 }

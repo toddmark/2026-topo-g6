@@ -23,6 +23,7 @@ const reportRule = require('./report/reportSetting/reportRule')
 const dataSet = require('./report/reportSetting/dataSet')
 const reportItems = require('./report/reportItems')
 const cmdb = require('./cmdb/index.js')
+const dispatch = require('./monitor/moSetting/dispatch/index.js')
 
 const mocks = [
   // // cwt;这里是es6新语法，可以合并下列json
@@ -45,6 +46,7 @@ const mocks = [
   // ...dataSet,
   // ...reportItems,
   // ...cmdb,
+  ...dispatch
 ]
 
 // for front mock
