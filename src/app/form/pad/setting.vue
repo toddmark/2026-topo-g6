@@ -16,7 +16,7 @@
 
 <script>
 import styleSetting from "@/app/form/item/styleSetting.vue";
-import scriptSetting from "@/app/form/item/styleSetting.vue";
+import scriptSetting from "@/app/form/item/scriptSetting.vue";
 import warehouse from "@/app/form/material/warehouse.js";
 
 export default {

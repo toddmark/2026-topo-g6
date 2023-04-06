@@ -71,6 +71,7 @@ function registComponent(config, data, url) {
   Vue.component(dragKey, drag);
   console.log(dragKey, drag);
   Vue.component(settingKey, setting);
+  console.log(settingKey, setting);
   return material;
 }
 

@@ -1,6 +1,6 @@
 <template>
-  <el-row>
-  </el-row>
+    <el-collapse v-model="activeNames" @change="handleChange" accordion>
+  </el-collapse>
 </template>
 
 <script>
@@ -11,31 +11,18 @@ export default {
     event: ["change"],
   },
   props: {
-    value: {}
+    value: {},
+    element: {},
   },
   data() {
     return {
       currentValue: null,
+      activeNames: []
     };
   },
   created() {
   },
   watch: {
-    value: {
-      handler(val) {
-        if (val == null) {
-          this.currentValue = {};
-        } else {
-          this.currentValue = val;
-        }
-      },
-      immediate: true
-    },
-    currentValue: {
-      handler(val) {
-        this.$emit("change", val);
-      },
-    }
   },
   components: {},
   methods: {

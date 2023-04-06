@@ -1,7 +1,7 @@
 <template>
   <el-collapse v-model="activeNames">
     <el-collapse-item title="显示" name="expand">
-      <el-form label-width="60px" class="list_form">
+      <el-form label-width="60px">
         <el-form-item label="标识">
           <el-input v-model="field.name" />
         </el-form-item>

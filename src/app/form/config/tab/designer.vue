@@ -56,20 +56,17 @@
         <div style="max-height: calc(100vh - 325px);">
           <el-row v-if="selectElement != null">
             <el-row>
-              <span>控件设置</span>
+              <el-col :span="8"><a @click="toFormSetting">返回</a></el-col>
+              <el-col :span="16"><span>控件设置</span></el-col>
             </el-row>
             <setting v-model="selectElement" :form-class="form.dataSource.name">
             </setting>
           </el-row>
           <el-row v-else>
             <el-row>
-              <span>全局设置</span>
+              <span>页面设置</span>
             </el-row>
-            <el-form label-width="70px">
-              <el-form-item label="标签宽度">
-                <el-slider v-model="form.parameters.labelWidth" :step="10" :min="120" :max="200"></el-slider>
-              </el-form-item>
-            </el-form>
+            <form-setting v-model="form"></form-setting>
           </el-row>
         </div>
       </el-scrollbar>

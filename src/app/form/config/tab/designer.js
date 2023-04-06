@@ -2,12 +2,14 @@ import draggable from "vuedraggable";
 import warehouse from "@/app/form/material/warehouse.js";
 import dragPad from "@/app/form/pad/drag.vue";
 import setting from "@/app/form/pad/setting.vue";
+import formSetting from "@/app/form/pad/formSetting.vue";
 
 export default {
   components: {
     dragPad,
     draggable,
     setting,
+    formSetting
   },
   model: {
     prop: "form",
@@ -36,6 +38,9 @@ export default {
     },
     onSelect(element) {
       this.selectElement = element;
+    },
+    toFormSetting(){
+      this.selectElement = null;
     },
     onDelete(index) {
       this.form.elements.splice(index, 1)

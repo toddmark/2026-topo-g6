@@ -12,6 +12,7 @@ export default {
   data() {
     return {
       routeName: null,
+      currentTab: "basic",
       form: {
         dataSource: {}
       },
