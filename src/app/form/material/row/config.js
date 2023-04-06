@@ -3,6 +3,7 @@ const material = {
   index: 10,
   category: "layout",
   icon: "",
+  scripts: ["focus", "blur"],
 
   data: {
     parameters: {

@@ -12,7 +12,7 @@
       </style-setting>
     </el-tab-pane>
     <el-tab-pane label="脚本" name="scripts">
-      <script-setting v-model="value.scripts">
+      <script-setting v-model="value.scripts" :type="form">
       </script-setting>
     </el-tab-pane>
   </el-tabs>

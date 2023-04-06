@@ -3,6 +3,7 @@ const material = {
   index: 10,
   category: "basic",
   icon: "el-icon-edit",
+  scripts: ["focus", "blur", "change", "validate"],
 
   data: {
     parameters: {

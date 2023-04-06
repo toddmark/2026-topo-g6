@@ -57,6 +57,8 @@ function registComponent(config, data, url) {
     type: config.type,
     label: config.label,
 
+    scripts: config.scripts,
+
     view: viewKey,
     cell: cellKey,
     drag: dragKey,
