@@ -140,14 +140,33 @@ export default {
 </script>
 <style lang="scss" scoped>
 .clear-input {
-  .el-select .el-tag {
-    box-sizing: border-box;
-    border-color: transparent;
-    margin: 2px 0 2px 6px;
-    background-color: #f0f2f5;
-    display: flex;
-    max-width: 100%;
-    align-items: center;
+  ::v-deep {
+    .el-tag.el-tag--info {
+      box-sizing: border-box;
+      border-color: transparent;
+      margin: 0;
+      margin-left: 6px;
+      padding-left: 8px;
+      padding-right: 8px;
+      height: 24px;
+      line-height: 24px;
+      background-color: #414654;
+      display: flex;
+      max-width: 100%;
+      align-items: center;
+      border-radius: 4px 4px 4px 4px;
+      .el-select__tags-text {
+        font-size: 14px;
+        font-weight: 400;
+        color: #39ADFF;
+        line-height: 24px;
+      }
+      .el-icon-close {
+        right: 0;
+        top: 1px;
+        margin-left: 6px;
+      }
+    }
   }
   .input-box {
     display: inline-table;

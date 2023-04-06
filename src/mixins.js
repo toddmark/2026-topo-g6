@@ -121,7 +121,7 @@ Vue.mixin({
         }
       });
       this.$store.dispatch("tagsView/refreshSelectedTag", view).then(() => {
-        this.$store.dispatch("tagsView/delCachedView", view).then(() => {
+        this.$store.dispatch("tagsView/delView", view).then(() => {
           const { fullPath } = view;
           this.$router.push({
             path: "/redirect" + fullPath

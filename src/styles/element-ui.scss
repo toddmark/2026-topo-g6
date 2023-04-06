@@ -256,6 +256,7 @@
 }
 .el-checkbox__label, .el-radio__label {
   color: #fff;
+  padding-left: 4px;
 }
 .el-button, .el-button:hover, .el-button:focus {
   border: 0 none !important;
@@ -332,6 +333,27 @@
   &::before {
     background-color: #BACBE0;
     border-color: #BACBE0;
+  }
+}
+.el-input-number {
+  width: 100%;
+  &.is-controls-right[class*=mini] {
+    .el-input-number__decrease {
+      width: 40px;
+      line-height: 16px;
+      background: #21242C;
+      border-color: #556487;
+    }
+    .el-input-number__increase {
+      width: 40px;
+      line-height: 15px;
+      background: #21242C;
+      border-color: #556487;
+    }
+  }
+  
+  .el-input__inner {
+    text-align: start;
   }
 }
 // ####### element 输入框，下拉框等基本组件样式结束 ##########

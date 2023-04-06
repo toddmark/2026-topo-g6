@@ -14,6 +14,7 @@ const audit = require('./systemSetting/audit/audit')
 const menu = require('./systemSetting/menu')
 const communication = require('./systemSetting/communication')
 const dispatch = require('./monitor/moSetting/dispatch/index.js')
+const alarmRule = require('./monitor/moSetting/alarmRule/index.js')
 
 const mocks = [
   // // cwt;这里是es6新语法，可以合并下列json
@@ -24,7 +25,8 @@ const mocks = [
   ...org,
   ...menu,
   ...communication,
-  ...dispatch
+  ...dispatch,
+  ...alarmRule,
 ]
 
 // for front mock

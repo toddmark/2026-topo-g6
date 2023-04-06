@@ -254,5 +254,25 @@
       "url": "monitor/moSetting/dispatch/dispatchDetail.vue",
       "title": "发现结果详情"
     }
+  ],
+  "alarmRule": [
+    {
+      "name": "alarmRuleAdd",
+      "path": "alarmRuleAdd",
+      "url": "monitor/moSetting/alarmRule/alarmRuleAdd.vue",
+      "title": "新增告警规则"
+    },
+    {
+      "name": "alarmRuleEdit",
+      "path": "alarmRuleEdit/:id",
+      "url": "monitor/moSetting/alarmRule/alarmRuleEdit.vue",
+      "title": "编辑告警规则"
+    },
+    {
+      "name": "alarmRuleDetail",
+      "path": "alarmRuleDetail/:id",
+      "url": "monitor/moSetting/alarmRule/alarmRuleDetail.vue",
+      "title": "告警规则详情"
+    }
   ]
 }
