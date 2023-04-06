@@ -77,12 +77,10 @@ export default {
   mounted() {},
   methods: {
     changeHandle(val) {
-      //debugger;
       // 自动收到下拉框
       this.$refs.cascaderRef.dropDownVisible = false;
       this.$emit("input", val);
       this.$emit("change", val);
-      // debugger;
 
       // let res = this.$store.getters.resourceInfo[val];
       // this.casProperties.splice(0, this.casProperties.length);
@@ -95,8 +93,6 @@ export default {
       //     this.casProperties.push({ label: val.label, value: val.name });
       //   this.$emit("properties", this.casProperties);
       // }
-
-      // debugger;
     },
     getData() {
       let res = null;

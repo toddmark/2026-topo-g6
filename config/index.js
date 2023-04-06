@@ -31,36 +31,29 @@ module.exports = {
             '^/unauth': '/unauth'
         }
       },
-      '/refreshToken': {
-        target: 'http://localhost:18066/',
-        changeOrigin: true,
-        pathRewrite: {
-            '^/refreshToken': '/refreshToken'
-        }
-      },
       '/ops': {
-        target: 'http://192.168.7.25:8082/',
+        target: 'http://192.168.7.27:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
         }
       },
       '/sso': {
-        target: 'http://192.168.7.25:8082/',
+        target: 'http://192.168.7.27:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
         }
       },
       '/monitor': {
-        target: 'http://192.168.7.25:8082/',
+        target: 'http://192.168.7.27:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/monitor': ''
         }
       },
       '/cmdb': {
-        target: 'http://192.168.7.25:8082/',
+        target: 'http://192.168.7.27:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/cmdb': ''

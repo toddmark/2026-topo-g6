@@ -11,18 +11,8 @@ const session = require('./systemSetting/session/session')
 const about = require('./systemSetting/about/about')
 const audit = require('./systemSetting/audit/audit')
 
-const user = require('./user')
-// const routerService = require('./routerService')
-//cwt原先项目自带的，不需要.回头改掉
 const menu = require('./systemSetting/menu')
-// const dictionary = require('./systemSetting/dictionary')
 const communication = require('./systemSetting/communication')
-const dataSource = require('./report/reportSetting/dataSource')
-const reportTemplate = require('./report/reportSetting/reportTemplate')
-const reportRule = require('./report/reportSetting/reportRule')
-const dataSet = require('./report/reportSetting/dataSet')
-const reportItems = require('./report/reportItems')
-const cmdb = require('./cmdb/index.js')
 const dispatch = require('./monitor/moSetting/dispatch/index.js')
 
 const mocks = [
@@ -32,20 +22,8 @@ const mocks = [
   ...session,
   ...person,
   ...org,
-  //...accountGroup,
-  //...account,
-  //...role,
-  // ...user,
-  // ...routerService,
   ...menu,
-  // ...dictionary,
   ...communication,
-  // ...dataSource,
-  // ...reportTemplate,
-  // ...reportRule,
-  // ...dataSet,
-  // ...reportItems,
-  // ...cmdb,
   ...dispatch
 ]
 

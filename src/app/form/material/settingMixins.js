@@ -7,5 +7,10 @@ export default {
   watch: {
   },
   methods: {
+    onPropertyChange(val, property){
+      if(this.element.id == null){
+        this.element.label = property.label
+      }
+    }
   }
 }

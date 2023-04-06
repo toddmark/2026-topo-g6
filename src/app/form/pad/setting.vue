@@ -8,14 +8,15 @@
       </style-setting>
     </el-tab-pane>
     <el-tab-pane label="脚本" name="scripts">
-      <style-setting v-model="value.scripts">
-      </style-setting>
+      <script-setting v-model="value.scripts">
+      </script-setting>
     </el-tab-pane>
   </el-tabs>
 </template>
 
 <script>
-import styleSetting from "../item/style.vue"
+import styleSetting from "@/app/form/item/styleSetting.vue";
+import scriptSetting from "@/app/form/item/styleSetting.vue";
 import warehouse from "@/app/form/material/warehouse.js";
 
 export default {
@@ -23,7 +24,7 @@ export default {
     prop: "value",
     event: ["change"],
   },
-  components: { styleSetting },
+  components: { styleSetting, scriptSetting },
   props: {
     value: {
       required: false,

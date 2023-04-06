@@ -45,7 +45,6 @@ export default {
       },
       page: [],
     }
-
   },
   created() {
     // this.init();

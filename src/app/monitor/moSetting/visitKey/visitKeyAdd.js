@@ -55,11 +55,6 @@ export default {
     }
   },
   methods: {
-    // receive(val) {
-    //   this.properties = []
-    //   this.properties = val
-    //   debugger
-    // },
     goback() {
       this.$router.go(-1)
     },
