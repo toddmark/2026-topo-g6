@@ -10,55 +10,62 @@ module.exports = {
     assetsSubDirectory: 'static',
     assetsPublicPath: '/',
     proxyTable: {
-      '/login': {
-        target: 'http://localhost:18066/',// 接口域名
-        changeOrigin: true,// 是否跨域
-        pathRewrite: {
-            '^/login': '/login'// 需要rewrite重写的
-        }
-      },
-      '/logout': {
-        target: 'http://localhost:18066/',
-        changeOrigin: true,
-        pathRewrite: {
-            '^/logout': '/logout'
-        }
-      },
-      '/unauth': {
-        target: 'http://localhost:18066/',
-        changeOrigin: true,
-        pathRewrite: {
-            '^/unauth': '/unauth'
-        }
-      },
       '/ops': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
         }
       },
       '/sso': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
         }
       },
       '/monitor': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/monitor': ''
         }
       },
       '/cmdb': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/cmdb': ''
         }
-      }
+      },
+      '/echo_ops': {
+        target: 'http://192.168.7.27:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/echo_ops': ''
+        }
+      },
+      '/echo_sso': {
+        target: 'http://192.168.7.27:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/echo_sso': ''
+        }
+      },
+      '/echo_monitor': {
+        target: 'http://192.168.7.27:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/echo_monitor': ''
+        }
+      },
+      '/echo_cmdb': {
+        target: 'http://192.168.7.27:8082/',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/echo_cmdb': ''
+        }
+      },
     },
 
     // Various Dev Server settings

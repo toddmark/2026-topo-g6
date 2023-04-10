@@ -1,6 +1,6 @@
 {
-  "sso": "/sso",
-  "ops": "/ops",
-  "monitor": "http://localhost:8888/monitor",
-  "cmdb": "/cmdb"
+  "sso": "/echo_sso",
+  "ops": "/echo_ops",
+  "monitor": "/echo_monitor",
+  "cmdb": "/echo_cmdb"
 }
