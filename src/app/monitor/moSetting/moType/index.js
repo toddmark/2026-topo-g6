@@ -293,7 +293,31 @@ export default {
       //将新增的节点的父节点浅拷贝给tempData
       this.tempData = data
     },
-    //ok,根据node的name判断是否重复
+    delMoTypeNode(e, data, node) {
+      e.cancelBubble = true
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        cmdbService.delResourceInfo(data.name).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '成功',
+              type: 'success',
+            });
+            this.refreshResourceTree()
+          } else {
+            this.$message.error(res.message);
+          } 
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
     nameIsRepeated(node = []) {
       for (let item of node) {
         if (this.form.name == item.name) {
@@ -320,7 +344,6 @@ export default {
         Reflect.deleteProperty(this.form.properties, name)
       })
     },
-    //ok，新增菜单弹窗界面的提交按钮
     dialogAdd() {
       this.isNameRepeated = false
       //包括英文和下划线
@@ -350,7 +373,7 @@ export default {
         cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
           if (res.status === 200) {
             this.$message({
-              message: res.message,
+              message: '成功',
               type: 'success'
             })
             this.refreshResourceTree(true)
@@ -361,6 +384,7 @@ export default {
             this.systemPropertiesValues = []
             this.ownPropertiesValues = []
             this.tempData = {}
+            this.toAdd = false
             this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.form.name) })
           } else
             this.$message.error(res.message)
@@ -418,6 +442,7 @@ export default {
           <span>{node.label}</span>
           <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
             {(!this.toAdd) && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMoTypeNode(e, data, node)}></i>}
+            {(!this.toAdd) && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMoTypeNode(e, data, node)}></i>}
           </span>
         </span>
       );
@@ -436,7 +461,7 @@ export default {
             cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
               if (res.status === 200) {
                 this.$message({
-                  message: res.message,
+                  message: '成功',
                   type: 'success'
                 })
                 this.refreshResourceTree()
@@ -448,7 +473,7 @@ export default {
             cmdbService.updateResourceInfo(this.form.name, this.form).then(res => {
               if (res.status === 200) {
                 this.$message({
-                  message: res.message,
+                  message: '成功',
                   type: 'success'
                 })
                 this.refreshResourceTree()

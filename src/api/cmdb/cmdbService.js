@@ -20,6 +20,13 @@ const getResourceInfo = (name) => {
   })
 }
 
+const delResourceInfo = (name) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/class/' + name,
+    method: 'delete'
+  })
+}
+
 const updateResourceInfo = (name, params) => {
   return cmdbRequest({
     url: 'api/v1/resource/class/' + name,
@@ -69,4 +76,5 @@ export default {
   resourceInfo,
   updateResourceInfo,
   addResourceInfo,
+  delResourceInfo,
 }
