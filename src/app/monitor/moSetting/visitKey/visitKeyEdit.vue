@@ -41,20 +41,22 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="协议类型" prop="protocol">
-                      <hite-select
-                        v-model="form.protocol"
-                        enum="monitor_credential_protocol"
-                      ></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <cas-cader
                         v-model="form.resourceClass"
                         :root="root"
+                        placeholder="请选择"
                       ></cas-cader>
                       <!-- @properties="receive" -->
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="协议类型" prop="protocol">
+                      <hite-select
+                        v-model="form.protocol"
+                        enum="monitor_credential_protocol"
+                        placeholder="请选择"
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -63,7 +65,7 @@
                     <hite-form-item label="用户名" prop="username">
                       <hite-input
                         v-model="form.parameters.username"
-                        placeholder="请选择"
+                        placeholder="请输入"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -71,7 +73,7 @@
                     <hite-form-item label="密码" prop="password">
                       <hite-input
                         v-model="form.parameters.password"
-                        placeholder="请选择"
+                        placeholder="请输入"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>

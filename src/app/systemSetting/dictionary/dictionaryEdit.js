@@ -8,7 +8,7 @@ export default {
       form: {
         name: '',
         label: '',
-        dataType: 'string',
+        dataType: '',
         flag: '',
         description: '',
         options: [],
@@ -39,7 +39,7 @@ export default {
       dictionaryPageSize: 10,
       dictionaryNO: null,
       flag_options: ["系统", "自定义"],
-      dataType_options: ["boolean", "string", "number"],
+      dataType_options: ["布尔", "字符串", "数字"],
       boolean_options: ["true", "false"],
 
 
@@ -101,6 +101,12 @@ export default {
             this.form.flag = "系统"
           if (this.form.flag == "1")
             this.form.flag = "自定义"
+          if (this.form.dataType == "string")
+            this.form.dataType = "字符串"
+          if (this.form.dataType == "number")
+            this.form.dataType = "数字"
+          if (this.form.dataType == "boolean")
+            this.form.dataType = "布尔类型"
           if (!this.form.options)
             this.form.options = []
         } else {

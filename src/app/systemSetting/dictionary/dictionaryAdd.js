@@ -7,7 +7,7 @@ export default {
       form: {
         name: '',
         label: '',
-        dataType: 'string',
+        dataType: '字符串',
         flag: '自定义',
         description: '',
         options: [],
@@ -38,7 +38,7 @@ export default {
       dictionaryPageSize: 10,
       dictionaryNO: null,
       flag_options: ["系统", "自定义"],
-      dataType_options: ["boolean", "string", "number"],
+      dataType_options: ["布尔", "字符串", "数字"],
       boolean_options: ["true", "false"],
 
       tableConfig: {

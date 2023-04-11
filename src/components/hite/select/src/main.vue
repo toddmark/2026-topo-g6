@@ -69,6 +69,10 @@ export default {
       type: String | Number | Boolean,
       default: "",
     },
+    ignore: {
+      type: Array,
+      default: () => [],
+    }
   },
 
   data() {
@@ -118,11 +122,19 @@ export default {
         const dictionaryCache = this.$store.getters.dictionaryInfo;
         let temp = dictionaryCache[this.enum].options;
         this.finalOptions = [];
+        var map = new Map();
+        for(let ign of this.ignore){
+          map.set(ign,true)
+        }
         for (let val of temp) {
           if (typeof val === "object") {
-            this.finalOptions.push({ label: val.label, value: val.value });
+            if(!map.get(val.value)){
+              this.finalOptions.push({ label: val.label, value: val.value });
+            }
           } else {
-            this.finalOptions.push({ label: val, value: val });
+            if(!map.get(val)){
+              this.finalOptions.push({ label: val, value: val });
+            }
           }
         }
         if(this.first==true){
