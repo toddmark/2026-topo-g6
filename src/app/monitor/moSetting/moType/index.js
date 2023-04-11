@@ -72,7 +72,7 @@ export default {
         columns: [
           { name: "name", label: "属性标识", width: 100},
           { name: "label", label: "属性名称", width: 120, type: 'template'},
-          { name: "dataType", label: "数据类型", width: 100},
+          { name: "dataType", label: "数据类型", width: 100, type: 'template'},
           { name: "description", label: "描述", width: 100 },
           { name: "notNull", label: "非空", width: 50, type: 'template' },
           { name: "defaultValue", label: "默认值", width: 100 },
@@ -87,7 +87,7 @@ export default {
         columns: [
           { name: "name", label: "属性标识", width: 100},
           { name: "label", label: "属性名称", width: 120, type: 'template' },
-          { name: "dataType", label: "数据类型", width: 100 },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template' },
           { name: "description", label: "描述", width: 100 },
           { name: "notNull", label: "非空", width: 50, type: 'template' },
           { name: "defaultValue", label: "默认值", width: 100 },

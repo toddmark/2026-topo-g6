@@ -17,7 +17,8 @@ export default {
           operation: { label: '操作', actions: [] },
           sort: {},
           columns: [],
-          stripe: false
+          stripe: false,
+          hideEmptyImg: false
         }
       },
     },
@@ -233,6 +234,9 @@ export default {
       }
       return "";
     },
+    toggleRowSelection(row, selected) {
+      this.$refs.table.toggleRowSelection(row, selected)
+    }
   },
   computed: {
     ipFormate(v) {

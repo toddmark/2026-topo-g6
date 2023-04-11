@@ -21,8 +21,13 @@
     <template v-for="(column, index) in config.columns">
       <el-table-column show-overflow-tooltip v-if="column.hidden != true" :key="index" 
         :sortable="column.sortable != false" :prop="column.name" :fixed="column.fixed" :label="column.label"
-        :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)">
+        :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
+        :type="column.type=='expand'? 'expand': null "
+        >
         <template slot-scope="scope">
+          <span v-if="column.type === 'expand'">
+            <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
+          </span>
           <span v-if="column.type === Date">{{ showDate(getCellValue(scope.row, column.name), column)}}</span>
           <span v-else-if="column.type === 'enum'">
             <hite-enum v-model="scope.row[column.name]" :enum="column.enum" :options="column.options"></hite-enum>
@@ -88,6 +93,7 @@
           icon-class="noData"
           class-name="noData"
           style="width: 120px; height: 120px;"
+          v-if="!config.hideEmptyImg"
         />
         <p class="no-data-text">暂无数据</p>
       </div>
@@ -167,6 +173,14 @@
       .cell {
         padding-left: 12px;
         padding-right: 12px;
+      }
+    }
+
+    .el-table__expanded-cell[class*=cell] {
+      padding: 8px 8px 8px 98px;
+      background: #2C303B;
+      &:hover {
+        background-color: #2C303B !important;
       }
     }
   

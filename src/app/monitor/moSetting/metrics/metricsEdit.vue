@@ -96,7 +96,7 @@
                         <hite-select
                           v-if="scope.column.name === 'dataType'"
                           v-model="scope.row.dataType"
-                          :options="data_type_options"
+                          enum="monitor_indicator_data_type"
                         ></hite-select>
                         <hite-select
                           v-if="scope.column.name === 'isCounter'"

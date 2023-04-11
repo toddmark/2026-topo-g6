@@ -152,6 +152,7 @@
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull"></hite-checkbox>
                                       <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -170,6 +171,7 @@
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -188,6 +190,7 @@
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -282,7 +285,7 @@
             <hite-form-item label="数据类型" prop="dataType">
               <hite-select
                 v-model="propForm.dataType"
-                :options="data_type_options"
+                enum="monitor_indicator_data_type"
               ></hite-select>
             </hite-form-item>
           </hite-col>
@@ -364,7 +367,7 @@
             <hite-form-item label="数据类型" prop="dataType">
               <hite-select
                 v-model="propDetailData.dataType"
-                :options="data_type_options"
+                enum="monitor_indicator_data_type"
                 disabled
               ></hite-select>
             </hite-form-item>

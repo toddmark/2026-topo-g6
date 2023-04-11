@@ -141,7 +141,7 @@ export default {
     },
     batchDelAlarmRule() {
       let selection = this.$refs.table.getSelection();
-      if(selection == 0) {
+      if(selection.length == 0) {
         this.$message({
           message: '请至少选择一条记录，再批量删除',
           type: 'warning'
