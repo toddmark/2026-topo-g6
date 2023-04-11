@@ -124,7 +124,7 @@ export default {
         this.finalOptions = [];
         var map = new Map();
         for(let ign of this.ignore){
-          map.set(ign,true)
+          map.set(ign+"",true)
         }
         for (let val of temp) {
           if (typeof val === "object") {
