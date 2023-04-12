@@ -35,10 +35,13 @@
 npm install
 
 # 在某些操作系统可能有permission问题，执行下面的代替
-npm i --legacy-peer-deps
+npm install --legacy-peer-deps
 
 # 如果慢，可以注册淘宝镜像
 npm install --registry=https://registry.npm.taobao.org
+
+# 全量命令
+npm install --registry=https://registry.npm.taobao.org --legacy-peer-deps
 
 # 启动开发服务
 npm run dev

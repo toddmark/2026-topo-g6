@@ -41,7 +41,9 @@ export default {
       return false;
     },
     localParameters() {
-      return Object.assign(this.form.parameters, this.element.parameters);
+      let params = JSON.parse(JSON.stringify(this.form.parameters));
+      params = Object.assign(params, this.element.parameters);
+      return params;
     },
     labelWidth() {
       let params = this.localParameters;

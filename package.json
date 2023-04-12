@@ -29,6 +29,7 @@
     "file-saver": "2.0.1",
     "fuse.js": "3.4.4",
     "generate-asset-webpack-plugin": "^0.3.0",
+    "i": "^0.3.7",
     "js-cookie": "2.2.0",
     "jsonlint": "1.6.3",
     "jszip": "3.2.1",

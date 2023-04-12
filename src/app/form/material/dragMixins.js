@@ -15,5 +15,16 @@ export default {
       this.$emit('select', element);
     }
   },
-  
+  computed: {
+    designerOptions() {
+      return {
+        animation: 0,
+        ghostClass: "ghost",
+        group: {
+          name: "designer",
+          put: ["warehouse", "designer"]
+        }
+      };
+    },
+  },
 }
