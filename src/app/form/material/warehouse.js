@@ -17,6 +17,7 @@ const warehouse = {
     data.cell = config.cell;
     data.setting = config.setting;
     data.drag = config.drag;
+    data.scripts = {};
     let item = JSON.parse(JSON.stringify(data));
     return item;
   },

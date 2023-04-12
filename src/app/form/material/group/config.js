@@ -2,7 +2,7 @@ const material = {
   label: "组",
   index: 20,
   category: "layout",
-  disabled: true,
+  scripts: ["focus", "blur"],
 
   data: {
     parameters: {
