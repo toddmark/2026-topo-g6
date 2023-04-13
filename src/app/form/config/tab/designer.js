@@ -25,7 +25,7 @@ export default {
       activeNames: ["layout", "basic"],
       selectElement: null,
       buttonRules: {},
-      value: ""
+      data: {}
     };
   },
   created() {

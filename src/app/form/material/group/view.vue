@@ -1,112 +1,104 @@
 <template>
-  <el-collapse v-model="expandName" accordion>
-    <div>
-      <el-row>
-        <el-col :span="24" :offset="0">
-          <el-card class="box-card" shadow="naver">
-            <el-collapse-item :title="field.properties.title" :key="field.name" :name="field.name">
-              <div>
-                <el-col v-for="(child,index) in field.children" :key="index" :span="child.width">
-                  <view-pad
-                    v-model="data[child.bindName]" :property-name="child.bindName"
-                    :ref="child.name" :mode="mode" :data-id="dataId"
-                    :field="child" :label="child.label" :data="data" :scripts="getScripts(child.name)"
-                    :fields="fields" :script-tree="scriptTree" :depth="depth" :readonly="itemReadonly(child)"
-                    @change="onChange"
-                    @action="customAction">
-                  </view-pad>
-                </el-col>
-              </div>
-            </el-collapse-item>
-          </el-card>
-        </el-col>
-      </el-row>
-    </div>
+  <el-collapse v-model="defaultExpand" :style="localStyle">
+    <el-collapse-item :title="element.label" :name="defaultExpand">
+      <el-col v-for="(child, index) in element.children" :key="'form_comp' + index">
+        <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
+        </view-pad>
+      </el-col>
+    </el-collapse-item>
   </el-collapse>
 </template>
 
 <script>
+import viewMixins from "@/app/form/material/viewMixins.js";
+import mixins from "@/app/form/material/mixins.js";
 import viewPad from "@/app/form/pad/view.vue";
-import mixins from "@/app/form/material/viewMixins.js";
 
 export default {
-  mixins: [mixins],
-  components: {
-    viewPad,
+  mixins: [mixins, viewMixins],
+  components: { viewPad },
+  model: {
+    prop: "value",
+    event: ["change"],
   },
   props: {
-    data: {
-      default: function () {
-        return {};
-      },
-    },
-    field: {
-      required: true,
-      type: Object,
-    },
-    scriptTree: {
+    value: {},
+    element: {
       required: false,
-      type: Object,
     },
     mode: {
+      required: true,
+    },
+    form: {
       required: false,
     },
-    fields: {},
-    readonly: {},
-    dataId: {
+    temp: {
       required: false,
     },
-    dataClass: {
+    readonly: {
+      type: Boolean,
       required: false,
+      default: function () {
+        return false;
+      },
     },
-    depth: {
-      type: Number,
-      default() {
-        return 1;
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
       },
     },
   },
   data() {
     return {
-      expandName: "",
+      defaultExpand: "expand",
+      shell: {
+        currentValue: null,
+      },
     };
   },
   created() {
-    if (this.field.properties.expand == "expand") {
-      this.expandName = this.field.name;
-    }
+    this.setCurrentValue(this.value);
   },
   watch: {
+    value(val) {
+      this.setCurrentValue(val);
+    },
+    "shell.currentValue": {
+      handler(val) {
+        this.$emit("change", val);
+      }
+    },
   },
   methods: {
-    onChange(val, info) {},
+    setCurrentValue(val) {
+      this.shell.currentValue = val;
+    },
+    onFocus(event) {
+      this.$emit("focus", event);
+    },
+    onBlur(event) {
+      this.$emit("blur", event);
+    },
     validate() {
       return new Promise((resolve, reject) => {
-        let left = this.field.children.length;
-        let result = true;
-        for (let child of this.field.children) {
-          // WTF
-          // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
-          let item = this.$refs[child.name][0];
-          if (item != null && item.validate != null) {
-            item
-              .validate()
-              .then((valid) => {
-                result = result && valid;
-                left--;
-                if (left == 0) {
-                  resolve(result);
-                }
-              })
-              .catch((err) => {
-                console.log(err);
-                reject(err);
-              });
-          }
+        let v = this.$refs.control_view;
+        if (v != null && v.validate != null) {
+          v.validate()
+            .then((valid, info) => {
+              resolve(valid);
+            })
+            .catch((err) => {
+              reject(err);
+            });
+        } else {
+          resolve(true);
         }
       });
     },
   },
-  computed: {},
+  computed: {
+  },
 };
 </script>

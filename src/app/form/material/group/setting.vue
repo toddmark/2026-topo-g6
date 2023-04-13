@@ -1,21 +1,21 @@
 <template>
   <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="expand">
-      <el-form label-width="60px">
+    <el-collapse-item title="显示" name="display">
+      <el-form label-width="70px">
         <el-form-item label="标识">
-          <el-input v-model="field.name" />
+          <el-input v-model="element.name"></el-input>
         </el-form-item>
         <el-form-item label="名称">
-          <el-input v-model="field.properties.title"></el-input>
+          <el-input v-model="element.label"></el-input>
         </el-form-item>
-        <el-form-item label="宽度">
-          <el-slider v-model="field.width" :step="1" :min="1" :max="24"></el-slider>
+        <el-form-item label="只读">
+          <el-switch v-model="element.readonly"></el-switch>
         </el-form-item>
         <el-form-item label="隐藏">
-          <el-switch v-model="field.hidden"></el-switch>
+          <el-switch v-model="element.hidden"></el-switch>
         </el-form-item>
         <el-form-item label="描述">
-          <el-input v-model="field.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3}"></el-input>
+          <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
         </el-form-item>
       </el-form>
     </el-collapse-item>
@@ -23,22 +23,27 @@
 </template>
 
 <script>
-import mixins from "../settingMixins.js";
-
+import settingMixins from "../settingMixins.js";
 export default {
-  mixins: [mixins],
+  mixins: [settingMixins],
+  components: {},
+  props: {
+    element: {
+      type: Object,
+    },
+    formClass: {
+    },
+  },
   data() {
     return {
-      activeNames: "expand"
     };
   },
-  props: {
-    field: {
-      required: false
-    }
-  }
+  computed: {
+  },
+  created() { },
+  watch: {
+  },
+  methods: {
+  },
 };
 </script>
-
-<style>
-</style>

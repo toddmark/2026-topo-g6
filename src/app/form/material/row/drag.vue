@@ -2,8 +2,7 @@
   <el-row :gutter="20" style="background: #e5e9f2; min-height: 50px;">
     <draggable v-model="element.children" :options="designerOptions" @choose="onChoose">
       <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
-        <el-col v-for="(child, index) in element.children" :key="child.name"
-          :span="element.parameters.columns==1? 24:12">
+        <el-col v-for="(child, index) in element.children" :key="child.name" :span="element.parameters.columns==1? 24:12">
           <drag-pad v-model="value" :element="child" :form="form" @select="onSelect" @delete="()=> {onDelete(index);}">
           </drag-pad>
         </el-col>

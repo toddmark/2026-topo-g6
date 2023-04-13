@@ -26,12 +26,15 @@ export default {
     },
     form: {
       default: false
-    }
+    },
+    temp:{
+      required: false,
+    },
   },
   data() {
     return {
       showDelete: false,
-      value: null
+      value: ""
     }
   },
   created() { },

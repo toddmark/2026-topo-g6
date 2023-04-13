@@ -40,7 +40,7 @@
                 <transition-group type="transition" :name="'flip-list'" tag="el-row"
                   style="padding:4px;min-height: calc(100vh - 450px);">
                   <el-col v-for="(element, index) in form.elements" :key="'form_comp' + index">
-                    <drag-pad v-model="value" :element="element" :form="form" @select="onSelect"
+                    <drag-pad :data="data" :element="element" :form="form" @select="onSelect"
                       @delete="() => { onDelete(index); }">
                     </drag-pad>
                   </el-col>

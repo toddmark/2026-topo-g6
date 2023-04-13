@@ -47,6 +47,7 @@ export default {
       dirty: false,
       formInstance: null,
       currentValue: {},
+      temp: {}
     };
   },
   created() {

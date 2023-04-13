@@ -79,9 +79,7 @@ export default {
   },
   methods: {
     setCurrentValue(val) {
-      if(val != null){
-        this.shell.currentValue = this.data[this.element.property];
-      }
+      this.shell.currentValue = val;
     },
     onFocus(event) {
       this.$emit("focus", event);

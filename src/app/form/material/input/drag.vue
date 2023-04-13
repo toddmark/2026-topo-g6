@@ -18,7 +18,6 @@ export default {
   mixins: [mixins, dragMixins],
   components: {},
   props: {
-    value: {},
     element: {
       required: false,
     },
@@ -32,6 +31,7 @@ export default {
   },
   data() {
     return {
+      value: "",
     };
   },
   created() {

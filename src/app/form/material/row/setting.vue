@@ -28,9 +28,9 @@
 </template>
 
 <script>
-import mixins from "../settingMixins.js";
+import settingMixins from "../settingMixins.js";
 export default {
-  mixins: [mixins],
+  mixins: [settingMixins],
   components: {},
   props: {
     element: {

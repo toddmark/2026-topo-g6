@@ -5,7 +5,7 @@
           class="el-icon-edit"></i></el-button>
     </el-row>
 
-    <el-dialog v-dialogDrag :visible.sync="script.visible" title="脚本" width="600" :close-on-click-modal="false">
+    <el-dialog :visible.sync="script.visible" title="脚本" width="600" :close-on-click-modal="false">
       <editor v-model="script.text" @init="editorInit" lang="javascript" theme="chrome" min-width="1500" height="700"
         :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
       </editor>

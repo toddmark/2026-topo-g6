@@ -1,7 +1,7 @@
 <template>
   <el-row :gutter="20" :style="localStyle">
     <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12">
-      <view-pad v-model="value" :mode="mode" :element="child" :form="form">
+      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
       </view-pad>
     </el-col>
   </el-row>
@@ -30,7 +30,7 @@ export default {
     form: {
       required: false,
     },
-    data: {
+    temp: {
       required: false,
     },
     readonly: {
@@ -77,10 +77,6 @@ export default {
     },
     onBlur(event) {
       this.$emit("blur", event);
-    },
-    onChange(val) {
-      this.$emit("change", val);
-      this.setDirty();
     },
     validate() {
       return new Promise((resolve, reject) => {

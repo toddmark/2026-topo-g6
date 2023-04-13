@@ -4,20 +4,19 @@
       <div class="blank">表单嵌套深度超过10, 不予显示</div>
     </el-col>
     <el-col v-else>
-      <el-col v-if="bind">
-      <component :is="view" v-model="currentValue[element.property]" :data="currentValue"
-        :element="element" :form="form" :mode="mode" :depth="depth"
-        :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange" @dirty="onDirty" ref="viewpad">
+      <component v-if="isGroup" :is="view" v-model="currentValue" :data="currentValue" :element="element" :form="form"
+        :temp="temp" :mode="mode" :depth="depth" :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus"
+        @blur="onBlur" @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
-    </el-col>
-      <el-col v-else>
-      <component :is="view" v-model="currentValue" :data="currentValue"
-        :element="element" :form="form" :mode="mode" :depth="depth"
-        :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange" @dirty="onDirty" ref="viewpad">
+      <component v-else-if="this.element.property == null || this.element.property == ''" :is="view"
+        v-model="temp[element.name]" :data="currentValue" :element="element" :form="form" :mode="mode" :temp="temp"
+        :depth="depth" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+        @dirty="onDirty" ref="viewpad">
       </component>
-      </el-col>
+      <component v-else :is="view" v-model="currentValue[element.property]" :data="currentValue" :element="element"
+        :form="form" :temp="temp" :mode="mode" :depth="depth" :hidden="localHidden" :readonly="localReadonly"
+        @focus="onFocus" @blur="onBlur" @change="onChange" @dirty="onDirty" ref="viewpad">
+      </component>
     </el-col>
   </el-col>
 </template>
@@ -42,6 +41,9 @@ export default {
       required: true,
     },
     form: {
+      required: false,
+    },
+    temp: {
       required: false,
     },
     depth: {
@@ -69,7 +71,7 @@ export default {
     return {
       currentValue: null,
       scriptMap: {},
-      tp:null,
+      tp: null,
     };
   },
   created() {
@@ -122,35 +124,29 @@ export default {
     },
   },
   computed: {
-    bind(){
-      if(formUtils.isGroupType(this.element.type)){
-        return false;
-      }
-      if(this.element.property == null || this.element.property == ""){
-        return false;
-      }
-      return true;
+    isGroup() {
+      return formUtils.isGroupType(this.element.type);
     },
-    view(){
+    view() {
       let config = warehouse.getConfig(this.element.type);
       return config.view;
     },
     localHidden() {
-      if(this.hidden == true){
+      if (this.hidden == true) {
         return true;
       }
 
-      if(this.element.hidden == true){
+      if (this.element.hidden == true) {
         return true;
       }
       return false;
     },
     localReadonly() {
-      if(this.readonly == true){
+      if (this.readonly == true) {
         return true;
       }
 
-      if(this.element.readonly == true){
+      if (this.element.readonly == true) {
         return true;
       }
       return false;
@@ -160,20 +156,17 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.blank_pad {
+.blank {
   height: 91px;
   background: #f5f7fa;
   border: 1px solid #cfd2d6;
   border-radius: 5px;
   display: flex;
   margin-bottom: 2px;
-
-  .blank {
-    vertical-align: middle;
-    text-align: center;
-    width: 100%;
-    margin: auto;
-    text-shadow: 1px 1px 1px #fff;
-  }
+  vertical-align: middle;
+  text-align: center;
+  width: 100%;
+  margin: auto;
+  text-shadow: 1px 1px 1px #fff;
 }
 </style>
