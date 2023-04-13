@@ -34,6 +34,12 @@ export default {
         return false;
       }
     },
+    disabled: {
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
   },
   data() {
     return {
@@ -236,6 +242,9 @@ export default {
     },
     toggleRowSelection(row, selected) {
       this.$refs.table.toggleRowSelection(row, selected)
+    },
+    clearSelection() {
+      this.$refs.table.clearSelection()
     }
   },
   computed: {

@@ -26,7 +26,7 @@ const mocks = [
   ...menu,
   ...communication,
   ...dispatch,
-  ...alarmRule,
+  // ...alarmRule,
 ]
 
 // for front mock

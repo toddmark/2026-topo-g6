@@ -21,7 +21,7 @@ export default {
     return {
       tableData: [],
       config: {
-        selectClass: null,
+        resourceClass: null,
       },
       rightId: null,
       multipleSelection: [],
@@ -29,27 +29,19 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns:[
-          { name: "name", label: "规则名称", width:100},
-          { name: "status", label: "状态", type:"template", width:80}, 
-          { name: "type", label: "告警类型", width:80}, 
+          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
-          { name: "manRecover", label: "人工恢复", type: 'template', width:80},
-          { name: "templateName", label: "监控模板", width:120, type:"router", router: {name: "dispatchDetail", params: "templateId"}}, 
-          { name: "metricsName", label: "指标", width:120, type: 'template'}, 
+          { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
+          { name: "indicator", label: "指标", width:120, type:"template" }, 
           { name: "description", label: "描述", width:150, sortable:false }, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:100}],
         operation:{
-          width: 150,
+          width: 100,
           actions: [
-            {name: "start", label: "启用", icon: "start", permission: "monitor:indicator:enable", isPermission: false, act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
-              return row.status == "2";
-            }},
-            {name: "stop", label: "停用", icon: "stop", permission: "monitor:indicator:enable", isPermission: false, act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
-              return row.status == "1";
-            }},
-            {name: "edit", label: "编辑", icon: "account-edit", permission: "monitor:indicator:edit", act: this.alarmRuleEdit},
-            {name: "del", label: "删除", icon: "account-del", permission: "monitor:indicator:del", act: this.delAlarmRule}
+            {name: "edit", label: "编辑", icon: "account-edit", permission: "monitor:alarmRule:edit", isPermission: false, act: this.alarmRuleEdit},
+            {name: "del", label: "删除", icon: "account-del", permission: "monitor:alarmRule:del", isPermission: false, act: this.delAlarmRule}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
@@ -60,32 +52,14 @@ export default {
 
   },
   methods: {
-    enDisableAlarmRule(row) {
-      alarmRuleService.enDisableAlarmRule([row.id]).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: row.status == 1? '停用成功': '启用成功',
-            type: 'success',
-            onClose: () => {
-              this.$refs.table.reloadData();
-            }
-          });
-        } else {
-          this.$message({
-            message: (row.status == 1? '停用失败：': '启用失败：') + res.message,
-            type: 'error'
-          });
-        }
-      })
-    },
     getFirstLeaf(data) {
-      this.config.selectClass = data.name
+      this.config.resourceClass = data.name
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
       })
     },
     getResourceMetrics(data) {
-      this.config.selectClass = data.name
+      this.config.resourceClass = data.name
       this.$refs.table.reloadData();
     },
     getAlarmRuleList(config) {
@@ -104,38 +78,33 @@ export default {
     },
     goDetail(id) {
       this.$toPage({
-        name: 'metricsDetail',
+        name: 'alarmRuleDetail',
         query: {
-          selectClass: this.config.selectClass
+          resourceClass: this.config.resourceClass
         },
         params: {
           id
         }
       })
     },
-    getEnableStatusColor(status) {
-      if (status == "1") {
-        return "green-column"
-      } else {
-        return "red-column"
-      }
-    },
     getLevelStatusColor(level) {
-      if (level == "提示") {
-        return "blue-column"
-      } else if (level == "严重") {
-        return "yellow-column"
-      } else if (level == "正常") {
-        return "green-column"
-      } else if (level == "紧急") {
-        return "red-column"
+      if (level == "1") {
+        return "hint"
+      } else if (level == "2") {
+        return "general"
+      } else if (level == "3") {
+        return "lurgency"
+      } else if (level == "4") {
+        return "senior"
+      } else if (level == "5") {
+        return "urgency"
       }
     },
     addAlarmRule() {
       this.$toPage({
         name: 'alarmRuleAdd',
         query: {
-          selectClass: this.config.selectClass
+          resourceClass: this.config.resourceClass
         }
       });
     },
@@ -179,9 +148,9 @@ export default {
     },
     alarmRuleEdit({id}) {
       this.$toPage({
-        name: 'metricsEdit',
+        name: 'alarmRuleEdit',
         query: {
-          selectClass: this.config.selectClass
+          resourceClass: this.config.resourceClass
         },
         params: {
           id

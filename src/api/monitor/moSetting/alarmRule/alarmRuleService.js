@@ -2,28 +2,28 @@ import {monitorRequest} from '@/api/restful-api'
 
 const queryAlarmRuleList = (params) => {
   return monitorRequest({
-    url: '/api/v1/monitor/alarmRule/page',
+    url: '/api/v1/monitor/detector/page',
     method: 'post',
     data: params
   })
 }
 const deleteAlarmRule = (ids) => {
   return monitorRequest({
-    url: '/api/v1/monitor/alarmRule/'+ids,
+    url: '/api/v1/monitor/detector/'+ids,
     method: 'delete',
   })
 }
 
 const getAlarmRule = (id) => {
   return monitorRequest({
-    url: '/api/v1/monitor/alarmRule/'+id,
+    url: '/api/v1/monitor/detector/'+id,
     method: 'get',
   })
 }
 
 const saveAlarmRule = (params) => {
   return monitorRequest({
-    url: '/api/v1/monitor/alarmRule',
+    url: '/api/v1/monitor/detector',
     method: 'post',
     data: params
   })
@@ -31,18 +31,12 @@ const saveAlarmRule = (params) => {
 
 const editAlarmRule = (params) => {
   return monitorRequest({
-    url: '/api/v1/monitor/alarmRule/'+params.id,
+    url: '/api/v1/monitor/detector/'+params.id,
     method: 'put',
     data: params
   })
 }
 
-const enDisableAlarmRule = (id) => {
-  return monitorRequest({
-    url: '/api/v1/monitor/alarmRule/enable' + id,
-    method: 'put',
-  })
-}
 
 
 export default {
@@ -51,5 +45,4 @@ export default {
   getAlarmRule,
   saveAlarmRule,
   editAlarmRule,
-  enDisableAlarmRule,
 }

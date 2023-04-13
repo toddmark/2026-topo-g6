@@ -1,5 +1,5 @@
 <template>
-  <div class="container alarmRule-container">
+  <div class="container alarmRuleAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
@@ -19,8 +19,8 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入"></hite-input>
+                    <hite-form-item label="规则名称" prop="label">
+                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -28,8 +28,8 @@
                       <el-radio-group v-model="form.level">
                         <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
                         <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                        <el-radio :label="3"><span class="lurgency">较急</span></el-radio>
-                        <el-radio :label="2"><span class="general">一般</span></el-radio>
+                        <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                        <el-radio :label="2"><span class="general">警告</span></el-radio>
                         <el-radio :label="1"><span class="hint">提示</span></el-radio>
                       </el-radio-group>
                     </hite-form-item>
@@ -38,7 +38,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警类型" prop="type">
-                      <hite-select v-model="form.type" enum="monitor_indicator_type" placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.type" enum="monitor_detector_type" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -49,44 +49,32 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="延迟次数" prop="label">
-                      <el-input-number v-model="form.label" controls-position="right"></el-input-number>
+                    <hite-form-item label="延迟次数" prop="alarmDelay">
+                      <el-input-number v-model="form.alarmDelay" controls-position="right"></el-input-number>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="告警频率" prop="label">
-                      <hite-select v-model="form.flag" enum="system_flag"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="恢复次数" prop="label">
-                      <el-input-number v-model="form.label" controls-position="right"></el-input-number>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="状态频率" prop="label">
-                      <hite-select v-model="form.flag" enum="system_flag"></hite-select>
+                    <hite-form-item label="告警频率" prop="interval">
+                      <hite-select v-model="form.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="人工恢复" prop="label">
-                      <hite-checkbox v-model="form.recover"></hite-checkbox>
+                    <hite-form-item label="恢复次数" prop="recoverDelay">
+                      <el-input-number v-model="form.recoverDelay" controls-position="right"></el-input-number>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="监控模板" prop="programDataId">
-                      <hite-mul-clear-input :items="form.programData" paramKey="id" paramLabel="label" @closeItem="closeProgram" placeholder="请选择">
-                        <svg-icon
-                          icon-class="select"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="dialogProgramVisible=true"
-                        />
-                      </hite-mul-clear-input>
+                    <hite-form-item label="状态频率" prop="catInterval">
+                      <hite-select v-model="form.catInterval" enum="monitor_detector_interval"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="人工恢复" prop="manualRecover">
+                      <hite-checkbox v-model="form.manualRecover"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -101,142 +89,42 @@
             </hite-collapse-item>
             <hite-collapse-item title="告警信息" name="2">
               <main class="content">
-                <hite-form-item label="指标" prop="metricsDataId">
-                  <hite-mul-clear-input :items="form.metricsData" paramKey="id" paramLabel="label" @closeItem="closeMetrics" placeholder="请选择">
+                <hite-form-item label="指标" prop="indicator">
+                  <hite-mul-clear-input :items="form" paramKey="indicator" paramLabel="indicatorLabel" @closeItem="closeIndicator" placeholder="请选择">
                     <svg-icon
                       icon-class="select"
                       style="width: 16px; height: 16px"
                       class-name="icon-search"
-                      @click="dialogMetricsVisible=true"
+                      @click="dialogIndicatorVisible=true"
                     />
                   </hite-mul-clear-input>
                 </hite-form-item>
-                <hite-form-item label="属性条件" prop="items">
-                  <div style="border: 1px solid #20242f">
-                    <div class="a-wrapper">
-                      <a
-                        @click="createItems"
-                        style="margin-left: 12px; color: #39adff"
-                      >
-                        <svg-icon
-                          icon-class="add"
-                          style="width: 16px; height: 16px"
-                          class-name="add"
-                        /><span style="margin-left: 4px">新增</span></a
-                      >
-                    </div>
-
-                    <hite-static-table
-                      ref="table"
-                      :value="form.items"
-                      :config="tableConfig"
-                    >
-                      <template v-slot:row="scope">
-                        <hite-select
-                          v-if="scope.column.name === 'dataType'"
-                          v-model="scope.row.dataType"
-                          :options="data_type_options"
-                        ></hite-select>
-                        <hite-select
-                          v-if="scope.column.name === 'isCounter'"
-                          v-model="scope.row.isCounter"
-                          :options="is_counter_options"
-                        ></hite-select>
-                        <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
-                        <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig"></hite-checkbox>
-                        <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance"></hite-checkbox>
-                      </template>
-                    </hite-static-table>
-                  </div>
-                </hite-form-item>
-                <hite-form-item label="告警表达式" prop="label">
-                  <hite-input v-model="form.label" type="number" readonly></hite-input>
+                <hite-form-item label="属性条件" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-filter-panel v-model="form.expressions" :columns="columns"></hite-filter-panel>
                 </hite-form-item>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="恢复信息" name="3">
               <main class="content">
                 <hite-form-item label="恢复信息">
-                  <hite-radio-group v-model="form.recoverType">
-                    <el-radio :label="0">不满足告警条件</el-radio>
-                    <el-radio :label="1">自定义</el-radio>
+                  <hite-radio-group v-model="form.customRecover">
+                    <el-radio :label="false">不满足告警条件</el-radio>
+                    <el-radio :label="true">自定义</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <template v-if="form.recoverType == 1">
-                  <hite-form-item label="指标" prop="metricsDataId">
-                    <hite-mul-clear-input :items="form.metricsData" paramKey="id" paramLabel="label" @closeItem="closeMetrics" placeholder="请选择">
-                      <svg-icon
-                        icon-class="select"
-                        style="width: 16px; height: 16px"
-                        class-name="icon-search"
-                        @click="dialogMetricsVisible=true"
-                      />
-                    </hite-mul-clear-input>
-                  </hite-form-item>
-                  <hite-form-item label="属性条件" prop="items">
-                    <div style="border: 1px solid #20242f">
-                      <div class="a-wrapper">
-                        <a
-                          @click="createItems"
-                          style="margin-left: 12px; color: #39adff"
-                        >
-                          <svg-icon
-                            icon-class="add"
-                            style="width: 16px; height: 16px"
-                            class-name="add"
-                          /><span style="margin-left: 4px">新增</span></a
-                        >
-                      </div>
-  
-                      <hite-static-table
-                        ref="table"
-                        :value="form.items"
-                        :config="tableConfig"
-                      >
-                        <template v-slot:row="scope">
-                          <hite-select
-                            v-if="scope.column.name === 'dataType'"
-                            v-model="scope.row.dataType"
-                            :options="data_type_options"
-                          ></hite-select>
-                          <hite-select
-                            v-if="scope.column.name === 'isCounter'"
-                            v-model="scope.row.isCounter"
-                            :options="is_counter_options"
-                          ></hite-select>
-                          <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
-                          <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig"></hite-checkbox>
-                          <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance"></hite-checkbox>
-                        </template>
-                      </hite-static-table>
-                    </div>
-                  </hite-form-item>
-                  <hite-form-item label="恢复表达式" prop="label">
-                    <hite-input v-model="form.label" type="number" readonly></hite-input>
-                  </hite-form-item>
-                </template>
+                <hite-form-item label="属性条件" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
+                  <hite-filter-panel v-model="form.recoverExpressions" :columns="columns"></hite-filter-panel>
+                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="程序" :visible.sync="dialogProgramVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <hite-main-table ref="table" v-model="programTableConfig" :page="programPage" @load="getProgramList">
-          </hite-main-table>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogProgramVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmProgram">确定</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="指标" :visible.sync="dialogMetricsVisible" width="1275px" height="80%" append-to-body destroy-on-close>
-      <div class="dialog-wrapper">
-        <div class="account-table">
-          <hite-main-table ref="metricsTable" v-model="metricsTableConfig" :page="metricsPage" @load="getMetricsList">
+          <hite-main-table ref="indicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
             <template v-slot:row="scope">
               <span v-if="scope.column.name == 'resourceClass'">
                 {{ resourceList[scope.row.resourceClass]? resourceList[scope.row.resourceClass].label: scope.row.resourceClass }}
@@ -247,8 +135,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogMetricsVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmMetrics">确定</hite-button>
+        <hite-button @click="dialogIndicatorVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -258,7 +146,7 @@
 </script>
 
 <style lang="scss" scoped>
-.alarmRule-container {
+.alarmRuleAdd-container {
   .a-wrapper {
     line-height: 36px;
   }

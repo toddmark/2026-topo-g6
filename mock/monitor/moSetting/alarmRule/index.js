@@ -3,7 +3,7 @@ const mockAlarmRuleInfo = require('./alarmRuleInfo.json');
 
 module.exports = [
   {
-    url: '/monitor/api/v1/monitor/alarmRule/page',
+    url: '/monitor/api/v1/monitor/detector/page',
     type: 'post',
     response: c => {
       let { pageNum, pageSize } = c.body
@@ -20,7 +20,7 @@ module.exports = [
     }
   },
   {
-    url: '/monitor/api/v1/monitor/alarmRule/',
+    url: '/monitor/api/v1/monitor/detector/',
     type: 'get',
     response: c => {
       return {
@@ -30,7 +30,7 @@ module.exports = [
     }
   },
   {
-    url: '/monitor/api/v1/monitor/alarmRule/',
+    url: '/monitor/api/v1/monitor/detector/',
     type: 'delete',
     response: c => {
       return {
@@ -39,7 +39,7 @@ module.exports = [
     }
   },
   {
-    url: '/monitor/api/v1/monitor/alarmRule/',
+    url: '/monitor/api/v1/monitor/detector',
     type: 'post',
     response: c => {
       return {
@@ -57,7 +57,7 @@ module.exports = [
     }
   },
   {
-    url: '/monitor/api/v1/monitor/alarmRule/',
+    url: '/monitor/api/v1/monitor/detector/',
     type: 'put',
     response: c => {
       return {

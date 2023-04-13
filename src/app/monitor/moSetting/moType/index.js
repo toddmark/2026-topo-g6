@@ -104,40 +104,6 @@ export default {
         sort: {},
         stripe: false,
       },
-      data_type_options: [{
-        label: 'string',
-        value: 'string'
-      }, {
-        label: 'enum',
-        value: 'enum'
-      }, {
-        label: 'percent',
-        value: 'percent'
-      }, {
-        label: 'integer',
-        value: 'integer'
-      }, {
-        label: 'timetick',
-        value: 'timetick'
-      }, {
-        label: 'boolean',
-        value: 'boolean'
-      }, {
-        label: 'long',
-        value: 'long'
-      }, {
-        label: 'float',
-        value: 'float'
-      }, {
-        label: 'double',
-        value: 'double'
-      }, {
-        label: 'timestamp',
-        value: 'timestamp'
-      }, {
-        label: 'datetime',
-        value: 'datetime'
-      }],
       propertiesValues: {},
       systemPropertiesValues: [],
       ownPropertiesValues: [],

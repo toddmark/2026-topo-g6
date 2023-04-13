@@ -78,7 +78,7 @@ export default {
         }
       } else { // 单选
         if(this.seriItems != null && typeof this.seriItems == 'object') { // 是对象类型
-          return [this.seriItems]
+          return this.seriItems[this.paramKey] != null && this.seriItems[this.paramKey] != ''? [this.seriItems]: []
         } else if(this.seriItems != null) { // 是基本类型
           return [{
             [this.paramKey]: this.seriItems,
@@ -91,9 +91,12 @@ export default {
     }
   },
   watch: {
-    items(v) {
-      this.resetInputHeight();
-      this.seriItems = (this.multiple || (!this.multiple && typeof this.items == 'object'))? (this.items == null?  null: JSON.parse(JSON.stringify(this.items))): this.items
+    items: {
+      handler(newValue, oldValue) {
+        this.resetInputHeight();
+        this.seriItems = (this.multiple || (!this.multiple && typeof this.items == 'object'))? (this.items == null?  null: JSON.parse(JSON.stringify(this.items))): this.items
+      },
+      deep: true
     }
   },
   mounted() {

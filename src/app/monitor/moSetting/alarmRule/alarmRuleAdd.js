@@ -1,6 +1,6 @@
 import CasCader from '@/app/components/cascader'
-import programService from "@/api/monitor/moSetting/program/programService";
 import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
+import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
 
 export default {
   name: 'alarmRuleAdd',
@@ -8,76 +8,62 @@ export default {
     CasCader
   },
   data() {
+    var validateExpressions = (rule, value, callback) => {
+      if(!this.form.expressions.filters || this.form.expressions.filters.length === 0) {
+        callback(new Error('请添加指标项'));
+      }
+      callback();
+    };
+    var validateRecoverExpressions = (rule, value, callback) => {
+      if(this.form.customRecover && (!this.form.recoverExpressions.filters || this.form.recoverExpressions.filters.length === 0)) {
+        callback(new Error('请添加指标项'));
+      }
+      callback();
+    };
     return {
       root: "",
       form: {
-        name: '',
-        label: '',
-        flag: '1',
-        resourceClass: '',
-        type: 'struct',
-        programDataId: null,
-        programData: null,
-        description: '',
-        items: [],
-        metricsDataId: null,
-        metricsData: null,
-
+        label: "",
+        resourceClass: "",
+        type: "perf",
+        level: 3,
+        alarmDelay: 0,
+        recoverDelay: 0,
+        interval: 300,
+        catInterval: 0,
+        manualRecover: false,
+        expressions: {},
+        indicator: "",
+        indicatorLabel: "",
+        customRecover: false,
+        recoverExpressions: {},
+        flag: "1",
+        description: "",
       },
+      columns: [],
       rules: {
-        name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
+        label: [
+          { required: true, message: '请输入规则名称', trigger: 'blur' }
         ],
-        items: [
-          { required: true, message: '请输入指标项', trigger: 'blur'  }
-        ]
+        alarmDelay: [
+          { required: true, message: '请输入延迟次数', trigger: 'blur'  }
+        ],
+        recoverDelay: [
+          { required: true, message: '请输入恢复次数', trigger: 'blur'  }
+        ],
+        indicator: [
+          { required: true, message: '请输入指标', trigger: 'change'  }
+        ],
+        expressions: [
+          { required: true, validator: validateExpressions, trigger: 'change'  }
+        ],
+        recoverExpressions: [
+          { required: true, validator: validateRecoverExpressions, trigger: 'change'  }
+        ],
       },
       resourceList: null,
       activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
-      tableConfig: {
-        selectMode: false,
-        columns: [
-          { name: "alias", label: "参数", width: 100, type: 'text', sortable: false },
-          { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
-          { name: "comparison", label: "比较符", width: 100, type: 'template', sortable: false },
-          { name: "threshold", label: "阈值", width: 100, type: 'input', sortable: false }
-        ],
-        operation: {
-          width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption }]
-        },
-        sort: {},
-        stripe: false
-      },
-      data_type_options: [{
-        label: 'string',
-        value: 'string'
-      }, {
-        label: 'enum',
-        value: 'enum'
-      }, {
-        label: 'percent',
-        value: 'percent'
-      }, {
-        label: 'integer',
-        value: 'integer'
-      }, {
-        label: 'timetick',
-        value: 'timetick'
-      }, {
-        label: 'boolean',
-        value: 'boolean'
-      }, {
-        label: 'long',
-        value: 'long'
-      }, {
-        label: 'float',
-        value: 'float'
-      }, {
-        label: 'double',
-        value: 'double'
-      }],
       is_counter_options: [{
         label: '直接获取',
         value: false
@@ -85,22 +71,8 @@ export default {
         label: '运算',
         value: true
       }],
-      dialogProgramVisible: false,
-      dialogMetricsVisible: false,
-      programTableConfig: {
-        selectMode: "single",
-        columns: [
-          { name: "name", label: "程序标识", width: 100 },
-          { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } },
-          { name: "type", label: "语言", width: 100 },
-          { name: "description", label: "描述", width: 150, sortable: false },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100 },
-        ],
-        sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
-      },
-      metricsTableConfig: {
+      dialogIndicatorVisible: false,
+      indicatorTableConfig: {
         selectMode: "single",
         columns: [
           { name: "name", label: "指标标识", width:100},
@@ -114,34 +86,23 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
-      programPage: [],
-      metricsPage: []
+      indicatorPage: []
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.selectClass
+    this.form.resourceClass = this.$route.query.resourceClass
     this.resourceList = this.$store.getters.resourceInfo
   },
   methods: {
-    getProgramList(config) {
-      programService.queryProgram(config).then(res => {
-        if (res.status == 200) {
-          this.programPage = res.data.rows;
-          this.programTableConfig.total = res.data.total;
-        } else {
-          this.$message.error(res.message);
-        }
-      })
-    },
-    getMetricsList(config) {
+    getIndicatorList(config) {
       if(!config) {
         config = {filters: []}
       }
       config['selectClass'] = this.form.resourceClass
       metricsService.queryMetricsList(config).then(res => {
         if(res.status == 200) {
-          this.metricsPage = res.data.rows
-          this.metricsTableConfig.total = res.data.total
+          this.indicatorPage = res.data.rows
+          this.indicatorTableConfig.total = res.data.total
         } else {
           this.$message.error(res.message);
         }
@@ -150,71 +111,20 @@ export default {
     goback() {
       this.$router.go(-1)
     },
-    closeProgram() {
-      this.form.programDataId = null
-      this.form.programData = null
-    },
-    closeMetrics() {
-      this.form.metricsDataId = null
-      this.form.metricsData = null
+    closeIndicator() {
+      this.form.indicator = null
+      this.form.indicatorLabel = null
     },
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          var numReg = /^[a-zA-Z_]+$/
-          var numRe = new RegExp(numReg)
-          if (this.form.name != '' && !numRe.test(this.form.name)) {
-            this.$message({
-              message: '标识必须为全英文或下划线',
-              type: 'warning',
-            })
-            return false
-          }
-
-          if (this.form.items.length == 0) {
-            this.$message({
-              message: '请填写至少一个选项',
-              type: 'warning',
-            });
-            return false;
-          }
-          let optionName = []
-          let optionLabel = []
-          for (let val of this.form.items.values()) {
-            optionName.push(val.name)
-            optionLabel.push(val.label)
-            if (val.label == null || val.name == null || val.label == '' || val.value == '') {
-              this.$message({
-                message: '有指标项标识或指标项名称漏填',
-                type: 'warning',
-              })
-              return false
-            }
-
-          }
-
-          let new_optionName = Array.from(new Set(optionName))
-          let new_optionLabel = Array.from(new Set(optionLabel))
-          if (new_optionName.length != this.form.items.length
-            || new_optionLabel.length != this.form.items.length) {
-            this.$message({
-              message: '有指标项标识或指标项名称重复',
-              type: 'warning',
-            });
-            return false;
-          }
-
-
-          if (this.form.label == '')
-            this.form.label = this.form.name
-
-          metricsService.saveMetrics(this.form).then(res => {
+          alarmRuleService.saveAlarmRule(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
                 type: 'success'                                
               });
-              this.$toPage({ name: 'metrics' }, true)
+              this.$toPage({ name: 'alarmRule' }, true)
             } else {
               this.$message.error(res.message);
             }
@@ -224,79 +134,25 @@ export default {
         }
       });
     },
-    createItems() {
-      this.form.items.unshift({alias: this.aliasMap[this.form.items.length]})
-    },
-    delOption(row, index) {
-      this.form.items.splice(index, 1)
-      this.form.items.forEach((item, index) => {
-        item.alias = this.aliasMap[index]
-      })
-    },
-    confirmProgram () {
-      const selectedProgram = this.$refs.table.getSelection()
-      if (selectedProgram == null) {
-        this.$message({
-          message: '请选择程序',
-          type: 'warning'
-        });
-        return
-      }
-      this.form.programData = {}
-      this.form.programData.id = selectedProgram.id
-      this.form.programData.label = selectedProgram.label
-      this.form.programDataId = selectedProgram.id
-      this.dialogProgramVisible = false
-    },
-    confirmMetrics () {
-      const selectedMetrics = this.$refs.metricsTable.getSelection()
-      if (selectedMetrics == null) {
+    confirmIndicator () {
+      const selectedIndicator = this.$refs.indicatorTable.getSelection()
+      if (selectedIndicator == null) {
         this.$message({
           message: '请选择指标',
           type: 'warning'
         });
         return
       }
-      this.form.metricsData = {}
-      this.form.metricsData.id = selectedMetrics.id
-      this.form.metricsData.label = selectedMetrics.label
-      this.form.metricsDataId = selectedMetrics.id
-      this.dialogMetricsVisible = false
-    },
-    toTop(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(0, 0, row)
-    },
-    moveUp(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(index - 1, 0, row)
-    },
-    moveDown(row, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(index + 1, 0, row)
-    },
-    toBottom(row, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(this.form.items.length, 0, row)
-    },
-    getRowKeys(row) {
-      return row["name"]
-    },
-    headerrowClass({ rowIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px", borderColor: 'black' };
+      this.form.indicatorLabel = selectedIndicator.label
+      this.form.indicator = selectedIndicator.name
+      metricsService.getMetrics(selectedIndicator.id).then(res => {
+        if(res.status == 200) {
+          this.columns = res.data.items
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+      this.dialogIndicatorVisible = false
     },
   },
 };

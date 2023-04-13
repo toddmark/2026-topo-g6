@@ -78,7 +78,7 @@ export default {
   data() {
     return {
       finalOptions: [],
-      selValue: this.value,
+      selValue: this.value+"",
     };
   },
 
@@ -129,11 +129,11 @@ export default {
         for (let val of temp) {
           if (typeof val === "object") {
             if(!map.get(val.value)){
-              this.finalOptions.push({ label: val.label, value: val.value });
+              this.finalOptions.push({ label: val.label, value: val.value+"" });
             }
           } else {
             if(!map.get(val)){
-              this.finalOptions.push({ label: val, value: val });
+              this.finalOptions.push({ label: val, value: val+"" });
             }
           }
         }

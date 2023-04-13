@@ -18,7 +18,6 @@ export default {
       root: "",
       mode: 'review',
       form: {
-        id: null,
         label: "",
         resourceClass: "",
         isDefault: false,
@@ -29,6 +28,7 @@ export default {
         detectors: []
       },
       templateList: [],
+      templateOptions: [],
       indicatorTableConfig: {
         selectMode: "multi",
         columns:[
@@ -49,9 +49,9 @@ export default {
           { name: "interval", label: "采集频率", width:100}
         ],
         operation:{
-          width: 150,
+          width: 60,
           actions: [
-            {name: "setting", label: "高级设置", icon: "account-edit", permission: "monitor:indicator:edit", act: this.indicatorSetting}
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.indicatorSetting}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
@@ -76,11 +76,16 @@ export default {
       alarmRuleTableConfig: {
         selectMode: false,
         columns:[
-          { name: "name", label: "规则名称", width:100},
-          { name: "status", label: "状态", type:"template", width:80}, 
-          { name: "type", label: "告警类型", width:80}, 
+          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
         ],
+        operation:{
+          width: 80,
+          actions: [
+            {name: "del", label: "删除", icon: "account-del", isPermission: false, act: this.delAlarmRule}
+          ]
+        },
         sort: { column: 'updatedTime',order: 'desc'},
         hideEmptyImg: true,
         stripe: false
@@ -95,13 +100,11 @@ export default {
       selectRulesTableConfig: {
         selectMode: "multi",
         columns:[
-          { name: "name", label: "规则名称", width:100},
-          { name: "status", label: "状态", type:"template", width:80}, 
-          { name: "type", label: "告警类型", width:80}, 
+          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
-          { name: "manRecover", label: "人工恢复", type: 'template', width:80},
-          { name: "templateName", label: "监控模板", width:120, type:"router", router: {name: "dispatchDetail", params: "templateId"}}, 
-          { name: "metricsName", label: "指标", width:120, type: 'template'}, 
+          { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
+          { name: "indicator", label: "指标", width:120, type: 'template'}, 
           { name: "description", label: "描述", width:150, sortable:false }, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:100}],
@@ -120,6 +123,9 @@ export default {
   created() {
   },
   methods: {
+    delAlarmRule() {
+
+    },
     getEnableStatusColor(status) {
       if (status == "1") {
         return "green-column"
@@ -128,14 +134,16 @@ export default {
       }
     },
     getLevelStatusColor(level) {
-      if (level == "提示") {
-        return "blue-column"
-      } else if (level == "严重") {
-        return "yellow-column"
-      } else if (level == "正常") {
-        return "green-column"
-      } else if (level == "紧急") {
-        return "red-column"
+      if (level == "1") {
+        return "hint"
+      } else if (level == "2") {
+        return "general"
+      } else if (level == "3") {
+        return "lurgency"
+      } else if (level == "4") {
+        return "senior"
+      } else if (level == "5") {
+        return "urgency"
       }
     },
     confirmSetIndicator() {
@@ -175,9 +183,10 @@ export default {
             id: undefined,
             indicator: row.name,
             label: row.label,
-            interval: undefined,
+            interval: 300,
             retries: undefined,
-            retryInterval: undefined,
+            retryInterval: 0,
+            indicatorId: row.id,
           }))
           this.indicatorTableConfig.total = res.data.total
         } else {
@@ -194,20 +203,10 @@ export default {
         this.$refs.resourceTree.setCurrentKey(data.id);
       })
     },
-    getCurrentForm() {
-      return this.getMetricsList().then(() => {
-        let flag = false
-        if(this.templateList.length > 0) {
-          for(const v of this.templateList.values()) {
-            if(v.isDefault) {
-              flag = true
-              this.form = v
-              break
-            }
-          }
-          if(!flag) {
-            this.form = this.templateList[0]
-          }
+    templateChange() {
+      moTemplateService.getTemplate(this.form.id).then(res => {
+        if (res.status == 200) {
+          this.form = res.data
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator]) {
@@ -215,7 +214,6 @@ export default {
             }
             this.alarmRulePage[detector.indicator].push(detector)
           })
-
           this.indicatorPage.forEach(row => {
             const findObject = this.form.indicators.find((v) => v.indicator === row.indicator)
             if(findObject) {
@@ -224,6 +222,50 @@ export default {
               row.retries = findObject.retries
               row.retryInterval = findObject.retryInterval
               this.$refs.indicatorTable.toggleRowSelection(row, true)
+            } else {
+              this.$refs.indicatorTable.toggleRowSelection(row, false)
+            }
+          })
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    getCurrentForm() {
+      return this.getMetricsList().then(() => {
+        let currId = null
+        if(this.templateList.length > 0) {
+          for(const v of this.templateList.values()) {
+            if(v.isDefault) {
+              currId = v.id
+              break
+            }
+          }
+          if(!currId) {
+            currId = this.templateList[0].id
+          }
+          moTemplateService.getTemplate(currId).then(res => {
+            if (res.status == 200) {
+              this.form = res.data
+              this.alarmRulePage = {}
+              this.form.detectors.forEach(detector => {
+                if(!this.alarmRulePage[detector.indicator]) {
+                  this.$set(this.alarmRulePage, detector.indicator, [])
+                }
+                this.alarmRulePage[detector.indicator].push(detector)
+              })
+              this.indicatorPage.forEach(row => {
+                const findObject = this.form.indicators.find((v) => v.indicator === row.indicator)
+                if(findObject) {
+                  row.id = findObject.id
+                  row.interval = findObject.interval
+                  row.retries = findObject.retries
+                  row.retryInterval = findObject.retryInterval
+                  this.$refs.indicatorTable.toggleRowSelection(row, true)
+                }
+              })
+            } else {
+              this.$message.error(res.message);
             }
           })
         } else {
@@ -251,6 +293,13 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.templateList = res.data.rows
+          this.templateOptions = []
+          this.templateList && this.templateList.length > 0 && this.templateList.forEach(item => {
+            this.templateOptions.push({
+              label: item.label,
+              value: item.id
+            })
+          })
         } else {
           this.$message.error(res.message);
         }
@@ -267,11 +316,35 @@ export default {
               retries: item.retries,
               retryInterval: item.retryInterval
             }))
+            this.form.detectors = []
+            this.$refs.indicatorTable.getSelection().forEach(item => {
+              if(this.alarmRulePage[item.indicator] && this.alarmRulePage[item.indicator].length > 0) {
+                this.form.detectors.push(...this.alarmRulePage[item.indicator])
+              }
+            })
           }
           if(this.mode === 'add') {
-            moTemplateService.saveTemplate(this.form)
+            moTemplateService.saveTemplate(this.form).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: '成功',
+                  type: 'success'
+                })
+              } else {
+                this.$message.error(res.message)
+              }
+            })
           } else {
-            moTemplateService.editTemplate(this.form)
+            moTemplateService.editTemplate(this.form).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: '成功',
+                  type: 'success'
+                })
+              } else {
+                this.$message.error(res.message)
+              }
+            })
           }
         } else {
           return false;
@@ -282,7 +355,8 @@ export default {
       if(!config) {
         config = {filters: []}
       }
-      config.selectClass = this.form.resourceClass
+      config.filters = [{ column: 'indicator', comparison: "eq", params: this.activeIndicator, condition: "and" }]
+      config.resourceClass = this.form.resourceClass
       alarmRuleService.queryAlarmRuleList(config).then(res => {
         if(res.status == 200) {
           this.selectRulesPage = res.data.rows
@@ -305,12 +379,12 @@ export default {
         this.$set(this.alarmRulePage, this.activeIndicator, [])
       }
       selection.forEach(item => {
+        item.id = undefined
         this.alarmRulePage[this.activeIndicator].push(item)
       })
       this.dialogRulesVisible = false
     },
     selectRules(indicator) {
-      debugger
       this.dialogRulesVisible = true
       this.activeIndicator = indicator
     },
@@ -318,7 +392,17 @@ export default {
       this.activeIndicator = indicator
     },
     setToDefault() {
-
+      moTemplateService.setTemplateToDefault(this.form.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: '成功',
+            type: 'success'
+          })
+          this.templateChange()
+        } else {
+          this.$message.error(res.message)
+        }
+      })
     },
     toAdd() {
       this.mode = 'add'
@@ -333,6 +417,7 @@ export default {
         indicators: [],
         detectors: []
       }
+      this.$refs.indicatorTable.clearSelection();
     },
     toEdit() {
       this.mode = 'edit'

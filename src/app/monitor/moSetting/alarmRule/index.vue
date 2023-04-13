@@ -17,14 +17,13 @@
             </template>
             <template v-slot:row="data">
               <hite-enum
-                v-if="data.column.name === 'status'"
-                :class="getEnableStatusColor(data.row.status)"
-                :value="data.row.status"
-                enum="report_rule_status"
+                v-if="data.column.name === 'level'"
+                :class="getLevelStatusColor(data.row.level)"
+                :value="data.row.level"
+                enum="monitor_detector_level"
               ></hite-enum>
-              <span v-if="data.column.name =='level'" :class="getLevelStatusColor(data.row.level)">{{ data.row.level }}</span>
-              <a v-if="data.column.name == 'metricsName'" @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.selectClass } , params:{id: data.row.metricsId}})" style="color:#18AFFF">{{ data.row.metricsName }}</a>
-              <hite-checkbox v-if="data.column.name =='manRecover'" v-model="data.row.manRecover"></hite-checkbox>
+              <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
+              <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicatorId}})" style="color:#18AFFF" v-if="data.column.name =='indicator'">{{ data.row.indicator}}</a>
             </template>
           </hite-main-table>
         </div>
@@ -35,3 +34,22 @@
 
 <script src="./index.js">
 </script>
+<style lang="scss" scoped>
+.alarmRule-container {
+  .urgency {
+    color: #F84040;
+  }
+  .senior {
+    color: #AC2DE9;
+  }
+  .lurgency {
+    color: #F88240;
+  }
+  .general {
+    color: #F2EB40;
+  }
+  .hint {
+    color: #44B2FF;
+  }
+}
+</style>

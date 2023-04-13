@@ -44,12 +44,20 @@ export default {
         this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
         this.isShow = true;
         if (this.$route.meta.isLeaf) { // 是叶子节点
-          this.$router.push({ name: this.$route.name });
+          this.$router.push({ path: this.$route.name, query: this.getOtherQuery(this.$route.query) })
         } else {
           let res = this.getfirstchild(this.items);
           this.$router.push({ name: res.name });
         }
       });
+    },
+    getOtherQuery(query) {
+      return Object.keys(query).reduce((acc, cur) => {
+        if (cur !== 'redirect') {
+          acc[cur] = query[cur]
+        }
+        return acc
+      }, {})
     },
     getfirstchild(val) {
       if (val[0].children !== undefined && val[0].children.length > 0)
