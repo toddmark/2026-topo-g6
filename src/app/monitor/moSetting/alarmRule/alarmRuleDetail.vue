@@ -74,7 +74,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="人工恢复" prop="manualRecover">
-                      <hite-checkbox v-model="form.manualRecover" readonly="readonly"></hite-checkbox>
+                      <hite-checkbox v-model="form.manualRecover" disabled></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
