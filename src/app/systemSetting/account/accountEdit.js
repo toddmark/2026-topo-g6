@@ -139,15 +139,15 @@ export default {
 
     loadPagePerson(config) {
       let filters = [];
-      let staticFilter = {filters: [{column: "accountId", comparison: "is_n",condition: "or"}, {
+      let staticFilter = {filters: [{column: "accountId", comparison: "IS_N",condition: "OR"}, {
         column: "accountId",
-        comparison: "eq",
-        condition: "or",
+        comparison: "EQ",
+        condition: "OR",
         params: this.$route.params.id
-      }], condition: "and"};
+      }], condition: "AND"};
       filters.push(staticFilter);
       if(config.filters != null && config.filters.length > 0){
-        let filter = {filters: config.filters, condition: "and"};
+        let filter = {filters: config.filters, condition: "AND"};
         filters.push(filter);
       }
       config.filters = filters;

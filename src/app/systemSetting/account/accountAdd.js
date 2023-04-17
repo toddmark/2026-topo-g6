@@ -141,10 +141,10 @@ export default {
 
     loadPagePerson(config) {
       let filters = [];
-      let staticFilter = {filters: [{column: "accountId", comparison: "is_n",condition: "and"}]};
+      let staticFilter = {filters: [{column: "accountId", comparison: "IS_N",condition: "AND"}]};
       filters.push(staticFilter);
       if(config.filters != null && config.filters.length > 0){
-        let filter = {filters: config.filters, condition: "and"};
+        let filter = {filters: config.filters, condition: "AND"};
         filters.push(filter);
       }
       config.filters = filters;

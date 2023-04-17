@@ -62,7 +62,7 @@ export default {
       if (data.filters == null) {
         data.filters = [];
       }
-      data.filters.push({ column: "", comparison: "eq", params: "", condition: "and", index: index, level: level + 1, filters: [] });
+      data.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND", index: index, level: level + 1, filters: [] });
     },
     deleteFilter(node, data) {
       if(this.levelData[data.level].includes(data.index)) {
@@ -77,7 +77,7 @@ export default {
         if(this.level < level) {
           this.level = level
         }
-        let lastCondition = "and";
+        let lastCondition = "AND";
         for(let filter of filters){
           let section = this.aliasMap[filter.index];
           if(section != ""){

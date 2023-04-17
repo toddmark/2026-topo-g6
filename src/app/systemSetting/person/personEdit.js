@@ -82,15 +82,15 @@ export default {
     },
     loadPage(config) {
       let filters = [];
-      let staticFilter = {filters: [{column: "userId", comparison: "is_n",condition: "or"}, {
+      let staticFilter = {filters: [{column: "userId", comparison: "IS_N",condition: "OR"}, {
         column: "userId",
-        comparison: "eq",
-        condition: "or",
+        comparison: "EQ",
+        condition: "OR",
         params: this.id
-      }], condition: "and"};
+      }], condition: "AND"};
       filters.push(staticFilter);
       if(config.filters != null && config.filters.length > 0){
-        let filter = {filters: config.filters, condition: "and"};
+        let filter = {filters: config.filters, condition: "AND"};
         filters.push(filter);
       }
       config.filters = filters;

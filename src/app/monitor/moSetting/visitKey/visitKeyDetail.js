@@ -9,8 +9,6 @@ export default {
     return {
       root: "",
       properties: [],
-      //temp: { filters: [{ column: "name", comparison: "NE", params: "1", condition: "and", filters: [{ column: "label", comparison: "LT", params: "2", condition: "or", filters: [] }] }, { column: "label", comparison: "LT", params: "2", condition: "or", filters: [] }, { column: "name", comparison: "NE", params: "1", condition: "and", filters: [] }] },
-      //filter:{},
       name: "",
       form: {
         conditions: {},

@@ -355,7 +355,7 @@ export default {
       if(!config) {
         config = {filters: []}
       }
-      config.filters = [{ column: 'indicator', comparison: "eq", params: this.activeIndicator, condition: "and" }]
+      config.filters = [{ column: 'indicator', comparison: "EQ", params: this.activeIndicator, condition: "AND" }]
       config.resourceClass = this.form.resourceClass
       alarmRuleService.queryAlarmRuleList(config).then(res => {
         if(res.status == 200) {

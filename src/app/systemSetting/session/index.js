@@ -296,7 +296,7 @@ export default {
       this.loadPage();
     },
     addFilter() {
-      this.search.filters.push({ column: "", comparison: "eq", params: "", condition: "and" });
+      this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
     },
     delFilter(index) {
       this.search.filters.splice(index, 1);
@@ -365,7 +365,7 @@ export default {
         if (val == "keywords") {
           this.search.filters.splice(0, this.search.filters.length);
         } else {
-          this.search.filters.push({ column: "", comparison: "eq", params: "", condition: "and" });
+          this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
           this.search.keywords = "";
         }
       }
