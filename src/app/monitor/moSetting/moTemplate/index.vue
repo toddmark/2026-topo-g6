@@ -80,7 +80,7 @@
                       </template>
                       <template v-slot:expand="expand">
                         <div style="border: 1px solid #20242f;background: #2C303B;">
-                          <div class="a-wrapper">
+                          <div class="a-wrapper" v-if="mode !== 'review'">
                             <a
                               @click="selectRules(expand.row.indicator)"
                               style="margin-left: 12px; color: #39adff"
@@ -92,7 +92,7 @@
                               /><span style="margin-left: 4px">选择</span></a
                             >
                             <a
-                              @click="newRules(expand.row.indicator)"
+                              @click="newRules(expand.row.indicatorId, expand.row.indicator)"
                               style="margin-left: 12px; color: #39adff"
                             >
                               <svg-icon
@@ -102,7 +102,7 @@
                               /><span style="margin-left: 4px">新增</span></a
                             >
                           </div>
-                          <hite-static-table ref="alarmRuleTable" :config="alarmRuleTableConfig" v-model="alarmRulePage[expand.row.indicator]">
+                          <hite-static-table ref="alarmRuleTable" :config="mode === 'review'? alarmRuleTableConfig: alarmRuleTableConfigOp" v-model="alarmRulePage[expand.row.indicator]">
                             <template v-slot:row="data">
                               <hite-enum
                                 v-if="data.column.name === 'level'"
@@ -168,6 +168,124 @@
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogRulesVisible = false">取消</hite-button>
         <hite-button type="primary" @click="confirmRules">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="新增规则" :visible.sync="dialogNewRuleVisible" width="80%" append-to-body destroy-on-close>
+      <div class="dialog-wrapper">
+        <div class="container newAlarmRule-container">
+          <section class="main-collapse-wrapper">
+            <section class="main-content">
+              <hite-form
+                :model="newAlarmRuleForm"
+                :rules="newAlarmRuleRules"
+                label-position="right"
+                label-width="120px"
+                ref="newAlarmRuleForm"
+                class="content-form"
+                v-if="dialogNewRuleVisible"
+              >
+                <hite-collapse v-model="newAlarmRuleActiveNames">
+                  <hite-collapse-item title="基本信息" name="1">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="规则名称" prop="label">
+                            <hite-input v-model="newAlarmRuleForm.label" placeholder="请输入"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警等级" prop="level">
+                            <el-radio-group v-model="newAlarmRuleForm.level">
+                              <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                              <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                              <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                              <el-radio :label="2"><span class="general">警告</span></el-radio>
+                              <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                            </el-radio-group>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警类型" prop="type">
+                            <hite-select v-model="newAlarmRuleForm.type" enum="monitor_detector_type" placeholder="请选择"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="标记">
+                            <hite-select v-model="newAlarmRuleForm.flag" enum="system_flag" disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="延迟次数" prop="alarmDelay">
+                            <el-input-number v-model="newAlarmRuleForm.alarmDelay" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警频率" prop="interval">
+                            <hite-select v-model="newAlarmRuleForm.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="恢复次数" prop="recoverDelay">
+                            <el-input-number v-model="newAlarmRuleForm.recoverDelay" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="状态频率" prop="catInterval">
+                            <hite-select v-model="newAlarmRuleForm.catInterval" enum="monitor_detector_interval"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="人工恢复" prop="manualRecover">
+                            <hite-checkbox v-model="newAlarmRuleForm.manualRecover"></hite-checkbox>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col>
+                          <hite-form-item label="描述" prop="description">
+                            <hite-input v-model="newAlarmRuleForm.description" type="textarea" placeholder="请输入"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="告警信息" name="2">
+                    <main class="content">
+                      <hite-form-item label="属性条件" prop="expressions" v-if="newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
+                        <hite-filter-panel v-model="newAlarmRuleForm.expressions" :columns="newAlarmRuleColumns"></hite-filter-panel>
+                      </hite-form-item>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="恢复信息" name="3">
+                    <main class="content">
+                      <hite-form-item label="恢复信息">
+                        <hite-radio-group v-model="newAlarmRuleForm.customRecover">
+                          <el-radio :label="false">不满足告警条件</el-radio>
+                          <el-radio :label="true">自定义</el-radio>
+                        </hite-radio-group>
+                      </hite-form-item>
+                      <hite-form-item label="属性条件" prop="recoverExpressions" v-if="newAlarmRuleForm.customRecover && newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
+                        <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns"></hite-filter-panel>
+                      </hite-form-item>
+                    </main>
+                  </hite-collapse-item>
+                </hite-collapse>
+              </hite-form>
+            </section>
+          </section>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogNewRuleVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="saveConfirmRules">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -245,6 +363,51 @@
   }
   .hint {
     color: #44B2FF;
+  }
+}
+.newAlarmRule-container {
+  .a-wrapper {
+    line-height: 36px;
+  }
+
+  .dialog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::v-deep .el-radio__label {
+    padding-left: 8px;
+  }
+
+  .urgency, .senior, .lurgency, .general, .hint {
+    display: inline-block;
+    padding: 0 16px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 4px 4px 4px 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .urgency {
+    background: #F84040;
+    color: #FFFFFF;
+  }
+  .senior {
+    background: #AC2DE9;
+    color: #FFFFFF;
+  }
+  .lurgency {
+    background: #F88240;
+    color: #FFFFFF;
+  }
+  .general {
+    background: #F2EB40;
+    color: #90793D;
+  }
+  .hint {
+    background: #44B2FF;
+    color: #FFFFFF;
   }
 }
 </style>

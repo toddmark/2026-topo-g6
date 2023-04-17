@@ -12,7 +12,7 @@ export default {
   },
   activated() {
     this.$refs.table.reloadData();
-    this.$refs.resourceTree.reload()
+    // this.$refs.resourceTree.reload()
   },
   created() {
     this.resourceList = this.$store.getters.resourceInfo

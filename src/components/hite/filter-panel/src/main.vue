@@ -22,7 +22,7 @@
               <el-input  v-model="data.params" :readonly="readonly"></el-input>
             </div>
             <div style="width:100px; margin-left: 8px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index">
-              <hite-select v-model="data.condition" :options="[{'value':'and', 'label': '且'}, {'value':'or', 'label': '或'}]"  :disabled="readonly">
+              <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  :disabled="readonly">
               </hite-select>
             </div>
             <template v-if="!readonly">

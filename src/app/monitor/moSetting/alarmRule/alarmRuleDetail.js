@@ -35,7 +35,6 @@ export default {
         manualRecover: false,
         expressions: {},
         indicator: "",
-        indicatorLabel: "",
         customRecover: false,
         recoverExpressions: {},
         flag: "1",
@@ -65,13 +64,6 @@ export default {
       resourceList: null,
       activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
-      is_counter_options: [{
-        label: '直接获取',
-        value: false
-      }, {
-        label: '运算',
-        value: true
-      }],
     }
   },
   created() {
@@ -85,9 +77,6 @@ export default {
       alarmRuleService.getAlarmRule(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          // if(this.form.indicator) {
-          //   metricsService.getMetrics
-          // }
         } else {
           this.$message.error(res.message);
         }

@@ -35,7 +35,6 @@ export default {
         manualRecover: false,
         expressions: {},
         indicator: "",
-        indicatorLabel: "",
         customRecover: false,
         recoverExpressions: {},
         flag: "1",
@@ -65,13 +64,6 @@ export default {
       resourceList: null,
       activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
-      is_counter_options: [{
-        label: '直接获取',
-        value: false
-      }, {
-        label: '运算',
-        value: true
-      }],
       dialogIndicatorVisible: false,
       indicatorTableConfig: {
         selectMode: "single",
@@ -101,9 +93,15 @@ export default {
       alarmRuleService.getAlarmRule(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          // if(this.form.indicator) {
-          //   metricsService.getMetrics
-          // }
+          if(this.form.indicator) {
+            metricsService.getMetrics(this.form.indicator.id).then(res => {
+              if(res.status == 200) {
+                this.columns = res.data.items
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          }
         } else {
           this.$message.error(res.message);
         }
@@ -128,7 +126,6 @@ export default {
     },
     closeIndicator() {
       this.form.indicator = null
-      this.form.indicatorLabel = null
     },
     save() {
       this.$refs.form.validate((valid) => {
@@ -158,8 +155,7 @@ export default {
         });
         return
       }
-      this.form.indicatorLabel = selectedIndicator.label
-      this.form.indicator = selectedIndicator.name
+      this.form.indicator = selectedIndicator
       metricsService.getMetrics(selectedIndicator.id).then(res => {
         if(res.status == 200) {
           this.columns = res.data.items

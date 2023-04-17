@@ -23,7 +23,13 @@
                 enum="monitor_detector_level"
               ></hite-enum>
               <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
-              <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicatorId}})" style="color:#18AFFF" v-if="data.column.name =='indicator'">{{ data.row.indicator}}</a>
+              <template v-if="data.column.name =='indicator'">
+                <a 
+                  @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicator.id}})" 
+                  style="color:#18AFFF" v-if="data.row.indicator">
+                  {{ data.row.indicator.label}}
+                </a>
+              </template>
             </template>
           </hite-main-table>
         </div>

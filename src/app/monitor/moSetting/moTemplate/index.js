@@ -13,6 +13,24 @@ export default {
     CasCader
   },
   data() {
+    var validateIndicators = (rule, value, callback) => {
+      if(!this.form.indicators || this.form.indicators.length === 0) {
+        callback(new Error('请添加指标'));
+      }
+      callback();
+    };
+    var validateExpressions = (rule, value, callback) => {
+      if(!this.newAlarmRuleForm.expressions.filters || this.newAlarmRuleForm.expressions.filters.length === 0) {
+        callback(new Error('请添加指标项'));
+      }
+      callback();
+    };
+    var validateRecoverExpressions = (rule, value, callback) => {
+      if(this.newAlarmRuleForm.customRecover && (!this.newAlarmRuleForm.recoverExpressions.filters || this.newAlarmRuleForm.recoverExpressions.filters.length === 0)) {
+        callback(new Error('请添加指标项'));
+      }
+      callback();
+    };
     return {
       filterText: '',
       root: "",
@@ -32,7 +50,7 @@ export default {
       indicatorTableConfig: {
         selectMode: "multi",
         columns:[
-          { name: 'arrow', type: 'expand', sortable: false, width:50 },
+          { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
           { name: "interval", label: "采集频率", width:100}
@@ -43,7 +61,7 @@ export default {
       indicatorTableConfigOp: {
         selectMode: "multi",
         columns:[
-          { name: 'arrow', type: 'expand', sortable: false, width:50 },
+          { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
           { name: "interval", label: "采集频率", width:100}
@@ -58,14 +76,13 @@ export default {
         stripe: false
       },
       indicatorPage: [],
-      isNameRepeated: false,
       tempData: {},
-      getRowKeys(row) {
-        return row["id"]
-      },
       rules: {
         label: [
           { required: true, message: '请输入监控模板', trigger: 'blur' }
+        ],
+        indicators: [
+          { required: true, validator: validateIndicators, trigger: 'none' }
         ],
       },
       indicatorRules: {
@@ -80,8 +97,19 @@ export default {
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
         ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        hideEmptyImg: true,
+        stripe: false
+      },
+      alarmRuleTableConfigOp: {
+        selectMode: false,
+        columns:[
+          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
+          { name: "level", label: "告警等级", type: 'template', width:80},
+        ],
         operation:{
-          width: 80,
+          width: 60,
           actions: [
             {name: "del", label: "删除", icon: "account-del", isPermission: false, act: this.delAlarmRule}
           ]
@@ -93,7 +121,7 @@ export default {
       alarmRulePage: {},
       detectorsPageObj: {},
       activeNames: ['1', '2'],
-      code: '',
+      newAlarmRuleActiveNames: ['1', '2', '3'],
       dialogSetIndicatorVisible: false,
       dialogRulesVisible: false,
       activeIndicator: null,
@@ -111,7 +139,53 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
       },
-      selectRulesPage: []
+      selectRulesPage: [],
+      dialogNewRuleVisible: false,
+
+      
+
+      // 新建告警规则的弹框
+      newAlarmRuleForm: {
+        label: "",
+        resourceClass: "",
+        type: "perf",
+        level: 3,
+        alarmDelay: 0,
+        recoverDelay: 0,
+        interval: 300,
+        catInterval: 0,
+        manualRecover: false,
+        expressions: {},
+        indicator: "",
+        customRecover: false,
+        recoverExpressions: {},
+        flag: "1",
+        description: "",
+      },
+      newAlarmRuleColumns: [],
+      newAlarmRuleRules: {
+        label: [
+          { required: true, message: '请输入规则名称', trigger: 'blur' }
+        ],
+        alarmDelay: [
+          { required: true, message: '请输入延迟次数', trigger: 'blur'  }
+        ],
+        recoverDelay: [
+          { required: true, message: '请输入恢复次数', trigger: 'blur'  }
+        ],
+        indicator: [
+          { required: true, message: '请输入指标', trigger: 'change'  }
+        ],
+        expressions: [
+          { required: true, validator: validateExpressions, trigger: 'change'  }
+        ],
+        recoverExpressions: [
+          { required: true, validator: validateRecoverExpressions, trigger: 'change'  }
+        ],
+      },
+      newAlarmRuleActiveNames: ['1', '2', '3'],
+      aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+      dialogNewRuleVisible: false,
     }
 
   },
@@ -123,8 +197,29 @@ export default {
   created() {
   },
   methods: {
-    delAlarmRule() {
-
+    delAlarmRule(row) {
+      let findIndex = this.form.detectors.findIndex(item => {
+        if(typeof row.id != 'undefined') {
+          return row.id = item.id
+        } else {
+          return row.ruleId = item.ruleId
+        }
+      })
+      if(findIndex > -1) {
+        this.form.detectors.splice(findIndex, 1)
+      }
+      if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0 ) {
+        findIndex = this.alarmRulePage[row.indicator].findIndex(item => {
+          if(typeof row.id != 'undefined') {
+            return row.id = item.id
+          } else {
+            return row.ruleId = item.ruleId
+          }
+        })
+        if(findIndex > -1) {
+          this.alarmRulePage[row.indicator].splice(findIndex, 1)
+        }
+      }
     },
     getEnableStatusColor(status) {
       if (status == "1") {
@@ -306,23 +401,23 @@ export default {
       })
     },
     saveMoTemplate() {
+      if(this.$refs.indicatorTable.getSelection().length > 0) {
+        this.form.indicators = this.$refs.indicatorTable.getSelection().map(item => ({
+          id: item.id,
+          indicator: item.indicator,
+          interval: item.interval,
+          retries: item.retries,
+          retryInterval: item.retryInterval
+        }))
+        this.form.detectors = []
+        this.$refs.indicatorTable.getSelection().forEach(item => {
+          if(this.alarmRulePage[item.indicator] && this.alarmRulePage[item.indicator].length > 0) {
+            this.form.detectors.push(...this.alarmRulePage[item.indicator])
+          }
+        })
+      }
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(this.$refs.indicatorTable.getSelection().length > 0) {
-            this.form.indicators = this.$refs.indicatorTable.getSelection().map(item => ({
-              id: item.id,
-              indicator: item.indicator,
-              interval: item.interval,
-              retries: item.retries,
-              retryInterval: item.retryInterval
-            }))
-            this.form.detectors = []
-            this.$refs.indicatorTable.getSelection().forEach(item => {
-              if(this.alarmRulePage[item.indicator] && this.alarmRulePage[item.indicator].length > 0) {
-                this.form.detectors.push(...this.alarmRulePage[item.indicator])
-              }
-            })
-          }
           if(this.mode === 'add') {
             moTemplateService.saveTemplate(this.form).then(res => {
               if (res.status === 200) {
@@ -330,6 +425,8 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
+                this.form.id = res.data.id
+                this.templateChange()
               } else {
                 this.$message.error(res.message)
               }
@@ -341,6 +438,7 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
+                this.templateChange()
               } else {
                 this.$message.error(res.message)
               }
@@ -379,6 +477,7 @@ export default {
         this.$set(this.alarmRulePage, this.activeIndicator, [])
       }
       selection.forEach(item => {
+        item.ruleId = item.id
         item.id = undefined
         this.alarmRulePage[this.activeIndicator].push(item)
       })
@@ -388,8 +487,20 @@ export default {
       this.dialogRulesVisible = true
       this.activeIndicator = indicator
     },
-    newRules(indicator) {
+    newRules(indicatorId, indicator) {
       this.activeIndicator = indicator
+      this.dialogNewRuleVisible = true
+
+      this.newAlarmRuleForm.resourceClass = this.form.resourceClass
+      this.newAlarmRuleForm.indicator = indicator
+      this.newAlarmRuleColumns = []
+      metricsService.getMetrics(indicatorId).then(res => {
+        if(res.status == 200) {
+          this.newAlarmRuleColumns = res.data.items
+        } else {
+          this.$message.error(res.message);
+        }
+      })
     },
     setToDefault() {
       moTemplateService.setTemplateToDefault(this.form.id).then(res => {
@@ -421,6 +532,46 @@ export default {
     },
     toEdit() {
       this.mode = 'edit'
+    },
+
+
+    // 新增模板规则页面
+    saveConfirmRules() {
+      this.$refs.newAlarmRuleForm.validate((valid) => {
+        if (valid) {
+          alarmRuleService.saveAlarmRule(this.newAlarmRuleForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: 'success'                                
+              });
+              this.dialogNewRuleVisible = false
+              this.newAlarmRuleForm = {
+                label: "",
+                resourceClass: "",
+                type: "perf",
+                level: 3,
+                alarmDelay: 0,
+                recoverDelay: 0,
+                interval: 300,
+                catInterval: 0,
+                manualRecover: false,
+                expressions: {},
+                indicator: "",
+                customRecover: false,
+                recoverExpressions: {},
+                flag: "1",
+                description: "",
+              }
+              this.templateChange()
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
     }
   },
 };

@@ -90,7 +90,7 @@
             <hite-collapse-item title="告警信息" name="2">
               <main class="content">
                 <hite-form-item label="指标" prop="indicator">
-                  <hite-mul-clear-input :items="form" paramKey="indicator" paramLabel="indicatorLabel" @closeItem="closeIndicator" placeholder="请选择">
+                  <hite-mul-clear-input :items="form.indicator" paramKey="id" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
                     <svg-icon
                       icon-class="select"
                       style="width: 16px; height: 16px"

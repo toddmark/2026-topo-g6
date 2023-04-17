@@ -33,8 +33,7 @@ export default {
         catInterval: 0,
         manualRecover: false,
         expressions: {},
-        indicator: "",
-        indicatorLabel: "",
+        indicator: null,
         customRecover: false,
         recoverExpressions: {},
         flag: "1",
@@ -64,13 +63,6 @@ export default {
       resourceList: null,
       activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
-      is_counter_options: [{
-        label: '直接获取',
-        value: false
-      }, {
-        label: '运算',
-        value: true
-      }],
       dialogIndicatorVisible: false,
       indicatorTableConfig: {
         selectMode: "single",
@@ -113,7 +105,6 @@ export default {
     },
     closeIndicator() {
       this.form.indicator = null
-      this.form.indicatorLabel = null
     },
     save() {
       this.$refs.form.validate((valid) => {
@@ -143,8 +134,7 @@ export default {
         });
         return
       }
-      this.form.indicatorLabel = selectedIndicator.label
-      this.form.indicator = selectedIndicator.name
+      this.form.indicator = selectedIndicator
       metricsService.getMetrics(selectedIndicator.id).then(res => {
         if(res.status == 200) {
           this.columns = res.data.items

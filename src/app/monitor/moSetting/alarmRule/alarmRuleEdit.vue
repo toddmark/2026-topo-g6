@@ -90,14 +90,7 @@
             <hite-collapse-item title="告警信息" name="2">
               <main class="content">
                 <hite-form-item label="指标" prop="indicator">
-                  <hite-mul-clear-input :items="form" paramKey="indicator" paramLabel="indicatorLabel" @closeItem="closeIndicator" placeholder="请选择">
-                    <svg-icon
-                      icon-class="select"
-                      style="width: 16px; height: 16px"
-                      class-name="icon-search"
-                      @click="dialogIndicatorVisible=true"
-                    />
-                  </hite-mul-clear-input>
+                  <hite-input :value="form.indicator?form.indicator.label: ''" readonly="readonly"></hite-input>
                 </hite-form-item>
                 <hite-form-item label="属性条件" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
                   <hite-filter-panel v-model="form.expressions" :columns="columns"></hite-filter-panel>
