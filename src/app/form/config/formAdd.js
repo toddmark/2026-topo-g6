@@ -18,7 +18,7 @@ export default {
         style: {},
         parameters: {},
         flag: '1',
-        dataSource: {}
+        dataSource: {category:this.category}
       },
       rules: {
         name: [

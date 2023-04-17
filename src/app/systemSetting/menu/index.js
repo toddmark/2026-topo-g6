@@ -2,13 +2,15 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSeleUpload from '@/app/components/imgSeleUpload'
+import formSelect from '@/app/components/formSelect'
 import iconService from "@/api/icon/iconService.js";
 
 export default {
   name: 'menu',
   components: {
     LeftRightTemplate,
-    imgSeleUpload
+    imgSeleUpload,
+    formSelect
   },
   data() {
     //没有保存按钮了，不好判断

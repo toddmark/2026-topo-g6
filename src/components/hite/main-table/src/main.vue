@@ -39,7 +39,7 @@
     </div>
     <div class="table-content">
       <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange"
-          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick">
+          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange">
           <template v-slot:row="{ row, column, index }">
               <div>
                   <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
