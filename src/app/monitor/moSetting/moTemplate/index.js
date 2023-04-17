@@ -158,7 +158,7 @@ export default {
         catInterval: 0,
         manualRecover: false,
         expressions: {},
-        indicator: "",
+        indicator: null,
         customRecover: false,
         recoverExpressions: {},
         flag: "1",
@@ -498,12 +498,13 @@ export default {
       this.dialogRulesVisible = true
       this.activeIndicator = indicator
     },
-    newRules(indicatorId, indicator) {
-      this.activeIndicator = indicator
+    newRules(indicatorId, row) {
+      this.activeIndicator = row.indicator
       this.dialogNewRuleVisible = true
 
       this.newAlarmRuleForm.resourceClass = this.form.resourceClass
-      this.newAlarmRuleForm.indicator = indicator
+      this.newAlarmRuleForm.indicator = row
+      this.newAlarmRuleForm.indicator.name = row.indicator
       this.newAlarmRuleColumns = []
       metricsService.getMetrics(indicatorId).then(res => {
         if(res.status == 200) {
