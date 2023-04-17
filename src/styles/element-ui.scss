@@ -231,6 +231,9 @@
         cursor: default;
       }
     }
+    .el-select__caret {
+      color: #495778;
+    }
   }
 }
 .el-input__suffix {
@@ -343,18 +346,23 @@
       line-height: 16px;
       background: #21242C;
       border-color: #556487;
+      color: #495778;
     }
     .el-input-number__increase {
       width: 40px;
       line-height: 15px;
       background: #21242C;
       border-color: #556487;
+      color: #495778;
     }
   }
   
   .el-input__inner {
     text-align: start;
   }
+}
+.el-cascader {
+  width: 100%;
 }
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 

@@ -44,7 +44,7 @@ export default {
         this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
         this.isShow = true;
         if (this.$route.meta.isLeaf) { // 是叶子节点
-          this.$router.push({ path: this.$route.name, query: this.getOtherQuery(this.$route.query) })
+          this.$router.push({ name: this.$route.name, query: this.getOtherQuery(this.$route.query) })
         } else {
           let res = this.getfirstchild(this.items);
           this.$router.push({ name: res.name });
