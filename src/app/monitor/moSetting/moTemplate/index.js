@@ -14,8 +14,8 @@ export default {
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
-      if(!this.form.indicators || this.form.indicators.length === 0) {
-        callback(new Error('请添加指标'));
+      if((!this.form.indicators || this.form.indicators.length === 0) && (!this.form.detectors || this.form.detectors.length === 0)) {
+        callback(new Error('请添加指标或者指标项'));
       }
       callback();
     };
@@ -96,6 +96,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
+          { name: "interval", label: "告警频率", type: 'template', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         hideEmptyImg: true,
@@ -107,6 +108,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
+          { name: "interval", label: "告警频率", type: 'template', width:80},
         ],
         operation:{
           width: 60,
@@ -141,7 +143,7 @@ export default {
       },
       selectRulesPage: [],
       dialogNewRuleVisible: false,
-
+      showIndicatorTable: true,
       
 
       // 新建告警规则的弹框
@@ -199,25 +201,25 @@ export default {
   methods: {
     delAlarmRule(row) {
       let findIndex = this.form.detectors.findIndex(item => {
-        if(typeof row.id != 'undefined') {
+        // if(typeof row.id != 'undefined') {
           return row.id = item.id
-        } else {
-          return row.ruleId = item.ruleId
-        }
+        // } else {
+        //   return row.ruleId = item.ruleId
+        // }
       })
       if(findIndex > -1) {
         this.form.detectors.splice(findIndex, 1)
       }
-      if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0 ) {
-        findIndex = this.alarmRulePage[row.indicator].findIndex(item => {
-          if(typeof row.id != 'undefined') {
+      if(this.alarmRulePage[row.indicator.name] && this.alarmRulePage[row.indicator.name].length > 0 ) {
+        findIndex = this.alarmRulePage[row.indicator.name].findIndex(item => {
+          // if(typeof row.id != 'undefined') {
             return row.id = item.id
-          } else {
-            return row.ruleId = item.ruleId
-          }
+          // } else {
+          //   return row.ruleId = item.ruleId
+          // }
         })
         if(findIndex > -1) {
-          this.alarmRulePage[row.indicator].splice(findIndex, 1)
+          this.alarmRulePage[row.indicator.name].splice(findIndex, 1)
         }
       }
     },
@@ -265,6 +267,7 @@ export default {
       this.form.resourceClass = data.name
       this.getNodeTemplateList().then(() => {
         this.getCurrentForm()
+        this.$refs.indicatorTable.load
       })
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
@@ -290,9 +293,12 @@ export default {
       })
     },
     moNodeClick(data) {
+      this.mode = 'review'
+      this.showIndicatorTable = false
       this.form.resourceClass = data.name
       this.getNodeTemplateList().then(() => {
         this.getCurrentForm()
+        this.showIndicatorTable = true
       })
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id);
@@ -304,10 +310,10 @@ export default {
           this.form = res.data
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
-            if(!this.alarmRulePage[detector.indicator]) {
-              this.$set(this.alarmRulePage, detector.indicator, [])
+            if(!this.alarmRulePage[detector.indicator.name]) {
+              this.$set(this.alarmRulePage, detector.indicator.name, [])
             }
-            this.alarmRulePage[detector.indicator].push(detector)
+            this.alarmRulePage[detector.indicator.name].push(detector)
           })
           this.indicatorPage.forEach(row => {
             const findObject = this.form.indicators.find((v) => v.indicator === row.indicator)
@@ -344,10 +350,10 @@ export default {
               this.form = res.data
               this.alarmRulePage = {}
               this.form.detectors.forEach(detector => {
-                if(!this.alarmRulePage[detector.indicator]) {
-                  this.$set(this.alarmRulePage, detector.indicator, [])
+                if(!this.alarmRulePage[detector.indicator.name]) {
+                  this.$set(this.alarmRulePage, detector.indicator.name, [])
                 }
-                this.alarmRulePage[detector.indicator].push(detector)
+                this.alarmRulePage[detector.indicator.name].push(detector)
               })
               this.indicatorPage.forEach(row => {
                 const findObject = this.form.indicators.find((v) => v.indicator === row.indicator)
@@ -409,12 +415,19 @@ export default {
           retries: item.retries,
           retryInterval: item.retryInterval
         }))
-        this.form.detectors = []
-        this.$refs.indicatorTable.getSelection().forEach(item => {
-          if(this.alarmRulePage[item.indicator] && this.alarmRulePage[item.indicator].length > 0) {
-            this.form.detectors.push(...this.alarmRulePage[item.indicator])
-          }
-        })
+        // this.$refs.indicatorTable.getSelection().forEach(item => {
+          //   if(this.alarmRulePage[item.indicator] && this.alarmRulePage[item.indicator].length > 0) {
+            //     this.form.detectors.push(...this.alarmRulePage[item.indicator])
+            //   }
+            // })
+      } else {
+        this.form.indicators = []
+      }
+      this.form.detectors = []
+      if(this.alarmRulePage) {
+        for(let vs of Object.values(this.alarmRulePage)) {
+          this.form.detectors.push(...vs)
+        }
       }
       this.$refs.form.validate(async (valid) => {
         if (valid) {
@@ -477,8 +490,6 @@ export default {
         this.$set(this.alarmRulePage, this.activeIndicator, [])
       }
       selection.forEach(item => {
-        item.ruleId = item.id
-        item.id = undefined
         this.alarmRulePage[this.activeIndicator].push(item)
       })
       this.dialogRulesVisible = false
@@ -534,7 +545,9 @@ export default {
       this.mode = 'edit'
     },
 
-
+    goBack() {
+      this.mode = 'review'
+    },
     // 新增模板规则页面
     saveConfirmRules() {
       this.$refs.newAlarmRuleForm.validate((valid) => {

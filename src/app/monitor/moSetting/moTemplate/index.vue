@@ -14,11 +14,12 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="right-top">
-          <div class="select-template" v-if="mode === 'review'">
+          <div class="select-template" v-show="mode === 'review'">
             <label>监控模板</label>
             <hite-select v-model="form.id" :options="templateOptions" placeholder="请选择" @change="templateChange"></hite-select>
           </div>
           <div class="btns-wrapper">
+            <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="goBack">返回</hite-button>
             <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="saveMoTemplate">保存</hite-button>
             <hite-button type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
             <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
@@ -74,7 +75,7 @@
               <hite-collapse-item title="指标信息" name="2">
                 <main class="content">
                   <hite-form-item label="指标" prop="indicators">
-                    <hite-static-table ref="indicatorTable" :config="mode == 'review'? indicatorTableConfig: indicatorTableConfigOp" v-model="indicatorPage" :disabled="mode === 'review'">
+                    <hite-static-table ref="indicatorTable" v-if="showIndicatorTable" :config="mode == 'review'? indicatorTableConfig: indicatorTableConfigOp" v-model="indicatorPage" :disabled="mode === 'review'">
                       <template v-slot:row="scope">
                         <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', query:{ selectClass: form.resourceClass } , params:{id: scope.row.indicatorId}})" style="color:#18AFFF">{{ scope.row.label }}</a>
                       </template>
@@ -109,6 +110,11 @@
                                 :class="getLevelStatusColor(data.row.level)"
                                 :value="data.row.level"
                                 enum="monitor_detector_level"
+                              ></hite-enum>
+                              <hite-enum
+                                v-if="data.column.name === 'interval'"
+                                :value="data.row.interval"
+                                enum="monitor_detector_interval"
                               ></hite-enum>
                             </template>
                           </hite-static-table>
@@ -160,7 +166,13 @@
                 enum="monitor_detector_level"
               ></hite-enum>
               <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
-              <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicatorId}})" style="color:#18AFFF" v-if="data.column.name =='indicator'">{{ data.row.indicator}}</a>
+              <template v-if="data.column.name =='indicator'">
+                <a 
+                  @click="$router.push({name: 'metricsDetail', query:{ selectClass: form.resourceClass } , params:{id: data.row.indicator.id}})" 
+                  style="color:#18AFFF" v-if="data.row.indicator">
+                  {{ data.row.indicator.label}}
+                </a>
+              </template>
             </template>
           </hite-main-table>
         </div>
