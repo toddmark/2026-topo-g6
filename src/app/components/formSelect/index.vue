@@ -34,6 +34,20 @@
 import formService from "@/api/form/formService";
 
 export default {
+  model: {
+    prop: ["value"],
+    event: ["change"],
+  },
+  props: {
+    value: {},
+    category: {
+      type: String
+    },
+    readonly: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       form: {},
@@ -58,16 +72,7 @@ export default {
       },
     }
   },
-  props: {
-    value: {},
-    category: {
-      type: String
-    },
-    readonly: {
-      type: Boolean,
-      default: false
-    }
-  },
+
   created() {
     if (this.value != null && this.value != "") {
       formService.queryFormByName(this.value).then(res => {
@@ -80,12 +85,15 @@ export default {
     }
   },
   watch: {
-    form(val) {
-      if (val == null || val.name == null) {
-        this.$emit("change", "");
-      } else {
-        this.$emit("change", val.name);
-      }
+    form: {
+      handler(val) {
+        if (val == null || val.name == null) {
+          this.$emit("change", "");
+        } else {
+          this.$emit("change", val.name);
+        }
+      },
+      deep: true
     }
   },
   methods: {

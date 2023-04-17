@@ -94,7 +94,7 @@
                           <hite-select v-model="form.type" :enum="'sso_menu_type'" placeholder="请选择"
                             :disabled="isReadonly"></hite-select>
                         </hite-form-item>
-                        <hite-form-item label="表单" v-if="form.type === 'form'">
+                        <hite-form-item :label="form.parameters.form" v-if="form.type === 'form'">
                           <form-select v-model="form.parameters.form"></form-select>
                         </hite-form-item>
                         <hite-form-item label="仪表盘" prop="dashBoardId" v-if="form.type === 'dashboard'">
