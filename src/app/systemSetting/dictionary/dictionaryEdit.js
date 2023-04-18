@@ -52,25 +52,25 @@ export default {
           width: 200,
           actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
           {
-            name: "moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate: (row, index) => {
+            name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate: (row, index) => {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", isPermission: 'false', act: this.toTop, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate: (row, index) => {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", isPermission: 'false', act: this.moveDown, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
           },
           {
-            name: "toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate: (row, index) => {
+            name: "toBottom", label: "置底", icon: "dictionary-download", isPermission: 'false', act: this.toBottom, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }

@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="upload-container">
     <el-button :style="{background:color,borderColor:color}" icon="el-icon-upload" size="mini" type="primary" @click=" dialogVisible=true">
       upload
@@ -108,4 +108,4 @@ export default {
     width: 100%;
   }
 }
-</style>
+</style> -->
