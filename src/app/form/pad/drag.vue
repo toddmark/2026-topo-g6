@@ -6,7 +6,7 @@
         </component>
       </el-col>
       <el-button type="danger" v-if="showDelete == true" size="mini" plain icon="el-icon-close" @click="onDelete"
-        style="padding: 0;position: absolute;right: 10px;top:8px;z-index:100"></el-button>
+        style="padding: 0;position: absolute;right: 15px;top:8px;z-index:100"></el-button>
     </div>
   </el-row>
 </template>
