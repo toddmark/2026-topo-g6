@@ -68,21 +68,17 @@
           v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index"
           :content="action.label" :enterable="false" >
             <hite-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
-              :disabled="action.disabled"
+              :icon="action.icon" :disabled="action.disabled"
+              :label="action.label"
               v-if="action.isPermission=='false' || action.isPermission == false"
               @click="onRowAction(scope.row, scope.$index, action.act)">
-              <span v-if="!action.icon">{{action.label}}</span>
-              <svg-icon v-else-if="action.icon.indexOf('el-') != 0" :icon-class="action.icon" style="width: 16px; height: 16px" :style="{opacity: action.disabled? '0.6': '1'}"/>
-              <i v-else :class="action.icon" style="width: 16px; height: 16px"/>
             </hite-button>
             <hite-permission-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
-              :disabled="action.disabled"
+              :icon="action.icon" :disabled="action.disabled"
+              :label="action.label"
               :permission="action.permission"
               v-else
               @click="onRowAction(scope.row, scope.$index, action.act)">
-              <span v-if="!action.icon">{{action.label}}</span>
-              <svg-icon v-else-if="action.icon.indexOf('el-') != 0" :icon-class="action.icon" style="width: 16px; height: 16px" :style="{opacity: action.disabled? '0.6': '1'}"/>
-              <i v-else :class="action.icon" style="width: 16px; height: 16px"/>
             </hite-permission-button>
         </el-tooltip>
       </template>

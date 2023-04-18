@@ -2,7 +2,6 @@
   <el-button 
     :type="type"
     :size="size"
-    :icon="icon"
     :nativeType="nativeType"
     :loading="loading"
     :disabled="disabled"
@@ -12,6 +11,9 @@
     :circle="circle"
     @click="handleClick"
   >
+    <span v-if="!icon && label">{{label}}</span>
+    <svg-icon v-else-if="icon && !icon.startsWith('el-')" :icon-class="icon" style="width: 16px; height: 16px" :style="{opacity: disabled? '0.6': '1'}"/>
+    <i v-else-if="icon" :class="icon" style="width: 16px; height: 16px"/>
     <slot></slot>
   </el-button>
 </template>
@@ -38,7 +40,11 @@
       plain: Boolean,
       autofocus: Boolean,
       round: Boolean,
-      circle: Boolean
+      circle: Boolean,
+      label: {
+        type: String,
+        default: ''
+      },
     },
     methods: {
       handleClick(evt) {

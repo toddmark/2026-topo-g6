@@ -52,6 +52,9 @@
     methods: {
       validate(callback) {
         this.$refs.elForm.validate(callback)
+      },
+      clearValidate(props = []) {
+        this.$refs.elForm.clearValidate(props)
       }
     }
     

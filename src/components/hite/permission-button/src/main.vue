@@ -1,9 +1,13 @@
 <template>
   <el-button
     :type="type"
+    :disabled="disabled"
     @click="handleClick"
     v-if="visible"
   >
+    <span v-if="!icon && label">{{label}}</span>
+    <svg-icon v-else-if="icon && !icon.startsWith('el-')" :icon-class="icon" style="width: 16px; height: 16px" :style="{opacity: disabled? '0.6': '1'}"/>
+    <i v-else-if="icon" :class="icon" style="width: 16px; height: 16px"/>
     <slot></slot>
   </el-button>
 </template>
@@ -16,7 +20,16 @@
         type: String,
         default: 'default'
       },
-      permission: String
+      icon: {
+        type: String,
+        default: ''
+      },
+      disabled: Boolean,
+      permission: String,
+      label: {
+        type: String,
+        default: ''
+      },
     },
     data() {
       return {
