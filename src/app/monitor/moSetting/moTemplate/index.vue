@@ -12,7 +12,11 @@
           @getFirstLeaf="getFirstLeaf"
         />
       </div>
-      <div class="rightsideCollapseBody" slot="rightside">
+      <div class="rightsideCollapseBody" slot="rightside" 
+        v-loading="loading"
+        element-loading-text="没有模板"
+        element-loading-spinner="none"
+        element-loading-background="rgba(0, 0, 0, 0.8)">
         <div class="right-top">
           <div class="select-template" v-show="mode === 'review'">
             <label>监控模板</label>
@@ -21,9 +25,9 @@
           <div class="btns-wrapper">
             <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="goBack">返回</hite-button>
             <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="saveMoTemplate">保存</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
+            <hite-button class="to-add-btn" type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
             <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
-            <hite-button type="primary" v-if="(mode == 'review' || mode == 'edit') && form.id != null" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
+            <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
           </div>
         </div>
         <section class="right-flexible-wrapper">
@@ -360,6 +364,9 @@
     }
   }
   .right-flexible-wrapper {
+  }
+  .to-add-btn {
+    z-index: 9999;
   }
   .urgency {
     color: #F84040;

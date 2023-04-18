@@ -191,6 +191,14 @@ export default {
     }
 
   },
+  computed: {
+    loading() {
+      if(this.mode == 'review' && this.form.id == null) {
+        return true
+      }
+      return false
+    }
+  },
   watch: {
     filterText(val) {
       this.$refs.resourceTree.filter(val);
@@ -265,10 +273,8 @@ export default {
     },
     getFirstLeaf(data) {
       this.form.resourceClass = data.name
-      this.getNodeTemplateList().then(() => {
-        this.getCurrentForm()
-        this.$refs.indicatorTable.load
-      })
+      this.getDefaultForm()
+      this.getNodeTemplateList()
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
       })
@@ -296,10 +302,8 @@ export default {
       this.mode = 'review'
       this.showIndicatorTable = false
       this.form.resourceClass = data.name
-      this.getNodeTemplateList().then(() => {
-        this.getCurrentForm()
-        this.showIndicatorTable = true
-      })
+      this.getDefaultForm(true)
+      this.getNodeTemplateList()
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id);
       })
@@ -332,55 +336,43 @@ export default {
         }
       })
     },
-    getCurrentForm() {
-      return this.getMetricsList().then(() => {
-        let currId = null
-        if(this.templateList.length > 0) {
-          for(const v of this.templateList.values()) {
-            if(v.isDefault) {
-              currId = v.id
-              break
+    getDefaultForm(flag) {
+      const p1 = this.getMetricsList()
+      const p2 = moTemplateService.getDefaultTemplate(this.form.resourceClass)
+      return Promise.all([p1, p2]).then(ps => {
+        if (ps[1].status == 200) {
+          if(ps[1].data) {
+            this.form = ps[1].data
+            this.alarmRulePage = {}
+            this.form.detectors.forEach(detector => {
+              if(!this.alarmRulePage[detector.indicator.name]) {
+                this.$set(this.alarmRulePage, detector.indicator.name, [])
+              }
+              this.alarmRulePage[detector.indicator.name].push(detector)
+            })
+            if(flag) {
+              this.showIndicatorTable = true
             }
-          }
-          if(!currId) {
-            currId = this.templateList[0].id
-          }
-          moTemplateService.getTemplate(currId).then(res => {
-            if (res.status == 200) {
-              this.form = res.data
-              this.alarmRulePage = {}
-              this.form.detectors.forEach(detector => {
-                if(!this.alarmRulePage[detector.indicator.name]) {
-                  this.$set(this.alarmRulePage, detector.indicator.name, [])
-                }
-                this.alarmRulePage[detector.indicator.name].push(detector)
-              })
-              this.indicatorPage.forEach(row => {
-                const findObject = this.form.indicators.find((v) => v.indicator === row.indicator)
-                if(findObject) {
-                  row.id = findObject.id
-                  row.interval = findObject.interval
-                  row.retries = findObject.retries
-                  row.retryInterval = findObject.retryInterval
+            this.indicatorPage.forEach(row => {
+              const findObject = this.form.indicators.find((v) => v.indicator === row.indicator)
+              if(findObject) {
+                row.id = findObject.id
+                row.interval = findObject.interval
+                row.retries = findObject.retries
+                row.retryInterval = findObject.retryInterval
+                this.$nextTick(() => {
                   this.$refs.indicatorTable.toggleRowSelection(row, true)
-                }
-              })
-            } else {
-              this.$message.error(res.message);
+                })
+              }
+            })
+          } else {
+            if(flag) {
+              this.showIndicatorTable = true
             }
-          })
-        } else {
-          this.form = {
-            id: null,
-            label: "",
-            resourceClass: this.form.resourceClass,
-            isDefault: false,
-            flag: "1",
-            description: "",
-            updatedTime: "",
-            indicators: [],
-            detectors: []
+            this.toAdd()
           }
+        } else {
+          this.$message.error(ps[1].message);
         }
       })
 
@@ -540,7 +532,6 @@ export default {
         indicators: [],
         detectors: []
       }
-      this.$refs.indicatorTable.clearSelection();
     },
     toEdit() {
       this.mode = 'edit'
