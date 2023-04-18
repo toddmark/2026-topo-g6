@@ -12,11 +12,10 @@
           @getFirstLeaf="getFirstLeaf"
         />
       </div>
-      <div class="rightsideCollapseBody" slot="rightside" 
-        v-loading="loading"
-        element-loading-text="没有模板"
-        element-loading-spinner="none"
-        element-loading-background="rgba(0, 0, 0, 0.8)">
+      <div class="rightsideCollapseBody" slot="rightside">
+        <div class="main-mask" v-if="loading">
+          <p>没有模板</p>
+        </div>
         <div class="right-top">
           <div class="select-template" v-show="mode === 'review'">
             <label>监控模板</label>
@@ -361,6 +360,28 @@
         height: 32px;
         margin-right: 8px;
       }
+    }
+  }
+  .right-side {
+    overflow: visible !important;
+  }
+  .rightsideCollapseBody {
+    position: relative;
+  }
+  .main-mask {
+    position: absolute;
+    left: 0px;
+    top: -16px;
+    z-index: 999;
+    width: calc(100% + 6px);
+    height: calc(100% + 16px);
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    p {
+      font-size: 20px;
+      color: #909399;
     }
   }
   .right-flexible-wrapper {
