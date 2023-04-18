@@ -1,0 +1,31 @@
+const material = {
+  label: "标签页",
+  index: 20,
+  category: "layout",
+  scripts: ["focus", "blur"],
+
+  data: {
+    parameters: {
+    },
+    style: {
+    },
+    children: [{
+      name:"tab_first",
+      label:"标签",
+      type: "tab",
+      readonly:false,
+      hidden:false,
+      parameters: {
+      },
+      style: {
+      },
+      children: [],
+      rules: {
+      },
+    }],
+    rules: {
+    },
+  },
+};
+
+export default material;

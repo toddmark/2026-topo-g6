@@ -1,7 +1,6 @@
 <template>
   <el-row>
     <el-col :span="2">
-      <!-- <el-scrollbar> -->
       <div style="max-height: calc(100vh - 325px);">
         <el-collapse v-model="activeNames">
           <el-collapse-item title="布局" name="layout">
@@ -26,9 +25,8 @@
           </el-collapse-item>
         </el-collapse>
       </div>
-      <!-- </el-scrollbar> -->
     </el-col>
-    <el-col :span="16">
+    <el-col :span="15">
       <el-scrollbar>
         <div style="max-height: calc(100vh - 325px);">
           <el-container>
@@ -51,25 +49,23 @@
         </div>
       </el-scrollbar>
     </el-col>
-    <el-col :span="6">
-      <el-scrollbar>
-        <div style="max-height: calc(100vh - 325px);">
-          <el-row v-if="selectElement != null">
-            <el-row>
-              <el-col :span="8"><a @click="toFormSetting">返回</a></el-col>
-              <el-col :span="16"><span>控件设置</span></el-col>
-            </el-row>
-            <setting v-model="selectElement" :form-class="form.dataSource.name">
-            </setting>
-          </el-row>
-          <el-row v-else>
-            <el-row>
-              <span>页面设置</span>
-            </el-row>
-            <form-setting v-model="form"></form-setting>
-          </el-row>
+    <el-col :span="7">
+      <el-card :body-style="{ padding: '0px' }">
+        <div slot="header">
+          <span v-if="selectElement != null">控件({{selectElement.type}})设置</span>
+          <span v-else>页面设置</span>
+          <el-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</el-button>
         </div>
-      </el-scrollbar>
+        <el-scrollbar>
+          <div style="max-height: calc(100vh - 380px);">
+            <setting v-if="selectElement != null" v-model="selectElement" :form-class="form.dataSource.name">
+            </setting>
+            <form-setting v-else v-model="form"></form-setting>
+          </div>
+        </el-scrollbar>
+        <el-row>
+        </el-row>
+      </el-card>
     </el-col>
   </el-row>
 </template>

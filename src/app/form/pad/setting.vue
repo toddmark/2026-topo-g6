@@ -1,9 +1,9 @@
 <template>
   <el-tabs v-model="activeName" type="card">
-    <el-tab-pane label="基本信息" name="basic">
+    <el-tab-pane label="基本" name="basic">
       <component :is="setting" :element="value" :form-class="formClass"></component>
     </el-tab-pane>
-    <el-tab-pane label="样式信息" name="style">
+    <el-tab-pane label="样式" name="style">
       <style-setting v-model="value.style">
       </style-setting>
     </el-tab-pane>

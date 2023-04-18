@@ -96,24 +96,6 @@ export default {
     },
   },
   computed: {
-    autosize() {
-      return {
-        minRows: localParameters.rows,
-        maxRows: localParameters.rows,
-      };
-    },
-    rules() {
-      let rules = JSON.parse(JSON.stringify(this.element.rules));
-      if (rules.currentValue.length > 1) {
-        if (rules.currentValue[1].pattern == "") {
-          rules.currentValue.splice(1, 1);
-        }
-        if (this.localParameters.required) {
-          rules.currentValue[0].required = true;
-        }
-      }
-      return rules;
-    },
   },
 };
 </script>
