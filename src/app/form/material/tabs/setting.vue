@@ -1,6 +1,6 @@
 <template>
-  <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="display">
+  <!-- <el-collapse v-model="activeNames">
+    <el-collapse-item title="显示" name="display"> -->
       <el-form label-width="70px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
@@ -31,8 +31,8 @@
           </el-row>
         </el-form-item>
       </el-form>
-    </el-collapse-item>
-  </el-collapse>
+    <!-- </el-collapse-item>
+  </el-collapse> -->
 </template>
 
 <script>

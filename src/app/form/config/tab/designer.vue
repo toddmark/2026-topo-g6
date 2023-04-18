@@ -52,7 +52,7 @@
     <el-col :span="7">
       <el-card :body-style="{ padding: '0px' }">
         <div slot="header">
-          <span v-if="selectElement != null">控件({{selectElement.type}})设置</span>
+          <span v-if="selectElement != null">{{elementLabel}} - 设置</span>
           <span v-else>页面设置</span>
           <el-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</el-button>
         </div>

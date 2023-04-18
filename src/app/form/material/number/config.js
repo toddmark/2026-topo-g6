@@ -1,5 +1,5 @@
 const material = {
-  label: "计数器",
+  label: "数值",
   index: 11,
   category: "basic",
   icon: "",

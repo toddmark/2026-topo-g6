@@ -1,5 +1,5 @@
 const material = {
-  label: "选择器",
+  label: "选择",
   index: 15,
   category: "basic",
   icon: "el-icon-star-off",

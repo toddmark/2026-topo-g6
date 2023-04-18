@@ -66,6 +66,14 @@ export default {
   },
   watch: {},
   computed: {
+    elementLabel(){
+      let res = this.selectElement.type;
+      let config = warehouse.getConfig(this.selectElement.type);
+      if(config != null){
+        res = config.label;
+      }
+      return res;
+    },
     warehouseOptions() {
       return {
         animation: 0,

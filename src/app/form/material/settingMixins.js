@@ -1,7 +1,7 @@
 export default {
   data() {
     return {
-      activeNames: ["display", "data"]
+      // activeNames: ["display", "data"]
     };
   },
   watch: {

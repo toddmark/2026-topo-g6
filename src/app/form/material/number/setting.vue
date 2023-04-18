@@ -1,7 +1,7 @@
 <template>
-  <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="display">
-      <el-form label-width="70px">
+  <!-- <el-collapse v-model="activeNames">
+    <el-collapse-item title="显示" name="display"> -->
+      <el-form :model="element" ref="element" label-width="70px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
         </el-form-item>
@@ -27,10 +27,10 @@
             :autosize="{ minRows: 2, maxRows: 3 }"
           ></el-input>
         </el-form-item>
-      </el-form>
+      <!-- </el-form>
     </el-collapse-item>
     <el-collapse-item title="数据" name="data">
-      <el-form :model="element" ref="element" label-width="70px">
+      <el-form :model="element" ref="element" label-width="70px"> -->
         <el-form-item label="最大值">
           <el-input-number
             v-model="element.parameters.max"
@@ -127,8 +127,8 @@
           ></el-input>
         </el-form-item>
       </el-form>
-    </el-collapse-item>
-  </el-collapse>
+    <!-- </el-collapse-item>
+  </el-collapse> -->
 </template>
 
 <script>

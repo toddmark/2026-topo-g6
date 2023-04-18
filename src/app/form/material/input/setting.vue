@@ -1,6 +1,6 @@
 <template>
-  <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="display">
+  <!-- <el-collapse v-model="activeNames">
+    <el-collapse-item title="显示" name="display"> -->
       <el-form label-width="70px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
@@ -18,10 +18,10 @@
         <el-form-item label="描述">
           <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
         </el-form-item>
-      </el-form>
+      <!-- </el-form>
     </el-collapse-item>
     <el-collapse-item title="数据" name="data">
-      <el-form label-width="70px">
+      <el-form label-width="70px"> -->
         <el-form-item label="类型">
           <el-select v-model="element.parameters.inputType" placeholder="请选择">
             <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
@@ -54,8 +54,8 @@
           <el-input textType="textarea" v-model="element.rules.currentValue[1].message" autosize></el-input>
         </el-form-item>
       </el-form>
-    </el-collapse-item>
-  </el-collapse>
+    <!-- </el-collapse-item>
+  </el-collapse> -->
 </template>
 
 <script>

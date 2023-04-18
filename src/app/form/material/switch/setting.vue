@@ -1,6 +1,6 @@
 <template>
-  <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="display">
+  <!-- <el-collapse v-model="activeNames">
+    <el-collapse-item title="显示" name="display"> -->
       <el-form label-width="70px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
@@ -27,10 +27,10 @@
             :autosize="{ minRows: 2, maxRows: 3 }"
           ></el-input>
         </el-form-item>
-      </el-form>
+      <!-- </el-form>
     </el-collapse-item>
     <el-collapse-item title="数据" name="data">
-      <el-form label-width="70px">
+      <el-form label-width="70px"> -->
         <el-form-item label="开关类型">
           <hite-select
             v-model="element.parameters.type"
@@ -91,8 +91,8 @@
           ></el-input>
         </el-form-item>
       </el-form>
-    </el-collapse-item>
-  </el-collapse>
+    <!-- </el-collapse-item>
+  </el-collapse> -->
 </template>
 
 <script>
