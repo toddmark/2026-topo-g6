@@ -1,0 +1,144 @@
+<template>
+  <div class="container communication-container">
+    <left-right-template :leftWidth="284" height="100%" containerBackGroundColor="#14161A">
+      <div class="leftsideBody" slot="leftside">
+        <div class="left-flexible-wrapper">
+          <ul class="com-list">
+            <li v-for="item in communicationList" :key="item.id" :data-did="item.id" @click="comClick(item, $event)">{{ item.name }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rightsideCollapseBody" slot="rightside">
+        <div class="btns-wrapper">
+          <hite-button type="primary" @click="saveCom">保存</hite-button>
+          <hite-button type="primary" @click="startStop" v-if="form.status == '2'">启用</hite-button>
+          <hite-button type="primary" @click="startStop" v-if="form.status == '1'">停用</hite-button>
+          <hite-button type="primary" @click="openTestCom">测试</hite-button>
+        </div>
+        <section class="right-flexible-wrapper">
+          <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
+            <input type="hidden" v-model="form.id"/>
+            <hite-collapse v-model="activeNames">
+              <hite-collapse-item title="基本信息" name="1">
+                <main class="content">
+                  <el-row>
+                    <el-col :span="12">
+                      <el-row>
+                        <hite-form-item label="通道名称" prop="name">
+                          <hite-input v-model="form.name"></hite-input>
+                        </hite-form-item>
+                      </el-row>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-row>
+                        <hite-form-item label="状态" prop="status">
+                          <hite-enum :value="form.status" enum="system_channel_status"></hite-enum>
+                        </hite-form-item>
+                      </el-row>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="12">
+                      <el-row>
+                        <hite-form-item label="保留时长" prop="timeout">
+                          <hite-select  v-model="form.timeout" enum="notice_timeout"></hite-select>
+                        </hite-form-item>
+                      </el-row>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-row>
+                        <hite-form-item label="重试次数" prop="retries">
+                          <el-input-number v-model="form.retries" controls-position="right"></el-input-number>
+                        </hite-form-item>
+                      </el-row>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <hite-form-item label="描述" prop="description">
+                      <hite-input v-model="form.description"></hite-input>
+                    </hite-form-item>
+                  </el-row>
+                </main> 
+              </hite-collapse-item>
+              <hite-collapse-item title="参数信息" name="2" v-if="form.property && form.property.length > 0">
+                <main class="content">
+                    <el-row>
+                      <el-col :span="12" v-for="(item, index) in form.property" :key="item.name">
+                        <hite-form-item :label="item.label" :prop="'property.'+index+'.value'">
+                          <hite-input v-model="item.value" :type="item.hidden? 'password': 'text'"/>
+                        </hite-form-item>
+                      </el-col>             
+                    </el-row>
+                </main> 
+              </hite-collapse-item>
+            </hite-collapse>
+          </hite-form>
+        </section>
+      </div>
+    </left-right-template>
+    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="560px" height="336px" append-to-body destroy-on-close>
+      <div class="dialog-wrapper">
+        <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm">
+          <input type="hidden" v-model="testForm.code"/>
+          <hite-row>
+            <hite-form-item label="账号" prop="receiver">
+              <hite-input v-model="testForm.receiver" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="标题" prop="title">
+              <el-input v-model="testForm.title" placeholder="请输入"></el-input>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="发送内容" prop="content">
+              <hite-input type="textarea" :rows="3" v-model="testForm.content" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogTestVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="testCom">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script src="./index.js">
+</script>
+
+<style lang="scss">
+  .communication-container {
+    .left-flexible-wrapper{
+      .com-list, .com-list li {
+        outline-style: none;
+        list-style: none;
+      }
+      .com-list {
+        padding-left: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        height: 100%;
+        overflow: auto;
+        li {
+          font-size: 14px;
+          font-weight: 400;
+          color: #FFFFFF;
+          cursor: pointer;
+          height: 30px;
+          line-height: 30px;
+          padding: 0 16px;
+          &.active {
+            color: #FFF;
+            background: #147BF4;
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+    .btns-wrapper {
+      margin-bottom: 12px;
+    }
+  }
+</style>
