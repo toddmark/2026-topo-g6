@@ -68,7 +68,7 @@
           v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index"
           :content="action.label" :enterable="false" >
             <hite-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
-              :icon="action.icon" :disabled="action.disabled"
+              :disabled="action.disabled"
               v-if="action.isPermission=='false' || action.isPermission == false"
               @click="onRowAction(scope.row, scope.$index, action.act)">
               <span v-if="!action.icon">{{action.label}}</span>
@@ -76,7 +76,7 @@
               <i v-else :class="action.icon" style="width: 16px; height: 16px"/>
             </hite-button>
             <hite-permission-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
-              :icon="action.icon" :disabled="action.disabled"
+              :disabled="action.disabled"
               :permission="action.permission"
               v-else
               @click="onRowAction(scope.row, scope.$index, action.act)">
