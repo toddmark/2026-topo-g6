@@ -96,10 +96,10 @@ export default {
           //   type: 'success',
           // });
           this.form = res.data ? res.data : {}
-          if (this.form.flag == "0")
-            this.form.flag = "系统"
-          if (this.form.flag == "1")
-            this.form.flag = "自定义"
+          // if (this.form.flag == "0")
+          //   this.form.flag = "系统"
+          // if (this.form.flag == "1")
+          //   this.form.flag = "自定义"
           // if (this.form.dataType == "string")
           //   this.form.dataType = "字符串"
           // if (this.form.dataType == "number")
