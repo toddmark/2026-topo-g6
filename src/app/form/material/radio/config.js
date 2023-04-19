@@ -1,0 +1,26 @@
+const material = {
+  label: "单选框",
+  index: 16,
+  category: "basic",
+  icon: "",
+  scripts: ["change","input", "validate"],
+
+  data: {
+    parameters: {
+      enum: "",     
+      options:[],
+      dataType:"",//string,number,enum
+      validator: "none",
+      defaultValue: "",
+    },
+    style: {
+    },
+    rules: {
+      currentValue: [
+        { required: false, message: '不能为空', trigger: 'blur' },
+        { pattern: '', message: '错误', trigger: 'blur' }]
+    },
+  }
+};
+
+export default material;

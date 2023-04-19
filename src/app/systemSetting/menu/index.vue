@@ -64,10 +64,13 @@
                               <div class="avater-img" v-if="form.icon != ''">
                                 <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
                               </div>
-                              <div class="avater-noImg" v-else>
+                              <div class="avater-img" v-else>
+                                <img :src="'ops/api/v1/icon/download/menu-default.svg'" style="height: 100%; width: 100%;" />
+                              </div>
+                              <!-- <div class="avater-noImg" v-else>
                                 <svg-icon icon-class="close-white"
                                   style="transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
-                              </div>
+                              </div> -->
                             </img-sele-upload>
                             <div class="avater-word" v-if="form.icon == ''">
                               <span>(请上传图片,尺寸16*16像素)</span>

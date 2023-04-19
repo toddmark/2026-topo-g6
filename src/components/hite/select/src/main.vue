@@ -105,7 +105,7 @@ export default {
     },
     listDict() {
       //读不到enum属性，暂时没加key属性
-      if (this.enum == "failed" && this.options.length != 0) {
+      if ((this.enum == "failed" || this.enum == "") && this.options.length != 0) {
         this.finalOptions = [];
         for (let val of this.options) {
           if (typeof val === "object" && "value" in val) {
@@ -117,7 +117,7 @@ export default {
           }
         }
         //读不到option属性
-      } else if (this.enum != "failed" && this.options.length == 0) {
+      } else if (this.enum != "failed" && this.enum != "" && this.options.length == 0) {
         //const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
         const dictionaryCache = this.$store.getters.dictionaryInfo;
         let temp = dictionaryCache[this.enum].options;
@@ -142,9 +142,9 @@ export default {
           this.$emit("input", this.selValue); //值回显父组件
           this.$emit("change", this.selValue); // change事件
         }
-      } else if (this.enum == "failed" && this.options.length == 0) {
+      } else if ((this.enum == "failed" || this.enum == "") && this.options.length == 0) {
         this.finalOptions = [];
-        console.log("建议不要这样使用hiteselect组件:");
+        console.log("建议不要这样使用hiteselect组件:请直接自己写el-options");
       } else {
         this.$message({
           message: "hiteselect组件使用错误:",

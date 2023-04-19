@@ -1,8 +1,8 @@
 const material = {
-  label: "选择",
+  label: "选择器",
   index: 15,
   category: "basic",
-  icon: "el-icon-star-off",
+  icon: "",
   scripts: ["focus", "blur", "change", "validate"],
 
   data: {

@@ -27,7 +27,15 @@
     </el-form-item>
   </el-form>
 </template>
-
+<!-- 测试用例<table style="border-collapse: collapse; width: 100%;">
+  <tbody>
+  <tr>
+  <td style="width: 20%;">&nbsp;</td>
+  <td style="width: 20%;">&nbsp;</td>
+  </tr>
+  </tbody>
+  </table>
+  <p>请输入</p> -->
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";

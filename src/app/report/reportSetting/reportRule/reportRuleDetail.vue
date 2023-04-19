@@ -63,8 +63,8 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="执行方式">
-                      <hite-radio-group-enum v-model="form.mode" enum="report_exec_mode" disabled>
-                      </hite-radio-group-enum>
+                      <hite-radio-group v-model="form.mode" enum="report_exec_mode" disabled>
+                      </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.mode == 2">
@@ -91,8 +91,8 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="周期">
-                      <hite-radio-group-enum v-model="form.cycleType" enum="report_cycle_type" disabled>
-                      </hite-radio-group-enum>
+                      <hite-radio-group v-model="form.cycleType" enum="report_cycle_type" disabled>
+                      </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

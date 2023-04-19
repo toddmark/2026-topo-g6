@@ -101,8 +101,8 @@
         </el-form-item>
       </el-form>
     <!-- </el-collapse-item>
-  </el-collapse> -->
-  </div>
+  </el-collapse>
+  </div> -->
 </template>
 
 <script>
@@ -212,6 +212,7 @@ export default {
       immediate: true,
       handler(val) {
         if(this.element.parameters.dataType == "enum"){
+          this.dictionaryCache = this.$store.getters.dictionaryInfo
           this.enumOptions = []
           for(let k of this.dictionaryCache[val].options){
             this.enumOptions.push({ label: k.label, value: k.value, isSelected: false })
@@ -305,30 +306,30 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.selectSetting-container {
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
-  .a-wrapper {
-    line-height: 36px;
-  }
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
+// .selectSetting-container {
+//   .el-table {
+//     background-color: #2c303b;
+//     border: none;
+//     border-collapse: collapse;
+//   }
+//   .a-wrapper {
+//     line-height: 36px;
+//   }
+//   .pagination {
+//     margin-left: 24px;
+//     margin-right: 24px;
+//     display: flex;
+//     justify-content: flex-end;
+//   }
 
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
+//   .dialog-wrapper {
+//     height: 100%;
+//     display: flex;
+//     flex-direction: column;
+//   }
 
-  .table_first {
-    color: #1890ff;
-  }
-}
+//   .table_first {
+//     color: #1890ff;
+//   }
+// }
 </style>

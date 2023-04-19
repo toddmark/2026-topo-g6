@@ -1,0 +1,116 @@
+<template>
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
+    <el-form-item v-if="element.parameters.dataType == 'enum'" prop="currentValue" :label="element.label">
+      <hite-radio-group v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
+        :enum="element.parameters.enum" :style="localStyle">
+      </hite-radio-group>
+    </el-form-item>
+    <el-form-item v-else prop="currentValue" :label="element.label">
+      <hite-radio-group v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
+        :options="element.parameters.options"  :style="localStyle"></hite-radio-group>
+    </el-form-item>
+  </el-form>
+</template>
+
+<script>
+import viewMixins from "@/app/form/material/viewMixins.js";
+import mixins from "@/app/form/material/mixins.js";
+
+export default {
+  mixins: [mixins, viewMixins],
+  components: {},
+  model: {
+    prop: "value",
+    event: ["change"],
+  },
+  props: {
+    value: {},
+    element: {
+      required: false,
+    },
+    mode: {
+      required: true,
+    },
+    form: {
+      required: false,
+    },
+    data: {
+      required: false,
+    },
+    readonly: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+  },
+  data() {
+    return {
+      shell: {
+        currentValue: null,
+      },
+    };
+  },
+  created() {
+    this.setCurrentValue(this.value);
+    if (this.value == "" || this.value == undefined)
+      this.shell.currentValue = this.element.parameters.defaultValue;
+  },
+  watch: {
+    value(val) {
+      this.setCurrentValue(val);
+    },
+    "shell.currentValue": {
+      handler(val) {
+        this.$emit("change", val);
+      }
+    },
+  },
+  methods: {
+    setCurrentValue(val) {
+      this.shell.currentValue = val;
+    },
+    onInput(event) {
+      this.$emit("input", event);
+    },
+    validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.control_view;
+        if (v != null && v.validate != null) {
+          v.validate()
+            .then((valid, info) => {
+              resolve(valid);
+            })
+            .catch((err) => {
+              reject(err);
+            });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+  },
+  computed: {
+    rules() {
+      let rules = JSON.parse(JSON.stringify(this.element.rules));
+      if (rules.currentValue.length > 1) {
+        if (rules.currentValue[1].pattern == "") {
+          rules.currentValue.splice(1, 1);
+        }
+        if (this.localParameters.required) {
+          rules.currentValue[0].required = true;
+        }
+      }
+      return rules;
+    },
+  },
+};
+</script>
