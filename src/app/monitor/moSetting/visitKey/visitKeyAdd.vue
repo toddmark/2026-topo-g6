@@ -40,21 +40,21 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="协议类型" prop="protocol">
-                      <hite-select
-                        v-model="form.protocol"
-                        enum="monitor_credential_protocol"
-                        :first=true
-                      ></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <cas-cader
                         v-model="form.resourceClass"
                         :root="root"
                       ></cas-cader>
                       <!-- @properties="receive" -->
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="协议类型" prop="protocol">
+                      <hite-select
+                        v-model="form.protocol"
+                        enum="monitor_credential_protocol"
+                        :first=true
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -91,12 +91,16 @@
             </hite-collapse-item>
 
             <hite-collapse-item title="资源范围" name="2">
-              <!-- columns -->
-              <hite-filter-panel
+              <main class="content">
+                <hite-form-item label="资源条件" prop="conditions" v-if="form.resourceClass !=null && form.resourceClass != ''">
+                  <hite-filter-panel v-model="form.conditions" :mode="'tree'" :columns="properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                </hite-form-item>
+              <!-- <hite-filter-panel
                 v-model="form.conditions"
                 :columns="properties"
                 :mode="'tree'"
-              ></hite-filter-panel>
+              ></hite-filter-panel> -->
+              </main>
             </hite-collapse-item>
 
             <hite-collapse-item title="资源清单" name="3"> </hite-collapse-item>
