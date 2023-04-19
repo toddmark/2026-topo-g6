@@ -32,7 +32,7 @@
                       <!-- <hite-input placeholder="自定义" disabled></hite-input> -->
                       <hite-select
                         v-model="form.flag"
-                        :options="flag_options"
+                        :enum="'system_flag'"
                         :disabled="true"
                       ></hite-select>
                     </hite-form-item>

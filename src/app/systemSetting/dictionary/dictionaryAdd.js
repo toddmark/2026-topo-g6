@@ -37,8 +37,7 @@ export default {
       // 默认每页显示的条数（可修改）
       dictionaryPageSize: 10,
       dictionaryNO: null,
-      flag_options: ["系统", "自定义"],
-      dataType_options: ["布尔", "字符串", "数字"],
+      dataType_options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}],
       boolean_options: ["true", "false"],
 
       tableConfig: {
