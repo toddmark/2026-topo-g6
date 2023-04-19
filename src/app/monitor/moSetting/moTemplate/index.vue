@@ -309,7 +309,7 @@
 <script src="./index.js">
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .moTemplate-container {
   .search-wrapper {
     display: flex;
@@ -387,7 +387,7 @@
   .right-flexible-wrapper {
   }
   .to-add-btn {
-    z-index: 9999;
+    z-index: 999;
   }
   .urgency {
     color: #F84040;
