@@ -53,14 +53,14 @@
                       <hite-select
                         v-model="form.protocol"
                         enum="monitor_credential_protocol"
-                        :first=true
+                        first
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="用户名" prop="username">
+                    <hite-form-item label="用户名" prop="parameters.username">
                       <hite-input
                         v-model="form.parameters.username"
                         placeholder="请选择"
@@ -68,7 +68,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="密码" prop="password">
+                    <hite-form-item label="密码" prop="parameters.password">
                       <hite-input
                         v-model="form.parameters.password"
                         placeholder="请选择"

@@ -140,7 +140,7 @@ export default {
             }
           }
         }
-        if(this.first==true){
+        if(this.first==true && this.selValue == ""){
           this.selValue = temp[0].label
           this.$emit("input", this.selValue); //值回显父组件
           this.$emit("change", this.selValue); // change事件

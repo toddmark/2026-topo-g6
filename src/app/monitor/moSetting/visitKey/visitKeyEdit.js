@@ -30,6 +30,9 @@ export default {
         ],
         resourceClass: [
           { required: true, message: '请选择资源类型', trigger: 'blur' }
+        ],
+        'parameters.username': [
+          { required: true, message: '请输入用户名', trigger: 'blur' }
         ]
       },
       activeNames: ['1', '2', '3'],
