@@ -91,6 +91,9 @@ export default {
     options(val) {
       this.listDict();
     },
+    enum(val) {
+      this.listDict();
+    },
     disabled(val) {
       this.listDict();
     },

@@ -65,7 +65,7 @@
                                 <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
                               </div>
                               <div class="avater-img" v-else>
-                                <img :src="'ops/api/v1/icon/download/menu-default.svg'" style="height: 100%; width: 100%;" />
+                                <img :src="'ops/api/v1/icon/download/sys_menu_default'" style="height: 100%; width: 100%;" />
                               </div>
                               <!-- <div class="avater-noImg" v-else>
                                 <svg-icon icon-class="close-white"
