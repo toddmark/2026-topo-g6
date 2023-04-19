@@ -98,7 +98,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="属性条件" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
-                    <hite-filter-panel v-model="form.expressions" :columns="columns" readonly></hite-filter-panel>
+                    <hite-filter-panel v-model="form.expressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
               </main>
@@ -112,7 +112,7 @@
                   </hite-radio-group>
                 </hite-form-item>
                 <hite-form-item label="属性条件" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
-                  <hite-filter-panel v-model="form.recoverExpressions" :columns="columns" readonly></hite-filter-panel>
+                  <hite-filter-panel v-model="form.recoverExpressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                 </hite-form-item>
               </main>
             </hite-collapse-item>
