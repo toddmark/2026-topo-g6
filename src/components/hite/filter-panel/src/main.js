@@ -22,6 +22,13 @@ export default {
         return false;
       }
     },
+    headerTitles: {
+      type: Array,
+      default() {
+        return []
+      },
+      required: false
+    },
   },
   data() {
     return {
@@ -132,6 +139,21 @@ export default {
   computed: {
     expressionShow() {
       return this.calExpression(this.currentValue.filters, 1);;
+    },
+    showHeader() {
+      return !!this.headerTitles && this.headerTitles.length > 0
+    },
+    showRelation() {
+      const levelKeys = Object.keys(this.levelData)
+      if(!levelKeys || levelKeys.length === 0) {
+        return false
+      }
+      for(const k of levelKeys) {
+        if(this.levelData[k] && this.levelData[k].length > 1) {
+          return true
+        }
+      }
+      return false
     }
   }
 }

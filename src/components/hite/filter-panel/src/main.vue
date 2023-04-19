@@ -4,33 +4,40 @@
       <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">+</span><span class="add-text">新增</span></el-button>
     </header>
     <main class="filter-panel-main">
+      <div class="header-title" v-if="showHeader">
+        <div class="col column-name" :style="'width:' + (176 + (level - 1) * 36)   + 'px;'">{{headerTitles[0]}}</div>
+        <div class="col param-key" style="width:200px">{{headerTitles[1]}}</div>
+        <div class="col param-comparison" style="width:120px;">{{headerTitles[2]}}</div>
+        <div class="col param-value" style="width:200px;">{{headerTitles[3]}}</div>
+        <div class="col param-relation" style="width:120px;" v-if="showRelation">{{headerTitles[4]}}</div>
+        <div class="col column-operation" v-if="!readonly" style="width:60px;">操作</div>
+      </div>
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
         :props="defaultProps" class="filter-panel-tree" :indent="36" ref="tree">
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
-            <div class="node-label" :style="'margin-right:' + (140 + (level - node.level) * 36)   + 'px;'">
+            <div class="node-label" :style="'width: 36px; margin-right:' + (140 + (level - node.level) * 36)   + 'px;'">
               <span>{{ aliasMap[data.index] }}</span>
             </div>
-            <div style="width:200px">
+            <div style="width:200px" :class="{'left-border': showHeader}">
               <hite-select v-model="data.column" :options="columns" :disabled="readonly"></hite-select>
             </div>
-            <div style="width:100px; margin-left: 8px;">
+            <div style="width:120px;" :class="{'left-border': showHeader}">
               <hite-select v-model="data.comparison" :enum="'system_comparison'" :disabled="readonly">
               </hite-select>
             </div>
-            <div style="width:200px; margin-left: 8px;">
+            <div style="width:200px;" :class="{'left-border': showHeader}">
               <el-input  v-model="data.params" :readonly="readonly"></el-input>
             </div>
-            <div style="width:100px; margin-left: 8px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index">
+            <div style="width:120px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index" :class="{'left-border': showHeader}">
               <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  :disabled="readonly">
               </hite-select>
             </div>
-            <template v-if="!readonly">
-              <div class="row-btn">
-                <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < 5"></i>
-                <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
-              </div>
-            </template>
+            <div style="width:120px;" v-else-if="showRelation" :class="{'left-border': showHeader}"></div>
+            <div class="row-btn" style="width:60px;" v-if="!readonly" :class="{'left-border': showHeader}">
+              <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < 5"></i>
+              <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
+            </div>
           </div>
         </template>
       </el-tree>
@@ -64,6 +71,18 @@
     .filter-panel-main {
       border: 1px solid #20242F;
       // border-top: 0 none;
+      .header-title {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #20242F;
+        .col {
+          padding-left: 12px;
+          padding-right: 12px;
+          &:nth-child(n+2) {
+            border-left: 1px solid #20242F;
+          }
+        }
+      }
       .filter-panel-tree {
         margin-bottom: -4px;
         .expanded, .is-leaf {
@@ -81,15 +100,24 @@
           font-size: 14px;
           font-weight: 400;
           color: #fff;
+          > div {
+            height: 100%;
+            padding-left: 12px;
+            padding-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .left-border {
+            border-left: 1px solid #20242F;
+          }
           .node-label {
-            width:36px;
             height: 100%;
             background: #20232B;
             text-align: center;
             line-height: 48px;
           }
           .row-btn {
-            margin-left: 15px;
             display: flex;
             align-items: center;
             .row-icon {

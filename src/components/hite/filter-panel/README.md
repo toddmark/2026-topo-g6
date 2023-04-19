@@ -8,6 +8,7 @@
 * columns 可筛选列，格式参照 hite-select 的options
 * mode 模式，默认值list,当为tree时，可配置复杂的嵌套条件
 * readonly 只读，默认值false
+* headerTitles 非必填，字符串数组。数组不为空，则显示表头
 
 
 
