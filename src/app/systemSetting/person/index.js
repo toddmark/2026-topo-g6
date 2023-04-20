@@ -79,7 +79,10 @@ export default {
       },
       addPerson() {
         this.$toPage({
-          name: 'personAdd'
+          name: 'personAdd',
+          query: {
+            departmentId: this.config.departmentId && this.config.departmentId.length > 0? this.config.departmentId[0]: undefined
+          }
         });
       },
       batchDelPerson() {

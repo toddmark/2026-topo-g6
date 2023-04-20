@@ -47,9 +47,8 @@
                 <el-row>
                   <el-col :span="12">
                     <hite-form-item label="部门" prop="departmentId">
-                      <!-- <hite-input :value="departFormat" readonly="readonly">
-                      </hite-input> -->
-                      <hite-org-nav :orgId="form.departmentId"></hite-org-nav>
+                      <hite-org-input v-model="form.departmentId" readonly="readonly">
+                      </hite-org-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">

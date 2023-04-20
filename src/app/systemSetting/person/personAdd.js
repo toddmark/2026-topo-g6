@@ -53,6 +53,7 @@ export default {
       dialogAccountVisible: false,
       dialogDepartmentVisible: false,
       tempDepartmentId: null,
+
       selectedAccount: null,
       tableConfig: {
         selectMode: "single",
@@ -70,7 +71,7 @@ export default {
     }
   },
   created() {
-    // this.getAccountData()
+    this.form.departmentId = this.$route.query.departmentId !=null? parseInt(this.$route.query.departmentId): null
   },
   //路由跳转的钩子函数！！！！！！！！！
   activated(){
@@ -107,7 +108,7 @@ export default {
       })
     },
     changeStatusColor(status) {
-      if (status == "0") return "green-column";
+      if (status == "1") return "green-column";
       else return "red-column";
     },
     goback() {
