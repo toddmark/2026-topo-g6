@@ -103,8 +103,17 @@ export default {
   },
   methods: {
     changeHandle(val) {
-      this.$emit("input", val); //值回显父组件
-      this.$emit("change", val); // change事件
+      //el-options只能放string，所以往回传时做处理
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      var enumValue = val
+      if(dictionaryCache[this.enum].dataType == "number")
+        enumValue = +val
+      if(dictionaryCache[this.enum].dataType == "boolean" && val == "true")
+        enumValue = true
+      if(dictionaryCache[this.enum].dataType == "boolean" && val == "false")
+        enumValue = false
+      this.$emit("input", enumValue); //值回显父组件
+      this.$emit("change", enumValue); // change事件
     },
     listDict() {
       //读不到enum属性，暂时没加key属性
@@ -141,9 +150,16 @@ export default {
           }
         }
         if(this.first==true && this.selValue == ""){
-          this.selValue = temp[0].label
-          this.$emit("input", this.selValue); //值回显父组件
-          this.$emit("change", this.selValue); // change事件
+          this.selValue = temp[0].value
+          var enumValue = this.selValue
+          if(dictionaryCache[this.enum].dataType == "number")
+            enumValue = +temp[0].value
+          if(dictionaryCache[this.enum].dataType == "boolean" && temp[0].value == "true")
+            enumValue = true
+          if(dictionaryCache[this.enum].dataType == "boolean" && temp[0].value == "false")
+            enumValue = false
+          this.$emit("input", enumValue); //值回显父组件
+          this.$emit("change", enumValue); // change事件
         }
       } else if ((this.enum == "failed" || this.enum == "") && this.options.length == 0) {
         this.finalOptions = [];
