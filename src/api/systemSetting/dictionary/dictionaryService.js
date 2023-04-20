@@ -52,7 +52,6 @@ const cacheDictionary = async () => {
       dicObj[dic.name] = dic;
     })
     await store.dispatch('dictionary/addictionaryInfo', dicObj)
-    console.log('dicObj:', dicObj);
     //localStorage.setItem('dictionary', JSON.stringify(dicObj))
   } else {
     Message.error(res.message);

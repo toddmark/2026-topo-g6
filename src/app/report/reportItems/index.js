@@ -75,7 +75,6 @@ export default {
     init() {
       //const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
       const dictionaryCache = this.$store.getters.dictionaryInfo
-      console.log('dictionaryCache:', dictionaryCache);
       reportItemsService.queryByRuleName().then(res => {
         this.rulesData[0].children = []
         const reportCategoryOptions = {}

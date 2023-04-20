@@ -106,19 +106,19 @@ function getOtherQuery(query) {
 
 async function init() {
   await server.init(); // 系统配置，必须先执行
-  await dictionaryService.cacheDictionary()
-  Vue.nextTick(() => {
-    new Vue({
-      el: "#app",
-      router,
-      store,
-      render: (h) => h(App),
-    });
-  });
+  
   const token = getToken()
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
+      Vue.nextTick(() => {
+        new Vue({
+          el: "#app",
+          router,
+          store,
+          render: (h) => h(App),
+        });
+      });
       store.dispatch('user/resetToken').then(() => {
         router.push({
           path: '/login'
@@ -126,19 +126,35 @@ async function init() {
       })
     } else {
       const p1 = category.init()
-      // const p2 = dictionaryService.cacheDictionary()
+      const p2 = dictionaryService.cacheDictionary()
       const p3 = cmdbService.cacheResourceTree()
       const p4 = store.dispatch('user/getUserInfo')
       const p5 = accountService.cacheAccountMap()
-      await Promise.all([p1, p3, p4, p5])
+      await Promise.all([p1, p2, p3, p4, p5])
       setInterval(() => {
         userService.ping()
       }, 600000)
+      Vue.nextTick(() => {
+        new Vue({
+          el: "#app",
+          router,
+          store,
+          render: (h) => h(App),
+        });
+      });
       const queryObj= getQueryObject()
       const hash = location.hash? location.hash.substring(1): '/'
       router.push({ path: queryObj.redirect || hash || '/', query: queryObj? getOtherQuery(queryObj): {}})
     }
   } else {
+    Vue.nextTick(() => {
+      new Vue({
+        el: "#app",
+        router,
+        store,
+        render: (h) => h(App),
+      });
+    });
     store.dispatch('user/resetToken').then(() => {
       router.push({
         path: '/login'
