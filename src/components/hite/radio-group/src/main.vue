@@ -5,10 +5,14 @@
     :fill="fill"
     :textColor="textColor"
     :disabled="disabled"
-    @input="input"
     @change="changeHandle"
   >
-    <el-radio :label="item.value" v-for="item in finalOptions" :key="item.value">{{ item.label }}</el-radio>
+    <el-radio
+      :label="item.value"
+      v-for="item in finalOptions"
+      :key="item.value"
+      >{{ item.label }}</el-radio
+    >
     <!-- <el-radio
       v-for="item in finalOptions"
       :key="item.value"
@@ -23,7 +27,6 @@ export default {
   name: "HiteRadioGroup",
   componentName: "HiteRadioGroup",
   props: {
-    value: {},
     fill: String,
     textColor: String,
     first: {
@@ -59,7 +62,7 @@ export default {
   data() {
     return {
       finalOptions: [],
-      selValue: this.value+"",
+      selValue: this.value,
     };
   },
 
@@ -83,10 +86,8 @@ export default {
     this.listDict();
   },
   methods: {
-    input(val) {
-      this.$emit("input", val);
-    },
     changeHandle(val) {
+      //radio支持boolean不用处理
       this.$emit("input", val); //值回显父组件
       this.$emit("change", val); // change事件
     },
@@ -112,30 +113,29 @@ export default {
         this.enum != "" &&
         this.options.length == 0
       ) {
-        //const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
         const dictionaryCache = this.$store.getters.dictionaryInfo;
         let temp = dictionaryCache[this.enum].options;
         this.finalOptions = [];
         var map = new Map();
         for (let ign of this.ignore) {
-          map.set(ign + "", true);
+          map.set(ign , true);
         }
         for (let val of temp) {
           if (typeof val === "object") {
             if (!map.get(val.value)) {
               this.finalOptions.push({
                 label: val.label,
-                value: val.value + "",
+                value: val.value,
               });
             }
           } else {
             if (!map.get(val)) {
-              this.finalOptions.push({ label: val, value: val + "" });
+              this.finalOptions.push({ label: val, value: val});
             }
           }
         }
-        if (this.first == true) {
-          this.selValue = temp[0].label;
+        if (this.first == true && this.selValue == "") {
+          this.selValue = temp[0].value;
           this.$emit("input", this.selValue); //值回显父组件
           this.$emit("change", this.selValue); // change事件
         }

@@ -72,13 +72,13 @@ export default {
     ignore: {
       type: Array,
       default: () => [],
-    }
+    },
   },
 
   data() {
     return {
       finalOptions: [],
-      selValue: this.value+"",
+      selValue: this.value + "",
     };
   },
 
@@ -103,12 +103,23 @@ export default {
   },
   methods: {
     changeHandle(val) {
-      this.$emit("input", val); //值回显父组件
-      this.$emit("change", val); // change事件
+      //el-options只能放string，所以往回传时做处理
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      var enumValue = val;
+      if (dictionaryCache[this.enum].dataType == "number") enumValue = +val;
+      if (dictionaryCache[this.enum].dataType == "boolean" && val == "true")
+        enumValue = true;
+      if (dictionaryCache[this.enum].dataType == "boolean" && val == "false")
+        enumValue = false;
+      this.$emit("input", enumValue); //值回显父组件
+      this.$emit("change", enumValue); // change事件
     },
     listDict() {
       //读不到enum属性，暂时没加key属性
-      if ((this.enum == "failed" || this.enum == "") && this.options.length != 0) {
+      if (
+        (this.enum == "failed" || this.enum == "") &&
+        this.options.length != 0
+      ) {
         this.finalOptions = [];
         for (let val of this.options) {
           if (typeof val === "object" && "value" in val) {
@@ -120,32 +131,55 @@ export default {
           }
         }
         //读不到option属性
-      } else if (this.enum != "failed" && this.enum != "" && this.options.length == 0) {
+      } else if (
+        this.enum != "failed" &&
+        this.enum != "" &&
+        this.options.length == 0
+      ) {
         //const dictionaryCache = JSON.parse(localStorage.getItem("dictionary"));
         const dictionaryCache = this.$store.getters.dictionaryInfo;
         let temp = dictionaryCache[this.enum].options;
         this.finalOptions = [];
         var map = new Map();
-        for(let ign of this.ignore){
-          map.set(ign+"",true)
+        for (let ign of this.ignore) {
+          map.set(ign + "", true);
         }
         for (let val of temp) {
           if (typeof val === "object") {
-            if(!map.get(val.value)){
-              this.finalOptions.push({ label: val.label, value: val.value+"" });
+            if (!map.get(val.value)) {
+              this.finalOptions.push({
+                label: val.label,
+                value: val.value + "",
+              });
             }
           } else {
-            if(!map.get(val)){
-              this.finalOptions.push({ label: val, value: val+"" });
+            if (!map.get(val)) {
+              this.finalOptions.push({ label: val, value: val + "" });
             }
           }
         }
-        if(this.first==true && this.selValue == ""){
-          this.selValue = temp[0].label
-          this.$emit("input", this.selValue); //值回显父组件
-          this.$emit("change", this.selValue); // change事件
+        if (this.first == true && this.selValue == "") {
+          this.selValue = temp[0].value;
+          var enumValue = this.selValue;
+          if (dictionaryCache[this.enum].dataType == "number")
+            enumValue = +temp[0].value;
+          if (
+            dictionaryCache[this.enum].dataType == "boolean" &&
+            temp[0].value == "true"
+          )
+            enumValue = true;
+          if (
+            dictionaryCache[this.enum].dataType == "boolean" &&
+            temp[0].value == "false"
+          )
+            enumValue = false;
+          this.$emit("input", enumValue); //值回显父组件
+          this.$emit("change", enumValue); // change事件
         }
-      } else if ((this.enum == "failed" || this.enum == "") && this.options.length == 0) {
+      } else if (
+        (this.enum == "failed" || this.enum == "") &&
+        this.options.length == 0
+      ) {
         this.finalOptions = [];
         console.log("建议不要这样使用hiteselect组件:请直接自己写el-options");
       } else {
