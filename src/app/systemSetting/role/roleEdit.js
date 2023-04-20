@@ -421,7 +421,7 @@ export default {
     },
     //改变状态颜色
     changeStatusColor(status) {
-      if (status == "0") return "green-column";
+      if (status == "1") return "green-column";
       else return "red-column";
     },
 

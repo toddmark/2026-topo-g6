@@ -103,7 +103,7 @@
                         >
                           <i
                             class="dotClass"
-                            v-show="scope.row.status == '0'"
+                            v-show="scope.row.status == '1'"
                             style="
                               background-color: #59e443;
                               width: 10px;
@@ -114,7 +114,7 @@
                           ></i>
                           <i
                             class="dotClass"
-                            v-show="scope.row.status == '1'"
+                            v-show="scope.row.status == '2'"
                             style="
                               background-color: #e46043;
                               width: 10px;
@@ -224,7 +224,7 @@
           >
             <i
               class="dotClass"
-              v-show="scope.row.status == '0'"
+              v-show="scope.row.status == '1'"
               style="
                 background-color: #59e443;
                 width: 10px;
@@ -235,7 +235,7 @@
             ></i>
             <i
               class="dotClass"
-              v-show="scope.row.status == '1'"
+              v-show="scope.row.status == '2'"
               style="
                 background-color: #e46043;
                 width: 10px;
