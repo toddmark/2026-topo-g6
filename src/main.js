@@ -106,6 +106,7 @@ function getOtherQuery(query) {
 
 async function init() {
   await server.init(); // 系统配置，必须先执行
+  await dictionaryService.cacheDictionary()
   Vue.nextTick(() => {
     new Vue({
       el: "#app",
@@ -125,11 +126,11 @@ async function init() {
       })
     } else {
       const p1 = category.init()
-      const p2 = dictionaryService.cacheDictionary()
+      // const p2 = dictionaryService.cacheDictionary()
       const p3 = cmdbService.cacheResourceTree()
       const p4 = store.dispatch('user/getUserInfo')
       const p5 = accountService.cacheAccountMap()
-      await Promise.all([p1, p2, p3, p4, p5])
+      await Promise.all([p1, p3, p4, p5])
       setInterval(() => {
         userService.ping()
       }, 600000)
