@@ -51,7 +51,7 @@ const cacheDictionary = async () => {
     res.data.rows.forEach(dic => {
       dicObj[dic.name] = dic;
     })
-    store.dispatch('dictionary/addictionaryInfo', dicObj)
+    await store.dispatch('dictionary/addictionaryInfo', dicObj)
     //localStorage.setItem('dictionary', JSON.stringify(dicObj))
   } else {
     Message.error(res.message);

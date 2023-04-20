@@ -68,12 +68,12 @@ function registComponent(config, data, url) {
     init: config.init
   };
   Vue.component(viewKey, view);
-  console.log(viewKey, view);
+
   Vue.component(cellKey, cell);
   Vue.component(dragKey, drag);
-  console.log(dragKey, drag);
+
   Vue.component(settingKey, setting);
-  console.log(settingKey, setting);
+
   return material;
 }
 

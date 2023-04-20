@@ -49,7 +49,7 @@ const cacheResourceTree = async () => {
     let obj = {}
     resourceInfo(res.data.children, obj)
     obj[res.data.name] = res.data
-    store.dispatch('resourceTree/addResourceInfo', obj)
+    await store.dispatch('resourceTree/addResourceInfo', obj)
     //store.dispatch('resourceTree/addResourceInfo', JSON.stringify(obj))
     //this.$store.commit( "resourceTree/SET_RESOURCEINFO",JSON.stringify(obj))
     //localStorage.setItem('ResourceInfo', JSON.stringify(obj))

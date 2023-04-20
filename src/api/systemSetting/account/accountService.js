@@ -70,7 +70,7 @@ const queryMap = () => {
 const cacheAccountMap = async () => {
   let res = await queryMap()
   if (res.status == 200) {
-    store.dispatch('user/setAccountMap', res.data)
+    await store.dispatch('user/setAccountMap', res.data)
   } else {
     Message.error(res.message);
   }
