@@ -12,7 +12,10 @@ export default {
   },
   activated() {
     this.$refs.table.reloadData();
-    this.$refs.resourceTree.reload()
+    // this.$refs.resourceTree.reload()
+    this.$nextTick(() => {
+      this.rightId != null && this.$refs.resourceTree.setCurrentKey(this.rightId)
+    })
   },
   created() {
     this.resourceList = this.$store.getters.resourceInfo
@@ -52,15 +55,21 @@ export default {
 
   },
   methods: {
-
     getFirstLeaf(data) {
       this.config.selectClass = data.name
+      this.rightId = data.id
+      console.log('getFirstLeaf this.rightId:', this.rightId);
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
       })
     },
     getResourceMetrics(data) {
       this.config.selectClass = data.name
+      this.rightId = data.id
+      console.log('getResourceMetrics this.rightId:', this.rightId);
+      this.$nextTick(() => {
+        this.$refs.resourceTree.setCurrentKey(data.id)
+      })
       this.$refs.table.reloadData();
     },
     getMetricsList(config) {
