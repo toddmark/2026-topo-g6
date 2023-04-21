@@ -211,7 +211,7 @@ export default {
       deep: true,
       immediate: true,
       handler(val) {
-        if(this.element.parameters.dataType == "enum"){
+        if(this.element.parameters.dataType == "enum"  && val !=undefined && val !=""){
           this.dictionaryCache = this.$store.getters.dictionaryInfo
           this.enumOptions = []
           for(let k of this.dictionaryCache[val].options){
