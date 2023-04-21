@@ -20,10 +20,13 @@
     </template>
     <template v-for="(column, index) in config.columns">
       <el-table-column show-overflow-tooltip v-if="column.hidden != true" :key="index" 
-        :sortable="column.sortable != false" :prop="column.name" :fixed="column.fixed" :label="column.label"
+        :sortable="column.sortable != false" :prop="column.name" :fixed="column.fixed"
         :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
         :type="column.type=='expand'? 'expand': null "
         >
+        <template slot="header">
+          {{ column.label }}<i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
+        </template>
         <template slot-scope="scope">
           <span v-if="column.type === 'expand'">
             <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
@@ -61,7 +64,7 @@
       </el-table-column>
     </template>
 
-    <el-table-column fixed="right" v-if="config.operation.actions && config.operation.actions && config.operation.actions.length > 0" 
+    <el-table-column fixed="right" v-if="config.operation && config.operation.actions && config.operation.actions.length > 0" 
       :label="config.operation.label || '操作'" :width="config.operation.width || 80">
       <template slot-scope="scope">
         <el-tooltip effect="dark" :hide-after="2000" placement="top"

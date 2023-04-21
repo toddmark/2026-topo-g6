@@ -259,10 +259,6 @@
     display: flex;
     flex-direction: column;
   }
-  .account-table {
-      flex: 1;
-      overflow: auto;
-  }
   
   .table_first {
       color: #1890FF;

@@ -7,7 +7,9 @@
       </el-radio-group>
       <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
         <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch">
-            <svg-icon icon-class="search" slot="suffix" class-name="icon-search"/>
+            <div class="search-wrapper" slot="suffix" @click="onKeywordSearch">
+              <svg-icon icon-class="search" class-name="icon-search"/>
+            </div>
         </el-input>
       </div>
       <div class="split-line"></div>
@@ -35,7 +37,7 @@
       </el-row>
     </div>
     <div class="search-group" v-if="search.mode == 'advanced'">
-      <el-button type="primary" @click="onFilterSearch">确认搜索</el-button>
+      <hite-button type="primary" @click="onFilterSearch">确认搜索</hite-button>
     </div>
     <div class="table-content">
       <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange"
@@ -72,6 +74,11 @@
     }
     .input-with-select {
       width: 400px;
+    }
+    .search-wrapper {
+      cursor: pointer;
+      padding: 0 8px;
+      margin-right: -8px;
     }
     .el-radio-group {
       border-radius: 4px;

@@ -35,87 +35,31 @@ export default {
       tableConfig: {
         selectMode: false,
         columns: [
-          { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
+          { name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false },
           { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
-          { name: "isCounter", label: "计算类型", width: 100, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
           { name: "unit", label: "单位", width: 100, type: 'input', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, type: 'template', sortable: false },
           { name: "description", label: "描述", width: 100, type: 'input', sortable: false }
         ],
-        operation: {
-          width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
-          {
-            name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", isPermission: 'false', act: this.toTop, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", isPermission: 'false', act: this.moveDown, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          },
-          {
-            name: "toBottom", label: "置底", icon: "dictionary-download", isPermission: 'false', act: this.toBottom, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          }]
-        },
         sort: {},
         stripe: false
       },
       tableConfigCollection: {
         selectMode: false,
         columns: [
-          { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
+          { name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false },
           { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
           { name: "isKey", label: "唯一", width: 70, type: 'template', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
-          { name: "isCounter", label: "计算类型", width: 100, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
           { name: "unit", label: "单位", width: 100, type: 'input', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, type: 'template', sortable: false },
           { name: "description", label: "描述", width: 100, type: 'input', sortable: false }
         ],
-        operation: {
-          width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
-          {
-            name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", isPermission: 'false', act: this.toTop, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", isPermission: 'false', act: this.moveDown, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          },
-          {
-            name: "toBottom", label: "置底", icon: "dictionary-download", isPermission: 'false', act: this.toBottom, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          }]
-        },
         sort: {},
         stripe: false
       },

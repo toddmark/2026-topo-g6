@@ -34,10 +34,10 @@ export default {
       tableConfig: {
         selectMode: false,
         columns: [
-          { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
+          { name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false },
           { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
-          { name: "isCounter", label: "计算类型", width: 100, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
           { name: "unit", label: "单位", width: 100, type: 'input', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, type: 'template', sortable: false },
@@ -77,11 +77,11 @@ export default {
       tableConfigCollection: {
         selectMode: false,
         columns: [
-          { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
+          { name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false },
           { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
           { name: "isKey", label: "唯一", width: 70, type: 'template', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
-          { name: "isCounter", label: "计算类型", width: 100, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
           { name: "unit", label: "单位", width: 100, type: 'input', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, type: 'template', sortable: false },
@@ -186,26 +186,48 @@ export default {
             return false;
           }
           let optionName = []
-          let optionLabel = []
+          // let optionLabel = []
           for (let val of this.form.items.values()) {
             optionName.push(val.name)
-            optionLabel.push(val.label)
-            if (val.label == null || val.name == null || val.label == '' || val.value == '') {
+            // optionLabel.push(val.label)
+            if (val.name == null || val.name == '') {
               this.$message({
-                message: '有指标项标识或指标项名称漏填',
+                message: '有指标项标识漏填',
                 type: 'warning',
               })
               return false
             }
-
+            if(val.dataType == null || val.dataType == '') {
+              this.$message({
+                message: '有数据类型漏选',
+                type: 'warning',
+              })
+              return false
+            }
+            if(val.isCounter == null) {
+              this.$message({
+                message: '有计算类型漏选',
+                type: 'warning',
+              })
+              return false
+            }
+            if(val.isConfig == null && val.isPerformance == null) {
+              this.$message({
+                message: '配置项和性能项至少要配置一项',
+                type: 'warning',
+              })
+              return false
+            }
+            if(val.label == null || val.label == '') {
+              val.label = val.name
+            }
           }
 
           let new_optionName = Array.from(new Set(optionName))
-          let new_optionLabel = Array.from(new Set(optionLabel))
-          if (new_optionName.length != this.form.items.length
-            || new_optionLabel.length != this.form.items.length) {
+          // let new_optionLabel = Array.from(new Set(optionLabel))
+          if (new_optionName.length != this.form.items.length) {
             this.$message({
-              message: '有指标项标识或指标项名称重复',
+              message: '有指标项标识重复',
               type: 'warning',
             });
             return false;
@@ -232,7 +254,17 @@ export default {
       });
     },
     createItems() {
-      this.form.items.push({})
+      this.form.items.push({
+        name: '',
+        label: '',
+        isKey: this.form.type == 'struct'? false: undefined,
+        dataType: 'string',
+        isCounter: false,
+        unit: '',
+        isConfig: null,
+        isPerformance: null,
+        description: ''
+      })
     },
     delOption(row, index) {
       // if (row.optionType == '1') {

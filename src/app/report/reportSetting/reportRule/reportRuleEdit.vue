@@ -239,9 +239,5 @@
       }
     }
   }
-  .account-table {
-      flex: 1;
-      overflow: auto;
-  }
   
 </style>

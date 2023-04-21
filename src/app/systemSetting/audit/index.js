@@ -9,7 +9,7 @@ export default {
         selectMode: "null",
         columns: [{ name: "bizType", label: "业务", width: 10, sortable: false },
         { name: "module", label: "模块", width: 10 },
-        { name: "createdBy", label: "用户", width: 10 },
+        { name: "createdBy", label: "账户", width: 10 },
         { name: "updatedTime", label: "时间",type: Date, width: 20 },
         { name: "action", label: "动作", width: 5 },
         { name: "content", label: "内容", width: 25 }],
