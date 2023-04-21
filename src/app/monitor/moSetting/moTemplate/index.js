@@ -81,9 +81,9 @@ export default {
         label: [
           { required: true, message: '请输入监控模板', trigger: 'blur' }
         ],
-        indicators: [
-          { required: true, validator: validateIndicators, trigger: 'none' }
-        ],
+        // indicators: [
+        //   { required: true, validator: validateIndicators, trigger: 'none' }
+        // ],
       },
       indicatorRules: {
         interval: [

@@ -43,6 +43,9 @@
       nodeClick: {
         type: Function
       },
+      nodeId: {
+        default: null
+      }
     },
     watch: {
       filterText(val) {
@@ -50,14 +53,20 @@
       },
     },
     created() {
-      this.getData();
+      this.getData().then(res => {
+        this.$nextTick(() => {
+          if(this.nodeId != null && this.nodeId != '') {
+            this.$refs.tree.setCurrentKey(this.nodeId)
+          }
+        })
+      });
     },
     methods: {
       reload() {
         this.getData()
       },
       getData() {
-        orgService.queryOrgTree().then(res => {
+        return orgService.queryOrgTree().then(res => {
           this.treeData = []
           res.data && res.data.length > 0 && this.initLabel(res.data)
           this.treeData = res.data
@@ -65,7 +74,7 @@
           if (this.treeData && this.treeData.length > 0) {
             const firstLeafId = this.getFirstLeafId(this.treeData[0])
             this.$emit('getFirstLeafId', firstLeafId)
-          } 
+          }
         })
       },
       initLabel(datas) {
