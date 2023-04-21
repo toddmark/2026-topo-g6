@@ -19,6 +19,7 @@
 </template>
 
 <script>
+
   export default {
     name: 'HiteButton',
     props: {
@@ -45,10 +46,27 @@
         type: String,
         default: ''
       },
+      timeout: {
+        type: Number,
+        default: 1000
+      },
+    },
+    data() {
+      return {
+        timer: null,
+      }
     },
     methods: {
       handleClick(evt) {
-        this.$emit('click', evt);
+        if (this.timer) clearTimeout(this.timer);
+        // 如果已经执行过，不再执行
+        const callNow = !this.timer;
+        this.timer = setTimeout(() => {
+          this.timer = null;
+        }, this.timeout)
+        if (callNow) {
+          this.$emit('click', evt)
+        }
       }
     }
   };
