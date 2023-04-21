@@ -145,8 +145,8 @@ export default {
           }
         }
         if (this.first == true && this.selValue == "") {
-          this.selValue = temp[0].value;
-          let enumValue = this.changeType(dictionaryCache[this.enum],this.selValue)
+          let enumValue = this.changeType(dictionaryCache[this.enum],temp[0].value)
+          this.selValue = enumValue;
           this.$emit("input", enumValue); //值回显父组件
           this.$emit("change", enumValue); // change事件
         }
