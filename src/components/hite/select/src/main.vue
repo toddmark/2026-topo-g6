@@ -106,11 +106,17 @@ export default {
       //el-options只能放string，所以往回传时做处理
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       var enumValue = val;
-      if (dictionaryCache[this.enum].dataType == "number") enumValue = +val;
-      if (dictionaryCache[this.enum].dataType == "boolean" && val == "true")
-        enumValue = true;
-      if (dictionaryCache[this.enum].dataType == "boolean" && val == "false")
-        enumValue = false;
+      if (
+        this.enum != "failed" &&
+        this.enum != "" &&
+        this.options.length == 0
+      ) {
+        if (dictionaryCache[this.enum].dataType == "number") enumValue = +val;
+        if (dictionaryCache[this.enum].dataType == "boolean" && val == "true")
+          enumValue = true;
+        if (dictionaryCache[this.enum].dataType == "boolean" && val == "false")
+          enumValue = false;
+      }
       this.$emit("input", enumValue); //值回显父组件
       this.$emit("change", enumValue); // change事件
     },
