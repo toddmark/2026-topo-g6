@@ -87,7 +87,6 @@ export default {
   },
   methods: {
     changeHandle(val) {
-      //radio支持boolean不用处理
       this.$emit("input", val); //值回显父组件
       this.$emit("change", val); // change事件
     },
@@ -118,26 +117,22 @@ export default {
         this.finalOptions = [];
         var map = new Map();
         for (let ign of this.ignore) {
-          map.set(ign , true);
+          map.set(ign, true);
         }
         for (let val of temp) {
-          if (typeof val === "object") {
-            if (!map.get(val.value)) {
-              this.finalOptions.push({
-                label: val.label,
-                value: val.value,
-              });
-            }
-          } else {
-            if (!map.get(val)) {
-              this.finalOptions.push({ label: val, value: val});
-            }
+          let enumValue = this.changeType(dictionaryCache[this.enum],val.value)
+          if (!map.get(enumValue)) {
+            this.finalOptions.push({
+              label: val.label,
+              value: enumValue,
+            });
           }
         }
         if (this.first == true && this.selValue == "") {
-          this.selValue = temp[0].value;
-          this.$emit("input", this.selValue); //值回显父组件
-          this.$emit("change", this.selValue); // change事件
+          let enumValue = this.changeType(dictionaryCache[this.enum],temp[0].value)
+          this.selValue = enumValue;
+          this.$emit("input", enumValue); //值回显父组件
+          this.$emit("change", enumValue); // change事件
         }
       } else if (
         (this.enum == "failed" || this.enum == "") &&
@@ -151,6 +146,19 @@ export default {
           type: "error",
         });
       }
+    },
+
+    changeType(val,enumValue) {
+      if (val.dataType === "number"){
+        enumValue = +enumValue;
+      } 
+      if (val.dataType === "boolean" && enumValue === "true"){
+        enumValue = true;
+      }
+      if (val.dataType === "boolean" && enumValue === "false"){
+        enumValue = false;
+      }
+      return enumValue
     },
   },
 };
