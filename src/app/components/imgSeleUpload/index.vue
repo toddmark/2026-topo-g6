@@ -62,9 +62,11 @@
     if(this.insetType != null && this.insetType != '') {
       const categoryParam = this.insetType === 'avatar'? 'avatar.default': this.insetType === 'menu'? 'menu.system': ''
       const config = {filters: []}
-      config.filters = [{ column: 'category', comparison: "EQ", params: categoryParam, condition: "AND" }]
+      config.category = categoryParam
+      config.pageNum = 1,
+      config.pageSize = 10000,
       iconService.queryIconList(config).then(res => {
-        this.codeList = res.data.rows
+        this.codeList = res.data.rows.map(row => row.code)
       })
     }
    },
