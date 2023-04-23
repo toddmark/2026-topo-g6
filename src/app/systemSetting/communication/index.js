@@ -163,11 +163,9 @@ export default {
           if(res.status === 200) {
             this.$message({
               message: this.form.status=='1'?'停用成功':'启用成功',
-              type: 'success',
-              onClose: () => {
-                this.getData(this.form.id)
-              }
+              type: 'success'
             });
+            this.getData(this.form.id)
           } else {
             this.$message({
               message: this.form.status=='1'?'停用失败：':'启用失败：'+res.message,

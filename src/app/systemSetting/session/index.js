@@ -221,11 +221,9 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: '退出成功',
-              type: 'success',
-              onClose: () => {
-                location.reload()
-              }
+              type: 'success'
             });
+            location.reload()
           } else {
             this.$message({
               message: '退出失败:' + res.message,
@@ -261,11 +259,9 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: '删除成功',
-              type: 'success',
-              onClose: () => {
-                location.reload()
-              }
+              type: 'success'
             });
+            location.reload()
           } else {
             this.$message({
               message: '删除失败:' + res.message,

@@ -239,12 +239,10 @@ export default {
           if(res.status === 200) {
             this.$message({
               message: '保存成功',
-              type: 'success',
-              onClose: () => {
-                this.edite = false
-                this.refreshOrgTree()
-              }
+              type: 'success'
             });
+            this.edite = false
+            this.refreshOrgTree()
           } else {
             this.$message.error(res.message);
           } 

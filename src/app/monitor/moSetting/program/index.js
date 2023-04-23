@@ -87,11 +87,9 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: '删除成功',
-              type: 'success',
-              onClose: () => {
-                this.$refs.table.reloadData();
-              }
+              type: 'success'
             });
+            this.$refs.table.reloadData();
           } else {
             this.$message({
               message: '删除失败:',
@@ -131,11 +129,9 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: '删除成功',
-              type: 'success',
-              onClose: () => {
-                this.$refs.table.reloadData();
-              }
+              type: 'success'
             });
+            this.$refs.table.reloadData();
           } else {
             this.$message({
               message: '删除失败:',

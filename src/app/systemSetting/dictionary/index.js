@@ -84,11 +84,9 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: res.message,
-              type: 'success',
-              onClose: () => {
-                this.$refs.table.reloadData();
-              }
+              type: 'success'
             });
+            this.$refs.table.reloadData();
           } else {
             this.$message({
               message: res.message,
@@ -129,11 +127,9 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: res.message,
-              type: 'success',
-              onClose: () => {
-                this.$refs.table.reloadData();
-              }
+              type: 'success'
             });
+            this.$refs.table.reloadData();
           } else {
             this.$message({
               message: res.message,
