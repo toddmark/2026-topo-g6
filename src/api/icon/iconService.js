@@ -28,8 +28,17 @@ const batchConfirmUpload = (codeList) => {
   })
 }
 
+const queryIconList = (params) => {
+  return opsRequest({
+    url: '/api/v1/icon/list',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   upload,
   confirmUpload,
   batchConfirmUpload,
+  queryIconList,
 }

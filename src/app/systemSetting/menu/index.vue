@@ -60,7 +60,7 @@
                         <hite-form-item label="菜单图标">
                           <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
                           <div class="avater">
-                            <img-sele-upload @finish="upfinish" category="menu.icon" :imgSize="24" :disabled="isReadonly">
+                            <img-sele-upload @finish="upfinish" category="menu.icon" :imgSize="24" :disabled="isReadonly" insetType="menu">
                               <div class="avater-img" v-if="form.icon != ''">
                                 <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
                               </div>

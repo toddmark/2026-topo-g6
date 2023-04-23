@@ -275,7 +275,7 @@
                   <hite-collapse-item title="告警信息" name="2">
                     <main class="content">
                       <hite-form-item label="属性条件" prop="expressions" v-if="newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
-                        <hite-filter-panel v-model="newAlarmRuleForm.expressions" :columns="newAlarmRuleColumns"></hite-filter-panel>
+                        <hite-filter-panel v-model="newAlarmRuleForm.expressions" :columns="newAlarmRuleColumns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                       </hite-form-item>
                     </main>
                   </hite-collapse-item>
@@ -288,7 +288,7 @@
                         </hite-radio-group>
                       </hite-form-item>
                       <hite-form-item label="属性条件" prop="recoverExpressions" v-if="newAlarmRuleForm.customRecover && newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
-                        <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns"></hite-filter-panel>
+                        <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                       </hite-form-item>
                     </main>
                   </hite-collapse-item>

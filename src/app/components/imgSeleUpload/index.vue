@@ -31,7 +31,7 @@
  export default {
    data() {
      return {
-       codeList: ['e02f8e5588714085980ba2db50625bd4', '9248719ea6a8421da1089f338b8b3fb6', '5d8a56547a854e8088c8252da9f0b5c6', '6a29bf69a1674c71a232ed0652a8c4ba','819fac7d20f648c5946599d394b3872a', 'bd672f70f69d40c799017aee6bc9c148', '246630fdd9ba4c688b1f4e2db1f4a560', '870d1a10cba64fa1b46deaeb354477d2'],
+       codeList: [],
        cusCode: '',
        sysCode: '',
        show: false
@@ -49,10 +49,24 @@
     disabled: {
       type: Boolean,
       default: false
+    },
+    insetType: {
+      type: String,
+      default: ''
     }
    },
    watch: {
 
+   },
+   created() {
+    if(this.insetType != null && this.insetType != '') {
+      const categoryParam = this.insetType === 'avatar'? 'avatar.default': this.insetType === 'menu'? 'menu.system': ''
+      const config = {filters: []}
+      config.filters = [{ column: 'category', comparison: "EQ", params: categoryParam, condition: "AND" }]
+      iconService.queryIconList(config).then(res => {
+        this.codeList = res.data.rows
+      })
+    }
    },
    mounted() {
    },
