@@ -85,6 +85,13 @@ export default {
         return this.$store.getters.accountMap[id]
       }
     },
+    getResourceClass(name) {
+      if(name == null || name == '') {
+        return ''
+      } else {
+        return this.$store.getters.resourceInfo[name].label
+      }
+    },
     sortChange(params) {
       let sort = null;
       if (params.order != null) {
