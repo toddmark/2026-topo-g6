@@ -65,6 +65,7 @@ export default {
       activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       dialogIndicatorVisible: false,
+      showfilterPanel: true,
       indicatorTableConfig: {
         selectMode: "single",
         columns: [
@@ -155,10 +156,12 @@ export default {
         });
         return
       }
+      this.showfilterPanel = false
       this.form.indicator = selectedIndicator
       metricsService.getMetrics(selectedIndicator.id).then(res => {
         if(res.status == 200) {
           this.columns = res.data.items
+          this.showfilterPanel = true
         } else {
           this.$message.error(res.message);
         }
