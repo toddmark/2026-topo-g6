@@ -9,7 +9,7 @@
     </div>
     <div class="login-block">
       <p class="login-title">
-        HMS工业网管软件
+        iWorx-NMS工业网管软件
       </p>
       <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
         <hite-form-item prop="name">
@@ -61,7 +61,7 @@
   
         <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登 录</hite-button>
       </hite-form>
-      <p class="version">版本号：2.0.0</p>
+      <p class="version">版本号：0.1.0</p>
     </div>
     <div class="copy-right">
       <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
@@ -168,6 +168,7 @@ export default {
               setInterval(() => {
                 userService.ping()
               }, 600000)
+              this.$store.dispatch('tagsView/delAllViews', null, { root: true })
               this.$router.push({ path: this.redirect || '/', query: this.otherQuery })
               this.loading = false
               Cookies.set('remember', this.remember)
@@ -243,7 +244,7 @@ export default {
     border-radius: 8px 8px 8px 8px;
     padding: 140px 50px 16px 50px;
     .login-title {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 600;
       color: #211F1F;
       height: 44px;
