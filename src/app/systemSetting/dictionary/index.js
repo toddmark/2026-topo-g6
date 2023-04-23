@@ -73,7 +73,11 @@ export default {
           }
         }
       } else {
-        this.$message.error("请至少选择一条记录");
+        this.$message({
+          message: '请选择至少一条记录删除',
+          type: 'warning'
+        });
+        return
       }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
@@ -86,7 +90,8 @@ export default {
               message: res.message,
               type: 'success'
             });
-            this.$refs.table.reloadData();
+            //this.$refs.table.reloadData();
+            this.$refreshPage()
           } else {
             this.$message({
               message: res.message,
@@ -100,7 +105,6 @@ export default {
           message: '已取消操作'
         })
       })
-      this.$refreshPage()
     },
     goEdit(row, rowIndex) {
       this.$toPage({
@@ -129,7 +133,8 @@ export default {
               message: res.message,
               type: 'success'
             });
-            this.$refs.table.reloadData();
+            //this.$refs.table.reloadData();
+            this.$refreshPage()
           } else {
             this.$message({
               message: res.message,
@@ -143,7 +148,6 @@ export default {
           message: '已取消操作'
         })
       })
-      this.$refreshPage()
     },
   },
 };

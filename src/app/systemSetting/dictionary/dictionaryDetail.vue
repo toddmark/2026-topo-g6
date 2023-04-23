@@ -89,7 +89,7 @@
                           v-model="scope.row.value"
                           :options="boolean_options"
                           placeholder="false"
-                          :readonly="true"
+                          disabled
                         ></hite-select>
                         <hite-input
                           v-else

@@ -59,6 +59,7 @@
             <!-- <span v-else>{{ getCellValue(scope.row, column.name) }}</span> -->
           </span>
           <span v-else-if="column.type === 'person'">{{ getPersonName(scope.row[column.name]) }}</span>
+          <span v-else-if="column.type === 'resourceClass'">{{ getResourceClass(scope.row[column.name]) }}</span>
           <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
         </template>
       </el-table-column>
