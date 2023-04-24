@@ -75,6 +75,7 @@
               :icon="action.icon" :disabled="action.disabled"
               :label="action.label"
               v-if="action.isPermission=='false' || action.isPermission == false"
+              :timeout="action.immediate? 0: 1000"
               @click="onRowAction(scope.row, scope.$index, action.act)">
             </hite-button>
             <hite-permission-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
@@ -82,6 +83,7 @@
               :label="action.label"
               :permission="action.permission"
               v-else
+              :timeout="action.immediate? 0: 1000"
               @click="onRowAction(scope.row, scope.$index, action.act)">
             </hite-permission-button>
         </el-tooltip>
