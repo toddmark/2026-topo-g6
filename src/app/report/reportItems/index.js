@@ -36,7 +36,7 @@ export default {
           { name: "duration", label: "总耗时(秒)", width:100}, 
           { name: "status", label: "执行状态", type:"template", width:100}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
-          { name: "updatedBy", label: "执行人", type:"person", width:100}],
+          { name: "updatedBy", label: "执行人", width:100}],
         operation:{
           actions: [{name: "del", label: "删除", icon: "account-del", permission: "report:record:del", act: this.delReportItems}]
         },

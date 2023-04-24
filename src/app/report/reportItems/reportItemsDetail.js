@@ -317,7 +317,7 @@ export default {
         return
       }
       if(this.type == 'HTML') {
-        domtoimage.toPng(document.getElementById('echarts-container')).then(dataUrl => {
+        domtoimage.toPng(document.getElementById('echarts-container'), {bgcolor: '#fff'}).then(dataUrl => {
           this.dataUrl = dataUrl
           this.downloadFile('报表记录.png')
         }).catch(error => {
