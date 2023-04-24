@@ -5,7 +5,7 @@
   "license": "nolicense",
   "author": "echo@hite",
   "scripts": {
-    "dev": "cross-env PORT=18060 server=dev config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
+    "dev": "cross-env PORT=18061 server=dev config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
     "echo": "cross-env PORT=18060 server=echo config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js",
     "emma": "cross-env PORT=18060 server=emma config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js",
     "cwt": "cross-env PORT=8081 server=cwt config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
@@ -21,6 +21,7 @@
     "clipboard": "2.0.4",
     "codemirror": "5.45.0",
     "core-js": "3.6.5",
+    "css-unicode-loader": "^1.0.3",
     "dom-to-image": "^2.6.0",
     "driver.js": "0.9.5",
     "dropzone": "5.5.1",
