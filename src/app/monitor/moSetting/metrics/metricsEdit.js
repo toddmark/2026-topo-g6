@@ -46,31 +46,7 @@ export default {
         ],
         operation: {
           width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
-          {
-            name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", isPermission: 'false', act: this.toTop, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", isPermission: 'false', act: this.moveDown, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          },
-          {
-            name: "toBottom", label: "置底", icon: "dictionary-download", isPermission: 'false', act: this.toBottom, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          }]
+          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption }]
         },
         sort: {},
         stripe: false
@@ -90,31 +66,7 @@ export default {
         ],
         operation: {
           width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
-          {
-            name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", isPermission: 'false', act: this.toTop, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", isPermission: 'false', act: this.moveDown, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          },
-          {
-            name: "toBottom", label: "置底", icon: "dictionary-download", isPermission: 'false', act: this.toBottom, validate: (row, index) => {
-              if (index == this.form.items.length - 1) return false
-              else return true
-            }
-          }]
+          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption }]
         },
         sort: {},
         stripe: false
