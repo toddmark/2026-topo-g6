@@ -385,6 +385,9 @@ export default {
     dialogPropertiesAdd() {
       this.$refs.form2.validate(async (valid) => {
         if (valid) {
+          if(this.propForm.label === '') {
+            this.propForm.label = this.propForm.name
+          }
           if(!this.isPropEdit) { // 新增属性
             if(Object.keys(this.form.properties).includes(this.propForm.name)) {
               this.$message({
@@ -423,6 +426,9 @@ export default {
             await iconService.confirmUpload(this.code)
             this.form.icon = this.code
           }
+          if (this.form.label == '')
+            this.form.label = this.form.name
+          
           if(this.toAdd) {
             cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
               if (res.status === 200) {
