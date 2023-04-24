@@ -56,7 +56,7 @@ export default {
         { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "mobile", label: "手机号", width: 20 },
         { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.accountDel }],
@@ -73,7 +73,7 @@ export default {
         { name: "status", label: "状态", width: 10, type: 'template' },
         { name: "mobile", label: "手机号", width: 20 },
         { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false

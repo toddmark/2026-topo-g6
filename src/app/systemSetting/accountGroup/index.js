@@ -9,7 +9,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "name", label: "账户组", width: 20, type: "router", router: { name: "accountGroupInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", width: 5, type: "enum", options: [{ value: 0, label: "系统" }, { value: 1, label: "自定义" }] },
+        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:group:edit",  act: this.accountGroupEdit }
