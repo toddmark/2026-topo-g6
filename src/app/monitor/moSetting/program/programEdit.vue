@@ -4,7 +4,12 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button type="primary" permission="monitor:program:add" @click="goAdd">新增</hite-permission-button>
+        <hite-permission-button
+          type="primary"
+          permission="monitor:program:add"
+          @click="goAdd"
+          >新增</hite-permission-button
+        >
       </div>
       <section class="main-content">
         <hite-form
@@ -24,6 +29,7 @@
                       <hite-input
                         v-model="form.name"
                         placeholder="请输入"
+                        maxlength="20"
                         :disabled="true"
                       ></hite-input>
                     </hite-form-item>
@@ -45,6 +51,7 @@
                       <hite-input
                         v-model="form.label"
                         placeholder="请选择"
+                        maxlength="50"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -65,6 +72,7 @@
                       :rows="3"
                       placeholder="请输入
                         "
+                      maxlength="255"
                     ></hite-input>
                   </hite-form-item>
                 </hite-row>

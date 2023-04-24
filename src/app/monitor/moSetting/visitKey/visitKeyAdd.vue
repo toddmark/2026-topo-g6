@@ -24,6 +24,7 @@
                       <hite-input
                         v-model="form.name"
                         placeholder="请输入"
+                        maxlength="20"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -63,7 +64,8 @@
                     <hite-form-item label="用户名" prop="parameters.username">
                       <hite-input
                         v-model="form.parameters.username"
-                        placeholder="请选择"
+                        placeholder="请输入"
+                        maxlength="50"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -71,7 +73,8 @@
                     <hite-form-item label="密码" prop="parameters.password">
                       <hite-input
                         v-model="form.parameters.password"
-                        placeholder="请选择"
+                        placeholder="请输入"
+                        maxlength="255"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -84,6 +87,7 @@
                       :rows="3"
                       placeholder="请输入
                         "
+                      maxlength="255"
                     ></hite-input>
                   </hite-form-item>
                 </hite-row>

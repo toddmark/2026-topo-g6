@@ -23,6 +23,7 @@
                       <hite-input
                         v-model="form.name"
                         placeholder="请输入"
+                        maxlength="20"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -43,6 +44,7 @@
                       <hite-input
                         v-model="form.label"
                         placeholder="请选择"
+                        maxlength="50"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -63,6 +65,7 @@
                       :rows="3"
                       placeholder="请输入
                         "
+                      maxlength="255"
                     ></hite-input>
                   </hite-form-item>
                 </hite-row>
@@ -71,12 +74,26 @@
 
             <hite-collapse-item title="程序信息" name="2">
               <main class="content">
-                <snmp v-if="form.type=='oid'" :params = form.parameters.params :script = form.script @childFn="receive"></snmp>
-                <shell v-if="form.type=='shell'" :params = form.parameters.params :script = form.script @childFn="receive"></shell>
-                <sql v-if="form.type=='sql'" :params = form.parameters.params :script = form.script @childFn="receive"></sql>
+                <snmp
+                  v-if="form.type == 'oid'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  @childFn="receive"
+                ></snmp>
+                <shell
+                  v-if="form.type == 'shell'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  @childFn="receive"
+                ></shell>
+                <sql
+                  v-if="form.type == 'sql'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  @childFn="receive"
+                ></sql>
               </main>
             </hite-collapse-item>
-
           </hite-collapse>
         </hite-form>
       </section>

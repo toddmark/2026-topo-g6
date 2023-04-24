@@ -19,7 +19,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="账户组" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入" />
+                      <hite-input
+                        v-model="form.name"
+                        maxlength="20"
+                        placeholder="请输入"
+                      />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

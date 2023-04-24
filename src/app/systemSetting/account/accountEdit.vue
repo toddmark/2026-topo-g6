@@ -4,7 +4,12 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
         <hite-button type="primary" @click="saveAccount">保存</hite-button>
-        <hite-permission-button type="primary" permission="sso:account:add" @click="accountAdd">新增</hite-permission-button>
+        <hite-permission-button
+          type="primary"
+          permission="sso:account:add"
+          @click="accountAdd"
+          >新增</hite-permission-button
+        >
       </div>
       <div class="main-content">
         <hite-collapse v-model="activeName1">
@@ -20,7 +25,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="账户" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入" :disabled="true"/>
+                      <hite-input
+                        v-model="form.name"
+                        maxlength="20"
+                        placeholder="请输入"
+                        :disabled="true"
+                      />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -96,7 +106,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
-                      <hite-input v-model="form.email" placeholder="请输入" />
+                      <hite-input
+                        v-model="form.email"
+                        maxlength="100"
+                        placeholder="请输入"
+                      />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

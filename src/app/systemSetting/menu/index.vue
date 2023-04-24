@@ -46,12 +46,12 @@
                     <hite-col :span="12">
                       <hite-row>
                         <hite-form-item label="菜单标识" prop="name">
-                          <hite-input v-model="form.name" ref="form1" :disabled="true" placeholder="请输入"></hite-input>
+                          <hite-input v-model="form.name" maxlength="50" ref="form1" :disabled="true" placeholder="请输入"></hite-input>
                         </hite-form-item>
                       </hite-row>
                       <hite-row>
                         <hite-form-item label="菜单名称" prop="title">
-                          <hite-input v-model="form.title" :readonly="isReadonly" placeholder="请输入"></hite-input>
+                          <hite-input v-model="form.title" maxlength="20" :readonly="isReadonly" placeholder="请输入"></hite-input>
                         </hite-form-item>
                       </hite-row>
                     </hite-col>
@@ -365,10 +365,10 @@
       @close="dialogAddVisible = false" :close-on-press-escape="false" destroy-on-close>
       <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form1" class="content-form">
         <hite-form-item label="菜单标识" prop="name">
-          <hite-input v-model="form.name" placeholder="请输入"></hite-input>
+          <hite-input v-model="form.name" maxlength="50" placeholder="请输入"></hite-input>
         </hite-form-item>
         <hite-form-item label="菜单名称" prop="title">
-          <hite-input v-model="form.title" placeholder="请输入"></hite-input>
+          <hite-input v-model="form.title" maxlength="20" placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">

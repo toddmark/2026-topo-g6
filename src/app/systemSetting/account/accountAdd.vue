@@ -19,7 +19,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="账户" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入" />
+                      <hite-input
+                        v-model="form.name"
+                        maxlength="20"
+                        placeholder="请输入"
+                      />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -95,7 +99,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
-                      <hite-input v-model="form.email" placeholder="请输入" />
+                      <hite-input
+                        v-model="form.email"
+                        maxlength="100"
+                        placeholder="请输入"
+                      />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -129,7 +137,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-<!-- cas-cader使用案例
+                <!-- cas-cader使用案例
                 <hite-row>
                   <hite-col :span="24">
                     <cas-cader

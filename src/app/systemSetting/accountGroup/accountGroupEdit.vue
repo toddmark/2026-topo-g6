@@ -4,7 +4,12 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
         <hite-button type="primary" @click="saveAccountGroup">保存</hite-button>
-        <hite-permission-button type="primary" permission="sso:group:add" @click="accountGroupAdd">新增</hite-permission-button>
+        <hite-permission-button
+          type="primary"
+          permission="sso:group:add"
+          @click="accountGroupAdd"
+          >新增</hite-permission-button
+        >
       </div>
       <div class="main-content">
         <!-- 这里是账户组的新增的表单 -->
@@ -20,7 +25,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="账户组" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入" />
+                      <hite-input
+                        v-model="form.name"
+                        maxlength="20"
+                        placeholder="请输入"
+                      />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
