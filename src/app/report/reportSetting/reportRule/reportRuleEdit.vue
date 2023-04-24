@@ -47,13 +47,13 @@
                   <hite-col :span="12">
                     <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" placeholder="请选择">
-                        <svg-icon
-                          icon-class="select"
-                          slot="append"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="openReportTemplateDialog"
-                        />
+                        <div class="append-icon" slot="append" @click="openReportTemplateDialog">
+                          <svg-icon
+                            icon-class="select"
+                            style="width: 16px; height: 16px"
+                            class-name="icon-search"
+                          />
+                        </div>
                       </hite-input>
                       <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item>

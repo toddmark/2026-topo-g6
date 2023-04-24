@@ -49,14 +49,14 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="密码" prop="password">
-                      <hite-input v-model="form.password" :type="showPwd? 'text': 'password'">
-                        <svg-icon
-                          :icon-class="showPwd? 'eye-see': 'eye-hidden'"
-                          slot="append"
-                          style="width: 16px; height: 16px"
-                          :class-name="showPwd? 'eye-see': 'eye-hidden'"
-                          @click="showPwd = !showPwd"
-                        />
+                      <hite-input v-model="form.password" :type="showPwd? 'text': 'password'" readonly="readonly">
+                        <div class="append-icon" slot="append" @click="showPwd = !showPwd">
+                          <svg-icon
+                            :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                            style="width: 16px; height: 16px"
+                            :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                          />
+                        </div>
                       </hite-input>
                     </hite-form-item>
                   </hite-col>

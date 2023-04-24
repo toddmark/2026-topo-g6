@@ -32,13 +32,13 @@
                   <hite-col :span="12">
                     <hite-form-item label="数据源" prop="reportDataSourceId">
                       <hite-input :value="reportDataSourceName" placeholder="请选择">
-                        <svg-icon
-                          icon-class="select"
-                          slot="append"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="openReportDataSourceDialog"
-                        />
+                        <div class="append-icon" slot="append" @click="openReportDataSourceDialog">
+                          <svg-icon
+                            icon-class="select"
+                            style="width: 16px; height: 16px"
+                            class-name="icon-search"
+                          />
+                        </div>
                       </hite-input>
                       <input v-model="form.reportDataSourceId" type="hidden" />
                     </hite-form-item>
