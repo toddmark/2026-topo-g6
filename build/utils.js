@@ -54,6 +54,9 @@ exports.cssLoaders = function(options) {
     }
 
     if (loader) {
+      if(loader === 'sass') {
+        loaders.push('css-unicode-loader')
+      }
       loaders.push({
         loader: loader + '-loader',
         options: Object.assign({}, loaderOptions, {
@@ -70,8 +73,7 @@ exports.cssLoaders = function(options) {
     postcss: generateLoaders(),
     less: generateLoaders('less'),
     sass: generateLoaders('sass', {
-      indentedSyntax: true,
-      outputStyle: 'expanded'
+      indentedSyntax: true
     }),
     scss: generateLoaders('sass'),
     stylus: generateLoaders('stylus'),
