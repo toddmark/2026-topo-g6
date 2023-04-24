@@ -12,7 +12,9 @@
       <a @click="uploadImg">上传</a>
       <a @click="comfirmUpload" :class="[{active: sysCode != ''}, 'syscomfirm']">确认</a>
     </div>
-    <input type="file" ref="fileInput" style="display: none;" @change="fileChange">
+    <form ref="fileform">
+      <input type="file" ref="fileInput" style="display: none;" @change="fileChange" />
+    </form>
     <div class="main">
       <div class="main-pic">
         <div v-for="item in codeList" :key="item"  class="pic-frame" :style="'width:'+imgSize+'px;height:'+imgSize+'px; padding:'+ Math.ceil(imgSize/7)+'px;'" :class="{active: sysCode == item}" @click="e => picClick(item, e)">
@@ -107,6 +109,9 @@
     hidePopover() {
       this.cusCode = ''
       this.sysCode = ''
+    },
+    resetUpload() {
+      this.$refs.fileform.reset()
     }
    }
  }

@@ -35,7 +35,7 @@
                     <el-row>
                       <hite-form-item label="头像">
                         <div class="avater">
-                          <img-sele-upload @finish="upfinish" category="avatar" insetType="avatar">
+                          <img-sele-upload @finish="upfinish" category="avatar" insetType="avatar" ref="imgupload">
                             <div class="avater-img">
                               <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%;" />
                               <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%;" />

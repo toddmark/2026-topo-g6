@@ -79,6 +79,7 @@ export default {
     deleteImg() {
       this.code = ''
       this.form.avatar = ''
+      this.$refs.imgupload.resetUpload()
     },
     loadPage(config) {
       let filters = [];
