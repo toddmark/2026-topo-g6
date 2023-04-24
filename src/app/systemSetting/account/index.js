@@ -45,7 +45,7 @@ export default {
                 return row.status == "2" && row.id !== this.$store.getters.userInfo.id;;
               }
             },
-            { name: "unLock", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
+            { name: "reset", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
             , {
             name: "del", label: "删除", icon: "account-del", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
               return row.flag == "1" && row.id !== this.$store.getters.userInfo.id;
