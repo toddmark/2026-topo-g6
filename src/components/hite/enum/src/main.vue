@@ -26,6 +26,7 @@ export default {
 
   data() {
     return {
+      finalOptions: [],
       selValue: this.value
     };
   },
@@ -36,13 +37,7 @@ export default {
     },
     options() {
       this.listDict();
-    },
-    enum(val) {
-      this.listDict();
-    },
-    disabled(val) {
-      this.listDict();
-    },
+    }
   },
   //不会有异步数值变化，value是scope.row.flag
   mounted(){
@@ -52,24 +47,21 @@ export default {
     listDict() {
       if (this.enum != "failed" && this.options.length == 0) {
         const dictionaryCache = this.$store.getters.dictionaryInfo
-        let temp = dictionaryCache[this.enum].options
-        for (let val of temp) {
-          let enumValue = this.changeType(dictionaryCache[this.enum],val.value)
-          if (this.selValue === enumValue) 
-            this.selValue = val.label;
+        //做个判断是否不存在
+        //try{
+          this.finalOptions = dictionaryCache[this.enum].options
+        // }       
+        // catch (error) {
+        //   console.log("options不存在")
+        // }
+        for (let i = 0; i < this.finalOptions.length; i++) {
+          if (this.selValue == this.finalOptions[i].value) 
+            this.selValue = this.finalOptions[i].label;
         }
       }else if(this.enum == "failed" && this.options.length !=0){
-        for (let val of this.options){
-          if (typeof val === "object" && "value" in val) {
-            if (this.selValue === val.value){
-              this.selValue = val.label;
-            }
-          } else if (typeof val === "object" && "name" in val) {
-            if (this.selValue === val.name){
-              this.selValue = val.label;
-            }
-          }
-        }
+        for (let val of this.options)
+          if (this.selValue == val.value) 
+            this.selValue = val.label;
       }else if(this.enum == "failed" && this.options.length ==0){
         console.log("建议不要这样使用hiteenum组件:")
       }else{
@@ -79,16 +71,16 @@ export default {
             });
       }
     },
-    changeType(val,enumValue) {
-      if (val.dataType === "number"){
-        enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true"){
-        enumValue = true;
-      }else if (val.dataType === "boolean" && enumValue === "false"){
-        enumValue = false;
-      }
-      return enumValue
-    },
+    // changeType(val,enumValue) {
+    //   if (val.dataType === "number"){
+    //     enumValue = +enumValue;
+    //   } else if (val.dataType === "boolean" && enumValue === "true"){
+    //     enumValue = true;
+    //   }else if (val.dataType === "boolean" && enumValue === "false"){
+    //     enumValue = false;
+    //   }
+    //   return enumValue
+    // },
   },
 };
 </script>
