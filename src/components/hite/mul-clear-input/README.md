@@ -16,10 +16,11 @@ closeItem: 选择关闭事件，参数是选项
 
 ## demo
 <hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount">
-  <svg-icon
-    icon-class="select"
-    style="width: 16px; height: 16px"
-    class-name="icon-search"
-    @click="dialogAccountVisible=true"
-  />
+  <div class="append-icon" @click="dialogProgramVisible=true">
+    <svg-icon
+        icon-class="select"
+        style="width: 16px; height: 16px"
+        class-name="icon-search"
+      />
+  </div> 
 </hite-mul-clear-input>

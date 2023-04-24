@@ -64,13 +64,13 @@
                   <el-col :span="12">
                     <hite-form-item label="部门" prop="departmentId">
                       <hite-org-input v-model="form.departmentId" placeholder="请选择">
-                        <svg-icon
-                          icon-class="select"
-                          slot="append"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="openDepartmentDialog"
-                        />
+                        <div class="append-icon" slot="append" @click="openDepartmentDialog">
+                          <svg-icon
+                            icon-class="select"
+                            style="width: 16px; height: 16px"
+                            class-name="icon-search"
+                          />
+                        </div>
                       </hite-org-input>
                     </hite-form-item>
                   </el-col>
