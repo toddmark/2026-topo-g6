@@ -51,12 +51,13 @@
                   <hite-col :span="12">
                     <hite-form-item label="程序" prop="programDataId">
                       <hite-mul-clear-input :items="form.programData" paramKey="id" paramLabel="label" @closeItem="closeProgram" placeholder="请选择">
-                        <svg-icon
-                          icon-class="select"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="dialogProgramVisible=true"
-                        />
+                        <div class="append-icon" @click="dialogProgramVisible=true">
+                          <svg-icon
+                            icon-class="select"
+                            style="width: 16px; height: 16px"
+                            class-name="icon-search"
+                          />
+                        </div>
                       </hite-mul-clear-input>
                     </hite-form-item>
                   </hite-col>

@@ -9,7 +9,9 @@
 
     <hite-mul-clear-input :items="form" paramKey="name" paramLabel="label"
       @closeItem="deleteForm" placeholder="请选择">
-      <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" @click="openSelect" />
+      <div class="append-icon" @click="openSelect">
+        <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+      </div>
     </hite-mul-clear-input>
     <!-- <el-button style="margin-right: 5px;" type="primary" plain size="mini" @click="openSelect">
     </el-button> -->

@@ -70,12 +70,13 @@
                         @closeItem="closePerson"
                         placeholder="请输入"
                       >
-                        <svg-icon
-                          icon-class="select"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                          @click="dialogPersonVisible = true"
-                        />
+                        <div class="append-icon" @click="dialogPersonVisible=true">
+                          <svg-icon
+                            icon-class="select"
+                            style="width: 16px; height: 16px"
+                            class-name="icon-search"
+                          />
+                        </div>
                       </hite-mul-clear-input>
                     </hite-form-item>
                   </hite-col>

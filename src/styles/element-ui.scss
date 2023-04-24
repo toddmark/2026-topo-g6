@@ -254,8 +254,15 @@
   background: transparent;
   border: 1px solid $main-border-color;
   border-left: 0 none;
-  padding-left: 9px;
-  padding-right: 9px;
+  padding-left: 0px;
+  padding-right: 0px;
+  .append-icon {
+    padding-left: 9px;
+    padding-right: 9px;
+    height: 30px;
+    line-height: 30px;
+    cursor: pointer;
+  }
 }
 .el-checkbox__label, .el-radio__label {
   color: #fff;
