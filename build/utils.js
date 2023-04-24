@@ -70,7 +70,8 @@ exports.cssLoaders = function(options) {
     postcss: generateLoaders(),
     less: generateLoaders('less'),
     sass: generateLoaders('sass', {
-      indentedSyntax: true
+      indentedSyntax: true,
+      outputStyle: 'expanded'
     }),
     scss: generateLoaders('sass'),
     stylus: generateLoaders('stylus'),
