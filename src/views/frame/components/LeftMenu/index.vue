@@ -3,7 +3,7 @@
     <el-menu class="left_menu flex-col" :show-timeout="200"
       :default-active="$route.name" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
       <template v-for="item in items">
-        <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" />
+        <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" :level="2"/>
       </template>
     </el-menu>
   </div>

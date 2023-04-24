@@ -1,11 +1,11 @@
 <template>
-  <menu-item :icon="item.icon" :item="item" v-if="item.children == null || item.children.length == 0"/>
+  <menu-item :icon="item.icon" :item="item"  :level="level" v-if="item.children == null || item.children.length == 0"/>
   <el-submenu :index="item.name" v-else>
     <div slot="title">
-      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" />
+      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" v-if="level === 2" />
       <span class="menu-text text-title">{{ item.title }}</span>
     </div>
-    <left-item v-for="(child, index) in item.children" :index="child.name" :key="index" :item="child" :base-path="resolvePath(item.name)"></left-item>
+    <left-item v-for="(child, index) in item.children" :index="child.name" :key="index" :item="child" :base-path="resolvePath(item.name)" :level="level + 1"></left-item>
   </el-submenu>
 </template>
 
@@ -24,6 +24,10 @@ export default {
     },
     basePath: {
       type: String
+    },
+    level: {
+      type: Number,
+      default: 2
     }
   },
   data() {
