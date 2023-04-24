@@ -29,13 +29,9 @@ export default {
         ]
       },
       activeNames: ['1', '2'],
-      // dictionaryTableData: [],
       dictionaryTotalCount: 0,
-      // 默认显示第几页
       dictionaryCurrentPage: 1,
-      // 个数选择器（可修改）
       dictionaryPageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
       dictionaryPageSize: 10,
       dictionaryNO: null,
       dataType_options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}],
@@ -51,25 +47,25 @@ export default {
           width: 200,
           actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
           {
-            name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
+            name: "moveUp", label: "上移", icon: "dictionary-top", immediate:true , isPermission: 'false', act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", isPermission: 'false', act: this.toTop, validate: (row, index) => {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate:true , isPermission: 'false', act: this.toTop, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", isPermission: 'false', act: this.moveDown, validate: (row, index) => {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate:true , isPermission: 'false', act: this.moveDown, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
           },
           {
-            name: "toBottom", label: "置底", icon: "dictionary-download", isPermission: 'false', act: this.toBottom, validate: (row, index) => {
+            name: "toBottom", label: "置底", icon: "dictionary-download", immediate:true , isPermission: 'false', act: this.toBottom, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
@@ -80,32 +76,16 @@ export default {
       },
     }
   },
-  // style="transform=rotate(180deg);width: 16px;height: 16px;"
   created() {
     this.name = this.$route.params.name
     this.getData()
   },
 
-
   methods: {
     getData() {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此常数字典详细信息成功",
-          //   type: 'success',
-          // });
           this.form = res.data ? res.data : {}
-          // if (this.form.flag == "0")
-          //   this.form.flag = "系统"
-          // if (this.form.flag == "1")
-          //   this.form.flag = "自定义"
-          // if (this.form.dataType == "string")
-          //   this.form.dataType = "字符串"
-          // if (this.form.dataType == "number")
-          //   this.form.dataType = "数字"
-          // if (this.form.dataType == "boolean")
-          //   this.form.dataType = "布尔类型"
           if (!this.form.options)
             this.form.options = []
         } else {
@@ -133,8 +113,6 @@ export default {
             });
             return false;
           }
-          //console.log("进入save")
-          //console.log(this.form.options)
           let optionValue = []
           let optionLabel = []
           for (let val of this.form.options.values()) {
@@ -146,10 +124,7 @@ export default {
                 type: 'warning',
               });
               return false
-              //if(this.form.dataType == "boolean" && this.form.options.value.toLowerCase() != "true")
             }
-
-
 
             var numReg = /^[0-9]+$/
             var numRe = new RegExp(numReg)
@@ -211,22 +186,9 @@ export default {
       });
     },
     createOption() {
-      //this.form.options.push({optionType: 2})
-      //等于给的id+1
       this.form.options.push({})
-      //const temp = this.form.options.length
-      //this.form.options.push({id: temp+1})
     },
     delOption(row, index) {
-      console.log("看一看")
-      console.log(index)
-      // if (row.optionType == '1') {
-      //   this.$message({
-      //     message: '系统标识数据，不能删除',
-      //     type: 'warning'
-      //   });
-      //   return
-      // }
       this.form.options.splice(index, 1)
     },
     toTop(row, index) {
