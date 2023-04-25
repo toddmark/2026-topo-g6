@@ -87,8 +87,10 @@
                 <hite-row>
                   <hite-col :span="12" v-if="form.mode == 2">
                     <hite-form-item label="定时设置">
-                      <hite-input :value="form.cron" readonly="readonly" placeholder="请输入Cron表达式">
-                        <i slot="suffix" class="el-input__icon el-icon-date" @click="cronPopover=true"></i>
+                      <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
+                        <div class="append-icon" slot="append" @click="cronPopover=true">
+                          <i slot="suffix" class="el-input__icon el-icon-date"></i>
+                        </div>
                       </hite-input>
                     </hite-form-item>
                   </hite-col>
