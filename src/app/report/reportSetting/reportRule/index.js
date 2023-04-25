@@ -116,6 +116,10 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
+        selection = selection.filter(sel => sel.enable == "2")
+        if(selection.length === 0) {
+          return
+        }
         this.multipleSelection = selection.map(item => item.id);
         reportRuleService.delReportRule(this.multipleSelection).then(res => {
           if(res.status === 200) {
