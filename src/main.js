@@ -4,7 +4,6 @@ import Cookies from "js-cookie";
 import "normalize.css/normalize.css";
 
 import Element from "element-ui";
-import 'element-ui/lib/theme-chalk/icon.css'
 import "./styles/element-variables.scss";
 import Hite from "@/components/hite";
 import warehouseLoader from "@/app/form/material/loader.js";
