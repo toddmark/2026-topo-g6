@@ -73,16 +73,11 @@ export default {
     batchDel() {
       let selection = this.$refs.table.getSelection();
       let names = "";
-      for (let i = 0; i < selection.length; i++) {
-        if (selection[i].flag == "0") {
-          this.$message({
-            message: '系统账户不能删除',
-            type: 'warning'
-          });
+      if (selection != null && selection.length > 0) {
+        selection = selection.filter(sel => sel.flag == "1")
+        if(selection.length === 0) {
           return
         }
-      }
-      if (selection != null && selection.length > 0) {
         for (let o of selection) {
           if (names == "") {
             names = o.name;

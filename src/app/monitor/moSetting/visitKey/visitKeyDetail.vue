@@ -21,7 +21,7 @@
                     <hite-form-item label="访问凭据标识" prop="name">
                       <hite-input
                         v-model="form.name"
-                        placeholder="请输入"
+                        placeholder=""
                         :disabled="true"
                       ></hite-input>
                     </hite-form-item>
@@ -62,7 +62,7 @@
                     <hite-form-item label="用户名" prop="username">
                       <hite-input
                         v-model="form.parameters.username"
-                        placeholder="请选择"
+                        placeholder=""
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -71,7 +71,7 @@
                     <hite-form-item label="密码" prop="password">
                       <hite-input
                         v-model="form.parameters.password"
-                        placeholder="请选择"
+                        placeholder=""
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -83,8 +83,7 @@
                       v-model="form.description"
                       type="textarea"
                       :rows="3"
-                      placeholder="请输入
-                        "
+                      placeholder=""
                       readonly="readonly"
                     ></hite-input>
                   </hite-form-item>

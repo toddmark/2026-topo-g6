@@ -22,7 +22,6 @@
                       <hite-form-item label="表单标识" prop="name">
                         <hite-input
                           v-model="form.name"
-                          placeholder="请输入"
                           :disabled="true"
                         ></hite-input>
                       </hite-form-item>
@@ -42,14 +41,13 @@
                       <hite-form-item label="表单名称" prop="label">
                         <hite-input
                           v-model="form.label"
-                          placeholder="请输入"
                           readonly="readonly"
                         ></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="资源类型">
-                        <class-selector v-model="form.dataSource.name"></class-selector>
+                        <class-selector v-model="form.dataSource.name" disabled></class-selector>
                     </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -60,8 +58,6 @@
                           v-model="form.description"
                           type="textarea"
                           :rows="3"
-                          placeholder="请输入
-                          "
                           readonly="readonly"
                         ></hite-input>
                       </hite-form-item>

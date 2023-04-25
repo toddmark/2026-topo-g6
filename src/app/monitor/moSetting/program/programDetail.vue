@@ -21,7 +21,7 @@
                     <hite-form-item label="程序标识" prop="name">
                       <hite-input
                         v-model="form.name"
-                        placeholder="请输入"
+                        placeholder=""
                         :disabled="true"
                       ></hite-input>
                     </hite-form-item>
@@ -42,7 +42,7 @@
                     <hite-form-item label="程序名称" prop="label">
                       <hite-input
                         v-model="form.label"
-                        placeholder="请选择"
+                        placeholder=""
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -63,8 +63,7 @@
                       v-model="form.description"
                       type="textarea"
                       :rows="3"
-                      placeholder="请输入
-                        "
+                      placeholder=""
                       readonly="readonly"
                     ></hite-input>
                   </hite-form-item>
