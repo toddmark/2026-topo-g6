@@ -49,7 +49,7 @@
               <breadcrumb class="item"/>
             </div>
             <div>
-              <tags-view />
+              <tags-view @changeTopNav="initLeftMenu"/>
             </div>
           </el-header>
           <el-main style="padding: 0; overflow: hidden;">

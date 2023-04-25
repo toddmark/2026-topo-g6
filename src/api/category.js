@@ -122,7 +122,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
       route.push(subRoute);
       const res = await menuService.getChildren(category.name);
       res != null && res.length > 0 && res.map(item => {
-        route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames));
+        route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames, category.name));
       })
     }
 
@@ -186,7 +186,7 @@ function buildDetail(subRoute, path, navs, pRouteNames) {
   }
 }
 
-function buildChildRoute(item, path, navs, pRouteNames) {
+function buildChildRoute(item, path, navs, pRouteNames, menuName) {
   return {
     path: path + "/" + item.path,
     // component: () => import(`@/app/${item.url}`),
@@ -194,7 +194,7 @@ function buildChildRoute(item, path, navs, pRouteNames) {
     name: item.name,
     alwaysShow: true,
     meta: {
-      title: item.title, noCache: false, navs, routeNames: [...pRouteNames, item.name], isLeaf: true
+      title: item.title, noCache: false, navs, routeNames: [...pRouteNames, item.name], isLeaf: true, menuName
     },
     props: (route) => {
       let sysProps = {};

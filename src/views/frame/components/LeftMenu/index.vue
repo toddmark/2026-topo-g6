@@ -1,7 +1,7 @@
 <template>
   <div class="scrollbar-wrapper" style="height: 100%; overflow-y: auto;">
     <el-menu class="left_menu flex-col" :show-timeout="200"
-      :default-active="$route.name" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
+      :default-active="activeName" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
       <template v-for="item in items">
         <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" :level="2"/>
       </template>
@@ -85,6 +85,9 @@ export default {
     variables() {
       return variables;
     },
+    activeName() {
+      return this.$route?.meta?.menuName? this.$route.meta.menuName: this.$route.name
+    }
   },
 };
 </script>
