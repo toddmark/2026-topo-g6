@@ -17,7 +17,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "name", label: "字典标识", width: 100 },
         { name: "label", label: "字典名称", width: 100, type: "router", router: { name: "dictionaryDetail", params: "name" } },
-        { name: "dataType", label: "数据类型", width: 100 },
+        { name: "dataType", label: "数据类型", type: "enum", options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}] ,width: 100 },
         { name: "description", label: "描述", width: 100, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
         { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
@@ -54,17 +54,12 @@ export default {
     },
     batchDelDictionary() {
       let selection = this.$refs.table.getSelection();
-      for (let i = 0; i < selection.length; i++) {
-        if (selection[i].flag == "0") {
-          this.$message({
-            message: '系统账户不能删除',
-            type: 'warning'
-          });
-          return
-        }
-      }
       let names = "";
       if (selection != null && selection.length > 0) {
+        selection = selection.filter(sel => sel.flag == "1")
+        if(selection.length === 0) {
+          return
+        }
         for (let o of selection) {
           if (names == "") {
             names = o.name;
