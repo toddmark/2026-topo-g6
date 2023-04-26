@@ -9,7 +9,8 @@
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
-          <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" style="height: 100%; width: 100%;" />
+          <img :src="'ops/api/v1/icon/download/' + personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
+          <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
         </div>
       </div>
       <el-dropdown>
@@ -24,19 +25,21 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
-    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" width="1000px" height="336px" append-to-body destroy-on-close>
+    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
         <div class="tip-avatar">
           <div class="user-avatar">
-            <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" style="width: 100%; height: 100%;" />
+            <img :src="'ops/api/v1/icon/download/' + personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
+            <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
           </div>
           <div class="user-sub-avatar">
-            <img src="@/icons/img/avatar.png" style="width: 100%; height: 100%;" />
+            <svg-icon icon-class="female-logo" style="width: 100%; height: 100%;" v-if="personForm.gender && personForm.gender === '2'" />
+            <svg-icon icon-class="male-logo" style="width: 100%; height: 100%;" v-else />
           </div>
         </div>
         <hite-form :model="personForm" label-position="right" label-width="98px" ref="personForm" class="user-content-form">
           <hite-row>
-            <hite-col :span="12">
+            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="姓名">
                 <hite-input
                   v-model="personForm.name"
@@ -45,7 +48,7 @@
                 </hite-input>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
               <hite-form-item label="账户">
                 <hite-input
                   v-model="accountForm.name"
@@ -55,12 +58,12 @@
             </hite-col>
           </hite-row>
           <hite-row>
-            <hite-col :span="12">
+            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="部门">
                 <hite-org-input v-model="personForm.departmentId" readonly></hite-org-input>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
               <hite-form-item label="手机号">
                 <hite-input
                   v-model="accountForm.mobile"
@@ -73,7 +76,7 @@
             </hite-col>
           </hite-row>
           <hite-row>
-            <hite-col :span="12">
+            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="通讯地址">
                 <hite-input
                 v-model="personForm.address"
@@ -81,7 +84,7 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
               <hite-form-item label="邮箱">
                 <hite-input
                 v-model="accountForm.email"
@@ -91,7 +94,7 @@
             </hite-col>
           </hite-row>
           <hite-row>
-            <hite-col :span="12">
+            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="户籍地址">
                 <hite-input
                 v-model="personForm.residence"
@@ -99,14 +102,14 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
               <hite-form-item label="微信">
                 <span style="font-size: 14px;font-weight: 400;color: rgba(255, 255, 255, 0.6);">{{ accountForm.wechat?'已绑定': '未绑定' }}</span>
               </hite-form-item>
             </hite-col>
           </hite-row>
           <hite-row>
-            <hite-col :span="12">
+            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="身份证号">
                 <hite-input
                 v-model="personForm.idCard"
@@ -114,7 +117,7 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
               <hite-form-item label="钉钉">
                 <span style="font-size: 14px;font-weight: 400;color: rgba(255, 255, 255, 0.6);">{{ accountForm.ding?'已绑定': '未绑定' }}</span>
               </hite-form-item>
@@ -246,17 +249,17 @@ export default {
     ])
   },
   created() {
+    this.userInfo = this.$store.getters.userInfo
+    this.getPersonInfo()
   },
   mounted() {
-    this.userInfo = this.$store.getters.userInfo
   },
   methods: {
     openUserInfoDialog() {
-      this.getPersonInfo()
       this.dialogUserInfoVisible = true
     },
     getPersonInfo() {
-      if(this.userInfo.userId) {
+      if(this.userInfo.userId != null && this.userInfo.userId != '') {
         personService.getPersonInfo(this.userInfo.userId).then(res => {
           if(res.status === 200) {
             this.personForm = res.data? res.data: {}
