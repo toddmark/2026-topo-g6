@@ -32,9 +32,9 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                    <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
-                    </hite-form-item>
+                  <hite-form-item label="描述" prop="description">
+                    <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
+                  </hite-form-item>
                 </hite-row>
               </main> 
             </hite-collapse-item>
@@ -86,7 +86,7 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    padding: 20px 40px;
     background: #fff;
     .echarts-container {
       width: 100%;

@@ -54,7 +54,7 @@
     }
     .echarts-wrapper {
       background: #fff;
-      padding: 20px;
+      padding: 20px 40px;
       height: 100%;
       overflow: auto;
     }

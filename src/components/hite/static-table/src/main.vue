@@ -1,5 +1,5 @@
 <template>
-  <el-table ref="table" style="width: 100%" fit :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort"
+  <el-table ref="table" style="width: 100%" :height="config.tableHeight && config.tableHeight >0? config.tableHeight: undefined" fit :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort"
     @sort-change="sortChange" 
     @current-change="onSingleSelect" @selection-change="onSelectionChange" 
     @row-click="rowClick" @row-dblclick="rowDBClick"

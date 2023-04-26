@@ -33,6 +33,7 @@ export default {
         selectMode: 'null',
         columns:[
         ],
+        hideEmptyImg: true,
         stripe: false
       },
     }
@@ -68,6 +69,9 @@ export default {
               h,
               i: index
             })
+            if(item.type == 'table') {
+              item.tableConfig.tableHeight = h
+            }
           })
         }
       })
@@ -168,25 +172,31 @@ export default {
                   }
                 }
                 const obj = {}
-                seriesData.forEach(data => {
+                for(let i = seriesData.length -1; i >= 0; i--) {
+                  const data = seriesData[i]
                   if(seriesExpression.isExp) {
                     const willReplaceStr = fReg.exec(item.seriesExpression)[0]
                     const key = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
                     if(!obj[key]) {
                       obj[key] = []
                     }
-                    obj[key].push(data[valueExpression.express])
+                    if(!xAxis.includes(data[categoryExpression.express])) {
+                      obj[key].unshift(data[valueExpression.express])
+                    }
                   } else {
                     if(!obj[seriesExpression.finalStr]) {
                       obj[seriesExpression.finalStr] = []
                     }
-                    obj[seriesExpression.finalStr].push(data[valueExpression.express])
+                    if(!xAxis.includes(data[categoryExpression.express])) {
+                      obj[seriesExpression.finalStr].unshift(data[valueExpression.express])
+                    }
                   }
                   
                   if(!xAxis.includes(data[categoryExpression.express])) {
-                    xAxis.push(data[categoryExpression.express])
+                    xAxis.unshift(data[categoryExpression.express])
                   }
-                })
+                }
+
                 for(let key in obj) {
                   series.push({
                     name: key,
@@ -219,24 +229,29 @@ export default {
                   }
                 }
                 const obj = {}
-                seriesData.forEach(data => {
+                for(let i = seriesData.length -1; i >= 0; i--) {
+                  const data = seriesData[i]
                   if(seriesExpression.isExp) {
                     const willReplaceStr = fReg.exec(item.seriesExpression)[0]
                     const key = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
                     if(!obj[key]) {
                       obj[key] = []
                     }
-                    obj[key].push(data[valueExpression.express])
+                    if(!xAxis.includes(data[categoryExpression.express])) {
+                      obj[key].unshift(data[valueExpression.express])
+                    }
                   } else {
                     if(!obj[seriesExpression.finalStr]) {
                       obj[seriesExpression.finalStr] = []
                     }
-                    obj[seriesExpression.finalStr].push(data[valueExpression.express])
+                    if(!xAxis.includes(data[categoryExpression.express])) {
+                      obj[seriesExpression.finalStr].unshift(data[valueExpression.express])
+                    }
                   }
                   if(!xAxis.includes(data[categoryExpression.express])) {
-                    xAxis.push(data[categoryExpression.express])
+                    xAxis.unshift(data[categoryExpression.express])
                   }
-                })
+                }
                 for(let key in obj) {
                   series.push({
                     name: key,
@@ -289,6 +304,9 @@ export default {
               h,
               i: index
             })
+            if(item.type == 'table') {
+              item.tableConfig.tableHeight = h
+            }
           })
         }else{
           this.$message.error(res.message);

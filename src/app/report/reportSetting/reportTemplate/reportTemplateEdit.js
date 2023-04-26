@@ -58,6 +58,7 @@ export default {
         selectMode: 'null',
         columns:[
         ],
+        hideEmptyImg: true,
         stripe: false
       },
     }
@@ -91,6 +92,9 @@ export default {
               h,
               i: index
             })
+            if(item.type == 'table') {
+              item.tableConfig.tableHeight = h
+            }
           })
         }
       })
@@ -168,6 +172,9 @@ export default {
                 h,
                 i: index
               })
+              if(item.type == 'table') {
+                item.tableConfig.tableHeight = h
+              }
             })
           })
         } else {
