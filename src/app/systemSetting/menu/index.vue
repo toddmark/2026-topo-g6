@@ -7,37 +7,85 @@
     >
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px">
+          <hite-input
+            placeholder="关键词搜索"
+            v-model="filterText"
+            style="flex: 1; height: 32px"
+          >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
           <div class="btn-wrapper" v-if="!isReadonly && visible">
-            <svg-icon icon-class="save" style="width: 16px; height: 16px" class-name="save" @click="saveMenu" />
+            <svg-icon
+              icon-class="save"
+              style="width: 16px; height: 16px"
+              class-name="save"
+              @click="saveMenu"
+            />
           </div>
           <div class="btn-wrapper" v-if="isReadonly && visible">
-            <svg-icon icon-class="white-edit" style="width: 16px; height: 16px" class-name="white-edit"
-              @click="canEditor" />
+            <svg-icon
+              icon-class="white-edit"
+              style="width: 16px; height: 16px"
+              class-name="white-edit"
+              @click="canEditor"
+            />
           </div>
           <div class="btn-wrapper" v-else-if="!isReadonly && visible">
-            <svg-icon icon-class="refresh-white" style="width: 16px; height: 16px" class-name="refresh-white"
-              @click="getData" />
+            <svg-icon
+              icon-class="refresh-white"
+              style="width: 16px; height: 16px"
+              class-name="refresh-white"
+              @click="getData"
+            />
           </div>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree v-if="isReadonly" class="filter-tree" :data="treeData" :props="defaultProps"
-            :highlight-current="true" :expand-on-click-node="false" :draggable="false" :allow-drop="allowDrop"
-            node-key="name" default-expand-all :filter-node-method="filterNode" @node-click="getMenuInfo"
-            :render-content="renderContent" ref="tree">
+          <hite-tree
+            v-if="isReadonly"
+            class="filter-tree"
+            :data="treeData"
+            :props="defaultProps"
+            :highlight-current="true"
+            :expand-on-click-node="false"
+            :draggable="false"
+            :allow-drop="allowDrop"
+            node-key="name"
+            default-expand-all
+            :filter-node-method="filterNode"
+            @node-click="getMenuInfo"
+            :render-content="renderContent"
+            ref="tree"
+          >
           </hite-tree>
-          <hite-tree v-else class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" :draggable="true" :allow-drop="allowDrop" node-key="name" default-expand-all
-            :filter-node-method="filterNode" @node-click="getMenuInfo" :render-content="renderContent" ref="tree">
+          <hite-tree
+            v-else
+            class="filter-tree"
+            :data="treeData"
+            :props="defaultProps"
+            :highlight-current="true"
+            :expand-on-click-node="false"
+            :draggable="true"
+            :allow-drop="allowDrop"
+            node-key="name"
+            default-expand-all
+            :filter-node-method="filterNode"
+            @node-click="getMenuInfo"
+            :render-content="renderContent"
+            ref="tree"
+          >
           </hite-tree>
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
-          <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
-            class="content-form">
+          <hite-form
+            :model="form"
+            :rules="rules"
+            label-position="right"
+            label-width="120px"
+            ref="form"
+            class="content-form"
+          >
             <hite-collapse v-model="activeNames">
               <!-- :title="toAdd? '新建菜单': '基本信息'" -->
               <hite-collapse-item :title="'基本信息'" name="1">
@@ -46,12 +94,23 @@
                     <hite-col :span="12">
                       <hite-row>
                         <hite-form-item label="菜单标识" prop="name">
-                          <hite-input v-model="form.name" maxlength="50" ref="form1" :disabled="true" placeholder="请输入"></hite-input>
+                          <hite-input
+                            v-model="form.name"
+                            maxlength="50"
+                            ref="form1"
+                            :disabled="true"
+                            placeholder="请输入"
+                          ></hite-input>
                         </hite-form-item>
                       </hite-row>
                       <hite-row>
                         <hite-form-item label="菜单名称" prop="title">
-                          <hite-input v-model="form.title" maxlength="20" :readonly="isReadonly" placeholder="请输入"></hite-input>
+                          <hite-input
+                            v-model="form.title"
+                            maxlength="20"
+                            :readonly="isReadonly"
+                            placeholder="请输入"
+                          ></hite-input>
                         </hite-form-item>
                       </hite-row>
                     </hite-col>
@@ -60,12 +119,24 @@
                         <hite-form-item label="菜单图标">
                           <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
                           <div class="avater">
-                            <img-sele-upload @finish="upfinish" category="menu.icon" :imgSize="24" :disabled="isReadonly" insetType="menu">
+                            <img-sele-upload
+                              @finish="upfinish"
+                              category="menu.icon"
+                              :imgSize="24"
+                              :disabled="isReadonly"
+                              insetType="menu"
+                            >
                               <div class="avater-img" v-if="form.icon != ''">
-                                <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
+                                <img
+                                  :src="'ops/api/v1/icon/download/' + form.icon"
+                                  style="height: 100%; width: 100%"
+                                />
                               </div>
                               <div class="avater-img" v-else>
-                                <img :src="'ops/api/v1/icon/download/sys_menu_default'" style="height: 100%; width: 100%;" />
+                                <img
+                                  :src="'ops/api/v1/icon/download/sys_menu_default'"
+                                  style="height: 100%; width: 100%"
+                                />
                               </div>
                               <!-- <div class="avater-noImg" v-else>
                                 <svg-icon icon-class="close-white"
@@ -82,35 +153,84 @@
                   </hite-row>
                   <hite-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input :rows="3" v-model="form.description" placeholder="请输入                    
-                          " type="textarea" maxlength="255" :readonly="isReadonly"></hite-input>
+                      <hite-input
+                        :rows="3"
+                        v-model="form.description"
+                        placeholder="请输入                    
+                          "
+                        type="textarea"
+                        maxlength="255"
+                        :readonly="isReadonly"
+                      ></hite-input>
                     </hite-form-item>
                   </hite-row>
                 </main>
               </hite-collapse-item>
-              <hite-collapse-item title="界面信息" name="2" v-if="toAdd || isSelectNodeLeaf">
+              <hite-collapse-item
+                title="界面信息"
+                name="2"
+                v-if="toAdd || isSelectNodeLeaf"
+              >
                 <main class="content">
                   <hite-row>
                     <hite-col :span="12">
                       <hite-row>
                         <hite-form-item label="界面类型">
-                          <hite-select v-model="form.type" :enum="'sso_menu_type'" placeholder="请选择"
-                            :disabled="isReadonly"></hite-select>
+                          <hite-select
+                            v-model="form.type"
+                            :enum="'sso_menu_type'"
+                            placeholder="请选择"
+                            :disabled="isReadonly"
+                          ></hite-select>
                         </hite-form-item>
-                        <hite-form-item :label="form.parameters.form" v-if="form.type === 'form'">
-                          <form-select v-model="form.parameters.form"></form-select>
+                        <hite-form-item
+                          :label="form.parameters.form"
+                          v-if="form.type === 'form'"
+                        >
+                          <form-select
+                            v-model="form.parameters.form"
+                          ></form-select>
                         </hite-form-item>
-                        <hite-form-item label="仪表盘" prop="dashBoardId" v-if="form.type === 'dashboard'">
-                          <hite-input v-model="form.dashBoardId" type="hidden" v-show="false" />
-                          <hite-input v-model="form.dashBoardName" readonly="readonly">
-                            <svg-icon icon-class="select" slot="append" style="width: 16px; height: 16px"
-                              class-name="icon-search" @click="openDashBoard" />
+                        <hite-form-item
+                          label="仪表盘"
+                          prop="dashBoardId"
+                          v-if="form.type === 'dashboard'"
+                        >
+                          <hite-input
+                            v-model="form.dashBoardId"
+                            type="hidden"
+                            v-show="false"
+                          />
+                          <hite-input
+                            v-model="form.dashBoardName"
+                            readonly="readonly"
+                          >
+                            <svg-icon
+                              icon-class="select"
+                              slot="append"
+                              style="width: 16px; height: 16px"
+                              class-name="icon-search"
+                              @click="openDashBoard"
+                            />
                           </hite-input>
                         </hite-form-item>
-                        <hite-form-item label="PATH" prop="path" v-if="form.type === 'outer'">
-                          <hite-input v-model="form.path" placeholder="请输入" :readonly="isReadonly">
-                            <svg-icon icon-class="eye-open" slot="append" style="width: 16px; height: 16px"
-                              class-name="eye-open" @click="toReviewPATH" />
+                        <hite-form-item
+                          label="PATH"
+                          prop="path"
+                          v-if="form.type === 'outer'"
+                        >
+                          <hite-input
+                            v-model="form.path"
+                            placeholder="请输入"
+                            :readonly="isReadonly"
+                          >
+                            <svg-icon
+                              icon-class="eye-open"
+                              slot="append"
+                              style="width: 16px; height: 16px"
+                              class-name="eye-open"
+                              @click="toReviewPATH"
+                            />
                           </hite-input>
                         </hite-form-item>
                       </hite-row>
@@ -351,8 +471,15 @@
       </div>
     </hite-dialog> -->
     <!-- 外部界面预览 -->
-    <hite-dialog title="预览" :visible.sync="dialogReviewVisible" destroy-on-close width="80%" height="80%"
-      @close="dialogReviewVisible = false" append-to-body>
+    <hite-dialog
+      title="预览"
+      :visible.sync="dialogReviewVisible"
+      destroy-on-close
+      width="80%"
+      height="80%"
+      @close="dialogReviewVisible = false"
+      append-to-body
+    >
       <div class="dialog-wrapper">
         <iframe :src="form.path" style="height: 100%; width: 100%" />
       </div>
@@ -361,14 +488,37 @@
       </div>
     </hite-dialog>
     <!-- 新增时提示必填项 -->
-    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%" :show-close="false" :close-on-click-modal="false"
-      @close="dialogAddVisible = false" :close-on-press-escape="false" destroy-on-close>
-      <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form1" class="content-form">
+    <hite-dialog
+      title="提示"
+      :visible.sync="dialogAddVisible"
+      width="30%"
+      :show-close="false"
+      :close-on-click-modal="false"
+      @close="dialogAddVisible = false"
+      :close-on-press-escape="false"
+      destroy-on-close
+    >
+      <hite-form
+        :model="form"
+        :rules="rules"
+        label-position="right"
+        label-width="120px"
+        ref="form1"
+        class="content-form"
+      >
         <hite-form-item label="菜单标识" prop="name">
-          <hite-input v-model="form.name" maxlength="50" placeholder="请输入"></hite-input>
+          <hite-input
+            v-model="form.name"
+            maxlength="50"
+            placeholder="请输入"
+          ></hite-input>
         </hite-form-item>
         <hite-form-item label="菜单名称" prop="title">
-          <hite-input v-model="form.title" maxlength="20" placeholder="请输入"></hite-input>
+          <hite-input
+            v-model="form.title"
+            maxlength="20"
+            placeholder="请输入"
+          ></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
@@ -380,7 +530,7 @@
 </template>
 
 <script src="./index.js">
-import formSelect from '@/app/form/item/formSelect.vue';
+import formSelect from "@/app/form/item/formSelect.vue";
 </script>
 
 <style lang="scss">
@@ -491,7 +641,7 @@ import formSelect from '@/app/form/item/formSelect.vue';
     .avater-img {
       width: 75px;
       height: 75px;
-      border: 1px solid #55617D;
+      border: 1px solid #55617d;
       border-radius: 8px 8px 8px 8px;
       display: flex;
       justify-content: center;
@@ -504,13 +654,13 @@ import formSelect from '@/app/form/item/formSelect.vue';
       margin-left: 10px;
       padding: 2px;
       display: flex;
-      color: #A8A8A8;
+      color: #a8a8a8;
     }
 
     .avater-noImg {
       width: 75px;
       height: 75px;
-      border: 1px dashed #55617D;
+      border: 1px dashed #55617d;
       border-radius: 8px 8px 8px 8px;
       display: flex;
       justify-content: center;
@@ -534,17 +684,16 @@ import formSelect from '@/app/form/item/formSelect.vue';
       padding: 3px 3px;
     }
   }
-}
-</style>
-<style lang="scss" scoped>
-.dialog-wrapper {
-  height: 100%;
-}
 
-.dashBoard-table {
-  margin-left: 24px;
-  margin-right: 24px;
-  flex: 1;
-  overflow: auto;
+  .dialog-wrapper {
+    height: 100%;
+  }
+
+  .dashBoard-table {
+    margin-left: 24px;
+    margin-right: 24px;
+    flex: 1;
+    overflow: auto;
+  }
 }
 </style>

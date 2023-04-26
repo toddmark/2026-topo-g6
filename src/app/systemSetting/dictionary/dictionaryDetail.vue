@@ -82,23 +82,6 @@
                     :value="form.options"
                     :config="tableConfig"
                   >
-                    <template slot-scope="scope" slot="row">
-                      <div>
-                        <hite-select
-                          v-if="form.dataType == 'boolean'"
-                          v-model="scope.row.value"
-                          :options="boolean_options"
-                          placeholder="false"
-                          disabled
-                        ></hite-select>
-                        <hite-input
-                          v-else
-                          v-model="scope.row.value"
-                          placeholder=""
-                          :readonly="true"
-                        ></hite-input>
-                      </div>
-                    </template>
                   </hite-static-table>
                 </hite-form-item>
               </main>

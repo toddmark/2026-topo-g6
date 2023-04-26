@@ -7,7 +7,7 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
-        columns: [{ name: "token", label: "会话ID", sortable: false, search: false },
+        columns: [{ name: "sessionId", label: "会话ID", sortable: false, search: false },
         { name: "name", label: "账户" },
         { name: "loginTime", label: "登录时间", type: Date, search: false },
         { name: "ip", label: "登录IP" },

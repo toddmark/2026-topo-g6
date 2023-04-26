@@ -29,9 +29,9 @@ export default {
 
       tableConfig: {
         selectMode: false,
-        columns: [{ name: "label", label: "选项名称", width: 100, type: 'input', sortable: false },
-        { name: "value", label: "选项值", width: 100, type: 'template', sortable: false },
-        { name: "description", label: "描述", width: 100, type: 'input', sortable: false }],
+        columns: [{ name: "label", label: "选项名称", width: 100, sortable: false },
+        { name: "value", label: "选项值", width: 100, sortable: false },
+        { name: "description", label: "描述", width: 100, sortable: false }],
         sort: {},
         stripe: false
       },
