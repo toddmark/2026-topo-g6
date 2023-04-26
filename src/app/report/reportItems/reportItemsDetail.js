@@ -131,6 +131,7 @@ export default {
               if(item.type == 'pieChart') {
                 const series = []
                 const keyExpression = this.extractExpress(fReg, item.keyExpression)
+                const labelExpression = this.extractExpress(fReg, item.labelExpression)
                 const valueExpression = this.extractExpress(fReg, item.valueExpression)
                 const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
                 let title = ''
@@ -143,15 +144,37 @@ export default {
                   }
                 }
                 seriesData.forEach(data => {
+                  let label = ''
+                  if(labelExpression) {
+                    if(labelExpression.isExp) {
+                      const willReplaceStr = fReg.exec(item.labelExpression)[0]
+                      label = item.labelExpression.replace(willReplaceStr, data[labelExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
+                    } else {
+                      label = labelExpression.finalStr
+                    }
+                  }
                   series.push({
+                    label: {
+                      labelName: label,
+                      formatter: () => {
+                        return label
+                      }
+                    },
                     name: data[keyExpression.express],
                     value: data[valueExpression.express]
                   })
                 })
                 item.dataSource = {
+                  tooltip: {
+                    trigger: 'item',
+                    // formatter: '{b} : {c} ({d}%)'
+                    formatter: params => {
+                      return params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
+                    }
+                  },
                   title: {
                     text: title,
-                    show: !!title
+                    show: !!title,
                   },
                   series: series
                 }

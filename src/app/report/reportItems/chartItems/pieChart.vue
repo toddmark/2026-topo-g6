@@ -39,6 +39,7 @@
             bottom: 20,
             containLabel: true
           },
+          tooltip: this.data.dataSource.tooltip,
           series: [
           {
               type: 'pie',
