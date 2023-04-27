@@ -73,18 +73,16 @@
                       :config="form.type == 'struct'? tableConfig: tableConfigCollection"
                     >
                       <template v-slot:row="scope">
-                        <hite-select
+                        <hite-enum
                           v-if="scope.column.name === 'dataType'"
                           v-model="scope.row.dataType"
                           enum="monitor_indicator_data_type"
-                          :disabled="true"
-                        ></hite-select>
-                        <hite-select
+                        ></hite-enum>
+                        <hite-enum
                           v-if="scope.column.name === 'isCounter'"
                           v-model="scope.row.isCounter"
                           :options="is_counter_options"
-                          :disabled="true"
-                        ></hite-select>
+                        ></hite-enum>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey" disabled></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" disabled></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" disabled></hite-checkbox>
