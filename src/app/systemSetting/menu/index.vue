@@ -99,7 +99,7 @@
                             maxlength="50"
                             ref="form1"
                             :disabled="true"
-                            placeholder="请输入"
+                            :placeholder="isReadonly? '': '请输入'"
                           ></hite-input>
                         </hite-form-item>
                       </hite-row>
@@ -109,7 +109,7 @@
                             v-model="form.title"
                             maxlength="20"
                             :readonly="isReadonly"
-                            placeholder="请输入"
+                            :placeholder="isReadonly? '': '请输入'"
                           ></hite-input>
                         </hite-form-item>
                       </hite-row>
@@ -156,8 +156,7 @@
                       <hite-input
                         :rows="3"
                         v-model="form.description"
-                        placeholder="请输入                    
-                          "
+                        :placeholder="isReadonly? '': '请输入'"
                         type="textarea"
                         maxlength="255"
                         :readonly="isReadonly"
@@ -179,7 +178,7 @@
                           <hite-select
                             v-model="form.type"
                             :enum="'sso_menu_type'"
-                            placeholder="请选择"
+                            :placeholder="isReadonly? '': '请选择'"
                             :disabled="isReadonly"
                           ></hite-select>
                         </hite-form-item>
@@ -205,13 +204,13 @@
                             v-model="form.dashBoardName"
                             readonly="readonly"
                           >
-                            <svg-icon
-                              icon-class="select"
-                              slot="append"
-                              style="width: 16px; height: 16px"
-                              class-name="icon-search"
-                              @click="openDashBoard"
-                            />
+                            <div class="append-icon" slot="append" @click="openDashBoard">
+                              <svg-icon
+                                icon-class="select"
+                                style="width: 16px; height: 16px"
+                                class-name="icon-search"
+                              />
+                            </div>
                           </hite-input>
                         </hite-form-item>
                         <hite-form-item
@@ -221,16 +220,16 @@
                         >
                           <hite-input
                             v-model="form.path"
-                            placeholder="请输入"
+                            :placeholder="isReadonly? '': '请输入'"
                             :readonly="isReadonly"
                           >
-                            <svg-icon
-                              icon-class="eye-open"
-                              slot="append"
-                              style="width: 16px; height: 16px"
-                              class-name="eye-open"
-                              @click="toReviewPATH"
-                            />
+                            <div class="append-icon" slot="append" @click="toReviewPATH">
+                              <svg-icon
+                                icon-class="eye-open"
+                                style="width: 16px; height: 16px"
+                                class-name="eye-open"
+                              />
+                            </div>
                           </hite-input>
                         </hite-form-item>
                       </hite-row>
