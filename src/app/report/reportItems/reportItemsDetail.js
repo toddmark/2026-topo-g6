@@ -115,13 +115,17 @@ export default {
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
           this.elements.forEach((item, index) => {
             if(item.type == 'text') {
-              let textFieldExpression = item.textFieldExpression
-              const express = this.extractExpress(pReg, textFieldExpression)
               let text = ''
-              if(express.isExp) {
-                text = this.dataList[express.express]
+              if(typeof item.data !== 'undefined') {
+                text = item.data
               } else {
-                text = express.finalStr
+                let textFieldExpression = item.textFieldExpression
+                const express = this.extractExpress(pReg, textFieldExpression)
+                if(express.isExp) {
+                  text = this.dataList[express.express]
+                } else {
+                  text = express.finalStr
+                }
               }
               item.dataSource = text
             } else {
@@ -195,23 +199,33 @@ export default {
                   }
                 }
                 const obj = {}
+                const seriesObj = {}
                 for(let i = seriesData.length -1; i >= 0; i--) {
                   const data = seriesData[i]
                   if(seriesExpression.isExp) {
                     const willReplaceStr = fReg.exec(item.seriesExpression)[0]
-                    const key = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                    if(!obj[key]) {
-                      obj[key] = []
+                    const seriesName = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
+                    if(!seriesObj[seriesName]) {
+                      seriesObj[seriesName] = {}
                     }
-                    if(!xAxis.includes(data[categoryExpression.express])) {
-                      obj[key].unshift(data[valueExpression.express])
+                    if(!obj[seriesName]) {
+                      obj[seriesName] = []
+                    }
+                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
+                      seriesObj[seriesName][data[categoryExpression.express]] = 1
+                      obj[seriesName].unshift(data[valueExpression.express])
                     }
                   } else {
-                    if(!obj[seriesExpression.finalStr]) {
-                      obj[seriesExpression.finalStr] = []
+                    const seriesName = data[seriesExpression.finalStr]
+                    if(!seriesObj[seriesName]) {
+                      obj[seriesName] = {}
                     }
-                    if(!xAxis.includes(data[categoryExpression.express])) {
-                      obj[seriesExpression.finalStr].unshift(data[valueExpression.express])
+                    if(!obj[seriesName]) {
+                      obj[seriesName] = []
+                    }
+                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
+                      seriesObj[seriesName][data[categoryExpression.express]] = 1
+                      obj[seriesName].unshift(data[valueExpression.express])
                     }
                   }
                   
@@ -219,7 +233,6 @@ export default {
                     xAxis.unshift(data[categoryExpression.express])
                   }
                 }
-
                 for(let key in obj) {
                   series.push({
                     name: key,
@@ -227,6 +240,7 @@ export default {
                     data: obj[key]
                   })
                 }
+                
                 item.dataSource = {
                   xAxis,
                   title: {
@@ -252,23 +266,33 @@ export default {
                   }
                 }
                 const obj = {}
+                const seriesObj = {}
                 for(let i = seriesData.length -1; i >= 0; i--) {
                   const data = seriesData[i]
                   if(seriesExpression.isExp) {
                     const willReplaceStr = fReg.exec(item.seriesExpression)[0]
-                    const key = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                    if(!obj[key]) {
-                      obj[key] = []
+                    const seriesName = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
+                    if(!seriesObj[seriesName]) {
+                      seriesObj[seriesName] = {}
                     }
-                    if(!xAxis.includes(data[categoryExpression.express])) {
-                      obj[key].unshift(data[valueExpression.express])
+                    if(!obj[seriesName]) {
+                      obj[seriesName] = []
+                    }
+                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
+                      seriesObj[seriesName][data[categoryExpression.express]] = 1
+                      obj[seriesName].unshift(data[valueExpression.express])
                     }
                   } else {
-                    if(!obj[seriesExpression.finalStr]) {
-                      obj[seriesExpression.finalStr] = []
+                    const seriesName = data[seriesExpression.finalStr]
+                    if(!seriesObj[seriesName]) {
+                      seriesObj[seriesName] = {}
                     }
-                    if(!xAxis.includes(data[categoryExpression.express])) {
-                      obj[seriesExpression.finalStr].unshift(data[valueExpression.express])
+                    if(!obj[seriesName]) {
+                      obj[seriesName] = []
+                    }
+                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
+                      seriesObj[seriesName][data[categoryExpression.express]] = 1
+                      obj[seriesName].unshift(data[valueExpression.express])
                     }
                   }
                   if(!xAxis.includes(data[categoryExpression.express])) {
