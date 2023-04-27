@@ -77,9 +77,6 @@
    methods: {
     picClick(code, e) {
       this.sysCode = code
-      document.querySelectorAll('.pic-frame').forEach(item => {
-        item.classList.remove('active')
-      })
     },
     uploadImg() {
       this.$refs.fileInput.click()
