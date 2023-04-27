@@ -44,13 +44,11 @@
                 title="刷新"
               />
             </span>
-            <span class="tab-item-btn" @click="handleClose(tag)">
-              <!-- <i class="icon-item el-icon-close" title="关闭" @click="handleClose(tag)"></i> -->
+            <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'pandect' ">
               <svg-icon
                 class="icon-item white-close"
                 icon-class="white-close"
                 title="关闭"
-                @click="handleClose(tag)"
               />
             </span>
           </div>
@@ -69,20 +67,6 @@
 <script>
 import vuedraggable from "vuedraggable";
 import { requestFullScreen } from "@/utils";
-
-const homePageMenu = {
-  name: "pandect",
-  component: () => import("@/app/home/index.vue"),
-  title: "首页",
-  alwaysShow: true,
-  meta: {
-    title: "首页",
-    noCache: false,
-    url: "home/index.vue",
-    navs: ["首页"],
-  },
-  children: [],
-};
 
 export default {
   components: {
@@ -159,7 +143,7 @@ export default {
         query: this.querys(tag),
         fullPath: tag.fullPath,
       });
-      this.$emit("changeTopNav", tag.name);
+      this.$emit("changeTopNav");
     },
     initContextMenu() {
       // 鼠标点击其他位置时隐藏菜单
@@ -211,15 +195,26 @@ export default {
       //   this.$emit("fullScreen");
       requestFullScreen(document.querySelector(".app-main"));
     },
-    handleClose(tag) {
-      // this.$emit('close', tag)
+    handleClose(tag, index) {
       this.$closePage(tag, () => {
-        const pathName =
-          this.$store.state.tagsView.visitedViews &&
-          this.$store.state.tagsView.visitedViews.length > 0
-            ? this.$store.state.tagsView.visitedViews[0].name
-            : homePageMenu.name;
-        this.$toPage({ name: pathName });
+        const length = this.$store.state.tagsView.visitedViews && this.$store.state.tagsView.visitedViews.length? this.$store.state.tagsView.visitedViews.length: 0
+        if (length > 0) {
+          const nextTag = length >= (index + 1)? this.$store.state.tagsView.visitedViews[index]: this.$store.state.tagsView.visitedViews[index - 1]
+          this.$router.push({
+            path: nextTag.path,
+            query: this.querys(nextTag),
+            fullPath: nextTag.fullPath,
+          });
+          setTimeout(() => {
+            this.$emit("changeTopNav");
+          }, 0)
+        } else {
+          const pathName = 'pandect'
+          this.$toPage({ name: pathName });
+          setTimeout(() => {
+            this.$emit("changeTopNav");
+          }, 0)
+        }
       });
     },
     openMenu(tag, e) {
