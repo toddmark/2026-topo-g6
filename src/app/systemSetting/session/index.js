@@ -73,8 +73,8 @@ export default {
 
   methods: {
     addLogin() {
-      for(let v of this.page)
-        v.loginDuration = this.loginDuration(v.loginTime,v.name)
+      for (let v of this.page)
+        v.loginDuration = this.loginDuration(v.loginTime, v.name)
     },
 
     loadPageConfig() {
@@ -85,8 +85,8 @@ export default {
         for (let o of this.pageCopy) {
           //模糊查询
           if (o.name.indexOf(this.search.keywords) == -1
-            // && o.ip.indexOf(this.search.keywords) ==-1
-            // && o.token.indexOf(this.search.keywords) ==-1
+            && o.loginDuration.indexOf(this.search.keywords) == -1
+            && o.sessionId.indexOf(this.search.keywords) == -1
             && moment(o.loginTime).format("YYYY-MM-DD HH:mm:ss").indexOf(this.search.keywords) == -1
             && o.ip.indexOf(this.search.keywords) == -1) {
             this.page.splice(this.page.findIndex(v => v.id === o.id), 1)
@@ -114,9 +114,9 @@ export default {
     },
     advancedSearch(arr) {
       let res = []
-      if (arr.column == '' || arr.params == '')
+      if (arr.column == '' || (arr.params == '' && arr.comparison.toUpperCase() != "IS_N" && arr.comparison.toUpperCase() != "IS_NN"))
         return []
-      if (arr.comparison == "eq") {
+      if (arr.comparison.toUpperCase() == "EQ") {
         //等于!!this.page可能有问题？
         for (let o of this.page) {
           //debugger
@@ -125,8 +125,7 @@ export default {
             res.push(o.id)
         }
       }
-
-      else if (arr.comparison == "ne") {
+      else if (arr.comparison.toUpperCase() == "NE") {
         //不等于
         for (let o of this.page) {
           //debugger
@@ -135,26 +134,45 @@ export default {
             res.push(o.id)
         }
       }
-      else if (arr.comparison == "gt") {
-        //大于
-        for (let o of this.page) {
-          //debugger
-          //小于的存进去
-          if (o[arr.column] < arr.params)
-            res.push(o.id)
-        }
+      // else if (arr.comparison.toUpperCase() == "GT") {
+      //   //大于
+      //   for (let o of this.page) {
+      //     //debugger
+      //     //小于等于的存进去
+      //     if (o[arr.column] <= arr.params)
+      //       res.push(o.id)
+      //   }
+      // }
+      // else if (arr.comparison.toUpperCase() == "LT") {
+      //   //小于
+      //   for (let o of this.page) {
+      //     //debugger
+      //     //大于等于的存进去
+      //     if (o[arr.column] >= arr.params)
+      //       res.push(o.id)
+      //   }
+      // }
 
-      }
-      else if (arr.comparison == "lt") {
-        //小于
-        for (let o of this.page) {
-          //debugger
-          //大于的存进去
-          if (o[arr.column] > arr.params)
-            res.push(o.id)
-        }
-      }
-      else if (arr.comparison == "like") {
+      // else if (arr.comparison.toUpperCase() == "GE") {
+      //   //大于等于
+      //   for (let o of this.page) {
+      //     //debugger
+      //     //小于的存进去
+      //     if (o[arr.column] < arr.params)
+      //       res.push(o.id)
+      //   }
+      // }
+
+      // else if (arr.comparison.toUpperCase() == "LE") {
+      //   //小于等于
+      //   for (let o of this.page) {
+      //     //debugger
+      //     //大于的存进去
+      //     if (o[arr.column] > arr.params)
+      //       res.push(o.id)
+      //   }
+      // }
+      else if (arr.comparison.toUpperCase() == "LIKE") {
         //包含
         for (let o of this.page) {
           //debugger
@@ -162,8 +180,57 @@ export default {
           if (o[arr.column].indexOf(arr.params) == -1)
             res.push(o.id)
         }
-
       }
+      else if (arr.comparison.toUpperCase() == "NOT_LIKE") {
+        //不包含
+        for (let o of this.page) {
+          //debugger
+          //包含的存进去
+          if (o[arr.column].indexOf(arr.params) != -1)
+            res.push(o.id)
+        }
+      }
+      // else if (arr.comparison.toUpperCase() == "IN") {
+      //   //在列表中
+      //   for (let o of this.page) {
+      //     //不在列表中的存进去
+      //     if (JSON.parse(arr.params).indexOf(o[arr.column]) == -1)
+      //       res.push(o.id)
+      //   }
+      // }
+      // else if (arr.comparison.toUpperCase() == "N_I") {
+      //   //不在列表中
+      //   for (let o of this.page) {
+      //     //在列表中的存进去
+      //     if (JSON.parse(arr.params).indexOf(o[arr.column]) != -1)
+      //       res.push(o.id)
+      //   }
+      // }
+      // else if (arr.comparison.toUpperCase() == "BT") {
+      //   //介于
+      //   for (let o of this.page) {
+      //     //不介于的存进去
+      //     let temp = arr.params.split(',')
+      //     if (o[arr.column] < temp[0] || o[arr.column] > temp[1])
+      //       res.push(o.id)
+      //   }
+      // }
+      // else if (arr.comparison.toUpperCase() == "IS_N") {
+      //   //为空
+      //   for (let o of this.page) {
+      //     //不为空的存进去
+      //     if (o[arr.column] != "" && o[arr.column] != null )
+      //       res.push(o.id)
+      //   }     
+      // }
+      // else if (arr.comparison.toUpperCase() == "IS_NN") {
+      //   //不为空
+      //   for (let o of this.page) {
+      //     //为空的存进去
+      //     if (o[arr.column] == "" || o[arr.column] == null )
+      //       res.push(o.id)
+      //   }
+      // }
       return res
     },
     getData() {
@@ -172,8 +239,8 @@ export default {
           this.page = res.data
           // for(let o of this.page)
           //   o.loginDuration = this.loginDuration(o.loginTime)
-          for(let i=0;i<this.page.length;i++)
-            this.$set(this.page, i, {...this.page[i],loginDuration:this.loginDuration(this.page[i].loginTime)})
+          for (let i = 0; i < this.page.length; i++)
+            this.$set(this.page, i, { ...this.page[i], loginDuration: this.loginDuration(this.page[i].loginTime) })
           this.pageCopy = this.page.slice();
           //这里修改获取当前所有账户id和登录ip
           this.config.total = this.page.length;
@@ -184,31 +251,31 @@ export default {
     },
     //参数是登录时间，返回的是登录时长
     loginDuration(temp) {
-        // `this` 指向 vm 实例
-        //Uinix时间戳，代表的意义是从自 1970 年 1 月 1 日（00:00:00 GMT）以来的秒数
+      // `this` 指向 vm 实例
+      //Uinix时间戳，代表的意义是从自 1970 年 1 月 1 日（00:00:00 GMT）以来的秒数
 
-        let time = parseInt(new Date().getTime());
-        //多少秒
-        let now = Math.floor((time - temp) / 1000);
-        let h = 0;
-        let m = 0;
-        let s = 0;
-        if (now < 60) {
-          s = now
-          //debugger
-        } else if (3600 > now && now >= 60) {
-          m = Math.floor(now / 60)
-          s = (now - m * 60)
-          //debugger
-        } else if (now >= 3600) {
-          h = Math.floor(now / 3600)
-          m = Math.floor((now - h * 3600) / 60)
-          s = now - h * 3600 - m * 60
-          //debugger
-        }
-        //console.log(h,m,s,temp)
+      let time = parseInt(new Date().getTime());
+      //多少秒
+      let now = Math.floor((time - temp) / 1000);
+      let h = 0;
+      let m = 0;
+      let s = 0;
+      if (now < 60) {
+        s = now
         //debugger
-        return (h + "时" + m + "分" + s + "秒")
+      } else if (3600 > now && now >= 60) {
+        m = Math.floor(now / 60)
+        s = (now - m * 60)
+        //debugger
+      } else if (now >= 3600) {
+        h = Math.floor(now / 3600)
+        m = Math.floor((now - h * 3600) / 60)
+        s = now - h * 3600 - m * 60
+        //debugger
+      }
+      //console.log(h,m,s,temp)
+      //debugger
+      return (h + "时" + m + "分" + s + "秒")
     },
 
     sessionExit(row) {
@@ -293,6 +360,7 @@ export default {
     },
     addFilter() {
       this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
+      //this.search.filters.push({ column: "", comparison: "EQ", params: "",paramsFR: "",paramsBC: "",paramsArr: [], condition: "AND" });
     },
     delFilter(index) {
       this.search.filters.splice(index, 1);
@@ -343,6 +411,17 @@ export default {
           for (let ft of this.search.filters) {
             if (!this.isNullOrBlank(ft.column) && !this.isNullOrBlank(ft.comparison)) {
               config.filters.push(JSON.parse(JSON.stringify(ft)));
+              // if(ft.paramsFR != undefined && ft.paramsBC != undefined && (ft.paramsFR != "" || ft.paramsBC != "") && ft.comparison == "BT"){
+              //   ft.params = ft.paramsFR+','+ ft.paramsBC            
+              // }
+              // if(ft.paramsArr !== undefined && ft.paramsArr.length != 0 && (ft.comparison == "IN" || ft.comparison == "N_I")){
+              //   ft.params = JSON.stringify(ft.paramsArr)
+              // }
+              // let newobj = { ...ft }
+              // delete newobj.paramsFR
+              // delete newobj.paramsBC
+              // delete newobj.paramsArr
+              //config.filters.push(JSON.parse(JSON.stringify(newobj)));
             }
           }
         }
@@ -353,7 +432,10 @@ export default {
       //修改  this.$emit("load", config);
       this.loadPageConfig()
     },
-
+    changeHandle(index) {
+      //介于和在列表中的paramsFR等暂时不清空
+      this.search.filters[index].params = ""
+    }
   },
   watch: {
     "search.mode": {

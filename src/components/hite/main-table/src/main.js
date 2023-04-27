@@ -62,7 +62,7 @@ export default {
       this.loadPage();
     },
     addFilter() {
-      this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
+      this.search.filters.push({ column: "", comparison: "EQ", params: "",paramsFR: "",paramsBC: "",paramsArr: [], condition: "AND" });
     },
     delFilter(index) {
       this.search.filters.splice(index, 1);
@@ -112,7 +112,17 @@ export default {
         }else{
           for(let ft of this.search.filters){
             if(!this.isNullOrBlank(ft.column) && !this.isNullOrBlank(ft.comparison)){
-              config.filters.push(JSON.parse(JSON.stringify(ft)));
+              if(ft.paramsFR != undefined && ft.paramsBC != undefined && (ft.paramsFR != "" || ft.paramsBC != "") && ft.comparison == "BT"){
+                ft.params = ft.paramsFR+','+ ft.paramsBC            
+              }
+              if(ft.paramsArr !== undefined && ft.paramsArr.length != 0 && (ft.comparison == "IN" || ft.comparison == "N_I")){
+                ft.params = JSON.stringify(ft.paramsArr)
+              }
+              let newobj = { ...ft }
+              delete newobj.paramsFR
+              delete newobj.paramsBC
+              delete newobj.paramsArr
+              config.filters.push(JSON.parse(JSON.stringify(newobj)));
             }
           }
         }
@@ -122,6 +132,10 @@ export default {
       }
       this.$emit("load", config);
     },
+    changeHandle(index) {
+      //介于和在列表中的paramsFR等暂时不清空
+      this.search.filters[index].params = ""
+    }
   },
   watch: {
     "search.mode": {

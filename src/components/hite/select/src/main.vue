@@ -122,6 +122,11 @@ export default {
             this.finalOptions.push({ label: val, value: val });
           }
         }
+        if (this.first == true && this.selValue == "") {
+          this.selValue = this.finalOptions[0].value;
+          this.$emit("input", this.selValue); //值回显父组件
+          this.$emit("change", this.selValue); // change事件
+        }
         //读不到option属性
       } else if (
         this.enum != "failed" &&

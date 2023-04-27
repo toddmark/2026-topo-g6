@@ -143,7 +143,7 @@
                                   style="transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
                               </div> -->
                             </img-sele-upload>
-                            <div class="avater-word" v-if="form.icon == ''">
+                            <div class="avater-word" v-if="form.icon == ''  && !isReadonly">
                               <span>(请上传图片,尺寸16*16像素)</span>
                             </div>
                           </div>

@@ -20,16 +20,42 @@
     <div class="filter-group" v-if="search.mode == 'advanced'">
       <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
         <el-col :span="6">
-          <hite-select v-model="filter.column" :options="search.columns">
+          <hite-select v-model="filter.column" :options="search.columns" first>
           </hite-select>
         </el-col>
         <el-col :span="4">
-          <hite-select v-model="filter.comparison" :enum="'system_comparison'">
+          <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeHandle(index)">
           </hite-select>
         </el-col>
-        <el-col :span="10">
-          <el-input v-model="filter.params"></el-input>
-        </el-col>
+        <div v-if="filter.comparison.toUpperCase() == 'IS_N' || filter.comparison.toUpperCase() == 'IS_NN' " >
+          <el-col :span="10">
+          </el-col>
+        </div>
+        <div v-else-if="filter.comparison.toUpperCase() == 'BT'" >
+          <el-col :span="5">
+            <el-input v-model="filter.paramsFR"></el-input>
+          </el-col>
+          <el-col :span="5">
+            <el-input v-model="filter.paramsBC"></el-input>
+          </el-col>
+        </div>
+        <div v-else-if="filter.comparison.toUpperCase() == 'IN' || filter.comparison.toUpperCase() == 'N_I' " >
+          <el-col :span="5">
+            <el-select
+              v-model="filter.paramsArr"
+              multiple
+              filterable
+              allow-create
+              default-first-option
+              placeholder="请输入并回车">
+            </el-select>
+          </el-col>
+        </div>
+        <div v-else>
+          <el-col :span="10">
+            <el-input v-model="filter.params"></el-input>
+          </el-col>
+        </div>
         <el-col :span="4">
           <i v-if="index === (search.filters.length-1)" class="add-row el-icon-plus" @click="addFilter"></i>
           <i v-if="search.filters.length !== 1" class="add-row el-icon-minus" @click="delFilter(index)"></i>
@@ -167,5 +193,38 @@
       background: #3D4355;
     }
   }
+
+
+  ::v-deep {
+  .el-tag.el-tag--info {
+    box-sizing: border-box;
+    border-color: transparent;
+    margin: 0;
+    margin-left: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+    height: 24px;
+    line-height: 24px;
+    background-color: #414654;
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    border-radius: 4px 4px 4px 4px;
+    .el-select__tags-text {
+      font-size: 14px;
+      font-weight: 400;
+      color: #39ADFF;
+      line-height: 24px;
+    }
+    .el-icon-close {
+      right: 0;
+      top: 1px;
+      margin-left: 6px;
+    }
+  }
+    
+  
+}
+
 }
 </style>

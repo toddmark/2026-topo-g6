@@ -1,5 +1,5 @@
 <template>
-  <div class="container session-container">   
+  <div class="container session-container">
     <div class="main-wrapper">
       <div class="main-content">
         <div class="table-wrapper">
@@ -33,7 +33,12 @@
             <div class="split-line"></div>
             <div class="header-wrapper clearfix">
               <!-- 修改 -->
-              <hite-permission-button type="primary" permission="sso:session:del" @click="sessionExitAll">强制退出</hite-permission-button>
+              <hite-permission-button
+                type="primary"
+                permission="sso:session:del"
+                @click="sessionExitAll"
+                >强制退出</hite-permission-button
+              >
             </div>
           </div>
           <div class="filter-group" v-if="search.mode == 'advanced'">
@@ -43,19 +48,64 @@
               :gutter="20"
             >
               <hite-col :span="6">
-                <hite-select v-model="filter.column" :options="search.columns">
+                <hite-select
+                  v-model="filter.column"
+                  :options="search.columns"
+                  first
+                >
                 </hite-select>
               </hite-col>
               <hite-col :span="4">
                 <hite-select
                   v-model="filter.comparison"
                   :enum="'system_comparison'"
+                  :ignore="['GT','LT','GE','LE','IN','N_I','BT','IS_N','IS_NN']"
+                  @change="changeHandle(index)"
                 >
                 </hite-select>
               </hite-col>
               <hite-col :span="10">
                 <hite-input v-model="filter.params"></hite-input>
               </hite-col>
+              <!-- <div
+                v-if="
+                  filter.comparison.toUpperCase() == 'IS_N' ||
+                  filter.comparison.toUpperCase() == 'IS_NN'
+                "
+              >
+                <hite-col :span="10"> </hite-col>
+              </div>
+              <div v-else-if="filter.comparison.toUpperCase() == 'BT'">
+                <hite-col :span="5">
+                  <hite-input v-model="filter.paramsFR"></hite-input>
+                </hite-col>
+                <hite-col :span="5">
+                  <hite-input v-model="filter.paramsBC"></hite-input>
+                </hite-col>
+              </div>
+              <div
+                v-else-if="
+                  filter.comparison.toUpperCase() == 'IN' ||
+                  filter.comparison.toUpperCase() == 'N_I'
+                "
+              >
+                <hite-col :span="5">
+                  <el-select
+                    v-model="filter.paramsArr"
+                    multiple
+                    filterable
+                    allow-create
+                    default-first-option
+                    placeholder="请输入并回车"
+                  >
+                  </el-select>
+                </hite-col>
+              </div>
+              <div v-else>
+                <hite-col :span="10">
+                  <hite-input v-model="filter.params"></hite-input>
+                </hite-col>
+              </div> -->
               <hite-col :span="4">
                 <i
                   v-if="index === search.filters.length - 1"
@@ -83,8 +133,7 @@
               @sortChange="onSortChange"
               @current="onCurrent"
               @rowClick="onRowClick"
-              @rowDBClick="onRowDBClick"
-              
+              @rowDBClick="onRowDBClick"   
             >
             <!-- :rowkey="isUpdate" -->
               <template #row="scope">
@@ -99,7 +148,7 @@
             </hite-static-table>
           </div>
           <div class="pagination" v-if="page && config.total > 10">
-            <el-pagination
+            <hite-pagination
               ref="pagination"
               :page-sizes="[10, 20, 50, 100]"
               layout="total, sizes, prev, pager, next, jumper"
@@ -110,7 +159,7 @@
               @current-change="onPageNumChange"
               popper-class="select_bottom"
             >
-            </el-pagination>
+            </hite-pagination>
           </div>
         </div>
       </div>
@@ -136,6 +185,11 @@
       }
       .input-with-select {
         width: 400px;
+      }
+      .search-wrapper {
+        cursor: pointer;
+        padding: 0 8px;
+        margin-right: -8px;
       }
       .el-radio-group {
         border-radius: 4px;
