@@ -309,6 +309,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
+          this.$refs.form.clearValidate()
           this.nodeId = data.id
           this.mode = 'review'
           this.showIndicatorTable = false
@@ -328,6 +329,7 @@ export default {
           })  
         })
       } else {
+        this.$refs.form.clearValidate()
         this.nodeId = data.id
         this.mode = 'review'
         this.showIndicatorTable = false
@@ -402,6 +404,8 @@ export default {
             if(flag) {
               this.showIndicatorTable = true
             }
+            this.form.id = null
+            this.oriId = null
             this.toAdd()
           }
         } else {
@@ -555,6 +559,7 @@ export default {
       if(this.form.id != null && this.form.id != '') {
         this.oriId = this.form.id
       }
+      this.$refs.form.clearValidate()
       this.mode = 'add'
       this.form = {
         id: null,
@@ -574,6 +579,7 @@ export default {
         this.oriId = this.form.id
       }
       this.mode = 'edit'
+      this.$refs.form.clearValidate()
     },
 
     goBack() {
@@ -583,8 +589,9 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => { 
+          this.$refs.form.clearValidate()
           this.mode = 'review'
-          this.templateChange(this.oriId)
+          this.oriId != null && this.templateChange(this.oriId)
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -592,8 +599,9 @@ export default {
           })    
         })
       } else {
+        this.$refs.form.clearValidate()
         this.mode = 'review'
-        this.templateChange(this.oriId)
+        this.oriId != null && this.templateChange(this.oriId)
       }
     },
     // 新增模板规则页面
