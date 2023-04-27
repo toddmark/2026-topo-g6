@@ -188,6 +188,9 @@ export default {
       newAlarmRuleActiveNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       dialogNewRuleVisible: false,
+      oriId: null,
+      formJson: '',
+      nodeId: null
     }
 
   },
@@ -272,6 +275,7 @@ export default {
       this.tempData = JSON.parse(JSON.stringify(row))
     },
     getFirstLeaf(data) {
+      this.nodeId = data.id
       this.form.resourceClass = data.name
       this.getDefaultForm()
       this.getNodeTemplateList()
@@ -299,19 +303,47 @@ export default {
       })
     },
     moNodeClick(data) {
-      this.mode = 'review'
-      this.showIndicatorTable = false
-      this.form.resourceClass = data.name
-      this.getDefaultForm(true)
-      this.getNodeTemplateList()
-      this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.id);
-      })
+      if(this.formJson !== JSON.stringify(this.form)) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.nodeId = data.id
+          this.mode = 'review'
+          this.showIndicatorTable = false
+          this.form.resourceClass = data.name
+          this.getDefaultForm(true)
+          this.getNodeTemplateList()
+          this.$nextTick(() => {
+            this.$refs.resourceTree.setCurrentKey(data.id);
+          })
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+          this.$nextTick(() => {
+            this.$refs.resourceTree.setCurrentKey(this.nodeId);
+          })  
+        })
+      } else {
+        this.nodeId = data.id
+        this.mode = 'review'
+        this.showIndicatorTable = false
+        this.form.resourceClass = data.name
+        this.getDefaultForm(true)
+        this.getNodeTemplateList()
+        this.$nextTick(() => {
+          this.$refs.resourceTree.setCurrentKey(data.id);
+        })
+      }
     },
-    templateChange() {
-      moTemplateService.getTemplate(this.form.id).then(res => {
+    templateChange(id) {
+      moTemplateService.getTemplate(id).then(res => {
         if (res.status == 200) {
           this.form = res.data
+          this.formJson = JSON.stringify(this.form)
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {
@@ -343,6 +375,7 @@ export default {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
+            this.formJson = JSON.stringify(this.form)
             this.alarmRulePage = {}
             this.form.detectors.forEach(detector => {
               if(!this.alarmRulePage[detector.indicator.name]) {
@@ -407,11 +440,6 @@ export default {
           retries: item.retries,
           retryInterval: item.retryInterval
         }))
-        // this.$refs.indicatorTable.getSelection().forEach(item => {
-          //   if(this.alarmRulePage[item.indicator] && this.alarmRulePage[item.indicator].length > 0) {
-            //     this.form.detectors.push(...this.alarmRulePage[item.indicator])
-            //   }
-            // })
       } else {
         this.form.indicators = []
       }
@@ -431,7 +459,9 @@ export default {
                   type: 'success'
                 })
                 this.form.id = res.data.id
-                this.templateChange()
+                this.templateChange(this.form.id)
+                this.mode = 'review'
+                this.getNodeTemplateList()
               } else {
                 this.$message.error(res.message)
               }
@@ -443,7 +473,9 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.templateChange()
+                this.templateChange(this.form.id)
+                this.mode = 'review'
+                this.getNodeTemplateList()
               } else {
                 this.$message.error(res.message)
               }
@@ -513,13 +545,16 @@ export default {
             message: '成功',
             type: 'success'
           })
-          this.templateChange()
+          this.templateChange(this.form.id)
         } else {
           this.$message.error(res.message)
         }
       })
     },
     toAdd() {
+      if(this.form.id != null && this.form.id != '') {
+        this.oriId = this.form.id
+      }
       this.mode = 'add'
       this.form = {
         id: null,
@@ -532,13 +567,34 @@ export default {
         indicators: [],
         detectors: []
       }
+      this.formJson = JSON.stringify(this.form)
     },
     toEdit() {
+      if(this.form.id != null && this.form.id != '') {
+        this.oriId = this.form.id
+      }
       this.mode = 'edit'
     },
 
     goBack() {
-      this.mode = 'review'
+      if(this.formJson !== JSON.stringify(this.form)) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => { 
+          this.mode = 'review'
+          this.templateChange(this.oriId)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })    
+        })
+      } else {
+        this.mode = 'review'
+        this.templateChange(this.oriId)
+      }
     },
     // 新增模板规则页面
     saveConfirmRules() {
@@ -568,7 +624,7 @@ export default {
                 flag: "1",
                 description: "",
               }
-              this.templateChange()
+              this.templateChange(this.form.id)
             } else {
               this.$message.error(res.message);
             }
