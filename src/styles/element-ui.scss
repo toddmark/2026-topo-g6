@@ -371,6 +371,16 @@
 .el-cascader {
   width: 100%;
 }
+.el-tooltip__popper, .el-tooltip__popper.is-dark {
+  max-width: 800px;
+  background: #373C48;
+  border-radius: 4px 4px 4px 4px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: #FFFFFF;
+  padding: 8px;
+}
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
 // ####### element tab组件样式开始 ##########
