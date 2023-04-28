@@ -16,7 +16,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="表单标识" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入" :disabled="true"></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入" maxlength="20" :disabled="true"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -28,7 +28,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="表单名称" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
+                      <hite-input v-model="form.label" maxlength="50" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -40,7 +40,7 @@
                 <hite-row>
                   <hite-col>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入
+                      <hite-input v-model="form.description" maxlength="255" type="textarea" :rows="3" placeholder="请输入
                           "></hite-input>
                     </hite-form-item>
                   </hite-col>

@@ -24,6 +24,7 @@
                         <hite-input
                           v-model="form.name"
                           placeholder="请输入"
+                          maxlength="20"
                         ></hite-input>
                       </hite-form-item>
                     </hite-col>
@@ -43,6 +44,7 @@
                         <hite-input
                           v-model="form.label"
                           placeholder="请输入"
+                          maxlength="50"
                         ></hite-input>
                       </hite-form-item>
                     </hite-col>
@@ -59,6 +61,7 @@
                           v-model="form.description"
                           type="textarea"
                           :rows="3"
+                          maxlength="255"
                           placeholder="请输入
                           "
                         ></hite-input>

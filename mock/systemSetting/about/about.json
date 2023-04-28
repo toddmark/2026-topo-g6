@@ -43,24 +43,6 @@
       "Authorized":120,
       "used":20,
       "remain":100
-    },{
-      "id":7,
-      "nodeType":"数据库",
-      "Authorized":120,
-      "used":20,
-      "remain":100
-    },{
-      "id":8,
-      "nodeType":"数据库",
-      "Authorized":120,
-      "used":20,
-      "remain":100
-    },{
-      "id":9,
-      "nodeType":"数据库",
-      "Authorized":120,
-      "used":20,
-      "remain":100
     }]
 
   }

@@ -1,5 +1,5 @@
-<!-- 之前是全部截取的，viewBox="0 0 199 844" -->
-<svg width="199" height="844" viewBox="20 20 169 744" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- 之前是全部截取的，原先viewBox="0 0 199 844"，现在使用preserveAspectRatio属性 viewbox="x, y, width, height"-->
+<svg width="199" preserveAspectRatio="none" height="844" viewBox="20 20 169 744" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M4 8.00002C4 3.58175 7.58172 0 12 0H195V836H12C7.58173 836 4 832.418 4 828V8.00002Z" fill="url(#paint0_linear_3408_2202)"/>
 <mask id="mask0_3408_2202" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="4" y="0" width="403.66" height="836">
 <path d="M4 8.00002C4 3.58175 7.58172 0 12 0H195V836H12C7.58173 836 4 832.418 4 828V8.00002Z" fill="url(#paint1_linear_3408_2202)"/>
