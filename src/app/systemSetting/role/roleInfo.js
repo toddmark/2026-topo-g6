@@ -38,7 +38,7 @@ export default {
       tableConfigSelected: {
         selectMode: "null",
         columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
-        { name: "status", label: "状态", width: 10, type: 'template' },
+        { name: "status", label: "状态", width: 10, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 20 },
         { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },

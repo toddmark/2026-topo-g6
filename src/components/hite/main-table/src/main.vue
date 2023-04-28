@@ -20,14 +20,30 @@
     <div class="filter-group" v-if="search.mode == 'advanced'">
       <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
         <el-col :span="6">
-          <hite-select v-model="filter.column" :options="search.columns" first>
+          <hite-select v-model="filter.column" :options="search.columns" first @change="changeHandle(index)">
           </hite-select>
         </el-col>
-        <el-col :span="4">
-          <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeHandle(index)">
-          </hite-select>
-        </el-col>
-        <div v-if="filter.comparison.toUpperCase() == 'IS_N' || filter.comparison.toUpperCase() == 'IS_NN' " >
+        <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
+          <el-col :span="4">
+            <hite-select v-model="filter.comparison" :enum="'system_comparison'" :ignore="['GT','LT','GE','LE','LIKE','NOT_LIKE','BT','IS_N','IS_NN']"  @change="changeCom(index)" first>
+            </hite-select>
+          </el-col>
+        </div>
+        <div v-else>
+          <el-col :span="4">
+            <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeCom(index)" first>
+            </hite-select>
+          </el-col>
+        </div>
+        <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
+          <el-col :span="10">
+            <hite-select
+              v-model="filter.params"
+              :enum = "enumMap[filter.column]"
+            ></hite-select>
+          </el-col>
+        </div>
+        <div v-else-if="filter.comparison.toUpperCase() == 'IS_N' || filter.comparison.toUpperCase() == 'IS_NN' " >
           <el-col :span="10">
           </el-col>
         </div>

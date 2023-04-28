@@ -28,12 +28,16 @@ export default {
         filters: [],
         columns: []
       },
-      sort: {}
+      sort: {},
+      enumMap: {}
     }
   },
   created() {
     if (this.config.columns != null && this.config.columns.length > 0) {
       for (let column of this.config.columns) {
+        if(column.enum != undefined && column.enum != ""){
+          this.enumMap[column.name] = column.enum;
+        }
         if (column.search === false || column.search === "false") {
         } else {
           this.search.columns.push({ value: column.name, label: column.label });
@@ -134,6 +138,10 @@ export default {
     },
     changeHandle(index) {
       //介于和在列表中的paramsFR等暂时不清空
+      this.search.filters[index].params = ""
+      this.search.filters[index].comparison = ""
+    },
+    changeCom(index) {
       this.search.filters[index].params = ""
     }
   },
