@@ -40,7 +40,7 @@ export default {
         }
         if (column.search === false || column.search === "false") {
         } else {
-          this.search.columns.push({ value: column.name, label: column.label });
+          this.search.columns.push({ value: column.name, label: column.label, isBoolean: column.isBoolean? true: false });
         }
       }
     }
@@ -126,6 +126,7 @@ export default {
               delete newobj.paramsFR
               delete newobj.paramsBC
               delete newobj.paramsArr
+              delete newobj.isBoolean
               config.filters.push(JSON.parse(JSON.stringify(newobj)));
             }
           }
@@ -136,10 +137,22 @@ export default {
       }
       this.$emit("load", config);
     },
-    changeHandle(index) {
+    changeHandle(index,val) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
       this.search.filters[index].comparison = ""
+      if(this.search.columns && this.search.columns.length > 0) {
+        for(let col of this.search.columns){
+          if(col.value == val) {
+            this.search.filters[index].isBoolean = false
+            if(col.isBoolean) {
+              this.search.filters[index].isBoolean = true
+            } 
+            break
+          }
+        }
+      }
+      
     },
     changeCom(index) {
       this.search.filters[index].params = ""
