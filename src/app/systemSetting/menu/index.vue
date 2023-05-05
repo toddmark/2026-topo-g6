@@ -184,11 +184,20 @@
                         </hite-form-item>
                         <hite-form-item
                           :label="form.parameters.form"
-                          v-if="form.type === 'form'"
+                          v-if="form.type === 'form' && !isReadonly"
                         >
                           <form-select
                             v-model="form.parameters.form"
                           ></form-select>
+                        </hite-form-item>
+                        <hite-form-item
+                          :label="form.parameters.form"
+                          v-else-if="form.type === 'form' && isReadonly"
+                        >
+                          <hite-input
+                            v-model="form.parameters.form"
+                            readonly
+                          ></hite-input>
                         </hite-form-item>
                         <hite-form-item
                           label="仪表盘"
