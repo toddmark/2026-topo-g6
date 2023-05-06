@@ -16,7 +16,6 @@ export default {
 
       activeName1: ['1', '2'],
 
-
       //账户selected表      
       currentPageAccount: 1,
       totalCountAccount: 0,
@@ -55,7 +54,6 @@ export default {
     }
   },
   created() {
-    //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
   activated() {
@@ -65,10 +63,6 @@ export default {
     loadPageAccountSelected() {
       accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此账户组详细信息成功",
-          //   type: 'success',
-          // });
           if (res.data == null)
             return false
           this.tableAccountSelected = []
@@ -80,14 +74,9 @@ export default {
         }
       })
     },
-
     loadPageRoleSelected() {
       accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此账户组有哪些role成功",
-          //   type: 'success',
-          // });
           if (res.data == null)
             return false
           this.tableRoleSelected = []
@@ -103,10 +92,6 @@ export default {
     getData() {
       accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此账户组有哪些account成功",
-          //   type: 'success',
-          // });
           this.form = res.data ? res.data : {}
         } else {
           this.$message.error(res.message);
@@ -115,7 +100,6 @@ export default {
       this.loadPageAccountSelected()
       this.loadPageRoleSelected()
     },
-
 
     accountGroupBack() {
       this.$router.go(-1)
@@ -131,8 +115,6 @@ export default {
         },
       })
     },
-
-
 
     handleSizeChangeAccountSelected(val) {
       this.pageSizeAccount = val;

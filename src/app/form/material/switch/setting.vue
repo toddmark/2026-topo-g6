@@ -44,7 +44,6 @@
           <el-switch v-model="element.parameters.required"></el-switch>
         </el-form-item>
         <el-form-item label="关联字段">
-          <!-- element.property是表中某个字段 -->
           <property-select
             v-model="element.property"
             :form-class="formClass"

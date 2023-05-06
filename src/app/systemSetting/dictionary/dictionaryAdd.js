@@ -24,20 +24,16 @@ export default {
           { required: true, message: '请输入字典标识', trigger: 'blur' }
         ],
         options: [
-          { required: true, message: '请新增选项', trigger: 'blur'  }
+          { required: true, message: '请新增选项', trigger: 'blur' }
         ]
       },
       activeNames: ['1', '2'],
-      // dictionaryTableData: [],
       dictionaryTotalCount: 0,
-      // 默认显示第几页
       dictionaryCurrentPage: 1,
-      // 个数选择器（可修改）
       dictionaryPageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
       dictionaryPageSize: 10,
       dictionaryNO: null,
-      dataType_options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}],
+      dataType_options: [{ value: "boolean", label: "布尔" }, { value: "string", label: "字符串" }, { value: "number", label: "数字" }],
       boolean_options: ["true", "false"],
 
       tableConfig: {
@@ -49,25 +45,25 @@ export default {
           width: 200,
           actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
           {
-            name: "moveUp", label: "上移", icon: "dictionary-top", immediate:true , isPermission: 'false', act: this.moveUp, validate: (row, index) => {
+            name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, isPermission: 'false', act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate:true , isPermission: 'false', act: this.toTop, validate: (row, index) => {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate: true, isPermission: 'false', act: this.toTop, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate:true , isPermission: 'false', act: this.moveDown, validate: (row, index) => {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate: true, isPermission: 'false', act: this.moveDown, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
           },
           {
-            name: "toBottom", label: "置底", icon: "dictionary-download", immediate:true , isPermission: 'false', act: this.toBottom, validate: (row, index) => {
+            name: "toBottom", label: "置底", icon: "dictionary-download", immediate: true, isPermission: 'false', act: this.toBottom, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
@@ -81,7 +77,6 @@ export default {
   created() {
   },
 
-
   methods: {
     goback() {
       this.$router.go(-1)
@@ -89,14 +84,6 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          // if (this.form.name == '') {
-          //   this.$message({
-          //     message: '字典标识漏填',
-          //     type: 'warning',
-          //   });
-          //   return false;
-          // }
-          //字典标识重复是由后端判断的对吗？
           var numReg = /^[a-zA-Z_]+$/
           var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
@@ -106,7 +93,6 @@ export default {
             })
             return false
           }
-
           if (this.form.options.length == 0) {
             this.$message({
               message: '请填写至少一个选项',
@@ -114,8 +100,6 @@ export default {
             });
             return false;
           }
-          //console.log("进入save")
-          //console.log(this.form.options)
           let optionValue = []
           let optionLabel = []
           for (let val of this.form.options.values()) {
@@ -127,10 +111,7 @@ export default {
                 type: 'warning',
               })
               return false
-              //if(this.form.dataType == "boolean" && this.form.options.value.toLowerCase() != "true")
             }
-
-
 
             var numReg = /^[0-9]+$/
             var numRe = new RegExp(numReg)
@@ -164,15 +145,14 @@ export default {
             return false;
           }
 
-
           if (this.form.label == '')
             this.form.label = this.form.name
-
           this.back.name = this.form.name
           this.back.label = this.form.label
           this.back.dataType = this.form.dataType
           this.back.description = this.form.description
           this.back.options = this.form.options
+
           dictionaryService.addDictionary(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -180,9 +160,8 @@ export default {
                 type: 'success'
               });
               this.$toPage({ name: 'dictionary' }, true)
-            } else {
-              this.$message.error(res.message);
-            }
+            } else
+              this.$message.error(res.message)
           })
           dictionaryService.cacheDictionary()
         } else {
@@ -191,19 +170,9 @@ export default {
       });
     },
     createOption() {
-      //this.form.options.push({optionType: 2})
-      //this.form.options.push({id: this.id})
       this.form.options.push({})
-      //this.id = this.id+1
     },
     delOption(row, index) {
-      // if (row.optionType == '1') {
-      //   this.$message({
-      //     message: '系统标识数据，不能删除',
-      //     type: 'warning'
-      //   });
-      //   return
-      // }
       this.form.options.splice(index, 1)
     },
     toTop(row, index) {

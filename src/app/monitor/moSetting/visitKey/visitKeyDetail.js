@@ -24,8 +24,6 @@ export default {
     }
   },
   created() {
-    //this.$store.getters.resourceInfo["Resource"]
-    //this.$store.getters.dictionaryInfo["system_flag"]
     this.name = this.$route.params.name
     this.getData()
   },
@@ -41,8 +39,9 @@ export default {
           this.$message.error(val + "里没有field值")
         }
         else {
-          for (var key in res.properties)
+          for (var key in res.properties) {
             this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+          }
         }
       }
     }
@@ -54,17 +53,13 @@ export default {
       else
         return true
     },
-    // receive(val) {
-    //   this.properties = []
-    //   this.properties = val
-    // },
     getData() {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
           let sto = this.$store.getters.resourceInfo[this.form.resourceClass]
           this.properties.splice(0, this.properties.length)
-          for (var key in sto.properties){
+          for (var key in sto.properties) {
             this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });
           }
         } else {

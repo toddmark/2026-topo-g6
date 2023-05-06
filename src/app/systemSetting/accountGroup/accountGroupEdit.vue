@@ -12,7 +12,6 @@
         >
       </div>
       <div class="main-content">
-        <!-- 这里是账户组的新增的表单 -->
         <hite-collapse v-model="activeName1">
           <hite-form
             ref="form"
@@ -62,7 +61,6 @@
 
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
-                <!-- 这里是account的表单 -->
                 <hite-form-item label="账户" prop="account">
                   <div style="border: 1px solid #20242f">
                     <div class="a-wrapper">
@@ -150,8 +148,6 @@
                   >
                   </el-pagination>
                 </div>
-
-                <!-- 这里是role的表单 -->
                 <hite-form-item
                   label="角色"
                   prop="role"
@@ -212,7 +208,6 @@
       </div>
     </div>
 
-    <!-- 显示全部account的表格 -->
     <hite-dialog
       destroy-on-close
       append-to-body
@@ -268,7 +263,6 @@
       </div>
     </hite-dialog>
 
-    <!-- 显示全部role的表格 -->
     <hite-dialog
       destroy-on-close
       append-to-body

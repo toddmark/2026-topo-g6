@@ -1,5 +1,4 @@
 <template>
-  <!-- model表单数据对象 -->
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <el-form-item prop="currentValue" :label="element.label">
       <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" :precision="element.parameters.precision" :controls-position="element.parameters.controlsPosition" 
@@ -73,10 +72,6 @@ export default {
   methods: {
     setCurrentValue(val) {
       this.shell.currentValue = val;
-      // if(val != null){
-      //   //this.data是pad-view里传来的currentValue，是表面的值
-      //   this.shell.currentValue = this.data[this.element.property];
-      // }
     },
     onFocus(event) {
       this.$emit("focus", event);

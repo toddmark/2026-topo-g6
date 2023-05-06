@@ -3,15 +3,24 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
-        <hite-permission-button type="primary" permission="sso:account:edit" @click="accountEdit">编辑</hite-permission-button>
-        <hite-permission-button type="primary" permission="sso:account:add" @click="accountAdd">新增</hite-permission-button>
+        <hite-permission-button
+          type="primary"
+          permission="sso:account:edit"
+          @click="accountEdit"
+          >编辑</hite-permission-button
+        >
+        <hite-permission-button
+          type="primary"
+          permission="sso:account:add"
+          @click="accountAdd"
+          >新增</hite-permission-button
+        >
       </div>
       <div class="main-content">
         <hite-collapse v-model="activeName1">
           <hite-form ref="form" :model="form" label-width="100px">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <!-- 每行24分栏 -->
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="账户" prop="name">
@@ -75,12 +84,8 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="微信">
-                      <div v-show="false === weiXin"
-                        >未绑定</div
-                      >
-                      <div v-show="true === weiXin"
-                        >已绑定</div
-                      >
+                      <div v-show="false === weiXin">未绑定</div>
+                      <div v-show="true === weiXin">已绑定</div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -96,12 +101,8 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="钉钉">
-                      <div v-show="false === dingDing"
-                        >未绑定</div
-                      >
-                      <div v-show="true === dingDing"
-                        >已绑定</div
-                      >
+                      <div v-show="false === dingDing">未绑定</div>
+                      <div v-show="true === dingDing">已绑定</div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

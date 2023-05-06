@@ -3,11 +3,20 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
-        <hite-permission-button type="primary" permission="sso:group:edit" @click="accountGroupEdit">编辑</hite-permission-button>
-        <hite-permission-button type="primary" permission="sso:group:add" @click="accountGroupAdd">新增</hite-permission-button>
+        <hite-permission-button
+          type="primary"
+          permission="sso:group:edit"
+          @click="accountGroupEdit"
+          >编辑</hite-permission-button
+        >
+        <hite-permission-button
+          type="primary"
+          permission="sso:group:add"
+          @click="accountGroupAdd"
+          >新增</hite-permission-button
+        >
       </div>
       <div class="main-content">
-        <!-- 这里是账户组的新增的表单 -->
         <hite-collapse v-model="activeName1">
           <hite-form ref="form" :model="form" label-width="100px">
             <hite-collapse-item title="基本信息" name="1">
@@ -115,8 +124,6 @@
                   >
                   </el-pagination>
                 </div>
-
-                <!-- 这里是role的表单 -->
                 <hite-form-item label="角色" style="margin-top: 20px">
                   <hite-static-table
                     ref="tableRoleSelected"
@@ -130,7 +137,6 @@
                   >
                   </hite-static-table>
                 </hite-form-item>
-
                 <div class="pagination">
                   <el-pagination
                     @size-change="handleSizeChangeRoleSelected"

@@ -105,6 +105,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       } else if (category.url == "form/config/index.vue") {
+        //form动态配置submenu
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         subRoute.props = category.parameters.props;
         Object.assign(subRoute.props, {name: subRoute.name})

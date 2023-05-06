@@ -2,17 +2,6 @@
     "status": 200,
     "message": "success",
     "data":[{
-      "id":1,
-      1"accountName": "admin1",
-      1"mobile": "15345668799",
-      "personnel": "",
-      1"status": "正常",
-      1"updatedTime": "2022-09-24 13:33:00",
-      1"flag":0, 
-      "userId": -1,
-      
-      "role":[1,2,3]
-    },{
       "id":2,
       "accountName": "admin2",
       "mobile": "18921456766",

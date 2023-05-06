@@ -5,10 +5,6 @@ import permissionService from '@/api/permission/permissionService.js';
 
 export default {
   name: 'roleInfo',
-  // cwt12.5修改点击事件后，子组件接收属性，categories遍历显示
-
-
-  //这里是不能修改account的
   data() {
     return {
       form: {
@@ -22,9 +18,7 @@ export default {
         updatedBy: "",
         updatedTime: ""
       },
-      //这个是当前账户选择了什么role角色
       tableAccountSelected: [],
-
 
       currentPageSelected: 1,
       totalCountSelected: 0,
@@ -32,8 +26,6 @@ export default {
       pageSizeSelected: 10,
 
       activeName1: ['1', '2', '3'],
-
-
 
       tableConfigSelected: {
         selectMode: "null",
@@ -63,7 +55,6 @@ export default {
     }
   },
   created() {
-    //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
   activated() {
@@ -261,7 +252,7 @@ export default {
       for (var key in data.properties){
         this.columns.push({ label: data.properties[key].label, value: data.properties[key].name });
       }
-        //this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
+      //this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
       const permissionObj = this.dataPermissionObj['cmdb:resource:'+this.rowPermission.name+':view']
       this.vmodel = permissionObj? JSON.parse(JSON.stringify(permissionObj.dataExpression)): null
       this.dialogRowPermissonVisible = true
@@ -291,12 +282,7 @@ export default {
     getData() {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此角色详细信息成功",
-          //   type: 'success',
-          // });
           this.form = res.data ? res.data : {}
-          //this.loadPageSelected()
         } else {
           this.$message.error(res.message);
         }
@@ -307,10 +293,6 @@ export default {
     loadPageSelected() {
       roleService.getAccountsByRoleId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此角色有哪些账户成功",
-          //   type: 'success',
-          // });
           if (res.data == null)
             return false
           this.tableAccountSelected = []
@@ -338,20 +320,13 @@ export default {
         },
       })
     },
-
-    // 每页显示的条数
     handleSizeChangeSelected(val) {
-      // 改变每页显示的条数
       this.pageSizeSelected = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
       this.currentPageSelected = 1;
     },
-    // 显示第几页
     handleCurrentChangeSelected(val) {
-      // 改变默认的页数
       this.currentPageSelected = val;
     },
-    //改变状态颜色
     changeStatusColor(status) {
       if (status == "1") return "green-column";
       else return "red-column";

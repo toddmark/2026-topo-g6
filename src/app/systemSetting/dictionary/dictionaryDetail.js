@@ -14,18 +14,13 @@ export default {
         options: [],
       },
       activeNames: ['1', '2'],
-      // dictionaryTableData: [],
       dictionaryTotalCount: 0,
-      // 默认显示第几页
       dictionaryCurrentPage: 1,
-      // 个数选择器（可修改）
       dictionaryPageSizes: [10, 20, 30, 40],
-      // 默认每页显示的条数（可修改）
       dictionaryPageSize: 10,
       dictionaryNO: null,
-      dataType_options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}],
+      dataType_options: [{ value: "boolean", label: "布尔" }, { value: "string", label: "字符串" }, { value: "number", label: "数字" }],
       boolean_options: ["true", "false"],
-
 
       tableConfig: {
         selectMode: false,
@@ -42,26 +37,11 @@ export default {
     this.getData()
   },
 
-
   methods: {
     getData() {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此常数字典详细信息成功",
-          //   type: 'success',
-          // });
           this.form = res.data ? res.data : {}
-          // if (this.form.flag == "0")
-          //   this.form.flag = "系统"
-          // if (this.form.flag == "1")
-          //   this.form.flag = "自定义"
-          // if (this.form.dataType == "string")
-          //   this.form.dataType = "字符串"
-          // if (this.form.dataType == "number")
-          //   this.form.dataType = "数字"
-          // if (this.form.dataType == "boolean")
-          //   this.form.dataType = "布尔类型"
           if (!this.form.options)
             this.form.options = []
         } else {

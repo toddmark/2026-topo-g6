@@ -29,7 +29,6 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="标记">
-                      <!-- <hite-input placeholder="自定义" disabled></hite-input> -->
                       <hite-select
                         v-model="form.flag"
                         :enum="'system_flag'"
@@ -49,7 +48,6 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="数据类型" prop="dataType">
-                      <!-- <hite-input v-model="form.dataType"></hite-input> -->
                       <hite-select
                         v-model="form.dataType"
                         :options="dataType_options"

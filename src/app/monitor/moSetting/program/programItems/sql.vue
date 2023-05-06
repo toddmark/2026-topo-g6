@@ -43,7 +43,10 @@
               >
                 <template slot-scope="scope" slot="row">
                   <div>
-                    <hite-checkbox v-model="scope.row.required" disabled></hite-checkbox>
+                    <hite-checkbox
+                      v-model="scope.row.required"
+                      disabled
+                    ></hite-checkbox>
                   </div>
                 </template>
               </hite-static-table>
@@ -53,17 +56,21 @@
       </hite-row>
       <hite-row>
         <hite-col :span="24">
-          <hite-form-item label="sql" prop="programScript">
+          <hite-form-item
+            label="sql"
+            prop="programScript"
+            v-if="!readonly"
+          >
             <hite-input
-              v-if="!readonly"
               v-model="form.programScript"
               type="textarea"
               rows="9"
               placeholder="请输入"
               @change="changeHandle"
             ></hite-input>
+          </hite-form-item>
+          <hite-form-item label="sql" v-else>
             <hite-input
-              v-else
               v-model="form.programScript"
               type="textarea"
               rows="9"

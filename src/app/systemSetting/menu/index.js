@@ -13,7 +13,7 @@ export default {
     formSelect
   },
   data() {
-    //没有保存按钮了，不好判断
+    //wait，没有保存按钮了，不好判断
     // const validateType = (rule, value, callback) => {
     //   if (!this.isSelectNodeLeaf) {
     //     callback()
@@ -72,7 +72,7 @@ export default {
         description: "",
         flag: "",
         children: [],
-        //暂时不用仪表盘和权限
+        //wait，暂时不用仪表盘和权限
         // dashBoardId: '',
         // dashBoardName: '',
         // //权限信息的表格
@@ -138,6 +138,7 @@ export default {
         path: [
           { required: true, message: '请输入PATH', trigger: 'blur' }
         ],
+        //wait待开发
         //type:  [{ validator: validateType, trigger: 'change' }],
         //dashBoardId: [{ validator: validateDashBoardId, trigger: 'change' }],
         //path: [{ validator: validatePATH, trigger: 'blur' }],
@@ -150,7 +151,7 @@ export default {
       },
       edite: false,
       iconList: {}
-
+      //wait待开发
       // dialogRoleVisible: false,
       // multipleSelectionAll: [],
       // tableConfigAll: {
@@ -197,8 +198,6 @@ export default {
       }
       return true
     },
-
-    //ok，获取菜单树并获取最大id
     getData() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
@@ -220,8 +219,6 @@ export default {
       //   this.visible = true
       // }
     },
-
-    //ok，获取单个菜单，点击按钮时的方法
     getMenuInfo(data, node) {
       this.toAdd = false
       //判断是不是叶子节点决定是否隐藏界面信息
@@ -231,35 +228,17 @@ export default {
       this.isSelectNodeLeaf = true
       else if (data.type != "group" && !node.isLeaf)
       this.isSelectNodeLeaf = false
-      //深拷贝
-      //this.form =JSON.parse(JSON.stringify(data))
+
       //浅拷贝
       this.form = data
       if (this.form.title == '')
-        this.form.title = this.form.name
-      //this.changeForm(this.treeData)       
+        this.form.title = this.form.name     
     },
-    //根据id将form与treedata中的节点绑定
-    // changeForm(node = []) {
-    //   let key = this.$refs.tree.getCurrentKey()
-    //   for(let item of node) {
-    //     if(key == item.name){           
-    //       this.form = item
-    //     }
-    //     let parentArr = []
-    //     if(item.children) 
-    //       parentArr.push(...item.children)
-    //     if(parentArr && parentArr.length) 
-    //       this.changeForm(parentArr)
-    //   }
-    // },
-    //搜索时用
-    //wait，对树节点进行筛选时执行的方法，返回 true 表示这个节点可以显示，返回 false 则表示这个节点会被隐藏
+    //wait，搜索时用。对树节点进行筛选时执行的方法，返回 true 表示这个节点可以显示，返回 false 则表示这个节点会被隐藏
     filterNode(value, data) {
       if (!value) return true;
       return data.title.indexOf(value) !== -1;
     },
-    //ok，新增菜单
     newMenu(e, data, node) {
       this.dialogAddVisible = true
       this.form = {
@@ -280,7 +259,7 @@ export default {
       this.tempData = data
       this.tempNode = node
     },
-    //ok,根据node的name判断是否重复
+    //根据node的name判断是否重复
     nameIsRepeated(node = []) {
       for (let item of node) {
         if (this.form.name == item.name)
@@ -293,10 +272,9 @@ export default {
       }
       return this.isNameRepeated
     },
-    //ok，新增菜单弹窗界面的提交按钮
+    //新增菜单弹窗界面的提交按钮
     dialogAdd() {
       this.isNameRepeated = false
-      //包括英文和下划线
       var numReg = /^[a-zA-Z_]+$/
       var numRe = new RegExp(numReg)
       if (this.form.name == '')
@@ -322,30 +300,12 @@ export default {
           this.form.title = this.form.name
         //确定当前新增的node在树中的具体位置是this.tempData的子节点
         this.tempData.children.push(this.form)
-        //this.getMenuInfo(this.form)
         this.dialogAddVisible = false
       }
       this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.form.name) })
-
-      // {
-      //   if(data.children.length == 0){
-      //     let strArr = data.url.split('/')
-      //     let last = strArr[strArr.length-1]
-      //     strArr.pop()
-      //     strArr.push(data.name)
-      //     strArr.push(last)
-      //     this.form.url = strArr.join('/')
-      //     data.url = ""
-      //   }else{
-      //     let strArr = data.children
-      //   }
-      //   this.dialogAddVisible = false
-      // }
-
     },
-    //ok，新增菜单弹窗界面的取消按钮
+    //新增菜单弹窗界面的取消按钮
     dialogDel() {
-      //this.$refs.tree.remove(this.form.name)
       this.dialogAddVisible = false
       //显示新建界面且有界面信息栏目
       this.isSelectNodeLeaf = true
@@ -389,8 +349,7 @@ export default {
         this.$refs.tree.setCurrentKey(this.treeData[0].name)
       })
     },
-    //对树添加节点，删除节点的方法。。。。树节点的内容区的渲染 Function
-    //!!!!!data.flag !== '0'要用枚举
+    //对树添加节点，删除节点。树节点的内容区的渲染
     renderContent(h, { node, data, store }) {
       // if(this.form.name == '' && this.form.type != '' && this.toAdd == false)
       //   return false
@@ -410,7 +369,6 @@ export default {
       this.getData()
     },
 
-    //关键词搜索的右边，保存菜单树
     saveMenu() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
@@ -430,12 +388,9 @@ export default {
         } else {
           return false;
         }
-      })
-      //this.$refreshPage()
-
-      //this.$router.go(0)         
+      })      
     },
-    //wait,外部界面需要正常显示？
+    //wait,外部界面
     toReviewPATH() {
       if (!this.form.path) {
         this.$message({
@@ -446,40 +401,6 @@ export default {
       }
       this.dialogReviewVisible = true
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     //wait，获取分页角色
     getRoles() {
@@ -522,15 +443,12 @@ export default {
     },
     //wait,选择角色的部分
     roleHandleSizeChange(val) {
-      // 改变每页显示的条数
       this.rolePageSize = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
       this.roleCurrentPage = 1;
       this.getRoles()
     },
     //wait,选择角色的部分显示第几页
     roleHandleCurrentChange(val) {
-      // 改变默认的页数
       this.roleCurrentPage = val;
       this.getRoles()
     },
@@ -593,7 +511,5 @@ export default {
         }
       }
     },
-
-
   },
 };

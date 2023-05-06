@@ -1,7 +1,6 @@
 const Mock = require('mockjs')
 const { param2Obj } = require('./utils')
 
-//cwt修改
 const account = require('./systemSetting/account/account')
 const role = require('./systemSetting/role/role')
 const accountGroup = require('./systemSetting/accountGroup/accountGroup')
@@ -17,10 +16,9 @@ const dispatch = require('./monitor/moSetting/dispatch/index.js')
 const alarmRule = require('./monitor/moSetting/alarmRule/index.js')
 
 const mocks = [
-  // // cwt;这里是es6新语法，可以合并下列json
-  ...audit,
+  //...audit,
   ...about,
-  ...session,
+  //...session,
   // ...person,
   // ...org,
   // ...menu,

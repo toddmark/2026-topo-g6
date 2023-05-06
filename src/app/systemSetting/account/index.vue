@@ -24,7 +24,6 @@
             <hite-button type="primary">导入</hite-button>
             <hite-button type="primary">导出</hite-button>
           </template>
-          <!-- type:"enum",enum: "sso_account_status" -->
           <template slot-scope="scope" slot="row">
             <div
               :class="changeStatusColor(scope.row.status)"

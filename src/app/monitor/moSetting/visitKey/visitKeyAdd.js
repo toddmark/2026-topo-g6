@@ -49,8 +49,9 @@ export default {
           this.$message.error(val + "里没有field值")
         }
         else {
-          for (var key in res.properties)
+          for (var key in res.properties) {
             this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+          }
         }
       }
     }
@@ -77,7 +78,6 @@ export default {
           return false;
         }
       });
-
     }
   },
 };

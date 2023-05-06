@@ -99,17 +99,10 @@ export default {
   },
   methods: {
     onPropertyChange(val, property){
-      //只有在新增的时候才自动将label变成property.label，之后编辑时自己随便改
       if(this.element.id == null){
         this.element.label = property.label
       }
-      //将这个property对应的什么类型存到parameters中
       this.element.parameters.dataType = property.dataType
-      // if(property.dataType == "timestamp"){
-      //   this.element.parameters.dataType = "timestamp"
-      // }else {
-      //   this.element.parameters.dataType = "string"
-      // }
     }
   },
 };

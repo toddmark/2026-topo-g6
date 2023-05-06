@@ -18,8 +18,6 @@
         :disabled="localReadonly"
         @click.native="onSelect(element)"
       >
-        <!--         default-time="00:00:00"
-        :picker-options="disabledDate" -->
       </el-date-picker>
     </el-form-item>
   </el-form>

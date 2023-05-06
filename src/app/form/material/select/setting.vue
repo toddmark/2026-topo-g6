@@ -23,12 +23,6 @@
     </el-collapse-item>
     <el-collapse-item title="数据" name="data">
       <el-form label-width="70px"> -->
-        <!-- <el-form-item label="类型">
-          <el-select v-model="element.parameters.dataType" placeholder="请选择">
-            <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
-            </el-option>
-          </el-select>
-        </el-form-item> -->
         <el-form-item label="必填">
           <el-switch v-model="element.parameters.required"></el-switch>
         </el-form-item>
@@ -294,42 +288,11 @@ export default {
       if(this.element.id == null){
         this.element.label = property.label
       }
-      //将这个property对应的什么类型存到parameters中
       this.element.parameters.dataType = property.dataType
-      // this.element.parameters.enum = ""
-      // this.element.parameters.options = []
-      // this.element.parameters.defaultValue = ""
-
     }
   },
 };
 </script>
 
 <style lang="scss" scoped>
-// .selectSetting-container {
-//   .el-table {
-//     background-color: #2c303b;
-//     border: none;
-//     border-collapse: collapse;
-//   }
-//   .a-wrapper {
-//     line-height: 36px;
-//   }
-//   .pagination {
-//     margin-left: 24px;
-//     margin-right: 24px;
-//     display: flex;
-//     justify-content: flex-end;
-//   }
-
-//   .dialog-wrapper {
-//     height: 100%;
-//     display: flex;
-//     flex-direction: column;
-//   }
-
-//   .table_first {
-//     color: #1890ff;
-//   }
-// }
 </style>

@@ -1,12 +1,10 @@
 <template>
-  <!-- model表单数据对象 -->
   <el-form
     ref="control_view"
     :model="shell"
     :rules="rules"
     :label-width="labelWidth"
   >
-    <!-- v-if="mode.type == 'overview' || mode.type == 'view'" -->
     <el-form-item
       v-if="localReadonly"
       prop="currentValue"
@@ -27,15 +25,6 @@
     </el-form-item>
   </el-form>
 </template>
-<!-- 测试用例<table style="border-collapse: collapse; width: 100%;">
-  <tbody>
-  <tr>
-  <td style="width: 20%;">&nbsp;</td>
-  <td style="width: 20%;">&nbsp;</td>
-  </tr>
-  </tbody>
-  </table>
-  <p>请输入</p> -->
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
@@ -44,7 +33,6 @@ import Tinymce from "@/components/element-admin/Tinymce";
 export default {
   mixins: [mixins, viewMixins],
   components: { Tinymce },
-  //子组件改变父组件的value，通过change方法
   model: {
     prop: "value",
     event: ["change"],

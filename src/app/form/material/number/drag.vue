@@ -28,7 +28,6 @@ export default {
   },
   data() {
     return {
-      //这个value只代表drag中的值，config.js里的defaultValue才要和view里对应，view里的value才有限制
       value: 0,
     };
   },

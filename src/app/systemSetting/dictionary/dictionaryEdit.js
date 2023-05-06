@@ -25,7 +25,7 @@ export default {
           { required: true, message: '请输入字典标识', trigger: 'blur' }
         ],
         options: [
-          { required: true, message: '请新增选项', trigger: 'blur'   }
+          { required: true, message: '请新增选项', trigger: 'blur' }
         ]
       },
       activeNames: ['1', '2'],
@@ -34,9 +34,8 @@ export default {
       dictionaryPageSizes: [10, 20, 30, 40],
       dictionaryPageSize: 10,
       dictionaryNO: null,
-      dataType_options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}],
+      dataType_options: [{ value: "boolean", label: "布尔" }, { value: "string", label: "字符串" }, { value: "number", label: "数字" }],
       boolean_options: ["true", "false"],
-
 
       tableConfig: {
         selectMode: false,
@@ -47,25 +46,25 @@ export default {
           width: 200,
           actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
           {
-            name: "moveUp", label: "上移", icon: "dictionary-top", immediate:true , isPermission: 'false', act: this.moveUp, validate: (row, index) => {
+            name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, isPermission: 'false', act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate:true , isPermission: 'false', act: this.toTop, validate: (row, index) => {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate: true, isPermission: 'false', act: this.toTop, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate:true , isPermission: 'false', act: this.moveDown, validate: (row, index) => {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate: true, isPermission: 'false', act: this.moveDown, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
           },
           {
-            name: "toBottom", label: "置底", icon: "dictionary-download", immediate:true , isPermission: 'false', act: this.toBottom, validate: (row, index) => {
+            name: "toBottom", label: "置底", icon: "dictionary-download", immediate: true, isPermission: 'false', act: this.toBottom, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
@@ -102,10 +101,8 @@ export default {
       });
     },
     save() {
-
       this.$refs.form.validate((valid) => {
         if (valid) {
-
           if (this.form.options.length == 0) {
             this.$message({
               message: '请填写至少一个选项',
@@ -122,7 +119,7 @@ export default {
               this.$message({
                 message: '有选项值或选项名称漏填',
                 type: 'warning',
-              });
+              })
               return false
             }
 
@@ -158,10 +155,8 @@ export default {
             return false;
           }
 
-
           if (this.form.label == '')
             this.form.label = this.form.name
-
           this.back.name = this.form.name
           this.back.label = this.form.label
           this.back.dataType = this.form.dataType
@@ -180,7 +175,6 @@ export default {
           })
           dictionaryService.cacheDictionary()
         } else {
-          //this.$message.error(res.message);
           return false;
         }
       });

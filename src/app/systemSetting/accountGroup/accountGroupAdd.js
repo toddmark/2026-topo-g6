@@ -13,7 +13,7 @@ export default {
         id: null,
         name: "",
         updatedBy: "",
-        updatedTime: "",
+        updatedTime: ""
       },
 
       tableDataBackToAccountGroup: {
@@ -30,7 +30,6 @@ export default {
         role: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }],
         account: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }]
       },
-
 
       //账户selected表      
       currentPageAccount: 1,
@@ -70,7 +69,6 @@ export default {
       },
       pageAccountAll: [],
       dialogAccountVisible: false,
-
 
       //角色selected表
       tableRoleSelected: [],
@@ -117,11 +115,8 @@ export default {
     this.dialogAccountVisible = false
   },
   activated() {
-    //this.$refs.tableAccountAll.reloadData();
-    //this.$refs.tableRoleAll.reloadData();
   },
   methods: {
-
     loadPageAccountAll(config) {
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {
@@ -132,7 +127,6 @@ export default {
         }
       })
     },
-
     loadPageRoleAll(config) {
       roleService.queryRole(config).then(res => {
         if (res.status == 200) {
@@ -148,9 +142,6 @@ export default {
     accountGroupBack() {
       this.$router.go(-1)
     },
-
-
-
 
     handleSizeChangeAccountSelected(val) {
       this.pageSizeAccount = val;
@@ -173,82 +164,64 @@ export default {
       else return "red-column";
     },
 
-
     accountDel(row) {
-
       let id = row["id"];
       this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
       this.totalCountAccount = this.totalCountAccount - 1;
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
       let totalPage = Math.ceil((this.totalCountAccount) / this.pageSizeAccount)
       let currentPage = this.currentPageAccount > totalPage ? totalPage : this.currentPageAccount
       this.currentPageAccount = currentPage < 1 ? 1 : currentPage
     },
-    //多选删除
     accountDelAll() {
       this.multipleSelectionAccountSelected = []
       let selectionSelected = this.$refs.tableAccountSelected.getSelection()
       this.multipleSelectionAccountSelected = selectionSelected
-
       const length = this.multipleSelectionAccountSelected.length;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionAccountSelected[i].id;
         this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
         this.totalCountAccount = this.totalCountAccount - 1;
       }
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
       let totalPage = Math.ceil((this.totalCountAccount) / this.pageSizeAccount)
       let currentPage = this.currentPageAccount > totalPage ? totalPage : this.currentPageAccount
       this.currentPageAccount = currentPage < 1 ? 1 : currentPage
     },
-
-    //删除全部和删除单个分开
     roleDel(row) {
-
       let id = row["id"];
       this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
       this.totalCountRole = this.totalCountRole - 1;
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
       let totalPage = Math.ceil((this.totalCountRole) / this.pageSizeRole)
       let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole
       this.currentPageRole = currentPage < 1 ? 1 : currentPage
     },
-    //多选删除
     roleDelAll() {
       this.multipleSelectionRoleSelected = []
       let selectionSelected = this.$refs.tableRoleSelected.getSelection()
       this.multipleSelectionRoleSelected = selectionSelected
-
       const length = this.multipleSelectionRoleSelected.length;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionRoleSelected[i].id;
         this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
         this.totalCountRole = this.totalCountRole - 1;
       }
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
       let totalPage = Math.ceil((this.totalCountRole) / this.pageSizeRole)
       let currentPage = this.currentPageRole > totalPage ? totalPage : this.currentPageRole
       this.currentPageRole = currentPage < 1 ? 1 : currentPage
     },
 
     chooseAccountAll() {
-
       this.multipleSelectionAccountAll = []
       let selectionAll = this.$refs.tableAccountAll.getSelection()
       this.multipleSelectionAccountAll = selectionAll
       let selected = []
-      //选择的id有什么
       for (let i = 0; i < this.multipleSelectionAccountAll.length; i++)
         selected.push(this.multipleSelectionAccountAll[i].id)
-      //删除tableDataAccountSelected已有的id
       for (let i = 0; i < this.tableAccountSelected.length; i++)
         if (selected.indexOf(this.tableAccountSelected[i].id) != -1)
           selected.splice(selected.findIndex(v => v === this.tableAccountSelected[i].id), 1)
-      //赋予tableDataAccountSelected值
       for (let i = 0; i < this.multipleSelectionAccountAll.length; i++)
         if (selected.indexOf(this.multipleSelectionAccountAll[i].id) != -1)
           this.tableAccountSelected.push(this.multipleSelectionAccountAll[i])
-      //给pagination用的
       this.totalCountAccount = this.tableAccountSelected.length;
       this.dialogAccountVisible = false
     },
@@ -258,7 +231,6 @@ export default {
       let selectionAll = this.$refs.tableRoleAll.getSelection()
       this.multipleSelectionRoleAll = selectionAll
       let selected = []
-      //选择的id有什么
       for (let i = 0; i < this.multipleSelectionRoleAll.length; i++)
         selected.push(this.multipleSelectionRoleAll[i].id)
       for (let i = 0; i < this.tableRoleSelected.length; i++)
@@ -267,14 +239,11 @@ export default {
       for (let i = 0; i < this.multipleSelectionRoleAll.length; i++)
         if (selected.indexOf(this.multipleSelectionRoleAll[i].id) != -1)
           this.tableRoleSelected.push(this.multipleSelectionRoleAll[i])
-      //给pagination用的
       this.totalCountRole = this.tableRoleSelected.length;
       this.dialogRoleVisible = false
     },
 
-    //保存账号信息并跳转Account界面并传数据过去
     saveAccountGroup() {
-
       this.tableDataBackToAccountGroup["name"] = this.form.name;
       this.tableDataBackToAccountGroup["flag"] = this.form.flag;
       this.tableDataBackToAccountGroup["description"] = this.form.description;
@@ -303,7 +272,6 @@ export default {
         })
         return false;
       }
-      //判断是否重复要传入后台
       accountGroupService.addAccountGroup(this.tableDataBackToAccountGroup).then(res => {
         if (res.status === 200) {
           this.$message({
@@ -316,6 +284,5 @@ export default {
         }
       })
     },
-
   },
 };

@@ -9,7 +9,6 @@ export default {
     Shell,
     Sql
   },
-
   data() {
     return {
       form: {
@@ -34,18 +33,15 @@ export default {
         ],
       },
       activeNames: ['1', '2'],
-
-
     }
   },
   created() {
   },
   activated() {
   },
-
   methods: {
-    receive(val){
-      this.form.script=val
+    receive(val) {
+      this.form.script = val
     },
     goback() {
       this.$router.go(-1)
@@ -86,18 +82,16 @@ export default {
             });
             return false;
           }
-          
+
           if (this.form.label == '')
             this.form.label = this.form.name
-
-
           this.back = this.form
 
           programService.addProgram(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                  
+                type: 'success'
               });
               this.$toPage({ name: 'program' }, true)
             } else
@@ -107,7 +101,6 @@ export default {
           return false;
         }
       });
-
     },
   },
 };

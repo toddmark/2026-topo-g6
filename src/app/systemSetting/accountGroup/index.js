@@ -3,7 +3,6 @@ export default {
   name: 'accountGroup',
   data() {
     return {
-
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
@@ -12,9 +11,9 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:group:edit",  act: this.accountGroupEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:group:edit", act: this.accountGroupEdit }
             , {
-            name: "del", label: "删除", icon: "account-del", permission: "sso:group:del",  act: this.accountGroupDel, validate: (row, index) => {
+            name: "del", label: "删除", icon: "account-del", permission: "sso:group:del", act: this.accountGroupDel, validate: (row, index) => {
               return row.flag == "1";
             }
           }],
@@ -24,8 +23,6 @@ export default {
         stripe: false
       },
       page: [],
-
-
     };
   },
   created() {
@@ -44,7 +41,6 @@ export default {
         }
       })
     },
-    //删除全部和删除单个分开
     accountGroupDel(row) {
       if (row.flag == '0') {
         this.$message({
@@ -78,13 +74,7 @@ export default {
           message: '已取消操作'
         })
       })
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      //let totalPage = Math.ceil((this.totalCount) / this.pageSize)   
-      //let currentPage = this.currentPage > totalPage ? totalPage : this.currentPage 
-      //this.currentPage = currentPage < 1 ? 1 : currentPage
-
     },
-    //多选删除
     accountGroupDelAll() {
       let selection = this.$refs.table.getSelection();
       if (selection.length == 0) {
@@ -100,7 +90,7 @@ export default {
         type: 'warning'
       }).then(() => {
         selection = selection.filter(sel => sel.flag == "1")
-        if(selection.length === 0) {
+        if (selection.length === 0) {
           return
         }
         this.multipleSelection = selection.map(item => item.id);
@@ -124,12 +114,7 @@ export default {
           message: '已取消操作'
         })
       })
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
-      //let totalPage = Math.ceil((this.totalCount) / this.pageSize)   
-      //let currentPage = this.currentPage > totalPage ? totalPage : this.currentPage 
-      //this.currentPage = currentPage < 1 ? 1 : currentPage
     },
-    //跳转添加角色界面
     accountGroupAdd() {
       return this.$toPage("accountGroupAdd");
     },
@@ -141,9 +126,5 @@ export default {
         },
       });
     },
-
-
-
-
   },
 };

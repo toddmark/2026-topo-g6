@@ -206,7 +206,6 @@
         </hite-collapse>
       </div>
     </div>
-    <!-- 显示全部account的表格 -->
     <hite-dialog
       append-to-body
       destroy-on-close

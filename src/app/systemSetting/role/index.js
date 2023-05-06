@@ -3,8 +3,6 @@ export default {
   name: 'role',
   data() {
     return {
-
-
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
@@ -14,18 +12,18 @@ export default {
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
           actions: [
-            { name: "edit", label: "编辑", icon: "account-edit", permission: "sso:role:edit", act: this.roleEdit }, 
-            { name: "del", label: "删除", icon: "account-del", permission: "sso:role:del", act: this.roleDel, validate: (row, index) => {
-              return row.flag == "1";
-            }
-          }],
+            { name: "edit", label: "编辑", icon: "account-edit", permission: "sso:role:edit", act: this.roleEdit },
+            {
+              name: "del", label: "删除", icon: "account-del", permission: "sso:role:del", act: this.roleDel, validate: (row, index) => {
+                return row.flag == "1";
+              }
+            }],
           width: 100
         },
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
-      page: [],
-
+      page: []
     };
   },
   created() {
@@ -43,9 +41,7 @@ export default {
           this.$message.error(res.message);
         }
       })
-
     },
-
     roleDel(row) {
       if (row.flag == '0') {
         this.$message({
@@ -80,7 +76,6 @@ export default {
         })
       })
     },
-    //多选删除
     roleDelAll() {
       let selection = this.$refs.table.getSelection();
       if (selection.length == 0) {
@@ -126,9 +121,6 @@ export default {
         })
       })
     },
-
-
-    //跳转添加角色界面
     roleAdd() {
       return this.$toPage("roleAdd");
     },
@@ -136,13 +128,9 @@ export default {
       return this.$toPage({
         name: "roleEdit",
         params: {
-          //id: row["id"],
           id
         },
       });
     },
-
-
-
   },
 };

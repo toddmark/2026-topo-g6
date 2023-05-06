@@ -3,7 +3,6 @@
     <el-form-item :label="element.label">
       <tinymce :height="300" v-model="value" :disabled="localReadonly"
       @click.native="onSelect(element)"/>
-      <!-- @input="getRichContent" -->
     </el-form-item>
   </el-form>
 </template>
@@ -38,9 +37,6 @@ export default {
   watch: {
   },
   methods: {
-    // getRichContent(val){
-    //   this.richContent = val
-    // }
   },
   computed: {
   },

@@ -67,45 +67,6 @@
               <hite-col :span="10">
                 <hite-input v-model="filter.params"></hite-input>
               </hite-col>
-              <!-- <div
-                v-if="
-                  filter.comparison.toUpperCase() == 'IS_N' ||
-                  filter.comparison.toUpperCase() == 'IS_NN'
-                "
-              >
-                <hite-col :span="10"> </hite-col>
-              </div>
-              <div v-else-if="filter.comparison.toUpperCase() == 'BT'">
-                <hite-col :span="5">
-                  <hite-input v-model="filter.paramsFR"></hite-input>
-                </hite-col>
-                <hite-col :span="5">
-                  <hite-input v-model="filter.paramsBC"></hite-input>
-                </hite-col>
-              </div>
-              <div
-                v-else-if="
-                  filter.comparison.toUpperCase() == 'IN' ||
-                  filter.comparison.toUpperCase() == 'N_I'
-                "
-              >
-                <hite-col :span="5">
-                  <el-select
-                    v-model="filter.paramsArr"
-                    multiple
-                    filterable
-                    allow-create
-                    default-first-option
-                    placeholder="请输入并回车"
-                  >
-                  </el-select>
-                </hite-col>
-              </div>
-              <div v-else>
-                <hite-col :span="10">
-                  <hite-input v-model="filter.params"></hite-input>
-                </hite-col>
-              </div> -->
               <hite-col :span="4">
                 <i
                   v-if="index === search.filters.length - 1"
@@ -135,16 +96,10 @@
               @rowClick="onRowClick"
               @rowDBClick="onRowDBClick"   
             >
-            <!-- :rowkey="isUpdate" -->
+            <!-- 修改 -->
               <template #row="scope">
                 {{ scope.row.loginDuration }}
               </template>
-              <!-- <template #row="{row}">
-                {{ addLoginDuration(row) }}
-              </template> -->
-              <!-- <template #row >
-                {{ addLoginDuration }}
-              </template> -->
             </hite-static-table>
           </div>
           <div class="pagination" v-if="page && config.total > 10">

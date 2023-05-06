@@ -34,7 +34,6 @@ export default {
       },
       page: [],
     }
-
   },
   methods: {
     loadPage(config) {
@@ -85,7 +84,6 @@ export default {
               message: res.message,
               type: 'success'
             });
-            //this.$refs.table.reloadData();
             this.$refreshPage()
           } else {
             this.$message({
@@ -128,7 +126,6 @@ export default {
               message: res.message,
               type: 'success'
             });
-            //this.$refs.table.reloadData();
             this.$refreshPage()
           } else {
             this.$message({

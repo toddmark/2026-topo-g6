@@ -18,19 +18,15 @@ export default {
         updatedTime: "",
         userId: null,
         userName: "",
-        wechat: ""
+        wechat: "",
       },
 
-
-      //这个是当前accountName选择了什么role角色
       tableRoleSelected: [],
-
 
 
       weiXin: false,
       dingDing: false,
       activeName1: ['1', '2'],
-
 
       currentPageSelected: 1,
       totalCountSelected: 0,
@@ -49,7 +45,6 @@ export default {
     }
   },
   created() {
-    //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
   activated() {
@@ -59,12 +54,7 @@ export default {
     getData() {
       accountService.queryAccountById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此账户信息成功",
-          //   type: 'success',
-          // });
           this.form = res.data ? res.data : {}
-          //this.loadPageSelected()
         } else {
           this.$message.error(res.message);
         }
@@ -75,10 +65,6 @@ export default {
     loadPageSelected() {
       accountService.getRolesByAccountId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此账户有哪些role成功",
-          //   type: 'success',
-          // });
           if (res.data == null)
             return false
           this.tableRoleSelected = []
@@ -91,8 +77,6 @@ export default {
         }
       })
     },
-
-
     accountBack() {
       this.$router.go(-1)
     },
@@ -108,20 +92,11 @@ export default {
       })
     },
 
-
-
-
-
-    // 每页显示的条数
     handleSizeChangeSelected(val) {
-      // 改变每页显示的条数
       this.pageSizeSelected = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
       this.currentPageSelected = 1;
     },
-    // 显示第几页
     handleCurrentChangeSelected(val) {
-      // 改变默认的页数
       this.currentPageSelected = val;
     },
 

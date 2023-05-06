@@ -1,5 +1,4 @@
 <template>
-  <!-- model表单数据对象 -->
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <el-form-item v-if="localParameters.type == 'switch'" prop="currentValue" :label="element.label">
       <el-switch v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-switch>
@@ -17,7 +16,6 @@ import mixins from "@/app/form/material/mixins.js";
 export default {
   mixins: [mixins, viewMixins],
   components: {},
-  //子组件改变父组件的value，通过change方法
   model: {
     prop: "value",
     event: ["change"],

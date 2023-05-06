@@ -15,7 +15,6 @@
           >
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <!-- 每行24分栏 -->
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="账户" prop="name">
@@ -70,7 +69,10 @@
                         @closeItem="closePerson"
                         placeholder="请输入"
                       >
-                        <div class="append-icon" @click="dialogPersonVisible=true">
+                        <div
+                          class="append-icon"
+                          @click="dialogPersonVisible = true"
+                        >
                           <svg-icon
                             icon-class="select"
                             style="width: 16px; height: 16px"
@@ -138,16 +140,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <!-- cas-cader使用案例
-                <hite-row>
-                  <hite-col :span="24">
-                    <cas-cader
-                      v-model="test"
-                      :root="root"                   
-                    ></cas-cader>
-                  </hite-col>
-                </hite-row>
-                 -->
               </main>
             </hite-collapse-item>
 
@@ -176,7 +168,6 @@
                         /><span style="margin-left: 4px">删除</span></a
                       >
                     </div>
-
                     <hite-static-table
                       ref="tableSelected"
                       :value="
@@ -190,7 +181,6 @@
                     </hite-static-table>
                   </div>
                 </hite-form-item>
-
                 <div class="pagination">
                   <el-pagination
                     @size-change="handleSizeChangeSelected"
@@ -211,8 +201,6 @@
       </div>
     </div>
 
-    <!-- append-to-body取消遮罩 -->
-    <!-- 显示全部role的表格 -->
     <hite-dialog
       destroy-on-close
       title="选择角色"
@@ -235,7 +223,6 @@
       </div>
     </hite-dialog>
 
-    <!-- 显示全部人员的表格 -->
     <hite-dialog
       destroy-on-close
       title="选择人员"
@@ -300,8 +287,6 @@
     display: flex;
     justify-content: flex-end;
   }
-
-  //需要起名不同于account-container
   .QRCode {
     height: 200px;
     width: 200px;
@@ -334,7 +319,6 @@
       height: 300px;
       padding: 20px 24px 0px;
       background: #363a43;
-      //text-align:center;
     }
   }
 }

@@ -19,11 +19,7 @@ export default {
         updatedBy: "",
         updatedTime: ""
       },
-
-      //这个是当前账户选择了什么role角色
       tableAccountSelected: [],
-
-      //这里是存放新增的数据并传回Role界面的
       tableDataBackToRole: {
         flag: null,
         accountIdList: null,
@@ -35,20 +31,14 @@ export default {
         dataPermissionList: []
       },
 
-
-
-
       currentPageSelected: 1,
       totalCountSelected: 0,
       pageSizesSelected: [10, 20, 30, 40],
       pageSizeSelected: 10,
 
-      //对话框显示全部role是否显示
       dialogTableVisible: false,
       activeName1: ['1', '2', '3'],
       rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
-
-
 
       multipleSelectionSelected: [],
       tableConfigSelected: {
@@ -95,7 +85,6 @@ export default {
     }
   },
   created() {
-    //会查两遍getdata，但是还是需要！！！！！
     this.getData()
   },
   deactivated() {
@@ -103,7 +92,6 @@ export default {
   },
   activated() {
     this.getData()
-    //this.$refs.tableAll.reloadData();
   },
   mounted() {
     this.init()
@@ -367,12 +355,7 @@ export default {
     getData() {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此角色详细信息成功",
-          //   type: 'success',
-          // });
           this.form = res.data ? res.data : {}
-          //this.loadPageSelected()
         } else {
           this.$message.error(res.message);
         }
@@ -383,10 +366,6 @@ export default {
     loadPageSelected() {
       roleService.getAccountsByRoleId(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          // this.$message({
-          //   message: "获取此角色有哪些账户成功",
-          //   type: 'success',
-          // });
           if (res.data == null)
             return false
           this.tableAccountSelected = []
@@ -406,62 +385,45 @@ export default {
     roleAdd() {
       return this.$toPage("roleAdd");
     },
-
-    // 每页显示的条数
     handleSizeChangeSelected(val) {
-      // 改变每页显示的条数
       this.pageSizeSelected = val;
-      // 注意：在改变每页显示的条数时，要将页码显示到第一页
       this.currentPageSelected = 1;
     },
-    // 显示第几页
     handleCurrentChangeSelected(val) {
-      // 改变默认的页数
       this.currentPageSelected = val;
     },
-    //改变状态颜色
     changeStatusColor(status) {
       if (status == "1") return "green-column";
       else return "red-column";
     },
 
-
-
-    //删除全部和删除单个分开
     accountDel(row) {
-
       let id = row["id"];
       this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
-      this.totalCountSelected = this.totalCountSelected - 1;
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空      
+      this.totalCountSelected = this.totalCountSelected - 1;    
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
       let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
-    //多选删除
     accountDelAll() {
       this.multipleSelectionSelected = []
       let selectionSelected = this.$refs.tableSelected.getSelection()
       this.multipleSelectionSelected = selectionSelected
-
       const length = this.multipleSelectionSelected.length;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionSelected[i].id;
         this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
         this.totalCountSelected = this.totalCountSelected - 1;
       }
-      //加上这三行就可以解决了分页显示删除最后一页时，会显示空
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
       let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
-    //保存账号信息并跳转Account界面并传数据过去
     saveRole() {
       if (this.form.label == "")
         this.form.label = this.form.name
       this.tableDataBackToRole["id"] = this.$route.params.id
-      //this.tableDataBackToRole["id"] = parseInt(this.$route.params.id)
       this.tableDataBackToRole["name"] = this.form.name;
       this.tableDataBackToRole["label"] = this.form.label;
       this.tableDataBackToRole["description"] = this.form.description;
@@ -472,8 +434,6 @@ export default {
       }
       //this.tableDataBackToRole["permission"] = [];      
 
-
-      //判断是否重复要传入后台
       roleService.editRole(this.tableDataBackToRole).then(res => {
         if (res.status === 200) {
           this.$message({
@@ -486,27 +446,20 @@ export default {
           this.$message.error(res.message);
         }
       })
-
     },
-
     chooseAccountAll() {
-
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
       this.multipleSelectionAll = selectionAll
       let selected = []
-      //选择的id有什么
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         selected.push(this.multipleSelectionAll[i].id)
-      //删除tableDataAccountSelected已有的id
       for (let i = 0; i < this.tableAccountSelected.length; i++)
         if (selected.indexOf(this.tableAccountSelected[i].id) != -1)
           selected.splice(selected.findIndex(v => v === this.tableAccountSelected[i].id), 1)
-      //赋予tableDataAccountSelected值
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         if (selected.indexOf(this.multipleSelectionAll[i].id) != -1)
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
-      //给pagination用的
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
     }
