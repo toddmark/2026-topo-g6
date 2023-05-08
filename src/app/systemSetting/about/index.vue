@@ -100,7 +100,7 @@
       }
       .content-right {
         height: 100%;
-        overflow: hidden;
+        overflow: auto;
         padding: 28px 69px 28px 85px;
         background: linear-gradient(180deg, #3D4453 0%, #262A34 100%);
         display: flex;

@@ -23,9 +23,11 @@ export default {
   mounted() {
     this.$nextTick(() => {
       const tableHeight = document.querySelector('.table-col').offsetHeight
-      console.log('tableHeight:', tableHeight);
       this.tableConfig.tableHeight = tableHeight
-      
+    })
+    window.addEventListener('resize', () => {
+      const tableHeight = document.querySelector('.table-col').offsetHeight
+      this.tableConfig.tableHeight = tableHeight
     })
   },
   methods: {
