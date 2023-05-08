@@ -15,9 +15,18 @@ export default {
         { name: "Authorized", label: "授权点数"},
         { name: "used", label: "已用点数" },
         { name: "remain", label: "剩余点数"}],
-        stripe: false
+        stripe: false,
+        hideEmptyImg: true
       },
     };
+  },
+  mounted() {
+    this.$nextTick(() => {
+      const tableHeight = document.querySelector('.table-col').offsetHeight
+      console.log('tableHeight:', tableHeight);
+      this.tableConfig.tableHeight = tableHeight
+      
+    })
   },
   methods: {
     getData() {
