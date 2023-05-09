@@ -8,6 +8,7 @@ const baseWebpackConfig = require('./webpack.base.conf')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const FriendlyErrorsPlugin = require('friendly-errors-webpack-plugin')
 const portfinder = require('portfinder')
+const { version } = require("../package.json")
 
 const fs = require("fs");
 const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config);
@@ -120,7 +121,8 @@ const devWebpackConfig = merge(baseWebpackConfig, {
   },
   plugins: [
     new webpack.DefinePlugin({
-      'process.env': require('../config/local.env')
+      'process.env': require('../config/local.env'),
+      PRO_VERSION: JSON.stringify(version)
     }),
     new webpack.HotModuleReplacementPlugin(),
     new webpack.optimize.AggressiveSplittingPlugin({

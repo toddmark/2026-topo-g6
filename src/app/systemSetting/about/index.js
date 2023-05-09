@@ -18,6 +18,7 @@ export default {
         stripe: false,
         hideEmptyImg: true
       },
+      version: PRO_VERSION
     };
   },
   mounted() {

@@ -17,7 +17,7 @@
                 <span class="content-text">授权单位：上海海得控制系统股份有限公司</span>          
               </hite-col>
               <hite-col :span="12">
-                <span class="content-text">版本：V1.0.0</span>
+                <span class="content-text">版本：{{ version }}</span>
               </hite-col>
             </hite-row>
             <hite-row>
