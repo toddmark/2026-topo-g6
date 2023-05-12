@@ -104,13 +104,13 @@ export default {
     },
     closeLeft() {
       this.isUnfold = !this.isUnfold
-      this.switchIcon = this.isUnfold? 'to-left': 'to-right'
-      if (!this.isUnfold) {
-        this.beforeLastCloseWidth = this.lwidth
-        this.lwidth = 0
-      } else {
-        this.lwidth = this.beforeLastCloseWidth
-      }
+      // this.switchIcon = this.isUnfold? 'to-left': 'to-right'
+      // if (!this.isUnfold) {
+      //   this.beforeLastCloseWidth = this.lwidth
+      //   this.lwidth = 0
+      // } else {
+      //   this.lwidth = this.beforeLastCloseWidth
+      // }
     },
     setLeftMenu(item, index) {
       this.currentTopNav = item.name

@@ -33,7 +33,7 @@
           <div class="hidden-right-inner"></div>
         </div>
       </el-aside>
-      <div class="divider" :style="{left: lwidth+'px'}">
+      <!-- <div class="divider" :style="{left: lwidth+'px'}">
         <div class="switch-div" @click="closeLeft">
           <svg-icon
               :icon-class="switchIcon"
@@ -41,11 +41,18 @@
               style="width: 10px; height: 120px;"
             />
         </div>
-      </div>
+      </div> -->
       <el-main style="padding: 0">
         <el-container style="padding: 0; height: 100%;">
-          <el-header style="padding: 0px 16px; background: #14161A; height: auto; border-bottom: 1px solid #343A45;">
+          <el-header style="padding: 0px 0px; background: #14161A; height: auto; border-bottom: 1px solid #343A45;">
             <div class="breadcrumb flex-row">
+              <div class="menu-switch" @click="closeLeft">
+                <svg-icon
+                  :icon-class="isUnfold? 'menu-drawer-pinch': 'menu-drawer-unfold'"
+                  :key="isUnfold? 'menu-drawer-pinch': 'menu-drawer-unfold'"
+                  style="width: 16px; height: 16px;"
+                />
+              </div>
               <breadcrumb class="item"/>
             </div>
             <div>
@@ -124,9 +131,18 @@
 .breadcrumb {
   margin: 0;
   padding: 0;
-  // background-color: rgba(8, 30, 60, 1);
-  // height: 30px;
-  // width: calc(100% - 240px);
+  border-bottom: 1px solid #3D4355;
+  display: flex;
+  align-items: center;
+  .menu-switch {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-right: 1px solid #343A45;
+    margin-right: 8px;
+    cursor: pointer;
+  }
 }
 
 .header_menu {

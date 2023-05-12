@@ -50,8 +50,8 @@ export default {
     // min-height: calc(100vh - 156px);
     height: 100%;
     width: 100%;
-    padding: 16px;
-    background-color: #14161A;
+    padding: 0 0px;
+    background-color: #2C303B;
     position: relative;
   }
 }

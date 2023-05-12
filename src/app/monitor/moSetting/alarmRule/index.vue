@@ -1,6 +1,6 @@
 <template>
   <div class="container alarmRule-container">
-    <left-right-template :leftWidth="284" height="100%" containerBackGroundColor="#14161A">
+    <left-right-template :leftWidth="260" height="100%" containerBackGroundColor="#2C303B">
       <div class="leftsideBody" slot="leftside">
         <resource-tree 
           :nodeClick="getResourceMetrics"

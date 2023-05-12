@@ -1,9 +1,9 @@
 <template>
   <div class="container moType-container">
     <left-right-template
-      :leftWidth="284"
+      :leftWidth="260"
       height="100%"
-      containerBackGroundColor="#14161A"
+      containerBackGroundColor="#2C303B"
     >
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
@@ -33,7 +33,7 @@
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <div class="btn-wrapper">
+        <div class="btns-wrapper">
           <hite-button type="primary" permission="monitor:motype:add" @click="saveMoType">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
@@ -450,15 +450,7 @@
     padding-top: 11px;
     padding-left: 24px;
   }
-  .btn-wrapper {
-    width: 32px;
-    height: 32px;
-    text-align: center;
-    line-height: 32px;
-    background: rgba(199, 208, 229, 0.1);
-    border-radius: 4px 4px 4px 4px;
-    margin-bottom: 8px;
-  }
+  
   .right-flexible-wrapper {
     .left-tab {
       display: flex;

@@ -209,16 +209,18 @@
     }
   }
   .pagination {
+    height: 41px;
+    padding-top: 1px;
     padding: 0px 24px;
-    margin-top: 10px;
     // border-top: 1px solid #3D4355;
     display: flex;
+    align-items: center;
     justify-content: flex-end;
     &::before {
       content: '';
       height: 1px;
       position: absolute;
-      bottom: 48px;
+      bottom: 41px;
       left: 0px;
       right: 0px;
       background: #3D4355;

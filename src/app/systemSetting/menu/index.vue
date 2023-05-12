@@ -1,9 +1,9 @@
 <template>
   <div class="container menu-container">
     <left-right-template
-      :leftWidth="284"
+      :leftWidth="260"
       height="100%"
-      containerBackGroundColor="#14161A"
+      containerBackGroundColor="#2C303B"
     >
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">

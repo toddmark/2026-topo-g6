@@ -249,34 +249,32 @@ export default {
   .tags-view-wrapper {
     // width: calc(100% - 240px);
     width: 100%;
+    padding: 2px 8px;
+    background: #1E2128;
     overflow: auto;
     .drag-wrapper {
       display: flex;
       .tab-item {
         white-space: nowrap;
         opacity: 1;
-        background: rgba(70, 77, 90, 0.6);
-        border: 1px solid #21262e;
-        border-bottom: 0 none;
+        background: #21242C;
+        border: 1px solid #3D4355;
         padding: 0 12px 0 0px;
         display: flex;
         align-items: center;
         justify-content: center;
+        border-radius: 4px;
         &.active {
-          background: #464d5a;
+          background: #464D5A;
+          border-color: #3D4355;
         }
         &:hover {
-          background: #464d5a;
+          background: #464D5A;
+          border-color: #3D4355;
         }
-      }
-      .tab-item:nth-child(n + 1) {
-        border-left: 0 none;
-      }
-      .tab-item:first-child {
-        border-top-left-radius: 4px;
-      }
-      .tab-item:last-child {
-        border-top-right-radius: 4px;
+        &:nth-child(n+2) {
+          margin-left: 4px;
+        }
       }
       .tab-title {
         display: inline-block;

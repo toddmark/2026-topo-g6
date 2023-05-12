@@ -78,18 +78,17 @@ export default {
 
 <style lang="scss" scoped>
 .app-breadcrumb {
-  width: 88px;
-  height: 40px;
+  height: 36px;
   overflow-wrap: break-word;
   font-size: 0;
   text-align: left;
   white-space: nowrap;
-  line-height: 40px;
+  line-height: 36px;
   .bread_title {
     color: #9F9F9F;
     font-size: 14px;
     height: 22px;
-    line-height: 40px;
+    line-height: 36px;
     &.last-title {
       color: #FFFFFF;
     }
@@ -98,7 +97,7 @@ export default {
     color: #9F9F9F;
     font-size: 14px;
     height: 22px;
-    line-height: 40px;
+    line-height: 36px;
     margin: 0 7px;
   }
 }
