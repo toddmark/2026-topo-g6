@@ -172,6 +172,7 @@
                         :props="{ children: 'children', label: 'title', disabled: 'disabled' }"
                         :highlight-current="true"
                         :expand-on-click-node="false"
+                        :check-strictly="true"
                         node-key="id"
                         show-checkbox
                         default-expand-all
@@ -189,6 +190,7 @@
                         :props="{children: 'children', label: 'label', disabled: 'disabled' }"
                         :highlight-current="true"
                         :expand-on-click-node="false"
+                        :check-strictly="true"
                         node-key="id"
                         show-checkbox
                         default-expand-all

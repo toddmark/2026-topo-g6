@@ -2,6 +2,7 @@ import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import cmdbService from '@/api/cmdb/cmdbService.js';
 import permissionService from '@/api/permission/permissionService.js';
+import server from '@/api/server.js'
 
 export default {
   name: 'roleInfo',
@@ -43,7 +44,8 @@ export default {
       menuTreeData: [],
       resourceTreeData: [],
       treeType: 'menu',
-      allPermissions: {},
+      allMenuPermissions: {},
+      allResourcePermissions: {},
       rolePermissions: {},
       dialogRowPermissonVisible: false,
       vmodel: null,
@@ -51,10 +53,13 @@ export default {
       dataPermissionObj: {},
       rowPermission: null,
       menuLevel: 1,
-      resourceLevel: 1
+      resourceLevel: 1,
+      menuRowPermission: null,
+      rowPermissionType: 'menu'
     }
   },
   created() {
+    this.menuRowPermission = server.getMenuRowPermission()
     this.getData()
   },
   activated() {
@@ -87,25 +92,35 @@ export default {
               this.dataPermissionObj[item.name] = dataObj
             }
           })
-          permissionService.getPermissionByType({}).then(res => {
+          permissionService.getPermissionByType({type: 'menu'}).then(res => {
             if (res.status == 200) {
-              this.allPermissions = {}
+              this.allMenuPermissions = {}
               res.data.forEach(item => {
-                this.allPermissions[item.name] = item
+                this.allMenuPermissions[item.name] = item
               })
               this.getMenuTree()
-              this.getResourceTree()
-              document.querySelectorAll('.tree-type li').forEach(item => {
-                item.onclick = e => {
-                  document.querySelectorAll('.tree-type li').forEach(li => {
-                    li.classList.remove('active')
-                  })
-                  this.treeType = item.dataset['type']
-                  item.classList.add('active')
-                }
-              })
             } else {
               this.$message.error(res.message);
+            }
+          })
+          permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
+            if (res.status == 200) {
+              this.allResourcePermissions = {}
+              res.data.forEach(item => {
+                this.allResourcePermissions[item.name] = item
+              })
+              this.getResourceTree()
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+          document.querySelectorAll('.tree-type li').forEach(item => {
+            item.onclick = e => {
+              document.querySelectorAll('.tree-type li').forEach(li => {
+                li.classList.remove('active')
+              })
+              this.treeType = item.dataset['type']
+              item.classList.add('active')
             }
           })
         } else {
@@ -180,21 +195,29 @@ export default {
             {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
             {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
           ]
-          if(this.allPermissions['cmdb:resource:'+data.name+':view']) {
-            data.viewId = this.allPermissions['cmdb:resource:'+data.name+':view'].id
+          if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
+            data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
+          }
+          if(data.actions && data.actions.length > 0) {
+            data.actions.forEach(item => {
+              if(item.permission) {
+                const action = this.allResourcePermissions[item.permission]
+                action && (item.id = action.id)
+              }
+            })
           }
         } else {
-          if(this.allPermissions[data.permission]) {
-            data.viewId = this.allPermissions[data.permission].id
+          if(this.allMenuPermissions[data.permission]) {
+            data.viewId = this.allMenuPermissions[data.permission].id
           }
-        }
-        if(data.actions && data.actions.length > 0) {
-          data.actions.forEach(item => {
-            if(item.permission) {
-              const action = this.allPermissions[item.permission]
-              action && (item.id = action.id)
-            }
-          })
+          if(data.actions && data.actions.length > 0) {
+            data.actions.forEach(item => {
+              if(item.permission) {
+                const action = this.allMenuPermissions[item.permission]
+                action && (item.id = action.id)
+              }
+            })
+          }
         }
         if(data.children && data.children.length > 0) {
           this.addPermissionId(data.children, type, level + 1)
@@ -218,7 +241,9 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <hite-link type="primary" class="row-permission">行权限配置</hite-link>
+              {
+                this.menuRowPermission[data.name] && <hite-link type="primary" class="row-permission" onClick={ () => this.openMenuRowPermission(data) }>行权限配置</hite-link>
+              }
             </span>
           }
         </span>
@@ -247,8 +272,30 @@ export default {
         </span>
       );
     },
+    openMenuRowPermission(data) {
+      this.rowPermissionType = 'menu'
+      this.rowPermission = {
+        name: data.name,
+        label: data.title
+      }
+      const rps = this.menuRowPermission[this.rowPermission.name]
+      if(rps && rps.length > 0) {
+        this.columns = []
+        rps.forEach(rp => {
+          this.columns.push({label: rp.label, value: rp.name, type: rp.type, enum: rp.enum })
+        })
+        const permissionObj = this.dataPermissionObj[this.rowPermission.name]
+        this.vmodel = permissionObj? JSON.parse(JSON.stringify(permissionObj.dataExpression)): null
+        this.dialogRowPermissonVisible = true
+      }
+    },
     openRowPermission(data) {
-      this.rowPermission = data
+      this.rowPermissionType = 'resource'
+      this.rowPermission = {
+        name: data.name,
+        label: data.label
+      }
+      this.columns = []
       for (var key in data.properties){
         this.columns.push({ label: data.properties[key].label, value: data.properties[key].name });
       }

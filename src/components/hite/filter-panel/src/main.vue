@@ -16,24 +16,32 @@
         :props="defaultProps" class="filter-panel-tree" :indent="36" ref="tree">
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
+            <!-- 序号 -->
             <div class="node-label" :style="'width: 36px; margin-right:' + (140 + (level - node.level) * 36)   + 'px;'">
               <span>{{ aliasMap[data.index] }}</span>
             </div>
+            <!-- 列名 -->
             <div style="width:200px" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.column" :options="columns" :disabled="readonly"></hite-select>
+              <hite-select v-model="data.column" :options="columns" :disabled="readonly" @change="v => columnChange(v, data)"></hite-select>
             </div>
+            <!-- 比较符 -->
             <div style="width:120px;" :class="{'left-border': showHeader}">
               <hite-select v-model="data.comparison" :enum="'system_comparison'" :disabled="readonly">
               </hite-select>
             </div>
+            <!-- 参数 -->
             <div style="width:200px;" :class="{'left-border': showHeader}">
-              <el-input  v-model="data.params" :readonly="readonly"></el-input>
+              <hite-select v-model="data.params" :enum="data.enum" v-if="data.type === 'enum'">
+              </hite-select>
+              <el-input  v-model="data.params" :readonly="readonly" v-else></el-input>
             </div>
+            <!-- 关联条件 -->
             <div style="width:120px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index" :class="{'left-border': showHeader}">
               <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  :disabled="readonly">
               </hite-select>
             </div>
             <div style="width:120px;" v-else-if="showRelation" :class="{'left-border': showHeader}"></div>
+            <!-- 添加/删除按钮 -->
             <div class="row-btn" style="width:60px;" v-if="!readonly" :class="{'left-border': showHeader}">
               <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < 5"></i>
               <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>

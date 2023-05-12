@@ -533,6 +533,8 @@ export default {
       this.newAlarmRuleForm.resourceClass = this.form.resourceClass
       this.newAlarmRuleForm.indicator = row
       this.newAlarmRuleForm.indicator.name = row.indicator
+      this.newAlarmRuleForm.expressions = {}
+      this.newAlarmRuleForm.recoverExpressions = {}
       this.newAlarmRuleColumns = []
       metricsService.getMetrics(indicatorId).then(res => {
         if(res.status == 200) {

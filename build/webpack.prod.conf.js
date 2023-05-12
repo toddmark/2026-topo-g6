@@ -33,6 +33,11 @@ var createHideMenuConfig = function (compilation) {
   return JSON.stringify(menuConfig, null, 2);
 }
 
+var createMenuRowPermissionConfig = function (compilation) {
+  var menuRowPermissionConfig = require('../config/data/menuRowPermission.json')
+  return JSON.stringify(menuRowPermissionConfig, null, 2);
+}
+
 function walkPath(configPath,  systemConfig) {
   let currentDirPath = path.join(systemPath, configPath);
   fs.readdirSync(currentDirPath).forEach(function (name) {
@@ -155,6 +160,13 @@ const webpackConfig = merge(baseWebpackConfig, {
       filename: 'hideSubMenus.json',
       fn: (compilation, cb) => {
         cb(null, createHideMenuConfig(compilation));
+      },
+      extraFiles: []
+    }),
+    new GenerateAssetPlugin({
+      filename: 'menuRowPermission.json',
+      fn: (compilation, cb) => {
+        cb(null, createMenuRowPermissionConfig(compilation));
       },
       extraFiles: []
     }),

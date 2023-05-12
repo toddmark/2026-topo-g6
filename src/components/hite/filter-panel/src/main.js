@@ -63,6 +63,17 @@ export default {
       }
       return data;
     },
+    columnChange(val, data) {
+      for(let col of this.columns) {
+        if(col.value === val) {
+          if(col.type && col.type === 'enum') {
+            this.$set(data, 'type', 'enum')
+            this.$set(data, 'enum', col.enum)
+            break
+          }
+        }
+      }
+    },
     addFilter(data, level) {
       this.cIndex++;
       let index = this.cIndex;
@@ -129,12 +140,12 @@ export default {
       },
       deep: true
     },
-    columns: {
-      handler(val) {
-        this.currentValue.filters.column = val
-      },
-      deep: true
-    }
+    // columns: {
+    //   handler(val) {
+    //     this.currentValue.filters.column = val
+    //   },
+    //   deep: true
+    // }
   },
   computed: {
     expressionShow() {
