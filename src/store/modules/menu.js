@@ -7,11 +7,11 @@ const state = {
     chirldren:[],
     name:""
   },
+  showLeftMenu: true,
 }
 
 const mutations = {
   SET_MENUS:(state, categories) => {
-    console.log(categories,"store.menus的原始菜单结构")
     state.categories = categories
   },
   SET_NAVS: (state, navs) => {
@@ -19,6 +19,9 @@ const mutations = {
   },
   SET_MENUITEM: (state, menuItem) => {
     state.menuItem = Object.assign({}, menuItem)
+  },
+  SET_SHOW_LEFT_MENU: (state, showLeftMenu) => {
+    state.showLeftMenu = showLeftMenu
   }
 }
 

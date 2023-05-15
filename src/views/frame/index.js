@@ -1,6 +1,7 @@
 import { Userbar, LeftMenu, AppMain, TagsView } from "./components";
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
+import store from '@/store'
 
 const homePageMenu = {
   name: 'pandect',
@@ -28,9 +29,10 @@ export default {
       tabData: {},
       includeViews: [],
       lwidth: 240,
-      isUnfold: true, // 是否展开状态
+      // isUnfold: true, // 是否展开状态
       beforeLastCloseWidth: -1,
-      switchIcon: 'to-left'
+      switchIcon: 'to-left',
+      beforeLwidth: null
     }
   },
   mixins: [ResizeMixin],
@@ -42,6 +44,18 @@ export default {
     secMenu() {
       return this.$store.state.menus.childrenMenus || {};
     },
+    showLeft() {
+      const showLeft = store.getters.showLeftMenu
+      if(!showLeft) {
+        this.beforeLwidth = this.lwidth
+        this.lwidth = 52
+      } else {
+        if(this.beforeLwidth) {
+          this.lwidth = this.beforeLwidth
+        }
+      }
+      return showLeft
+    }
   },
   watch: {
   },
@@ -103,7 +117,9 @@ export default {
       };
     },
     closeLeft() {
-      this.isUnfold = !this.isUnfold
+      // this.isUnfold = !this.isUnfold
+      const showLeftMenu = store.getters.showLeftMenu
+      store.commit( "menu/SET_SHOW_LEFT_MENU", !showLeftMenu)
       // this.switchIcon = this.isUnfold? 'to-left': 'to-right'
       // if (!this.isUnfold) {
       //   this.beforeLastCloseWidth = this.lwidth

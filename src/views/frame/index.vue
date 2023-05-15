@@ -28,7 +28,7 @@
     </el-header>
     <el-container style="position: relative; padding: 0; height: calc(100vh - 60px)">
       <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
-        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" v-show="isUnfold"/>
+        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" :isUnfold="isUnfold"/>
         <div class="hidden-right">
           <div class="hidden-right-inner"></div>
         </div>
@@ -48,8 +48,8 @@
             <div class="breadcrumb flex-row">
               <div class="menu-switch" @click="closeLeft">
                 <svg-icon
-                  :icon-class="isUnfold? 'menu-drawer-pinch': 'menu-drawer-unfold'"
-                  :key="isUnfold? 'menu-drawer-pinch': 'menu-drawer-unfold'"
+                  :icon-class="showLeft? 'menu-drawer-unfold': 'menu-drawer-pinch'"
+                  :key="showLeft? 'menu-drawer-unfold': 'menu-drawer-pinch'"
                   style="width: 16px; height: 16px;"
                 />
               </div>

@@ -1,11 +1,17 @@
-<template>  
-  <el-menu-item :data-item="JSON.stringify(item)" :index="item.name" class="leaf-item">
+<template>
+  <el-menu-item :index="item.name" @click="toPage(item)" v-if="showLeft">
     <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" v-if="level === 2 && item.icon" />
     <span class="menu-text text-title">{{ item.title }}</span>
+  </el-menu-item>
+  <el-menu-item :index="item.name" @click="toPage(item)" v-else-if="!showLeft && level === 2">
+    <el-tooltip class="item" effect="dark" :content="item.title" placement="right">
+      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" />
+    </el-tooltip>
   </el-menu-item>
 </template>
 
 <script>
+  import store from '@/store'
   export default {
     name: 'MenuItem',
     props: {
@@ -21,9 +27,17 @@
       return {
       }
     },
+    computed: {
+      showLeft() {
+        return store.getters.showLeftMenu
+      }
+    },
     watch:{
     },
     methods: {
+      toPage(data) {
+        this.$toPage({name: data.name})
+      },
     }
   }
 </script>
