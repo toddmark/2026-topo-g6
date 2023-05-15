@@ -134,6 +134,7 @@
     }
     .search-wrapper {
       cursor: pointer;
+      height: 100%;
       padding: 0 8px;
       margin-right: -8px;
     }
@@ -151,11 +152,19 @@
         opacity: 0.6;
         border-radius: 2px;
         border: 0 none;
+        font-size: 14px;
+        height: 26px;
+        line-height: 26px;
+        padding: 0 15px;
       }
       &.is-active {
         ::v-deep .el-radio-button__inner {
           background: #147BF4;
           opacity: 1;
+          font-size: 14px;
+          height: 26px;
+          line-height: 26px;
+          padding: 0 15px;
         }
       }
     }

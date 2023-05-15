@@ -130,7 +130,7 @@
     padding: 0;
     padding-left: 16px;
     margin: 0;
-    margin-top: 16px;
+    margin-top: 8px;
     position: relative;
     // border-bottom: 1px solid #3D4355;
     &::after {
@@ -184,19 +184,19 @@
   .result {
     display: flex;
     height: 400px;
-    padding: 0 16px;
+    padding: 0 8px;
   }
   .result-left {
     width: 282px;
     height: 100%;
-    padding-right: 11px;
-    padding-top: 16px;
+    padding-right: 8px;
+    padding-top: 8px;
     border-right: 1px solid #3D4355;
   }
   .result-right {
     height: 100%;
-    padding-left: 16px;
-    padding-top: 16px;
+    padding-left: 8px;
+    padding-top: 8px;
     flex: 1;
   }
   .log {

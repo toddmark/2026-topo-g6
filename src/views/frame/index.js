@@ -74,14 +74,14 @@ export default {
     },
     updateWidth() {
       let hiddenRight = document.querySelector('.hidden-right')
-      let switchDiv = document.querySelector('.switch-div')
+      // let switchDiv = document.querySelector('.switch-div')
       const _this = this
-      switchDiv.onmouseenter = function(e) {
-        _this.switchIcon = _this.isUnfold? 'to-left-hover': 'to-right-hover'
-      }
-      switchDiv.onmouseleave = function(e) {
-        _this.switchIcon = _this.isUnfold? 'to-left': 'to-right'
-      }
+      // switchDiv.onmouseenter = function(e) {
+      //   _this.switchIcon = _this.isUnfold? 'to-left-hover': 'to-right-hover'
+      // }
+      // switchDiv.onmouseleave = function(e) {
+      //   _this.switchIcon = _this.isUnfold? 'to-left': 'to-right'
+      // }
       hiddenRight.onmousedown = function (e) {
         let startX = e.clientX;
         document.onmousemove = function (e) {

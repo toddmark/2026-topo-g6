@@ -69,7 +69,6 @@
         </div>
       </div>
       <div class="about-footer">
-        <div class="footer-perfix"></div>
         <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
       </div>
     </div>
@@ -81,13 +80,13 @@
 
 <style lang="scss">
   .outer-container {
-    height: calc(100% + 16px);
+    height: 100%;
     overflow: hidden;
     position: relative;
   }
   .about-container {
-    height: calc(100% - 16px);
-    padding: 16px 69px 46px;
+    height: 100%;
+    padding: 16px 69px 62px;
     min-width: 1120px;
     .about-content {
       height: 100%;
@@ -151,12 +150,6 @@
       border-radius: 8px 8px 8px 8px;
       overflow: hidden;
       min-width: 982px;
-      .footer-perfix {
-        float: left;
-        height: 100%;
-        width: 191px;
-        background: linear-gradient(180deg, #3D81FF 0%, #0059FE 100%);
-      }
       > p {
         height: 100%;
         overflow: hidden;

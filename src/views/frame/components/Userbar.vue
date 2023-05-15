@@ -303,7 +303,7 @@ export default {
 .userbar-container {
   position:fixed; 
   right: 20px; 
-  top: 18px; 
+  top: 16px; 
   width: 136px; 
   display: flex; 
   justify-content:space-between; 

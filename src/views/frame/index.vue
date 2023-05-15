@@ -1,6 +1,6 @@
 <template>
   <el-container style="padding: 0" class="app flex-col">
-    <el-header style="padding: 0; height: 70px;">
+    <el-header style="padding: 0; height: 60px;">
       <div class="app_header flex-row">
         <div class="header_logo flex-row">
           <div class="log-div">
@@ -26,7 +26,7 @@
       </div>
       <userbar />
     </el-header>
-    <el-container style="position: relative; padding: 0; height: calc(100vh - 70px)">
+    <el-container style="position: relative; padding: 0; height: calc(100vh - 60px)">
       <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
         <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" v-show="isUnfold"/>
         <div class="hidden-right">
@@ -42,7 +42,7 @@
             />
         </div>
       </div> -->
-      <el-main style="padding: 0">
+      <el-main style="padding: 0; border-left: 1px solid #343A45;">
         <el-container style="padding: 0; height: 100%;">
           <el-header style="padding: 0px 0px; background: #14161A; height: auto; border-bottom: 1px solid #343A45;">
             <div class="breadcrumb flex-row">
@@ -79,7 +79,7 @@
 .left_menu_container {
   position: relative;
   width: 240px;
-  height: calc(100vh - 70px);
+  height: calc(100vh - 60px);
   background: #22242F;
   overflow: hidden;
   .left_menu_footer {
@@ -98,8 +98,11 @@
   .hidden-right {
     position: absolute; 
     height: 100%;
-    width: 3px;
+    width: 5px;
     padding-left: 2px;
+    padding-right: 2px;
+    margin-left: -2px;
+    margin-right: -3px;
     top: 0; 
     right: 0px; 
     background-color: transparent;
@@ -151,7 +154,7 @@
   position: relative;
   // minwidth是设置段落的最小宽度,使用该属性是设置一个最小的限制,设置的元素可以比指定的元素宽
   .header_menu_items {
-    height: 70px;
+    height: 60px;
     display: flex;
     // margin-left: 15px;
     // justify-content: space-between;
@@ -169,14 +172,14 @@
       }
       // span是字体位置
       span {
-        height: 70px;
+        height: 60px;
         overflow-wrap: break-word;
         color: rgba(255, 255, 255, 1);
         font-size: 16px;
         font-weight: 600;
         text-align: left;
         white-space: nowrap;
-        line-height: 70px;
+        line-height: 60px;
       }
       &.isActive {
         background: linear-gradient(180deg, #006EF0 0%, #0459BD 100%);

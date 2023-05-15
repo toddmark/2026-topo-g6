@@ -91,10 +91,12 @@
         overflow: hidden;
       }
       .hidden-middle {
-        width: 3px;
+        width: 5px;
         height: 100%;
-        padding-left: 1px;
-        padding-right: 1px;
+        padding-left: 2px;
+        padding-right: 2px;
+        margin-left: -2px;
+        margin-right: -3px;
         background-color: transparent;
         .hidden-middle-inner {
           height: 100%;
