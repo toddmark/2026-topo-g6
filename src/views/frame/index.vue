@@ -28,7 +28,7 @@
     </el-header>
     <el-container style="position: relative; padding: 0; height: calc(100vh - 60px)">
       <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
-        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems" :isUnfold="isUnfold"/>
+        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems"/>
         <div class="hidden-right">
           <div class="hidden-right-inner"></div>
         </div>

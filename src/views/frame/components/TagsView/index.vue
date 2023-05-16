@@ -1,59 +1,64 @@
 <template>
   <div id="tags-view-container" class="tags-view-container">
-    <div ref="scrollPane" class="tags-view-wrapper">
-      <vuedraggable
-        class="drag-wrapper"
-        v-model="visitedViews"
-        chosen-class="chosen"
-        force-fallback="true"
-        group="people"
-        animation="1000"
+    <div class="switch-btn pre-btn" :class="{inactive: leftDisabled}" v-show="showSwitch" @click="moveLeft">
+      <i class="switch-icon el-icon-arrow-left"></i>
+    </div>
+    <vuedraggable
+      class="drag-wrapper"
+      :style="showSwitch? 'padding: 2px 24px': 'padding: 2px 0'"
+      v-model="visitedViews"
+      chosen-class="chosen"
+      force-fallback="true"
+      group="people"
+      animation="1000"
+    >
+      <div
+        class="tab-item"
+        :class="['tab-item-index' + index, tag.path === $route.path ? 'active' : '']"
+        v-for="(tag, index) in visitedViews"
+        :key="tag.fullPath"
+        @contextmenu.prevent="openMenu(tag, $event)"
       >
-        <div
-          class="tab-item"
-          :class="tag.path === $route.path ? 'active' : ''"
-          v-for="(tag, index) in visitedViews"
-          :key="tag.fullPath"
-          @contextmenu.prevent="openMenu(tag, $event)"
-        >
-          <span class="tab-title" @click="changeTopNav(tag)">
-            <span class="tab-item-title">{{ tag.title }}</span>
+        <span class="tab-title" @click="changeTopNav(tag)">
+          <span class="tab-item-title">{{ tag.title }}</span>
+        </span>
+        <div class="tab-item-btns">
+          <span
+            class="tab-item-btn"
+            v-if="isActive(tag.path)"
+            @click="fullScreen(tag)"
+          >
+            <!-- <i class="icon-item el-icon-view" title="全屏" @click="fullScreen(tag)"></i> -->
+            <svg-icon
+              class="icon-item fullscreen"
+              icon-class="fullscreen"
+              title="全屏"
+            />
           </span>
-          <div class="tab-item-btns">
-            <span
-              class="tab-item-btn"
-              v-if="isActive(tag.path)"
-              @click="fullScreen(tag)"
-            >
-              <!-- <i class="icon-item el-icon-view" title="全屏" @click="fullScreen(tag)"></i> -->
-              <svg-icon
-                class="icon-item fullscreen"
-                icon-class="fullscreen"
-                title="全屏"
-              />
-            </span>
-            <span
-              class="tab-item-btn"
-              v-if="isActive(tag.path)"
-              @click="refresh(tag)"
-            >
-              <!-- <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i> -->
-              <svg-icon
-                class="icon-item white-refresh"
-                icon-class="white-refresh"
-                title="刷新"
-              />
-            </span>
-            <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'pandect' ">
-              <svg-icon
-                class="icon-item white-close"
-                icon-class="white-close"
-                title="关闭"
-              />
-            </span>
-          </div>
+          <span
+            class="tab-item-btn"
+            v-if="isActive(tag.path)"
+            @click="refresh(tag)"
+          >
+            <!-- <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i> -->
+            <svg-icon
+              class="icon-item white-refresh"
+              icon-class="white-refresh"
+              title="刷新"
+            />
+          </span>
+          <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'pandect' ">
+            <svg-icon
+              class="icon-item white-close"
+              icon-class="white-close"
+              title="关闭"
+            />
+          </span>
         </div>
-      </vuedraggable>
+      </div>
+    </vuedraggable>
+    <div class="switch-btn next-btn" :class="{inactive: rightDisabled}" v-show="showSwitch" @click="moveRight">
+      <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
     <div id="custom-menu">
@@ -75,13 +80,15 @@ export default {
   data() {
     return {
       visible: false,
-      top: 0,
-      left: 0,
       selectedTag: {},
       visitedViewsIndex: null,
       routateActiveClass: false,
       num: 0,
       timer: null,
+      showSwitch: false,
+      leftDisabled: false,
+      rightDisabled: true,
+      posIndex: 0,
     };
   },
   computed: {
@@ -128,15 +135,123 @@ export default {
         document.body.removeEventListener("click", this.closeMenu);
       }
     },
+    '$store.state.tagsView.visitedViews': {
+      handler(val) {
+        this.$nextTick(() => {
+          const dragWrapper = document.querySelector('.drag-wrapper')
+          const wrapperWidth = dragWrapper.offsetWidth
+          const containerWidth = document.querySelector('.tags-view-container').offsetWidth
+          if(containerWidth < wrapperWidth) {
+            this.showSwitch = true
+          } else {
+            this.showSwitch = false
+            dragWrapper.style.transform = 'translateX(0px)'
+          }
+        })
+      },
+    }
   },
   mounted() {
     this.addViewTags();
     this.initContextMenu();
+    const container = document.querySelector('.tags-view-container')
+    container.addEventListener('mousewheel', this.tabsRoll)
+    if (window.addEventListener) {//FF,火狐浏览器会识别该方法
+      container.addEventListener('DOMMouseScroll', this.tabsRoll, false);
+    } else {
+      container.onmousewheel = this.tabsRoll;
+    }
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
+    const container = document.querySelector('.tags-view-container')
+    container.removeEventListener('mousewheel', this.tabsRoll)
+    container.onmousewheel = null
   },
   methods: {
+    tabsRoll(e) {
+      if(!this.showSwitch) {
+        return
+      }
+      let direct = 'L'
+      var e = e || window.event;
+      if (e.wheelDelta) {
+        if (e.wheelDelta > 0) { //当鼠标滚轮向上滚动时
+          direct = 'L'
+        }
+        if (e.wheelDelta < 0) { //当鼠标滚轮向下滚动时
+          direct = 'R'
+        }
+      } else if (e.detail) {
+        if (e.detail < 0) { //当鼠标滚轮向上滚动时
+          direct = 'L'
+        }
+        if (e.detail > 0) { //当鼠标滚轮向下滚动时
+          direct = 'R'
+        }
+      }
+      const containerWidth = document.querySelector('.tags-view-container').offsetWidth
+      const dragWrapper = document.querySelector('.drag-wrapper')
+      let transform = dragWrapper.style.transform
+      transform = transform.substring(11, transform.length - 3)
+      if(transform.startsWith('-')) {
+        transform = transform.substring(1)
+      }
+      transform = parseInt(transform)
+      if (direct === 'L') {
+        const distance = dragWrapper.offsetWidth - transform - 48 - (containerWidth - 48 )
+        console.log('distance:', distance);
+        if(distance <= 0 ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+          return
+        }
+        if(distance < 10) {
+          transform += distance
+        } else {
+          transform += 10
+        }
+      } else {
+        if(transform <= 0) {
+          return
+        }
+        if(transform - 10 > 0) {
+          transform -= 10
+        } else {
+          transform = 0
+        }
+      }
+      dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
+    },
+    moveLeft() {
+      if(this.leftDisabled) {
+        return
+      }
+      const containerWidth = document.querySelector('.tags-view-container').offsetWidth
+      this.posIndex++
+      const posEle = document.querySelector('.tab-item-index' + this.posIndex)
+      const dragWrapper = document.querySelector('.drag-wrapper')
+      dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft - 28) + 'px)'
+      this.rightDisabled = false
+      if(dragWrapper.offsetWidth - (posEle.offsetLeft - 4) - 48 <= (containerWidth - 48) ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+        this.leftDisabled = true
+      } else {
+        this.leftDisabled = false
+      }
+    },
+    moveRight() {
+      if(this.rightDisabled) {
+        return
+      }
+      this.posIndex--
+      const posEle = document.querySelector('.tab-item-index'+this.posIndex)
+      const dragWrapper = document.querySelector('.drag-wrapper')
+      dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft - 28) + 'px)'
+      this.leftDisabled = false
+      if(this.posIndex <= 0) { // 移到第一个节点，则右移按钮失活
+        this.rightDisabled = true
+      } else {
+        this.rightDisabled = false
+      }
+    },
     changeTopNav(tag) {
       this.$router.push({
         path: tag.path,
@@ -244,70 +359,108 @@ export default {
 
 <style lang="scss">
 .tags-view-container {
-  // background-color: rgba(5, 24, 52, 1);
-
-  .tags-view-wrapper {
-    // width: calc(100% - 240px);
-    width: 100%;
-    padding: 2px 8px;
-    background: #1E2128;
-    overflow: auto;
-    .drag-wrapper {
+  background: #1E2128;
+  position: relative;
+  display: flex;
+  height: 40px;
+  .switch-btn {
+    height: 40px;
+    width: 24px;
+    background: #21242C;
+    text-align: center;
+    position: absolute;
+    z-index: 10;
+    cursor: pointer;
+    .switch-icon {
+      height: 40px;
+      line-height: 40px;
+      color: #FFFFFF;
+      font-size: 14px;
+      top: 0;
+    }
+    &.inactive {
+      .switch-icon {
+        color: #A6A7AB;
+      }
+      cursor: not-allowed;
+    }
+    &.pre-btn {
+      border-right: 1px solid #3D4355;
+      left: 0;
+    }
+    &.next-btn {
+      border-left: 1px solid #3D4355;
+      right: 0;
+    }
+  }
+  .drag-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 0;
+    top: 0;
+    .tab-item {
+      white-space: nowrap;
+      opacity: 1;
+      background: #21242C;
+      border: 1px solid #3D4355;
+      padding: 0 12px 0 0px;
+      height: 36px;
+      line-height: 36px;
       display: flex;
-      .tab-item {
-        white-space: nowrap;
-        opacity: 1;
-        background: #21242C;
-        border: 1px solid #3D4355;
-        padding: 0 12px 0 0px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 4px;
-        &.active {
-          background: #464D5A;
-          border-color: #3D4355;
-        }
-        &:hover {
-          background: #464D5A;
-          border-color: #3D4355;
-        }
-        &:nth-child(n+2) {
-          margin-left: 4px;
-        }
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      &.active {
+        background: #464D5A;
+        border-color: #3D4355;
       }
-      .tab-title {
-        display: inline-block;
-        padding-left: 16px;
-        padding-right: 4px;
-        cursor: pointer;
+      &:hover {
+        background: #464D5A;
+        border-color: #3D4355;
       }
-      .tab-item-title {
-        display: inline-block;
+      // &:nth-child(n+2) {
+      //   margin-left: 4px;
+      // }
+      &:nth-child(n) {
+        margin-left: 4px;
+      }
+    }
+    .tab-title {
+      display: inline-block;
+      padding-left: 16px;
+      padding-right: 4px;
+      cursor: pointer;
+      height: 100%;
+    }
+    .tab-item-title {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 400;
+      color: #ffffff;
+      height: 100%;
+      line-height: 34px;
+    }
+    .tab-item-btns {
+      // display: inline-block;
+      font-size: 0;
+      height: 100%;
+    }
+    .tab-item-btn {
+      display: inline-block;
+      cursor: pointer;
+      padding-left: 4px;
+      padding-right: 4px;
+      height: 100%;
+      line-height: 34px;
+      .icon-item {
         font-size: 14px;
         font-weight: 400;
         color: #ffffff;
-        line-height: 38px;
-        height: 38px;
-      }
-      .tab-item-btns {
-        // display: inline-block;
-        font-size: 0;
-      }
-      .tab-item-btn {
-        display: inline-block;
-        cursor: pointer;
-        padding-left: 4px;
-        padding-right: 4px;
-        line-height: 38px;
-        height: 38px;
-        .icon-item {
-          font-size: 14px;
-          font-weight: 400;
-          color: #ffffff;
-          line-height: 24px;
-          vertical-align: middle;
-        }
+        line-height: 24px;
+        vertical-align: middle;
       }
     }
   }
