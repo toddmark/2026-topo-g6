@@ -147,9 +147,9 @@ export default {
                   if(i >= this.visitedViews.length - 1) {
                     this.leftDisabled = true
                   }
-                } else if(transform > posEle.offsetLeft - 26) { // 激活的tab标签在可见区域左侧被遮挡
+                } else if(transform > posEle.offsetLeft - 28) { // 激活的tab标签在可见区域左侧被遮挡
                   this.leftDisabled = false
-                  dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft -26) + 'px)'
+                  dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft -28) + 'px)'
                   if(i <= 0) {
                     this.rightDisabled = true
                   }
@@ -237,7 +237,7 @@ export default {
           return
         }
         this.rightDisabled = false
-        if(distance < this.scrollStep) {
+        if(distance <= this.scrollStep) {
           transform += distance
           this.leftDisabled = true
         } else {
@@ -274,7 +274,7 @@ export default {
         return
       }
       this.rightDisabled = false
-      if(distance < this.moveStep) {
+      if(distance <= this.moveStep) {
         transform += distance
         this.leftDisabled = true
       } else {
