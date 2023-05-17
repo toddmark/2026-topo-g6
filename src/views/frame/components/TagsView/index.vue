@@ -5,7 +5,7 @@
     </div>
     <vuedraggable
       class="drag-wrapper"
-      :style="showSwitch? 'padding: 2px 24px': 'padding: 2px 0'"
+      :style="showSwitch? 'padding: 2px 28px 2px 24px': 'padding: 2px 4px 2px 0px'"
       v-model="visitedViews"
       chosen-class="chosen"
       force-fallback="true"
@@ -89,6 +89,8 @@ export default {
       leftDisabled: false,
       rightDisabled: true,
       posIndex: 0,
+      scrollStep: 10,
+      moveStep: 40,
     };
   },
   computed: {
@@ -99,9 +101,6 @@ export default {
       set(value) {
         this.$store.dispatch("tagsView/replaceView", value);
       },
-    },
-    routes() {
-      return this.$store.state.permission.routes;
     },
     querys() {
       return (tag) => {
@@ -127,6 +126,40 @@ export default {
         // document.getElementById("app").classList.add("transitionTabs2");
         document.getElementById("app").classList.add("transitionTabs");
       }
+      this.$nextTick(() => {
+        setTimeout(() => {
+          const containerWidth = document.querySelector('.tags-view-container').offsetWidth
+          const dragWrapper = document.querySelector('.drag-wrapper')
+          const wrapperWidth = dragWrapper.offsetWidth
+          if(containerWidth < wrapperWidth) {
+            for(let i = 0; i < this.visitedViews.length; i++) {
+              if(this.visitedViews[i].name === val.name) {
+                const posEle = document.querySelector('.tab-item-index' + i)
+                let transform = dragWrapper.style.transform
+                transform = transform.substring(11, transform.length - 3)
+                if(transform.startsWith('-')) {
+                  transform = transform.substring(1)
+                }
+                transform = parseInt(transform)
+                if(posEle.offsetLeft + posEle.offsetWidth - transform > containerWidth - 28) { // 激活的tab标签在可见区域右侧被遮挡
+                  this.rightDisabled = false
+                  dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28) ) + 'px)'
+                  if(i >= this.visitedViews.length - 1) {
+                    this.leftDisabled = true
+                  }
+                } else if(transform > posEle.offsetLeft - 26) { // 激活的tab标签在可见区域左侧被遮挡
+                  this.leftDisabled = false
+                  dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft -26) + 'px)'
+                  if(i <= 0) {
+                    this.rightDisabled = true
+                  }
+                }
+                break
+              }
+            }
+          }
+        }, 0)
+      })
     },
     visible(value) {
       if (value) {
@@ -199,24 +232,27 @@ export default {
       }
       transform = parseInt(transform)
       if (direct === 'L') {
-        const distance = dragWrapper.offsetWidth - transform - 48 - (containerWidth - 48 )
-        console.log('distance:', distance);
-        if(distance <= 0 ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+        const distance = dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24)
+        if(distance <= 0) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
           return
         }
-        if(distance < 10) {
+        this.rightDisabled = false
+        if(distance < this.scrollStep) {
           transform += distance
+          this.leftDisabled = true
         } else {
-          transform += 10
+          transform += this.scrollStep
         }
       } else {
         if(transform <= 0) {
           return
         }
-        if(transform - 10 > 0) {
-          transform -= 10
+        this.leftDisabled = false
+        if(transform - this.scrollStep > 0) {
+          transform -= this.scrollStep
         } else {
           transform = 0
+          this.rightDisabled = true
         }
       }
       dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
@@ -226,31 +262,70 @@ export default {
         return
       }
       const containerWidth = document.querySelector('.tags-view-container').offsetWidth
-      this.posIndex++
-      const posEle = document.querySelector('.tab-item-index' + this.posIndex)
       const dragWrapper = document.querySelector('.drag-wrapper')
-      dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft - 28) + 'px)'
+      let transform = dragWrapper.style.transform
+      transform = transform.substring(11, transform.length - 3)
+      if(transform.startsWith('-')) {
+        transform = transform.substring(1)
+      }
+      transform = parseInt(transform)
+      const distance = dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24)
+      if(distance <= 0 ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+        return
+      }
       this.rightDisabled = false
-      if(dragWrapper.offsetWidth - (posEle.offsetLeft - 4) - 48 <= (containerWidth - 48) ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+      if(distance < this.moveStep) {
+        transform += distance
         this.leftDisabled = true
       } else {
-        this.leftDisabled = false
+        transform += this.moveStep
       }
+      dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
+      // const containerWidth = document.querySelector('.tags-view-container').offsetWidth
+      // this.posIndex++
+      // const posEle = document.querySelector('.tab-item-index' + this.posIndex)
+      // const dragWrapper = document.querySelector('.drag-wrapper')
+      // dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft - 28) + 'px)'
+      // this.rightDisabled = false
+      // if(dragWrapper.offsetWidth - (posEle.offsetLeft - 4) - 48 <= (containerWidth - 48) ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+      //   this.leftDisabled = true
+      // } else {
+      //   this.leftDisabled = false
+      // }
     },
     moveRight() {
       if(this.rightDisabled) {
         return
       }
-      this.posIndex--
-      const posEle = document.querySelector('.tab-item-index'+this.posIndex)
+      const containerWidth = document.querySelector('.tags-view-container').offsetWidth
       const dragWrapper = document.querySelector('.drag-wrapper')
-      dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft - 28) + 'px)'
-      this.leftDisabled = false
-      if(this.posIndex <= 0) { // 移到第一个节点，则右移按钮失活
-        this.rightDisabled = true
-      } else {
-        this.rightDisabled = false
+      let transform = dragWrapper.style.transform
+      transform = transform.substring(11, transform.length - 3)
+      if(transform.startsWith('-')) {
+        transform = transform.substring(1)
       }
+      transform = parseInt(transform)
+      if(transform <= 0) {
+        return
+      }
+      this.leftDisabled = false
+      if(transform - this.moveStep > 0) {
+        transform -= this.moveStep
+      } else {
+        transform = 0
+        this.rightDisabled = true
+      }
+      dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
+      // this.posIndex--
+      // const posEle = document.querySelector('.tab-item-index'+this.posIndex)
+      // const dragWrapper = document.querySelector('.drag-wrapper')
+      // dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft - 28) + 'px)'
+      // this.leftDisabled = false
+      // if(this.posIndex <= 0) { // 移到第一个节点，则右移按钮失活
+      //   this.rightDisabled = true
+      // } else {
+      //   this.rightDisabled = false
+      // }
     },
     changeTopNav(tag) {
       this.$router.push({
@@ -408,7 +483,6 @@ export default {
       border: 1px solid #3D4355;
       padding: 0 12px 0 0px;
       height: 36px;
-      line-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -431,7 +505,7 @@ export default {
     .tab-title {
       display: inline-block;
       padding-left: 16px;
-      padding-right: 4px;
+      padding-right: 6px;
       cursor: pointer;
       height: 100%;
     }
@@ -451,16 +525,23 @@ export default {
     .tab-item-btn {
       display: inline-block;
       cursor: pointer;
-      padding-left: 4px;
-      padding-right: 4px;
+      padding-left: 1px;
+      padding-right: 1px;
       height: 100%;
       line-height: 34px;
       .icon-item {
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 400;
         color: #ffffff;
-        line-height: 24px;
+        // line-height: 24px;
         vertical-align: middle;
+        width: 16px;
+        height: 16px;
+        padding: 2px;
+        border-radius: 50%;
+        &:hover {
+          background: #2D3440;
+        }
       }
     }
   }
