@@ -21,6 +21,7 @@
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
           <el-dropdown-item>个人偏好</el-dropdown-item>
+          <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item>
           <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
@@ -185,6 +186,12 @@
         <hite-button type="primary" @click="confirmPassword">确定</hite-button>
       </div>
     </hite-dialog>
+    <theme-change
+      :visible="showThemeChange"
+      @update:visible="newVal => showThemeChange = newVal"
+      @confirm="newVal => showThemeChange = newVal"
+      @close="newVal => showThemeChange = newVal"
+    />
   </div>
 </template>
 
@@ -192,6 +199,7 @@
 import { mapGetters } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
+import ThemeChange from './ThemeChange';
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 
@@ -199,6 +207,7 @@ export default {
   components: {
     Breadcrumb,
     Hamburger,
+    ThemeChange,
   },
   data() {
     return {
@@ -239,6 +248,7 @@ export default {
       showPwd: false,
       showUpdatePwd: false,
       showConfirmPwd: false,
+      showThemeChange: false,
     }
   },
   computed: {
@@ -301,12 +311,12 @@ export default {
 
 <style lang="scss" scoped>
 .userbar-container {
-  position:fixed; 
-  right: 20px; 
-  top: 10px; 
-  width: 136px; 
-  display: flex; 
-  justify-content:space-between; 
+  position:fixed;
+  right: 20px;
+  top: 10px;
+  width: 136px;
+  display: flex;
+  justify-content:space-between;
   align-items: center;
   .userbar-badge {
    .msg-wrapper {
@@ -322,8 +332,8 @@ export default {
    }
   }
   .userbar-right {
-    display: flex; 
-    justify-content: center; 
+    display: flex;
+    justify-content: center;
     align-items: center;
   }
   .avatar-wraper {
@@ -344,7 +354,7 @@ export default {
     position: relative;
     box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
     background-color: rgb(48, 65, 86);
-  
+
     .hamburger-container {
       line-height: 46px;
       height: 100%;
@@ -352,30 +362,30 @@ export default {
       cursor: pointer;
       transition: background .3s;
       -webkit-tap-highlight-color: transparent;
-  
+
       &:hover {
         background: rgba(0, 0, 0, .025)
       }
     }
-  
+
     .breadcrumb-container {
       float: left;
     }
-  
+
     .errLog-container {
       display: inline-block;
       vertical-align: top;
     }
-  
+
     .right-menu {
       float: right;
       height: 100%;
       line-height: 50px;
-  
+
       &:focus {
         outline: none;
       }
-  
+
       .right-menu-item {
         display: inline-block;
         padding: 0 8px;
@@ -383,17 +393,17 @@ export default {
         font-size: 18px;
         color: #5a5e66;
         vertical-align: text-bottom;
-  
+
         &.hover-effect {
           cursor: pointer;
           transition: background .3s;
-  
+
           &:hover {
             background: rgba(0, 0, 0, .025)
           }
         }
       }
-  
+
     }
   }
 }

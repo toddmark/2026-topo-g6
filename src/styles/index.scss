@@ -27,7 +27,7 @@ html {
 
 .app_header {
   // width: 100%;
-  background: #2C3140;
+  background: var(--bg-color);
 }
 
 .header_logo {
@@ -42,7 +42,8 @@ html {
   span {
     width: 144px;
     overflow-wrap: break-word;
-    color: rgba(255, 255, 255, 1);
+    // color: rgba(255, 255, 255, 1);
+    color: var(--text-color);
     font-size: 24px;
     text-align: right;
     white-space: nowrap;

@@ -145,7 +145,7 @@
       padding: 2px;
     }
     .el-radio-button {
-      
+
       ::v-deep .el-radio-button__inner {
         color: #fff;
         background: transparent;
@@ -159,7 +159,7 @@
       }
       &.is-active {
         ::v-deep .el-radio-button__inner {
-          background: #147BF4;
+          background: var(--bg-color);
           opacity: 1;
           font-size: 14px;
           height: 26px;
@@ -264,8 +264,8 @@
       margin-left: 6px;
     }
   }
-    
-  
+
+
 }
 
 }

@@ -1,0 +1,23 @@
+.el-button--primary {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+.el-input .el-input__inner {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.el-input .el-input__inner[disabled], .el-input .el-input__inner[readonly] {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.el-picker-panel__body-wrapper,.el-picker-panel__footer{
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.el-range-editor.el-input__inner {
+  background: var(--bg-color);
+  color: var(--text-color);
+}

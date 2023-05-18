@@ -96,15 +96,15 @@
     border-top: 1px solid #343A45;
   }
   .hidden-right {
-    position: absolute; 
+    position: absolute;
     height: 100%;
     width: 5px;
     padding-left: 2px;
     padding-right: 2px;
     margin-left: -2px;
     margin-right: -3px;
-    top: 0; 
-    right: 0px; 
+    top: 0;
+    right: 0px;
     background-color: transparent;
     cursor: col-resize;
   }
@@ -165,16 +165,16 @@
       padding-right: 20px;
       min-width: 50px;
       cursor:pointer;
-      //cwt22.12.5修改的地方      
+      //cwt22.12.5修改的地方
       &:hover{
         background: #393F50;
-        color:#FFFFFF; 
+        color:#FFFFFF;
       }
       // span是字体位置
       span {
         height: 60px;
         overflow-wrap: break-word;
-        color: rgba(255, 255, 255, 1);
+        color: var(--text-color);
         font-size: 16px;
         font-weight: 600;
         text-align: left;
@@ -189,4 +189,3 @@
   }
 }
 </style>
-

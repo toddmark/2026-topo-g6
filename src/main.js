@@ -13,10 +13,16 @@ Vue.use(Hite);
 // import enLang from 'element-ui/lib/locale/lang/en'
 
 import "@/styles/index.scss"; // global css
+import '@/styles/theme/root-variables.scss';
+import '@/styles/theme/dark.scss';
+import '@/styles/theme/light.scss';
 
 import App from "./App";
 //import store from './store'
+
 import router from "./router";
+import '@/styles/theme/override-elementui.scss';
+
 import "./mixins";
 
 import "./icons"; // icon
@@ -106,7 +112,7 @@ function getOtherQuery(query) {
 
 async function init() {
   await server.init(); // 系统配置，必须先执行
-  
+
   const token = getToken()
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
@@ -161,5 +167,5 @@ async function init() {
       })
     })
   }
-  
+
 }

@@ -94,7 +94,7 @@
               @sortChange="onSortChange"
               @current="onCurrent"
               @rowClick="onRowClick"
-              @rowDBClick="onRowDBClick"   
+              @rowDBClick="onRowDBClick"
             >
             <!-- 修改 -->
               <template #row="scope">
@@ -121,10 +121,10 @@
     </div>
   </div>
 </template>
-  
+
   <script src="./index.js">
 </script>
-  
+
   <style lang="scss" scoped>
 .session-container {
   .table-wrapper {

@@ -1,7 +1,7 @@
 <template>
   <el-row>
-    <el-row v-for="(method, index) in methods">
-      <el-button :key="index" type="primary" @click="openScript(method)">{{ method }}<i
+    <el-row v-for="(method, index) in methods":key="index">
+      <el-button type="primary" @click="openScript(method)">{{ method }}<i
           class="el-icon-edit"></i></el-button>
     </el-row>
 
