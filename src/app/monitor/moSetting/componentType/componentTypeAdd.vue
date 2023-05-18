@@ -185,8 +185,91 @@
         <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
       </div>
     </hite-dialog>
-</div>
-
+    <hite-dialog
+      title="属性"
+      :visible.sync="propDetailVisible"
+      width="1000"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      destroy-on-close
+    >
+    <hite-form
+        :model="propDetailData"
+        :rules="propRules"
+        label-position="right"
+        label-width="120px"
+        ref="form2"
+      >
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="标识" prop="name">
+              <hite-input v-model="propDetailData.name" readonly></hite-input>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="标记">
+              <hite-select v-model="propDetailData.flag" enum="system_flag" disabled></hite-select>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="名称" prop="label">
+              <hite-input v-model="propDetailData.label" readonly></hite-input>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="非空">
+              <hite-checkbox v-model="propDetailData.notNull" disabled></hite-checkbox>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="数据类型" prop="dataType">
+              <hite-select
+                v-model="propDetailData.dataType"
+                enum="monitor_indicator_data_type"
+                disabled
+              ></hite-select>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="数据长度" prop="length">
+              <el-input-number v-model="propDetailData.length" controls-position="right" disabled></el-input-number>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="小数位数" prop="decimals">
+              <el-input-number v-model="propDetailData.decimals" controls-position="right" disabled></el-input-number>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="默认值" prop="defaultValue">
+              <hite-input v-model="propDetailData.defaultValue" readonly></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-form-item label="描述" prop="description">
+            <hite-input 
+              v-model="propDetailData.description"
+              type="textarea"
+              maxlength="255"
+              readonly
+              :rows="3">
+            </hite-input>
+          </hite-form-item>
+        </hite-row>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="propDetailVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
 </template>
 
 <script src="./componentTypeAdd.js">

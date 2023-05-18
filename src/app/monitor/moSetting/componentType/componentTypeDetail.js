@@ -53,6 +53,8 @@ export default {
       },
       addPropertiesVisible: false,
       isPropEdit: false,
+      propDetailVisible: false,
+      propDetailData: {},
     }
   },
   created() {
@@ -123,6 +125,10 @@ export default {
     upfinish(code) {
       this.form.icon = code
       this.code = code
+    },
+    openPropDialog(data) {
+      this.propDetailData = data
+      this.propDetailVisible = true
     },
   },
 };

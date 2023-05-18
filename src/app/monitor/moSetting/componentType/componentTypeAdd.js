@@ -70,6 +70,8 @@ export default {
       },
       addPropertiesVisible: false,
       isPropEdit: false,
+      propDetailVisible: false,
+      propDetailData: {},
     }
   },
   created() {
@@ -171,6 +173,10 @@ export default {
           return false
         }
       })
+    },
+    openPropDialog(data) {
+      this.propDetailData = data
+      this.propDetailVisible = true
     },
   },
 };

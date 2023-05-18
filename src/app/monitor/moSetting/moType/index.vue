@@ -341,7 +341,7 @@
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性标识" prop="name">
-              <hite-input v-model="propDetailData.name" placeholder="请输入" :readonly="true"></hite-input>
+              <hite-input v-model="propDetailData.name" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
@@ -353,7 +353,7 @@
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性名称" prop="label">
-              <hite-input v-model="propDetailData.label" placeholder="请输入" :readonly="true"></hite-input>
+              <hite-input v-model="propDetailData.label" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
@@ -374,19 +374,19 @@
           </hite-col>
           <hite-col :span="12">
             <hite-form-item label="数据长度" prop="length">
-              <hite-input v-model="propDetailData.length" placeholder="请输入" :readonly="true"></hite-input>
+              <hite-input v-model="propDetailData.length" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="小数位数" prop="decimals">
-              <hite-input v-model="propDetailData.decimals" placeholder="请输入" :readonly="true"></hite-input>
+              <hite-input v-model="propDetailData.decimals" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
             <hite-form-item label="默认值" prop="defaultValue">
-              <hite-input v-model="propDetailData.defaultValue" placeholder="请输入" :readonly="true"></hite-input>
+              <hite-input v-model="propDetailData.defaultValue" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>
@@ -394,7 +394,6 @@
           <hite-form-item label="描述" prop="description">
             <hite-input 
               v-model="propDetailData.description"
-              placeholder="请输入"
               type="textarea"
               maxlength="255"
               :readonly="true"
