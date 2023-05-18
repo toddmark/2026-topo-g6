@@ -1,0 +1,176 @@
+import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
+import iconService from "@/api/icon/iconService.js";
+import imgSeleUpload from '@/app/components/imgSeleUpload'
+
+export default {
+  name: 'componentTypeAdd',
+  components: {
+    imgSeleUpload
+  },
+  data() {
+    return {
+      root: "",
+      form: {
+        name: "",
+        label: "",
+        icon: "",
+        description: "",
+        flag: "1",
+        properties: {}
+      },
+      propertiesArray: [],
+      rules: {
+        name: [
+          { required: true, message: '请输入标识', trigger: 'blur' }
+        ],
+      },
+      propRules: {
+        name: [
+          { required: true, message: '请输入属性标识', trigger: 'blur' }
+        ],
+        dataType: [
+          { required: true, message: '请选择数据类型', trigger: 'change' }
+        ],
+      },
+      activeNames: ['1', '2'],
+      
+      tableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "name", label: "标识", width: 100, isRequired: true, sortable: false },
+          { name: "label", label: "名称", width: 120, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "length", label: "长度", width: 100, sortable: false },
+          { name: "decimals", label: "小数位数", width: 100, sortable: false },
+          { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "description", label: "描述", width: 100, sortable: false },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
+        ],
+        operation: {
+          width: 200,
+          actions: [
+            { label: "修改", icon: "account-edit", permission: "monitor:program:edit", isPermission: false, act: this.editProp },
+            { label: "删除", icon: "account-del", permission: "monitor:program:del", isPermission: false, act: this.delProp }
+          ]
+        },
+        sort: {},
+      },
+      propForm: {
+        name: "",
+        label: "",
+        dataType: "string",
+        length: 255,
+        decimals: 2,
+        notNull: false,
+        defaultValue: "",
+        description: "",
+        flag: "1"
+      },
+      addPropertiesVisible: false,
+      isPropEdit: false,
+    }
+  },
+  created() {
+    this.form.resourceClass = this.$route.query.selectClass
+  },
+  methods: {
+    goback() {
+      this.$router.go(-1)
+    },
+    save() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          if(this.code) {
+            await iconService.confirmUpload(this.code)
+            this.form.icon = this.code
+          }
+          if (this.form.label == '')
+            this.form.label = this.form.name 
+
+          if (Object.keys(this.form.properties).length === 0) {
+            this.$message({
+              message: '属性至少配置一条',
+              type: 'warning',
+            });
+            return false;
+          }
+          componentTypeService.addComponentType(this.form).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: 'success'                                
+              });
+              this.$toPage({ name: 'componentType' }, true)
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    upfinish(code) {
+      this.form.icon = code
+      this.code = code
+    },
+    createProperties() {
+      this.isPropEdit = false
+      this.addPropertiesVisible = true
+    },
+    editProp(row) {
+      this.isPropEdit = true
+      this.propForm = row
+      this.addPropertiesVisible = true
+    },
+    delProp({name}) {
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => { 
+        this.propertiesArray.splice(this.propertiesArray.findIndex(item => item.name == name), 1)
+        Reflect.deleteProperty(this.form.properties, name)
+      })
+    },
+    dialogPropertiesDel() {
+      this.addPropertiesVisible = false
+      this.propForm = {
+        name: "",
+        label: "",
+        dataType: "string",
+        length: 255,
+        decimals: 2,
+        notNull: false,
+        defaultValue: "",
+        description: "",
+        flag: "1"
+      }
+    },
+    dialogPropertiesAdd() {
+      this.$refs.form2.validate(async (valid) => {
+        if (valid) {
+          if(this.propForm.label === '') {
+            this.propForm.label = this.propForm.name
+          }
+          if(!this.isPropEdit) { // 新增属性
+            if(Object.keys(this.form.properties).includes(this.propForm.name)) {
+              this.$message({
+                message: '属性标识不能重复',
+                type: 'warning',
+              });
+              return
+            }
+            this.propertiesArray.push(this.propForm)
+          }
+          this.form.properties[this.propForm.name] = this.propForm
+          this.addPropertiesVisible = false
+        } else {
+          return false
+        }
+      })
+    },
+  },
+};

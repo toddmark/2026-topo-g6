@@ -303,7 +303,7 @@ export default {
 .userbar-container {
   position:fixed; 
   right: 20px; 
-  top: 16px; 
+  top: 10px; 
   width: 136px; 
   display: flex; 
   justify-content:space-between; 
@@ -316,6 +316,9 @@ export default {
     text-align: center;
     background: rgba(199,208,229,0.1);
     border-radius: 4px 4px 4px 4px;
+   }
+   ::v-deep .el-badge__content.is-fixed {
+    top: 6px;
    }
   }
   .userbar-right {

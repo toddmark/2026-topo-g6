@@ -35,10 +35,10 @@ export default {
       propForm: {
         name: "",
         label: "",
-        dataType: "",
+        dataType: "string",
         source: "",
-        length: 0,
-        decimals: 0,
+        length: 255,
+        decimals: 2,
         notNull: false,
         defaultValue: "",
         description: "",
@@ -70,14 +70,14 @@ export default {
       tableConfigBase: {
         selectMode: false,
         columns: [
-          { name: "name", label: "属性标识", width: 100},
-          { name: "label", label: "属性名称", width: 120, type: 'template'},
-          { name: "dataType", label: "数据类型", width: 100, type: 'template'},
-          { name: "description", label: "描述", width: 100 },
-          { name: "notNull", label: "非空", width: 50, type: 'template' },
-          { name: "defaultValue", label: "默认值", width: 100 },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }
+          { name: "name", label: "属性标识", width: 100, sortable: false},
+          { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false},
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false},
+          { name: "description", label: "描述", width: 100, sortable: false },
+          { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
         ],
         sort: {},
         stripe: false
@@ -85,14 +85,14 @@ export default {
       tableConfig: {
         selectMode: false,
         columns: [
-          { name: "name", label: "属性标识", width: 100},
-          { name: "label", label: "属性名称", width: 120, type: 'template' },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template' },
-          { name: "description", label: "描述", width: 100 },
-          { name: "notNull", label: "非空", width: 50, type: 'template' },
-          { name: "defaultValue", label: "默认值", width: 100 },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }
+          { name: "name", label: "属性标识", width: 100, sortable: false},
+          { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
+          { name: "description", label: "描述", width: 100, sortable: false },
+          { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
         ],
         operation: {
           width: 80,
@@ -372,10 +372,10 @@ export default {
       this.propForm = {
         name: "",
         label: "",
-        dataType: "",
+        dataType: "string",
         source: "",
-        length: 0,
-        decimals: 0,
+        length: 255,
+        decimals: 2,
         notNull: false,
         defaultValue: "",
         description: "",

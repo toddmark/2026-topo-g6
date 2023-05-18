@@ -82,13 +82,6 @@ export default {
   name: 'Login',
   components: { SocialSign },
   data() {
-    const validatePassword = (rule, value, callback) => {
-      if (value.length < 4) {
-        callback(new Error('密码不能少于4位'))
-      } else {
-        callback()
-      }
-    }
     return {
       loginForm: {
         name: '',
@@ -96,7 +89,7 @@ export default {
       },
       loginRules: {
         name: [{ required: true, trigger: 'blur', message: '请输入账户' }],
-        password: [{ required: true, trigger: 'blur', validator: validatePassword }]
+        password: [{ required: true, trigger: 'blur', message: '请输入密码' }]
       },
       passwordType: 'password',
       capsTooltip: false,

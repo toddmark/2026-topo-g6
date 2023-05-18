@@ -150,7 +150,7 @@
                                     :config="tableConfig"
                                   >
                                     <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull"></hite-checkbox>
+                                      <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
                                       <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
                                     </template>
@@ -275,7 +275,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="是否为空">
+            <hite-form-item label="非空">
               <hite-checkbox v-model="propForm.notNull"></hite-checkbox>
             </hite-form-item>
           </hite-col>

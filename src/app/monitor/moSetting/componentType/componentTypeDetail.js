@@ -1,0 +1,128 @@
+import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
+import iconService from "@/api/icon/iconService.js";
+import imgSeleUpload from '@/app/components/imgSeleUpload'
+
+export default {
+  name: 'componentTypeDetail',
+  components: {
+    imgSeleUpload
+  },
+  data() {
+    return {
+      root: "",
+      form: {
+        id: null,
+        name: "",
+        label: "",
+        icon: "",
+        description: "",
+        flag: "1",
+        properties: {}
+      },
+      propertiesArray: [],
+      rules: {
+        name: [
+          { required: true, message: '请输入标识', trigger: 'blur' }
+        ],
+      },
+      propRules: {
+        name: [
+          { required: true, message: '请输入属性标识', trigger: 'blur' }
+        ],
+        dataType: [
+          { required: true, message: '请选择数据类型', trigger: 'change' }
+        ],
+      },
+      activeNames: ['1', '2'],
+      
+      tableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "name", label: "标识", width: 100, isRequired: true, sortable: false },
+          { name: "label", label: "名称", width: 120, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "length", label: "长度", width: 100, sortable: false },
+          { name: "decimals", label: "小数位数", width: 100, sortable: false },
+          { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "description", label: "描述", width: 100, sortable: false },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
+        ],
+        sort: {},
+      },
+      addPropertiesVisible: false,
+      isPropEdit: false,
+    }
+  },
+  created() {
+    this.form.name = this.$route.params.name
+    this.getComponentType()
+  },
+  methods: {
+    getComponentType() {
+      componentTypeService.queryComponentTypeByName(this.form.name).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+          this.propertiesArray = Object.values(this.form.properties)
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    goback() {
+      this.$router.go(-1)
+    },
+    goAdd() {
+      this.$toPage({
+        name: 'componentTypeAdd',
+      });
+    },
+    goEdit() {
+      this.$toPage({
+        name: 'componentTypeEdit',
+        params: {
+          name: this.form.name
+        }
+      })
+    },
+    save() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          if(this.code) {
+            await iconService.confirmUpload(this.code)
+            this.form.icon = this.code
+          }
+          if (this.form.label == '')
+            this.form.label = this.form.name 
+
+          if (Object.keys(this.form.properties).length === 0) {
+            this.$message({
+              message: '属性至少配置一条',
+              type: 'warning',
+            });
+            return false;
+          }
+
+          componentTypeService.editComponentType(this.form).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: 'success'                                
+              });
+              this.$toPage({ name: 'componentType' }, true)
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    upfinish(code) {
+      this.form.icon = code
+      this.code = code
+    },
+  },
+};

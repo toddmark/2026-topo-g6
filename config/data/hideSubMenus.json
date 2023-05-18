@@ -274,5 +274,25 @@
       "url": "monitor/moSetting/alarmRule/alarmRuleDetail.vue",
       "title": "告警规则详情"
     }
+  ],
+  "componentType": [
+    {
+      "name": "componentTypeAdd",
+      "path": "componentTypeAdd/",
+      "url": "monitor/moSetting/componentType/componentTypeAdd.vue",
+      "title": "新增构件类型"
+    },
+    {
+      "name": "componentTypeEdit",
+      "path": "componentTypeEdit/:name",
+      "url": "monitor/moSetting/componentType/componentTypeEdit.vue",
+      "title": "编辑构件类型"
+    },
+    {
+      "name": "componentTypeDetail",
+      "path": "componentTypeDetail/:name",
+      "url": "monitor/moSetting/componentType/componentTypeDetail.vue",
+      "title": "构件类型详情"
+    }
   ]
 }
