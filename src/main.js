@@ -1,9 +1,9 @@
+import Element from "element-ui";
 import Vue from "vue";
 
 import Cookies from "js-cookie";
 import "normalize.css/normalize.css";
 
-import Element from "element-ui";
 import "./styles/element-variables.scss";
 import Hite from "@/components/hite";
 import warehouseLoader from "@/app/form/material/loader.js";
@@ -13,15 +13,12 @@ Vue.use(Hite);
 // import enLang from 'element-ui/lib/locale/lang/en'
 
 import "@/styles/index.scss"; // global css
-import '@/styles/theme/root-variables.scss';
-import '@/styles/theme/dark.scss';
-import '@/styles/theme/light.scss';
 
 import App from "./App";
 //import store from './store'
 
 import router from "./router";
-import '@/styles/theme/override-elementui.scss';
+import '@/styles/theme/index.scss';
 
 import "./mixins";
 

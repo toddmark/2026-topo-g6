@@ -80,7 +80,7 @@
   position: relative;
   width: 240px;
   height: calc(100vh - 60px);
-  background: #22242F;
+  background: var(--bg-color);
   overflow: hidden;
   .left_menu_footer {
     position: absolute;

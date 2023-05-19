@@ -51,9 +51,8 @@ export default {
     height: 100%;
     width: 100%;
     padding: 0 0px;
-    background-color: #2C303B;
+    background-color: var(--bg-color);
     position: relative;
   }
 }
 </style>
-

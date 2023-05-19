@@ -1,0 +1,9 @@
+// 全局变量文件，修改变量后需要同步更新到主题文件中
+@import './root-variables.scss';
+
+// 主题文件
+@import './dark.scss';
+@import './light.scss';
+
+// 覆盖 element 样式 文件
+@import './override-elementui.scss';

@@ -1,6 +1,7 @@
 .el-button--primary {
   background: var(--bg-color);
   color: var(--text-color);
+  border:1px solid var(--text-color) !important;
 }
 .el-input .el-input__inner {
   background: var(--bg-color);
@@ -20,4 +21,10 @@
 .el-range-editor.el-input__inner {
   background: var(--bg-color);
   color: var(--text-color);
+}
+
+.el-dialog__wrapper .el-dialog__header,
+.el-dialog__wrapper .el-dialog__body,
+.el-dialog__wrapper .el-dialog__footer {
+  background-color: var(--bg-color);
 }
