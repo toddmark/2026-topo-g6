@@ -67,7 +67,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                  <hite-form-item label="组织分类"  prop="orgType">
+                  <hite-form-item label="组织分类" prop="category">
                     <hite-select v-model="form.category" enum="sso_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
                   </hite-form-item>
                   <hite-form-item label="描述">
@@ -152,10 +152,8 @@
       font-size: 14px;
     }
     .node-btns {
-      font-size: 16px;
-      .btn-icon {
-        padding: 3px 3px;
-      }
+      display: flex;
+      align-items: center;
     }
   }
 

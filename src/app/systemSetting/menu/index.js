@@ -362,10 +362,9 @@ export default {
         <span class="custom-tree-node" on-mouseover={() => { this.$set(data, 'is_show', true) }} on-mouseout={() => { this.$set(data, 'is_show', false) }}>
           <span>{node.label}</span>
           <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
-            {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data)}></i>}
-            {(!this.toAdd && !this.edite) || data.flag != '0' && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMenu(e, data, node)}></i>}
-            {/* <i class="btn-icon el-icon-edit" on-click={(e) => this.newMenu(e, data.name)}></i> */}
-            {(!this.toAdd && !this.edite) || data.flag !== '0' && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMenu(e, data.name, node, data)}></i>}
+            {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
+            {(!this.toAdd && !this.edite) || data.flag != '0' && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
+            {(!this.toAdd && !this.edite) || data.flag !== '0' && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
           </span>
         </span>
       );

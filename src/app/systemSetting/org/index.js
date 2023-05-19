@@ -188,7 +188,7 @@ export default {
         this.form = {
           name: '未命名组织' + this.seq++,
           parentId: data.id,
-          category: '',
+          category: '1',
           description: '',
           userId: null,
           userName: '',
@@ -229,24 +229,30 @@ export default {
         }
       },
       saveOrgTree() {
-        if(this.treeData.length === 0 && this.form) {
-          this.toAdd = true
-          this.treeData.push(this.form)
-        }
-        const newTreeData = JSON.parse(JSON.stringify(this.treeData))
-        this.delFlagIds(newTreeData)
-        orgService.saveOrgTree(newTreeData).then(res => {
-          if(res.status === 200) {
-            this.$message({
-              message: '保存成功',
-              type: 'success'
-            });
-            this.edite = false
-            this.refreshOrgTree()
+        this.$refs.form.validate(async (valid) => {
+          if (valid) {
+            if(this.treeData.length === 0 && this.form) {
+              this.toAdd = true
+              this.treeData.push(this.form)
+            }
+            const newTreeData = JSON.parse(JSON.stringify(this.treeData))
+            this.delFlagIds(newTreeData)
+            orgService.saveOrgTree(newTreeData).then(res => {
+              if(res.status === 200) {
+                this.$message({
+                  message: '保存成功',
+                  type: 'success'
+                });
+                this.edite = false
+                this.refreshOrgTree()
+              } else {
+                this.$message.error(res.message);
+              } 
+            })
           } else {
-            this.$message.error(res.message);
-          } 
-        })
+            return false;
+          }
+        }) 
       },
       delOrg(e, node, data) {
         e.cancelBubble = true
@@ -300,9 +306,9 @@ export default {
         return (
           <span class="custom-tree-node" on-mouseover={()=>{this.$set(data, 'is_show', true)}}  on-mouseout={()=>{this.$set(data, 'is_show', false)}}>
             <span>{node.label}</span>
-            <span class="node-btns" style={{'visibility': (data.is_show && this.edite)? 'visible': 'hidden'}}>
-              <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newOrg(e, data)}></i>
-              <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delOrg(e, node, data)}></i>
+            <span class="node-btns" style={{'visibility': (data.is_show && this.edite)? 'visible': 'visible'}}>
+              <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />
+              <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delOrg(e, node, data)} />
             </span>
           </span>
         );

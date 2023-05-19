@@ -415,8 +415,8 @@ export default {
         <span class="custom-tree-node" on-mouseover={() => { this.$set(data, 'is_show', true) }} on-mouseout={() => { this.$set(data, 'is_show', false) }}>
           <span>{node.label}</span>
           <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
-            {(!this.toAdd) && <i class="btn-icon el-icon-circle-plus-outline" on-click={(e) => this.newMoTypeNode(e, data, node)}></i>}
-            {(!this.toAdd) && <i class="btn-icon el-icon-remove-outline" on-click={(e) => this.delMoTypeNode(e, data, node)}></i>}
+            {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
+            {(!this.toAdd) && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
         </span>
       );

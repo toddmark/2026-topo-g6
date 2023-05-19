@@ -705,11 +705,8 @@ import formSelect from "@/app/form/item/formSelect.vue";
   }
 
   .node-btns {
-    font-size: 16px;
-
-    .btn-icon {
-      padding: 3px 3px;
-    }
+    display: flex;
+    align-items: center;
   }
 
   .dialog-wrapper {
