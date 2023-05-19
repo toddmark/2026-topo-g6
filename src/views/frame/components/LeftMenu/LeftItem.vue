@@ -94,6 +94,7 @@ export default {
 <style lang="scss">
 .menu-popper {
   background-color: #22242F;
+  box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.5);
   border-radius: 4px 4px 4px 4px;
   border: 1px solid #495778;
   margin-left: 19px !important;
@@ -104,8 +105,9 @@ export default {
     }
     .el-menu {
       .el-menu-item {
+        padding: 0 24px !important;
         &.is-active {
-          background: #0459BD;
+          background: rgba(4, 89, 189, 0.3);
           box-shadow: none;
         }
       }

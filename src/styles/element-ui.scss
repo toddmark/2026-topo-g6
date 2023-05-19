@@ -490,6 +490,7 @@
   background-color: transparent;
   .el-menu-item {
     outline: none;
+    font-size: 0;
     &.is-active {
       background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
       box-shadow: inset -3px 0px 0px 0px $input-active-color;
