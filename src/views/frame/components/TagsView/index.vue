@@ -438,6 +438,7 @@ export default {
   position: relative;
   display: flex;
   height: 40px;
+  overflow: hidden;
   .switch-btn {
     height: 40px;
     width: 24px;
