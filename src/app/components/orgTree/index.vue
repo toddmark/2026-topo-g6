@@ -53,17 +53,17 @@
       },
     },
     created() {
-      this.getData().then(res => {
-        this.$nextTick(() => {
-          if(this.nodeId != null && this.nodeId != '') {
-            this.$refs.tree.setCurrentKey(this.nodeId)
-          }
-        })
-      });
+      this.reload()
     },
     methods: {
       reload() {
-        this.getData()
+        this.getData().then(res => {
+          this.$nextTick(() => {
+            if(this.nodeId != null && this.nodeId != '') {
+              this.$refs.tree.setCurrentKey(this.nodeId)
+            }
+          })
+        });
       },
       getData() {
         return orgService.queryOrgTree().then(res => {

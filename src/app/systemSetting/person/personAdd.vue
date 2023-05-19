@@ -37,13 +37,14 @@
                         <div class="avater">
                           <img-sele-upload @finish="upfinish" category="avatar" insetType="avatar" ref="imgupload">
                             <div class="avater-img">
-                              <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%;" />
-                              <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%;" />                         
-                              <div class="img-cover">
-                                <span>上传头像</span>
-                              </div>
-                              <div class="img-cover2" @click.stop="deleteImg">
-                                <span>删除头像</span>
+                              <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%; border-radius: 8px;" />
+                              <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />                         
+                              <div class="img-cover" @click.stop="deleteImg">
+                                <svg-icon
+                                  class="icon-item white-close"
+                                  icon-class="white-close"
+                                  title="关闭"
+                                />
                               </div>
                             </div>
                           </img-sele-upload>
@@ -181,12 +182,11 @@
           align-items: center;
         }
         .avater-img {
-          width: 75px;
-          height: 75px;
+          width: 80px;
+          height: 80px;
           border: 1px solid #495778;
           border-radius: 8px;
           background: #222631;
-          overflow: hidden;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -194,38 +194,25 @@
           cursor: pointer;
           .img-cover {
             position: absolute;
-            height: 50%;
-            width: 100%;
-            top: 0;
+            top: -10px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
             display: none;
-            justify-content: center;
-            align-items: center;
-            background: rgba(21,21,21,0.8);
-            > span {
-              color: #FFFFFF;
-              font-weight: 400;
-            }
-          }
-          .img-cover2 {
-            position: absolute;
-            height: 50%;
-            width: 100%;
-            top: 50%;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            background: rgba(21,21,21,0.8);
-            > span {
-              color: #F84040;
-              font-weight: 400;
+            background: #495778;
+            border-radius: 50%;
+            cursor: pointer;
+            text-align: center;
+            .icon-item {
+              width: 14px;
+              height: 14px;
+              vertical-align: 0.105em;
             }
           }
           &:hover {
+            border-color: #147BF4;
             .img-cover {
-              display: flex;
-            }
-            .img-cover2 {
-              display: flex;
+              display: block;
             }
           }
         }

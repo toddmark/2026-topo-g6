@@ -79,9 +79,16 @@
                                   <hite-row>
                                     <hite-form-item label="类型图标">
                                       <div class="avater">
-                                        <img-sele-upload @finish="upfinish" category="motype.icon">
+                                        <img-sele-upload @finish="upfinish" category="motype.icon" ref="imgupload">
                                           <div class="avater-img" v-if="form.icon">
-                                            <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
+                                            <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%; border-radius: 8px;" />
+                                            <div class="img-cover" @click.stop="deleteImg">
+                                              <svg-icon
+                                                class="icon-item white-close"
+                                                icon-class="white-close"
+                                                title="关闭"
+                                              />
+                                            </div>
                                           </div>
                                           <div class="avater-noImg" v-else>
                                             <svg-icon
@@ -484,15 +491,39 @@
       //align-items: center;
     }
     .avater-img {
-      width: 75px;
-      height: 75px;
-      border: 1px solid #55617D;
-      border-radius: 8px 8px 8px 8px;
+      width: 80px;
+      height: 80px;
+      border: 1px solid #495778;
+      border-radius: 8px;
+      background: #222631;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
       cursor: pointer;
+      .img-cover {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 20px;
+        height: 20px;
+        display: none;
+        background: #495778;
+        border-radius: 50%;
+        cursor: pointer;
+        text-align: center;
+        .icon-item {
+          width: 14px;
+          height: 14px;
+          vertical-align: 0.105em;
+        }
+      }
+      &:hover {
+        border-color: #147BF4;
+        .img-cover {
+          display: block;
+        }
+      }
     }
     .avater-word {
       margin-left: 10px;
@@ -501,8 +532,8 @@
       color: #A8A8A8;
     }
     .avater-noImg {
-      width: 75px;
-      height: 75px;
+      width: 80px;
+      height: 80px;
       border: 1px dashed #55617D;
       border-radius: 8px 8px 8px 8px;
       display: flex;

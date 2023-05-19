@@ -10,6 +10,9 @@ export default {
       OrgTree
     },
     computed: {
+      nodeId() {
+        return this.config.departmentId && this.config.departmentId.length > 0? this.config.departmentId[0]: null
+      }
     },
     activated() {
       this.$refs.table.reloadData();

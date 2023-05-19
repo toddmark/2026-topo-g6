@@ -125,23 +125,27 @@
                               :imgSize="24"
                               :disabled="isReadonly"
                               insetType="menu"
+                              ref="imgupload"
                             >
-                              <div class="avater-img" v-if="form.icon != ''">
+                              <div :class="['avater-img', {normal: !isReadonly}]">
                                 <img
                                   :src="'ops/api/v1/icon/download/' + form.icon"
-                                  style="height: 100%; width: 100%"
+                                  v-if="form.icon"
+                                  style="height: 100%; width: 100%; border-radius: 8px;"
                                 />
-                              </div>
-                              <div class="avater-img" v-else>
                                 <img
-                                  :src="'ops/api/v1/icon/download/sys_menu_default'"
-                                  style="height: 100%; width: 100%"
+                                  src="ops/api/v1/icon/download/sys_menu_default"
+                                  v-else
+                                  style="height: 100%; width: 100%; border-radius: 8px;"
                                 />
+                                <div class="img-cover" @click.stop="deleteImg" v-if="!isReadonly">
+                                  <svg-icon
+                                    class="icon-item white-close"
+                                    icon-class="white-close"
+                                    title="关闭"
+                                  />
+                                </div>
                               </div>
-                              <!-- <div class="avater-noImg" v-else>
-                                <svg-icon icon-class="close-white"
-                                  style="transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
-                              </div> -->
                             </img-sele-upload>
                             <div class="avater-word" v-if="form.icon == ''  && !isReadonly">
                               <span>(请上传图片,尺寸16*16像素)</span>
@@ -647,15 +651,41 @@ import formSelect from "@/app/form/item/formSelect.vue";
     }
 
     .avater-img {
-      width: 75px;
-      height: 75px;
-      border: 1px solid #55617d;
-      border-radius: 8px 8px 8px 8px;
+      width: 80px;
+      height: 80px;
+      border: 1px solid #495778;
+      border-radius: 8px;
+      background: #222631;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
-      cursor: pointer;
+      &.normal {
+        cursor: pointer;
+        &:hover {
+          border-color: #147BF4;
+          .img-cover {
+            display: block;
+          }
+        }
+      }
+      .img-cover {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 20px;
+        height: 20px;
+        display: none;
+        background: #495778;
+        border-radius: 50%;
+        cursor: pointer;
+        text-align: center;
+        .icon-item {
+          width: 14px;
+          height: 14px;
+          vertical-align: 0.105em;
+        }
+      }
     }
 
     .avater-word {
@@ -663,17 +693,6 @@ import formSelect from "@/app/form/item/formSelect.vue";
       padding: 2px;
       display: flex;
       color: #a8a8a8;
-    }
-
-    .avater-noImg {
-      width: 75px;
-      height: 75px;
-      border: 1px dashed #55617d;
-      border-radius: 8px 8px 8px 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
     }
   }
 

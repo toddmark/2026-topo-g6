@@ -41,7 +41,7 @@
                       <div class="avater">
                         <img-sele-upload @finish="upfinish" category="componenttype.icon" disabled>
                           <div class="avater-img" v-if="form.icon">
-                            <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%;" />
+                            <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%; border-radius: 8px;" />
                           </div>
                           <div class="avater-noImg" v-else>
                             <svg-icon
@@ -190,15 +190,15 @@
       //align-items: center;
     }
     .avater-img {
-      width: 75px;
-      height: 75px;
-      border: 1px solid #55617D;
-      border-radius: 8px 8px 8px 8px;
+      width: 80px;
+      height: 80px;
+      border: 1px solid #495778;
+      border-radius: 8px;
+      background: #222631;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
-      cursor: pointer;
     }
     .avater-word {
       margin-left: 10px;
@@ -207,8 +207,8 @@
       color: #A8A8A8;
     }
     .avater-noImg {
-      width: 75px;
-      height: 75px;
+      width: 80px;
+      height: 80px;
       border: 1px dashed #55617D;
       border-radius: 8px 8px 8px 8px;
       display: flex;

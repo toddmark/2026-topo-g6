@@ -28,8 +28,8 @@
                       <hite-form-item label="头像">
                         <div class="avater">
                           <div class="avater-img">
-                            <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%;" />
-                            <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%;" />
+                            <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%; border-radius: 8px;" />
+                            <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                           </div>
                           <div class="avater-sex">
                             <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': ''}">
@@ -95,11 +95,11 @@
           align-items: center;
         }
         .avater-img {
-          width: 75px;
-          height: 75px;
+          width: 80px;
+          height: 80px;
           border: 1px solid #495778;
           border-radius: 8px;
-          overflow: hidden;
+          background: #222631;
           display: flex;
           justify-content: center;
           align-items: center;

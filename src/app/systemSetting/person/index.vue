@@ -4,6 +4,7 @@
       <div class="leftsideBody" slot="leftside">
         <org-tree 
           :nodeClick="getOrgPersons"
+          :nodeId="nodeId"
           ref="orgTree"
         />
       </div>

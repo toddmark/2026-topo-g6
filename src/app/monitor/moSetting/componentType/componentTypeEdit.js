@@ -50,7 +50,7 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
         ],
         operation: {
-          width: 200,
+          width: 80,
           actions: [
             { label: "修改", icon: "account-edit", permission: "monitor:program:edit", isPermission: false, act: this.editProp },
             { label: "删除", icon: "account-del", permission: "monitor:program:del", isPermission: false, act: this.delProp }
@@ -130,6 +130,11 @@ export default {
     upfinish(code) {
       this.form.icon = code
       this.code = code
+    },
+    deleteImg() {
+      this.code = ''
+      this.form.icon = ''
+      this.$refs.imgupload.resetUpload()
     },
     createProperties() {
       this.isPropEdit = false

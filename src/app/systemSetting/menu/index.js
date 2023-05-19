@@ -189,6 +189,11 @@ export default {
       this.form.icon = code
       this.iconList[this.form.name] = code
     },
+    deleteImg() {
+      this.form.icon = ""
+      Reflect.deleteProperty(this.iconList, this.form.name)
+      this.$refs.imgupload.resetUpload()
+    },
     canEditor() {
       this.edite = true
     },

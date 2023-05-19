@@ -137,6 +137,11 @@ export default {
       this.form.icon = code
       this.code = code
     },
+    deleteImg() {
+      this.code = ''
+      this.form.icon = ''
+      this.$refs.imgupload.resetUpload()
+    },
     getData(hasForm) {
       cmdbService.getResourceTree("Resource").then(res => {
         if (res.status == 200) {
