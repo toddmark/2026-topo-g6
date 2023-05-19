@@ -1,9 +1,9 @@
 <template>
   <div class="scrollbar-wrapper" style="height: 100%; overflow-y: auto;">
     <el-menu class="left_menu flex-col" :show-timeout="200"
-      :default-active="activeName" :collapse="false" @select="onSelect" @open="handleOpen" @close="handleClose">
+      :default-active="activeName" :collapse="false" ref="leftMenu">
       <template v-for="item in items">
-        <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" :level="2"/>
+        <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" :level="2" :openSubMenu="openSubMenu"/>
       </template>
     </el-menu>
   </div>
@@ -32,12 +32,6 @@ export default {
     this.init();
   },
   methods: {
-    onSelect(v) {
-    },
-    handleOpen(val) {
-    },
-    handleClose(val) {
-    },
     init(){
       this.isShow = false;
       this.$nextTick(() => {
@@ -50,6 +44,9 @@ export default {
           this.$router.push({ name: res.name });
         }
       });
+    },
+    openSubMenu(name) {
+      this.$refs.leftMenu.open(name)
     },
     getOtherQuery(query) {
       return Object.keys(query).reduce((acc, cur) => {

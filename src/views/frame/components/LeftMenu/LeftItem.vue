@@ -16,7 +16,9 @@
       width="200"
       v-else-if="level === 2"
       popper-class="menu-popper"
+      :visible-arrow="false"
       style="margin-left: 20px;"
+      @show="showPopoverMenu"
       trigger="hover">
       <!-- <ul style="padding: 0px;">
         <li :index="child.name" v-for="(child, index) in item.children" :key="index" @click="toPage(child)">
@@ -24,7 +26,7 @@
           <span class="menu-text text-title">{{ child.title }}</span>
         </li>
       </ul> -->
-      <el-submenu index="item.name">
+      <el-submenu :index="item.name">
         <template slot="title"></template>
         <el-menu-item :index="child.name" v-for="(child, index) in item.children" :key="index" @click="toPage(child)">
           <img :src="'ops/api/v1/icon/download/' + child.icon" class="menu-text text-svg" v-if="level === 2 && child.icon" />
@@ -56,6 +58,9 @@ export default {
     level: {
       type: Number,
       default: 2
+    },
+    openSubMenu: {
+      type: Function
     }
   },
   data() {
@@ -80,6 +85,9 @@ export default {
     toPage(data) {
       this.$toPage({name: data.name})
     },
+    showPopoverMenu() {
+      this.openSubMenu(this.item.name)
+    }
   }
 }
 </script>
@@ -88,7 +96,7 @@ export default {
   background-color: #22242F;
   border-radius: 4px 4px 4px 4px;
   border: 1px solid #495778;
-  margin-left: 21px !important;
+  margin-left: 19px !important;
 
   .el-submenu {
     .el-submenu__title {
@@ -102,9 +110,6 @@ export default {
         }
       }
     }
-  }
-  .popper__arrow {
-    display: none;
   }
 }
 </style>
