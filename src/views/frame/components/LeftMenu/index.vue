@@ -3,7 +3,7 @@
     <el-menu class="left_menu flex-col" :show-timeout="200"
       :default-active="activeName" :collapse="false" ref="leftMenu">
       <template v-for="item in items">
-        <left-item :key="item.name" :base-path="basePath" :item="item" v-if="isShow" :level="2" :openSubMenu="openSubMenu"/>
+        <left-item :key="item.name" :base-path="basePath" :activeName="activeName" :item="item" v-if="isShow" :level="2" :openSubMenu="openSubMenu"/>
       </template>
     </el-menu>
   </div>
@@ -12,7 +12,6 @@
 <script>
 import { mapGetters } from "vuex";
 import LeftItem from "./LeftItem";
-import variables from "@/styles/variables.scss";
 
 export default {
   components: { LeftItem },
@@ -78,9 +77,6 @@ export default {
         return meta.activeMenu;
       }
       return path;
-    },
-    variables() {
-      return variables;
     },
     activeName() {
       return this.$route?.meta?.menuName? this.$route.meta.menuName: this.$route.name

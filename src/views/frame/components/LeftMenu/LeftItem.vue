@@ -17,7 +17,7 @@
       v-else-if="level === 2"
       popper-class="menu-popper"
       :visible-arrow="false"
-      style="margin-left: 20px;"
+      :class="['secondPopper', item.children.findIndex(c => c.name === activeName) >= 0? 'activeSecondPopper': '']"
       @show="showPopoverMenu"
       trigger="hover">
       <!-- <ul style="padding: 0px;">
@@ -61,6 +61,9 @@ export default {
     },
     openSubMenu: {
       type: Function
+    },
+    activeName: {
+      type: String
     }
   },
   data() {
@@ -69,10 +72,6 @@ export default {
   mounted() {
   },
   computed:{
-    basePathNow() {
-      var res = path.resolve(this.basePath, routePath);
-      return res;
-    },
     showLeft() {
       return store.getters.showLeftMenu
     }
@@ -113,5 +112,14 @@ export default {
       }
     }
   }
+}
+.secondPopper {
+  padding-left: 20px; 
+  height: 56px; 
+  line-height: 56px;
+}
+.activeSecondPopper {
+  background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+  box-shadow: inset -2px 0px 0px 0px #147BF4;
 }
 </style>
