@@ -254,10 +254,10 @@ export default {
     openMenuRowPermission(data) {
       this.rowPermissionType = 'menu'
       this.rowPermission = {
-        name: data.name,
+        name: data.permission,
         label: data.title
       }
-      const rps = this.menuRowPermission[this.rowPermission.name]
+      const rps = this.menuRowPermission[data.name]
       if(rps && rps.length > 0) {
         this.columns = []
         rps.forEach(rp => {

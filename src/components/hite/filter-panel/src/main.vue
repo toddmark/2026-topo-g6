@@ -31,8 +31,7 @@
             </div>
             <!-- 参数 -->
             <div style="width:200px;" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.params" :enum="data.enum" v-if="data.type === 'enum'">
-              </hite-select>
+              <hite-select v-model="data.params" :enum="data.enum" v-if="data.type === 'enum'" :disabled="readonly"></hite-select>
               <el-input  v-model="data.params" :readonly="readonly" v-else></el-input>
             </div>
             <!-- 关联条件 -->
