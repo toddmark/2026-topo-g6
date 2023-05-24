@@ -117,7 +117,7 @@ export default {
       },
       refreshOrgTree() {
         this.getData().then(() => {
-          if(this.toAdd) {
+          if(this.toAdd || (typeof this.currId === 'string' && this.currId.startsWith('SEQ_'))) {
             this.init()
           } else {
             orgService.queryOrgInfo(this.currId).then(res => {
@@ -243,6 +243,7 @@ export default {
                   message: '保存成功',
                   type: 'success'
                 });
+                this.toAdd = false
                 this.edite = false
                 this.refreshOrgTree()
               } else {
