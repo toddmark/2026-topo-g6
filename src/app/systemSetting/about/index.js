@@ -22,16 +22,17 @@ export default {
     };
   },
   mounted() {
-    this.$nextTick(() => {
-      const tableHeight = document.querySelector('.table-col').offsetHeight
-      this.tableConfig.tableHeight = tableHeight
-    })
-    window.addEventListener('resize', () => {
-      const tableHeight = document.querySelector('.table-col').offsetHeight
-      this.tableConfig.tableHeight = tableHeight
-    })
+    this.$nextTick(this.resizeTableHeight)
+    window.addEventListener('resize', this.resizeTableHeight)
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resizeTableHeight)
   },
   methods: {
+    resizeTableHeight() {
+      const tableHeight = document.querySelector('.table-col').offsetHeight
+      this.tableConfig.tableHeight = tableHeight
+    },
     getData() {
       aboutService.queryAbout().then(res => {
         if (res.status === 200) {
