@@ -50,6 +50,9 @@
             <el-tab-pane label="设计器" name="designer">
               <designer v-if="form.id != null" v-model="form"></designer>
             </el-tab-pane>
+            <el-tab-pane label="列表页" name="table">
+              <column-config v-if="form.id != null" v-model="form.columns"></column-config>
+            </el-tab-pane>
             <el-tab-pane label="预览" name="overview">
               <overview v-if="form.id != null && currentTab=='overview'" :form="form"></overview>
             </el-tab-pane>
