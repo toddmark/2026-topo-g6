@@ -90,6 +90,13 @@
       <div class="dialog-wrapper">
         <div class="account-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">
+            <template v-slot:row="data">
+              <hite-org-nav
+                v-if="data.column.name =='departmentId'"
+                :orgId="data.row.departmentId"  
+                >
+              </hite-org-nav>
+            </template>
           </hite-main-table>
         </div>
       </div>

@@ -17,7 +17,7 @@
                                             sort: true,     -- 是否可排序，非必填，默认值 true
                                             search: true,   -- 是否可搜索(包括高级搜索和模糊匹配)，非必填，默认值 true
                                             type: String,   -- 类型，非必填, 默认String 
-                                                                    目前可选项String, Date, "enum", "router", "template", "eval", "ip", "orgnav", "person"
+                                                                    目前可选项String, Date, "enum", "router", "template", "eval", "ip", "person"
                                                                     每种类型的使用方法另外介绍
                                             enum: ""        -- 枚举，非必填，type为 "enum" 时使用
                                             options:[],     -- 选项，非必填，type为 "enum" 时使用

@@ -238,6 +238,13 @@
         :page="pagePerson"
         @load="loadPagePerson"
       >
+        <template v-slot:row="data">
+          <hite-org-nav
+            v-if="data.column.name =='departmentId'"
+            :orgId="data.row.departmentId"  
+            >
+          </hite-org-nav>
+        </template>
       </hite-main-table>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPersonVisible = false">取消</hite-button>

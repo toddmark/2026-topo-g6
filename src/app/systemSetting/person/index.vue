@@ -17,6 +17,13 @@
               <!-- <hite-button type="primary" @click="importPerson">导入</hite-button>
               <hite-button type="primary" @click="exportPerson">导出</hite-button> -->
             </template>
+            <template v-slot:row="data">
+              <hite-org-nav
+                v-if="data.column.name =='departmentId'"
+                :orgId="data.row.departmentId"  
+                >
+              </hite-org-nav>
+            </template>
           </hite-main-table>
         </div>
       </div>
