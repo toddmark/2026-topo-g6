@@ -1,4 +1,5 @@
 import moment from 'moment'
+import Vue from "vue";
 
 export default {
   name: "HiteStaticTable",
@@ -46,7 +47,7 @@ export default {
       selection: null,
       single: null,
       sort: { prop: '', order: '' },
-      defaultSelection: null
+      defaultSelection: null,
     };
   },
   created() {
@@ -232,6 +233,50 @@ export default {
         console.log(ex);
       }
       return "";
+    },
+    evalHtml(row, html) {
+      try {
+        if (html != null) {
+          const reg = /\${([a-zA-Z_0-9\.]+)}/
+          let execObj
+          while(execObj = reg.exec(html)){
+            const replacedExpression = eval(execObj[1])
+            html = html.replace(execObj[0], replacedExpression)
+          }
+          return html;
+        }
+      } catch (ex) {
+        console.log(ex);
+      }
+      return "";
+    },
+    evalVue(row, column, index) {
+      console.log('evalVue index:', index);
+      this.$nextTick(() => {
+        try {
+          if (column.vue != null) {
+            let vue = column.vue
+            const node = document.getElementById(column.name + index)
+            if(!node) {
+              return
+            }
+            vue = "<span>"+vue+"</span>"
+            const reg = /\${([a-zA-Z_0-9\.]+)}/
+            let execObj
+            while(execObj = reg.exec(vue)){
+              const replacedExpression = eval(execObj[1])
+              vue = vue.replace(execObj[0], replacedExpression)
+            }
+            new Vue({
+              el:'#' + column.name + index,
+              template:vue, //#app将会被替换为<app/>标签
+            })
+  
+          }
+        } catch (ex) {
+          console.log(ex);
+        }
+      })
     },
     evalCell(row, index, text, scope) {
       try {

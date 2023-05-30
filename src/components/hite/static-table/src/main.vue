@@ -31,7 +31,7 @@
           <span v-if="column.type === 'expand'">
             <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
           </span>
-          <span v-if="column.type === Date">{{ showDate(getCellValue(scope.row, column.name), column)}}</span>
+          <span v-if="column.type === Date || column.type === 'Date'">{{ showDate(getCellValue(scope.row, column.name), column)}}</span>
           <span v-else-if="column.type === 'enum'">
             <hite-enum v-model="scope.row[column.name]" :enum="column.enum" :options="column.options"></hite-enum>
           </span>
@@ -45,6 +45,12 @@
           <span v-else-if="column.type === 'eval'">
             {{ evalCell(scope.row, scope.rowIndex, column.eval, scope) }}
           </span>
+          <span v-else-if="column.type === 'html'">
+            <span v-html="evalHtml(scope.row, column.html)"></span>
+          </span>
+          <template v-else-if="column.type === 'vue'">
+            <span :id="column.name + scope.$index">{{ evalVue(scope.row, column, scope.$index) }}</span>
+          </template>
           <span v-else-if="column.type === 'text'">
             {{ scope.row[column.name] }}
           </span>

@@ -16,19 +16,35 @@
     "updatedTime": "2023-01-28 01:40:44"
   },
   {
-    "createdBy": "Jack",
+    "createdBy": "Rose",
     "createdTime": "2022-12-28 01:40:44",
     "flag": 0,
     "id": 2,
-    "name": "OA系统月报",
+    "name": "季度效益",
     "ruleId": 2,
     "ruleName": "规则2",
     "status": "2",
     "startTime": "2023-01-28 01:40:44",
     "endTime": "2023-04-28 01:40:44",
-    "totalTime": 30,
-    "description": "报表规则详情",
-    "updatedBy": "TOM",
+    "totalTime": 50,
+    "description": "季度效益详情",
+    "updatedBy": "Rose",
+    "updatedTime": "2023-01-28 01:40:44"
+  },
+  {
+    "createdBy": "Clake",
+    "createdTime": "2022-12-28 01:40:44",
+    "flag": 0,
+    "id": 3,
+    "name": "年收入",
+    "ruleId": 3,
+    "ruleName": "规则3",
+    "status": "1",
+    "startTime": "2023-01-28 01:40:44",
+    "endTime": "2023-04-28 01:40:44",
+    "totalTime": 80,
+    "description": "年收入详情",
+    "updatedBy": "Clake",
     "updatedTime": "2023-01-28 01:40:44"
   }
 ]
