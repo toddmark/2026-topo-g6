@@ -48,14 +48,28 @@ export default {
       });
     },
     save() {
-
       this.$refs.form.validate((valid) => {
         if (valid) {
-
           if (this.form.label == '')
             this.form.label = this.form.name
-
-          formService.editForm(this.form).then(res => {
+          const formTemp = JSON.parse(JSON.stringify(this.form))
+          formTemp.columns.forEach(col => {
+            const params = col.parameters
+            if(col.type === 'enum') {
+              col.parameters = {enum: params.enum}
+            } else if(col.type === 'router') {
+              col.parameters = {router: params.router}
+            } else if(col.type === 'eval') {
+              col.parameters = {eval: params.eval}
+            } else if(col.type === 'html') {
+              col.parameters = {html: params.html}
+            } else if(col.type === 'vue') {
+              col.parameters = {vue: params.vue}
+            } else {
+              col.parameters = {}
+            }
+          })
+          formService.editForm(formTemp).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",

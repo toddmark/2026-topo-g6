@@ -1,8 +1,10 @@
 import draggable from "vuedraggable";
+import editor from "vue2-ace-editor";
 
 export default {
   components: {
     draggable,
+    editor
   },
   model: {
     prop: "columns",
@@ -17,36 +19,50 @@ export default {
     return {
       activeNames: ["overview", "setting"],
       allTypes: [
-        { value: 'text', label: 'text' },
-        { value: 'input', label: 'input' },
-        { value: 'enum', label: 'enum' },
-        { value: 'template', label: 'template' },
-        { value: 'router', label: 'router' },
-        { value: 'Date', label: 'Date' },
-        { value: 'resourceClass', label: 'resourceClass' },
-        { value: 'person', label: 'person' },
+        { value: 'text', label: '显示' },
+        { value: 'enum', label: '字典' },
+        { value: 'router', label: '跳转' },
+        { value: 'Date', label: '日期' },
+        { value: 'resourceClass', label: '类型' },
         { value: 'eval', label: 'eval' },
         { value: 'html', label: 'html' },
         { value: 'vue', label: 'vue' },
-        { value: 'expand', label: 'expand' },
         { value: 'ip', label: 'ip' },
       ],
       rules: {},
       form: {
-        columns: JSON.parse(JSON.stringify(this.columns))
+        columns: this.columns
       },
       tableConfig: {
         selectMode: "multi",
         columns: [],
         stripe: false
       },
-      page: []
+      page: [],
+      showTable: true,
+      dialogTextVisible: false,
+      currText: null,
+      currColumn: null
     };
   },
   created() {
+    if(this.form.columns && this.form.columns.length > 0) {
+      this.form.columns.forEach((item, index) => {
+        this.rules['columns.'+index+'.name'] = [
+          { required: true, message: '请输入标识', trigger: 'blur' }
+        ]
+        this.rules['columns.'+index+'.label'] = [
+          { required: true, message: '请输入名称', trigger: 'blur' }
+        ]
+      })
+    }
     this.tableConfig.columns = this.form.columns
   },
   methods: {
+    editorInit: function () {
+      require("brace/mode/javascript");
+      require("brace/snippets/javascript");
+    },
     addColumn() {
       this.form.columns.push({
         name: "",
@@ -91,10 +107,49 @@ export default {
     },
     loadPage() {
       
+    },
+    openTypeDialog(column, parameters) {
+      this.currColumn = column
+      const type = this.currColumn.type
+      if(type === 'eval') {
+        this.openEvalDialog(parameters.eval)
+      } else if(type === 'html') {
+        this.openHtmlDialog(parameters.html)
+      } else if(type === 'vue') {
+        this.openVueDialog(parameters.vue)
+      }
+    },
+    openEvalDialog(param) {
+      this.currText = param
+      this.dialogTextVisible = true
+    },
+    openHtmlDialog(param) {
+      this.currText = param
+      this.dialogTextVisible = true
+    },
+    openVueDialog(param) {
+      this.currText = param
+      this.dialogTextVisible = true
+    },
+    confirmText() {
+      const type = this.currColumn.type
+      if(type === 'eval') {
+        this.currColumn.parameters.eval = this.currText
+      } else if(type === 'html') {
+        this.currColumn.parameters.html = this.currText
+      } else if(type === 'vue') {
+        this.currColumn.parameters.vue = this.currText
+      }
+      this.currText = null
+      this.dialogTextVisible = false
+    },
+    closeText() {
+      this.dialogTextVisible = false
+      this.currText = null
     }
   },
   watch: {
-    columns: {
+    'form.columns': {
       handler(val) {
         val && val.length > 0 && val.forEach((item, index) => {
           this.rules['columns.'+index+'.name'] = [
@@ -104,9 +159,12 @@ export default {
             { required: true, message: '请输入名称', trigger: 'blur' }
           ]
         })
-        this.rules = {}
-
-      }
+        this.showTable = false
+        this.$nextTick(() => {
+          this.showTable = true
+        })
+      },
+      deep: true
     }
   },
   computed: {
