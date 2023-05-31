@@ -31,7 +31,7 @@ export default {
       ],
       rules: {},
       form: {
-        columns: this.columns
+        columns: JSON.parse(JSON.stringify(this.columns))
       },
       tableConfig: {
         selectMode: "multi",
@@ -42,7 +42,7 @@ export default {
       showTable: true,
       dialogTextVisible: false,
       currText: null,
-      currColumn: null
+      currColumn: {}
     };
   },
   created() {
@@ -60,6 +60,8 @@ export default {
   },
   methods: {
     editorInit: function () {
+      require("brace/ext/language_tools");
+      require("brace/theme/chrome");
       require("brace/mode/javascript");
       require("brace/snippets/javascript");
       require('brace/mode/html');

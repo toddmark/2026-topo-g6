@@ -52,7 +52,10 @@ export default {
         if (valid) {
           if (this.form.label == '')
             this.form.label = this.form.name
+
+          const columns = this.$refs.columnConfig.form.columns
           const formTemp = JSON.parse(JSON.stringify(this.form))
+          formTemp.columns = columns
           formTemp.columns.forEach(col => {
             const params = col.parameters
             if(col.type === 'enum') {
