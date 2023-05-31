@@ -14,7 +14,7 @@
         <div class="column-main">
           <el-row>
             <el-form label-width="70px" :model="form" :rules="rules">
-              <draggable v-model="columns">
+              <draggable v-model="form.columns">
                 <transition-group type="transition" :name="'flip-list'" tag="div">
                   <el-col :xs="12" :sm="8" :md="6" :lg="5" :xl="4" v-for="(column, index) in form.columns" :key="index" style="margin: 5px 5px;">
                     <div class="table-col">
@@ -71,13 +71,13 @@
                         <el-input v-model="column.parameters.router.params"></el-input>
                       </el-form-item>
                       <el-form-item label="eval" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'eval'">
-                        <el-input type="textarea" :rows="2" :value="column.parameters.eval" readonly></el-input>
+                        <el-input type="textarea" :rows="3" :value="column.parameters.eval" readonly resize="none"></el-input>
                       </el-form-item>
                       <el-form-item label="html" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'html'">
-                          <el-input type="textarea" :rows="2" v-model="column.parameters.html"></el-input>
+                        <el-input type="textarea" :rows="3" v-model="column.parameters.html" readonly resize="none"></el-input>
                       </el-form-item>
                       <el-form-item label="vue" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'vue'">
-                        <el-input type="textarea" :rows="2" v-model="column.parameters.vue"></el-input>
+                        <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none"></el-input>
                       </el-form-item>
                     </div>
                   </el-col>

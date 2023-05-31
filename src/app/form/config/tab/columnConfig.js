@@ -62,6 +62,8 @@ export default {
     editorInit: function () {
       require("brace/mode/javascript");
       require("brace/snippets/javascript");
+      require('brace/mode/html');
+      require('brace/snippets/html');
     },
     addColumn() {
       this.form.columns.push({
@@ -159,6 +161,7 @@ export default {
             { required: true, message: '请输入名称', trigger: 'blur' }
           ]
         })
+        this.tableConfig.columns = val
         this.showTable = false
         this.$nextTick(() => {
           this.showTable = true
