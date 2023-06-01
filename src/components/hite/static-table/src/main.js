@@ -19,7 +19,7 @@ export default {
           sort: {},
           columns: [],
           stripe: false,
-          hideEmptyImg: false
+          showEmptyImg: false
         }
       },
     },

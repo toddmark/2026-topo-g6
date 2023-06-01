@@ -33,7 +33,6 @@ export default {
         selectMode: 'null',
         columns:[
         ],
-        hideEmptyImg: true,
         stripe: false
       },
     }

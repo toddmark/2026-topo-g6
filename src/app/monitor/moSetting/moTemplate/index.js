@@ -99,7 +99,6 @@ export default {
           { name: "interval", label: "告警频率", type: 'template', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        hideEmptyImg: true,
         stripe: false
       },
       alarmRuleTableConfigOp: {
@@ -117,7 +116,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        hideEmptyImg: true,
         stripe: false
       },
       alarmRulePage: {},

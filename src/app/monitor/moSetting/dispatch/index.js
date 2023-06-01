@@ -13,8 +13,8 @@ export default {
         selectMode: "multi",
         columns:[
           { name: "name", label: "结果名称", width:120, type:"router", router: {name: "dispatchDetail", params: "id"}}, 
-          { name: "ruleName", label: "发现规则", width:120, type:"router"}, 
-          { name: "status", label: "执行状态", type:"template", width:80}, 
+          { name: "ruleName", label: "发现规则", width:120, type:"vue", vue: '<span v-for="index in 10" :key="index" :a="index">${row.totalTime}</span>'}, 
+          { name: "status", label: "执行状态", type:"html", html: '<span style="color:#f00;font-size: 25px;">${row.updatedBy}</span>', width:80}, 
           { name: "startTime", label: "开始时间", type: Date, width:100}, 
           { name: "endTime", label: "结束时间", type: Date, width:100}, 
           { name: "totalTime", label: "总耗时(分)", width:100}, 

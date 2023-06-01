@@ -98,7 +98,7 @@
           icon-class="noData"
           class-name="noData"
           style="width: 120px; height: 120px;"
-          v-if="!config.hideEmptyImg"
+          v-if="config.showEmptyImg"
         />
         <p class="no-data-text">暂无数据</p>
       </div>

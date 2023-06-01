@@ -16,7 +16,6 @@ export default {
         { name: "used", label: "已用点数" },
         { name: "remain", label: "剩余点数"}],
         stripe: false,
-        hideEmptyImg: true
       },
       version: PRO_VERSION
     };
