@@ -42,7 +42,8 @@ export default {
       showTable: true,
       dialogTextVisible: false,
       currText: null,
-      currColumn: {}
+      currColumn: {},
+      clickIndex: null
     };
   },
   created() {
@@ -108,6 +109,9 @@ export default {
         value: '',
         label: ''
       })
+    },
+    delColumn(index) {
+      this.form.columns.splice(index, 1)
     },
     loadPage() {
       

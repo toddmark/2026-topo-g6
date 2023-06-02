@@ -12,84 +12,108 @@
     <el-collapse-item title="设置" name="setting">
       <div class="setting-wrapper">
         <div class="column-main">
-          <el-row>
-            <el-form label-width="70px" :model="form" :rules="rules">
-              <draggable v-model="form.columns">
-                <transition-group type="transition" :name="'flip-list'" tag="div">
-                  <el-col :xs="12" :sm="8" :md="6" :lg="5" :xl="4" v-for="(column, index) in form.columns" :key="index" style="margin: 5px 5px;">
-                    <div class="table-col">
-                      <el-form-item label="标识" :prop="'columns.'+index+'.name'">
-                        <el-input v-model="column.name"></el-input>
+          <el-form label-width="70px" :model="form" :rules="rules" style="display: flex; justify-content: left;">
+            <draggable v-model="form.columns" filter=".column-btn" class="col-draggable">
+              <template v-if="form.columns && form.columns.length > 0">
+                <div class="table-col" v-for="(column, index) in form.columns" :class="{active: clickIndex===index}" :key="index" @click="clickIndex=index">
+                  <div class="del-icon" @click="delColumn(index)">
+                    <svg-icon
+                      icon-class="account-del"
+                      class-name="account-del"
+                      style="width: 16px; height: 16px;"
+                    />
+                  </div>
+                  <el-row>
+                    <el-form-item label="标识" :prop="'columns.'+index+'.name'">
+                      <el-input v-model="column.name"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="名称" :prop="'columns.'+index+'.label'">
+                      <el-input v-model="column.label"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="16">
+                      <el-form-item label="宽度" :prop="'columns.'+index+'.width'">
+                        <el-slider v-model="column.width" :step="10" :min="10" :max="300"></el-slider>
                       </el-form-item>
-                      <el-form-item label="名称" :prop="'columns.'+index+'.label'">
-                        <el-input v-model="column.label"></el-input>
+                    </el-col>
+                    <el-col :span="8">
+                      <el-form-item label="固定" :prop="'columns.'+index+'.widthFixed'">
+                        <el-checkbox v-model="column.widthFixed"></el-checkbox>
                       </el-form-item>
-                      <el-row>
-                        <el-col :span="16">
-                          <el-form-item label="宽度" :prop="'columns.'+index+'.width'">
-                            <el-slider v-model="column.width" :step="10" :min="10" :max="300"></el-slider>
-                          </el-form-item>
-                        </el-col>
-                        <el-col :span="8">
-                          <el-form-item label="固定" :prop="'columns.'+index+'.widthFixed'">
-                            <el-checkbox v-model="column.widthFixed"></el-checkbox>
-                          </el-form-item>
-                        </el-col>
-                      </el-row>
-                      <el-row>
-                        <el-col :span="12">
-                          <el-form-item label="可排序" :prop="'columns.'+index+'.sortable'">
-                            <el-switch v-model="column.sortable"></el-switch>
-                          </el-form-item>
-                        </el-col>
-                        <el-col :span="12">
-                          <el-form-item label="可搜索" :prop="'columns.'+index+'.search'">
-                            <el-switch v-model="column.search"></el-switch>
-                          </el-form-item>
-                        </el-col>
-                      </el-row>
-                      <el-form-item label="类型" :prop="'columns.'+index+'.type'">
-                        <div class="column-type">
-                          <hite-select v-model="column.type" :options="allTypes" @change="v => typeChange(v, column)">
-                          </hite-select>
-                          <div class="column-type-edit" @click="openTypeDialog(column, column.parameters)" v-if="column.type === 'eval' || column.type === 'html' || column.type === 'vue'">
-                            <svg-icon
-                              icon-class="account-edit"
-                              style="width: 16px; height: 16px"
-                              class-name="edit"
-                            />
-                          </div>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="12">
+                      <el-form-item label="可排序" :prop="'columns.'+index+'.sortable'">
+                        <el-switch v-model="column.sortable"></el-switch>
+                      </el-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-form-item label="可搜索" :prop="'columns.'+index+'.search'">
+                        <el-switch v-model="column.search"></el-switch>
+                      </el-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="类型" :prop="'columns.'+index+'.type'">
+                      <div class="column-type">
+                        <hite-select v-model="column.type" :options="allTypes" @change="v => typeChange(v, column)">
+                        </hite-select>
+                        <div class="column-type-edit" @click="openTypeDialog(column, column.parameters)" v-if="column.type === 'eval' || column.type === 'html' || column.type === 'vue'">
+                          <svg-icon
+                            icon-class="account-edit"
+                            style="width: 16px; height: 16px"
+                            class-name="edit"
+                          />
                         </div>
-                      </el-form-item>
-                      <el-form-item label="字典标识" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'enum'">
-                        <el-input v-model="column.parameters.enum"></el-input>
-                      </el-form-item>
-                      <el-form-item label="路由标识" :prop="'columns.'+index+'.parameters.router.name'" v-if="column.type === 'router'">
-                        <el-input v-model="column.parameters.router.name"></el-input>
-                      </el-form-item>
-                      <el-form-item label="路由参数" :prop="'columns.'+index+'.parameters.router.params'" v-if="column.type === 'router'">
-                        <el-input v-model="column.parameters.router.params"></el-input>
-                      </el-form-item>
-                      <el-form-item label="eval" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'eval'">
-                        <el-input type="textarea" :rows="3" :value="column.parameters.eval" readonly resize="none"></el-input>
-                      </el-form-item>
-                      <el-form-item label="html" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'html'">
-                        <el-input type="textarea" :rows="3" v-model="column.parameters.html" readonly resize="none"></el-input>
-                      </el-form-item>
-                      <el-form-item label="vue" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'vue'">
-                        <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none"></el-input>
-                      </el-form-item>
-                    </div>
-                  </el-col>
-                </transition-group>
-              </draggable>
-            </el-form>
-          </el-row>
-        </div>
-        <div class="column-btn" >
-          <div class="add-div" @click="addColumn">
-            <i class="row-icon el-icon-plus"></i>
-          </div>
+                      </div>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="字典标识" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'enum'">
+                      <el-input v-model="column.parameters.enum"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="路由标识" :prop="'columns.'+index+'.parameters.router.name'" v-if="column.type === 'router'">
+                      <el-input v-model="column.parameters.router.name"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="路由参数" :prop="'columns.'+index+'.parameters.router.params'" v-if="column.type === 'router'">
+                      <el-input v-model="column.parameters.router.params"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="eval" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'eval'">
+                      <el-input type="textarea" :rows="3" :value="column.parameters.eval" readonly resize="none" class="params-text"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="html" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'html'">
+                      <el-input type="textarea" :rows="3" v-model="column.parameters.html" readonly resize="none" class="params-text"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="vue" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'vue'">
+                      <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none" class="params-text"></el-input>
+                    </el-form-item>
+                  </el-row>
+                </div>
+              </template>
+              <div class="empty-col" v-else>
+                <p>点击右侧 添加列配置</p>
+              </div>
+              <div class="column-btn" >
+                <div class="add-div" @click="addColumn">
+                  <i class="row-icon el-icon-plus"></i>
+                </div>
+              </div>
+            </draggable>
+          </el-form>
         </div>
       </div>
       <hite-dialog :title="currColumn.type === 'eval'? 'eval': currColumn.type === 'html'? 'html': 'vue'" :visible.sync="dialogTextVisible" width="1275px" height="80%" append-to-body destroy-on-close @close="closeText">
@@ -109,14 +133,75 @@
 <style lang="scss" scoped>
 .form-table {
   .setting-wrapper {
-    padding: 5px 8px;
-    display: flex;
-    align-items: auto;
     .column-main {
-      flex: 1;
+      padding: 16px;
       .table-col {
-        border: 1px solid #ccc;
-        padding: 8px;
+        // float: left;
+        display: inline-block;
+        width: 310px;
+        height: 320px;
+        padding: 16px 16px 0 10px;
+        margin: 5px 5px;
+        vertical-align: middle;
+        background: #313541;
+        border-radius: 4px 4px 4px 4px;
+        opacity: 1;
+        border: 1px solid #495778;
+        position: relative;
+        &.active {
+          box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.25);
+          border: 1px solid #147BF4;
+        }
+        .del-icon {
+          position: absolute;
+          top: 2px;
+          right: 2px;
+          z-index: 999;
+          display: none;
+          width: 24px;
+          height: 24px;
+          background: #414654;
+          border-radius: 2px 2px 2px 2px;
+          text-align: center;
+
+        }
+        &:hover {
+          .del-icon {
+            display: block;
+          }
+        }
+        .el-form-item {
+          margin-bottom: 8px;
+        }
+        .params-text {
+          ::v-deep .el-textarea__inner {
+            height: 80px;
+            font-size: 14px;
+            line-height: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            word-break: break-all;
+            text-align: left;
+          }
+        }
+        ::v-deep .el-slider .el-slider__runway {
+          margin: 13px 0;
+        }
+      }
+      .empty-col {
+        display: inline-block;
+        width: 310px;
+        height: 320px;
+        vertical-align: middle;
+        background: #313541;
+        border-radius: 4px 4px 4px 4px;
+        border: 1px solid #495778;
+        text-align: center;
+        p {
+          font-size: 14px;
+          font-weight: 400;
+          color: #FFFFFF;
+          line-height: 292px;
+        }
       }
       .column-type {
         display: flex;
@@ -125,13 +210,21 @@
         .column-type-edit {
           padding: 5px;
           margin-left: 5px;
+          line-height: 22px;
         }
       }
     }
     .column-btn {
-      width: 40px;
+      display: inline-block;
+      width: 32px;
+      height: 320px;
+      vertical-align: middle;
+      background: rgba(20,123,244,0.16);
+      border-radius: 4px 4px 4px 4px;
+      border: 1px solid #147BF4;
       .add-div {
         height: 100%;
+        border-radius: 4px 4px 4px 4px;
         border: 1px solid #aaa;
         display: flex;
         justify-content: center;
@@ -139,6 +232,7 @@
         cursor: pointer;
         .row-icon {
           font-size: 20px;
+          color: #2F8FFF;
         }
       }
     }
