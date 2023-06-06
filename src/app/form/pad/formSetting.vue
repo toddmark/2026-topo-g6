@@ -1,5 +1,5 @@
 <template>
-  <el-tabs v-model="activeName" type="card">
+  <el-tabs v-model="activeName" class="form-setting">
     <el-tab-pane label="基本信息" name="basic">
       <el-form label-width="70px">
         <el-form-item label="标签宽度">
@@ -42,3 +42,42 @@ export default {
   }
 };
 </script>
+<style lang="scss">
+  .form-setting {
+    .el-tabs__header {
+      border-bottom: 0 none !important;
+      .el-tabs__nav-wrap {
+        &::after {
+          height: 1px;
+          background-color: #3C4253;
+        }
+      }
+      .el-tabs__item {
+        border: 0 none !important;
+        background: transparent !important;
+        font-size: 14px;
+        font-weight: 400;
+        color: #FFFFFF;
+        &.is-active {
+          color: #39ADFF;
+        }
+      }
+    }
+    .el-tabs__content {
+      .el-tab-pane {
+        &#pane-basic {
+          padding-left: 12px;
+          padding-right: 20px;
+        }
+        &#pane-style {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        &#pane-scripts {
+          padding-left: 26px;
+          padding-right: 26px;
+        }
+      }
+    }
+  }
+</style>

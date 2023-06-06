@@ -2,7 +2,7 @@ const material = {
   label: "单选框",
   index: 16,
   category: "basic",
-  icon: "",
+  icon: "basic-radio",
   scripts: ["change","input", "validate"],
 
   data: {

@@ -1,9 +1,10 @@
 <template>
-  <el-row>
-    <el-row v-for="(method, index) in methods":key="index">
-      <el-button type="primary" @click="openScript(method)">{{ method }}<i
-          class="el-icon-edit"></i></el-button>
-    </el-row>
+  <div class="script-setting">
+    <div class="script-wrapper clearfix">
+      <div class="script-item" v-for="(method, index) in methods" :key="index">
+        <span @click="openScript(method)" class="script-btn">{{ method }}</span>
+      </div>
+    </div>
 
     <el-dialog :visible.sync="script.visible" title="脚本" width="600" :close-on-click-modal="false">
       <editor v-model="script.text" @init="editorInit" lang="javascript" theme="chrome" min-width="1500" height="700"
@@ -14,7 +15,7 @@
         <el-button type="primary" @click="closeScript">取 消</el-button>
       </div>
     </el-dialog>
-  </el-row>
+  </div>
 </template>
 
 <script>
@@ -102,3 +103,28 @@ export default {
   }
 };
 </script>
+<style lang="scss">
+.script-setting {
+
+  .script-wrapper {
+    .script-item {
+      width: 49%;
+      float: left;
+      padding: 4px;
+      .script-btn {
+        display: inline-block;
+        width: 100%;
+        height: 32px;
+        background: #5F6B7A;
+        border-radius: 4px 4px 4px 4px;
+        font-size: 14px;
+        line-height: 32px;
+        font-weight: 400;
+        color: #FFFFFF;
+        text-align: center;
+        cursor: pointer;
+      }
+    }
+  }
+}
+</style>

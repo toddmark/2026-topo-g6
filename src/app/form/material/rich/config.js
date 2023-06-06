@@ -2,7 +2,7 @@ const material = {
   label: "富文本",
   index: 13,
   category: "basic",
-  icon: "",
+  icon: "basic-rich",
   scripts: ["focus", "blur", "change", "validate"],
 
   data: {

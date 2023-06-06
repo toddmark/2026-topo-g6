@@ -1,73 +1,207 @@
 <template>
-  <el-row>
-    <el-col :span="2">
-      <div style="max-height: calc(100vh - 325px);">
-        <el-collapse v-model="activeNames">
-          <el-collapse-item title="布局" name="layout">
+  <div class="form-designer">
+    <div class="left-side">
+      <el-collapse v-model="activeNames">
+        <el-collapse-item name="layout">
+          <template slot="title">
+            <svg-icon
+              icon-class="designer-layout"
+              class-name="designer-layout"
+              style="width: 20px; height: 20px;"
+            />
+            <span style="margin-left: 4px; margin-right: 8px;">布局</span>
+          </template>
+          <div class="components-wrapper clearfix">
             <draggable :clone="clone" @end="end" v-model="boxes.layout" v-bind="warehouseOptions">
-              <transition-group type="transition" :name="'flip-list'" tag="div">
-                <el-row v-for="material in boxes.layout" :key="material.type" :name="material.type">
-                  <div><span style="margin-left: 15px;">{{ material.label }}</span><i :class="material.icon"
-                      style="float:right;"></i></div>
-                </el-row>
+              <transition-group type="transition" :name="'flip-list'" tag="div"> 
+                <div class="components-item" v-for="material in boxes.layout" :key="material.type" :name="material.type">
+                  <div class="components-item-inner">
+                    <div class="icon">
+                      <svg-icon
+                        :icon-class="material.icon"
+                        class-name="component-icon"
+                        style="width: 70px; height: 30px;"
+                      />
+                    </div>
+                    <p class="title">{{ material.label }}</p>
+                  </div>
+                </div>
               </transition-group>
             </draggable>
-          </el-collapse-item>
-          <el-collapse-item title="基础控件" name="basic">
+          </div>
+        </el-collapse-item>
+        <el-collapse-item name="basic">
+          <template slot="title">
+            <svg-icon
+              icon-class="designer-basic"
+              class-name="designer-basic"
+              style="width: 20px; height: 20px; margin-right: 4px;"
+            />
+            <span style="margin-left: 4px; margin-right: 8px;">基础控件</span>
+          </template>
+          <div class="components-wrapper clearfix">
             <draggable :clone="clone" @end="end" v-model="boxes.basic" v-bind="warehouseOptions">
-              <transition-group type="transition" :name="'flip-list'" tag="div">
-                <el-row v-for="material in boxes.basic" :key="material.type" :name="material.type">
-                  <div><span style="margin-left: 15px;">{{ material.label }}</span><i :class="material.icon"
-                      style="float:right; margin-top: 5px; margin-right: 25px;"></i></div>
-                </el-row>
+              <transition-group type="transition" :name="'flip-list'" tag="div"> 
+                <div class="components-item" v-for="material in boxes.basic" :key="material.type" :name="material.type">
+                  <div class="components-item-inner">
+                    <div class="icon">
+                      <svg-icon
+                        :icon-class="material.icon"
+                        class-name="component-icon"
+                        style="width: 70px; height: 30px;"
+                      />
+                    </div>
+                    <p class="title">{{ material.label }}</p>
+                  </div>
+                </div>
               </transition-group>
             </draggable>
-          </el-collapse-item>
-        </el-collapse>
+          </div>
+        </el-collapse-item>
+      </el-collapse>
+    </div>
+    <el-container class="main-context">
+      <el-main>
+        <draggable v-model="form.elements" v-bind="designerOptions" @choose="onChoose">
+          <transition-group type="transition" :name="'flip-list'" tag="el-row"
+            style="padding:4px;">
+            <el-col v-for="(element, index) in form.elements" :key="'design_ele' + index">
+              <drag-pad :element="element" :form="form" @select="onSelect"
+                @delete="() => { onDelete(index); }">
+              </drag-pad>
+            </el-col>
+          </transition-group>
+        </draggable>
+      </el-main>
+    </el-container>
+    <el-card class="right-side" shadow="never">
+      <div slot="header">
+        <span>{{selectElement != null? elementLabel + ' - 设置': '页面设置'}}</span>
+        <el-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</el-button>
       </div>
-    </el-col>
-    <el-col :span="15">
       <el-scrollbar>
-        <div style="max-height: calc(100vh - 325px);">
-          <el-container>
-            <el-header>
-              <span>预留的按钮区域</span>
-            </el-header>
-            <el-main>
-              <draggable v-model="form.elements" v-bind="designerOptions" @choose="onChoose">
-                <transition-group type="transition" :name="'flip-list'" tag="el-row"
-                  style="padding:4px;min-height: calc(100vh - 450px);">
-                  <el-col v-for="(element, index) in form.elements" :key="'design_ele' + index">
-                    <drag-pad :element="element" :form="form" @select="onSelect"
-                      @delete="() => { onDelete(index); }">
-                    </drag-pad>
-                  </el-col>
-                </transition-group>
-              </draggable>
-            </el-main>
-          </el-container>
+        <div>
+          <setting v-if="selectElement != null" v-model="selectElement" :form-class="form.dataSource.name">
+          </setting>
+          <form-setting v-else v-model="form"></form-setting>
         </div>
       </el-scrollbar>
-    </el-col>
-    <el-col :span="7">
-      <el-card :body-style="{ padding: '0px' }">
-        <div slot="header">
-          <span v-if="selectElement != null">{{elementLabel}} - 设置</span>
-          <span v-else>页面设置</span>
-          <el-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</el-button>
-        </div>
-        <el-scrollbar>
-          <div style="max-height: calc(100vh - 380px);">
-            <setting v-if="selectElement != null" v-model="selectElement" :form-class="form.dataSource.name">
-            </setting>
-            <form-setting v-else v-model="form"></form-setting>
-          </div>
-        </el-scrollbar>
-        <el-row>
-        </el-row>
-      </el-card>
-    </el-col>
-  </el-row>
+    </el-card>
+
+  </div>
 </template>
 
 <script src="./designer.js"></script>
+<style lang="scss">
+  .form-designer {
+    display: grid;
+    grid-template-columns: 240px auto 350px;
+    .left-side {
+      border-right: 1px solid #3D4355;
+      .el-collapse {
+        .el-collapse-item {
+          border-radius: 0;
+          border: 0 none;
+          margin-top: 0;
+          border-bottom: 1px solid #3C4253;
+          .el-collapse-item__header {
+            padding-left: 0;
+            height: 40px;
+            border-radius: 0;
+            justify-content: center;
+            background: #313541;
+            &::before {
+              width: 0;
+              height: 0;
+              display: none;
+            }
+          }
+          .el-collapse-item__arrow {
+            margin: 0;
+          }
+          .el-collapse-item__wrap {
+            background: #313541;
+            border-radius: 0;
+            .el-collapse-item__content {
+              padding: 0;
+            }
+          }
+        }
+      }
+      .components-wrapper {
+        padding: 12px 16px;
+        .components-item {
+          width: 50%;
+          float: left;
+          padding: 4px;
+        }
+        .components-item-inner {
+          display: inline-block;
+          width: 100%;
+          height: 80px;
+          background: #262A35;
+          border-radius: 4px 4px 4px 4px;
+          padding: 14px 13px 2px 13px;
+          font-size: 14px;
+          line-height: 32px;
+          font-weight: 400;
+          color: #FFFFFF;
+          text-align: center;
+          cursor: pointer;
+          .icon {
+            width: 70px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+          .title {
+            font-size: 14px;
+            height: 34px;
+            line-height: 22px;
+            font-weight: 400;
+            color: #FFFFFF;
+            margin: 0;
+            padding-top: 6px;
+            padding-bottom: 6px;
+          }
+        }
+      }
+    }
+    .main-context {
+      padding: 16px;
+      padding-top: 56px;
+      position: relative;
+      &::before {
+        content: '';
+        width: 100%;
+        height: 40px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: #313641;
+        box-shadow: 0px 4px 4px 0px rgba(0,0,0,0.08);
+      }
+    }
+    .right-side {
+      border: 0;
+      border-radius: 0;
+      border-left: 1px solid #3D4355;
+      background: #313541;
+      .el-card__header {
+        height: 40px;
+        padding: 0;
+        line-height: 40px;
+        text-align: center;
+        background: #414654;
+        font-size: 14px;
+        font-weight: 600;
+        color: #FFFFFF;
+        border: 0 none;
+      }
+      .el-card__body {
+        padding: 0;
+      }
+    }
+  }
+</style>

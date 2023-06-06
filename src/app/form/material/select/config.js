@@ -2,7 +2,7 @@ const material = {
   label: "选择器",
   index: 15,
   category: "basic",
-  icon: "",
+  icon: "basic-select",
   scripts: ["focus", "blur", "change", "validate"],
 
   data: {

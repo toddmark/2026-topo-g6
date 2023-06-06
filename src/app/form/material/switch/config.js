@@ -2,7 +2,7 @@ const material = {
   label: "开关",
   index: 12,
   category: "basic",
-  icon: "",
+  icon: "basic-switch",
   scripts: ["change", "validate"],
 
   data: {

@@ -2,7 +2,7 @@ const material = {
   label: "栅格",
   index: 10,
   category: "layout",
-  icon: "",
+  icon: "layout-row",
   scripts: ["focus", "blur"],
 
   data: {

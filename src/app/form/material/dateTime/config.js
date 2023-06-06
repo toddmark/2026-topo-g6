@@ -2,7 +2,7 @@ const material = {
   label: "时间",
   index: 14,
   category: "basic",
-  icon: "",
+  icon: "basic-datetime",
   scripts: ["focus", "validate"],
 
   data: {

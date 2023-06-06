@@ -2,6 +2,7 @@ const material = {
   label: "标签页",
   index: 20,
   category: "layout",
+  icon: 'layout-tabs',
   scripts: ["focus", "blur"],
 
   data: {

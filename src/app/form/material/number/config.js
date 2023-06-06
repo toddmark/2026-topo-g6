@@ -2,7 +2,7 @@ const material = {
   label: "数值",
   index: 11,
   category: "basic",
-  icon: "",
+  icon: "basic-number",
   scripts: ["focus", "blur", "change", "validate"],
 
   data: {

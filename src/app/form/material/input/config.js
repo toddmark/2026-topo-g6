@@ -2,7 +2,7 @@ const material = {
   label: "输入",
   index: 10,
   category: "basic",
-  icon: "el-icon-edit",
+  icon: "basic-input",
   scripts: ["focus", "blur", "change", "validate"],
 
   data: {

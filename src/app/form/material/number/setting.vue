@@ -1,7 +1,7 @@
 <template>
   <!-- <el-collapse v-model="activeNames">
     <el-collapse-item title="显示" name="display"> -->
-      <el-form :model="element" ref="element" label-width="70px">
+      <el-form :model="element" ref="element" label-width="100px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
         </el-form-item>
