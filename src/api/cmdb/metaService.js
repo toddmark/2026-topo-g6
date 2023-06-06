@@ -1,13 +1,11 @@
 'use strict';
 import { cmdbRequest } from '@/api/restful-api'
 
-const page = (template) => {
+const page = (template, params) => {
   return cmdbRequest({
-    url: '/api/v1/' + template + '/class',
-    method: 'get',
-    params: {
-      root
-    }
+    url: '/api/v1/' + template + '/class/page',
+    method: 'post',
+    data: params
   })
 }
 

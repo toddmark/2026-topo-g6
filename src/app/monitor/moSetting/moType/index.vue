@@ -292,17 +292,33 @@
             <hite-form-item label="数据类型" prop="dataType">
               <hite-select
                 v-model="propForm.dataType"
-                enum="monitor_indicator_data_type"
+                enum="meta_property_type"
+                @change="dataTypeChange"
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
+          <hite-col :span="12" v-if="propForm.dataType !== 'component'">
             <hite-form-item label="数据长度" prop="length">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
+          <hite-col :span="12" v-else>
+            <hite-form-item label="部件" prop="meta.name">
+              <!-- <hite-input :value="propForm.meta.label" placeholder="请选择">
+                <div class="append-icon" slot="append" @click="openComponentTypeDialog">
+                  <svg-icon
+                    icon-class="select"
+                    style="width: 16px; height: 16px"
+                    class-name="icon-search"
+                  />
+                </div>
+              </hite-input>
+              <input v-model="propForm.meta.name" type="hidden" /> -->
+              <metaSelect v-model="propForm.meta.name" template="component"></metaSelect>
+            </hite-form-item>
+          </hite-col>
         </hite-row>
-        <hite-row>
+        <hite-row v-if="propForm.dataType !== 'component'">
           <hite-col :span="12">
             <hite-form-item label="小数位数" prop="decimals">
               <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
@@ -311,6 +327,13 @@
           <hite-col :span="12">
             <hite-form-item label="默认值" prop="defaultValue">
               <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row v-else>
+          <hite-col :span="12">
+            <hite-form-item label="关系类型" prop="meta.relationType">
+              <hite-select v-model="propForm.meta.relationType" :options="relationTypeOptions" placeholder="请选择"></hite-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
@@ -347,7 +370,7 @@
       >
         <hite-row>
           <hite-col :span="12">
-            <hite-form-item label="属性标识" prop="name">
+            <hite-form-item label="属性标识">
               <hite-input v-model="propDetailData.name" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
@@ -359,7 +382,7 @@
         </hite-row>
         <hite-row>
           <hite-col :span="12">
-            <hite-form-item label="属性名称" prop="label">
+            <hite-form-item label="属性名称">
               <hite-input v-model="propDetailData.label" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
@@ -371,34 +394,47 @@
         </hite-row>
         <hite-row>
           <hite-col :span="12">
-            <hite-form-item label="数据类型" prop="dataType">
+            <hite-form-item label="数据类型">
               <hite-select
                 v-model="propDetailData.dataType"
-                enum="monitor_indicator_data_type"
+                enum="meta_property_type"
                 disabled
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="数据长度" prop="length">
+          <hite-col :span="12" v-if="propDetailData.dataType !== 'component'">
+            <hite-form-item label="数据长度">
               <hite-input v-model="propDetailData.length" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
+          <hite-col :span="12" v-else>
+            <hite-form-item label="部件">
+              <!-- <hite-input v-model="propDetailData.meta.name" :readonly="true"></hite-input> -->
+              <metaSelect v-model="propDetailData.meta.name" template="component" readonly></metaSelect>
+            </hite-form-item>
+          </hite-col>
         </hite-row>
-        <hite-row>
+        <hite-row v-if="propDetailData.dataType !== 'component'">
           <hite-col :span="12">
-            <hite-form-item label="小数位数" prop="decimals">
+            <hite-form-item label="小数位数">
               <hite-input v-model="propDetailData.decimals" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="默认值" prop="defaultValue">
+            <hite-form-item label="默认值">
               <hite-input v-model="propDetailData.defaultValue" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>
+        <hite-row v-else>
+          <hite-col :span="12">
+            <hite-form-item label="关系类型">
+              <hite-select v-model="propDetailData.meta.relationType" :options="relationTypeOptions" disabled></hite-select>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
         <hite-row>
-          <hite-form-item label="描述" prop="description">
+          <hite-form-item label="描述">
             <hite-input 
               v-model="propDetailData.description"
               type="textarea"
@@ -412,6 +448,18 @@
       <div slot="footer" class="dialog-footer">
         <hite-button @click="propDetailVisible = false">取消</hite-button>
         <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+      <div class="dialog-wrapper">
+        <div class="account-table">
+          <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage" @load="getComponentTypeList">
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogComponentTypeVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

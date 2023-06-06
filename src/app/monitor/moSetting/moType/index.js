@@ -2,12 +2,15 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import imgSeleUpload from '@/app/components/imgSeleUpload'
 import iconService from "@/api/icon/iconService.js";
 import cmdbService from "@/api/cmdb/cmdbService";
+import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
+import metaSelect from '@/app/components/metaSelect'
 
 export default {
   name: 'moType',
   components: {
     LeftRightTemplate,
-    imgSeleUpload
+    imgSeleUpload,
+    metaSelect
   },
   data() {
     return {
@@ -49,9 +52,6 @@ export default {
       isNameRepeated: false,
       tempData: {},
       toAdd: false,
-      getRowKeys(row) {
-        return row["id"]
-      },
       rules: {
         name: [
           { required: true, message: '请输入类型标识', trigger: 'blur' }
@@ -110,7 +110,27 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
-      originalData: ''
+      originalData: '',
+      dialogComponentTypeVisible: false,
+      relationTypeOptions: [
+        { value: 'o2o', label: '一对一' },
+        { value: 'o2n', label: '一对多' },
+        { value: 'n2o', label: '多对一' },
+        { value: 'n2n ', label: '多对多' },
+      ],
+      componentTypeTableConfig: {
+        selectMode: "single",
+        columns:[
+          { name: "name", label: "标识", width:120, type:"router", router: {name: "componentTypeDetail", params: "name"}}, 
+          { name: "label", label: "名称", width:120}, 
+          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      componentTypePage: []
     }
 
   },
@@ -401,6 +421,13 @@ export default {
               });
               return
             }
+            if(this.propForm.dataType === 'component') {
+              Reflect.deleteProperty(this.propForm, 'length')
+              Reflect.deleteProperty(this.propForm, 'decimals')
+              Reflect.deleteProperty(this.propForm, 'defaultValue')
+            } else {
+              Reflect.deleteProperty(this.propForm, 'meta')
+            }
             this.ownPropertiesValues.push(this.propForm)
           }
           this.form.properties[this.propForm.name] = this.propForm
@@ -464,5 +491,53 @@ export default {
         }
       })       
     },
+    openComponentTypeDialog() {
+      this.dialogComponentTypeVisible = true
+    },
+    dataTypeChange() {
+      if(this.propForm.dataType === 'component') {
+        if(!Reflect.has(this.propForm, 'meta')) {
+          this.$set(this.propForm, 'meta', {
+            template: 'COMPONENT',
+            name: '',
+            label: '',
+            relationType: 'o2o',
+          })
+        }
+      } else {
+        if(!Reflect.has(this.propForm, 'length')) {
+          this.$set(this.propForm, 'length', 255)
+        }
+        if(!Reflect.has(this.propForm, 'decimals')) {
+          this.$set(this.propForm, 'decimals', 2)
+        }
+        if(!Reflect.has(this.propForm, 'defaultValue')) {
+          this.$set(this.propForm, 'defaultValue', "")
+        }
+      }
+    },
+    getComponentTypeList(config) {
+      componentTypeService.queryComponentTypeList(config).then(res => {
+        if(res.status == 200) {
+          this.componentTypePage = res.data.rows
+          this.componentTypeTableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    confirmComponentType() {
+      const selectedComponentType = this.$refs.table.getSelection()
+      if (selectedComponentType == null) {
+        this.$message({
+          message: '请选择数据源',
+          type: 'warning'
+        });
+        return
+      }
+      this.propForm.meta.name = selectedComponentType.name
+      this.propForm.meta.label = selectedComponentType.label
+      this.dialogComponentTypeVisible = false
+    }
   },
 };

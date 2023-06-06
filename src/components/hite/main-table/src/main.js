@@ -60,9 +60,11 @@ export default {
       this.loadPage();
     },
     onKeywordSearch() {
+      this.config.pageNum = 1
       this.loadPage();
     },
     onFilterSearch() {
+      this.config.pageNum = 1
       this.loadPage();
     },
     addFilter() {

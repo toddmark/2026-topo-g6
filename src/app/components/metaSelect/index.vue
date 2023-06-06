@@ -1,12 +1,14 @@
 <template>
   <el-col :span="24">
     <hite-mul-clear-input :items="meta" paramKey="name" paramLabel="label"
-      @closeItem="deleteForm" placeholder="请选择">
+      @closeItem="deleteMeta" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
     </hite-mul-clear-input>
-    <el-dialog append-to-body :visible.sync="select.show" title="选择表单" width="65%" top="9vh">
+    <hite-input v-model="this.meta.label" readonly v-else/>
+    <el-dialog append-to-body :visible.sync="select.show" title="选择类型" width="65%" top="9vh" :close-on-click-modal="false"
+      :close-on-press-escape="false">
       <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
         @selectionChange="selectChange">
       </hite-main-table>
@@ -43,8 +45,7 @@ export default {
           selectMode: "single",
           columns: [{ name: "name", label: "标识", width: 100 },
           { name: "label", label: "名称", width: 100 },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
-          sort: { column: 'updatedTime', order: 'desc' }
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }]
         },
         page: [],
         item: null,
