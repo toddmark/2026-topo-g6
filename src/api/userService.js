@@ -30,9 +30,18 @@ const ping = () => {
   })
 }
 
+const editPassword = (params) => {
+  return ssoRequest({
+    url: '/api/v1/sso/account/editPassword',
+    method: 'put',
+    data: params
+  })
+}
+
 export default {
   login,
   getInfo,
   logout,
   ping,
+  editPassword,
 }

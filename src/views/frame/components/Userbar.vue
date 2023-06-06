@@ -131,7 +131,7 @@
         <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" append-to-body destroy-on-close>
+    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" append-to-body destroy-on-close @close="resetPasswordDialog">
       <div class="dialog-wrapper">
         <div class="tip">
           <div class="tip-icon">
@@ -139,10 +139,10 @@
             <span class="tip-content">格式要求：字母(不区分大小)+数字+特殊字符组合的6-20位密码</span>
           </div>
         </div>
-        <hite-form :model="form" :rules="rules" label-position="left" label-width="80px" ref="form" class="passwd-content-form">
+        <hite-form :model="form" :rules="rules" label-position="left" label-width="80px" ref="passform" class="passwd-content-form">
             <hite-row>
-              <hite-form-item label="原始密码" prop="password">
-                <hite-input v-model="form.password" :type="showPwd? 'text': 'password'" placeholder="请输入">
+              <hite-form-item label="原始密码" prop="old">
+                <hite-input v-model="form.old" :type="showPwd? 'text': 'password'" placeholder="请输入">
                   <svg-icon
                     :icon-class="showPwd? 'eye-see': 'eye-hidden'"
                     slot="suffix"
@@ -154,8 +154,8 @@
               </hite-form-item>
             </hite-row>
             <hite-row>
-              <hite-form-item label="更改密码" prop="updatePwd">
-                <hite-input v-model="form.updatePwd" :type="showUpdatePwd? 'text': 'password'" placeholder="请输入">
+              <hite-form-item label="更改密码" prop="password">
+                <hite-input v-model="form.password" :type="showUpdatePwd? 'text': 'password'" placeholder="请输入">
                   <svg-icon
                     :icon-class="showUpdatePwd? 'eye-see': 'eye-hidden'"
                     slot="suffix"
@@ -182,7 +182,7 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogResetPasswordVisible = false">取消</hite-button>
+        <hite-button @click="resetPasswordDialog">取消</hite-button>
         <hite-button type="primary" @click="confirmPassword">确定</hite-button>
       </div>
     </hite-dialog>
@@ -202,6 +202,7 @@ import Hamburger from '@/components/element-admin/Hamburger';
 import ThemeChange from './ThemeChange';
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
+import userService from "@/api/userService.js";
 
 export default {
   components: {
@@ -210,11 +211,20 @@ export default {
     ThemeChange,
   },
   data() {
+    const checkConfirmPwd = (rule, value, callback) => {
+      if (value === '') {
+        callback(new Error('请输入重复密码'));
+      } else if(value !== this.form.password) {
+        callback(new Error('重复密码与更改密码不一致！'));
+      } else {
+        callback();
+      }
+    }
     return {
       name: '',
       form: {
+        old: '',
         password: '',
-        updatePwd: '',
         confirmPwd: ''
       },
       userInfo: {},
@@ -233,14 +243,14 @@ export default {
 
       },
       rules: {
-        password: [
+        old: [
           { required: true, message: '请输入原始密码', trigger: 'blur' }
         ],
-        updatePwd: [
+        password: [
           { required: true, message: '请输入更改密码', trigger: 'blur' }
         ],
         confirmPwd: [
-          { required: true, message: '请输入重复密码', trigger: 'blur' }
+          { required: true, trigger: 'blur', validator: checkConfirmPwd }
         ],
       },
       dialogResetPasswordVisible: false,
@@ -302,8 +312,33 @@ export default {
         this.logout()
       })
     },
+    resetPasswordDialog() {
+      this.form = {
+        old: '',
+        password: '',
+        confirmPwd: ''
+      }
+      this.dialogResetPasswordVisible = false
+    },
     confirmPassword() {
-
+      this.$refs.passform.validate(async (valid) => {
+        if (valid) {
+          userService.editPassword(this.form).then(res => {
+            if(res.status === 200) {
+              this.$message({
+                message: '重置密码成功',
+                type: 'success'
+              });
+              this.dialogResetPasswordVisible = false
+              this.logout()
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
     }
   }
 }
