@@ -1,11 +1,9 @@
-import CasCader from '@/app/components/cascader'
 import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
 import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
 
 export default {
   name: 'alarmRuleEdit',
   components: {
-    CasCader
   },
   data() {
     var validateExpressions = (rule, value, callback) => {

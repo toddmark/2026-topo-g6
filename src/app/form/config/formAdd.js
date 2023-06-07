@@ -1,8 +1,8 @@
 import formService from "@/api/form/formService";
-import classSelector from "@/app/components/cascader/index.vue";
+import resourceMeta from "@/app/components/resourceMeta/index.vue";
 
 export default {
-  components: {classSelector},
+  components: {resourceMeta},
   name: 'formAdd',
   props: {
     category: {},
@@ -18,7 +18,7 @@ export default {
         style: {},
         parameters: {},
         flag: '1',
-        dataSource: {category:this.category}
+        dataSource: {template: this.category}
       },
       rules: {
         name: [

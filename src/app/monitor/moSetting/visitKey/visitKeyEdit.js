@@ -1,9 +1,7 @@
 import visitKeyService from '@/api/monitor/moSetting/visitKey/visitKeyService'
-import CasCader from '@/app/components/cascader'
 export default {
   name: 'visitKeyEdit',
   components: {
-    CasCader
   },
   data() {
     return {

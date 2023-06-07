@@ -1,11 +1,9 @@
-import CasCader from '@/app/components/cascader'
 import programService from "@/api/monitor/moSetting/program/programService";
 import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
 
 export default {
   name: 'metricsEdit',
   components: {
-    CasCader
   },
   data() {
     return {

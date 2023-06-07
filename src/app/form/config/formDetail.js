@@ -1,9 +1,9 @@
 import formService from "@/api/form/formService";
 
-import classSelector from "@/app/components/cascader/index.vue";
+import resourceMeta from "@/app/components/resourceMeta/index.vue";
 
 export default {
-  components: {classSelector},
+  components: {resourceMeta},
     name: 'formDetail',
     props: {
         name: ""

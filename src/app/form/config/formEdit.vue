@@ -33,7 +33,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型">
-                      <class-selector v-model="form.dataSource.name"></class-selector>
+                      <resource-meta v-model="form.dataSource.name"></resource-meta>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

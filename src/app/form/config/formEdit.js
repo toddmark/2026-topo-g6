@@ -2,11 +2,11 @@ import formService from "@/api/form/formService";
 import designer from "./tab/designer.vue";
 import overview from "./tab/overview.vue";
 import columnConfig from "./tab/columnConfig.vue";
-import classSelector from "@/app/components/cascader/index.vue";
+import resourceMeta from "@/app/components/resourceMeta/index.vue";
 
 export default {
   name: 'formEdit',
-  components: {designer, overview, columnConfig, classSelector},
+  components: {designer, overview, columnConfig, resourceMeta},
   props: {
     name: ""
   },

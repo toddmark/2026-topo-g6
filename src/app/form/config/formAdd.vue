@@ -49,8 +49,11 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="资源类型">
-                        <class-selector v-model="form.dataSource.name"></class-selector>
+                      <hite-form-item v-if="form.category == 'resource'" label="资源类型">
+                        <resource-meta v-model="form.dataSource.name"></resource-meta>
+                      </hite-form-item>
+                      <hite-form-item v-else-if="form.category == 'component'" label="部件类型">
+                        <resource-meta v-model="form.dataSource.name"></resource-meta>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>

@@ -39,28 +39,28 @@ module.exports = {
         }
       },
       '/echo_ops': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://127.0.0.1:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_ops': ''
         }
       },
       '/echo_sso': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://127.0.0.1:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_sso': ''
         }
       },
       '/echo_monitor': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://127.0.0.1:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_monitor': ''
         }
       },
       '/echo_cmdb': {
-        target: 'http://192.168.7.27:8082/',
+        target: 'http://127.0.0.1:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_cmdb': ''

@@ -3,14 +3,12 @@ import moTemplateService from "@/api/monitor/moSetting/moTemplate/moTemplateServ
 import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
 import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
 import ResourceTree from '@/app/components/resourceTree'
-import CasCader from '@/app/components/cascader'
 
 export default {
   name: 'moTemplate',
   components: {
     LeftRightTemplate,
     ResourceTree,
-    CasCader
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
