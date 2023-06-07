@@ -166,6 +166,10 @@ export default {
       cmdbService.getResourceTree("Resource").then(res => {
         if (res.status == 200) {
           this.treeData = res.data.children
+          let obj = {}
+          resourceInfo(this.treeData, obj)
+          obj[res.data.name] = res.data
+          this.$store.dispatch('resourceTree/addResourceInfo', obj)
         } else {
           this.$message.error(res.message);
         }
@@ -203,6 +207,14 @@ export default {
         })
         this.toAdd = false
       })
+
+      const resourceInfo = (res, obj) => {
+        res.forEach(item => {
+          obj[item.name] = item;
+          if (item.children) 
+            resourceInfo(item.children, obj);
+        })
+      }
     },
     moNodeClick(data) {
       if(data.name !== this.form.name && this.originalData !== JSON.stringify(this.form)) {
