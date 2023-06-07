@@ -61,15 +61,15 @@
       </el-collapse>
     </div>
     <el-container class="main-context">
-      <el-main>
-        <draggable v-model="form.elements" v-bind="designerOptions" @choose="onChoose">
+      <el-main style="overflow-x: hidden;">
+        <draggable v-model="form.elements" v-bind="designerOptions" @choose="onChoose" style="height: 100%;">
           <transition-group type="transition" :name="'flip-list'" tag="el-row"
-            style="padding:4px;">
-            <el-col v-for="(element, index) in form.elements" :key="'design_ele' + index">
+            style="padding:4px; height: 100%;">
+            <template v-for="(element, index) in form.elements">
               <drag-pad :element="element" :form="form" @select="onSelect"
-                @delete="() => { onDelete(index); }">
+                @delete="() => { onDelete(index); }" :key="'design_ele' + index">
               </drag-pad>
-            </el-col>
+            </template>
           </transition-group>
         </draggable>
       </el-main>

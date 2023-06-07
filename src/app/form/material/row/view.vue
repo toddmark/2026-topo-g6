@@ -1,5 +1,5 @@
 <template>
-  <el-row :gutter="20" :style="localStyle" style="padding-right: 15px">
+  <el-row :gutter="20" :style="localStyle">
     <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12" style="">
       <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
       </view-pad>

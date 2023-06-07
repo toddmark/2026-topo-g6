@@ -1,14 +1,15 @@
 <template>
-  <el-row>
-    <div @mouseenter="() => { showDelete = true; }" @mouseleave="() => { showDelete = false; }">
-      <el-col :span="24">
-        <component :is="drag" :value="value" :element="element" :form="form" @select="onSelect">
-        </component>
-      </el-col>
-      <el-button type="danger" v-if="showDelete == true" size="mini" plain icon="el-icon-close" @click="onDelete"
-        style="padding: 0;position: absolute;right: 15px;top:8px;z-index:100"></el-button>
+  <div class="pad-drag">
+    <div class="del-icon" ref="delIcon" @click="onDelete">
+      <svg-icon
+        icon-class="account-del"
+        class-name="del-svg"
+        style="width: 16px; height: 16px;"
+      />
     </div>
-  </el-row>
+    <component :is="drag" :value="value" :element="element" :form="form" @select="onSelect">
+    </component>
+  </div>
 </template>
 
 <script>
@@ -33,11 +34,18 @@ export default {
   },
   data() {
     return {
-      showDelete: false,
       value: ""
     }
   },
-  created() { },
+  created() { 
+  },
+  mounted() {
+    if (this.element.layout) {
+      this.$refs.delIcon.style.top = '-4px'
+      this.$refs.delIcon.style.transform = 'translateY(0)'
+      this.$refs.delIcon.style.right = '-24px'
+    }
+  },
   methods: {
     onSelect(element) {
       this.$emit("select", element);
@@ -56,3 +64,27 @@ export default {
   },
 };
 </script>
+<style lang="scss">
+  .pad-drag {
+    position: relative;
+    margin-bottom: 8px;
+    .del-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 2px;
+      z-index: 999;
+      display: none;
+      width: 24px;
+      height: 24px;
+      background: #414654;
+      border-radius: 2px 2px 2px 2px;
+      text-align: center;
+    }
+    &:hover {
+      >.del-icon {
+        display: block;
+      }
+    }
+  }
+</style>

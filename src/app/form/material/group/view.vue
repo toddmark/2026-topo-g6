@@ -1,10 +1,8 @@
 <template>
-  <el-collapse v-model="defaultExpand" :style="localStyle" style="padding-right: 15px">
+  <el-collapse v-model="defaultExpand" :style="localStyle">
     <el-collapse-item :title="element.label" :name="defaultExpand">
-      <el-col v-for="(child, index) in element.children" :key="'group_ele' + index">
-        <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
-        </view-pad>
-      </el-col>
+      <view-pad v-model="value" v-for="(child, index) in element.children" :key="'group_ele' + index" :mode="mode" :element="child" :form="form" :temp="temp">
+      </view-pad>
     </el-collapse-item>
   </el-collapse>
 </template>

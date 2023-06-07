@@ -49,12 +49,14 @@ export default {
     clone(select) {
       let result = warehouse.getMaterial(select, this.form);
       result.name = result.name + "_" + this.randomName(6);
+      if(select.category === 'layout') {
+        result.layout = true
+      }
       return result;
     },
     end(evt){
       let selectIndex = evt.newIndex;
       let selectItem = this.form.elements[selectIndex];
-      console.log(selectItem);
       this.selectItem = selectItem;
     },
     isCurrent(element){

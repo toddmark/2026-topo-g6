@@ -1,10 +1,10 @@
 <template>
-    <el-tabs v-model="ac" type="card">
-        <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
-            <form-tab-drag :value="value" :element="child" :form="form" @select="onSelect">
-            </form-tab-drag>
-        </el-tab-pane>
-    </el-tabs>
+  <el-tabs v-model="ac">
+    <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
+      <form-tab-drag :value="value" :element="child" :form="form" @select="onSelect">
+      </form-tab-drag>
+    </el-tab-pane>
+  </el-tabs>
 </template>
 
 <script>
