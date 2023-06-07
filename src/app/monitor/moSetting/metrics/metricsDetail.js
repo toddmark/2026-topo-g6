@@ -134,9 +134,6 @@ export default {
       this.form.programDataId = null
       this.form.programData = null
     },
-    createItems() {
-      this.form.items.push({})
-    },
     delOption(row, index) {
       // if (row.optionType == '1') {
       //   this.$message({

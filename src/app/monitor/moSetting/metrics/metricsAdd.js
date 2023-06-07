@@ -213,8 +213,8 @@ export default {
         dataType: 'string',
         isCounter: false,
         unit: '',
-        isConfig: null,
-        isPerformance: null,
+        isConfig: true,
+        isPerformance: true,
         description: ''
       })
     },
