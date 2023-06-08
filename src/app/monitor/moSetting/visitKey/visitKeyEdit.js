@@ -1,7 +1,10 @@
 import visitKeyService from '@/api/monitor/moSetting/visitKey/visitKeyService'
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+
 export default {
   name: 'visitKeyEdit',
   components: {
+    ResourceMeta
   },
   data() {
     return {

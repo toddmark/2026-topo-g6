@@ -37,10 +37,10 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="来源" prop="resourceClass">
-                      <cas-cader
+                      <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
-                      ></cas-cader>
+                      ></resource-meta>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

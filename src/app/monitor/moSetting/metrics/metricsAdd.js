@@ -1,9 +1,11 @@
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
 import programService from "@/api/monitor/moSetting/program/programService";
 import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
 
 export default {
   name: 'metricsAdd',
   components: {
+    ResourceMeta
   },
   data() {
     return {

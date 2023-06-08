@@ -43,11 +43,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
-                      <cas-cader
+                      <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
                         placeholder="请选择"
-                      ></cas-cader>
+                      ></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
