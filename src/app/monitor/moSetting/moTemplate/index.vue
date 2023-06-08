@@ -49,11 +49,11 @@
                   <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="资源类型" prop="resourceClass">
-                        <cas-cader
+                        <resource-meta
                           v-model="form.resourceClass"
                           :root="root"
                           disabled
-                        ></cas-cader>
+                        ></resource-meta>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
@@ -157,6 +157,26 @@
         <hite-button type="primary" @click="confirmSetIndicator">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" append-to-body destroy-on-close>
+      <div class="dialog-wrapper">
+        <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form">
+            <hite-row>
+              <hite-form-item label="告警频率" prop="interval">
+                <hite-select v-model="tempAlarmRuleData.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
+              </hite-form-item>
+            </hite-row>
+            <hite-row>
+              <hite-form-item label="状态频率" prop="catInterval">
+                <hite-select v-model="tempAlarmRuleData.catInterval" enum="monitor_detector_interval"></hite-select>
+              </hite-form-item>
+            </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogSetAlarmRuleVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmSetAlarmRule">确定</hite-button>
+      </div>
+    </hite-dialog>
     <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper" v-if="dialogRulesVisible">
         <div class="account-table">
@@ -239,15 +259,15 @@
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
-                          <hite-form-item label="告警频率" prop="interval">
-                            <hite-select v-model="newAlarmRuleForm.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
+                          <hite-form-item label="恢复次数" prop="recoverDelay">
+                            <el-input-number v-model="newAlarmRuleForm.recoverDelay" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
-                      <hite-row>
+                      <!-- <hite-row>
                         <hite-col :span="12">
-                          <hite-form-item label="恢复次数" prop="recoverDelay">
-                            <el-input-number v-model="newAlarmRuleForm.recoverDelay" controls-position="right"></el-input-number>
+                          <hite-form-item label="告警频率" prop="interval">
+                            <hite-select v-model="newAlarmRuleForm.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
@@ -255,7 +275,7 @@
                             <hite-select v-model="newAlarmRuleForm.catInterval" enum="monitor_detector_interval"></hite-select>
                           </hite-form-item>
                         </hite-col>
-                      </hite-row>
+                      </hite-row> -->
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="人工恢复" prop="manualRecover">

@@ -3,12 +3,14 @@ import moTemplateService from "@/api/monitor/moSetting/moTemplate/moTemplateServ
 import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
 import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
 import ResourceTree from '@/app/components/resourceTree'
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
 
 export default {
   name: 'moTemplate',
   components: {
     LeftRightTemplate,
     ResourceTree,
+    ResourceMeta,
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -75,6 +77,7 @@ export default {
       },
       indicatorPage: [],
       tempData: {},
+      tempAlarmRuleData: {},
       rules: {
         label: [
           { required: true, message: '请输入监控模板', trigger: 'blur' }
@@ -86,6 +89,14 @@ export default {
       indicatorRules: {
         interval: [
           { required: true, message: '请输入采样频率', trigger: 'blur' }
+        ],
+      },
+      alarmRuleRules: {
+        interval: [
+          { required: true, message: '请选择告警频率', trigger: 'change' }
+        ],
+        catInterval: [
+          { required: true, message: '请选择状态频率', trigger: 'change' }
         ],
       },
       alarmRuleTableConfig: {
@@ -108,8 +119,9 @@ export default {
           { name: "interval", label: "告警频率", type: 'template', width:80},
         ],
         operation:{
-          width: 60,
+          width: 80,
           actions: [
+            {name: "setting", label: "设置", icon: "setting", permission: "monitor:indicator:edit", act: this.alarmRuleSetting},
             {name: "del", label: "删除", icon: "account-del", isPermission: false, act: this.delAlarmRule}
           ]
         },
@@ -121,6 +133,7 @@ export default {
       activeNames: ['1', '2'],
       newAlarmRuleActiveNames: ['1', '2', '3'],
       dialogSetIndicatorVisible: false,
+      dialogSetAlarmRuleVisible: false,
       dialogRulesVisible: false,
       activeIndicator: null,
       selectRulesTableConfig: {
@@ -150,8 +163,8 @@ export default {
         level: 3,
         alarmDelay: 0,
         recoverDelay: 0,
-        interval: 300,
-        catInterval: 0,
+        // interval: 300,
+        // catInterval: 0,
         manualRecover: false,
         expressions: {},
         indicator: null,
@@ -266,9 +279,41 @@ export default {
         }
       })       
     },
+    confirmSetAlarmRule() {
+      this.$refs.alarmRuleForm.validate(async (valid) => {
+        if (valid) {
+          let findIndex = this.form.detectors.findIndex(item => {
+            return this.tempAlarmRuleData.indicator.id = item.id
+          })
+          if(findIndex > -1) {
+            this.form.detectors[findIndex].interval = this.tempAlarmRuleData.interval
+            this.form.detectors[findIndex].catInterval = this.tempAlarmRuleData.catInterval
+          }
+          if(this.alarmRulePage[this.tempAlarmRuleData.indicator.name] && this.alarmRulePage[this.tempAlarmRuleData.indicator.name].length > 0 ) {
+            findIndex = this.alarmRulePage[this.tempAlarmRuleData.indicator.name].findIndex(item => {
+              return this.tempAlarmRuleData.indicator.id = item.id
+            })
+            if(findIndex > -1) {
+              const row = this.alarmRulePage[this.tempAlarmRuleData.indicator.name][findIndex]
+              if(row) {
+                row.interval = this.tempAlarmRuleData.interval
+                row.catInterval = this.tempAlarmRuleData.catInterval
+              }
+            }
+          }
+          this.dialogSetAlarmRuleVisible = false
+        } else {
+          return false;
+        }
+      })       
+    },
     indicatorSetting(row) {
       this.dialogSetIndicatorVisible = true
       this.tempData = JSON.parse(JSON.stringify(row))
+    },
+    alarmRuleSetting(row) {
+      this.dialogSetAlarmRuleVisible = true
+      this.tempAlarmRuleData = JSON.parse(JSON.stringify(row))
     },
     getFirstLeaf(data) {
       this.nodeId = data.id
@@ -338,9 +383,11 @@ export default {
       }
     },
     templateChange(id) {
-      moTemplateService.getTemplate(id).then(res => {
-        if (res.status == 200) {
-          this.form = res.data
+      const p1 = this.getMetricsList()
+      const p2 = moTemplateService.getTemplate(id)
+      return Promise.all([p1, p2]).then(ps => {
+        if (ps[1].status == 200) {
+          this.form = ps[1].data
           this.formJson = JSON.stringify(this.form)
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
@@ -362,7 +409,7 @@ export default {
             }
           })
         } else {
-          this.$message.error(res.message);
+          this.$message.error(ps[1].message);
         }
       })
     },
@@ -512,8 +559,21 @@ export default {
       }
       if(!this.alarmRulePage[this.activeIndicator]) {
         this.$set(this.alarmRulePage, this.activeIndicator, [])
+      } else {
+        // const index = selection.findIndex(v => v.indicator.name == this.alarmRulePage[this.activeIndicator].indicator.name)
+        const index = selection.findIndex(v => this.alarmRulePage[this.activeIndicator].findIndex(k => k.id === v.id) >= 0)
+        if(index >= 0) {
+          this.$message({
+            message: '有告警规则重复，不能添加！',
+            type: 'warning'
+          });
+          return
+        }
+
       }
       selection.forEach(item => {
+        item.interval = 300
+        item.catInterval = 0
         this.alarmRulePage[this.activeIndicator].push(item)
       })
       this.dialogRulesVisible = false
@@ -620,8 +680,8 @@ export default {
                 level: 3,
                 alarmDelay: 0,
                 recoverDelay: 0,
-                interval: 300,
-                catInterval: 0,
+                // interval: 300,
+                // catInterval: 0,
                 manualRecover: false,
                 expressions: {},
                 indicator: "",
