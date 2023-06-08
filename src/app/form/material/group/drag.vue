@@ -1,5 +1,5 @@
 <template>
-  <el-collapse v-model="defaultExpand">
+  <el-collapse v-model="defaultExpand" class="group-drag">
     <el-collapse-item :title="element.label" name="expand">
       <draggable v-model="element.children" v-bind="designerOptions" @choose="onChoose">
         <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
@@ -48,3 +48,10 @@ export default {
   }
 }
 </script>
+<style lang="scss">
+  .group-drag {
+    .el-collapse-item__wrap {
+      overflow: visible;
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 <template>  
-  <el-tabs v-model="ac" type="card">
+  <el-tabs v-model="ac" type="card" class="tabs-view">
         <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
             <form-tab-view v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
             </form-tab-view>

@@ -1,13 +1,11 @@
 <template>
-    <el-row :gutter="20">
-        <draggable v-model="element.children" :options="designerOptions" @choose="onChoose">
-            <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
-                <drag-pad v-for="(child, index) in element.children" :key="child.name" v-model="value" :element="child"
-                    :form="form" @select="onSelect" @delete="() => { onDelete(index); }">
-                </drag-pad>
-            </transition-group>
-        </draggable>
-    </el-row>
+  <draggable v-model="element.children" :options="designerOptions" @choose="onChoose">
+      <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
+          <drag-pad v-for="(child, index) in element.children" :key="child.name" v-model="value" :element="child"
+              :form="form" @select="onSelect" @delete="() => { onDelete(index); }">
+          </drag-pad>
+      </transition-group>
+  </draggable>
 </template>
 
 <script>

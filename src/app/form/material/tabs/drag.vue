@@ -1,5 +1,5 @@
 <template>
-  <el-tabs v-model="ac">
+  <el-tabs v-model="ac" type="card" class="tabs-setting">
     <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
       <form-tab-drag :value="value" :element="child" :form="form" @select="onSelect">
       </form-tab-drag>
@@ -37,3 +37,15 @@ export default {
     }
 }
 </script>
+<style lang="scss">
+  .tabs-setting {
+    &.el-tabs--card {
+      .el-tabs__content {
+        overflow: visible;
+        .el-tab-pane {
+          overflow: visible;
+        }
+      }
+    }
+  }
+</style>
