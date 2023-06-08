@@ -385,7 +385,6 @@
 
 // ####### element tab组件样式开始 ##########
 .el-tabs {
-
   &.el-tabs--left {
     .el-tabs__header {
       background: #414654;
@@ -416,9 +415,35 @@
       padding: 8px;
       background: $collapse-item-tabs-background;
     }
-
   }
-
+  &.el-tabs--card {
+    .el-tabs__header {
+      // border-bottom: 0 none !important;
+      .el-tabs__nav-wrap {
+        &::after {
+          height: 1px;
+          background-color: #3C4253;
+        }
+        .el-tabs__nav {
+          border: 0 none;
+        }
+      }
+      .el-tabs__item {
+        // border: 0 none !important;
+        // background: transparent !important;
+        font-size: 14px;
+        font-weight: 400;
+        color: #FFFFFF;
+        &.is-active {
+          color: #39ADFF;
+        }
+      }
+    }
+    .el-tabs__content {
+      .el-tab-pane {
+      }
+    }
+  }
 }
 
 // ####### element tab组件样式结束 ##########
