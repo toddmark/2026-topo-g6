@@ -177,6 +177,7 @@
     border: 1px solid $main-border-color;
     height: 32px;
     line-height: 30px;
+    padding: 0 12px;
     &:hover {
       border-color: $input-hover-border-color;
     }
@@ -368,9 +369,7 @@
     text-align: start;
   }
 }
-.el-cascader {
-  width: 100%;
-}
+
 .el-tooltip__popper, .el-tooltip__popper.is-dark {
   max-width: 800px;
   background: #373C48;
@@ -611,7 +610,9 @@
 // ####### element分页组件样式结束 ##########
 
 // ####### element级联选择器组件样式开始 ##########
-
+.el-cascader {
+  width: 100%;
+}
 .el-cascader__dropdown.el-popper {
   background-color: $main-background;
   border: 1px solid $main-border-color;
@@ -651,6 +652,9 @@
         background-color: $main-background;
         &:hover {
           background-color: rgba(20,123,244,0.4);
+        }
+        .el-checkbox {
+          margin-right: 8px;
         }
         .el-cascader-node__label {
           padding: 0;

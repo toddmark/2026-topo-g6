@@ -1,0 +1,37 @@
+<template>
+  <div class="container widget-container">
+    <div class="main-wrapper">
+      <div class="main-content">
+        <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getWidgetList">
+        </hite-main-table>
+      </div>
+    </div>
+    <hite-dialog title="面板配置" :visible.sync="dialogPreviewVisible" width="1000px" destroy-on-close>
+      <div class="dialog-wrapper">
+        <resource v-if="chartName === 'resource'" ref="resource" :previewId="previewId"></resource>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogPreviewVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="showChart">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script src="./index.js">
+</script>
+
+<style lang="scss">
+  .widget-container {
+    .dialog-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      .charts-container {
+        width: 100%;
+        position: relative;
+      }
+    }
+  }
+</style>

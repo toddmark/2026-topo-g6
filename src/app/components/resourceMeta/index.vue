@@ -15,6 +15,7 @@
         expandTrigger: 'hover',
         value: 'name',
         label: 'label',
+        multiple: multiple,
       }"
       :show-all-levels="false"
       @change="changeHandle"
@@ -46,13 +47,17 @@ export default {
       default: "",
     },
     value: {
-      type: String,
+      type: [String, Array],
       default: "",
     },
     root: {
       type: String,
       default: "",
     },
+    multiple: {
+      type: Boolean,
+      default: false,
+    }
   },
   data() {
     return {
@@ -75,7 +80,7 @@ export default {
   mounted() {},
   methods: {
     changeHandle(val) {
-      this.$refs.cascaderRef.dropDownVisible = false;
+      if(!this.multiple) this.$refs.cascaderRef.dropDownVisible = false;
       this.$emit("input", val);
       this.$emit("change", val);
     },

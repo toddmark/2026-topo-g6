@@ -672,6 +672,7 @@ export default {
                 message: "保存成功",
                 type: 'success'                                
               });
+              
               this.dialogNewRuleVisible = false
               this.newAlarmRuleForm = {
                 label: "",
@@ -690,7 +691,11 @@ export default {
                 flag: "1",
                 description: "",
               }
-              this.templateChange(this.form.id)
+              // this.templateChange(this.form.id)
+              this.$refs.selectRulesTable.reloadData()
+              res.data.interval = 300
+              res.data.catInterval = 0
+              this.alarmRulePage[this.activeIndicator].push(res.data)
             } else {
               this.$message.error(res.message);
             }

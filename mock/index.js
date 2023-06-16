@@ -14,6 +14,7 @@ const menu = require('./systemSetting/menu')
 const communication = require('./systemSetting/communication')
 const dispatch = require('./monitor/moSetting/dispatch/index.js')
 const alarmRule = require('./monitor/moSetting/alarmRule/index.js')
+const widget = require('./home/widget/index.js')
 
 const mocks = [
   //...audit,
@@ -25,6 +26,7 @@ const mocks = [
   // ...communication,
   ...dispatch,
   // ...alarmRule,
+  // ...widget,
 ]
 
 // for front mock

@@ -378,3 +378,14 @@ export function exitFullscreen() {
     document.webkitExitFullscreen()
   }
 }
+
+export function randomName(len) {
+  len = len || 28;
+  const chars = 'ABCDEFGHIJKMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789';
+  const maxPos = chars.length;
+  let str = '';
+  for (let i = 0; i < len; i++) {
+      str += chars.charAt(Math.floor(Math.random() * maxPos));
+  }
+  return str;
+}

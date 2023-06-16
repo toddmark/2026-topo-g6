@@ -1,0 +1,330 @@
+import dashboardService from '@/api/home/dashboard/dashboardService.js';
+import widgetService from '@/api/home/widget/widgetService.js';
+import ResourceDialog from './widget/resource/dialog.vue'
+import ResourceChart from './widget/resource/chart.vue'
+import { randomName } from '@/utils/index.js'
+import { GridLayout, GridItem } from "vue-grid-layout"
+
+export default {
+  name: 'dashboard',
+  components: {
+    GridLayout,
+    GridItem,
+    ResourceDialog,
+    ResourceChart,
+  },
+  computed: {
+  },
+  data(){
+    return {
+      dashboardList: [],
+      activeId: null,
+      currItem: null,
+      dialogAddDashboardVisible: false,
+      dialogAddWidgetVisible: false,
+      addForm: {
+        name: '',
+        label: ''
+      },
+      addRules: {
+        name: [
+          { required: true, message: '请输入标识', trigger: 'blur' }
+        ],
+        label: [
+          { required: true, message: '请输入名称', trigger: 'blur'  }
+        ]
+      },
+      rowHeight: 50,
+      widgets: [],
+      currWidget: null,
+      state: 'view',
+      renameId: null,
+      widgetTableConfig: {
+        selectMode: "single",
+        columns:[
+          { name: "label", label: "面板名称", width:120}, 
+          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "version", label: "版本", type:"enum", enum: "report_ds_type", width:80}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      widgetPage: [],
+      dialogSettingWidgetVisible: false,
+    }
+  },
+  created() {
+    this.getDashboardList().then(() => {
+      if(this.dashboardList && this.dashboardList.length > 0) {
+        this.handleItem(this.dashboardList[0].id)
+      }
+    })
+  },
+  mounted() {
+    const contextWidth = document.querySelector('.main-context').offsetWidth
+    const scaleRatio = contextWidth / 1400
+    this.rowHeight = Math.floor(scaleRatio * 50)
+    window.addEventListener('resize', () => {
+      this.$nextTick(() => {
+        const contextWidth = document.querySelector('.main-context').offsetWidth
+        const scaleRatio = contextWidth / 1400
+        this.rowHeight = Math.floor(scaleRatio * 50)
+      })
+    })
+  },
+  activated() {
+  },
+  methods: {
+    getDashboardList() {
+      return dashboardService.queryAllDashboard().then(res => {
+        if(res.status == 200) {
+          this.dashboardList = res.data
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    getWidgetList(config) {
+      widgetService.queryWidgetList(config).then(res => {
+        if(res.status == 200) {
+          this.widgetPage = res.data.rows
+          this.widgetTableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    handleItem(id) {
+      this.activeId = id
+      dashboardService.queryDashboardById(this.activeId).then(res => {
+        if(res.status == 200) {
+          this.currItem = res.data
+          if(this.currItem && this.currItem.widgets) {
+            this.widgets = this.currItem.widgets
+            for(let w of this.widgets){
+              w.i = w.name + randomName(16);
+              w.w = w.width
+              w.h = w.height
+            }
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    addDashboard() {
+      this.addForm = {
+        name: '',
+        label: ''
+      }
+      this.dialogAddDashboardVisible = true
+    },
+    editDashboard() {
+      this.state = 'edit'
+    },
+    goback() {
+      this.state = 'view'
+    },
+    save() {
+      if(this.currItem && this.currItem.widgets) {
+        this.widgets = this.currItem.widgets
+        for(let w of this.widgets){
+          w.width = w.w
+          w.height = w.h
+        }
+      }
+      dashboardService.editDashboard(this.currItem).then(res => {
+        if(res.status === 200) {
+          this.$message({
+            message: '保存成功',
+            type: 'success'
+          });
+          this.handleItem(this.currItem.id)
+        } else {
+          this.$message({
+            message: '保存失败:'+res.message,
+            type: 'error'
+          });
+        }
+      })
+    },
+    addWidget() {
+      this.dialogAddWidgetVisible = true
+    },
+    copyWidget(item) {
+      this.widgets.push({
+        x: 0,
+        y: 0,
+        width: 12,
+        w: 12,
+        height: 8,
+        h: 8,
+        i: item.name + randomName(16),
+        name: item.name,
+        showLabel: '1',
+        label: item.label,
+        frequency: 300,
+        config: {
+          ...item.config,
+          hasSetting: false
+        }
+      })
+    },
+    confirmWidget() {
+      const selectedWidget = this.$refs.table.getSelection()
+      if (selectedWidget == null) {
+        this.$message({
+          message: '请选择面板',
+          type: 'warning'
+        });
+        return
+      }
+      this.widgets.push({
+        x: 0,
+        y: 0,
+        width: 12,
+        w: 12,
+        height: 8,
+        h: 8,
+        i: selectedWidget.name + randomName(16),
+        name: selectedWidget.name,
+        showLabel: '1',
+        label: selectedWidget.label,
+        frequency: 300,
+        config: {
+          ...selectedWidget,
+          hasSetting: false
+        }
+      })
+      this.dialogAddWidgetVisible = false
+    },
+    renameDashboard(item) {
+      this.renameId = item.id
+      this.handleItem(item.id)
+    },
+    rename(item) {
+      if (item.label == null || item.label == '') {
+        this.$message({
+          message: '请输入仪表盘名称',
+          type: 'warning'
+        });
+        return
+      }
+      dashboardService.renameDashboard(item).then(res => {
+        if(res.status === 200) {
+          this.$message({
+            message: '修改名称成功',
+            type: 'success'
+          });
+          this.getDashboardList()
+        } else {
+          this.$message({
+            message: '修改名称失败:'+res.message,
+            type: 'error'
+          });
+        }
+        this.renameId = null
+      })
+    },
+    delDashboard(item) {
+      if (item.flag == '0') {
+        this.$message({
+          message: '系统标识数据，不能删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {    
+        dashboardService.delDashboard([item.id]).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success'
+            });
+            this.getDashboardList().then(() => {
+              if(this.dashboardList && this.dashboardList.length > 0) {
+                this.handleItem(this.dashboardList[0].id)
+              } else {
+                this.currItem = null
+                this.activeId = null
+                this.widgets = []
+              }
+            })
+          } else {
+            this.$message({
+              message: '删除失败:'+res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
+    dialogDel() {
+      this.dialogAddDashboardVisible = false
+    },
+    dialogAdd() {
+      this.$refs.addDashboardForm.validate(async valid => {
+        if (valid) {
+          dashboardService.addDashboard(this.addForm).then(res => {
+            if(res.status === 200) {
+              this.$message({
+                message: '新增成功',
+                type: 'success'
+              });
+              this.dialogAddDashboardVisible = false
+              this.getDashboardList()
+              this.handleItem(res.data)
+            } else {
+              this.$message({
+                message: '新增失败:'+res.message,
+                type: 'error'
+              });
+            }
+          })
+        } else {
+          return false
+        }
+      })
+    },
+    refreshWidget(item) {
+      item.config.hasSetting && this.$refs[item.i][0].refreshChart()
+    },
+    settingWidget(item) {
+      this.currWidget = item
+      this.dialogSettingWidgetVisible = true
+    },
+    confirmSettingWidget() {
+      if(this.currWidget.name === 'resource') {
+        this.$refs.resourceDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      }
+    },
+    delWidget(item) {
+      const index = this.widgets.findIndex(w => w.i === item.i)
+      if(index >= 0) {
+        this.widgets.splice(index, 1)
+      }
+    },
+  },
+};

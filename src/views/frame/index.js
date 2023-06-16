@@ -5,7 +5,7 @@ import store from '@/store'
 
 const homePageMenu = {
   name: 'pandect',
-  component: () => import('@/app/home/index.vue'),
+  component: () => import('@/app/home/overview/index.vue'),
   title: '首页',
   alwaysShow: true,
   meta: { title: '首页', noCache: false, url: 'home/index.vue', navs: ['首页'] },

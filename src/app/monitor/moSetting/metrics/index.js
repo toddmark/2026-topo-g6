@@ -42,9 +42,15 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "edit", label: "编辑", icon: "account-edit", permission: "monitor:indicator:edit", act: this.metricsEdit},
-            {name: "inherit", label: "继承", icon: "inherit", permission: "monitor:indicator:edit", act: this.metricsInherit},
-            {name: "del", label: "删除", icon: "account-del", permission: "monitor:indicator:del", act: this.delMetrics}
+            {name: "edit", label: "编辑", icon: "account-edit", permission: "monitor:indicator:edit", act: this.metricsEdit, hide: true, validate:(row, index)=>{
+              return row.resourceClass ===this.config.selectClass;
+            }},
+            {name: "inherit", label: "继承", icon: "inherit", permission: "monitor:indicator:edit", act: this.metricsInherit, hide: true, validate:(row, index)=>{
+              return row.resourceClass !== this.config.selectClass;
+            }},
+            {name: "del", label: "删除", icon: "account-del", permission: "monitor:indicator:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
+              return row.resourceClass ===this.config.selectClass;
+            }}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
@@ -66,7 +72,6 @@ export default {
     getResourceMetrics(data) {
       this.config.selectClass = data.name
       this.rightId = data.id
-      console.log('getResourceMetrics this.rightId:', this.rightId);
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
       })

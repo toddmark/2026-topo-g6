@@ -1,0 +1,65 @@
+import widgetService from '@/api/home/widget/widgetService.js';
+import Resource from './resource/widgetDetail.vue'
+// import IpOnline from './ipOnline/widgetDetail.vue'
+
+export default {
+  name: 'widget',
+  components: {
+    Resource,
+  },
+  computed: {
+  },
+  data(){
+    return {
+      tableConfig: {
+        selectMode: "null",
+        columns:[
+          { name: "label", label: "面板名称", width:120}, 
+          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "version", label: "版本", type:"enum", enum: "report_ds_type", width:80}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        operation:{
+          width: 80,
+          actions: [
+            {name: "preview", label: "预览", icon: "preview",  permission: "index:widget:view", act: this.widgetPreview}
+          ]
+        },
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
+      dialogPreviewVisible: false,
+      chartName: '',
+      previewId: '',
+    }
+  },
+  created() {
+  },
+  activated() {
+    this.$refs.table.reloadData();
+  },
+  methods: {
+    getWidgetList(config) {
+      widgetService.queryWidgetList(config).then(res => {
+        if(res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    widgetPreview({id, name}) {
+      this.previewId = id
+      this.chartName = name
+      this.dialogPreviewVisible = true
+    },
+    showChart() {
+      if(this.chartName === 'resource') {
+        this.$refs.resource.showChart()
+      }
+    }
+  },
+};
