@@ -112,6 +112,8 @@
           @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom">
       </el-pagination>
     </div>
+    <hite-beeper v-if="config.refresh != null" v-show="false" :type="config.refresh.type" :timeout="config.refresh.timeout" :topics="config.refresh.topics"
+      @beep="reloadData"></hite-beeper>
   </div>
 </template>
 

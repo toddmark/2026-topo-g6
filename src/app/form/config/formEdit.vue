@@ -32,9 +32,12 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="资源类型">
-                      <resource-meta v-model="form.dataSource.name"></resource-meta>
-                    </hite-form-item>
+                      <hite-form-item v-if="form.category == 'resource'" label="资源类型">
+                        <resource-meta v-model="form.dataSource.name" disabled></resource-meta>
+                      </hite-form-item>
+                      <hite-form-item v-else-if="form.category == 'component'" label="部件类型">
+                        <meta-select v-model="form.dataSource.name" :template="form.dataSource.template" readonly></meta-select>
+                      </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
@@ -47,11 +50,11 @@
                 </hite-row>
               </main>
             </el-tab-pane>
-            <el-tab-pane label="设计器" name="designer">
+            <el-tab-pane label="表单设计器" name="designer">
               <designer v-if="form.id != null" v-model="form"></designer>
             </el-tab-pane>
-            <el-tab-pane label="列表页" name="table">
-              <column-config v-if="form.id != null" v-model="form.columns" ref="columnConfig"></column-config>
+            <el-tab-pane label="列表设计器" name="table">
+              <table-config v-if="form.id != null" v-model="form.tableConfig" ref="columnConfig"></table-config>
             </el-tab-pane>
             <el-tab-pane label="预览" name="overview">
               <overview v-if="form.id != null && currentTab=='overview'" :form="form"></overview>

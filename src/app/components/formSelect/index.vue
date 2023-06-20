@@ -1,12 +1,5 @@
 <template>
   <el-col :span="24">
-    <!-- <div>
-      <el-tag size="mini" v-if="form.name != null && form.name != ''" effect="plain" @click="openDetail();"
-        @close="deleteForm();" :closable="readonly != true">
-        {{ form.label }}
-      </el-tag>
-    </div> -->
-
     <hite-mul-clear-input :items="form" paramKey="name" paramLabel="label"
       @closeItem="deleteForm" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
@@ -14,8 +7,6 @@
       </div>
     </hite-mul-clear-input>
     <hite-input v-model="this.form.label" readonly v-else/>
-    <!-- <el-button style="margin-right: 5px;" type="primary" plain size="mini" @click="openSelect">
-    </el-button> -->
     <el-dialog append-to-body :visible.sync="select.show" title="选择表单" width="65%" top="9vh">
       <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
         @selectionChange="selectChange">
@@ -44,6 +35,9 @@ export default {
   props: {
     value: {},
     category: {
+      type: String
+    },
+    meta:{
       type: String
     },
     readonly: {
@@ -78,16 +72,20 @@ export default {
 
   created() {
     if (this.value != null && this.value != "") {
-      formService.queryFormByName(this.value).then(res => {
-        if (res.status == 200) {
-          this.form = res.data;
-        } else {
-          this.$message.error("表单查询失败");
-        }
-      })
+      this.getForm(this.value);
     }
   },
   watch: {
+    value: {
+      handler(val) {
+        if(this.value != null && this.value != ""){
+          this.getForm(val);
+        }else{
+          this.form = {};
+        }
+      },
+      deep: true
+    },
     form: {
       handler(val) {
         if (val == null || val.name == null) {
@@ -100,6 +98,15 @@ export default {
     }
   },
   methods: {
+    getForm(val){
+      formService.queryFormByName(val).then(res => {
+        if (res.status == 200) {
+          this.form = res.data;
+        } else {
+          this.$message.error("表单查询失败");
+        }
+      })
+    },
     openDetail() {
       this.detail.show = true;
     },
@@ -115,6 +122,9 @@ export default {
     },
     loadPage(config) {
       config.category = this.category;
+      if(this.meta != null && this.meta.length > 0){
+        config.dataSource = this.meta;
+      }
       formService.page(config).then(res => {
         if (res.status == 200) {
           this.select.page = res.data.rows;

@@ -53,7 +53,7 @@
                         <resource-meta v-model="form.dataSource.name"></resource-meta>
                       </hite-form-item>
                       <hite-form-item v-else-if="form.category == 'component'" label="部件类型">
-                        <resource-meta v-model="form.dataSource.name"></resource-meta>
+                        <meta-select v-model="form.dataSource.name" :template="form.dataSource.template"></meta-select>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
