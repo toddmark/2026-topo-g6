@@ -55,6 +55,9 @@
       },
       clearValidate(props = []) {
         this.$refs.elForm.clearValidate(props)
+      },
+      validateField(props, cb) {
+        this.$refs.elForm.validateField(props, cb)
       }
     }
     

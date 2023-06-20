@@ -19,15 +19,33 @@
         myChart: null,
         form: null,
         options: null,
+        colorArray: [
+          '#2F8FFF',
+          '#7DD5A9',
+          '#3DB8BF',
+          '#616F8F',
+          '#F4CB5E',
+          '#6C5FF0',
+          '#D2CEF9',
+          '#83C6E8',
+          '#D8EDF8',
+          '#8C61B4',
+          '#A1A8E8',
+          '#607FA7',
+          '#FBA44F',
+          '#D46965',
+          '#8BB9B6',
+          '#72A461',
+          '#F5E33F',
+          '#AB83A4',
+          '#82CDA2',
+          '#617BD6'
+        ]
       }
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', () => {
-        this.$nextTick(() => {
-          this.myChart.resize()
-        })
-      })
+      window.addEventListener('resize', this.resize())
     },
     methods: {
       init() {
@@ -70,7 +88,14 @@
               },
               series: {
                 type: 'bar',
-                data: this.form.map(item => item.count),
+                data: this.form.map((item, index) => (
+                  {
+                    value: item.count, 
+                    itemStyle: {
+                      color: this.colorArray[index % (this.colorArray.length - 1)]
+                    }
+                  }
+                )),
                 label: {
                   show: this.settingData.showLegend,
                   align: 'center',
@@ -84,7 +109,14 @@
                 if(res.status == 200) {
                   this.form = res.data
                   this.options.xAxis.data = this.form.map(item => item.label)
-                  this.options.series.data = this.form.map(item => item.count)
+                  this.options.series.data = this.form.map((item, index) => (
+                    {
+                      value: item.count, 
+                      itemStyle: {
+                        color: this.colorArray[index % (this.colorArray.length - 1)]
+                      }
+                    }
+                  ))
                   this.myChart.setOption(this.options, true)
                 } else {
                   this.$message.error(res.message);
@@ -97,8 +129,16 @@
         })
         
       },
+      resize() {
+        this.$nextTick(() => {
+          this.myChart && this.myChart.resize()
+        })
+      }
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.resize())
     }
-   }
+  }
 </script>
 
 <style lang="scss" scoped>

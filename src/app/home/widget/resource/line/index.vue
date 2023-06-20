@@ -13,18 +13,41 @@
         data: {
           dataSource: {
             title: {
-              text: 'line'
+              subtext: '单位：个',
+              subtextStyle: {
+              },
+              padding: [5, 15],
             },
-            xAxis: [1, 2],
-            series: [{
+            toolbox: {
+              show: false
+            },
+            legend: {
+              show: false
+            },
+            grid: {
+              top: 60,
+              left: 20,
+              right: 20,
+              bottom: 20,
+              containLabel: true
+            },
+            axisPointer: {
+              show: true
+            },
+            xAxis: {
+              type: 'category',
+              data: ['小明', '小黄'],
+              axisLine: {
+                show: false
+              }
+            },
+            yAxis: {
+              type: 'value'
+            },
+            series: {
               type: 'line',
-              name: '小明',
               data: [30, 20]
-            }, {
-              type: 'line',
-              name: '小黄',
-              data: [20, 22]
-            }]
+            }
           }
         }
       }
@@ -41,31 +64,42 @@
       init() {
         this.myChart = echarts.init(document.getElementById('chart'))
         this.myChart.setOption({
-          title: this.data.dataSource.title,
-          toolbox: {
-            show: false
-          },
-          legend: {
-            show: true
-          },
-          grid: {
-            top: 60,
-            left: 20,
-            right: 20,
-            bottom: 20,
-            containLabel: true
-          },
-          axisPointer: {
-            show: true
-          },
-          xAxis: {
-            type: 'category',
-            data: this.data.dataSource.xAxis
-          },
-          yAxis: {
-            type: 'value'
-          },
-          series: this.data.dataSource.series
+          title: {
+              subtext: '单位：个',
+              subtextStyle: {
+              },
+              padding: [5, 15],
+            },
+            toolbox: {
+              show: false
+            },
+            legend: {
+              show: false
+            },
+            grid: {
+              top: 60,
+              left: 20,
+              right: 20,
+              bottom: 20,
+              containLabel: true
+            },
+            axisPointer: {
+              show: true
+            },
+            xAxis: {
+              type: 'category',
+              data: ['小明', '小黄'],
+              axisLine: {
+                show: false
+              }
+            },
+            yAxis: {
+              type: 'value'
+            },
+            series: {
+              type: 'line',
+              data: [30, 20]
+            }
         })
       }
     }
@@ -77,5 +111,6 @@
     width: 900px;
     height: 356px;
     margin: 0 auto;
+    background: #fff;
   }
 </style>

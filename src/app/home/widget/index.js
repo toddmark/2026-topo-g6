@@ -1,11 +1,12 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import Resource from './resource/widgetDetail.vue'
-// import IpOnline from './ipOnline/widgetDetail.vue'
+import Ip_status from './ip_status/widgetDetail.vue'
 
 export default {
   name: 'widget',
   components: {
     Resource,
+    Ip_status
   },
   computed: {
   },
@@ -59,6 +60,8 @@ export default {
     showChart() {
       if(this.chartName === 'resource') {
         this.$refs.resource.showChart()
+      } else if(this.chartName === 'ip_status') {
+        this.$refs.ip_status.showChart()
       }
     }
   },

@@ -2,6 +2,8 @@ import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceDialog from './widget/resource/dialog.vue'
 import ResourceChart from './widget/resource/chart.vue'
+import Ip_statusDialog from './widget/ip_status/dialog.vue'
+import Ip_statusChart from './widget/ip_status/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -12,6 +14,8 @@ export default {
     GridItem,
     ResourceDialog,
     ResourceChart,
+    Ip_statusDialog,
+    Ip_statusChart,
   },
   computed: {
   },
@@ -307,6 +311,19 @@ export default {
     confirmSettingWidget() {
       if(this.currWidget.name === 'resource') {
         this.$refs.resourceDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'ip_status') {
+        this.$refs.ipStatusDialog.getForm(data => {
           if(!data) {
             return
           }

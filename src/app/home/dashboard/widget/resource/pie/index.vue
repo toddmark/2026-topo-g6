@@ -23,11 +23,7 @@
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', () => {
-        this.$nextTick(() => {
-          this.myChart.resize()
-        })
-      })
+      window.addEventListener('resize', this.resize())
     },
     methods: {
       init() {
@@ -75,9 +71,17 @@
             this.$message.error(res.message);
           }
         })
+      },
+      resize() {
+        this.$nextTick(() => {
+          this.myChart && this.myChart.resize()
+        })
       }
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.resize())
     }
-   }
+  }
 </script>
 
 <style lang="scss" scoped>

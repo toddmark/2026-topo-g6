@@ -24,25 +24,14 @@
       init() {
         this.myChart = echarts.init(document.getElementById('chart'))
         this.myChart.setOption({
-          title: {
-            text: 'pie'
-          },
           toolbox: {
             show: false
           },
           legend: {
-            show: true
-          },
-          grid: {
-            top: 60,
-            left: 20,
-            right: 20,
-            bottom: 20,
-            containLabel: true
+            show: false
           },
           series: [
           {
-              name: 'Access From',
               type: 'pie',
               radius: '50%',
               data: [
@@ -72,5 +61,6 @@
     width: 900px;
     height: 356px;
     margin: 0 auto;
+    background: #fff;
   }
 </style>

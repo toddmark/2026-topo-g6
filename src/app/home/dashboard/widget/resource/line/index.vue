@@ -23,11 +23,7 @@
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', () => {
-        this.$nextTick(() => {
-          this.myChart.resize()
-        })
-      })
+      window.addEventListener('resize', this.resize())
     },
     methods: {
       init() {
@@ -91,7 +87,15 @@
           }
         })
 
+      },
+      resize() {
+        this.$nextTick(() => {
+          this.myChart && this.myChart.resize()
+        })
       }
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.resize())
     }
    }
 </script>

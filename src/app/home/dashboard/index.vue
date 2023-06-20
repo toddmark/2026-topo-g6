@@ -152,6 +152,7 @@
     <hite-dialog title="面板配置" :visible.sync="dialogSettingWidgetVisible" width="1000px" :close-on-click-modal="false" destroy-on-close>
       <div class="dialog-wrapper">
         <resource-dialog v-if="currWidget && currWidget.name === 'resource'" ref="resourceDialog" :key="currWidget.i" :data="currWidget"></resource-dialog>
+        <ip_status-dialog v-if="currWidget && currWidget.name === 'ip_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget"></ip_status-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
