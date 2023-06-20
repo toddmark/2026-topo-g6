@@ -70,13 +70,7 @@ export default {
     const contextWidth = document.querySelector('.main-context').offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
-    window.addEventListener('resize', () => {
-      this.$nextTick(() => {
-        const contextWidth = document.querySelector('.main-context').offsetWidth
-        const scaleRatio = contextWidth / 1400
-        this.rowHeight = Math.floor(scaleRatio * 50)
-      })
-    })
+    window.addEventListener('resize', this.resize)
   },
   activated() {
   },
@@ -343,5 +337,15 @@ export default {
         this.widgets.splice(index, 1)
       }
     },
+    resize() {
+      this.$nextTick(() => {
+        const contextWidth = document.querySelector('.main-context').offsetWidth
+        const scaleRatio = contextWidth / 1400
+        this.rowHeight = Math.floor(scaleRatio * 50)
+      })
+    }
   },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resize)
+  }
 };

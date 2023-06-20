@@ -23,7 +23,7 @@
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', this.resize())
+      window.addEventListener('resize', this.resize)
     },
     methods: {
       init() {
@@ -95,7 +95,7 @@
       }
     },
     beforeDestroy() {
-      window.removeEventListener('resize', this.resize())
+      window.removeEventListener('resize', this.resize)
     }
    }
 </script>
