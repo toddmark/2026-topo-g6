@@ -229,17 +229,17 @@
       destroy-on-close
     >
       <hite-form
-        :model="form"
-        :rules="rules"
+        :model="tempForm"
+        :rules="tempAddRules"
         label-position="right"
         label-width="120px"
         ref="form1"
       >
         <hite-form-item label="类型标识" prop="name">
-          <hite-input v-model="form.name" placeholder="请输入"></hite-input>
+          <hite-input v-model="tempForm.name" placeholder="请输入"></hite-input>
         </hite-form-item>
         <hite-form-item label="类型名称" prop="label">
-          <hite-input v-model="form.label" placeholder="请输入"></hite-input>
+          <hite-input v-model="tempForm.label" placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">

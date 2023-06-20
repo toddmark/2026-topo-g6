@@ -35,6 +35,16 @@ export default {
         properties: {},
         children: [],
       },
+      tempForm: {
+        name: "",
+        label: "",
+        parent: "",
+        template: "RESOURCE",
+        icon: "",
+        description: "",
+        flag: "1",
+        children: []
+      },
       propForm: {
         name: "",
         label: "",
@@ -53,6 +63,11 @@ export default {
       tempData: {},
       toAdd: false,
       rules: {
+        name: [
+          { required: true, message: '请输入类型标识', trigger: 'blur' }
+        ],
+      },
+      tempAddRules: {
         name: [
           { required: true, message: '请输入类型标识', trigger: 'blur' }
         ],
@@ -280,24 +295,63 @@ export default {
       return data.label.indexOf(value) !== -1;
     },
     newMoTypeNode(e, data, node) {
-      this.dialogAddVisible = true
-      this.form = {
-        name: "",
-        label: "",
-        parent: data.name,
-        template: "RESOURCE",
-        icon: "",
-        description: "",
-        flag: "1",
-        children: [],
+      if (e.stopPropagation) {
+        e.stopPropagation()
+      } else {
+        e.cancelBubble = true
       }
-      e.cancelBubble = true
-      this.toAdd = true
-      //将新增的节点的父节点浅拷贝给tempData
-      this.tempData = data
+      if(this.originalData !== JSON.stringify(this.form)) {
+        this.$confirm('有数据未保存，要继续吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => { 
+          this.tempForm = {
+            name: "",
+            label: "",
+            parent: data.name,
+            template: "RESOURCE",
+            icon: "",
+            description: "",
+            flag: "1",
+            children: [],
+          }
+          this.dialogAddVisible = true
+          this.toAdd = true
+          //将新增的节点的父节点浅拷贝给tempData
+          this.tempData = data
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+          // this.$nextTick(() => {
+          //   this.$refs.tree.setCurrentKey(this.form.name);
+          // })     
+        })
+      } else {
+        this.tempForm = {
+          name: "",
+          label: "",
+          parent: data.name,
+          template: "RESOURCE",
+          icon: "",
+          description: "",
+          flag: "1",
+          children: [],
+        }
+        this.dialogAddVisible = true
+        this.toAdd = true
+        //将新增的节点的父节点浅拷贝给tempData
+        this.tempData = data
+      }
     },
     delMoTypeNode(e, data, node) {
-      e.cancelBubble = true
+      if (e.stopPropagation) {
+        e.stopPropagation()
+      } else {
+        e.cancelBubble = true
+      }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -352,12 +406,12 @@ export default {
       //包括英文和下划线
       var numReg = /^[a-zA-Z_]+$/
       var numRe = new RegExp(numReg)
-      if (this.form.name == '') {
+      if (this.tempForm.name == '') {
         this.$message({
           message: '类型标识不能为空',
           type: 'warning',
         });
-      } else if (this.form.name != '' && !numRe.test(this.form.name)) {
+      } else if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
         this.$message({
           message: '类型标识必须为全英文或下划线',
           type: 'warning',
@@ -368,32 +422,40 @@ export default {
           type: 'warning',
         });
       } else {
-        if (this.form.label == '') {
-          this.form.label = this.form.name
+        if (this.tempForm.label == '') {
+          this.tempForm.label = this.tempForm.name
         }
-
         // 调一下新增接口
-        cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
+        cmdbService.addResourceInfo(this.tempForm.parent, this.tempForm).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '成功',
               type: 'success'
             })
-            this.refreshResourceTree(true)
-
-            this.dialogAddVisible = false
-            this.tabName = 'overview'
-            this.propertiesValues = {}
-            this.systemPropertiesValues = []
-            this.ownPropertiesValues = []
-            this.tempData = {}
-            this.toAdd = false
-            this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.form.name) })
+            this.form.name = this.tempForm.name
+            this.form.label = this.tempForm.label
+            this.form.parent = this.tempForm.parent
+            this.form.template = this.tempForm.template
+            this.form.icon = this.tempForm.icon
+            this.form.description = this.tempForm.description
+            this.form.flag = this.tempForm.flag
+            this.form.children = this.tempForm.children
+            cmdbService.cacheResourceTree().then(() => {
+              this.resourceList = this.$store.getters.resourceInfo
+              this.refreshResourceTree(true)
+  
+              this.dialogAddVisible = false
+              this.tabName = 'overview'
+              this.propertiesValues = {}
+              this.systemPropertiesValues = []
+              this.ownPropertiesValues = []
+              this.tempData = {}
+              this.toAdd = false
+              this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
+            })
           } else
             this.$message.error(res.message)
         })
-
-
       }
     },
     dialogDel() {
