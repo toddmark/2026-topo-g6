@@ -283,7 +283,7 @@ export default {
       this.$refs.alarmRuleForm.validate(async (valid) => {
         if (valid) {
           let findIndex = this.form.detectors.findIndex(item => {
-            return this.tempAlarmRuleData.indicator.id = item.id
+            return this.tempAlarmRuleData.id === item.id
           })
           if(findIndex > -1) {
             this.form.detectors[findIndex].interval = this.tempAlarmRuleData.interval
@@ -291,7 +291,7 @@ export default {
           }
           if(this.alarmRulePage[this.tempAlarmRuleData.indicator.name] && this.alarmRulePage[this.tempAlarmRuleData.indicator.name].length > 0 ) {
             findIndex = this.alarmRulePage[this.tempAlarmRuleData.indicator.name].findIndex(item => {
-              return this.tempAlarmRuleData.indicator.id = item.id
+              return this.tempAlarmRuleData.id === item.id
             })
             if(findIndex > -1) {
               const row = this.alarmRulePage[this.tempAlarmRuleData.indicator.name][findIndex]
@@ -692,9 +692,11 @@ export default {
                 description: "",
               }
               // this.templateChange(this.form.id)
-              this.$refs.selectRulesTable.reloadData()
               res.data.interval = 300
               res.data.catInterval = 0
+              if(!this.alarmRulePage[this.activeIndicator]) {
+                this.$set(this.alarmRulePage, this.activeIndicator, [])
+              }
               this.alarmRulePage[this.activeIndicator].push(res.data)
             } else {
               this.$message.error(res.message);
