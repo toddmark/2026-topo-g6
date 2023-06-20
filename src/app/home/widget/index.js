@@ -34,6 +34,7 @@ export default {
       dialogPreviewVisible: false,
       chartName: '',
       previewId: '',
+      currStep: 'showChart'
     }
   },
   created() {
@@ -55,13 +56,20 @@ export default {
     widgetPreview({id, name}) {
       this.previewId = id
       this.chartName = name
+      this.currStep = 'showChart'
       this.dialogPreviewVisible = true
     },
     showChart() {
-      if(this.chartName === 'resource') {
-        this.$refs.resource.showChart()
-      } else if(this.chartName === 'ip_status') {
-        this.$refs.ip_status.showChart()
+      if(this.currStep === 'showChart') {
+        this.currStep = 'closeChart'
+        if(this.chartName === 'resource') {
+          this.$refs.resource.showChart()
+        } else if(this.chartName === 'ip_status') {
+          this.$refs.ip_status.showChart()
+        }
+      } else {
+        this.currStep = 'closeChart'
+        this.dialogPreviewVisible = false
       }
     }
   },

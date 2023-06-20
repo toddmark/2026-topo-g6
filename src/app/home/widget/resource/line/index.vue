@@ -1,107 +1,98 @@
 <template>
   <div class="lineChart-container">
-    <div id="chart" style="width: 100%; height: 100%;"></div>
+    <div ref="chart" style="width: 100%; height: 100%;"></div>
   </div>
 </template>
 <script>
    import * as echarts from 'echarts';
    export default {
     name: 'lineChart',
+    props: {
+      settingData: {
+        type: Object
+      }
+    },
     data() {
       return {
         myChart: null,
-        data: {
-          dataSource: {
-            title: {
-              subtext: '单位：个',
-              subtextStyle: {
-              },
-              padding: [5, 15],
-            },
-            toolbox: {
-              show: false
-            },
-            legend: {
-              show: false
-            },
-            grid: {
-              top: 60,
-              left: 20,
-              right: 20,
-              bottom: 20,
-              containLabel: true
-            },
-            axisPointer: {
-              show: true
-            },
-            xAxis: {
-              type: 'category',
-              data: ['小明', '小黄'],
-              axisLine: {
-                show: false
-              }
-            },
-            yAxis: {
-              type: 'value'
-            },
-            series: {
-              type: 'line',
-              data: [30, 20]
-            }
+        form: [
+          {
+            "children": [],
+            "count": 0,
+            "label": "路由器",
+            "name": "Router"
+          },
+          {
+            "children": [],
+            "count": 3,
+            "label": "三层交换机",
+            "name": "Switch3"
+          },
+          {
+            "children": [],
+            "count": 2,
+            "label": "二层交换机",
+            "name": "Switch2"
           }
-        }
+        ],
+        options: null,
       }
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', () => {
-        this.$nextTick(() => {
-          this.myChart.resize()
-        })
-      })
+      window.addEventListener('resize', this.resize)
     },
     methods: {
       init() {
-        this.myChart = echarts.init(document.getElementById('chart'))
-        this.myChart.setOption({
+        this.myChart = echarts.init(this.$refs.chart)
+        this.options = {
           title: {
-              subtext: '单位：个',
-              subtextStyle: {
-              },
-              padding: [5, 15],
+            subtext: '单位：个',
+            subtextStyle: {
             },
-            toolbox: {
+            padding: [5, 15],
+          },
+          toolbox: {
+            show: false
+          },
+          legend: {
+            show: false
+          },
+          grid: {
+            top: 60,
+            left: 20,
+            right: 20,
+            bottom: 20,
+            containLabel: true
+          },
+          axisPointer: {
+            show: true
+          },
+          xAxis: {
+            type: 'category',
+            data: this.form.map(item => item.label),
+            axisLine: {
               show: false
-            },
-            legend: {
-              show: false
-            },
-            grid: {
-              top: 60,
-              left: 20,
-              right: 20,
-              bottom: 20,
-              containLabel: true
-            },
-            axisPointer: {
-              show: true
-            },
-            xAxis: {
-              type: 'category',
-              data: ['小明', '小黄'],
-              axisLine: {
-                show: false
-              }
-            },
-            yAxis: {
-              type: 'value'
-            },
-            series: {
-              type: 'line',
-              data: [30, 20]
             }
+          },
+          yAxis: {
+            type: 'value'
+          },
+          series: {
+            type: 'line',
+            data: this.form.map(item => item.count)
+          }
+        }
+        this.myChart.setOption(this.options, true)
+      },
+      resize() {
+        this.$nextTick(() => {
+          this.myChart && this.myChart.resize()
         })
       }
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.resize)
     }
    }
 </script>

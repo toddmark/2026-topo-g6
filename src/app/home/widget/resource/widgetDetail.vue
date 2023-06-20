@@ -61,9 +61,9 @@
       </section>
     </section>
     <template v-if="step === 2">
-      <bar-chart v-if="form.chartType === 'bar'"/>
-      <pie-chart v-if="form.chartType === 'pie'"/>
-      <line-chart v-if="form.chartType === 'line'"/>
+      <bar-chart v-if="form.chartType === 'bar'" :settingData="form"/>
+      <pie-chart v-if="form.chartType === 'pie'" :settingData="form"/>
+      <line-chart v-if="form.chartType === 'line'" :settingData="form"/>
     </template>
   </div>
 </template>
