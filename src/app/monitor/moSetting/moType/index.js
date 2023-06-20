@@ -460,10 +460,10 @@ export default {
     },
     dialogDel() {
       this.dialogAddVisible = false
-      this.toAdd = true
-      this.getNodeInfo(this.tempData.name)
+      this.toAdd = false
+      // this.getNodeInfo(this.form.name)
       this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(this.tempData.name)
+        this.$refs.tree.setCurrentKey(this.form.name)
       })
     },
     dialogPropertiesDel() {
