@@ -630,6 +630,8 @@ export default {
         indicators: [],
         detectors: []
       }
+      this.alarmRulePage = {}
+      this.$refs.indicatorTable.clearSelection()
       this.formJson = JSON.stringify(this.form)
     },
     toEdit() {
