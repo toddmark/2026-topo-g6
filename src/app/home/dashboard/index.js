@@ -124,6 +124,7 @@ export default {
     },
     goback() {
       this.state = 'view'
+      this.handleItem(this.activeId)
     },
     save() {
       if(this.currItem && this.currItem.widgets) {

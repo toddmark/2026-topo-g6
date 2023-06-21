@@ -44,6 +44,7 @@
         colNum: 32,
         rowNum: 11,
         zoomRadio: 1,
+        timer: null
       }
     },
     mounted() {
@@ -1662,7 +1663,9 @@
             containLabel: true
           },
           dataZoom: {
-            type: 'inside'
+            type: 'inside',
+            yAxisIndex: [0],
+            xAxisIndex: [0],
           },
           axisPointer: {
             show: true
@@ -1737,9 +1740,20 @@
         this.myChart.setOption(this.options, true)
       },
       resize() {
-        this.$nextTick(() => {
-          this.myChart && this.repaitChart()
-        })
+        if (this.timer) clearTimeout(this.timer)
+        // 如果已经执行过，不再执行
+        const callNow = !this.timer;
+        this.timer = setTimeout(() => {
+          this.timer = null
+          this.$nextTick(() => {
+            this.myChart && this.repaitChart()
+          })
+        }, 200)
+        if (callNow) {
+          this.$nextTick(() => {
+            this.myChart && this.repaitChart()
+          })
+        }
       }
     },
     beforeDestroy() {
