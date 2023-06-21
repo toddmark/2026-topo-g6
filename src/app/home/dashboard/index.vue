@@ -173,8 +173,7 @@
     .left {
       width: 260px;
       padding: 10px 16px;
-      background: #22242F;
-      height: 100%;
+      background: #313541;
       .dashboard-ul {
         padding: 0;
         margin: 0;
@@ -211,9 +210,7 @@
     }
     .main {
       flex: 1;
-      border: 1px solid #fff;
       position: relative;
-      background: #fff;
       .action-box-view-wrapper {
         position: absolute;
         left: 0;
@@ -228,8 +225,8 @@
           align-items: center;
           height: 100%;
           display: none;
-          background: #F9FAFB;
-          box-shadow: 0px 2px 2px 0px rgba(0,0,0,0.14);
+          background: #313541;
+          box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
           padding-left: 8px;
           .el-button {
             height: 32px;
