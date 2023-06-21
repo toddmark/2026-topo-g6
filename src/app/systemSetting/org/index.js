@@ -119,7 +119,7 @@ export default {
         this.getData().then(() => {
           if(this.toAdd || (typeof this.currId === 'string' && this.currId.startsWith('SEQ_'))) {
             this.init()
-          } else {
+          } else if(this.currId != null) {
             orgService.queryOrgInfo(this.currId).then(res => {
               if(res.status === 200) {
                 this.searchNodeData(this.treeData, this.currId, this.form)
