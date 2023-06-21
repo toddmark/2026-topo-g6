@@ -1,12 +1,13 @@
 import formService from "@/api/form/formService";
 import designer from "./tab/designer.vue";
 import overview from "./tab/overview.vue";
-import columnConfig from "./tab/columnConfig.vue";
+import tableConfig from "./tab/table.vue";
 import resourceMeta from "@/app/components/resourceMeta/index.vue";
+import metaSelect from "@/app/components/metaSelect/index.vue";
 
 export default {
   name: 'formEdit',
-  components: {designer, overview, columnConfig, resourceMeta},
+  components: {designer, overview, tableConfig, resourceMeta, metaSelect},
   props: {
     name: ""
   },

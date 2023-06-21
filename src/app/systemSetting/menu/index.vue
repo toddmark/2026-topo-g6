@@ -186,15 +186,14 @@
                             :disabled="isReadonly"
                           ></hite-select>
                         </hite-form-item>
-                        <hite-form-item
-                          :label="form.parameters.form"
-                          v-if="form.type === 'form' && !isReadonly"
+                        <hite-form-item label="表单"
+                          v-if="form.type === 'form'"
                         >
                           <form-select
                             v-model="form.parameters.form"
                           ></form-select>
                         </hite-form-item>
-                        <hite-form-item
+                        <!-- <hite-form-item
                           :label="form.parameters.form"
                           v-else-if="form.type === 'form' && isReadonly"
                         >
@@ -202,7 +201,7 @@
                             v-model="form.parameters.form"
                             readonly
                           ></hite-input>
-                        </hite-form-item>
+                        </hite-form-item> -->
                         <hite-form-item
                           label="仪表盘"
                           prop="dashBoardId"

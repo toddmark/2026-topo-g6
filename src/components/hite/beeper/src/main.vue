@@ -18,10 +18,6 @@ export default {
             required: false,
             default: "websocket"
         },
-        app: {
-            type: String,
-            required: false
-        },
         topics: {
           required: false
         },
@@ -34,7 +30,7 @@ export default {
         let identify = (this.id != null && this.id != "")? this.id:new Date().getTime();
         return {
             bType: this.type,
-            identify: identify,
+            identify: "'" + identify + "'",
             tps: null,
             timer: null,
             tick: 0,
@@ -51,7 +47,7 @@ export default {
                 }
             }
             this.tps = tmp;
-            websocket.subscribe(this.app, this.tps, this.identify, this.onMessage)
+            websocket.subscribe(this.tps, this.identify, this.onMessage)
         }else if(this.bType == "timer"){
             this.timer = setInterval(() => {
                 this.$emit("beep", this.tick, "timer");
@@ -75,7 +71,7 @@ export default {
                         }
                     }
                     this.tps = tmp;
-                    websocket.sync(this.app, this.tps, this.identify, this.onMessage);
+                    websocket.sync(this.tps, this.identify, this.onMessage);
                 }
             },
             deep: true,

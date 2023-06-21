@@ -3,14 +3,16 @@ import imgSeleUpload from '@/app/components/imgSeleUpload'
 import iconService from "@/api/icon/iconService.js";
 import cmdbService from "@/api/cmdb/cmdbService";
 import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
-import metaSelect from '@/app/components/metaSelect'
+import metaSelect from '@/app/components/metaSelect';
+import formSelect from '@/app/components/formSelect';
 
 export default {
   name: 'moType',
   components: {
     LeftRightTemplate,
     imgSeleUpload,
-    metaSelect
+    metaSelect,
+    formSelect
   },
   data() {
     return {
@@ -32,6 +34,7 @@ export default {
         icon: "",
         description: "",
         flag: "1",
+        settings:{},
         properties: {},
         children: [],
       },
@@ -231,7 +234,7 @@ export default {
         })
       }
     },
-    moNodeClick(data) {
+    metaChange(data) {
       if(data.name !== this.form.name && this.originalData !== JSON.stringify(this.form)) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
@@ -316,7 +319,7 @@ export default {
             flag: "1",
             children: [],
           }
-          this.dialogAddVisible = true
+      this.dialogAddVisible = true
           this.toAdd = true
           //将新增的节点的父节点浅拷贝给tempData
           this.tempData = data
@@ -331,26 +334,27 @@ export default {
         })
       } else {
         this.tempForm = {
-          name: "",
-          label: "",
-          parent: data.name,
-          template: "RESOURCE",
-          icon: "",
-          description: "",
-          flag: "1",
-          children: [],
-        }
+        name: "",
+        label: "",
+        parent: data.name,
+        template: "RESOURCE",
+        icon: "",
+        description: "",
+        flag: "1",
+        children: [],
+        settings:{}
+      }
         this.dialogAddVisible = true
-        this.toAdd = true
-        //将新增的节点的父节点浅拷贝给tempData
-        this.tempData = data
+      this.toAdd = true
+      //将新增的节点的父节点浅拷贝给tempData
+      this.tempData = data
       }
     },
     delMoTypeNode(e, data, node) {
       if (e.stopPropagation) {
         e.stopPropagation()
       } else {
-        e.cancelBubble = true
+      e.cancelBubble = true
       }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
@@ -442,15 +446,15 @@ export default {
             this.form.children = this.tempForm.children
             cmdbService.cacheResourceTree().then(() => {
               this.resourceList = this.$store.getters.resourceInfo
-              this.refreshResourceTree(true)
-  
-              this.dialogAddVisible = false
-              this.tabName = 'overview'
-              this.propertiesValues = {}
-              this.systemPropertiesValues = []
-              this.ownPropertiesValues = []
-              this.tempData = {}
-              this.toAdd = false
+            this.refreshResourceTree(true)
+
+            this.dialogAddVisible = false
+            this.tabName = 'overview'
+            this.propertiesValues = {}
+            this.systemPropertiesValues = []
+            this.ownPropertiesValues = []
+            this.tempData = {}
+            this.toAdd = false
               this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
             })
           } else

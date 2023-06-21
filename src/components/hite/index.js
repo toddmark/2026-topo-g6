@@ -40,6 +40,7 @@ import MulClearInput from './mul-clear-input/index.js';
 import PermissionButton from './permission-button/index.js';
 import filterPanel from './filter-panel/index.js';
 import Popover from './popover/index.js';
+import Beeper from './beeper/index.js';
 
 const components = [
   Container,
@@ -83,6 +84,7 @@ const components = [
   PermissionButton,
   filterPanel,
   Popover,
+  Beeper
 ]
 
 const install = function(Vue) {

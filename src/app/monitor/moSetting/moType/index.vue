@@ -1,34 +1,16 @@
 <template>
   <div class="container moType-container">
-    <left-right-template
-      :leftWidth="260"
-      height="100%"
-      containerBackGroundColor="#2C303B"
-    >
+    <left-right-template :leftWidth="260" height="100%" containerBackGroundColor="#2C303B">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input
-            placeholder="关键词搜索"
-            v-model="filterText"
-            style="flex: 1; height: 32px"
-          >
+          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px">
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree
-            class="filter-tree"
-            :data="treeData"
-            :props="defaultProps"
-            :highlight-current="true"
-            :expand-on-click-node="false"
-            node-key="name"
-            default-expand-all
-            :filter-node-method="filterNode"
-            @node-click="moNodeClick"
-            :render-content="renderContent"
-            ref="tree"
-          >
+          <hite-tree class="filter-tree" :data="treeData" :props="{ children: 'children', label: 'label'}" :highlight-current="true"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
+            @node-click="metaChange" ref="tree">
           </hite-tree>
         </div>
       </div>
@@ -39,16 +21,10 @@
         <section class="right-flexible-wrapper">
           <div class="tab-content">
             <div class="form-wrapper">
-              <hite-form
-              :model="form"
-              :rules="rules"
-              label-position="right"
-              label-width="120px"
-              ref="form"
-              class="mo-form"
-              >
-              <div class="tab-content-wrapper">
-                  <el-tabs v-model="tabName" tab-position="left" class="left-tab" >
+              <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
+                class="mo-form">
+                <div class="tab-content-wrapper">
+                  <el-tabs v-model="tabName" tab-position="left" class="left-tab">
                     <el-tab-pane label="概况" name="overview" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse v-model="activeNames">
@@ -58,20 +34,13 @@
                                 <hite-col :span="12">
                                   <hite-row>
                                     <hite-form-item label="类型标识" prop="name">
-                                      <hite-input
-                                        v-model="form.name"
-                                        ref="form1"
-                                        :disabled="true"
-                                        placeholder="请输入"
-                                      ></hite-input>
+                                      <hite-input v-model="form.name" ref="form1" :disabled="true"
+                                        placeholder="请输入"></hite-input>
                                     </hite-form-item>
                                   </hite-row>
                                   <hite-row>
                                     <hite-form-item label="类型名称" prop="label">
-                                      <hite-input
-                                        v-model="form.label"
-                                        placeholder="请输入"
-                                      ></hite-input>
+                                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
                                     </hite-form-item>
                                   </hite-row>
                                 </hite-col>
@@ -81,20 +50,16 @@
                                       <div class="avater">
                                         <img-sele-upload @finish="upfinish" category="motype.icon" ref="imgupload">
                                           <div class="avater-img" v-if="form.icon">
-                                            <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%; border-radius: 8px;" />
+                                            <img :src="'ops/api/v1/icon/download/' + form.icon"
+                                              style="height: 100%; width: 100%; border-radius: 8px;" />
                                             <div class="img-cover" @click.stop="deleteImg">
-                                              <svg-icon
-                                                class="icon-item white-close"
-                                                icon-class="white-close"
-                                                title="关闭"
-                                              />
+                                              <svg-icon class="icon-item white-close" icon-class="white-close"
+                                                title="关闭" />
                                             </div>
                                           </div>
                                           <div class="avater-noImg" v-else>
-                                            <svg-icon
-                                              icon-class="close-white"
-                                              style="transform: rotate(45deg); width: 16px; height: 16px;"
-                                            ></svg-icon>
+                                            <svg-icon icon-class="close-white"
+                                              style="transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
                                           </div>
                                         </img-sele-upload>
                                         <div class="avater-word" v-if="!form.icon">
@@ -108,22 +73,18 @@
                               <hite-row>
                                 <hite-col :span="12">
                                   <hite-form-item label="父类型" prop="parent">
-                                    <hite-input
-                                      :value="form.parent? resourceList[form.parent].label: ''"
-                                      :readonly="true"
-                                    ></hite-input>
+                                    <hite-input :value="form.parent ? resourceList[form.parent].label : ''"
+                                      :readonly="true"></hite-input>
+                                  </hite-form-item>
+                                  <hite-form-item label="配置表单" prop="form">
+                                    <form-select v-model="form.settings.form" :category="'resource'" :meta="form.name"></form-select>
                                   </hite-form-item>
                                 </hite-col>
                               </hite-row>
                               <hite-row>
                                 <hite-form-item label="描述" prop="description">
-                                  <hite-input
-                                    v-model="form.description"
-                                    placeholder="请输入"
-                                    type="textarea"
-                                    maxlength="255"
-                                    :rows="3"
-                                  ></hite-input>
+                                  <hite-input v-model="form.description" placeholder="请输入" type="textarea" maxlength="255"
+                                    :rows="3"></hite-input>
                                 </hite-form-item>
                               </hite-row>
                             </main>
@@ -139,27 +100,19 @@
                               <hite-form-item label="属性">
                                 <div style="border: 1px solid #20242f">
                                   <div class="a-wrapper">
-                                    <a
-                                      @click="createProp"
-                                      style="margin-left: 12px; color: #39adff"
-                                    >
-                                      <svg-icon
-                                        icon-class="add"
-                                        style="width: 16px; height: 16px"
-                                        class-name="add"
-                                      /><span style="margin-left: 4px">新增</span></a
-                                    >
+                                    <a @click="createProp" style="margin-left: 12px; color: #39adff">
+                                      <svg-icon icon-class="add" style="width: 16px; height: 16px"
+                                        class-name="add" /><span style="margin-left: 4px">新增</span></a>
                                   </div>
-          
-                                  <hite-static-table
-                                    ref="table"
-                                    :value="ownPropertiesValues"
-                                    :config="tableConfig"
-                                  >
+
+                                  <hite-static-table ref="table" :value="ownPropertiesValues" :config="tableConfig">
                                     <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
+                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
+                                        disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
+                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
+                                        enum="monitor_indicator_data_type" />
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -170,41 +123,42 @@
                             <main class="content">
                               <hite-form-item label="属性">
                                 <div style="border: 1px solid #20242f">
-                                  <hite-static-table
-                                    ref="table"
-                                    :value="systemPropertiesValues"
-                                    :config="tableConfigBase"
-                                  >
+                                  <hite-static-table ref="table" :value="systemPropertiesValues"
+                                    :config="tableConfigBase">
                                     <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
+                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
+                                        disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
+                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
+                                        enum="monitor_indicator_data_type" />
                                     </template>
                                   </hite-static-table>
                                 </div>
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-                          <hite-collapse-item :title="source? resourceList[source].label: ''" :name="(index + 4) + ''" v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
+                          <hite-collapse-item :title="source ? resourceList[source].label : ''" :name="(index + 4) + ''"
+                            v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
                             <main class="content">
                               <hite-form-item label="属性">
                                 <div style="border: 1px solid #20242f">
-                                  <hite-static-table
-                                    ref="table"
-                                    :value="propertiesValues[source]"
-                                    :config="tableConfigBase"
-                                  >
+                                  <hite-static-table ref="table" :value="propertiesValues[source]"
+                                    :config="tableConfigBase">
                                     <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" />
+                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
+                                        disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
+                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
+                                        enum="monitor_indicator_data_type" />
                                     </template>
                                   </hite-static-table>
                                 </div>
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-          
+
                         </hite-collapse>
                       </div>
                     </el-tab-pane>
@@ -247,22 +201,9 @@
         <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog
-      :title="isPropEdit? '编辑属性': '新增属性'"
-      :visible.sync="addPropertiesVisible"
-      width="1000"
-      :close-on-click-modal="false"
-      @close="dialogPropertiesDel"
-      :close-on-press-escape="false"
-      destroy-on-close
-    >
-      <hite-form
-        :model="propForm"
-        :rules="propRules"
-        label-position="right"
-        label-width="120px"
-        ref="form2"
-      >
+    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000"
+      :close-on-click-modal="false" @close="dialogPropertiesDel" :close-on-press-escape="false" destroy-on-close>
+      <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2">
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性标识" prop="name">
@@ -290,11 +231,7 @@
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="数据类型" prop="dataType">
-              <hite-select
-                v-model="propForm.dataType"
-                enum="meta_property_type"
-                @change="dataTypeChange"
-              ></hite-select>
+              <hite-select v-model="propForm.dataType" enum="meta_property_type" @change="dataTypeChange"></hite-select>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12" v-if="propForm.dataType !== 'component'">
@@ -333,18 +270,14 @@
         <hite-row v-else>
           <hite-col :span="12">
             <hite-form-item label="关系类型" prop="meta.relationType">
-              <hite-select v-model="propForm.meta.relationType" :options="relationTypeOptions" placeholder="请选择"></hite-select>
+              <hite-select v-model="propForm.meta.relationType" :options="relationTypeOptions"
+                placeholder="请选择"></hite-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row>
           <hite-form-item label="描述" prop="description">
-            <hite-input 
-              v-model="propForm.description"
-              placeholder="请输入"
-              type="textarea"
-              maxlength="255"
-              :rows="3">
+            <hite-input v-model="propForm.description" placeholder="请输入" type="textarea" maxlength="255" :rows="3">
             </hite-input>
           </hite-form-item>
         </hite-row>
@@ -354,20 +287,9 @@
         <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog
-      title="属性"
-      :visible.sync="propDetailVisible"
-      width="1000"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      destroy-on-close
-    >
-      <hite-form
-        :model="propDetailData"
-        label-position="right"
-        label-width="120px"
-        ref="form2"
-      >
+    <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000" :close-on-click-modal="false"
+      :close-on-press-escape="false" destroy-on-close>
+      <hite-form :model="propDetailData" label-position="right" label-width="120px" ref="form2">
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性标识">
@@ -395,11 +317,7 @@
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="数据类型">
-              <hite-select
-                v-model="propDetailData.dataType"
-                enum="meta_property_type"
-                disabled
-              ></hite-select>
+              <hite-select v-model="propDetailData.dataType" enum="meta_property_type" disabled></hite-select>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12" v-if="propDetailData.dataType !== 'component'">
@@ -429,18 +347,14 @@
         <hite-row v-else>
           <hite-col :span="12">
             <hite-form-item label="关系类型">
-              <hite-select v-model="propDetailData.meta.relationType" :options="relationTypeOptions" disabled></hite-select>
+              <hite-select v-model="propDetailData.meta.relationType" :options="relationTypeOptions"
+                disabled></hite-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row>
           <hite-form-item label="描述">
-            <hite-input 
-              v-model="propDetailData.description"
-              type="textarea"
-              maxlength="255"
-              :readonly="true"
-              :rows="3">
+            <hite-input v-model="propDetailData.description" type="textarea" maxlength="255" :readonly="true" :rows="3">
             </hite-input>
           </hite-form-item>
         </hite-row>
@@ -450,10 +364,12 @@
         <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" append-to-body
+      destroy-on-close>
       <div class="dialog-wrapper">
         <div class="account-table">
-          <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage" @load="getComponentTypeList">
+          <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage"
+            @load="getComponentTypeList">
           </hite-main-table>
         </div>
       </div>
@@ -474,12 +390,14 @@
     display: flex;
     align-items: center;
     margin-bottom: 11px;
+
     .el-icon {
       font-size: 16px;
       padding: 5px;
       margin-left: 5px;
     }
   }
+
   .left-flexible-wrapper {
     .filter-tree {
       background-color: transparent;
@@ -504,29 +422,34 @@
     padding-top: 11px;
     padding-left: 24px;
   }
-  
+
   .right-flexible-wrapper {
     .left-tab {
       display: flex;
       align-items: stretch;
       border-radius: 8px 0 0 8px;
+
       .el-tabs__header {
         height: auto;
       }
+
       .el-tabs__content {
         flex: 1;
       }
     }
+
     .tab-content {
       height: 100%;
     }
-    
+
     .form-wrapper {
       height: 100%;
+
       .mo-form {
         height: 100%;
       }
     }
+
     .tab-content-wrapper {
       height: 100%;
     }
@@ -534,10 +457,12 @@
     .avater-col {
       // position: relative;
     }
+
     .avater {
       display: flex;
       //align-items: center;
     }
+
     .avater-img {
       width: 80px;
       height: 80px;
@@ -549,6 +474,7 @@
       align-items: center;
       position: relative;
       cursor: pointer;
+
       .img-cover {
         position: absolute;
         top: -10px;
@@ -560,25 +486,30 @@
         border-radius: 50%;
         cursor: pointer;
         text-align: center;
+
         .icon-item {
           width: 14px;
           height: 14px;
           vertical-align: 0.105em;
         }
       }
+
       &:hover {
         border-color: #147BF4;
+
         .img-cover {
           display: block;
         }
       }
     }
+
     .avater-word {
       margin-left: 10px;
       padding: 2px;
       display: flex;
       color: #A8A8A8;
     }
+
     .avater-noImg {
       width: 80px;
       height: 80px;
@@ -590,6 +521,7 @@
       cursor: pointer;
     }
   }
+
   .custom-tree-node {
     flex: 1;
     display: flex;
@@ -597,6 +529,7 @@
     justify-content: space-between;
     font-size: 14px;
   }
+
   .node-btns {
     display: flex;
     align-items: center;
@@ -607,6 +540,7 @@
 .dialog-wrapper {
   height: 100%;
 }
+
 .dashBoard-table {
   margin-left: 24px;
   margin-right: 24px;

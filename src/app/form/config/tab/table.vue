@@ -13,9 +13,9 @@
       <div class="setting-wrapper">
         <div class="column-main">
           <el-form label-width="70px" :model="form" :rules="rules" style="display: flex; justify-content: left;">
-            <draggable v-model="form.columns" filter=".column-btn" class="col-draggable">
-              <template v-if="form.columns && form.columns.length > 0">
-                <div class="table-col" v-for="(column, index) in form.columns" :class="{active: clickIndex===index}" :key="index" @click="clickIndex=index">
+            <draggable v-model="form.tableConfig.columns" filter=".column-btn" class="col-draggable">
+              <template v-if="form.tableConfig.columns && form.tableConfig.columns.length > 0">
+                <div class="table-col" v-for="(column, index) in form.tableConfig.columns" :class="{active: clickIndex===index}" :key="index" @click="clickIndex=index">
                   <div class="del-icon" @click="delColumn(index)">
                     <svg-icon
                       icon-class="account-del"
@@ -24,41 +24,41 @@
                     />
                   </div>
                   <el-row>
-                    <el-form-item label="标识" :prop="'columns.'+index+'.name'">
+                    <el-form-item label="标识" :prop="'tableConfig.columns.'+index+'.name'">
                       <el-input v-model="column.name"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="名称" :prop="'columns.'+index+'.label'">
+                    <el-form-item label="名称" :prop="'tableConfig.columns.'+index+'.label'">
                       <el-input v-model="column.label"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
                     <el-col :span="16">
-                      <el-form-item label="宽度" :prop="'columns.'+index+'.width'">
+                      <el-form-item label="宽度" :prop="'tableConfig.columns.'+index+'.width'">
                         <el-slider v-model="column.width" :step="10" :min="10" :max="300"></el-slider>
                       </el-form-item>
                     </el-col>
                     <el-col :span="8">
-                      <el-form-item label="固定" :prop="'columns.'+index+'.widthFixed'">
+                      <el-form-item label="固定" :prop="'tableConfig.columns.'+index+'.widthFixed'">
                         <el-checkbox v-model="column.widthFixed"></el-checkbox>
                       </el-form-item>
                     </el-col>
                   </el-row>
                   <el-row>
                     <el-col :span="12">
-                      <el-form-item label="可排序" :prop="'columns.'+index+'.sortable'">
+                      <el-form-item label="可排序" :prop="'tableConfig.columns.'+index+'.sortable'">
                         <el-switch v-model="column.sortable"></el-switch>
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <el-form-item label="可搜索" :prop="'columns.'+index+'.search'">
+                      <el-form-item label="可搜索" :prop="'tableConfig.columns.'+index+'.search'">
                         <el-switch v-model="column.search"></el-switch>
                       </el-form-item>
                     </el-col>
                   </el-row>
                   <el-row>
-                    <el-form-item label="类型" :prop="'columns.'+index+'.type'">
+                    <el-form-item label="类型" :prop="'tableConfig.columns.'+index+'.type'">
                       <div class="column-type">
                         <hite-select v-model="column.type" :options="allTypes" @change="v => typeChange(v, column)">
                         </hite-select>
@@ -73,32 +73,32 @@
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="字典标识" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'enum'">
+                    <el-form-item label="字典标识" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'enum'">
                       <el-input v-model="column.parameters.enum"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="路由标识" :prop="'columns.'+index+'.parameters.router.name'" v-if="column.type === 'router'">
+                    <el-form-item label="路由标识" :prop="'tableConfig.columns.'+index+'.parameters.router.name'" v-if="column.type === 'router'">
                       <el-input v-model="column.parameters.router.name"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="路由参数" :prop="'columns.'+index+'.parameters.router.params'" v-if="column.type === 'router'">
+                    <el-form-item label="路由参数" :prop="'tableConfig.columns.'+index+'.parameters.router.params'" v-if="column.type === 'router'">
                       <el-input v-model="column.parameters.router.params"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="eval" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'eval'">
+                    <el-form-item label="eval" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'eval'">
                       <el-input type="textarea" :rows="3" :value="column.parameters.eval" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="html" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'html'">
+                    <el-form-item label="html" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'html'">
                       <el-input type="textarea" :rows="3" v-model="column.parameters.html" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="vue" :prop="'columns.'+index+'.parameters'" v-if="column.type === 'vue'">
+                    <el-form-item label="vue" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'vue'">
                       <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
@@ -129,7 +129,7 @@
   </el-collapse>
 </template>
 
-<script src="./columnConfig.js"></script>
+<script src="./table.js"></script>
 <style lang="scss" scoped>
 .form-table {
   .setting-wrapper {

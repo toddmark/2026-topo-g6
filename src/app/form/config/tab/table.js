@@ -7,11 +7,11 @@ export default {
     editor
   },
   model: {
-    prop: "columns",
+    prop: "config",
     event: ["change"],
   },
   props: {
-    columns: {
+    config: {
       required: false,
     },
   },
@@ -31,7 +31,7 @@ export default {
       ],
       rules: {},
       form: {
-        columns: JSON.parse(JSON.stringify(this.columns))
+        tableConfig: JSON.parse(JSON.stringify(this.config))
       },
       tableConfig: {
         selectMode: "multi",
@@ -47,17 +47,17 @@ export default {
     };
   },
   created() {
-    if(this.form.columns && this.form.columns.length > 0) {
-      this.form.columns.forEach((item, index) => {
-        this.rules['columns.'+index+'.name'] = [
+    if(this.form.tableConfig.columns && this.form.tableConfig.columns.length > 0) {
+      this.form.tableConfig.columns.forEach((item, index) => {
+        this.rules['tableConfig.columns.'+index+'.name'] = [
           { required: true, message: '请输入标识', trigger: 'blur' }
         ]
-        this.rules['columns.'+index+'.label'] = [
+        this.rules['tableConfig.columns.'+index+'.label'] = [
           { required: true, message: '请输入名称', trigger: 'blur' }
         ]
       })
     }
-    this.tableConfig.columns = this.form.columns
+    this.config.columns = this.form.tableConfig.columns
   },
   methods: {
     editorInit: function () {
@@ -69,7 +69,7 @@ export default {
       require('brace/snippets/html');
     },
     addColumn() {
-      this.form.columns.push({
+      this.form.tableConfig.columns.push({
         name: "",
         label: "",
         width: 100,
@@ -111,7 +111,7 @@ export default {
       })
     },
     delColumn(index) {
-      this.form.columns.splice(index, 1)
+      this.form.tableConfig.columns.splice(index, 1)
     },
     loadPage() {
       
@@ -157,17 +157,17 @@ export default {
     }
   },
   watch: {
-    'form.columns': {
+    'form.tableConfig.columns': {
       handler(val) {
         val && val.length > 0 && val.forEach((item, index) => {
-          this.rules['columns.'+index+'.name'] = [
+          this.rules['tableConfig.columns.'+index+'.name'] = [
             { required: true, message: '请输入标识', trigger: 'blur' }
           ]
-          this.rules['columns.'+index+'.label'] = [
+          this.rules['tableConfig.columns.'+index+'.label'] = [
             { required: true, message: '请输入名称', trigger: 'blur' }
           ]
         })
-        this.tableConfig.columns = val
+        this.config.columns = val
         this.showTable = false
         this.$nextTick(() => {
           this.showTable = true

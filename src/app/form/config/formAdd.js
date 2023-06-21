@@ -1,8 +1,9 @@
 import formService from "@/api/form/formService";
 import resourceMeta from "@/app/components/resourceMeta/index.vue";
+import metaSelect from "@/app/components/metaSelect/index.vue";
 
 export default {
-  components: {resourceMeta},
+  components: {resourceMeta, metaSelect},
   name: 'formAdd',
   props: {
     category: {},
