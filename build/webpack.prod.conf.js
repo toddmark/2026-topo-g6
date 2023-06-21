@@ -95,6 +95,7 @@ const webpackConfig = merge(baseWebpackConfig, {
     new HtmlWebpackPlugin({
       filename: config.build.index,
       template: 'index.html',
+      favicon: './favicon.ico',
       inject: true,
       // favicon: resolve('favicon.ico'),
       templateParameters: {
