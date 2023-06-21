@@ -47,7 +47,7 @@
               title="刷新"
             />
           </span>
-          <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'pandect' ">
+          <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'overview' ">
             <svg-icon
               class="icon-item white-close"
               icon-class="white-close"
@@ -196,6 +196,7 @@ export default {
     }
   },
   beforeDestroy() {
+    debugger
     window.removeEventListener("click", this.hideCustomMenu);
     const container = document.querySelector('.tags-view-container')
     container.removeEventListener('mousewheel', this.tabsRoll)
@@ -399,7 +400,7 @@ export default {
             this.$emit("changeTopNav");
           }, 0)
         } else {
-          const pathName = 'pandect'
+          const pathName = 'overview'
           this.$toPage({ name: pathName });
           setTimeout(() => {
             this.$emit("changeTopNav");
