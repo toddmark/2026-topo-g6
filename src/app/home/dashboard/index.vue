@@ -174,6 +174,7 @@
       width: 260px;
       padding: 10px 16px;
       background: #313541;
+      border-right: 1px solid #3D4355;
       .dashboard-ul {
         padding: 0;
         margin: 0;
@@ -247,8 +248,8 @@
           justify-content: flex-start;
           align-items: center;
           height: 100%;
-          background: #F9FAFB;
-          box-shadow: 0px 2px 2px 0px rgba(0,0,0,0.14);
+          background: #313541;
+          box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
           padding-left: 8px;
           .el-button {
             height: 32px;
