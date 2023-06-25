@@ -160,7 +160,7 @@ export default {
     onFocus(event) {
       this.$emit("focus", event);
     },
-    validate() {
+    $validate() {
       return new Promise((resolve, reject) => {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {

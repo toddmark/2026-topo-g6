@@ -1,7 +1,8 @@
 <template>
   <el-row :gutter="20" :style="localStyle">
-    <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12" style="">
-      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
+    <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12"
+      style="">
+      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :ref="child.name">
       </view-pad>
     </el-col>
   </el-row>
@@ -14,7 +15,7 @@ import viewPad from "@/app/form/pad/view.vue";
 
 export default {
   mixins: [mixins, viewMixins],
-  components: {viewPad},
+  components: { viewPad },
   model: {
     prop: "value",
     event: ["change"],
@@ -78,19 +79,24 @@ export default {
     onBlur(event) {
       this.$emit("blur", event);
     },
-    validate() {
+    $validate() {
+      debugger;
       return new Promise((resolve, reject) => {
-        let v = this.$refs.control_view;
-        if (v != null && v.validate != null) {
-          v.validate()
-            .then((valid, info) => {
-              resolve(valid);
-            })
-            .catch((err) => {
-              reject(err);
-            });
-        } else {
-          resolve(true);
+        let left = this.element.children.length;
+        let result = true;
+        for (let child of this.element.children) {
+          // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
+          let item = this.$refs[child.name][0];
+          item.$validate().then((valid) => {
+            result = result && valid;
+            left--;
+            if (left == 0) {
+              resolve(result);
+            }
+          }).catch((err) => {
+            console.log(err);
+            reject(err);
+          });
         }
       });
     },

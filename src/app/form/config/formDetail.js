@@ -1,5 +1,4 @@
 import formService from "@/api/form/formService";
-
 import resourceMeta from "@/app/components/resourceMeta/index.vue";
 import metaSelect from "@/app/components/metaSelect/index.vue";
 
@@ -23,7 +22,7 @@ export default {
     },
     methods: {
         getData() {
-            formService.queryFormByName(this.name).then(res => {
+            formService.getForm(this.name).then(res => {
                 if (res.status === 200) {
                     this.form = res.data ? res.data : {}
                 } else {

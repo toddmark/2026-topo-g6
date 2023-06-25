@@ -294,5 +294,25 @@
       "url": "monitor/moSetting/componentType/componentTypeDetail.vue",
       "title": "构件类型详情"
     }
+  ],
+  "resourceDB": [
+    {
+      "name": "resourceAdd",
+      "path": "add",
+      "url": "resource/add.vue",
+      "title": "新增资源"
+    },
+    {
+      "name": "resourceEdit",
+      "path": "edit/:id",
+      "url": "resource/edit.vue",
+      "title": "编辑资源"
+    },
+    {
+      "name": "resourceView",
+      "path": "view/:id",
+      "url": "resource/view.vue",
+      "title": "资源详情"
+    }
   ]
 }

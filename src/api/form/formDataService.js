@@ -1,0 +1,60 @@
+'use strict';
+import { opsRequest } from '@/api/restful-api'
+
+//分页
+const page = (form, model) => {
+  return opsRequest({
+    url: 'api/v1/form_data/" + "/page',
+    method: 'post',
+    data: model
+  })
+}
+
+//通过标识查询
+const get = (name) => {
+  return opsRequest({
+    url: 'api/v1/form_data/' + name,
+    method: 'get'
+  })
+}
+
+//通过标识查询
+const deleteOne = (form, ids) => {
+  return opsRequest({
+    url: 'api/v1/form_data/' + ids,
+    method: 'delete',
+    data: names
+  })
+}
+
+//新增
+const create = (form, model) => {
+  return opsRequest({
+    url: 'api/v1/form_data/' + form,
+    method: 'post',
+    data: model
+  })
+}
+//编辑
+const update = (form, id, model) => {
+  return opsRequest({
+    url: 'api/v1/form_data/'+ form + "/" + id,
+    method: 'put',
+    data: model
+  })
+}
+
+const save = (form, model) => {
+  if(model.id == null){
+    return create(form, model);
+  }else{
+    return update(form, model.id, model);
+  }
+}
+
+export default {
+    page,
+    get,
+    save,
+    deleteOne
+}
