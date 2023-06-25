@@ -6,7 +6,7 @@ import resourceMeta from "@/app/components/resourceMeta/index.vue";
 import metaSelect from "@/app/components/metaSelect/index.vue";
 
 export default {
-  name: 'formEdit',
+  name: 'resourceFormEdit',
   components: {designer, overview, tableConfig, resourceMeta, metaSelect},
   props: {
     name: ""

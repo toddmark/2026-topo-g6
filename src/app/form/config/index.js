@@ -1,7 +1,7 @@
 import formService from "@/api/form/formService";
 
 export default {
-  name: 'form',
+  name: 'resourceForm',
   props: {
     category: {},
     name: ""
