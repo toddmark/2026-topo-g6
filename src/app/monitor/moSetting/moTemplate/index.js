@@ -631,8 +631,10 @@ export default {
         detectors: []
       }
       this.alarmRulePage = {}
-      this.$refs.indicatorTable.clearSelection()
       this.formJson = JSON.stringify(this.form)
+      this.$nextTick(() => {
+        this.$refs.indicatorTable.clearSelection()
+      })
     },
     toEdit() {
       if(this.form.id != null && this.form.id != '') {
@@ -708,6 +710,40 @@ export default {
           return false;
         }
       });
+    },
+    delMoTemplate() {
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        moTemplateService.deleteTemplate(this.form.id).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '删除成功',
+              type: 'success'
+            });
+            this.$refs.form.clearValidate()
+            this.mode = 'review'
+            this.showIndicatorTable = false
+            this.getDefaultForm(true)
+            this.getNodeTemplateList()
+            this.$nextTick(() => {
+              this.$refs.resourceTree.setCurrentKey(data.id);
+            })
+          } else {
+            this.$message({
+              message: '删除失败:' + res.message,
+              type: 'error'
+            });
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
     }
   },
 };

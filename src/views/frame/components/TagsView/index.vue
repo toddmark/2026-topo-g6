@@ -196,7 +196,6 @@ export default {
     }
   },
   beforeDestroy() {
-    debugger
     window.removeEventListener("click", this.hideCustomMenu);
     const container = document.querySelector('.tags-view-container')
     container.removeEventListener('mousewheel', this.tabsRoll)

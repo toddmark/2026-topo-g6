@@ -136,7 +136,7 @@
         <div class="tip">
           <div class="tip-icon">
             <img src="@/icons/img/tips.png" style="width: 16px;height: 16px;vertical-align: middle;" />
-            <span class="tip-content">格式要求：字母(不区分大小)+数字+特殊字符组合的6-20位密码</span>
+            <span class="tip-content">格式要求：字母(区分大小写)+数字+特殊字符组合的6-20位密码</span>
           </div>
         </div>
         <hite-form :model="form" :rules="rules" label-position="left" label-width="80px" ref="passform" class="passwd-content-form">

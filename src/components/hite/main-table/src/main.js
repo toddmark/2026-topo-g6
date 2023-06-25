@@ -100,6 +100,15 @@ export default {
     onSelectionChange(selection){
       this.$emit("selectionChange", selection);
     },
+    toggleRowSelection(row, selected) {
+      this.$refs.table.toggleRowSelection(row, selected)
+    },
+    clearSelection() {
+      this.$refs.table.clearSelection()
+    },
+    setCurrentRow(row) {
+      this.$refs.table.setCurrentRow(row)
+    },
     loadPage() {
       let config = {
         pageNum: this.config.pageNum || 1,

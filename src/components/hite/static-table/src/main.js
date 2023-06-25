@@ -297,6 +297,9 @@ export default {
     },
     clearSelection() {
       this.$refs.table.clearSelection()
+    },
+    setCurrentRow(row) {
+      this.$refs.table.setCurrentRow(row)
     }
   },
   computed: {
