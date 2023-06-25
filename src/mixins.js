@@ -249,7 +249,7 @@ Vue.mixin({
       if (format == null) {
         format = "yyyy-MM-dd hh:mm:ss";
       }
-      return time.Format(format);
+      return time.format(format);
     },
 
     formatNow(format) {

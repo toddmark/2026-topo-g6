@@ -56,7 +56,7 @@ function connectWS() {
 
     sock.onmessage = function (msg) {
       console.log(msg);
-      let now = new Date().Format("yyyy-MM-dd hh:mm:ss");
+      let now = new Date().format("yyyy-MM-dd hh:mm:ss");
       if (msg.data && msg.data.length) {
         let data = JSON.parse(msg.data);
         cache.clients.forEach((item, key, mapObj) => {
