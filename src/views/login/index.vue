@@ -77,6 +77,7 @@ import Cookies from 'js-cookie'
 import userService from "@/api/userService";
 import cmdbService from "@/api/cmdb/cmdbService";
 import accountService from "@/api/systemSetting/account/accountService";
+import crypt from '@/utils/crypt.js'
 
 export default {
   name: 'Login',
@@ -116,7 +117,7 @@ export default {
     this.remember = Cookies.get('remember') === 'true'? true: false
     if(this.remember) {
       this.loginForm.name = Cookies.get('userName')
-      this.loginForm.password = Cookies.get('password')
+      this.loginForm.password = crypt.decrypt(Cookies.get('password'))
     } else {
       Cookies.remove('userName')
       Cookies.remove('password')
@@ -168,7 +169,7 @@ export default {
               Cookies.set('remember', this.remember)
               if(this.remember) {
                 Cookies.set('userName', this.loginForm.name)
-                Cookies.set('password', this.loginForm.password)
+                Cookies.set('password', crypt.encrypt(this.loginForm.password))
               } else {
                 Cookies.remove('userName')
                 Cookies.remove('password')
