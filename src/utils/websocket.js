@@ -29,7 +29,7 @@ function saveClient(identify, client) {
 }
 
 function sendAction(operation, topics) {
-  let pkg = { operation: operation, topics: topics };
+  let pkg = { operation: operation, reqId: new Date.format("yyyy-MM-dd HH:mm:ss"), topics: topics };
   let str = JSON.stringify(pkg);
   sock.send(str);
 }
