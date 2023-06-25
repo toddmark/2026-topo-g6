@@ -112,13 +112,6 @@ export default {
   created() {
     this.getData()
   },
-  deactivated() {
-    this.dialogRoleVisible = false
-    this.dialogAccountVisible = false
-  },
-  activated() {
-    this.getData()
-  },
   methods: {
     loadPageAccountAll(config) {
       accountService.queryAccount(config).then(res => {

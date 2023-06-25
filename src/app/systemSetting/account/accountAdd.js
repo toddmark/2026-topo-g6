@@ -107,13 +107,6 @@ export default {
   },
   created() {
   },
-  deactivated() {
-    this.dialogQRCodeVisible = false
-    this.dialogRoleVisible = false
-    this.dialogPersonVisible = false
-  },
-  activated() {
-  },
   methods: {
     closePerson(e) {
       this.form.userId = null

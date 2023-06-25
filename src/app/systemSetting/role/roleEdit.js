@@ -92,9 +92,6 @@ export default {
     this.menuRowPermission = server.getMenuRowPermission()
     this.getData()
   },
-  deactivated() {
-    this.dialogTableVisible = false
-  },
   mounted() {
     this.init()
   },
