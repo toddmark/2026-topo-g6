@@ -31,9 +31,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     loadPage(config) {
       roleService.queryRole(config).then(res => {

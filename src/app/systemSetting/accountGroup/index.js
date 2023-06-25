@@ -27,9 +27,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     loadPage(config) {
       accountGroupService.queryAccountGroup(config).then(res => {

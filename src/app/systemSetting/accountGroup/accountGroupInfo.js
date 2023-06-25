@@ -56,9 +56,6 @@ export default {
   created() {
     this.getData()
   },
-  activated() {
-    this.getData()
-  },
   methods: {
     loadPageAccountSelected() {
       accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {

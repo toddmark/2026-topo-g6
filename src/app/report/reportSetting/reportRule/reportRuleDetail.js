@@ -60,10 +60,6 @@ export default {
     this.id = this.$route.params.id
     this.getData()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   computed: {
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
       get() {

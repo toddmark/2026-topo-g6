@@ -39,8 +39,6 @@ export default {
   },
   created() {
   },
-  activated() {
-  },
   watch: {
     "form.resourceClass": {
       handler(val) {

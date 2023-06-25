@@ -39,9 +39,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     getWidgetList(config) {
       widgetService.queryWidgetList(config).then(res => {

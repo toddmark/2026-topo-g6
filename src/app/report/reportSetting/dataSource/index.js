@@ -35,9 +35,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     getDataSourceList(config) {
       dataSourceService.queryDataSourceList(config).then(res => {

@@ -37,8 +37,6 @@ export default {
   },
   created() {
   },
-  activated() {
-  },
   methods: {
     receive(val) {
       this.form.script = val

@@ -73,10 +73,6 @@ export default {
   created() {
     this.form.departmentId = this.$route.query.departmentId !=null? parseInt(this.$route.query.departmentId): null
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   methods: {
     upfinish(code) {
       this.code = code

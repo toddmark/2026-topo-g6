@@ -57,9 +57,6 @@ export default {
   created() {
     this.init();
   },
-  activated() {
-    this.init()
-  },
   methods: {
     loadPage(config){
       config = {...this.config, ...config}

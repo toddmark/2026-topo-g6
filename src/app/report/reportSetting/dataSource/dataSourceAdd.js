@@ -38,10 +38,6 @@ export default {
   },
   created() {
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   methods: {
     goback() {
       this.$router.go(-1)

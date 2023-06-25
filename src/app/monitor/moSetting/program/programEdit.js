@@ -52,9 +52,6 @@ export default {
     this.id = this.$route.params.id
     this.getData()
   },
-  activated() {
-    this.getData()
-  },
   methods: {
     receive(val) {
       this.form.script = val

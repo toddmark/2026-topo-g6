@@ -56,9 +56,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     visible(row, index) {
       this.$confirm('确认重置密码吗?', '提示', {

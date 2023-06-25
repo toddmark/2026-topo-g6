@@ -95,9 +95,6 @@ export default {
   deactivated() {
     this.dialogTableVisible = false
   },
-  activated() {
-    this.getData()
-  },
   mounted() {
     this.init()
   },

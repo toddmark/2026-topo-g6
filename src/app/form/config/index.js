@@ -10,9 +10,6 @@ export default {
   },
   computed: {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   created() {
   },
   data() {

@@ -66,10 +66,6 @@ export default {
   created() {
     this.init()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-  
   methods: {
     init() {
       this.id = this.$route.params.id

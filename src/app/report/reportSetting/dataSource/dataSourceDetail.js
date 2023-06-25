@@ -39,10 +39,6 @@ export default {
     this.id = this.$route.params.id
     this.getData()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   methods: {
     getData() {
       dataSourceService.queryDataSourceById(this.id).then(res => {

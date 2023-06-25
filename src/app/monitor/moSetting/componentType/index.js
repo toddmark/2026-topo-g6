@@ -37,9 +37,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     queryComponentTypeList(config) {
       componentTypeService.queryComponentTypeList(config).then(res => {

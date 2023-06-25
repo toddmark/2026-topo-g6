@@ -49,9 +49,6 @@ export default {
   created() {
     // this.init();
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     getReportRuleList(config) {
       reportRuleService.queryReportRuleList(config).then(res => {

@@ -47,9 +47,6 @@ export default {
   created() {
     this.getData()
   },
-  activated() {
-    this.getData()
-  },
   methods: {
     getData() {
       accountService.queryAccountById(this.$route.params.id).then(res => {

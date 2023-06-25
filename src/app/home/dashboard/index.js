@@ -72,8 +72,6 @@ export default {
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
   },
-  activated() {
-  },
   methods: {
     getDashboardList() {
       return dashboardService.queryAllDashboard().then(res => {

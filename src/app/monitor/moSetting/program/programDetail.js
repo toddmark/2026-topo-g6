@@ -43,9 +43,6 @@ export default {
     this.id = this.$route.params.id
     this.getData()
   },
-  activated() {
-    this.getData()
-  },
   methods: {
     getData() {
       programService.getProgramInfo(this.id).then(res => {

@@ -43,10 +43,6 @@ export default {
   },
   created() {
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   methods: {
     editorInit: function () {
       require('brace/ext/language_tools') //language extension prerequsite...               

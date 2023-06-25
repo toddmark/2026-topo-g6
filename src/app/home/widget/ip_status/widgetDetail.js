@@ -72,10 +72,6 @@ export default {
     this.form.id = this.previewId
     this.getData()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   computed: {
   },
   watch: {

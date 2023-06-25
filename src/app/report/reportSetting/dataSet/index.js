@@ -38,9 +38,6 @@ export default {
   },
   created() {
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     getDataSetList(config) {
       dataSetService.queryDataSetList(config).then(res => {

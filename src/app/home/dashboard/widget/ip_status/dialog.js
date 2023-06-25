@@ -68,9 +68,6 @@ export default {
   created() {
     this.getData()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
   computed: {
   },
   watch: {

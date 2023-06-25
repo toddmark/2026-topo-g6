@@ -43,10 +43,6 @@ export default {
     this.name = this.$route.params.name
     this.getData()
   },
-  activated() {
-    //不能加一个getdata,否则visitkey的getdata之后filter的getdata之后再来一次visitkey的getdata
-    //this.form.conditions会被重新赋值，会和filter-panel解绑
-  },
   watch: {
     "form.resourceClass": {
       handler(val) {

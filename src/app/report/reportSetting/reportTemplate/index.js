@@ -74,9 +74,6 @@ export default {
       }
     })
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     getReportTemplateList(config) {
       reportTemplateService.queryReportTemplateList(config).then(res => {

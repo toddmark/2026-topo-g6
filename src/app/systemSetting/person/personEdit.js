@@ -65,9 +65,6 @@ export default {
     this.getData()
     // this.getAccountData()
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
   methods: {
     upfinish(code) {
       this.code = code

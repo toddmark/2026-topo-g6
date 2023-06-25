@@ -60,10 +60,6 @@ export default {
   },
   created() {
   },
-  //路由跳转的钩子函数！！！！！！！！！
-  activated(){
-  },
-
   methods: {
     getDataSourceList(config) {
       dataSourceService.queryDataSourceList(config).then(res => {

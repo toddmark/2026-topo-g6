@@ -38,9 +38,6 @@ export default {
   created() {
     // this.init();
   },
-  activated() {
-    this.$refs.table.reloadData();
-  },
   methods: {
     getDispatchList(config) {
       dispatchService.queryDispatchList(config).then(res => {

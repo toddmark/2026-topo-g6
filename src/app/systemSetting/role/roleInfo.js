@@ -62,9 +62,6 @@ export default {
     this.menuRowPermission = server.getMenuRowPermission()
     this.getData()
   },
-  activated() {
-    this.getData()
-  },
   mounted() {
     this.init()
   },

@@ -10,8 +10,6 @@ export default {
   },
   computed: {
   },
-  activated() {
-  },
   created() {
     resourceService.tree().then(res => {
       if(res.status == 200){

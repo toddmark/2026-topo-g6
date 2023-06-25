@@ -10,13 +10,6 @@ export default {
   },
   computed: {
   },
-  activated() {
-    this.$refs.table.reloadData();
-    // this.$refs.resourceTree.reload()
-    this.$nextTick(() => {
-      this.rightId != null && this.$refs.resourceTree.setCurrentKey(this.rightId)
-    })
-  },
   created() {
     this.resourceList = this.$store.getters.resourceInfo
   },

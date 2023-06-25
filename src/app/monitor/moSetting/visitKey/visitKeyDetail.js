@@ -28,9 +28,6 @@ export default {
     this.name = this.$route.params.name
     this.getData()
   },
-  activated() {
-    this.getData()
-  },
   watch: {
     "form.resourceClass": {
       handler(val) {
