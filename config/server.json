@@ -1,6 +1,6 @@
 {
   "sso": "/sso",
-  "ops": "/ops/",
+  "ops": "/ops",
   "monitor": "/monitor",
   "cmdb": "/cmdb"
 }

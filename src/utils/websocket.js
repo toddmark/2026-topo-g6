@@ -38,7 +38,7 @@ function connectWS() {
   cache.status = 0;
   return new Promise((resolve, reject) => {
     if (!url) {
-      url = server.getServer().ops + "ws/notify";
+      url = server.getServer().ops + "/ws/notify";
     }
     let sessionId = store.getters.token;
     cache.sessionId = sessionId;
