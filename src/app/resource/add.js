@@ -1,5 +1,5 @@
 import formService from "@/api/form/formService.js";
-import formDataService from "@/api/form/formDataService";
+import formDataService from "@/api/form/formDataService.js";
 import formDetail from "@/app/form/running/detail.vue";
 
 export default {
@@ -12,12 +12,14 @@ export default {
     return {
       mode: { type: "add" },
       formName: "",
+      meta: "",
       form: {},
-      object: {}
+      object: { metaClass : ""}
     };
   },
   created() {
     let name = this.$route.query.form;
+    this.object.metaClass = this.$route.query.meta;
     formService.getForm(name).then(res => {
       if (res.status == 200) {
         this.form = res.data;

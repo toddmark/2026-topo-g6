@@ -132,6 +132,9 @@
       getCurrentNode() {
         return this.$refs.tree.getCurrentNode();
       },
+      getNode(key) {
+        return this.$refs.tree.getNode(key);
+      },
     }
   };
 </script>

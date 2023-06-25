@@ -4,7 +4,7 @@ import { opsRequest } from '@/api/restful-api'
 //分页
 const page = (form, model) => {
   return opsRequest({
-    url: 'api/v1/form_data/" + "/page',
+    url: 'api/v1/form_data/' + form + '/page',
     method: 'post',
     data: model
   })
