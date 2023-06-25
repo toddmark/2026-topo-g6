@@ -56,22 +56,22 @@ function connectWS() {
 
     sock.onmessage = function (msg) {
       console.log(msg);
-      // let now = new Date().Format("yyyy-MM-dd hh:mm:ss");
-      // if (msg.data && msg.data.length) {
-      //   let data = JSON.parse(msg.data);
-      //   cache.clients.forEach((item, key, mapObj) => {
-      //     item.topics.forEach(topic => {
-      //       data.forEach(clients => {
-      //         if (clients.topics.includes(topic)) {
-      //           item.status++;
-      //           item.last = now;
-      //           item.fn(data);
-      //         }
-      //       });
-      //     });
-      //   });
-      // }
-      // saveCache();
+      let now = new Date().Format("yyyy-MM-dd hh:mm:ss");
+      if (msg.data && msg.data.length) {
+        let data = JSON.parse(msg.data);
+        cache.clients.forEach((item, key, mapObj) => {
+          item.topics.forEach(topic => {
+            data.forEach(clients => {
+              if (clients.topics.includes(topic)) {
+                item.status++;
+                item.last = now;
+                item.fn(data);
+              }
+            });
+          });
+        });
+      }
+      saveCache();
     }
 
     sock.onclose = (e) => {
@@ -93,14 +93,14 @@ function reConnect() {
 function connect() {
   connectWS().then(() => {
     cache.status = 1;
-    // cache.clients.forEach((item, key, mapObj) => {
-    //   try {
-    //     subscribeTopics(key, item.topics);
-    //   } catch (ex) {
-    //     console.log(ex);
-    //   }
-    // });
-    // saveCache();
+    cache.clients.forEach((item, key, mapObj) => {
+      try {
+        subscribeTopics(key, item.topics);
+      } catch (ex) {
+        console.log(ex);
+      }
+    });
+    saveCache();
   });
 }
 

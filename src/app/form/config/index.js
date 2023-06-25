@@ -15,6 +15,9 @@ export default {
   data() {
     return {
       tableConfig: {
+        refresh:{
+          topics:["form", "form_add"]
+        },
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
         { name: "label", label: "表单名称", width: 100, type: "router", router: { name: this.name + "Detail", params: "name" } },
