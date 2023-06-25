@@ -57,17 +57,17 @@ function connectWS() {
     sock.onmessage = function (msg) {
       console.log(msg);
       let now = new Date().format("yyyy-MM-dd hh:mm:ss");
-      if (msg.data && msg.data.length) {
-        let data = JSON.parse(msg.data);
+      if (msg && msg) {
+        console.log(msg.data);
         cache.clients.forEach((item, key, mapObj) => {
           item.topics.forEach(topic => {
-            data.forEach(clients => {
-              if (clients.topics.includes(topic)) {
-                item.status++;
-                item.last = now;
-                item.fn(data);
-              }
-            });
+            // data.forEach(clients => {
+            //   if (clients.topics.includes(topic)) {
+            //     item.status++;
+            //     item.last = now;
+            //     item.fn(data);
+            //   }
+            // });
           });
         });
       }
