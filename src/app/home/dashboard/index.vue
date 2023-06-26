@@ -1,8 +1,8 @@
 <template>
   <div class="dashboard-container">
-    <div class="left">
-      <hite-button type="primary" style="height: 32px; width: 100%;" @click="addDashboard">新建仪表盘</hite-button>
-      <ul class="dashboard-ul">
+    <div class="left" :style="isUnfold? 'width: 260px; padding: 10px 16px;': 'width: 0px; padding: 10px 0px;'">
+      <hite-button type="primary" v-if="isUnfold" style="height: 32px; width: 100%;" @click="addDashboard">新建仪表盘</hite-button>
+      <ul class="dashboard-ul" v-if="isUnfold">
         <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id)}]" v-for="item in dashboardList" :key="item.id">
           <div class="label" :data-title="item.label" @click="handleItem(item.id)" v-if="renameId !== item.id">
             {{ item.label }}
@@ -12,7 +12,13 @@
           <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
         </li>
       </ul>
-
+      <div class="switch-div" @click="closeLeft">
+        <svg-icon
+            :icon-class="switchIcon"
+            :key="switchIcon"
+            style="width: 10px; height: 120px;"
+          />
+      </div>
     </div>
     <div class="main">
       <div class="action-box-view-wrapper" v-if="state === 'view'">
@@ -173,10 +179,9 @@
     background: #1E2128;
     min-height: 100%;
     .left {
-      width: 260px;
-      padding: 10px 16px;
       background: #313541;
       border-right: 1px solid #3D4355;
+      position: relative;
       .dashboard-ul {
         padding: 0;
         margin: 0;
@@ -231,6 +236,15 @@
           font-weight: 400;
           color: #FFFFFF;
         }
+      }
+      .switch-div {
+        width: 10px;
+        height: 120px;
+        position: absolute;
+        right: -10px;
+        top: 250px;
+        cursor: pointer;
+        z-index: 999;
       }
     }
     .main {

@@ -57,6 +57,8 @@ export default {
       },
       widgetPage: [],
       dialogSettingWidgetVisible: false,
+      isUnfold: true, // 是否展开状态
+      switchIcon: 'to-left',
     }
   },
   created() {
@@ -343,7 +345,11 @@ export default {
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })
-    }
+    },
+    closeLeft() {
+      this.isUnfold = !this.isUnfold
+      this.switchIcon = this.isUnfold? 'to-left': 'to-right'
+    },
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.resize)
