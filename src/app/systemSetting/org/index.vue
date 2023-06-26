@@ -10,11 +10,11 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div class="btn-wrapper" v-if="visible">
-            <svg-icon icon-class="save" style="width: 16px; height: 16px;" class-name="save" @click="saveOrgTree" />
+          <div class="btn-wrapper" v-if="edite && visible">
+            <svg-icon icon-class="save-white" style="width: 16px; height: 16px;" class-name="save-white" @click="saveOrgTree" />
           </div>
           <div class="btn-wrapper" v-if="edite && visible">
-            <svg-icon icon-class="revoke" style="width: 16px; height: 16px" class-name="revoke" @click="refreshOrgTree" />
+            <svg-icon icon-class="refresh-white" style="width: 16px; height: 16px" class-name="refresh-white" @click="refreshOrgTree" />
           </div>
           <div class="btn-wrapper" v-else-if="visible">
             <svg-icon icon-class="white-edit" style="width: 16px; height: 16px" class-name="white-edit" @click="canEditor" />

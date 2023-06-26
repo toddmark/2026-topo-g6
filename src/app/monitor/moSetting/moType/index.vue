@@ -8,9 +8,9 @@
           </hite-input>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" :data="treeData" :props="{ children: 'children', label: 'label'}" :highlight-current="true"
+          <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
             :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
-            @node-click="metaChange" ref="tree">
+            @node-click="metaChange" :render-content="renderContent" ref="tree">
           </hite-tree>
         </div>
       </div>

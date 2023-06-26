@@ -16,9 +16,9 @@
           </hite-input>
           <div class="btn-wrapper" v-if="!isReadonly && visible">
             <svg-icon
-              icon-class="save"
+              icon-class="save-white"
               style="width: 16px; height: 16px"
-              class-name="save"
+              class-name="save-white"
               @click="saveMenu"
             />
           </div>
