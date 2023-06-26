@@ -54,16 +54,17 @@ function connectWS() {
       resolve("ws connect succeed");
     }
 
-    sock.onmessage = (text) => {
-      console.log(text);
+    sock.onmessage = (message) => {
+      console.log(message);
       let now = new Date().format("yyyy-MM-dd hh:mm:ss");
-      if (text) {
-        let messages = JSON.parse(text);
+      if (message && message.data) {
+        let messages = JSON.parse(message.data);
         let msgMap = {};
         messages.forEach(msg => {
           let topic = msg.topic;
           msgMap[topic] = msg.msgList;
         });
+        console.log(msgMap);
         cache.clients.forEach((client) => {
           let data = {};
           client.topics.forEach(clientTopic => {
@@ -85,6 +86,8 @@ function connectWS() {
     sock.onclose = (e) => {
       cache.status = -1;
       console.log('已关闭');
+      this.$emit("beep", data);
+      this.store = {}
       console.log(e);
       reConnect();
     };
