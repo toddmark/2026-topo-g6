@@ -24,7 +24,7 @@ function subscribe(topics, identify, cb) {
 
 function saveClient(identify, client) {
   let tmp = JSON.parse(JSON.stringify(client));
-  tmp.fn = client.fn;
+  tmp.onmessage = client.onmessage;
   cache.clients.set(identify, tmp);
 }
 

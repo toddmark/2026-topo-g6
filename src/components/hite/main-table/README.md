@@ -27,6 +27,15 @@
                                             isBoolean: true -- 为true, 此项高级搜索，值会显示下拉框：是/否
                                                                     
                                         }, 
+        refresh:                --自动刷新方式 参数同hite-beeper如下
+                                {
+                                    type: "websocket",      -- 类型， 目前支持websocket 和 timer（自动刷新）, 默认为websocket
+                                    topics: ["form-add"],   -- websocket监听的topics, 可支持多个，当只有一个时，也可写成 topics:"form-add"
+                                                               仅在type 为 websocket时生效 
+                                    timeout: 60,            -- 自动刷新间隔，单位秒
+                                    onActivated:  true      -- 仅在页面activated 时刷新，默认true，两种类型都会生效
+                                },            
+
         tableHeight: -- 表格高度，传入该值，则表头固定
         showEmptyImg: false -- 数据为空时，是否显示为空的图标。默认不显示，true则显示
         operation:              --操作列信息，格式如下
