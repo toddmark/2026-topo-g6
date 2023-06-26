@@ -80,7 +80,6 @@ export default {
       this.$emit("blur", event);
     },
     $validate() {
-      debugger;
       return new Promise((resolve, reject) => {
         let left = this.element.children.length;
         let result = true;
