@@ -55,9 +55,9 @@ function connectWS() {
     }
 
     sock.onmessage = (message) => {
-      console.log(message);
       let now = new Date().format("yyyy-MM-dd hh:mm:ss");
-      if (message && message.data) {
+      if (message && message.data) { 
+        console.log(message.data);
         let messages = JSON.parse(message.data);
         let msgMap = {};
         messages.forEach(msg => {

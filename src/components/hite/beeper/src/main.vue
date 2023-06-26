@@ -108,7 +108,7 @@ export default {
         },
         beeping(){
             if(Object.keys(this.store).length > 0){
-                this.$emit("beep", data);
+                this.$emit("beep", JSON.parse(JSON.stringify(this.store)));
                 this.store = {};
             }
         }
