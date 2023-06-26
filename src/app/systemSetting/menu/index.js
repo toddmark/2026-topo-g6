@@ -4,6 +4,7 @@ import roleService from "@/api/systemSetting/role/roleService";
 import imgSeleUpload from '@/app/components/imgSeleUpload'
 import formSelect from '@/app/components/formSelect'
 import iconService from "@/api/icon/iconService.js";
+import dashboardService from '@/api/home/dashboard/dashboardService.js';
 
 export default {
   name: 'menu',
@@ -89,28 +90,6 @@ export default {
       dialogRoleVisible: false,
       toAdd: false,
       isSelectNodeLeaf: false,
-      dashBoardTableData: [{
-        id: 1,
-        title: '仪表盘1'
-      }, {
-        id: 2,
-        title: '仪表盘2'
-      }, {
-        id: 3,
-        title: '仪表盘3'
-      }, {
-        id: 4,
-        title: '仪表盘4'
-      }, {
-        id: 5,
-        title: '仪表盘5'
-      }, {
-        id: 6,
-        title: '仪表盘6'
-      }, {
-        id: 7,
-        title: '仪表盘7'
-      }],
       roleTableData: [],
       roleTotalCount: 0,
       roleCurrentPage: 1,
@@ -132,8 +111,8 @@ export default {
         type: [
           { required: true, message: '请输入界面类型', trigger: 'blur' }
         ],
-        dashBoardId: [
-          { required: true, message: '请输入仪表盘', trigger: 'blur' }
+        'parameters.props.dashboardId': [
+          { required: true, message: '请选择仪表盘', trigger: 'change' }
         ],
         path: [
           { required: true, message: '请输入PATH', trigger: 'blur' }
@@ -150,7 +129,7 @@ export default {
         privils: []
       },
       edite: false,
-      iconList: {}
+      iconList: {},
       //wait待开发
       // dialogRoleVisible: false,
       // multipleSelectionAll: [],
@@ -164,6 +143,18 @@ export default {
       //   stripe: false
       // },
       // pageAll: [],
+      dashboardTableConfig: {
+        selectMode: "single",
+        columns:[
+          { name: "name", label: "标识", width:80}, 
+          { name: "label", label: "名称", width:150}, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      dashboardPage: [],
     }
 
   },
@@ -236,8 +227,18 @@ export default {
 
       //浅拷贝
       this.form = data
-      if (this.form.title == '')
+      if(this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardId)) {
+        this.form.parameters = {
+          ...this.form.parameters,
+          props: {
+            dashboardLabel: '',
+            dashboardId: null
+          }
+        }
+      }
+      if (this.form.title == '') {
         this.form.title = this.form.name     
+      }
     },
     //wait，搜索时用。对树节点进行筛选时执行的方法，返回 true 表示这个节点可以显示，返回 false 则表示这个节点会被隐藏
     filterNode(value, data) {
@@ -418,10 +419,6 @@ export default {
     },
     //wait,选择仪表盘的部分
     dashBoardRowClick(row) {
-      this.selectDashBoard = {
-        id: row.id,
-        title: row.title
-      }
     },
     //wait,选择角色的部分
     handleRolesSelect(val) {
@@ -429,9 +426,7 @@ export default {
     },
     //wait,选择仪表盘的部分
     openDashBoard() {
-      // this.dialogDashBoardVisible = true
-      // this.selectDashBoard = null
-      // this.$refs.dashBoardTable.setCurrentRow()
+      this.dialogDashBoardVisible = true
     },
     //wait,选择角色的部分
     openRole(row) {
@@ -458,17 +453,17 @@ export default {
     },
     //wait,选择仪表盘的部分
     confirmDashBoard() {
-      if (this.selectDashBoard == null) {
+      const selectedDashBoard = this.$refs.dashBoardTable.getSelection()
+      if (selectedDashBoard == null) {
         this.$message({
           message: '请选择仪表盘',
           type: 'warning'
         });
         return
       }
-      this.form.dashBoardId = this.selectDashBoard.id
-      this.form.dashBoardName = this.selectDashBoard.title
+      this.form.parameters.props.dashboardLabel = selectedDashBoard.label
+      this.form.parameters.props.dashboardId = selectedDashBoard.id
       this.dialogDashBoardVisible = false
-      this.$refs.dashBoardTable.setCurrentRow()
     },
     //wait,选择角色的部分
     confirmRole() {
@@ -515,5 +510,19 @@ export default {
         }
       }
     },
+    getDashboardList(config) {
+      dashboardService.queryDashboardList(config).then(res => {
+        if(res.status == 200){
+          this.dashboardPage = res.data.rows
+          this.dashboardTableConfig.total = res.data.total
+          this.$nextTick(() => {
+            const currRow = this.dashboardPage.find(item => item.id === this.form.parameters.props.dashboardId)
+            currRow && this.$refs.dashBoardTable.setCurrentRow(currRow)
+          })
+        }else{
+          this.$message.error(res.message);
+        }
+      })
+    }
   },
 };

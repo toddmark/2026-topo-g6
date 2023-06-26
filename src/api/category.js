@@ -113,11 +113,11 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
       }
       else {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
-      }
-      if (category.parameters != null) {
-        if (category.parameters.props != null) {
-          subRoute.props = category.parameters.props;
-          Object.assign(subRoute.props, {name: subRoute.name})
+        if (category.parameters != null) {
+          if (category.parameters.props != null) {
+            subRoute.props = category.parameters.props;
+            Object.assign(subRoute.props, {name: subRoute.name})
+          }
         }
       }
       route.push(subRoute);
