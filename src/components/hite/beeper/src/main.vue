@@ -64,10 +64,10 @@ export default {
     },
     activated(){
         this.insight = true;
+        this.beeping();
     },
     deactivated(){
         this.insight = false;
-        this.beeping();
     },
     beforeDestroy() {
         websocket.unSubscribe(this.identify);
