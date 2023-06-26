@@ -38,10 +38,13 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-
-          if (this.form.label == '')
+          if (this.form.label == ''){
             this.form.label = this.form.name
+          }
 
+          // if (this.category == "resource" && this.form.dataSource.name == ''){
+            this.form.dataSource.name = "Resource"
+          // }
           formService.addForm(this.form).then(res => {
             if (res.status === 200) {
               this.$message({

@@ -3,7 +3,7 @@
     :data="data"
     :emptyText="emptyText"
     :renderAfterExpand="renderAfterExpand"
-    :nodeKey="nodeKey"
+    :node-key="nodeKey"
     :checkStrictly="checkStrictly"
     :defaultExpandAll="defaultExpandAll"
     :expandOnClickNode="expandOnClickNode"
@@ -29,6 +29,7 @@
     ref="tree"
     @node-click="nodeClick"
     @check-change="checkChange"
+    @current-change="currentChange"
   >
   </el-tree>
 </template>
@@ -110,6 +111,9 @@
       checkChange(...args) {
         this.$emit('check-change', ...args);
       },
+      currentChange(...args) {
+        this.$emit('current-change', ...args);
+      },
       remove (val) {
         this.$refs.tree.remove(val)
       },
@@ -121,7 +125,16 @@
       },
       setCurrentNode(node) {
         this.$refs.tree.setCurrentNode(node)
-      }
+      },
+      getCurrentKey() {
+        return this.$refs.tree.getCurrentKey();
+      },
+      getCurrentNode() {
+        return this.$refs.tree.getCurrentNode();
+      },
+      getNode(key) {
+        return this.$refs.tree.getNode(key);
+      },
     }
   };
 </script>

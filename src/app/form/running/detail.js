@@ -20,7 +20,7 @@ export default {
     mode: {
       required: true,
     },
-    hidden:{
+    hidden: {
       type: Boolean,
       required: false,
       default: function () {
@@ -52,9 +52,9 @@ export default {
   },
   created() {
     this.currentValue = this.value;
-    if(typeof this.form === "string"){
+    if (typeof this.form === "string") {
       // todo 要去读取一下
-    }else{
+    } else {
       this.formInstance = this.form;
     }
   },
@@ -66,37 +66,33 @@ export default {
       }
       mode.action = action;
     },
-    validate(action) {
+    $validate(action) {
       return new Promise((resolve, reject) => {
         let mode = this.getMode(action);
         scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(v => {
-            let left = this.formInstance.elements.length;
-            let result = true;
-            if ( this.formInstance.elements == null || this.formInstance.elements.length == 0 ) {
-              resolve(true);
-            } else {
-              for (let element of this.formInstance.elements) {
-                // WTF
-                // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
-                let arr = this.$refs[element.name];
-                if (arr != null && arr.length > 0 && arr[0].validate != null) {
-                  let item = arr[0];
-                  item.validate().then((valid) => {
-                      result = result && valid;
-                      left--;
-                      if (left == 0) {
-                        resolve(result);
-                      }
-                    })
-                    .catch((err) => {
-                      reject(err);
-                    });
-                } else {
-                  resolve(true);
+          let left = this.formInstance.elements.length;
+          let result = true;
+          if (this.formInstance.elements == null || this.formInstance.elements.length == 0) {
+            resolve(true);
+          } else {
+            for (let element of this.formInstance.elements) {
+              // WTF
+              // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
+              let arr = this.$refs[element.name];
+              let item = arr[0];
+              item.$validate().then((valid) => {
+                result = result && valid;
+                left--;
+                if (left == 0) {
+                  resolve(result);
                 }
-              }
+              })
+                .catch((err) => {
+                  reject(err);
+                });
             }
-          })
+          }
+        })
           .catch((e) => {
             reject(e);
           });
@@ -107,7 +103,7 @@ export default {
         let mode = this.getMode(action);
         let user = this.$store.state.user;
         scriptUtils.beforeValidate(this.formInstance, this.value, mode);
-        this.validate(action).then(valid => {
+        this.$validate(action).then(valid => {
           if (valid) {
             scriptUtils.beforeSubmit(this.formInstance, this.value, mode);
             resolve(true);

@@ -106,14 +106,20 @@ export default {
     onDirty() {
       this.$emit("dirty");
     },
-    validate() {
-      return new Promise((resolve, reject) => {
-        if (this.$refs.viewpad != null && this.$refs.viewpad.validate != null && this.localHidden != true) {
-          scriptUtils.validate(this.element, this.currentValue, this.form.scripts, this.getMode(), resolve, reject);
-        } else {
+    $validate() {
+      if (this.$refs.viewpad != null && this.$refs.viewpad.$validate != null && this.localHidden != true) {
+        return new Promise((resolve, reject) => {
+          this.$refs.viewpad.$validate().then(res => {
+            resolve(res);
+          }).catch(err => {
+            reject(err);
+          });
+        });
+      } else {
+        return new Promise((resolve, reject) => {
           resolve(true);
-        }
-      });
+        });
+      }
     },
     getMode(action) {
       let mode = JSON.parse(JSON.stringify(this.mode));

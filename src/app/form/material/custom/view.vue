@@ -35,7 +35,7 @@ export default {
     bubbling(action, info){
       this.$emit("action", action, info);
     },
-    validate() {
+    $validate() {
       return new Promise((resolve, reject) => {
         resolve(true);
       });

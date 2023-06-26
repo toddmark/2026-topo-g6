@@ -32,7 +32,7 @@ export default {
   },
   methods: {
     getData() {
-      formService.queryFormByName(this.routeName).then(res => {
+      formService.getForm(this.routeName).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {
@@ -54,10 +54,10 @@ export default {
           if (this.form.label == '')
             this.form.label = this.form.name
 
-          const columns = this.$refs.columnConfig.form.columns
+          const columns = this.form.tableConfig.columns
           const formTemp = JSON.parse(JSON.stringify(this.form))
-          formTemp.columns = columns
-          formTemp.columns.forEach(col => {
+          formTemp.tableConfig.columns = columns
+          formTemp.tableConfig.columns.forEach(col => {
             const params = col.parameters
             if(col.type === 'enum') {
               col.parameters = {enum: params.enum}

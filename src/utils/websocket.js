@@ -29,7 +29,7 @@ function saveClient(identify, client) {
 }
 
 function sendAction(operation, topics) {
-  let pkg = { operation: operation, topics: topics };
+  let pkg = { operation: operation, reqId: new Date().format("yyyy-MM-dd HH:mm:ss"), topics: topics };
   let str = JSON.stringify(pkg);
   sock.send(str);
 }
@@ -38,7 +38,7 @@ function connectWS() {
   cache.status = 0;
   return new Promise((resolve, reject) => {
     if (!url) {
-      url = server.getServer().ops + "/ops/ws/notify";
+      url = server.getServer().ops + "/ws/notify";
     }
     let sessionId = store.getters.token;
     cache.sessionId = sessionId;
@@ -56,22 +56,22 @@ function connectWS() {
 
     sock.onmessage = function (msg) {
       console.log(msg);
-      // let now = new Date().Format("yyyy-MM-dd hh:mm:ss");
-      // if (msg.data && msg.data.length) {
-      //   let data = JSON.parse(msg.data);
-      //   cache.clients.forEach((item, key, mapObj) => {
-      //     item.topics.forEach(topic => {
-      //       data.forEach(clients => {
-      //         if (clients.topics.includes(topic)) {
-      //           item.status++;
-      //           item.last = now;
-      //           item.fn(data);
-      //         }
-      //       });
-      //     });
-      //   });
-      // }
-      // saveCache();
+      let now = new Date().format("yyyy-MM-dd hh:mm:ss");
+      if (msg && msg) {
+        console.log(msg.data);
+        cache.clients.forEach((item, key, mapObj) => {
+          item.topics.forEach(topic => {
+            // data.forEach(clients => {
+            //   if (clients.topics.includes(topic)) {
+            //     item.status++;
+            //     item.last = now;
+            //     item.fn(data);
+            //   }
+            // });
+          });
+        });
+      }
+      saveCache();
     }
 
     sock.onclose = (e) => {
@@ -93,14 +93,14 @@ function reConnect() {
 function connect() {
   connectWS().then(() => {
     cache.status = 1;
-    // cache.clients.forEach((item, key, mapObj) => {
-    //   try {
-    //     subscribeTopics(key, item.topics);
-    //   } catch (ex) {
-    //     console.log(ex);
-    //   }
-    // });
-    // saveCache();
+    cache.clients.forEach((item, key, mapObj) => {
+      try {
+        subscribeTopics(key, item.topics);
+      } catch (ex) {
+        console.log(ex);
+      }
+    });
+    saveCache();
   });
 }
 

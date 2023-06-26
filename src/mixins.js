@@ -40,7 +40,7 @@ Vue.mixin({
       }
       if (to.params == null) {
         this.$set(to, "params", {});
-      } 
+      }
       if (close) {
         if (this.$pageDirty == true) {
           this.$confirm(this.dirtyInfo, "提示", {
@@ -205,9 +205,9 @@ Vue.mixin({
       }
     },
 
-    isNullOrBlank(string){
-      if(string != null){
-        if(string.trim().length > 0){
+    isNullOrBlank(string) {
+      if (string != null) {
+        if (string.trim().length > 0) {
           return false;
         }
       }
@@ -249,7 +249,7 @@ Vue.mixin({
       if (format == null) {
         format = "yyyy-MM-dd hh:mm:ss";
       }
-      return time.Format(format);
+      return time.format(format);
     },
 
     formatNow(format) {

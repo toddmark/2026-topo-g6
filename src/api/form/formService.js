@@ -36,7 +36,7 @@ const editForm = (model) => {
 }
 
 //通过标识查询
-const queryFormByName = (name) => {
+const getForm = (name) => {
   return opsRequest({
     url: 'api/v1/form/' + name,
     method: 'get'
@@ -48,5 +48,5 @@ export default {
     deleteForm,
     addForm,
     editForm,
-    queryFormByName
+    getForm
 }

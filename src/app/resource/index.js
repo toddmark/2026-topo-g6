@@ -1,6 +1,8 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
+import formDataService from "@/api/form/formDataService.js";
+import formUtils from "@/app/form/service/formUtils";
 
 export default {
   props: {
@@ -11,34 +13,87 @@ export default {
   computed: {
   },
   created() {
+  },
+  mounted() {
     resourceService.tree().then(res => {
-      if(res.status == 200){
-        if(res.data != null && res.data.length > 0){
+      if (res.status == 200) {
+        if (res.data != null && res.data.length > 0) {
           let tree = res.data[0];
           this.metaTree = tree.children;
           this.current = this.metaTree[0].name;
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.current);
+          });
         }
-      }else{
+      } else {
         this.$message.error(res.message);
       }
-    }).catch( err => {
+    }).catch(err => {
     })
   },
   data() {
     return {
-      treeProps: { children: 'children', label: (data)=>{ return data.label + " (" + data.count + ")"} },
+      treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       tableLoaded: false,
       current: "",
+      formName: "",
       page: [],
       tableConfig: {}
     }
   },
   methods: {
-    metaChange(data){
+    metaChange(data) {
       this.current = data.name;
     },
-    loadPage(model){
-    }
+    getForm(node) {
+      if (node.parent == null) {
+        return "resource_basic_form";
+      }
+      let settings = node.data.settings;
+      if (settings != null && settings.form != null && settings.form != "") {
+        return settings.form;
+      } else if (node.parent != null) {
+        return this.getForm(node.parent);
+      }
+      return "";
+    },
+    loadPage(model) {
+      formDataService.page(this.formName, model).then(res => {
+        if (res.status == 200) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        } else {
+          this.$message.error("数据读取失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("数据读取失败:" + err);
+      });
+    },
+    addClick() {
+      this.$toPage({ name: "resourceAdd", query: { form: this.formName, meta: this.current } });
+    },
+    batchDelete() {
+    },
   },
+  watch: {
+    current(val) {
+      this.$nextTick(() => {
+        let data = this.$refs.tree.getCurrentNode();
+        let node = this.$refs.tree.getNode(data);
+        if (node != null) {
+          this.formName = this.getForm(node);
+          this.tableLoaded = false;
+          formService.getForm(this.formName).then(res => {
+            if (res.status == 200) {
+              this.tableConfig = formUtils.parseTableConfig(res.data.tableConfig)
+              this.tableLoaded = true;
+            }
+          }).catch(err => {
+            console.log(err);
+          })
+        }
+      });
+    },
+  }
 };
