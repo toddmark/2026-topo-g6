@@ -1,13 +1,15 @@
 <template>
   <div class="dashboard-container">
     <div class="left">
-      <hite-button type="primary" style="width: 100%;" @click="addDashboard">新建仪表盘</hite-button>
+      <hite-button type="primary" style="height: 32px; width: 100%;" @click="addDashboard">新建仪表盘</hite-button>
       <ul class="dashboard-ul">
         <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id)}]" v-for="item in dashboardList" :key="item.id">
-          <div class="label" @click="handleItem(item.id)" v-if="renameId !== item.id">{{ item.label }}</div>
-          <el-input class="label-input" :maxlength="9" v-model="item.label" v-if="renameId === item.id" autofocus @keyup.enter.native="rename(item)" @blur="rename(item)"></el-input>
-          <svg-icon icon-class="rename" style="width: 28px;height: 32px;padding: 8px 6px; margin-left: 8px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-          <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px; margin-left: 4px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
+          <div class="label" :data-title="item.label" @click="handleItem(item.id)" v-if="renameId !== item.id">
+            {{ item.label }}
+          </div>
+          <el-input class="label-input" v-model="item.label" v-if="renameId === item.id" autofocus @keyup.enter.native="rename(item)" @blur="rename(item)"></el-input>
+          <svg-icon icon-class="rename" style="width: 20px;height: 32px;padding: 0px 2px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
+          <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
         </li>
       </ul>
 
@@ -187,7 +189,8 @@
         height: 32px;
         line-height: 32px;
         padding-left: 0px;
-        padding-right: 10px;
+        padding-right: 8px;
+        position: relative;
         &.active, &:hover {
           background: rgba(20,123,244,0.2);
         }
@@ -198,6 +201,27 @@
           font-weight: 400;
           color: #fff;
           cursor: pointer;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          &:hover {
+            &::after {
+              position: absolute;
+              content: attr(data-title);
+              left: 0;
+              top: -20px;
+              font-size: 14px;
+              font-weight: 400;
+              color: #FFFFFF;
+              height: 40px;
+              line-height: 40px;
+              border-radius: 4px ;
+              background-color: rgb(4, 89, 189, 0.3);
+              box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.5);
+              z-index: 9999;
+              padding: 0 24px;
+            }
+          }
         }
         .label-input {
           flex: 1;
@@ -217,16 +241,15 @@
         left: 0;
         top: 0;
         width: 100%;
-        height: 48px;
-        line-height: 48px;
+        height: 16px;
         z-index: 999;
         .action-box {
-          display: flex;
+          height: 48px;
+          line-height: 48px;
           justify-content: flex-start;
           align-items: center;
-          height: 100%;
           display: none;
-          background: #313541;
+          background: rgba(49,53,65,0.8);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
           padding-left: 8px;
           .el-button {
@@ -235,7 +258,7 @@
         }
         &:hover {
           .action-box {
-            display: block;
+            display: flex;
           }
         }
 
