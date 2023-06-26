@@ -21,6 +21,10 @@ export default {
         topics: {
           required: false
         },
+        onActivated: {
+            required: false,
+            default: true
+        },
         timeout: {
             type: Number,
             required: false
@@ -33,7 +37,10 @@ export default {
             identify: "'" + identify + "'",
             tps: null,
             timer: null,
-            tick: 0,
+            ticks: 0,
+            cache: this.onActivated,
+            insight: true,
+            store: {}
         };
     },
     created() {
@@ -50,13 +57,23 @@ export default {
             websocket.subscribe(this.tps, this.identify, this.onMessage)
         }else if(this.bType == "timer"){
             this.timer = setInterval(() => {
-                this.$emit("beep", this.tick, "timer");
-                this.tick ++;
+                this.ticks ++;
+                this.add({"timer": this.ticks});
             }, this.timeout * 1000);
         }
     },
+    activated(){
+        this.insight = true;
+    },
+    deactivated(){
+        this.insight = false;
+        this.beeping();
+    },
     beforeDestroy() {
         websocket.unSubscribe(this.identify);
+        if(this.timer != null){
+            clearInterval(this.timer);
+        }
     },
     watch: {
         topics: {
@@ -79,9 +96,22 @@ export default {
     },
     computed: {},
     methods: {
-        onMessage(data){
-            this.$emit("beep", data, this.tps);
+        onMessage(msgs){
+            this.add(msgs);
         },
+        add(data){
+            this.store = Object.assign(this.store, data);
+            if(this.cache && !this.insight){
+            }else{
+                this.beeping();
+            }
+        },
+        beeping(){
+            if(Object.keys(this.store).length > 0){
+                this.$emit("beep", data);
+                this.store = {};
+            }
+        }
     }
 };
 </script>

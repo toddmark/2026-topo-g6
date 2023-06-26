@@ -8,8 +8,8 @@ var stomp = null;
 var url = '';
 let cache = { sessionId: "", status: -1, clients: new Map() };
 
-function subscribe(topics, identify, handleFn) {
-  let client = { identify: identify, topics: topics, fn: handleFn, status: -1, last: "" };
+function subscribe(topics, identify, cb) {
+  let client = { identify: identify, topics: topics, onmessage: cb, status: -1, last: "" };
 
   saveClient(identify, client);
   saveCache();
@@ -54,21 +54,29 @@ function connectWS() {
       resolve("ws connect succeed");
     }
 
-    sock.onmessage = function (msg) {
-      console.log(msg);
+    sock.onmessage = (text) => {
+      console.log(text);
       let now = new Date().format("yyyy-MM-dd hh:mm:ss");
-      if (msg && msg) {
-        console.log(msg.data);
-        cache.clients.forEach((item, key, mapObj) => {
-          item.topics.forEach(topic => {
-            // data.forEach(clients => {
-            //   if (clients.topics.includes(topic)) {
-            //     item.status++;
-            //     item.last = now;
-            //     item.fn(data);
-            //   }
-            // });
+      if (text) {
+        let messages = JSON.parse(text);
+        let msgMap = {};
+        messages.forEach(msg => {
+          let topic = msg.topic;
+          msgMap[topic] = msg.msgList;
+        });
+        cache.clients.forEach((client) => {
+          let data = {};
+          client.topics.forEach(clientTopic => {
+            let msgs = msgMap[clientTopic]
+            if(msgs != null){
+              data[clientTopic] = msgs;
+            }
           });
+          if(Object.keys(data).length > 0){
+            client.status ++;
+            client.last = now;
+            client.onmessage(data);
+          }
         });
       }
       saveCache();
@@ -146,10 +154,10 @@ function has(topic, topics) {
   return result;
 }
 
-function sync(newTopics, identify, handleFn) {
+function sync(newTopics, identify, cb) {
   let client = cache.clients.get(identify);
   if (newTopics.length > 0) {
-    let newClient = { id: identify, topics: newTopics, fn: handleFn, status: client.status, last: client.last };
+    let newClient = { id: identify, topics: newTopics, onmessage: cb, status: client.status, last: client.last };
     saveClient(identify, newClient);
     subscribeTopics(identify, newTopics);
   } else {
