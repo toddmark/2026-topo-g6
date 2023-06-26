@@ -10,14 +10,14 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div class="btn-wrapper" v-if="edite && visible">
-            <svg-icon icon-class="save-white" style="width: 16px; height: 16px;" class-name="save-white" @click="saveOrgTree" />
+          <div class="btn-wrapper" title="保存" v-if="edite && visible" @click="saveOrgTree">
+            <svg-icon icon-class="save-white" style="width: 16px; height: 16px;" class-name="save-white" />
           </div>
-          <div class="btn-wrapper" v-if="edite && visible">
-            <svg-icon icon-class="refresh-white" style="width: 16px; height: 16px" class-name="refresh-white" @click="refreshOrgTree" />
+          <div class="btn-wrapper" title="刷新" v-if="edite && visible" @click="refreshOrgTree">
+            <svg-icon icon-class="refresh-white" style="width: 16px; height: 16px" class-name="refresh-white" />
           </div>
-          <div class="btn-wrapper" v-else-if="visible">
-            <svg-icon icon-class="white-edit" style="width: 16px; height: 16px" class-name="white-edit" @click="canEditor" />
+          <div class="btn-wrapper" title="编辑" v-else-if="visible" @click="canEditor">
+            <svg-icon icon-class="white-edit" style="width: 16px; height: 16px" class-name="white-edit" />
           </div>
           <!-- <div class="btn-wrapper">
           </div> -->
@@ -130,6 +130,7 @@
         background: rgba(199,208,229,0.1);
         border-radius: 4px 4px 4px 4px;
         margin-left: 8px;
+        cursor: pointer;
       }
     }
     .left-flexible-wrapper {

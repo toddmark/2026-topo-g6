@@ -8,7 +8,7 @@
             {{ item.label }}
           </div>
           <el-input class="label-input" v-model="item.label" v-if="renameId === item.id" autofocus @keyup.enter.native="rename(item)" @blur="rename(item)"></el-input>
-          <svg-icon icon-class="rename" style="width: 20px;height: 32px;padding: 0px 2px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
+          <svg-icon icon-class="rename" title="重命名" style="width: 20px;height: 32px;padding: 0px 2px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
           <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
         </li>
       </ul>
@@ -17,18 +17,18 @@
     <div class="main">
       <div class="action-box-view-wrapper" v-if="state === 'view'">
         <div class="action-box">
-          <hite-button type="primary" @click="editDashboard">编辑</hite-button>
+          <hite-button type="primary" title="编辑" @click="editDashboard">编辑</hite-button>
         </div>
       </div>
       <div class="action-box-edit-wrapper" v-if="state === 'edit'">
         <div class="action-box">
-          <div class="img-icon" @click="goback">
+          <div class="img-icon" title="返回" @click="goback">
             <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
           </div>
-          <div class="img-icon" @click="save">
+          <div class="img-icon" title="保存" @click="save">
             <svg-icon icon-class="save" style="width: 24px; height: 24px;" class-name="save" />
           </div>
-          <div class="img-icon" @click="addWidget">
+          <div class="img-icon" title="添加面板" @click="addWidget">
             <svg-icon icon-class="add-widget" style="width: 24px; height: 24px;" class-name="add-widget" />
           </div>
         </div>

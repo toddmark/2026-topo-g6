@@ -14,28 +14,25 @@
           >
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div class="btn-wrapper" v-if="!isReadonly && visible">
+          <div class="btn-wrapper" title="保存" v-if="!isReadonly && visible" @click="saveMenu">
             <svg-icon
               icon-class="save-white"
               style="width: 16px; height: 16px"
               class-name="save-white"
-              @click="saveMenu"
             />
           </div>
-          <div class="btn-wrapper" v-if="isReadonly && visible">
+          <div class="btn-wrapper" title="编辑" v-if="isReadonly && visible" @click="canEditor">
             <svg-icon
               icon-class="white-edit"
               style="width: 16px; height: 16px"
-              class-name="white-edit"
-              @click="canEditor"
+              class-name="white-edit"         
             />
           </div>
-          <div class="btn-wrapper" v-else-if="!isReadonly && visible">
+          <div class="btn-wrapper" title="刷新" v-else-if="!isReadonly && visible" @click="getData">
             <svg-icon
               icon-class="refresh-white"
               style="width: 16px; height: 16px"
               class-name="refresh-white"
-              @click="getData"
             />
           </div>
         </div>
@@ -352,6 +349,7 @@ import formSelect from "@/app/form/item/formSelect.vue";
       background: rgba(199, 208, 229, 0.1);
       border-radius: 4px 4px 4px 4px;
       margin-left: 8px;
+      cursor: pointer;
     }
   }
 
