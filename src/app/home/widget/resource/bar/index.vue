@@ -181,6 +181,6 @@ export default {
   width: 900px;
   height: 356px;
   margin: 0 auto;
-  background: #fff;
+  background: #2C303B;
 }
 </style>

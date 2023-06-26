@@ -106,21 +106,6 @@
     .main-collapse-wrapper .main-content .content {
       padding: 24px 24px 0px 20px;
     }
-    .dialog-wrapper {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      .echarts-container {
-        background: #fff;
-        width: 100%;
-        border: 1px solid #1890ff;
-        position: relative;
-      }
-      .table-wrapper {
-        height: 100%;
-        overflow: auto;
-      }
-    }
     .ips-item {
       display: flex;
       &:nth-child(n + 2) {

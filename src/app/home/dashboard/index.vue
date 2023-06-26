@@ -283,6 +283,7 @@
             padding: 0 18px 0 20px;
             background: #262A35;
             border: 1px solid #3D4355;
+            border-bottom: 0 none;
             border-radius: 8px 8px 0 0;
             position: relative;
             &::before {
@@ -336,6 +337,7 @@
               padding: 0 18px 0 20px;
               background: #262A35;
               border: 1px solid #3D4355;
+              border-bottom: 0 none;
               border-radius: 8px 8px 0 0;
             }
             .widget-item-body {
