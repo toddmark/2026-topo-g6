@@ -83,7 +83,7 @@ export default {
       addPerson() {
         this.$toPage({
           name: 'personAdd',
-          query: {
+          params: {
             departmentId: this.config.departmentId && this.config.departmentId.length > 0? this.config.departmentId[0]: undefined
           }
         });

@@ -98,7 +98,7 @@ export default {
     addMetrics() {
       this.$toPage({
         name: 'metricsAdd',
-        query: {
+        params: {
           selectClass: this.config.selectClass
         }
       });

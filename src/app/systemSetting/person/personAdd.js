@@ -71,7 +71,7 @@ export default {
     }
   },
   created() {
-    this.form.departmentId = this.$route.query.departmentId !=null? parseInt(this.$route.query.departmentId): null
+    this.form.departmentId = this.$route.params.departmentId !=null? parseInt(this.$route.params.departmentId): null
   },
   methods: {
     upfinish(code) {

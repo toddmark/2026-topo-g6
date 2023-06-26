@@ -99,7 +99,7 @@ export default {
     addAlarmRule() {
       this.$toPage({
         name: 'alarmRuleAdd',
-        query: {
+        params: {
           resourceClass: this.config.resourceClass
         }
       });

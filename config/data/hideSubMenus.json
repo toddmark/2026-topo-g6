@@ -62,7 +62,7 @@
   "person": [
     {
       "name": "personAdd",
-      "path": "personAdd",
+      "path": "personAdd/:departmentId",
       "url": "systemSetting/person/personAdd.vue",
       "title": "新增人员"
     },
@@ -230,7 +230,7 @@
   "metrics": [
     {
       "name": "metricsAdd",
-      "path": "metricsAdd",
+      "path": "metricsAdd/:selectClass",
       "url": "monitor/moSetting/metrics/metricsAdd.vue",
       "title": "新增指标"
     },
@@ -258,7 +258,7 @@
   "alarmRule": [
     {
       "name": "alarmRuleAdd",
-      "path": "alarmRuleAdd",
+      "path": "alarmRuleAdd/:resourceClass",
       "url": "monitor/moSetting/alarmRule/alarmRuleAdd.vue",
       "title": "新增告警规则"
     },

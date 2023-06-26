@@ -95,7 +95,7 @@ export default {
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.selectClass
+    this.form.resourceClass = this.$route.params.selectClass
   },
 
 

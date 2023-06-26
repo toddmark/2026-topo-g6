@@ -81,7 +81,7 @@ export default {
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.resourceClass
+    this.form.resourceClass = this.$route.params.resourceClass
     this.resourceList = this.$store.getters.resourceInfo
   },
   methods: {
