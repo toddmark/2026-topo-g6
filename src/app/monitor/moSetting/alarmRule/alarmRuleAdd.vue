@@ -133,9 +133,6 @@
         <div class="account-table">
           <hite-main-table ref="indicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
             <template v-slot:row="scope">
-              <span v-if="scope.column.name == 'resourceClass'">
-                {{ resourceList[scope.row.resourceClass]? resourceList[scope.row.resourceClass].label: scope.row.resourceClass }}
-              </span>
               <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.selectClass } , params:{id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
             </template>
           </hite-main-table>

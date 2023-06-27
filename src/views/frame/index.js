@@ -152,6 +152,9 @@ export default {
     changeMenuItem(menuItem) {
       this.menuItem = menuItem
     },
+    reloadCache(messages){
+      debugger;
+    }
   },
   beforeCreate() {
     let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }

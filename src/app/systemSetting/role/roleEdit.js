@@ -1,7 +1,6 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
-import cmdbService from '@/api/cmdb/cmdbService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import server from '@/api/server.js'
 
@@ -156,7 +155,7 @@ export default {
       })
     },
     getResourceTree() {
-      this.resourceTreeData = this.resourceTreeData = this.$store.getters.resourceInfo["Resource"].children? this.$store.getters.resourceInfo["Resource"].children: []
+      this.resourceTreeData = this.$store.getters.resourceMeta["Resource"].children;
       this.addPermissionId(this.resourceTreeData, 'resource', 1)
       this.$nextTick(() => {
         this.initCheckMenu(this.resourceTreeData, 'resource')

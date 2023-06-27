@@ -72,10 +72,8 @@
 <script>
 import SocialSign from './components/SocialSignin'
 import category from "@/api/category.js";
-import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 import Cookies from 'js-cookie'
 import userService from "@/api/userService";
-import cmdbService from "@/api/cmdb/cmdbService";
 import accountService from "@/api/systemSetting/account/accountService";
 import crypt from '@/utils/crypt.js'
 
@@ -155,11 +153,9 @@ export default {
           this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
               const p1 = category.init()
-              const p2 = dictionaryService.cacheDictionary()
-              const p3 = cmdbService.cacheResourceTree()
               const p4 = this.$store.dispatch('user/getUserInfo')
               const p5 = accountService.cacheAccountMap()
-              await Promise.all([p1, p2, p3, p4, p5])
+              await Promise.all([p1, p4, p5])
               setInterval(() => {
                 userService.ping()
               }, 600000)

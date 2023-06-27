@@ -147,7 +147,7 @@
       "type": "enum",
       "enum": "monitor_credential_protocol"
     },
-    { "name": "resourceClass", "label": "资源类型", "type": "resourceClass" },
+    { "name": "resourceClass", "label": "资源类型", "type": "meta" },
     { "name": "description", "label": "描述" },
     { "name": "flag", "label": "标记", "type": "enum", "enum": "system_flag" },
     { "name": "updatedTime", "label": "更新时间", "type": "Date" }
@@ -161,7 +161,7 @@
       "type": "enum",
       "enum": "monitor_indicator_type"
     },
-    { "name": "resourceClass", "label": "来源", "type": "template" },
+    { "name": "resourceClass", "label": "来源", "type": "meta" },
     { "name": "description", "label": "描述" },
     { "name": "flag", "label": "标记", "type": "enum", "enum": "system_flag" },
     { "name": "updatedTime", "label": "更新时间", "type": "Date" }

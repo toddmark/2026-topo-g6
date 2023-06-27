@@ -1599,71 +1599,6 @@ function ipNumber(label) {
   return parseInt(parts[0]) * 255 * 255 * 255 + parseInt(parts[1]) * 255 * 255 + parseInt(parts[2]) * 255 + parseInt(parts[3]);
 }
 
-function findCategoryByInstance(instance, rootCategoryName, $q, categoryViewRegistry, cacheService, metadataService) {
-  var d = $q.defer();
-  var depth = -1;
-  var blood = 1000;
-  var finalCategory = null;
-  var finalCategoryParent = null;
-
-  function findCategory(category, categoryParent, classTypeArray, currentDepth) {
-    var bindClassType = getCategoryPropertyValue(category, "bindClassType", categoryViewRegistry);
-    var currentBlood = 1000;
-    for (var i = 0; i < classTypeArray.length; i++) {
-      if (classTypeArray[i] == bindClassType) {
-        currentBlood = i;
-        break;
-      }
-    }
-    if (
-      category.genre == 1
-      && strExist(bindClassType, classTypeArray)
-      && (currentBlood < blood || (currentBlood == blood && currentDepth > depth))
-      && hqlMatch(instance, getCategoryPropertyValue(category, "bindHql", categoryViewRegistry))
-    ) {
-      var hit = false;
-      if (instance.classType === "IpDevice" && startsWith(category.name, "subnet_")) {
-        var ip = ipNumber(instance.address);
-        var rangeStr = category.name.substring("subnet_".length);
-        var rangeParts = rangeStr.split("/");
-        var rangeStart = ipNumber(rangeParts[0]);
-        var rangeEnd = rangeStart + Math.pow(2, (32 - parseInt(rangeParts[1]))) - 1;
-        if (ip >= rangeStart && ip <= rangeEnd) {
-          hit = true;
-        }
-      } else {
-        hit = true;
-      }
-      if (hit) {
-        finalCategory = category;
-        finalCategoryParent = categoryParent;
-        depth = currentDepth;
-        blood = currentBlood;
-      }
-    }
-    angular.forEach(category.children, function (child) {
-      findCategory(child, category, classTypeArray, currentDepth + 1);
-    });
-  }
-
-  $q.all([cacheService.getCategory(rootCategoryName), metadataService.getSuperClasses(instance.classType).$promise.then(function (superClasses) {
-    var types = [instance.classType];
-    for (var i = 0; i < superClasses.length; i++) {
-      types.push(superClasses[i].name);
-    }
-    return types;
-  })]).then(function (data) {
-    findCategory(data[0], null, data[1], 0);
-    if (finalCategory) {
-      finalCategory.parent = finalCategoryParent;
-      d.resolve(finalCategory);
-    } else {
-      d.resolve(null);
-    }
-  });
-  return d.promise;
-}
-
 function rootUrl(url) {
   if (url && startsWith(url, "/")) {
     return url.substring(1);
@@ -2025,7 +1960,6 @@ export  default {
   encodeHtml,
   decodeHtml,
   hqlMatch,
-  findCategoryByInstance,
   getCategoryPropertyValue,
   rootUrl,
   mousePoint,

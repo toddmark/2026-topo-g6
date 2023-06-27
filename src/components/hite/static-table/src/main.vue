@@ -34,7 +34,7 @@
           </span>
           <span v-if="column.type === Date || column.type === 'Date'">{{ showDate(getCellValue(scope.row, column.name), column)}}</span>
           <span v-else-if="column.type === 'enum'">
-            <hite-enum v-model="scope.row[column.name]" :enum="column.enum" :options="column.options"></hite-enum>
+            <hite-enum :value="getCellValue(scope.row, column.name)" :enum="column.enum" :options="column.options"></hite-enum>
           </span>
           <span v-else-if="column.type === 'router'">
             <a @click="linkClick(scope.row, column)" style="color:#18AFFF">{{ getCellValue(scope.row, column.name) }}</a>
@@ -53,24 +53,23 @@
             <span :id="column.name + scope.$index">{{ evalVue(scope.row, column, scope.$index) }}</span>
           </template>
           <span v-else-if="column.type === 'text'">
-            {{ scope.row[column.name] }}
+            {{ getCellValue(scope.row, column.name) }}
           </span>
           <span v-else-if="column.type === 'ip'">
             <el-col>{{ getCellValue(scope.row, column.name) | ipFormate}}</el-col>
           </span>
           <span v-else-if="column.type === 'input'">
             <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
-            <!-- <span v-else>{{ getCellValue(scope.row, column.name) }}</span> -->
           </span>
-          <span v-else-if="column.type === 'person'">{{ getPersonName(scope.row[column.name]) }}</span>
-          <span v-else-if="column.type === 'resourceClass'">{{ getResourceClass(scope.row[column.name]) }}</span>
+          <span v-else-if="column.type === 'person'">{{ getPersonName(getCellValue(scope.row, column.name)) }}</span>
+          <span v-else-if="column.type === 'meta'">{{ getMeta(getCellValue(scope.row, column.name), column, scope.row) }}</span>
           <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
         </template>
       </el-table-column>
     </template>
 
     <el-table-column fixed="right" v-if="config.operation && config.operation.actions && config.operation.actions.length > 0" 
-      :label="config.operation.label || '操作'" :width="config.operation.width || 80">
+      :label="config.operation.label || '操作'" :width="actionWidth">
       <template slot-scope="scope">
         <el-tooltip effect="dark" :hide-after="2000" placement="top"
           v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index"

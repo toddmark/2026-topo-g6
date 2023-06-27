@@ -1,6 +1,10 @@
 import Vue from 'vue';
 import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
+import server from '@/api/server.js';
+import axios from 'axios';
+
+
 // 全局混入，关闭tab时清除组件缓存
 Vue.mixin({
   beforeRouteLeave(to, from, next) {
@@ -214,6 +218,10 @@ Vue.mixin({
       return true;
     },
 
+    $getServer(){
+      return server.getServer();
+    },
+
     /**
      * 时间戳转化成时长  用于持续时长
      * @param {*} time // 毫秒
@@ -321,8 +329,24 @@ Vue.mixin({
       return uuid.join('');
     },
 
+    $download(service, url){
+      url = service + url;
+      let token = this.$store.getters.token;
+      axios.get(url, {
+          responseType: 'arraybuffer',
+          headers: { 'token': token }
+      }).then(response => {
+          const blob = new Blob([response.data]);
+          let fileName = response.headers["content-disposition"].split(";")[1].split("filename=")[1];
+          this.$exportFile(blob, fileName);
+      }).catch(res => {
+          console.log(res)
+      });
+
+    },
+
     // 导出blob类型
-    exportFile(blob, name, type) {
+    $exportFile(blob, name, type) {
       let fullName = type == null ? name : name + "." + type;
       if (window.navigator.msSaveBlob) {	//IE以及IE内核的浏览器
         try {

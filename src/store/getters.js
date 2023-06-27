@@ -19,7 +19,8 @@ const getters = {
   childrenMenus: state => state.menus.childrenMenus,
   navs: state => state.menu.navs,
   menuItem: state => state.menu.menuItem,
-  resourceInfo: state => state.resourceTree.resourceInfo,
+  resourceMeta: state => state.meta.resource,
+  componentMeta: state => state.meta.component,
   dictionaryInfo: state => state.dictionary.dictionaryInfo
 }
 export default getters

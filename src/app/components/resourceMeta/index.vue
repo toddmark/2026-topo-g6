@@ -1,8 +1,6 @@
 <template>
   <div class="cascader">
-    <el-cascader
-      ref="cascaderRef"
-      v-model="casValue"
+    <el-cascader ref="casc" v-model="casValue"
       :options="options"
       :disabled="disabled"
       :root="casroot"
@@ -80,14 +78,18 @@ export default {
   mounted() {},
   methods: {
     changeHandle(val) {
-      if(!this.multiple) this.$refs.cascaderRef.dropDownVisible = false;
+      if(!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
       this.$emit("change", val);
     },
     getData() {
       let res = null;
-      if (this.root != "") res = this.$store.getters.resourceInfo[this.root];
-      else res = this.$store.getters.resourceInfo["Resource"];
+      if (this.root != ""){
+        res = this.$store.getters.resourceMeta[this.root];
+      } 
+      else{
+        res = this.$store.getters.resourceMeta["Resource"];
+      } 
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
         this.options = this.getTreeData(res.children);

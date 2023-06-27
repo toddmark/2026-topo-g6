@@ -15,23 +15,23 @@ export default {
   data() {
     return {
       tableConfig: {
-        refresh:{
-          topics:["form", "form_add"]
+        refresh: {
+          topics: ["form", "form_add"]
         },
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
         { name: "label", label: "表单名称", width: 100, type: "router", router: { name: this.name + "Detail", params: "name" } },
-        { name: "category", label: "表单分类", type:"enum", enum: "form_category", width: 100 },
-        { name: "dataSource", label: "数据来源", type:"eval", eval:"row.dataSource.name", width: 100 },
+        { name: "category", label: "表单分类", type: "enum", enum: "form_category", width: 100 },
+        { name: "dataSource.name", label: "数据来源", type:"meta", width: 100 },
         { name: "description", label: "描述", width: 100 },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
         { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.goEdit }
-            , {
-            name: "del", label: "删除", icon: "account-del", isPermission: 'false', act: this.del, validate: (row, index) => {
-              return row.flag == "1";
-            }
+          actions: [
+            { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 
+            { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.goEdit }, 
+            { name: "del", label: "删除", icon: "account-del", isPermission: 'false', act: this.del, 
+              validate: (row, index) => { return row.flag == "1"; }
           }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
@@ -39,7 +39,7 @@ export default {
       },
       page: [],
       localCategory: this.category,
-      localName :this.name
+      localName: this.name
     }
   },
   methods: {
@@ -75,7 +75,7 @@ export default {
       let names = "";
       if (selection != null && selection.length > 0) {
         selection = selection.filter(sel => sel.flag == "1")
-        if(selection.length === 0) {
+        if (selection.length === 0) {
           return
         }
         for (let o of selection) {
@@ -148,6 +148,9 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    download(row){
+      this.$download(this.$getServer().ops, "/api/v1/form/export/" + row.name);
     },
   },
 };

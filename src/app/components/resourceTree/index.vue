@@ -26,8 +26,6 @@
    </div>
 </template>
 <script>
-  import cmdbService from '@/api/cmdb/cmdbService.js';
-
  export default {
    data() {
      return {
@@ -58,7 +56,7 @@
      },
      getData() {
         this.treeData = []
-        this.treeData = this.$store.getters.resourceInfo["Resource"].children
+        this.treeData = this.$store.getters.resourceMeta["Resource"].children
         if (this.treeData && this.treeData.length > 0) {
           const firstLeaf = this.getFirstLeaf(this.treeData[0])
           this.$emit('getFirstLeaf', firstLeaf)

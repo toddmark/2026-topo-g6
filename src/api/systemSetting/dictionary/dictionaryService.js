@@ -1,6 +1,4 @@
 import { opsRequest } from '@/api/restful-api'
-import store from '@/store/index.js';
-import { Message } from 'element-ui'
 //传到后端的参数
 //单个查询
 const getDictionaryInfo = (name) => {
@@ -44,25 +42,10 @@ const editDictionary = (params) => {
   })
 }
 
-const cacheDictionary = async () => {
-  const res = await page({ pageNum: 1, pageSize: 10000 })
-  if (res.status == 200) {
-    const dicObj = {}
-    res.data.rows.forEach(dic => {
-      dicObj[dic.name] = dic;
-    })
-    await store.dispatch('dictionary/addictionaryInfo', dicObj)
-    //localStorage.setItem('dictionary', JSON.stringify(dicObj))
-  } else {
-    Message.error(res.message);
-  }
-}
-
 export default {
   page,
   deleteDictionarys,
   getDictionaryInfo,
-  cacheDictionary,
   addDictionary,
-  editDictionary
+  editDictionary,
 }

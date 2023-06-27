@@ -1,0 +1,87 @@
+import dictionaryService from './systemSetting/dictionary/dictionaryService.js';
+import metaService from './cmdb/metaService.js';
+import store from "@/store/index.js";
+
+const initCache = () => {
+  return new Promise((resolve, reject) => {
+    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta()]).then(res => {
+      resolve(res)
+    }).catch(err => {
+      reject(err);
+    });
+  });
+}
+
+const loadDictionary = () => {
+  return new Promise((resolve, reject) => {
+    dictionaryService.page({ pageSize: 100000 }).then(res => {
+      if (res.status == 200) {
+        const dicObj = {}
+        res.data.rows.forEach(dic => {
+          dicObj[dic.name] = dic;
+        })
+        store.dispatch('dictionary/cache', dicObj);
+        resolve(true);
+      } else {
+        reject(res.message);
+      }
+    }).catch(err => {
+      reject(err);
+    })
+  });
+}
+
+const loadResourceMeta = () => {
+  return new Promise((resolve, reject) => {
+    metaService.getResourceTree().then(res => {
+      if (res.status == 200) {
+        let tree = res.data;
+        let map = {};
+        walkResource(tree.children, map);
+        map[tree.name] = tree;
+        store.dispatch('meta/cacheResource', map);
+        resolve(true);
+      } else {
+        reject(res.message);
+      }
+    }).catch(err => {
+      reject(err);
+    });
+  });
+}
+
+const walkResource = (arr, map) => {
+  arr.forEach(item => {
+    map[item.name] = item;
+    if (item.children) {
+      walkResource(item.children, map);
+    }
+  })
+}
+
+const loadComponentMeta = () => {
+  return new Promise((resolve, reject) => {
+    metaService.page("component", { pageSize: 100000 }).then(res => {
+      if (res.status == 200) {
+        let components = res.data.rows;
+        let map = {};
+        for (let component in components) {
+          map[component.name] = component;
+        }
+        store.dispatch('meta/cacheComponent', map);
+        resolve(true);
+      } else {
+        reject(res.message);
+      }
+    }).catch(err => {
+      reject(err);
+    });
+  });
+}
+
+export default {
+  initCache,
+  loadDictionary,
+  loadResourceMeta,
+  loadComponentMeta
+}

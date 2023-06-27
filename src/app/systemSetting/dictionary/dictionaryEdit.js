@@ -175,7 +175,6 @@ export default {
             } else
               this.$message.error(res.message)
           })
-          dictionaryService.cacheDictionary()
         } else {
           return false;
         }

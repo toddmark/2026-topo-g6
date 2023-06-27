@@ -86,11 +86,11 @@ export default {
         return this.$store.getters.accountMap[id]
       }
     },
-    getResourceClass(name) {
+    getMeta(name, column, row) {
       if(name == null || name == '') {
         return ''
       } else {
-        return this.$store.getters.resourceInfo[name].label
+        return this.$store.getters.resourceMeta[name].label
       }
     },
     sortChange(params) {
@@ -311,6 +311,20 @@ export default {
       });
       return v ? ipAdress.join('.') : ''
     },
+    actionWidth(){
+      let res = 80;
+      if(this.config.operation != null){
+        let operation = this.config.operation;
+        if(operation.actions != null && operation.actions.length > 2){
+          res = (30 * operation.actions.length);
+        }
+
+        if(operation.width != null){
+          res = operation.width
+        }
+      }
+      return res;
+    }
   },
   mounted() {
   },

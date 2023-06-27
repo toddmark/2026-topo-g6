@@ -59,7 +59,6 @@ export default {
           { required: true, validator: validateRecoverExpressions, trigger: 'change'  }
         ],
       },
-      resourceList: null,
       activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
     }
@@ -67,7 +66,6 @@ export default {
   created() {
     this.form.resourceClass = this.$route.query.resourceClass
     this.form.id = this.$route.params.id
-    this.resourceList = this.$store.getters.resourceInfo
     this.getAlarmRule()
   },
   methods: {

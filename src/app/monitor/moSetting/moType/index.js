@@ -1,7 +1,7 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import imgSeleUpload from '@/app/components/imgSeleUpload'
 import iconService from "@/api/icon/iconService.js";
-import cmdbService from "@/api/cmdb/cmdbService";
+import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
 import metaSelect from '@/app/components/metaSelect';
 import formSelect from '@/app/components/formSelect';
@@ -158,7 +158,7 @@ export default {
     },
   },
   created() {
-    this.resourceList = this.$store.getters.resourceInfo
+    this.resourceList = this.$store.getters.resourceMeta
     this.getData()
   },
   methods: {
@@ -181,18 +181,18 @@ export default {
       this.$refs.imgupload.resetUpload()
     },
     getData(hasForm) {
-      cmdbService.getResourceTree("Resource").then(res => {
+      metaService.getResourceTree().then(res => {
         if (res.status == 200) {
           this.treeData = res.data.children
           let obj = {}
           resourceInfo(this.treeData, obj)
           obj[res.data.name] = res.data
-          this.$store.dispatch('resourceTree/addResourceInfo', obj)
+          this.$store.dispatch('meta/setResource', obj)
         } else {
           this.$message.error(res.message);
         }
         const name = hasForm? this.form.name: this.treeData[0].name
-        cmdbService.getResourceInfo(name).then(res => {
+        metaService.get("resource", name).then(res => {
           if (res.status == 200) {
             this.form = res.data
             this.originalData = JSON.stringify(this.form)
@@ -257,7 +257,7 @@ export default {
     },
     getNodeInfo(name) {
       this.toAdd = false
-      cmdbService.getResourceInfo(name).then(res => {
+      metaService.get("resource", name).then(res => {
         if (res.status == 200) {
           this.form = res.data
           this.originalData = JSON.stringify(this.form)
@@ -361,7 +361,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        cmdbService.delResourceInfo(data.name).then(res => {
+        metaService.deleteMeta("resource", data.name).then(res => {
           if(res.status === 200) {
             this.$message({
               message: '成功',
@@ -430,7 +430,7 @@ export default {
           this.tempForm.label = this.tempForm.name
         }
         // 调一下新增接口
-        cmdbService.addResourceInfo(this.tempForm.parent, this.tempForm).then(res => {
+        metaService.create("resource", this.tempForm.parent, this.tempForm).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '成功',
@@ -444,8 +444,6 @@ export default {
             this.form.description = this.tempForm.description
             this.form.flag = this.tempForm.flag
             this.form.children = this.tempForm.children
-            cmdbService.cacheResourceTree().then(() => {
-              this.resourceList = this.$store.getters.resourceInfo
             this.refreshResourceTree(true)
 
             this.dialogAddVisible = false
@@ -456,7 +454,6 @@ export default {
             this.tempData = {}
             this.toAdd = false
               this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
-            })
           } else
             this.$message.error(res.message)
         })
@@ -540,7 +537,7 @@ export default {
             this.form.label = this.form.name
           
           if(this.toAdd) {
-            cmdbService.addResourceInfo(this.form.parent, this.form).then(res => {
+            metaService.create("resource", this.form.parent, this.form).then(res => {
               if (res.status === 200) {
                 this.$message({
                   message: '成功',
@@ -552,7 +549,7 @@ export default {
                 this.$message.error(res.message)
             })
           } else {
-            cmdbService.updateResourceInfo(this.form.name, this.form).then(res => {
+            metaService.update("resource", this.form.name, this.form).then(res => {
               if (res.status === 200) {
                 this.$message({
                   message: '成功',

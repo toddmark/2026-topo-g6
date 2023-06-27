@@ -1,11 +1,24 @@
 'use strict';
 import { cmdbRequest } from '@/api/restful-api'
 
-const page = (template, params) => {
+const getResourceTree = (root) => {
+  if (root == null || root == "") {
+    root = "Resource";
+  }
+  return cmdbRequest({
+    url: '/api/v1/resource/class',
+    method: 'get',
+    params: {
+      root
+    }
+  })
+}
+
+const page = (template, data) => {
   return cmdbRequest({
     url: '/api/v1/' + template + '/class/page',
     method: 'post',
-    data: params
+    data: data
   })
 }
 
@@ -16,8 +29,35 @@ const get = (template, name) => {
   })
 }
 
+const create = (template, parent, data) => {
+  return cmdbRequest({
+    url: 'api/v1/' + template + '/class/' + parent,
+    method: 'post',
+    data: data
+  })
+}
+
+const update = (template, name, data) => {
+  return cmdbRequest({
+    url: 'api/v1/' + template + '/class/' + name,
+    method: 'put',
+    data: data
+  })
+}
+
+const deleteMeta = (name) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/class/' + name,
+    method: 'delete'
+  })
+}
+
 
 export default {
+  getResourceTree,
   page,
-  get
+  get,
+  create,
+  update,
+  deleteMeta
 }

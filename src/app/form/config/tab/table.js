@@ -23,7 +23,7 @@ export default {
         { value: 'enum', label: '字典' },
         { value: 'router', label: '跳转' },
         { value: 'Date', label: '日期' },
-        { value: 'resourceClass', label: '类型' },
+        { value: 'meta', label: '元类型' },
         { value: 'eval', label: 'eval' },
         { value: 'html', label: 'html' },
         { value: 'vue', label: 'vue' },

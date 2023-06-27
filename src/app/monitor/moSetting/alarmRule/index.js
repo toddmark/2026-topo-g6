@@ -11,7 +11,6 @@ export default {
   computed: {
   },
   created() {
-    this.resourceList = this.$store.getters.resourceInfo
   },
   data(){
     return {
@@ -21,7 +20,6 @@ export default {
       },
       rightId: null,
       multipleSelection: [],
-      resourceList: null,
       tableConfig: {
         selectMode: "multi",
         columns:[

@@ -23,7 +23,7 @@ export default {
     };
   },
   created() {
-    let formClass = this.$store.getters.resourceInfo[this.formClass];
+    let formClass = this.$store.getters.resourceMeta[this.formClass];
     if (formClass != null && formClass.properties != null) {
       // formClass是表名，formClass.properties是表中属性名
       //this.type固定穿过来string

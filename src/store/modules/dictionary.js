@@ -4,13 +4,13 @@ const dictionary = {
         dictionaryInfo: {}
     },
     mutations: {
-        SET_DICTIONARYINFO: (state, dictionaryInfo) => {
+        SET_DICTIONARY_CACHE: (state, dictionaryInfo) => {
             state.dictionaryInfo = dictionaryInfo
         },
     },
     actions: {
-        addictionaryInfo({ commit }, obj) {
-            commit('SET_DICTIONARYINFO', obj)
+        cache({ commit }, map) {
+            commit('SET_DICTIONARY_CACHE', map)
         }
     }
 }
