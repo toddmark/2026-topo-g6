@@ -53,7 +53,7 @@ export default {
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
-          { name: "interval", label: "采集频率", width:100}
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
@@ -64,7 +64,7 @@ export default {
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
-          { name: "interval", label: "采集频率", width:100}
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
         ],
         operation:{
           width: 60,
@@ -105,7 +105,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
-          { name: "interval", label: "告警频率", type: 'template', width:80},
+          { name: "interval", label: "告警频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
@@ -116,7 +116,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
-          { name: "interval", label: "告警频率", type: 'template', width:80},
+          { name: "interval", label: "告警频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         operation:{
           width: 80,

@@ -115,11 +115,6 @@
                                 :value="data.row.level"
                                 enum="monitor_detector_level"
                               ></hite-enum>
-                              <hite-enum
-                                v-if="data.column.name === 'interval'"
-                                :value="data.row.interval"
-                                enum="monitor_detector_interval"
-                              ></hite-enum>
                             </template>
                           </hite-static-table>
                         </div>
@@ -231,7 +226,7 @@
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="告警等级" prop="level">
-                            <el-radio-group v-model="newAlarmRuleForm.level">
+                            <el-radio-group v-model="newAlarmRuleForm.level" class="level-radios">
                               <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
                               <el-radio :label="4"><span class="senior">高级</span></el-radio>
                               <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
@@ -410,21 +405,6 @@
   .to-add-btn {
     z-index: 999;
   }
-  .urgency {
-    color: #F84040;
-  }
-  .senior {
-    color: #AC2DE9;
-  }
-  .lurgency {
-    color: #F88240;
-  }
-  .general {
-    color: #F2EB40;
-  }
-  .hint {
-    color: #44B2FF;
-  }
 }
 .newAlarmRule-container {
   .a-wrapper {
@@ -437,8 +417,19 @@
     flex-direction: column;
   }
 
-  ::v-deep .el-radio__label {
-    padding-left: 8px;
+  .level-radios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    ::v-deep {
+      .el-radio {
+        margin-right: 0;
+      }
+      .el-radio__label {
+        padding-left: 5px;
+      }
+    }
   }
 
   .urgency, .senior, .lurgency, .general, .hint {

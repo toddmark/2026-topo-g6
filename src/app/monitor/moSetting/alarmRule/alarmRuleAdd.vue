@@ -25,7 +25,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="level">
-                      <el-radio-group v-model="form.level">
+                      <el-radio-group v-model="form.level" class="level-radios">
                         <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
                         <el-radio :label="4"><span class="senior">高级</span></el-radio>
                         <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
@@ -164,8 +164,19 @@
     flex-direction: column;
   }
 
-  ::v-deep .el-radio__label {
-    padding-left: 8px;
+  .level-radios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    ::v-deep {
+      .el-radio {
+        margin-right: 0;
+      }
+      .el-radio__label {
+        padding-left: 5px;
+      }
+    }
   }
 
   .urgency, .senior, .lurgency, .general, .hint {

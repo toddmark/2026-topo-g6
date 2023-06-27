@@ -50,7 +50,7 @@
                     <hite-form-item label="程序名称" prop="label">
                       <hite-input
                         v-model="form.label"
-                        placeholder="请选择"
+                        placeholder="请输入"
                         maxlength="50"
                       ></hite-input>
                     </hite-form-item>
