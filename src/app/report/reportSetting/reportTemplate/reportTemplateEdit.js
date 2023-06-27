@@ -58,6 +58,7 @@ export default {
         selectMode: 'null',
         columns:[
         ],
+        tableHeight: undefined,
         stripe: false
       },
     }
