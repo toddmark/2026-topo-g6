@@ -32,12 +32,10 @@ export default {
     }
   },
   created() {
-    console.log('this.boardId:', this.boardId);
-    console.log('this.dashboardId:', this.dashboardId);
     this.init()
   },
   mounted() {
-    const contextWidth = document.querySelector('.main-context').offsetWidth
+    const contextWidth = document.querySelector('.main').offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
@@ -70,7 +68,7 @@ export default {
     },
     resize() {
       this.$nextTick(() => {
-        const contextWidth = document.querySelector('.main-context').offsetWidth
+        const contextWidth = document.querySelector('.main').offsetWidth
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })

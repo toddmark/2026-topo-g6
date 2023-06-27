@@ -29,6 +29,8 @@
         </div>
       </div>
     </div>
+    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="this.settingData.frequency"
+      @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -44,7 +46,8 @@
     data() {
       return {
         form: null,
-        timer: null
+        timer: null,
+        isBeeper: false,
       }
     },
     mounted() {
@@ -56,9 +59,7 @@
           widgetService.queryWidgetByName(this.settingData.name, {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
             if(res.status == 200) {
               this.form = res.data
-              setTimeout(() => {
-                this.repaitChart()
-              }, this.settingData.frequency)
+              this.isBeeper = true
             } else {
               this.$message.error(res.message);
             }
@@ -107,7 +108,7 @@
             font-size: 14px;
             height: 22px;
             line-height: 22px;
-            color: #000000;
+            color: #FFFFFF;
             > img {
               vertical-align: middle;
             }

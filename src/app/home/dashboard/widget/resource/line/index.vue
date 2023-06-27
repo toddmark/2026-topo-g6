@@ -1,6 +1,8 @@
 <template>
   <div class="lineChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="this.settingData.frequency"
+      @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -19,6 +21,7 @@
         myChart: null,
         form: null,
         options: null,
+        isBeeper: false,
       }
     },
     mounted() {
@@ -70,23 +73,24 @@
               }
             }
             this.myChart.setOption(this.options, true)
-            setTimeout(() => {
-              widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
-                if(res.status == 200) {
-                  this.form = res.data
-                  this.options.xAxis.data = this.form.map(item => item.label)
-                  this.options.series.data = this.form.map(item => item.count)
-                  this.myChart.setOption(this.options, true)
-                } else {
-                  this.$message.error(res.message);
-                }
-              })
-            }, this.settingData.frequency)
+            this.isBeeper = true
           } else {
             this.$message.error(res.message);
           }
         })
 
+      },
+      repaitChart() {
+        widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            this.options.xAxis.data = this.form.map(item => item.label)
+            this.options.series.data = this.form.map(item => item.count)
+            this.myChart.setOption(this.options, true)
+          } else {
+            this.$message.error(res.message);
+          }
+        })
       },
       resize() {
         this.$nextTick(() => {

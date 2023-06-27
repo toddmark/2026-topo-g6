@@ -1654,7 +1654,7 @@
             font-size: 14px;
             height: 22px;
             line-height: 22px;
-            color: #000000;
+            color: #FFFFFF;
             > img {
               vertical-align: middle;
             }
