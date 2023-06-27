@@ -206,7 +206,9 @@ export default {
       })
     },
     accountBack() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'account'
+      }, true)
     },
     accountAdd() {
       return this.$toPage("accountAdd");

@@ -15,8 +15,6 @@ export default {
       }
     },
     activated() {
-      this.$refs.table.reloadData();
-      this.$refs.orgTree.reload()
     },
     created() {
       // this.init();
@@ -84,7 +82,7 @@ export default {
         this.$toPage({
           name: 'personAdd',
           params: {
-            departmentId: this.config.departmentId && this.config.departmentId.length > 0? this.config.departmentId[0]: undefined
+            departmentId: this.config.departmentId && this.config.departmentId.length > 0? this.config.departmentId[0]: -1
           }
         });
       },

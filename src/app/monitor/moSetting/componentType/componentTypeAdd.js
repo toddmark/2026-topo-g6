@@ -72,14 +72,37 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
+      initialData: null
     }
   },
   created() {
     this.form.resourceClass = this.$route.query.selectClass
   },
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
+  },
   methods: {
     goback() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'componentType'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'componentType'
+        }, true)
+      }
     },
     save() {
       this.$refs.form.validate(async (valid) => {

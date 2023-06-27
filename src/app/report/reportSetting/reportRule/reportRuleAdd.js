@@ -73,10 +73,12 @@ export default {
         stripe: false
       },
       page: [],
-      selectedTemplate: null
+      selectedTemplate: null,
+      initialData: null
     }
   },
-  created() {
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
   },
   computed: {
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
@@ -133,7 +135,26 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'reportRule'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'reportRule'
+        }, true)
+      }
     },
     save() {
       this.$refs.form.validate((valid) => {

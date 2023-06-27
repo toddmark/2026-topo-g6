@@ -33,16 +33,37 @@ export default {
         ],
       },
       activeNames: ['1', '2'],
+      initialData: null
     }
   },
-  created() {
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
   },
   methods: {
     receive(val) {
       this.form.script = val
     },
     goback() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'program'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'program'
+        }, true)
+      }
     },
     save() {
       this.$refs.form.validate((valid) => {

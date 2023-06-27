@@ -358,7 +358,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'reportItems'
+      }, true)
     },
     getImg(img, item) {
       item.imgUrl = img

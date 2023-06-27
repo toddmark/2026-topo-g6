@@ -120,7 +120,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'metrics'
+      }, true)
     },
     metricsAdd() {
       this.$toPage({

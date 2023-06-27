@@ -83,13 +83,15 @@ export default {
       menuLevel: 1,
       resourceLevel: 1,
       menuRowPermission: null,
-      rowPermissionType: 'menu'
+      rowPermissionType: 'menu',
+      initialData: null
     }
   },
   created() {
     this.menuRowPermission = server.getMenuRowPermission()
   },
   mounted() {
+    this.initialData = JSON.stringify(this.form)
     this.init()
   },
   methods: {
@@ -347,7 +349,26 @@ export default {
     },
 
     roleBack() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'role'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'role'
+        }, true)
+      }
     },
     handleSizeChangeSelected(val) {
       this.pageSizeSelected = val;

@@ -55,10 +55,12 @@ export default {
         stripe: false
       },
       page: [],
-      selectedDataSource: null
+      selectedDataSource: null,
+      initialData: null
     }
   },
-  created() {
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
   },
   methods: {
     getDataSourceList(config) {
@@ -72,7 +74,26 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'dataSet'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'dataSet'
+        }, true)
+      }
     },
     testDataSet() {
       if(this.form.reportDataSourceId == null) {

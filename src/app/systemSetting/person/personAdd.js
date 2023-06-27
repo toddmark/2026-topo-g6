@@ -68,10 +68,14 @@ export default {
         stripe: false
       },
       page: [],
+      initialData: null
     }
   },
   created() {
-    this.form.departmentId = this.$route.params.departmentId !=null? parseInt(this.$route.params.departmentId): null
+    this.form.departmentId = this.$route.params.departmentId !=null && this.$route.params.departmentId >= 0? parseInt(this.$route.params.departmentId): null
+  },
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
   },
   methods: {
     upfinish(code) {
@@ -109,7 +113,26 @@ export default {
       else return "red-column";
     },
     goback() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'person'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'person'
+        }, true)
+      }
     },
     openDepartmentDialog() {
       this.dialogDepartmentVisible = true

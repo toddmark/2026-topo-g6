@@ -91,7 +91,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'componentType'
+      }, true)
     },
     save() {
       this.$refs.form.validate(async (valid) => {

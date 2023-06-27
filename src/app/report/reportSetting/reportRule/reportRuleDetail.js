@@ -119,7 +119,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'reportRule'
+      }, true)
     },
     goEdit() {
       this.$toPage({

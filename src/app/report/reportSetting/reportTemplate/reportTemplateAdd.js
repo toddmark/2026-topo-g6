@@ -38,10 +38,12 @@ export default {
         tabSize:6,
         fontSize:14,
         showPrintMargin:false
-      }
+      },
+      initialData: null
     }
   },
-  created() {
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
   },
   methods: {
     editorInit: function () {
@@ -51,7 +53,26 @@ export default {
       require('brace/snippets/xml') //snippet
     },
     goback() {
-      this.$router.go(-1)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'reportTemplate'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'reportTemplate'
+        }, true)
+      }
     },
     save() {
       this.$refs.form.validate((valid) => {

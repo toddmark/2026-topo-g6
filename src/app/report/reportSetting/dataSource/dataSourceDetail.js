@@ -50,7 +50,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'dataSource'
+      }, true)
     },
     goEdit() {
       this.$toPage({

@@ -175,7 +175,9 @@ export default {
     },
 
     accountGroupBack() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'accountGroup'
+      }, true)
     },
     accountGroupAdd() {
       return this.$toPage("accountGroupAdd");

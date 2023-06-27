@@ -81,7 +81,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'visitKey'
+      }, true)
     },
     goAdd() {
       this.$toPage({

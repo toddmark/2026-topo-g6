@@ -351,7 +351,9 @@ export default {
     },
 
     roleBack() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'role'
+      }, true)
     },
     roleAdd() {
       return this.$toPage("roleAdd");

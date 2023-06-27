@@ -113,7 +113,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'reportTemplate'
+      }, true)
     },
     goEdit() {
       this.$toPage({

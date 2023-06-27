@@ -93,7 +93,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'dictionary'
+      }, true)
     },
     dictionaryAdd() {
       this.$toPage({

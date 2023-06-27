@@ -95,7 +95,9 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      this.$toPage({
+        name: 'dataSet'
+      }, true)
     },
     dataSetAdd() {
       this.$toPage({
