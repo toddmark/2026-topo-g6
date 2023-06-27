@@ -81,28 +81,6 @@
                           align-items: center;
                         "
                       >
-                        <i
-                          class="dotClass"
-                          v-show="scope.row.status == '1'"
-                          style="
-                            background-color: #59e443;
-                            width: 10px;
-                            height: 10px;
-                            border-radius: 50%;
-                            margin-right: 5px;
-                          "
-                        ></i>
-                        <i
-                          class="dotClass"
-                          v-show="scope.row.status == '2'"
-                          style="
-                            background-color: #e46043;
-                            width: 10px;
-                            height: 10px;
-                            border-radius: 50%;
-                            margin-right: 5px;
-                          "
-                        ></i>
                         <hite-enum
                           :value="scope.row.status"
                           :enum="'sso_account_status'"
