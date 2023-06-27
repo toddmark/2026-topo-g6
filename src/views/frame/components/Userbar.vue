@@ -1,7 +1,7 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
-    <hite-badge :value="10" class="userbar-badge">
+    <hite-badge class="userbar-badge">
       <div class="msg-wrapper">
         <svg-icon icon-class="hite-msg"></svg-icon>
       </div>
