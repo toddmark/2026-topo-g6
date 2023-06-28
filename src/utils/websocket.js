@@ -124,11 +124,14 @@ function unSubscribe(identify) {
   let client = cache.clients.get(identify);
   cache.clients.delete(identify);
   saveCache();
-  unSubscribeTopics(client.topics);
+  if(client != null && client.topics != null){
+    unSubscribeTopics(client.topics);
+  }
 }
 
 function unSubscribeTopics(topics) {
   let deletes = [];
+  if(topics)
   for (let topic of topics) {
     let last = true;
     for (let client of cache.clients) {
