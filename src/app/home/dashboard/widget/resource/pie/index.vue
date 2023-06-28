@@ -69,6 +69,8 @@
         widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            let sum = 0
+            this.form.forEach(item => sum += item.count)
             this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label + '：' + item.count + '(' + (100 * item.count / sum).toFixed(2) + '%)'})))
             this.myChart.setOption(this.options, true)
           } else {
