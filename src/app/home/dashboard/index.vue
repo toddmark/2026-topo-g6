@@ -25,6 +25,7 @@
         <div class="action-box">
           <hite-button type="primary" title="编辑" @click="editDashboard">编辑</hite-button>
         </div>
+        <div class="touch-bar"></div>
       </div>
       <div class="action-box-edit-wrapper" v-if="state === 'edit'">
         <div class="action-box">
@@ -255,7 +256,7 @@
         left: 0;
         top: 0;
         width: 100%;
-        height: 16px;
+        height: 12px;
         z-index: 999;
         .action-box {
           height: 48px;
@@ -269,6 +270,17 @@
           .el-button {
             height: 32px;
           }
+        }
+        .touch-bar {
+          width: 58px;
+          height: 4px;
+          border-radius: 4px;
+          background: #3D4355;
+          position: absolute;
+          top: 4px;
+          left: 50%;
+          transform: translateX(-50%);
+          cursor: pointer;
         }
         &:hover {
           .action-box {
@@ -307,6 +319,7 @@
       }
       .main-context {
         height: calc(100% - 48px);
+        padding-top: 2px;
         .widget-item {
           height: 100%;
           display: flex;
