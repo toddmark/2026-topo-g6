@@ -107,8 +107,6 @@ function getOtherQuery(query) {
 
 async function init() {
   await server.init(); // 系统配置，必须先执行
-
-  debugger;
   const token = getToken()
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
