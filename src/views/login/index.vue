@@ -36,7 +36,7 @@
               placeholder="密码"
               name="password"
               tabindex="2"
-              autocomplete="on"
+              autocomplete="off"
               @keyup.native="checkCapslock"
               @blur="capsTooltip = false"
               @keyup.enter.native="handleLogin">
