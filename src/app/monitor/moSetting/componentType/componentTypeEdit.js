@@ -73,6 +73,7 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
+      initialData: null
     }
   },
   created() {
@@ -84,6 +85,9 @@ export default {
       componentTypeService.queryComponentTypeByName(this.form.name).then(res => {
         if(res.status == 200) {
           this.form = res.data
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
           this.propertiesArray = Object.values(this.form.properties)
         } else {
           this.$message.error(res.message);
@@ -91,9 +95,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'componentType'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'componentType'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'componentType'
+        }, true)
+      }
     },
     save() {
       this.$refs.form.validate(async (valid) => {

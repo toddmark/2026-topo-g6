@@ -37,6 +37,7 @@ export default {
         ]
       },
       activeNames: ['1', '2', '3'],
+      initialData: null
     }
   },
   created() {
@@ -70,6 +71,9 @@ export default {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
           let sto = this.$store.getters.resourceMeta[this.form.resourceClass]
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
@@ -81,9 +85,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'visitKey'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'visitKey'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'visitKey'
+        }, true)
+      }
     },
     goAdd() {
       this.$toPage({

@@ -46,6 +46,7 @@ export default {
         { name: "description", label: "描述", sortable: false }],
         stripe: false
       },
+      initialData: null
     }
   },
   created() {
@@ -60,6 +61,9 @@ export default {
       programService.getProgramInfo(this.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
         } else {
           this.$message.error(res.message);
         }
@@ -73,9 +77,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'program'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'program'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'program'
+        }, true)
+      }
     },
     goAdd() {
       this.$toPage({

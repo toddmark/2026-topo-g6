@@ -61,6 +61,7 @@ export default {
         tableHeight: undefined,
         stripe: false
       },
+      initialData: null
     }
   },
   created() {
@@ -106,15 +107,35 @@ export default {
       reportTemplateService.queryReportTemplateById(this.id).then(res => {
         if(res.status == 200) {
           this.form = res.data? res.data: {}
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
         } else {
           this.$message.error(res.message);
         }
       })
     },
     goback() {
-      this.$toPage({
-        name: 'reportTemplate'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'reportTemplate'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'reportTemplate'
+        }, true)
+      }
     },
     reportTemplateAdd() {
       this.$toPage({

@@ -60,7 +60,8 @@ export default {
         stripe: false
       },
       page: [],
-      selectedDataSource: null
+      selectedDataSource: null,
+      initialData: null
     }
   },
   created() {
@@ -72,6 +73,9 @@ export default {
       dataSetService.queryDataSetById(this.id).then(res => {
         if(res.status == 200){
           this.form = res.data? res.data: {}
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
           dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
             this.selectedDataSource = res.data
             this.reportDataSourceName = res.data.name
@@ -95,9 +99,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'dataSet'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'dataSet'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'dataSet'
+        }, true)
+      }
     },
     dataSetAdd() {
       this.$toPage({

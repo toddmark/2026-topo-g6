@@ -71,7 +71,8 @@ export default {
           }]
         },
         sort: {},
-        stripe: false
+        stripe: false,
+        initialData: null
       },
     }
   },
@@ -85,17 +86,38 @@ export default {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          if (!this.form.options)
+          if (!this.form.options) {
             this.form.options = []
+          }
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
         } else {
           this.$message.error(res.message);
         }
       })
     },
     goback() {
-      this.$toPage({
-        name: 'dictionary'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'dictionary'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'dictionary'
+        }, true)
+      }
     },
     dictionaryAdd() {
       this.$toPage({

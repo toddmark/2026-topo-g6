@@ -77,7 +77,8 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
-      indicatorPage: []
+      indicatorPage: [],
+      initialData: null
     }
   },
   created() {
@@ -90,6 +91,9 @@ export default {
       alarmRuleService.getAlarmRule(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
           if(this.form.indicator) {
             metricsService.getMetrics(this.form.indicator.id).then(res => {
               if(res.status == 200) {
@@ -119,9 +123,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'alarmRule'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'alarmRule'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'alarmRule'
+        }, true)
+      }
     },
     closeIndicator() {
       this.form.indicator = null

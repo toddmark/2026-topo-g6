@@ -103,7 +103,8 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
-      pagePerson: []
+      pagePerson: [],
+      initialData: null
     }
   },
   created() {
@@ -175,6 +176,9 @@ export default {
       accountService.queryAccountById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
           if (this.form.userId == null) {
             this.userItems = null
           } else {
@@ -206,9 +210,26 @@ export default {
       })
     },
     accountBack() {
-      this.$toPage({
-        name: 'account'
-      }, true)
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'account'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'account'
+        }, true)
+      }
     },
     accountAdd() {
       return this.$toPage("accountAdd");
