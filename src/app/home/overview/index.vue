@@ -11,7 +11,7 @@
         :vertical-compact="true"
         :margin="[10, 10]"
         :use-css-transforms="true"
-        v-if="boardId != null && boardId != ''"
+        v-if="widgets && widgets.length > 0"
       >
         <grid-item v-for="item in widgets"
           :x="item.x"

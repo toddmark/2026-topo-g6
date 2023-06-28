@@ -136,9 +136,6 @@
         label-width="80px"
         ref="addDashboardForm"
       >
-        <hite-form-item label="标识" prop="name">
-          <hite-input v-model="addForm.name" placeholder="请输入"></hite-input>
-        </hite-form-item>
         <hite-form-item label="名称" prop="label">
           <hite-input v-model="addForm.label" placeholder="请输入"></hite-input>
         </hite-form-item>

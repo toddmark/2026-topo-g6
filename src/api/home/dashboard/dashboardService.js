@@ -21,6 +21,13 @@ const queryDashboardById = (id) => {
   })
 }
 
+const queryDashboardByName = (name) => {
+  return opsRequest({
+    url: '/api/v1/index/dashboard/getByName/' + name,
+    method: 'get',
+  })
+}
+
 const delDashboard = (idList) => {
   return opsRequest({
     url: 'api/v1/index/dashboard',
@@ -57,6 +64,7 @@ export default {
   queryDashboardList,
   queryAllDashboard,
   queryDashboardById,
+  queryDashboardByName,
   delDashboard,
   editDashboard,
   addDashboard,

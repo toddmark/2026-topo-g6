@@ -10,8 +10,7 @@ import { GridLayout, GridItem } from "vue-grid-layout"
 export default {
   name: 'overview',
   props: {
-    dashboardId: null,
-    dashboardLabel: ""
+    dashboardName: null,
   },
   components: {
     GridLayout,
@@ -28,7 +27,7 @@ export default {
       currItem: null,
       rowHeight: 50,
       widgets: [],
-      boardId: this.dashboardId
+      boardName: this.dashboardName
     }
   },
   created() {
@@ -42,12 +41,12 @@ export default {
   },
   methods: {
     init() {
-      if(this.boardId != null && this.boardId != '') {
-        this.handleItem(this.boardId )
+      if(this.boardName != null && this.boardName != '') {
+        this.handleItem(this.boardName)
       }
     },
-    handleItem(id) {
-      dashboardService.queryDashboardById(id).then(res => {
+    handleItem(name) {
+      dashboardService.queryDashboardByName(name).then(res => {
         if(res.status == 200) {
           this.currItem = res.data
           if(this.currItem && this.currItem.widgets) {

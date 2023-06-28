@@ -79,6 +79,7 @@ export default {
         // //权限信息的表格
         // rolesPrivilsList: []
       },
+      dashboardLabel: "",
       visible: true,
       dialogAddVisible: false,
       isNameRepeated: false,
@@ -111,7 +112,7 @@ export default {
         type: [
           { required: true, message: '请输入界面类型', trigger: 'blur' }
         ],
-        'parameters.props.dashboardId': [
+        'parameters.props.dashboardName': [
           { required: true, message: '请选择仪表盘', trigger: 'change' }
         ],
         path: [
@@ -146,7 +147,6 @@ export default {
       dashboardTableConfig: {
         selectMode: "single",
         columns:[
-          { name: "name", label: "标识", width:80}, 
           { name: "label", label: "名称", width:150}, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:100},
@@ -202,6 +202,9 @@ export default {
           this.$message.error(res.message);
         }
         this.form = this.treeData[0]
+        if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+          this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
+        }
         this.$nextTick(() => {
           this.$refs.tree.setCurrentKey(this.form.name);
         })
@@ -215,8 +218,18 @@ export default {
       //   this.visible = true
       // }
     },
+    fetchDashboardLabel(name) {
+      dashboardService.queryDashboardByName(name).then(res => {
+        if(res.status == 200) {
+          this.dashboardLabel = res.data.label
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
     getMenuInfo(data, node) {
       this.toAdd = false
+      this.dashboardLabel = ""
       //判断是不是叶子节点决定是否隐藏界面信息
       if (data.type == "group")
       this.isSelectNodeLeaf = false
@@ -227,14 +240,16 @@ export default {
 
       //浅拷贝
       this.form = data
-      if(this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardId)) {
+      if(this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
         this.form.parameters = {
           ...this.form.parameters,
           props: {
-            dashboardLabel: '',
-            dashboardId: null
+            dashboardName: null
           }
         }
+      }
+      if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+        this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
       }
       if (this.form.title == '') {
         this.form.title = this.form.name     
@@ -370,10 +385,6 @@ export default {
         </span>
       );
     },
-    refreshMenu() {
-      this.getData()
-    },
-
     saveMenu() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
@@ -461,8 +472,8 @@ export default {
         });
         return
       }
-      this.form.parameters.props.dashboardLabel = selectedDashBoard.label
-      this.form.parameters.props.dashboardId = selectedDashBoard.id
+      this.dashboardLabel = selectedDashBoard.label
+      this.form.parameters.props.dashboardName = selectedDashBoard.name
       this.dialogDashBoardVisible = false
     },
     //wait,选择角色的部分
@@ -516,7 +527,7 @@ export default {
           this.dashboardPage = res.data.rows
           this.dashboardTableConfig.total = res.data.total
           this.$nextTick(() => {
-            const currRow = this.dashboardPage.find(item => item.id === this.form.parameters.props.dashboardId)
+            const currRow = this.dashboardPage.find(item => item.name === this.form.parameters.props.dashboardName)
             currRow && this.$refs.dashBoardTable.setCurrentRow(currRow)
           })
         }else{

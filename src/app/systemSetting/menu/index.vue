@@ -192,22 +192,22 @@
                         </hite-form-item>
                         <hite-form-item
                           label="仪表盘"
-                          prop="parameters.props.dashboardId"
+                          prop="parameters.props.dashboardName"
                           v-if="form.type === 'dashboard'"
                         >
                           <hite-input
-                            v-model="form.parameters.props.dashboardId"
+                            v-model="form.parameters.props.dashboardName"
                             type="hidden"
                             v-show="false"
                           />
                           <hite-input
-                            :value="form.parameters.props.dashboardLabel"
+                            :value="dashboardLabel"
                             readonly="readonly"
                             v-if="isReadonly"
                           >
                           </hite-input>
                           <hite-input
-                            :value="form.parameters.props.dashboardLabel"
+                            :value="dashboardLabel"
                             readonly="readonly"
                             placeholder="请选择"
                             v-else

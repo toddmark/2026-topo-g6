@@ -27,13 +27,9 @@ export default {
       dialogAddDashboardVisible: false,
       dialogAddWidgetVisible: false,
       addForm: {
-        name: '',
         label: ''
       },
       addRules: {
-        name: [
-          { required: true, message: '请输入标识', trigger: 'blur' }
-        ],
         label: [
           { required: true, message: '请输入名称', trigger: 'blur'  }
         ]
@@ -114,7 +110,6 @@ export default {
     },
     addDashboard() {
       this.addForm = {
-        name: '',
         label: ''
       }
       this.dialogAddDashboardVisible = true
