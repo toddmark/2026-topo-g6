@@ -38,7 +38,11 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="来源" prop="resourceClass">
-                      <hite-input v-model="form.resourceClass" readonly="readonly"></hite-input>
+                      <resource-meta
+                        v-model="form.resourceClass"
+                        :root="root"
+                        disabled
+                      ></resource-meta>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
