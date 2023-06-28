@@ -24,7 +24,10 @@ export default {
       rules: {
         name: [
           { required: true, message: '请输入表单标识', trigger: 'blur' }
-        ]
+        ],
+        "dataSource.name": [
+          { required: true, message: '请选择类型', trigger: 'blur' }
+        ],
       },
       localName :this.name
     }
@@ -36,12 +39,15 @@ export default {
       this.$router.go(-1)
     },
     save() {
+      if(form.dataSource.name == null || form.dataSource.name == ""){
+        this.$message.error("类型不能为空");
+        return;
+      }
       this.$refs.form.validate((valid) => {
         if (valid) {
           if (this.form.label == ''){
             this.form.label = this.form.name
           }
-
           // if (this.category == "resource" && this.form.dataSource.name == ''){
             this.form.dataSource.name = "Resource"
           // }

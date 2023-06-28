@@ -153,7 +153,6 @@ export default {
       this.menuItem = menuItem
     },
     reloadCache(messages){
-      debugger;
     }
   },
   beforeCreate() {

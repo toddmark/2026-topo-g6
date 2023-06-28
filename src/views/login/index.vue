@@ -76,6 +76,7 @@ import Cookies from 'js-cookie'
 import userService from "@/api/userService";
 import accountService from "@/api/systemSetting/account/accountService";
 import crypt from '@/utils/crypt.js'
+import cacheService from "@/api/cacheService.js";
 
 export default {
   name: 'Login',
@@ -153,9 +154,10 @@ export default {
           this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
               const p1 = category.init()
+              const initCache = cacheService.initCache();
               const p4 = this.$store.dispatch('user/getUserInfo')
               const p5 = accountService.cacheAccountMap()
-              await Promise.all([p1, p4, p5])
+              await Promise.all([p1,initCache, p4, p5])
               setInterval(() => {
                 userService.ping()
               }, 600000)
