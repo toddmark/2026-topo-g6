@@ -1,12 +1,14 @@
 <template>
   <div class="dashboard-container">
     <div class="left" :style="isUnfold? 'width: 260px; padding: 10px 16px;': 'width: 0px; padding: 10px 0px;'">
-      <hite-button type="primary" v-if="isUnfold" style="height: 32px; width: 100%;" @click="addDashboard">新建仪表盘</hite-button>
+      <hite-permission-button type="primary" v-if="isUnfold" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
       <ul class="dashboard-ul" v-if="isUnfold">
         <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id)}]" v-for="item in dashboardList" :key="item.id">
-          <div class="label" :data-title="item.label" @click="handleItem(item.id)" v-if="renameId !== item.id">
-            {{ item.label }}
-          </div>
+          <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
+            <div class="label" @click="handleItem(item.id)">
+              {{ item.label }}
+            </div>
+          </el-tooltip>
           <el-input class="label-input" v-model="item.label" v-if="renameId === item.id" autofocus @keyup.enter.native="rename(item)" @blur="rename(item)"></el-input>
           <svg-icon icon-class="rename" title="重命名" style="width: 20px;height: 32px;padding: 0px 2px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
           <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
@@ -23,7 +25,7 @@
     <div class="main">
       <div class="action-box-view-wrapper" v-if="state === 'view'">
         <div class="action-box">
-          <hite-button type="primary" title="编辑" @click="editDashboard">编辑</hite-button>
+          <hite-permission-button type="primary" permission="index:dashboard:edit" @click="editDashboard">编辑</hite-permission-button>
         </div>
         <div class="touch-bar"></div>
       </div>
@@ -213,24 +215,24 @@
           white-space: nowrap;
           text-overflow: ellipsis;
           overflow: hidden;
-          &:hover {
-            &::after {
-              position: absolute;
-              content: attr(data-title);
-              left: 0;
-              top: -20px;
-              font-size: 14px;
-              font-weight: 400;
-              color: #FFFFFF;
-              height: 40px;
-              line-height: 40px;
-              border-radius: 4px ;
-              background-color: rgb(4, 89, 189, 0.3);
-              box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.5);
-              z-index: 9999;
-              padding: 0 24px;
-            }
-          }
+          // &:hover {
+          //   &::after {
+          //     position: absolute;
+          //     content: attr(data-title);
+          //     left: 0;
+          //     top: -20px;
+          //     font-size: 14px;
+          //     font-weight: 400;
+          //     color: #FFFFFF;
+          //     height: 40px;
+          //     line-height: 40px;
+          //     border-radius: 4px ;
+          //     background-color: rgb(4, 89, 189, 0.3);
+          //     box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.5);
+          //     z-index: 9999;
+          //     padding: 0 24px;
+          //   }
+          // }
         }
         .label-input {
           flex: 1;
