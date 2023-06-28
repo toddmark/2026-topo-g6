@@ -31,9 +31,7 @@ import * as filters from "./filters"; // global filters
 import { getToken } from '@/utils/auth'
 import category from "@/api/category.js";
 import server from "@/api/server.js";
-import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
 import cacheService from "@/api/cacheService.js";
-import permissionService from "@/api/permission/permissionService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 
 import store from "@/store/index.js";
@@ -110,6 +108,7 @@ function getOtherQuery(query) {
 async function init() {
   await server.init(); // 系统配置，必须先执行
 
+  debugger;
   const token = getToken()
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
@@ -129,7 +128,7 @@ async function init() {
       })
     } else {
       const p1 = category.init()
-      const initCache = cacheService.initCache()
+      const initCache = cacheService.initCache();
       const p4 = store.dispatch('user/getUserInfo')
       const p5 = accountService.cacheAccountMap()
       await Promise.all([p1, initCache, p4, p5])
