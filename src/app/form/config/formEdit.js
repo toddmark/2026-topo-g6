@@ -13,7 +13,7 @@ export default {
   },
   data() {
     return {
-      routeName: null,
+      formName: null,
       currentTab: "basic",
       form: {
         dataSource: {}
@@ -27,12 +27,12 @@ export default {
     }
   },
   created() {
-    this.routeName = this.$route.params.name
+    this.formName = this.$route.params.name
     this.getData()
   },
   methods: {
     getData() {
-      formService.getForm(this.routeName).then(res => {
+      formService.get(this.formName).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {
@@ -73,7 +73,7 @@ export default {
               col.parameters = {}
             }
           })
-          formService.editForm(formTemp).then(res => {
+          formService.update(formTemp).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",

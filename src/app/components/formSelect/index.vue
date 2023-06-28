@@ -99,7 +99,7 @@ export default {
   },
   methods: {
     getForm(val){
-      formService.getForm(val).then(res => {
+      formService.get(val).then(res => {
         if (res.status == 200) {
           this.form = res.data;
         } else {

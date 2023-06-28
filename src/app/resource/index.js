@@ -84,7 +84,7 @@ export default {
         if (node != null) {
           this.formName = this.getForm(node);
           this.tableLoaded = false;
-          formService.getForm(this.formName).then(res => {
+          formService.get(this.formName).then(res => {
             if (res.status == 200) {
               this.tableConfig = formUtils.parseTableConfig(res.data.tableConfig)
               this.tableLoaded = true;

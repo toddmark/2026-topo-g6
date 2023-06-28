@@ -45,7 +45,7 @@ export default {
           // if (this.category == "resource" && this.form.dataSource.name == ''){
             this.form.dataSource.name = "Resource"
           // }
-          formService.addForm(this.form).then(res => {
+          formService.create(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "新增成功",

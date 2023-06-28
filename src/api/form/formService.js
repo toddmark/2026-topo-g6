@@ -19,7 +19,7 @@ const deleteForm = (names) => {
   })
 }
 //新增
-const addForm = (model) => {
+const create = (model) => {
   return opsRequest({
     url: 'api/v1/form',
     method: 'post',
@@ -27,7 +27,7 @@ const addForm = (model) => {
   })
 }
 //编辑
-const editForm = (model) => {
+const update = (model) => {
   return opsRequest({
     url: 'api/v1/form/'+ model.name,
     method: 'put',
@@ -36,17 +36,27 @@ const editForm = (model) => {
 }
 
 //通过标识查询
-const getForm = (name) => {
+const get = (name) => {
   return opsRequest({
     url: 'api/v1/form/' + name,
     method: 'get'
   })
 }
 
+const importForm = (name, json, overwrite) => {
+  let data = { name: name, json: json, overwrite: overwrite };
+  return opsRequest({
+    url: 'api/v1/form/import',
+    method: 'post',
+    data: data
+  })
+}
+
 export default {
     page,
     deleteForm,
-    addForm,
-    editForm,
-    getForm
+    create,
+    update,
+    get,
+    importForm
 }

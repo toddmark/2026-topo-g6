@@ -16,7 +16,7 @@ export default {
     return {
       tableConfig: {
         refresh: {
-          topics: ["form", "form_add"]
+          topics: "form_change"
         },
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
@@ -39,7 +39,12 @@ export default {
       },
       page: [],
       localCategory: this.category,
-      localName: this.name
+      localName: this.name,
+      importConfig:{
+        visible: false,
+        text: "",
+        name: "",
+      }
     }
   },
   methods: {
@@ -150,7 +155,51 @@ export default {
       })
     },
     download(row){
-      this.$download(this.$getServer().ops, "/api/v1/form/export/" + row.name);
+      this.$download(this.$getServer().ops, "/api/v1/form/" + this.localCategory + "/export/" + row.name);
+    },
+    openImport(){
+      this.importConfig.visible = true;
+    },
+    confirmImport(overwrite){
+      formService.importForm(this.importConfig.name, this.importConfig.text, overwrite).then(res => {
+          if (res.status == 200) {
+              this.$message.success("导入成功");
+              this.closeImport();
+          } else {
+              this.$message({
+                  message: "导入失败：" + res.message,
+                  type: "error"
+              });
+          }
+      }).catch(err => {
+          this.$message.error("导入失败：" + err);
+      });
+    },
+    closeImport(){
+      this.importConfig.name = "";
+      this.importConfig.text = "";
+      this.importConfig.visible = false;
+    },
+    importFileChanged(file) {
+        var reader = new FileReader();
+        reader.onload = (file) => {
+            try {
+                let text = file.currentTarget.result;
+                let form = JSON.parse(text);
+                if(form.category != this.localCategory){
+                  this.$message.error( "文件解析失败: 不支持此分类的飙到导入");
+                  this.$refs.upload.clearFiles();
+                }else{
+                  this.importConfig.name = form.name;
+                  this.importConfig.text = text;
+                }
+            } catch (error) {
+                this.$message.error( "文件解析失败" + error);
+                this.$refs.upload.clearFiles();
+            }
+
+        };
+        reader.readAsText(file.raw, 'UTF-8');
     },
   },
 };
