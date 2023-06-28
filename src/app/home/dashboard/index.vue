@@ -178,15 +178,18 @@
   .dashboard-container {
     display: flex;
     background: #1E2128;
-    min-height: 100%;
+    height: 100%;
     .left {
       background: #313541;
       border-right: 1px solid #3D4355;
       position: relative;
+      height: 100%;
       .dashboard-ul {
         padding: 0;
         margin: 0;
-        margin-top: 13px;
+        padding-top: 13px;
+        height: calc(100% - 32px);
+        overflow-y: auto;
       }
       .dashboard-li {
         display: flex;
@@ -250,14 +253,15 @@
     }
     .main {
       flex: 1;
+      height: 100%;
       position: relative;
+      display: flex;
+      flex-direction: column;
       .action-box-view-wrapper {
-        position: absolute;
-        left: 0;
-        top: 0;
+        position: relative;
         width: 100%;
-        height: 12px;
-        z-index: 999;
+        height: 2px;
+        z-index: 9999;
         .action-box {
           height: 48px;
           line-height: 48px;
@@ -318,8 +322,8 @@
         }
       }
       .main-context {
-        height: calc(100% - 48px);
-        padding-top: 2px;
+        flex: 1;
+        overflow: auto;
         .widget-item {
           height: 100%;
           display: flex;
