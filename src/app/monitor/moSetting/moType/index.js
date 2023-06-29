@@ -63,7 +63,6 @@ export default {
       dialogAddVisible: false,
       addPropertiesVisible: false,
       isNameRepeated: false,
-      tempData: {},
       toAdd: false,
       rules: {
         name: [
@@ -319,10 +318,8 @@ export default {
             flag: "1",
             children: [],
           }
-      this.dialogAddVisible = true
+          this.dialogAddVisible = true
           this.toAdd = true
-          //将新增的节点的父节点浅拷贝给tempData
-          this.tempData = data
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -344,10 +341,8 @@ export default {
         children: [],
         settings:{}
       }
-        this.dialogAddVisible = true
+      this.dialogAddVisible = true
       this.toAdd = true
-      //将新增的节点的父节点浅拷贝给tempData
-      this.tempData = data
       }
     },
     delMoTypeNode(e, data, node) {
@@ -361,7 +356,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        metaService.deleteMeta("resource", data.name).then(res => {
+        metaService.deleteMeta(data.name).then(res => {
           if(res.status === 200) {
             this.$message({
               message: '成功',
@@ -451,7 +446,6 @@ export default {
             this.propertiesValues = {}
             this.systemPropertiesValues = []
             this.ownPropertiesValues = []
-            this.tempData = {}
             this.toAdd = false
               this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
           } else
@@ -514,9 +508,9 @@ export default {
     },
     renderContent(h, { node, data, store }) {
       return (
-        <span class="custom-tree-node" on-mouseover={() => { this.$set(data, 'is_show', true) }} on-mouseout={() => { this.$set(data, 'is_show', false) }}>
+        <span class="custom-tree-node" on-mouseover={() => { this.$set(node, 'is_show', true) }} on-mouseout={() => { this.$set(node, 'is_show', false) }}>
           <span>{node.label}</span>
-          <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
+          <span class="node-btns" style={{ 'visibility': node.is_show ? 'visible' : 'hidden' }}>
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
             {(!this.toAdd) && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
