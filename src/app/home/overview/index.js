@@ -48,14 +48,22 @@ export default {
     handleItem(name) {
       dashboardService.queryDashboardByName(name).then(res => {
         if(res.status == 200) {
-          this.currItem = res.data
-          if(this.currItem && this.currItem.widgets) {
-            this.widgets = this.currItem.widgets
-            for(let w of this.widgets){
-              w.i = w.name + randomName(16);
-              w.w = w.width
-              w.h = w.height
+          if(res.data) {
+            this.currItem = res.data
+            if(this.currItem && this.currItem.widgets) {
+              this.widgets = this.currItem.widgets
+              for(let w of this.widgets){
+                w.i = w.name + randomName(16);
+                w.w = w.width
+                w.h = w.height
+              }
             }
+          } else {
+            this.$message({
+              message: '仪表盘被删除',
+              type: 'warning',
+            });
+            return
           }
         } else {
           this.$message.error(res.message);

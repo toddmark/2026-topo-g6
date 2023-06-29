@@ -73,18 +73,25 @@ export default {
         description: "",
         flag: "",
         children: [],
-        //wait，暂时不用仪表盘和权限
-        // dashBoardId: '',
-        // dashBoardName: '',
-        // //权限信息的表格
-        // rolesPrivilsList: []
+      },
+      tempForm: {
+        id: null,
+        name: "",
+        title: "",
+        type: "",
+        icon: "",
+        path: '',
+        url: "",
+        parameters: {},
+        description: "",
+        flag: "",
+        children: [],
       },
       dashboardLabel: "",
       visible: true,
       dialogAddVisible: false,
       isNameRepeated: false,
       tempData: {},
-      tempNode: {},
       rightId: null,
       dialogReviewVisible: false,
       dialogDashBoardVisible: false,
@@ -261,8 +268,13 @@ export default {
       return data.title.indexOf(value) !== -1;
     },
     newMenu(e, data, node) {
+      if (e.stopPropagation) {
+        e.stopPropagation()
+      } else {
+        e.cancelBubble = true
+      }
       this.dialogAddVisible = true
-      this.form = {
+      this.tempForm = {
         name: "",
         title: "",
         icon: "",
@@ -278,12 +290,11 @@ export default {
       this.toAdd = true
       //将新增的节点的父节点浅拷贝给tempData
       this.tempData = data
-      this.tempNode = node
     },
     //根据node的name判断是否重复
     nameIsRepeated(node = []) {
       for (let item of node) {
-        if (this.form.name == item.name)
+        if (this.tempForm.name == item.name)
           this.isNameRepeated = true
         let parentArr = []
         if (item.children)
@@ -298,32 +309,35 @@ export default {
       this.isNameRepeated = false
       var numReg = /^[a-zA-Z_]+$/
       var numRe = new RegExp(numReg)
-      if (this.form.name == '')
+      if (this.tempForm.name == '') {
         this.$message({
           message: '要填必填项标识',
           type: 'warning',
         });
-      else if (this.form.name != '' && !numRe.test(this.form.name))
+        return
+      } else if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
         this.$message({
           message: '标识必须为全英文或下划线',
           type: 'warning',
         });
-
-      else if (this.nameIsRepeated(this.treeData)) {
+        return
+      } else if (this.nameIsRepeated(this.treeData)) {
         this.isNameRepeated = false
         this.$message({
           message: '标识有重复',
           type: 'warning',
         });
-      }
-      else {
-        if (this.form.title == '')
-          this.form.title = this.form.name
+        return
+      } else {
+        if (this.tempForm.title == '') {
+          this.tempForm.title = this.tempForm.name
+        }
+        this.form = this.tempForm
         //确定当前新增的node在树中的具体位置是this.tempData的子节点
-        this.tempData.children.push(this.form)
+        this.tempData.children.push(this.tempForm)
         this.dialogAddVisible = false
+        this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
       }
-      this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.form.name) })
     },
     //新增菜单弹窗界面的取消按钮
     dialogDel() {
@@ -331,11 +345,6 @@ export default {
       //显示新建界面且有界面信息栏目
       this.isSelectNodeLeaf = true
       this.toAdd = true
-      this.form.type = ''
-      this.getMenuInfo(this.tempData,this.tempNode)
-      this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(this.tempData.name)
-      })
     },
     //下面删除节点的子函数,看看子节点的删除项有没有系统
     checkChsIsSysType(nodeData, checkObj) {
@@ -375,9 +384,9 @@ export default {
       // if(this.form.name == '' && this.form.type != '' && this.toAdd == false)
       //   return false
       return (
-        <span class="custom-tree-node" on-mouseover={() => { this.$set(data, 'is_show', true) }} on-mouseout={() => { this.$set(data, 'is_show', false) }}>
+        <span class="custom-tree-node" on-mouseover={() => { this.$set(node, 'is_show', true) }} on-mouseout={() => { this.$set(node, 'is_show', false) }}>
           <span>{node.label}</span>
-          <span class="node-btns" style={{ 'visibility': data.is_show ? 'visible' : 'hidden' }}>
+          <span class="node-btns" style={{ 'visibility': node.is_show ? 'visible' : 'hidden' }}>
             {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
             {(!this.toAdd && !this.edite) || data.flag != '0' && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
             {(!this.toAdd && !this.edite) || data.flag !== '0' && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMenu(e, data.name, node, data)} />}

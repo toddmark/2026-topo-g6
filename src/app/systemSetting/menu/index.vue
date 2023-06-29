@@ -294,7 +294,7 @@
       destroy-on-close
     >
       <hite-form
-        :model="form"
+        :model="tempForm"
         :rules="rules"
         label-position="right"
         label-width="120px"
@@ -303,14 +303,14 @@
       >
         <hite-form-item label="菜单标识" prop="name">
           <hite-input
-            v-model="form.name"
+            v-model="tempForm.name"
             maxlength="50"
             placeholder="请输入"
           ></hite-input>
         </hite-form-item>
         <hite-form-item label="菜单名称" prop="title">
           <hite-input
-            v-model="form.title"
+            v-model="tempForm.title"
             maxlength="20"
             placeholder="请输入"
           ></hite-input>
