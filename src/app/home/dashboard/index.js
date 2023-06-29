@@ -55,6 +55,7 @@ export default {
       dialogSettingWidgetVisible: false,
       isUnfold: true, // 是否展开状态
       switchIcon: 'to-left',
+      renameLock: false,
     }
   },
   created() {
@@ -206,21 +207,26 @@ export default {
         });
         return
       }
-      dashboardService.renameDashboard(item).then(res => {
-        if(res.status === 200) {
-          this.$message({
-            message: '修改名称成功',
-            type: 'success'
-          });
-          this.getDashboardList()
-        } else {
-          this.$message({
-            message: '修改名称失败:'+res.message,
-            type: 'error'
-          });
-        }
-        this.renameId = null
-      })
+      if(!this.renameLock) {
+        this.renameLock = true
+        dashboardService.renameDashboard(item).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '修改名称成功',
+              type: 'success'
+            });
+            this.renameLock = false
+            this.getDashboardList()
+          } else {
+            this.renameLock = false
+            this.$message({
+              message: '修改名称失败:'+res.message,
+              type: 'error'
+            });
+          }
+          this.renameId = null
+        })
+      }
     },
     delDashboard(item) {
       if (item.flag == '0') {

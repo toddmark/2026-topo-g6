@@ -19,7 +19,7 @@
         </span>
         <el-dropdown-menu slot="dropdown" class="login-logout">
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">更改密码</el-dropdown-item>
           <el-dropdown-item>个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item>
           <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
@@ -131,7 +131,7 @@
         <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" append-to-body destroy-on-close @close="resetPasswordDialog">
+    <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" append-to-body destroy-on-close @close="resetPasswordDialog">
       <div class="dialog-wrapper">
         <div class="tip">
           <div class="tip-icon">

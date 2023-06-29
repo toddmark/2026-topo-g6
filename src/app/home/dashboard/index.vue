@@ -9,7 +9,7 @@
               {{ item.label }}
             </div>
           </el-tooltip>
-          <el-input class="label-input" v-model="item.label" v-if="renameId === item.id" autofocus @keyup.enter.native="rename(item)" @blur="rename(item)"></el-input>
+          <el-input class="label-input" v-model="item.label" v-if="renameId === item.id" @keyup.enter.native="rename(item)"></el-input>
           <svg-icon icon-class="rename" title="重命名" style="width: 20px;height: 32px;padding: 0px 2px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
           <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
         </li>
