@@ -58,14 +58,28 @@ export default {
         communicationService.queryCommunicationList().then(res => {
           if(res.status == 200) {
             this.communicationList = res.data
-            this.getData(this.communicationList[0].id)
+            const id = this.communicationList[0].id
+            this.getData(id).then(() => {
+              this.$nextTick(() => {
+                document.querySelectorAll('.com-list li').forEach(ele => {
+                  const did = ele.dataset['did']
+                  if(did == id) {
+                    if(!ele.classList.contains('active')) {
+                      ele.classList.add('active')
+                    }
+                  } else {
+                    ele.classList.remove('active')
+                  }
+                })
+              })
+            })
           } else {
             this.$message.error(res.message);
           }
         })
       },
       getData(id) {   
-        communicationService.queryCommunication(id).then(res => {
+        return communicationService.queryCommunication(id).then(res => {
           this.form = res.data
           this.rules = {...this.baseRules}
           this.form.property = this.form.property? JSON.parse(this.form.property): []
@@ -77,18 +91,6 @@ export default {
             }
           })
           this.testForm.code = this.form.code
-          this.$nextTick(() => {
-            document.querySelectorAll('.com-list li').forEach(ele => {
-              const did = ele.dataset['did']
-              if(did == id) {
-                if(!ele.classList.contains('active')) {
-                  ele.classList.add('active')
-                }
-              } else {
-                ele.classList.remove('active')
-              }
-            })
-          })
         })
       },
       saveCom() {
@@ -116,10 +118,16 @@ export default {
         });
       },
       openTestCom() {
-        this.dialogTestVisible = true
-        this.testForm.receiver = ''
-        this.testForm.title = ''
-        this.testForm.content = ''
+        this.$refs.form.validate((valid) => {
+          if (valid) {
+            this.dialogTestVisible = true
+            this.testForm.receiver = ''
+            this.testForm.title = ''
+            this.testForm.content = ''
+          } else {
+            return false;
+          }
+        });
       },
       testCom() {
         this.$refs.testForm.validate((valid) => {
@@ -159,20 +167,26 @@ export default {
       },
 
       startStop() {
-        communicationService.startStopCommunication(this.form.id).then(res => {
-          if(res.status === 200) {
-            this.$message({
-              message: this.form.status=='1'?'停用成功':'启用成功',
-              type: 'success'
-            });
-            this.getData(this.form.id)
+        this.$refs.form.validate((valid) => {
+          if (valid) {
+            communicationService.startStopCommunication(this.form.id).then(res => {
+              if(res.status === 200) {
+                this.$message({
+                  message: this.form.status=='1'?'停用成功':'启用成功',
+                  type: 'success'
+                });
+                this.getData(this.form.id)
+              } else {
+                this.$message({
+                  message: this.form.status=='1'?'停用失败：':'启用失败：'+res.message,
+                  type: 'error'
+                });
+              }
+            })
           } else {
-            this.$message({
-              message: this.form.status=='1'?'停用失败：':'启用失败：'+res.message,
-              type: 'error'
-            });
+            return false;
           }
-        })
+        });
       },
     },
   };
