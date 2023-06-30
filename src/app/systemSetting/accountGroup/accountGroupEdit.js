@@ -59,6 +59,9 @@ export default {
       multipleSelectionAccountAll: [],
       tableConfigAccountAll: {
         selectMode: "multi",
+        refresh: {
+          topics: "account_change"
+        },
         columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
         { name: "status", label: "状态", width: 10, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 20 },
@@ -97,6 +100,9 @@ export default {
       multipleSelectionRoleAll: [],
       tableConfigRoleAll: {
         selectMode: "multi",
+        refresh: {
+          topics: "role_change"
+        },
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },

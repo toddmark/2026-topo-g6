@@ -29,6 +29,9 @@ export default {
         multipleSelection: [],
         tableConfig: {
           selectMode: "multi",
+          refresh: {
+            topics: "user_change"
+          },
           columns:[
             { name: "name", label: "姓名", width:120, type:"router", router: {name: "personDetail", params: "id"}}, 
             { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:80}, 

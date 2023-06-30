@@ -49,6 +49,9 @@ export default {
       },
       tableConfig: {
         selectMode: "single",
+        refresh: {
+          topics: "report_data_source_change"
+        },
         columns:[
           { name: "name", label: "数据源名称", width:120}, 
           { name: "dsType", label: "数据源类型", type:"enum", enum: "report_ds_type", width:80}, 

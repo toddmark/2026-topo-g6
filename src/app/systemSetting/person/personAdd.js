@@ -57,6 +57,9 @@ export default {
       selectedAccount: null,
       tableConfig: {
         selectMode: "single",
+        refresh: {
+          topics: "account_change"
+        },
         columns: [
           { name: "name", label: "账户", width: 20 },
           { name: "status", label: "状态", width: 10, type: 'template', enum: "sso_account_status" },

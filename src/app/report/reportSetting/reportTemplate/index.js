@@ -20,6 +20,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "report_template_change"
+        },
         columns:[
           { name: "name", label: "模板名称", width:120, type:"router", router: {name: "reportTemplateDetail", params: "id"}}, 
           { name: "version", label: "模板版本", width:80}, 

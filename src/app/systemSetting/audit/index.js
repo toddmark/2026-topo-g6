@@ -7,6 +7,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "null",
+        refresh: {
+          topics: "log_change"
+        },
         columns: [{ name: "bizType", label: "业务", width: 10, sortable: false },
         { name: "module", label: "模块", width: 10 },
         { name: "operator", label: "账户", width: 10 },

@@ -12,6 +12,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "report_rule_change"
+        },
         columns:[
           { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}}, 
           { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80}, 

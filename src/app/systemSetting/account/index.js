@@ -22,6 +22,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "account_change"
+        },
         columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
         { name: "status", label: "状态", width: 10, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 20 },

@@ -6,6 +6,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "account_group_change"
+        },
         columns: [{ name: "name", label: "账户组", width: 20, type: "router", router: { name: "accountGroupInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },

@@ -80,6 +80,9 @@ export default {
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
+        refresh: {
+          topics: "role_change"
+        },
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
@@ -93,6 +96,9 @@ export default {
       selectionPerson: null,
       tableConfigPerson: {
         selectMode: "single",
+        refresh: {
+          topics: "user_change"
+        },
         columns: [
           { name: "name", label: "姓名", width: 120, type: "router", router: { name: "personDetail", params: "id" } },
           { name: "gender", label: "性别", type: "enum", enum: "system_sex", width: 100 },

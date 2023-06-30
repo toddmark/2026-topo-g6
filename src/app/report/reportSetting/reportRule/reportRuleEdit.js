@@ -66,6 +66,9 @@ export default {
       },
       tableConfig: {
         selectMode: "single",
+        refresh: {
+          topics: "report_template_change"
+        },
         columns:[
           { name: "name", label: "模板名称", width:120}, 
           { name: "version", label: "模板版本", width:80}, 

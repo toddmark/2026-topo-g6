@@ -47,6 +47,8 @@
         暂无配置
       </p>
     </div>
+    <hite-beeper v-show="false" type="websocket" topics="dashboard_change"
+      @beep="init"></hite-beeper>
   </div>
 </template>
 

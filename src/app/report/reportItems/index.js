@@ -29,6 +29,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "report_record_change"
+        },
         columns:[{ name: "reportRuleName", label: "报表规则", width:120, search: false},
           { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 

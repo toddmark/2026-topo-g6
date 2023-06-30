@@ -9,6 +9,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "report_data_set_change"
+        },
         columns:[
           { name: "alias", label: "数据集标识", width:100}, 
           { name: "name", label: "数据集名称", width:120, type:"router", router: {name: "dataSetDetail", params: "id"}}, 

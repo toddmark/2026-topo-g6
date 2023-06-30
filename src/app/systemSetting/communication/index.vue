@@ -25,7 +25,7 @@
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="通道名称" prop="name">
-                          <hite-input v-model="form.name"></hite-input>
+                          <hite-input v-model="form.name" readonly></hite-input>
                         </hite-form-item>
                       </el-row>
                     </el-col>

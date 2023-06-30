@@ -167,6 +167,8 @@
         <hite-button type="primary" @click="confirmSettingWidget">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-beeper v-show="false" type="websocket" topics="dashboard_change"
+      @beep="getDashboardList"></hite-beeper>
   </div>
 </template>
 

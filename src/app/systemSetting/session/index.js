@@ -7,6 +7,9 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
+        refresh: {
+          topics: "session_change"
+        },
         columns: [{ name: "sessionId", label: "会话ID", sortable: false, search: false },
         { name: "name", label: "账户" },
         { name: "loginTime", label: "登录时间", type: Date, search: false },
