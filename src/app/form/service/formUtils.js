@@ -1,11 +1,13 @@
-function parseTableConfig(val){
+function parseTableConfig(val, rowAction){
   let tableConfig = {
     selectMode: "multi",
     columns: [],
     sort: { },
     stripe: false,
     operation: {
-      actions: []
+      actions: [
+        { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: rowAction }, 
+        { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: rowAction}]
     },
   };
   if(val != null && val.columns != null && val.columns.length > 0){

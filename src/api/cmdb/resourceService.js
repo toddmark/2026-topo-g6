@@ -6,7 +6,7 @@ const tree = (root) => {
     method: 'get',
     params: {
       roots: root,
-      count:true
+      count: true
     }
   })
 }

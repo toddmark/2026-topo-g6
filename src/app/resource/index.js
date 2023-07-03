@@ -75,6 +75,9 @@ export default {
     },
     batchDelete() {
     },
+    rowAction(row,a,b,c){
+
+    }
   },
   watch: {
     current(val) {
@@ -86,7 +89,7 @@ export default {
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
-              this.tableConfig = formUtils.parseTableConfig(res.data.tableConfig)
+              this.tableConfig = formUtils.parseTableConfig(res.data.tableConfig, this.rowAction);
               this.tableLoaded = true;
             }
           }).catch(err => {

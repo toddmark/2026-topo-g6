@@ -40,7 +40,7 @@ export default {
         columns: [
           { name: "name", label: "标识", width: 100, isRequired: true, sortable: false },
           { name: "label", label: "名称", width: 120, type: 'template', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', isRequired: true, sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', isRequired: true, sortable: false },
           { name: "length", label: "长度", width: 100, sortable: false },
           { name: "decimals", label: "小数位数", width: 100, sortable: false },
           { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },

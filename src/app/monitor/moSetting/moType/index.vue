@@ -111,8 +111,8 @@
                                         disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name == 'label'" type="primary"
                                         @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
-                                        enum="monitor_indicator_data_type" />
+                                      <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
+                                        enum="monitor_indicator_data_type" /> -->
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -130,8 +130,8 @@
                                         disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name == 'label'" type="primary"
                                         @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
-                                        enum="monitor_indicator_data_type" />
+                                      <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
+                                        enum="monitor_indicator_data_type" /> -->
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -150,8 +150,8 @@
                                         disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name == 'label'" type="primary"
                                         @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
-                                        enum="monitor_indicator_data_type" />
+                                      <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
+                                        enum="monitor_indicator_data_type" /> -->
                                     </template>
                                   </hite-static-table>
                                 </div>

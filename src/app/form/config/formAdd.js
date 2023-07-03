@@ -39,7 +39,7 @@ export default {
       this.$router.go(-1)
     },
     save() {
-      if(form.dataSource.name == null || form.dataSource.name == ""){
+      if(this.form.dataSource.name == null || this.form.dataSource.name == ""){
         this.$message.error("类型不能为空");
         return;
       }
@@ -48,9 +48,9 @@ export default {
           if (this.form.label == ''){
             this.form.label = this.form.name
           }
-          // if (this.category == "resource" && this.form.dataSource.name == ''){
+          if (this.category == "resource" && this.form.dataSource.name == ''){
             this.form.dataSource.name = "Resource"
-          // }
+          }
           formService.create(this.form).then(res => {
             if (res.status === 200) {
               this.$message({

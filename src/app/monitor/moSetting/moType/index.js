@@ -89,7 +89,7 @@ export default {
         columns: [
           { name: "name", label: "属性标识", width: 100, sortable: false},
           { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false},
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false},
+          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', sortable: false},
           { name: "description", label: "描述", width: 100, sortable: false },
           { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
           { name: "defaultValue", label: "默认值", width: 100, sortable: false },
@@ -104,7 +104,7 @@ export default {
         columns: [
           { name: "name", label: "属性标识", width: 100, sortable: false},
           { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', sortable: false },
           { name: "description", label: "描述", width: 100, sortable: false },
           { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
           { name: "defaultValue", label: "默认值", width: 100, sortable: false },
