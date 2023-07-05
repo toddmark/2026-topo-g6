@@ -27,7 +27,6 @@
         <div class="action-box">
           <hite-permission-button type="primary" permission="index:dashboard:edit" @click="editDashboard">编辑</hite-permission-button>
         </div>
-        <div class="touch-bar"></div>
       </div>
       <div class="action-box-edit-wrapper" v-if="state === 'edit'">
         <div class="action-box">
@@ -214,24 +213,6 @@
           white-space: nowrap;
           text-overflow: ellipsis;
           overflow: hidden;
-          // &:hover {
-          //   &::after {
-          //     position: absolute;
-          //     content: attr(data-title);
-          //     left: 0;
-          //     top: -20px;
-          //     font-size: 14px;
-          //     font-weight: 400;
-          //     color: #FFFFFF;
-          //     height: 40px;
-          //     line-height: 40px;
-          //     border-radius: 4px ;
-          //     background-color: rgb(4, 89, 189, 0.3);
-          //     box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.5);
-          //     z-index: 9999;
-          //     padding: 0 24px;
-          //   }
-          // }
         }
         .label-input {
           flex: 1;
@@ -275,17 +256,6 @@
           .el-button {
             height: 32px;
           }
-        }
-        .touch-bar {
-          width: 58px;
-          height: 4px;
-          border-radius: 4px;
-          background: #3D4355;
-          position: absolute;
-          top: 4px;
-          left: 50%;
-          transform: translateX(-50%);
-          cursor: pointer;
         }
         &:hover {
           .action-box {
@@ -338,7 +308,6 @@
             padding: 0 18px 0 20px;
             background: #262A35;
             border: 1px solid #3D4355;
-            border-bottom: 0 none;
             border-radius: 8px 8px 0 0;
             position: relative;
             &::before {
@@ -364,6 +333,7 @@
             flex: 1;
             background: #2C303B;
             border: 1px solid #3D4355;
+            border-top: 0 none;
             border-radius: 0 0 8px 8px;
             overflow: hidden;
             position: relative;
@@ -381,19 +351,21 @@
           &.item-header-hide {
             border-radius: 8px 8px 0 0;
             .widget-item-header {
-              display: none;
               position: absolute;
               left: 0;
-              top: -40px;
+              top: 0px;
+              display: flex;
               justify-content: space-between;
               align-items: center;
               width: 100%;
               height: 40px;
               padding: 0 18px 0 20px;
-              background: #262A35;
+              background: transparent;
               border: 1px solid #3D4355;
-              border-bottom: 0 none;
               border-radius: 8px 8px 0 0;
+              z-index: -1;
+              opacity: 0;
+              transition: opacity 0.5s ease-in-out;
             }
             .widget-item-body {
               border-radius: 8px;
@@ -401,10 +373,8 @@
             &:hover {
               border-radius: 0;
               .widget-item-header {
-                display: flex;
-              }
-              .widget-item-body {
-                border-radius: 0 0 8px 8px;
+                z-index: 999;
+                opacity: 1;
               }
             }
           }

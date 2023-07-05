@@ -99,6 +99,7 @@
         flex: 1;
         background: #2C303B;
         border: 1px solid #3D4355;
+        border-top: 0 none;
         border-radius: 0 0 8px 8px;
         overflow: hidden;
         position: relative;
@@ -116,18 +117,21 @@
       &.item-header-hide {
         border-radius: 8px 8px 0 0;
         .widget-item-header {
-          display: none;
           position: absolute;
           left: 0;
-          top: -40px;
+          top: 0px;
+          display: flex;
           justify-content: space-between;
           align-items: center;
           width: 100%;
           height: 40px;
           padding: 0 18px 0 20px;
-          background: #262A35;
+          background: transparent;
           border: 1px solid #3D4355;
           border-radius: 8px 8px 0 0;
+          z-index: -1;
+          opacity: 0;
+          transition: opacity 0.5s ease-in-out;
         }
         .widget-item-body {
           border-radius: 8px;
@@ -135,10 +139,8 @@
         &:hover {
           border-radius: 0;
           .widget-item-header {
-            display: flex;
-          }
-          .widget-item-body {
-            border-radius: 0 0 8px 8px;
+            z-index: 999;
+                opacity: 1;
           }
         }
       }
