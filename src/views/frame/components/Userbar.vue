@@ -280,7 +280,7 @@ export default {
     },
     getPersonInfo() {
       if(this.userInfo.userId != null && this.userInfo.userId != '') {
-        personService.getPersonInfo(this.userInfo.userId).then(res => {
+        personService.getPersonInfo().then(res => {
           if(res.status === 200) {
             this.personForm = res.data? res.data: {}
           } else {
@@ -288,7 +288,7 @@ export default {
           }
         })
       }
-      accountService.queryAccountById(this.userInfo.id).then(res => {
+      accountService.getAccountInfo().then(res => {
         if (res.status === 200) {
           this.accountForm = res.data ? res.data : {}
         } else {

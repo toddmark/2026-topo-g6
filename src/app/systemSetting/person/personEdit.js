@@ -110,7 +110,7 @@ export default {
       else return "red-column";
     },
     getData() {
-      personService.getPersonInfo(this.id).then(res => {
+      personService.getPersonById(this.id).then(res => {
         if(res.status === 200) {
           this.form = res.data? res.data: {}
           this.$nextTick(() => {

@@ -51,7 +51,10 @@ const actions = {
           setToken(token)
           resolve()
         } else {
-          reject(response.message)
+          reject({
+            code: response.status,
+            msg: response.message
+          })
         }
       })
     })

@@ -33,9 +33,16 @@ const editPerson = (params) => {
   })
 }
 
-const getPersonInfo = (id) => {
+const getPersonById = (id) => {
   return ssoRequest({
     url: '/api/v1/sso/user/'+id,
+    method: 'get',
+  })
+}
+
+const getPersonInfo = () => {
+  return ssoRequest({
+    url: '/api/v1/sso/user/getUserInfo',
     method: 'get',
   })
 }
@@ -45,5 +52,6 @@ export default {
   deletePersons,
   savePerson,
   editPerson,
-  getPersonInfo,
+  getPersonById,
+  getPersonInfo
 }

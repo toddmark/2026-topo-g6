@@ -55,13 +55,13 @@ export default {
     getFirstLeaf(data) {
       this.config.selectClass = data.name
       this.rightId = data.id
-      console.log('getFirstLeaf this.rightId:', this.rightId);
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
       })
     },
     getResourceMetrics(data) {
       this.config.selectClass = data.name
+      this.tableConfig.pageNum = 1
       this.rightId = data.id
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.id)
@@ -115,6 +115,10 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
+        selection = selection.filter(sel => sel.resourceClass === this.config.selectClass)
+        if(selection.length === 0) {
+          return
+        }
         this.multipleSelection = selection.map(item => item.id);
         metricsService.deleteMetrics(this.multipleSelection.join(',')).then(res => {
           if(res.status === 200) {

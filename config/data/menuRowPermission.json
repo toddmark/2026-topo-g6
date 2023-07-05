@@ -23,7 +23,7 @@
     {
       "name": "enable",
       "label": "管理状态",
-      "type": "template",
+      "type": "enum",
       "enum": "report_rule_status"
     },
     {
@@ -43,13 +43,12 @@
     {
       "name": "status",
       "label": "最近执行状态",
-      "type": "template",
+      "type": "enum",
       "enum": "report_exec_status"
     },
     { "name": "updatedBy", "label": "执行人" }
   ],
   "reportItems": [
-    { "name": "reportRuleName", "label": "报表规则" },
     { "name": "reportName", "label": "报表名称", "type": "router" },
     { "name": "createdTime", "label": "开始时间", "type": "Date" },
     { "name": "endTime", "label": "结束时间", "type": "Date" },
@@ -57,7 +56,7 @@
     {
       "name": "status",
       "label": "执行状态",
-      "type": "template",
+      "type": "enum",
       "enum": "report_exec_status"
     },
     {

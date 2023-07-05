@@ -37,7 +37,7 @@ export default {
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 
           { name: "endTime", label: "结束时间", type: Date, width:100}, 
           { name: "duration", label: "总耗时(秒)", type:"template", width:100}, 
-          { name: "status", label: "执行状态", type:"template", enum: 'report_exec_status', width:100}, 
+          { name: "status", label: "执行状态", type:"template", width:100}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
           { name: "operator", label: "执行人", width:100}],
         operation:{
@@ -90,7 +90,6 @@ export default {
           })
         })
         this.rulesData[0].label = `所有(${totalCount})`
-        this.$refs.table.reloadData();
       })
     },
     nodeClick(data,node) {

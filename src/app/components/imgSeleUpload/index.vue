@@ -10,7 +10,7 @@
     >
     <div class="title">
       <a @click="uploadImg">上传</a>
-      <a @click="comfirmUpload" :class="[{active: sysCode != ''}, 'syscomfirm']">确认</a>
+      <a @click="comfirmUpload" :class="[{active: sysCode != ''}, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
     </div>
     <form ref="fileform">
       <input type="file" ref="fileInput" style="display: none;" @change="fileChange" />
@@ -65,8 +65,8 @@
       const categoryParam = this.insetType === 'avatar'? 'avatar.default': this.insetType === 'menu'? 'menu.system': ''
       const config = {filters: []}
       config.category = categoryParam
-      config.pageNum = 1,
-      config.pageSize = 10000,
+      config.pageNum = 1
+      config.pageSize = 10000
       iconService.queryIconList(config).then(res => {
         this.codeList = res.data.rows.map(row => row.code)
       })

@@ -10,7 +10,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getMetricsList">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getMetricsList">
             <template #headers>
               <hite-permission-button type="primary" permission="monitor:indicator:add" @click="addMetrics">新增</hite-permission-button>
               <hite-permission-button type="primary" permission="monitor:indicator:del" @click="batchDelMetrics">删除</hite-permission-button>

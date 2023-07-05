@@ -12,7 +12,7 @@
         iWorx-NMS工业网管软件
       </p>
       <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
-        <hite-form-item prop="name">
+        <hite-form-item prop="name" style="margin-bottom: 32px; position: relative;">
           <hite-input
             ref="name"
             v-model="loginForm.name"
@@ -23,10 +23,10 @@
             autocomplete="on">
             <svg-icon slot="prefix" icon-class="user" />
           </hite-input>
+          <div class="login-err" v-if="loginMsg && loginMsg.code === 3000"><span>{{ loginMsg.msg }}</span></div>
         </hite-form-item>
-  
         <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-          <hite-form-item prop="password">
+          <hite-form-item prop="password" style="margin-bottom: 24px; position: relative;">
             <hite-input
               :key="passwordType"
               ref="password"
@@ -45,17 +45,16 @@
                 <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
               </span>
             </hite-input>
+            <div class="login-err" v-if="loginMsg && loginMsg.code === 3001"><span>{{ loginMsg.msg }}</span></div>
           </hite-form-item>
         </hite-tooltip>
         <hite-row>
           <hite-col :span="12">
-            <hite-form-item prop="name">
-              <hite-checkbox v-model="remember"></hite-checkbox>
-              <span style="height: 22px;font-size: 14px;font-weight: 400;color: #565656;line-height: 22px;">记住密码</span>
-            </hite-form-item>
+            <hite-checkbox v-model="remember"></hite-checkbox>
+            <span style="height: 22px;font-size: 14px;font-weight: 400;color: #565656;line-height: 22px;">记住密码</span>
           </hite-col>
           <hite-col :span="12" style="text-align: right;">
-            <el-link type="primary">忘记密码?</el-link>
+            <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; line-height: 22px;">忘记密码?</el-link>
           </hite-col>
         </hite-row>
   
@@ -66,6 +65,28 @@
     <div class="copy-right">
       <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
     </div>
+    <hite-dialog
+      :visible.sync="lockAccountVisible"
+      width="30%"
+      :close-on-click-modal="false"
+      @close="lockAccountVisible = false"
+      :close-on-press-escape="false"
+      destroy-on-close
+      custom-class="account-lock-dialog"
+    >
+      <div slot="title" class="dialog-title">
+        <svg-icon
+          icon-class="blue-warn"
+          style="width: 24; height: 24; vertical-align: middle;"
+          class-name="blue-warn"
+        />
+        <span style="margin-left: 8px;">账户锁定</span>
+      </div>
+      <p class="text">{{ loginMsg && loginMsg.msg }}</p>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="lockAccountVisible = false">确认</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -97,7 +118,9 @@ export default {
       remember: false,
       redirect: undefined,
       otherQuery: {},
-      version: PRO_VERSION
+      version: PRO_VERSION,
+      loginMsg: null,
+      lockAccountVisible: false
     }
   },
   watch: {
@@ -153,6 +176,7 @@ export default {
           this.loading = true
           this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
+              this.loginMsg = null
               const p1 = category.init()
               const initCache = cacheService.initCache();
               const p4 = this.$store.dispatch('user/getUserInfo')
@@ -173,10 +197,20 @@ export default {
                 Cookies.remove('password')
               }
             })
-            .catch((err) => {
-              console.log('handleLogin err:', err);
+            .catch((errObj) => {
+              console.log('handleLogin err:', errObj.msg);
               this.loading = false
-              this.$message.error(err);
+              if(errObj.code === 3000) {
+                this.loginMsg = errObj
+              } else if(errObj.code === 3001) {
+                this.loginMsg = errObj
+              } else if(errObj.code === 3002 || errObj.code === 3003) {
+                this.loginMsg = errObj
+                this.lockAccountVisible = true
+              } else {
+                this.loginMsg = null
+                this.$message.error(errObj.msg);
+              }
             })
         } else {
           console.log('error submit!!')
@@ -330,6 +364,16 @@ export default {
           }
         }   
       }
+      .login-err {
+        position: absolute;
+        left: 0;
+        bottom: -20px;
+        height: 18px;
+        font-size: 12px;
+        font-weight: 400;
+        color: #FF3131;
+        line-height: 18px;
+      }
     }
     .version {
       height: 22px;
@@ -345,6 +389,43 @@ export default {
       margin: 0;
     }
   }
-
+  ::v-deep {
+    .account-lock-dialog {
+      .el-dialog__header {
+        background: #FFFFFF;
+        border: 0 none;
+        height: 52px;
+        line-height: 24px;
+        padding-top: 28px;
+        .el-dialog__headerbtn {
+          top: 28px;
+          transform: translateY(0);
+          .el-icon {
+            color: #666666;
+          }
+        }
+        .dialog-title {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+        }
+      }
+      .el-dialog__body {
+        background: #FFFFFF;
+        padding: 16px 24px 16px;
+        .text {
+          font-size: 14px;
+          font-weight: 400;
+          color: rgba(0,0,0,0.6);
+          padding-left: 32px;
+          margin: 0;
+        }
+      }
+      .el-dialog__footer {
+        background: #FFFFFF;
+        border: 0 none;
+      }
+    }
+  }
 }
 </style>

@@ -51,6 +51,13 @@ const queryAccountById = (id) => {
     id
   })
 }
+
+const getAccountInfo = () => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/getAccountInfo',
+    method: 'get',
+  })
+}
 //通过id查询角色信息
 const getRolesByAccountId = (id) => {
   return ssoRequest({
@@ -82,6 +89,7 @@ export default {
   editAccount,
   getRolesByAccountId,
   queryAccountById,
+  getAccountInfo,
   accountStatus,
   cacheAccountMap,
 }

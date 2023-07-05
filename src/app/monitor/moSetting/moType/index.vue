@@ -255,8 +255,8 @@
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row v-if="propForm.dataType !== 'component'">
-          <hite-col :span="12">
+        <hite-row v-if="propForm.dataType !==  'component'">
+          <hite-col :span="12"  v-if="propForm.dataType === 'float' || propForm.dataType === 'double'">
             <hite-form-item label="小数位数" prop="decimals">
               <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
             </hite-form-item>
