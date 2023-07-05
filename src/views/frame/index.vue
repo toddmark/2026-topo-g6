@@ -83,7 +83,7 @@
           style="width: 24; height: 24; vertical-align: middle;"
           class-name="blue-warn"
         />
-        <span style="margin-left: 8px;">当前账户信息变动需要登出系统，是否立即执行？</span>
+        <span class="desc">当前账户信息变动需要登出系统，是否立即执行？</span>
       </p>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="accountChangeVisible=false">稍后执行</hite-button>
@@ -217,6 +217,14 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
+      .desc {
+        margin-left: 8px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #FFFFFF;
+        height: 20px;
+        line-height: 20px;
+      }
     }
   }
 }
