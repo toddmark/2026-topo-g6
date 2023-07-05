@@ -67,8 +67,29 @@
         </el-container>
       </el-main>
     </el-container>
-    
     <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
+    <hite-dialog title="提示" 
+      :visible.sync="accountChangeVisible" 
+      width="30%"
+      destroy-on-close 
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      @close="accountChangeVisible=false"
+      custom-class="account-change-dialog"
+      >
+      <p class="text">
+        <svg-icon
+          icon-class="blue-warn"
+          style="width: 24; height: 24; vertical-align: middle;"
+          class-name="blue-warn"
+        />
+        <span style="margin-left: 8px;">当前账户信息变动需要登出系统，是否立即执行？</span>
+      </p>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="accountChangeVisible=false">稍后执行</hite-button>
+        <hite-button type="primary" @click="toLogout">立即登出</hite-button>
+      </div>
+    </hite-dialog>
   </el-container>
 </template>
 
@@ -187,6 +208,15 @@
         background: linear-gradient(180deg, #006EF0 0%, #0459BD 100%);
         border-bottom: 2px solid #147BF4;
       }
+    }
+  }
+}
+::v-deep {
+  .account-change-dialog {
+    .text {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
     }
   }
 }

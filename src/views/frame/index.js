@@ -33,7 +33,9 @@ export default {
       beforeLastCloseWidth: -1,
       switchIcon: 'to-left',
       beforeLwidth: null,
-      topics: ['meta_resource', 'meta_component']
+      topics: ['meta_resource', 'meta_component'],
+      accountRoleChangeTopic: null,
+      accountChangeVisible: false
     }
   },
   mixins: [ResizeMixin],
@@ -62,8 +64,8 @@ export default {
   },
   created() {
     const userInfo = this.$store.getters.userInfo
-    const accountRoleChangeTopic = 'account_role_change_' + userInfo.id
-    this.topics.push(accountRoleChangeTopic)
+    this.accountRoleChangeTopic = 'account_role_change_' + userInfo.id
+    this.topics.push(this.accountRoleChangeTopic)
     this.initLeftMenu()
   },
   mounted() {
@@ -154,7 +156,13 @@ export default {
       this.menuItem = menuItem
     },
     reloadCache(messages){
-      console.log('reloadCache:', messages);
+      if(messages && Object.keys(messages).includes(this.accountRoleChangeTopic)) {
+        this.accountChangeVisible = true
+      }
+    },
+    async toLogout() {
+      await this.$store.dispatch('user/userLogout')
+      this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     }
   },
   beforeCreate() {
