@@ -235,7 +235,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12" v-if="propForm.dataType !== 'component'">
-            <hite-form-item label="数据长度" prop="length">
+            <hite-form-item label="字符长度" prop="length">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
@@ -321,7 +321,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12" v-if="propDetailData.dataType !== 'component'">
-            <hite-form-item label="数据长度">
+            <hite-form-item label="字符长度">
               <hite-input v-model="propDetailData.length" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
