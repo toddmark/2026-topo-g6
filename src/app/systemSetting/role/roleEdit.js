@@ -511,8 +511,8 @@ export default {
             message: '编辑成功',
             type: 'success'
           });
-          roleService.refreshCache(this.$route.params.id)
-          this.$toPage({ name: "role", }, true)
+          // roleService.refreshCache(this.$route.params.id)
+          // this.$toPage({ name: "role", }, true)
         } else {
           this.$message.error(res.message);
         }

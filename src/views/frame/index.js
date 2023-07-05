@@ -32,7 +32,8 @@ export default {
       // isUnfold: true, // 是否展开状态
       beforeLastCloseWidth: -1,
       switchIcon: 'to-left',
-      beforeLwidth: null
+      beforeLwidth: null,
+      topics: ['meta_resource', 'meta_component']
     }
   },
   mixins: [ResizeMixin],
@@ -60,9 +61,9 @@ export default {
   watch: {
   },
   created() {
-    // if(this.$route.meta && this.$route.meta.navs && this.$route.meta.navs.length > 0) {
-    //   this.navs = this.$route.meta.navs
-    // }
+    const userInfo = this.$store.getters.userInfo
+    const accountRoleChangeTopic = 'account_role_change_' + userInfo.id
+    this.topics.push(accountRoleChangeTopic)
     this.initLeftMenu()
   },
   mounted() {
@@ -153,6 +154,7 @@ export default {
       this.menuItem = menuItem
     },
     reloadCache(messages){
+      console.log('reloadCache:', messages);
     }
   },
   beforeCreate() {

@@ -68,7 +68,7 @@
       </el-main>
     </el-container>
     
-    <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :type="'beeper'" :topics="['meta_resource', 'meta_component']" @beep="reloadCache"></hite-beeper>
+    <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :type="'beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
   </el-container>
 </template>
 
