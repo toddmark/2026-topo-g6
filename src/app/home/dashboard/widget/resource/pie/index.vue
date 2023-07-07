@@ -43,17 +43,54 @@
               legend: {
                 show: false
               },
+              graphic: {
+                  type:"group",
+                  left:"center",
+                  top:"center",
+                  children: [
+                    { // 图形中间文字
+                      type:"text",
+                      left:"center",
+                      top:"bottom",
+                      style:{
+                        text: sum,
+                        height: 40,
+                        lineHeight: 40,
+                        fontSize: 32,
+                        fontWeight: 600,
+                        fill: 'rgba(255, 255, 255, 1)',
+                      }
+                    },
+                    { // 图形中间文字
+                      type:"text",
+                      left:"center",
+                      top:"top",
+                      style:{
+                        text: '资源总数',
+                        height: 26,
+                        lineHeight: 26,
+                        fontSize: 14,
+                        fontWeight: 400,
+                        fill: 'rgba(255, 255, 255, 0.8)',
+                      }
+                    }
+                  ]
+              },            
               series: [
               {
                   type: 'pie',
-                  radius: '50%',
-                  data: this.form.map(item => ({value: item.count, name: item.label + '：' + item.count + '(' + (100 * item.count / sum).toFixed(2) + '%)'})),
+                  center: ['50%', '50%'],
+                  radius: ['30%', '50%'],
+                  data: this.form.map(item => ({value: item.count, name: item.label + '：' + item.count + '(' + (sum != 0? (100 * item.count / sum).toFixed(2): 0) + '%)'})),
                   emphasis: {
                     itemStyle: {
                       shadowBlur: 10,
                       shadowOffsetX: 0,
                       shadowColor: 'rgba(0, 0, 0, 0.5)'
                     }
+                  },
+                  label: {
+                    show: this.settingData.showLegend
                   }
                 }
               ]
@@ -71,6 +108,7 @@
             this.form = res.data
             let sum = 0
             this.form.forEach(item => sum += item.count)
+            this.options.graphic.children[0].style.text = sum
             this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label + '：' + item.count + '(' + (100 * item.count / sum).toFixed(2) + '%)'})))
             this.myChart.setOption(this.options, true)
           } else {

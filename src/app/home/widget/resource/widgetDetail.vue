@@ -49,7 +49,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="显示标签">
+                    <hite-form-item label="显示标签" v-if="form.chartType !== 'line'">
                       <hite-checkbox v-model="form.showLegend"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
