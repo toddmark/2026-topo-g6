@@ -21,9 +21,8 @@ const get = (form, id) => {
 //通过标识查询
 const deleteOne = (form, ids) => {
   return opsRequest({
-    url: 'api/v1/form_data/' + ids,
-    method: 'delete',
-    data: names
+    url: 'api/v1/form_data/' + form + '/' + ids,
+    method: 'delete'
   })
 }
 

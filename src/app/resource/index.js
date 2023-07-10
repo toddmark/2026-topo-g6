@@ -71,16 +71,37 @@ export default {
       });
     },
     addClick() {
-      this.$toPage({ name: "resourceAdd", params: { meta: this.current }, query: { form: this.formName} });
+      this.$toPage({ name: "resourceAdd", params: { meta: this.current }, query: { form: this.formName } });
     },
     batchDelete() {
     },
-    rowAction(row, index, action){
-      if(action == "edit"){
-        this.$toPage({ name: "resourceEdit", params: {id: row.id, meta: row.metaClass}, query: { form: this.formName } });
-      }else if(action == "delete"){
-
+    rowAction(row, index, action) {
+      if (action == "edit") {
+        this.editAction(row);
+      } else if (action == "delete") {
+        this.$confirm('确认删除吗?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.deleteAction(row);
+        }).catch(() => {
+        })
       }
+    },
+    editAction(row){
+      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
+    },
+    deleteAction(row){
+      formDataService.deleteOne(this.formName, row.id).then(res => {
+        if(res.status == 200){
+          this.$message.success("删除成功");
+        }else{
+          this.$message.error("删除失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("删除失败:" + err);
+      })
     }
   },
   watch: {

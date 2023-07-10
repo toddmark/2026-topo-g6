@@ -1,5 +1,8 @@
 function parseTableConfig(val, rowAction){
   let tableConfig = {
+    refresh: {
+      topics: "meta_object_resource_change"
+    },
     selectMode: "multi",
     columns: [],
     sort: { },

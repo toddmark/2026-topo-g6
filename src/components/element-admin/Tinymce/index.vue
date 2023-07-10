@@ -213,10 +213,6 @@ export default {
     imageSuccessCBK(arr) {
       arr.forEach(v => window.tinymce.get(this.tinymceId).insertContent(`<img class="wscnph" src="${v.url}" >`))
     }
-    // editor(inst) { 
-    //     alert("Editor: " + inst.editorId + " is now initialized."); 
-    //     debugger
-    // } 
   }
 }
 </script>
