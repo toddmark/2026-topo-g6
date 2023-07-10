@@ -51,7 +51,6 @@ export default {
     };
   },
   created() {
-    debugger;
     this.currentValue = this.value;
     if (this.scripts != null) {
       this.scriptMap = this.scripts;

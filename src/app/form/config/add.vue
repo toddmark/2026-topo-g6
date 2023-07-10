@@ -80,7 +80,7 @@
     </div>
   </template>
     
-    <script src="./add.js">
+  <script src="./add.js">
   </script>
   
   <style lang="scss" scoped>

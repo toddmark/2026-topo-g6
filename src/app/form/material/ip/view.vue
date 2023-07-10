@@ -55,7 +55,6 @@ export default {
     };
   },
   created() {
-    debugger;
       this.setCurrentValue(this.value);
   },
   watch: {

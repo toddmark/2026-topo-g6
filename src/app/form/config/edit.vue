@@ -67,7 +67,6 @@
 </template>
   
 <script src="./edit.js">
-import overview from '../editor/tab/overview.vue';
 </script>
 
 <style lang="scss" scoped>
