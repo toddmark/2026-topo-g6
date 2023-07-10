@@ -71,12 +71,16 @@ export default {
       });
     },
     addClick() {
-      this.$toPage({ name: "resourceAdd", query: { form: this.formName, meta: this.current } });
+      this.$toPage({ name: "resourceAdd", params: { meta: this.current }, query: { form: this.formName} });
     },
     batchDelete() {
     },
-    rowAction(row,a,b,c){
+    rowAction(row, index, action){
+      if(action == "edit"){
+        this.$toPage({ name: "resourceEdit", params: {id: row.id, meta: row.metaClass}, query: { form: this.formName } });
+      }else if(action == "delete"){
 
+      }
     }
   },
   watch: {

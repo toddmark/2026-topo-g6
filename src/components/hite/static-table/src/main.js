@@ -136,9 +136,9 @@ export default {
         return moment(v).format("YYYY-MM-DD HH:mm:ss");
       }
     },
-    onRowAction(row, index, act) {
+    onRowAction(row, index, act, action) {
       if (act != null && typeof (act) === 'function') {
-        act(row, index);
+        act(row, index, action.name);
       } else {
         this.$message.error("未定义操作");
       }
@@ -148,7 +148,7 @@ export default {
       for (let raw of this.config.operation.actions) {
         let action = JSON.parse(JSON.stringify(raw));
         action.act = ()=>{
-          raw.act(row, index);
+          raw.act(row, index, action.name);
         }
         let v = true;
         if (raw.validate != null && typeof (raw.validate) === 'function') {
@@ -303,14 +303,14 @@ export default {
     }
   },
   computed: {
-    ipFormate(v) {
-      let ipAdress = []
-      v && v.split('.').forEach(element => {
-        element = ~~element.toString();
-        ipAdress.push(element)
-      });
-      return v ? ipAdress.join('.') : ''
-    },
+    // ipFormate(v) {
+    //   let ipAdress = []
+    //   v && v.split('.').forEach(element => {
+    //     element = ~~element.toString();
+    //     ipAdress.push(element)
+    //   });
+    //   return v ? ipAdress.join('.') : ''
+    // },
     actionWidth(){
       let res = 80;
       if(this.config.operation != null){

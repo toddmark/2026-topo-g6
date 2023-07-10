@@ -66,7 +66,7 @@
   </div>
 </template>
   
-<script src="./formEdit.js">
+<script src="./edit.js">
 import overview from '../editor/tab/overview.vue';
 </script>
 

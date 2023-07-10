@@ -19,7 +19,7 @@ export default {
   },
   created() {
     let name = this.$route.query.form;
-    this.object.metaClass = this.$route.query.meta;
+    this.object.metaClass = this.$route.params.meta;
     formService.get(name).then(res => {
       if (res.status == 200) {
         this.form = res.data;

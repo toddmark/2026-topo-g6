@@ -147,7 +147,7 @@ function buildFormChild(route,subRoute, path, navs, pRouteNames) {
 function buildAdd(subRoute, path, navs, pRouteNames) {
   return {
     path: path + "/" + path + "Add",
-    component: (resolve) => require([`@/app/${"form/config/formAdd.vue"}`], resolve),
+    component: (resolve) => require([`@/app/${"form/config/add.vue"}`], resolve),
     name: subRoute.name + "Add",
     alwaysShow: true,
     meta: {
@@ -164,7 +164,7 @@ function buildAdd(subRoute, path, navs, pRouteNames) {
 function buildEdit(subRoute, path, navs, pRouteNames) {
   return {
     path: path + "/" + path + "Edit/:name",
-    component: (resolve) => require([`@/app/${"form/config/formEdit.vue"}`], resolve),
+    component: (resolve) => require([`@/app/${"form/config/edit.vue"}`], resolve),
     name: subRoute.name + "Edit",
     alwaysShow: true,
     meta: {
@@ -181,7 +181,7 @@ function buildEdit(subRoute, path, navs, pRouteNames) {
 function buildDetail(subRoute, path, navs, pRouteNames) {
   return {
     path: path + "/" + path + "Detail/:name",
-    component: (resolve) => require([`@/app/${"form/config/formDetail.vue"}`], resolve),
+    component: (resolve) => require([`@/app/${"form/config/view.vue"}`], resolve),
     name: subRoute.name + "Detail",
     alwaysShow: true,
     meta: {

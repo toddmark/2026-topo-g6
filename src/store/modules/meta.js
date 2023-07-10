@@ -8,8 +8,8 @@ const meta = {
         SET_RESOURCE_META: (state, resource) => {
             state.resource = resource
         },
-        SET_COMPONENT_META: (state, resource) => {
-            state.resource = resource
+        SET_COMPONENT_META: (state, component) => {
+            state.component = component
         },
     },
     actions: {

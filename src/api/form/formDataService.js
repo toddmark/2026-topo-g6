@@ -11,9 +11,9 @@ const page = (form, model) => {
 }
 
 //通过标识查询
-const get = (name) => {
+const get = (form, id) => {
   return opsRequest({
-    url: 'api/v1/form_data/' + name,
+    url: 'api/v1/form_data/' + form + "/" + id,
     method: 'get'
   })
 }

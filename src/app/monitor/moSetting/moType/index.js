@@ -157,6 +157,7 @@ export default {
     },
   },
   created() {
+    debugger;
     this.resourceList = this.$store.getters.resourceMeta
     this.getData()
   },

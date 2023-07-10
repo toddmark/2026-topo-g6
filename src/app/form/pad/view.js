@@ -1,0 +1,138 @@
+import formUtils from "@/app/form/service/formUtils";
+import scriptUtils from "@/app/form/service/scriptUtils";
+import warehouse from "@/app/form/material/warehouse.js";
+
+export default {
+  model: {
+    prop: ["value"],
+    event: ["change"],
+  },
+  props: {
+    value: {},
+    element: {
+      required: false,
+      type: Object,
+    },
+    mode: {
+      required: true,
+    },
+    form: {
+      required: false,
+    },
+    temp: {
+      required: false,
+    },
+    depth: {
+      type: Number,
+      default() {
+        return 1;
+      },
+    },
+    readonly: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+  },
+  data() {
+    return {
+      currentValue: null,
+      scriptMap: {},
+      tp: null,
+    };
+  },
+  created() {
+    debugger;
+    this.currentValue = this.value;
+    if (this.scripts != null) {
+      this.scriptMap = this.scripts;
+    }
+  },
+  watch: {
+    value: {
+      handler(val) {
+        this.currentValue = val;
+      },
+      deep: true,
+    },
+    currentValue(val) {
+      this.$emit("change", val);
+    },
+  },
+  components: {},
+  methods: {
+    onFocus(event) {
+      scriptUtils.elementScript(this.element, "focus", event, this.form.scripts, this.currentValue, this.getMode());
+    },
+    onBlur(event) {
+      scriptUtils.elementScript(this.element, "blur", event, this.form.scripts, this.currentValue, this.getMode());
+    },
+    onChange(val) {
+      // scriptUtils.elementScript(this.element, "change", val, this.form.scripts, this.currentValue, this.getMode());
+      this.$emit("dirty", val);
+    },
+    onDirty() {
+      this.$emit("dirty");
+    },
+    $validate() {
+      if (this.$refs.viewpad != null && this.$refs.viewpad.$validate != null && this.localHidden != true) {
+        return new Promise((resolve, reject) => {
+          this.$refs.viewpad.$validate().then(res => {
+            resolve(res);
+          }).catch(err => {
+            reject(err);
+          });
+        });
+      } else {
+        return new Promise((resolve, reject) => {
+          resolve(true);
+        });
+      }
+    },
+    getMode(action) {
+      let mode = JSON.parse(JSON.stringify(this.mode));
+      if (mode.type == "edit") {
+        mode.id = this.currentValue.id;
+      }
+      mode.action = action;
+    },
+  },
+  computed: {
+    isGroup() {
+      return formUtils.isGroupType(this.element.type);
+    },
+    view() {
+      let config = warehouse.getConfig(this.element.type);
+      return config.view;
+    },
+    localHidden() {
+      if (this.hidden == true) {
+        return true;
+      }
+
+      if (this.element.hidden == true) {
+        return true;
+      }
+      return false;
+    },
+    localReadonly() {
+      if (this.readonly == true) {
+        return true;
+      }
+
+      if (this.element.readonly == true) {
+        return true;
+      }
+      return false;
+    },
+  },
+};

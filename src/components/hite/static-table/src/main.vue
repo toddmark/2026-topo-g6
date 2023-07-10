@@ -55,9 +55,9 @@
           <span v-else-if="column.type === 'text'">
             {{ getCellValue(scope.row, column.name) }}
           </span>
-          <span v-else-if="column.type === 'ip'">
+          <!-- <span v-else-if="column.type === 'ip'">
             <el-col>{{ getCellValue(scope.row, column.name) | ipFormate}}</el-col>
-          </span>
+          </span> -->
           <span v-else-if="column.type === 'input'">
             <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
           </span>
@@ -79,7 +79,7 @@
               :label="action.label"
               v-if="action.isPermission=='false' || action.isPermission == false"
               :timeout="action.immediate? 0: 1000"
-              @click="onRowAction(scope.row, scope.$index, action.act)">
+              @click="onRowAction(scope.row, scope.$index, action.act, action)">
             </hite-button>
             <hite-permission-button :style="index!==0? 'margin-left:8px': ''" size="mini" type="text" 
               :icon="action.icon" :disabled="action.disabled"
@@ -87,7 +87,7 @@
               :permission="action.permission"
               v-else
               :timeout="action.immediate? 0: 1000"
-              @click="onRowAction(scope.row, scope.$index, action.act)">
+              @click="onRowAction(scope.row, scope.$index, action.act, action)">
             </hite-permission-button>
         </el-tooltip>
       </template>

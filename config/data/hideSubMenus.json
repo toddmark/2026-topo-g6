@@ -298,19 +298,19 @@
   "resourceDB": [
     {
       "name": "resourceAdd",
-      "path": "add",
+      "path": "add/:meta",
       "url": "resource/add.vue",
       "title": "新增资源"
     },
     {
       "name": "resourceEdit",
-      "path": "edit/:id",
+      "path": "edit/:meta/:id",
       "url": "resource/edit.vue",
       "title": "编辑资源"
     },
     {
       "name": "resourceView",
-      "path": "view/:id",
+      "path": "view/:meta/:id",
       "url": "resource/view.vue",
       "title": "资源详情"
     }
