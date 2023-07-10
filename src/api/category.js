@@ -101,7 +101,16 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         },
         children: []
       };
-      if (category.url == null || category.url == "") {
+      if(category.type === 'dashboard' && (category.url == null || category.url == "")) {
+        category.url = "@/app/components/dashboardMeta/index.vue";
+        subRoute.component = () => import(`@/app/components/dashboardMeta/index.vue`);
+        if (category.parameters != null) {
+          if (category.parameters.props != null) {
+            subRoute.props = category.parameters.props;
+            Object.assign(subRoute.props, {name: subRoute.name})
+          }
+        }
+      } else if (category.type !== 'dashboard' && (category.url == null || category.url == "")) {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       } else if (category.url == "form/config/index.vue") {
@@ -110,8 +119,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         subRoute.props = category.parameters.props;
         Object.assign(subRoute.props, {name: subRoute.name})
         buildFormChild(route,subRoute, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames);
-      }
-      else {
+      } else {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         if (category.parameters != null) {
           if (category.parameters.props != null) {

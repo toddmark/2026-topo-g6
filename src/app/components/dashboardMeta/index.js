@@ -1,14 +1,14 @@
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
-import ResourceDialog from '../dashboard/widget/resource/dialog.vue'
-import ResourceChart from '../dashboard/widget/resource/chart.vue'
-import Ip_statusDialog from '../dashboard/widget/ip_status/dialog.vue'
-import Ip_statusChart from '../dashboard/widget/ip_status/chart.vue'
+import ResourceDialog from '@/app/home/dashboard/widget/resource/dialog.vue'
+import ResourceChart from '@/app/home/dashboard/widget/resource/chart.vue'
+import Ip_statusDialog from '@/app/home/dashboard/widget/ip_status/dialog.vue'
+import Ip_statusChart from '@/app/home/dashboard/widget/ip_status/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
 export default {
-  name: 'overview',
+  name: 'dashboardMeta',
   props: {
     dashboardName: null,
   },
@@ -34,7 +34,7 @@ export default {
     this.init()
   },
   mounted() {
-    const contextWidth = document.querySelector('.main').offsetWidth
+    const contextWidth = document.querySelector('.dashboardMeta-main').offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
@@ -75,7 +75,7 @@ export default {
     },
     resize() {
       this.$nextTick(() => {
-        const contextWidth = document.querySelector('.main').offsetWidth
+        const contextWidth = document.querySelector('.dashboardMeta-main').offsetWidth
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })

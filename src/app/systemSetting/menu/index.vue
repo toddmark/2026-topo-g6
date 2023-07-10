@@ -181,6 +181,7 @@
                             :enum="'sso_menu_type'"
                             :placeholder="isReadonly? '': '请选择'"
                             :disabled="isReadonly || form.name === 'overview'"
+                            @change="menuTypeChange"
                           ></hite-select>
                         </hite-form-item>
                         <hite-form-item label="表单"

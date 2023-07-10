@@ -62,6 +62,7 @@
     .filter-panel-header {
       height: 36px;
       border: 1px solid #20242F;
+      border-bottom: 0 none;
       padding: 0 12px;
       line-height: 34px;
       .add-filter {
@@ -79,12 +80,16 @@
       border: 1px solid #20242F;
       // border-top: 0 none;
       .header-title {
+        height: 40px;
         display: flex;
         align-items: center;
         border-bottom: 1px solid #20242F;
         .col {
+          height: 100%;
+          line-height: 38px;
           padding-left: 12px;
           padding-right: 12px;
+          color: #fff;
           &:nth-child(n+2) {
             border-left: 1px solid #20242F;
           }

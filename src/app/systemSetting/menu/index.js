@@ -262,6 +262,16 @@ export default {
         this.form.title = this.form.name     
       }
     },
+    menuTypeChange(val) {
+      if(val === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
+        this.form.parameters = {
+          ...this.form.parameters,
+          props: {
+            dashboardName: null
+          }
+        }
+      }
+    },
     //wait，搜索时用。对树节点进行筛选时执行的方法，返回 true 表示这个节点可以显示，返回 false 则表示这个节点会被隐藏
     filterNode(value, data) {
       if (!value) return true;
