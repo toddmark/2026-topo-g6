@@ -95,7 +95,7 @@ export default {
                 if (res.status === 200) {
                   const metrics = res.data
                   item.indicatorLabel = metrics.label
-                  if(!item.conditions || JSON.stringify(item.conditions) == "{}") {
+                  if(!item.conditions || !item.conditions.filters || item.conditions.filters.length === 0) {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
                   } else {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
