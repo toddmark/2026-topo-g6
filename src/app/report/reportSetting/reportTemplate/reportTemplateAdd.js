@@ -15,7 +15,6 @@ export default {
         createdTime: "",
         file: "",
         description: "",
-        file: "",
         flag: "1",
         name: "",
         updatedBy: "",
@@ -83,7 +82,12 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.$toPage({name: 'reportTemplate'}, true)
+              this.$toPage({
+                name: 'reportTemplateEdit',
+                params: {
+                  id: res.data
+                }
+              }, true)
             } else {
               this.$message.error(res.message);
             }

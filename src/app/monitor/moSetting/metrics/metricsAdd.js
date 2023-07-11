@@ -189,7 +189,16 @@ export default {
                 message: "保存成功",
                 type: 'success'                                
               });
-              this.$toPage({ name: 'metrics' }, true)
+        
+              this.$toPage({
+                name: 'metricsEdit',
+                query: {
+                  selectClass: this.form.resourceClass
+                },
+                params: {
+                  id: res.data.id
+                }
+              }, true)
             } else {
               this.$message.error(res.message);
             }

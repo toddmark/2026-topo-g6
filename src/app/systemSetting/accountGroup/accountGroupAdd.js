@@ -299,6 +299,12 @@ export default {
             type: 'success'
           })
           this.$toPage({ name: "accountGroup", }, true);
+          this.$toPage({
+            name: "accountGroupEdit",
+            params: {
+              id: res.data
+            },
+          }, true)
         } else {
           this.$message.error(res.message)
         }

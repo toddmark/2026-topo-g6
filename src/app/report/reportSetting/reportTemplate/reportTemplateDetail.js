@@ -20,7 +20,6 @@ export default {
         createdTime: "",
         file: "",
         description: "",
-        file: "",
         flag: "",
         id: 0,
         name: "",

@@ -178,7 +178,12 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'dictionary' }, true)
+              this.$toPage({
+                name: 'dictionaryEdit',
+                params: {
+                  name: res.data.name
+                }
+              }, true)
             } else
               this.$message.error(res.message)
           })

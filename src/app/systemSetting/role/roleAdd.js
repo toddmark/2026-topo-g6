@@ -440,7 +440,12 @@ export default {
                 message: '新增成功',
                 type: 'success'
               });
-              this.$toPage({ name: "role", }, true)
+              this.$toPage({
+                name: "roleEdit",
+                params: {
+                  id: res.data
+                },
+              }, true)
             } else {
               this.$message.error(res.message);
             }

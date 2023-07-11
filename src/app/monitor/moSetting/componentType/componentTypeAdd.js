@@ -129,7 +129,13 @@ export default {
                 message: "保存成功",
                 type: 'success'                                
               });
-              this.$toPage({ name: 'componentType' }, true)
+
+              this.$toPage({
+                name: 'componentTypeEdit',
+                params: {
+                  name: res.data.name
+                }
+              }, true)
             } else {
               this.$message.error(res.message);
             }

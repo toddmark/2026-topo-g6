@@ -282,7 +282,12 @@ export default {
               message: '新增成功',
               type: 'success'
             });
-            this.$toPage({ name: "account", }, true)
+            this.$toPage({
+              name: "accountEdit",
+              params: {
+                id: res.data
+              },
+            }, true)
           } else {
             this.$message.error(res.message);
           }

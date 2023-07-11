@@ -135,7 +135,15 @@ export default {
                 message: "保存成功",
                 type: 'success'                                
               });
-              this.$toPage({ name: 'alarmRule' }, true)
+              this.$toPage({
+                name: 'alarmRuleEdit',
+                query: {
+                  resourceClass: this.form.resourceClass
+                },
+                params: {
+                  id: res.data.id
+                }
+              }, true)
             } else {
               this.$message.error(res.message);
             }

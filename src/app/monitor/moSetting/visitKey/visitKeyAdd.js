@@ -92,7 +92,12 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'visitKey' }, true)
+              this.$toPage({
+                name: 'visitKeyEdit',
+                params: {
+                  name: res.data.id
+                }
+              }, true)
             } else
               this.$message.error(res.message)
           })

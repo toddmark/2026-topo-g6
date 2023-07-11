@@ -72,7 +72,12 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.$toPage({name: 'dataSource'}, true)
+              this.$toPage({
+                name: 'dataSourceEdit',
+                params: {
+                  id: res.data
+                }
+              }, true)
             }else{
               this.$message.error(res.message);
             }
