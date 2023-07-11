@@ -40,6 +40,14 @@ const saveTemplate = (params) => {
   })
 }
 
+const copyTemplate = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/template/copy',
+    method: 'post',
+    data: params
+  })
+}
+
 const setTemplateToDefault = (id) => {
   return monitorRequest({
     url: '/api/v1/monitor/template/default/'+id,
@@ -60,6 +68,7 @@ export default {
   editTemplate,
   deleteTemplate,
   saveTemplate,
+  copyTemplate,
   setTemplateToDefault,
   getDefaultTemplate,
 }

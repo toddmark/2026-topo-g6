@@ -172,7 +172,7 @@
       @close="newMetricsVisible = false"
       destroy-on-close>
       <div class="dialog-wrapper">
-        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form">
+        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm">
           <hite-row>
             <hite-form-item label="资源类型" prop="resourceClass">
               <resource-meta

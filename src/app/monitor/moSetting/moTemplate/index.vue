@@ -25,6 +25,7 @@
             <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="goBack">返回</hite-button>
             <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="saveMoTemplate">保存</hite-button>
             <hite-button class="to-add-btn" type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
+            <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toCopy">复制</hite-button>
             <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
             <hite-button type="primary" v-if="mode == 'review' && form.id != null && !form.isDefault" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
             <hite-button type="primary" v-if="form.id != null && !form.isDefault && form.flag === '1'" permission="monitor:template:add" @click="delMoTemplate">删除</hite-button>
@@ -317,6 +318,28 @@
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogNewRuleVisible = false">取消</hite-button>
         <hite-button type="primary" @click="saveConfirmRules">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog 
+      title="复制模板"
+      :visible.sync="copyVisible" 
+      width="560px"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      @close="closeCopyDialog"
+      destroy-on-close>
+      <div class="dialog-wrapper">
+        <hite-form :model="copyForm" :rules="copyRules" label-position="left" label-width="80px" ref="copyForm">
+          <hite-row>
+            <hite-form-item label="监控模板" prop="label">
+              <hite-input v-model="copyForm.label" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeCopyDialog">取消</hite-button>
+        <hite-button type="primary" @click="confirmCopy">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

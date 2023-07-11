@@ -195,11 +195,21 @@ export default {
         ],
       },
       newAlarmRuleActiveNames: ['1', '2', '3'],
+      copyForm: {
+        sourceId: null,
+        label: ""
+      },
+      copyRules: {
+        label: [
+          { required: true, message: '请输入模板名称', trigger: 'blur' }
+        ],
+      },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       dialogNewRuleVisible: false,
       oriId: null,
       formJson: '',
-      nodeId: null
+      nodeId: null,
+      copyVisible: false
     }
 
   },
@@ -643,7 +653,11 @@ export default {
       this.mode = 'edit'
       this.$refs.form.clearValidate()
     },
-
+    toCopy() {
+      this.copyVisible = true
+      this.copyForm.sourceId = this.form.id
+      this.copyForm.label = this.form.label + '复制'
+    },
     goBack() {
       if(this.formJson !== JSON.stringify(this.form)) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
@@ -744,6 +758,29 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    closeCopyDialog() {
+      this.copyVisible = false
+    },
+    confirmCopy() {
+      this.$refs.copyForm.validate((valid) => {
+        if (valid) {
+          moTemplateService.copyTemplate(this.copyForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: '成功',
+                type: 'success'
+              })
+              this.getNodeTemplateList()
+              this.copyVisible = false
+            } else {
+              this.$message.error(res.message)
+            }
+          })
+        } else {
+          return false;
+        }
+      });
     }
   },
 };
