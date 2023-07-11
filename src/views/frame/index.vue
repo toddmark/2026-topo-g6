@@ -1,8 +1,8 @@
 <template>
   <el-container style="padding: 0" class="app flex-col">
-    <el-header style="padding: 0; height: 60px;">
-      <div class="app_header flex-row">
-        <div class="header_logo flex-row">
+    <el-header class="app_header" style="padding: 0; height: 60px;">
+      <div class="header-main">
+        <div class="header_logo">
           <div class="log-div">
             <svg-icon
               icon-class="hite-logo"
@@ -12,15 +12,13 @@
           </div>
           <span>工业网管软件</span>
         </div>
-        <div class="header_menu flex-row">
-          <div class="header_menu_items">
-            <div
-              :class="[{isActive: item.name === currentTopNav}, 'top-nav']"
-              v-for="(item, index) in categories"
-              @click="setLeftMenu(item, index)"
-              :key="index" >
-              <span>{{ item.title }}</span>
-            </div>
+        <div class="header_menu">
+          <div
+            :class="[{isActive: item.name === currentTopNav}, 'top-nav']"
+            v-for="(item, index) in categories"
+            @click="setLeftMenu(item, index)"
+            :key="index" >
+            <span>{{ item.title }}</span>
           </div>
         </div>
       </div>
@@ -99,86 +97,114 @@
 <style lang="scss" scoped>
 @import "@/styles/index.scss";
 
-.left_menu_container {
-  position: relative;
-  width: 240px;
-  height: calc(100vh - 60px);
-  background: var(--bg-color);
-  overflow: hidden;
-  .left_menu_footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 40px;
-    width: 100%;
-    background: rgba(217,217,217,0);
-    font-size: 16px;
-    color: #FFFFFF;
-    line-height: 40px;
-    padding-left: 6px;
-    border-top: 1px solid #343A45;
+.app {
+  .app_header {
+    // width: 100%;
+    background: var(--bg-color);
   }
-  .hidden-right {
-    position: absolute;
-    height: 100%;
-    width: 5px;
-    padding-left: 2px;
-    padding-right: 2px;
-    margin-left: -2px;
-    margin-right: -3px;
-    top: 0;
-    right: 0px;
-    background-color: transparent;
-    cursor: col-resize;
+  .header-main {
+    width: calc(100% - 170px);
+    display: flex;
   }
-  .hidden-right-inner {
-    height: 100%;
-    width: 1px;
-    background: #343A45;
+  .left_menu_container {
+    position: relative;
+    width: 240px;
+    height: calc(100vh - 60px);
+    background: var(--bg-color);
+    overflow: hidden;
+    .left_menu_footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 40px;
+      width: 100%;
+      background: rgba(217,217,217,0);
+      font-size: 16px;
+      color: #FFFFFF;
+      line-height: 40px;
+      padding-left: 6px;
+      border-top: 1px solid #343A45;
+    }
+    .hidden-right {
+      position: absolute;
+      height: 100%;
+      width: 5px;
+      padding-left: 2px;
+      padding-right: 2px;
+      margin-left: -2px;
+      margin-right: -3px;
+      top: 0;
+      right: 0px;
+      background-color: transparent;
+      cursor: col-resize;
+    }
+    .hidden-right-inner {
+      height: 100%;
+      width: 1px;
+      background: #343A45;
+    }
   }
-}
-
-.divider {
-  width: 10px;
-  height: 100%;
-  background: transparent;
-  position: absolute;
-  .switch-div {
+  
+  .divider {
     width: 10px;
-    height: 120px;
+    height: 100%;
+    background: transparent;
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
-    z-index: 999;
+    .switch-div {
+      width: 10px;
+      height: 120px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      z-index: 999;
+    }
   }
-}
-
-.breadcrumb {
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid #3D4355;
-  display: flex;
-  align-items: center;
-  .menu-switch {
-    width: 36px;
-    height: 36px;
-    line-height: 36px;
-    text-align: center;
-    border-right: 1px solid #343A45;
-    margin-right: 8px;
-    cursor: pointer;
+  
+  .breadcrumb {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #3D4355;
+    display: flex;
+    align-items: center;
+    .menu-switch {
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      border-right: 1px solid #343A45;
+      margin-right: 8px;
+      cursor: pointer;
+    }
   }
-}
 
-.header_menu {
-  flex: 1;
-  padding-right: 120px;
-  position: relative;
-  // minwidth是设置段落的最小宽度,使用该属性是设置一个最小的限制,设置的元素可以比指定的元素宽
-  .header_menu_items {
+  .header_logo {
+    display: flex;
+    width: 240px;
+    height: 60px;
+    padding-left: 17px;
+    padding-right: 12px;
+    .log-div {
+      line-height: 60px;
+    }
+
+    span {
+      width: 144px;
+      overflow-wrap: break-word;
+      // color: rgba(255, 255, 255, 1);
+      color: var(--text-color);
+      font-size: 24px;
+      text-align: right;
+      white-space: nowrap;
+      line-height: 60px;
+      margin-left: 8px;
+    }
+  }
+  
+  .header_menu {
     height: 60px;
     display: flex;
+    flex: 1;
     // margin-left: 15px;
     // justify-content: space-between;
     // div是for循环位置
@@ -209,6 +235,9 @@
         border-bottom: 2px solid #147BF4;
       }
     }
+  }
+  .app_main_container {
+    height: 100%;
   }
 }
 ::v-deep {

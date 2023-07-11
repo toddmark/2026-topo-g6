@@ -196,7 +196,7 @@ export default {
       this.edite = true
     },
     allowDrop(draggingNode, dropNode, type) {
-      if (dropNode.data.type != "group" && dropNode.data.flag == 0 && type != "prev") {
+      if ((dropNode.data.type === "group" && (dropNode.parent == null || dropNode.parent.parent == null)) || (dropNode.data.flag == 0 && type != "prev")) {
         return false
       }
       return true
