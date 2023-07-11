@@ -94,10 +94,130 @@
                 ></sql>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="指标信息" name="3">
+              <main class="content">
+                <hite-form-item label="指标">
+                  <div style="border: 1px solid #20242f">
+                    <div class="a-wrapper">
+                      <a
+                        @click="newMetrics"
+                        style="margin-left: 12px; color: #39adff"
+                       >
+                        <svg-icon
+                          icon-class="add"
+                          style="width: 16px; height: 16px"
+                          class-name="add"
+                        /><span style="margin-left: 4px">新增</span>
+                      </a>
+                    </div>
+                    <div class="no-data" v-if="!form.programIndicatorDataList || form.programIndicatorDataList.length === 0">
+                      <p>暂无数据</p>
+                    </div>
+                    <div class="indicator-list-container" v-else>
+                      <div class="indicator-item" v-for="(item, index) in form.programIndicatorDataList" :key="item.resourceClass+'#'+item.indicator">
+                        <div class="indicator-item-header">
+                          <div class="header-switch">
+                            <span class="header-switch-span" @click="switchIndicator(item)">
+                              <i class="el-icon-arrow-right" v-if="!switchStatus[item.resourceClass+'#'+item.indicator]"></i>
+                              <i class="el-icon-arrow-down" v-else></i>
+                            </span>
+                          </div>
+                          <div class="header-content">
+                            <div class="content-item">
+                              <label>资源类型</label>
+                              <span class="text">
+                                <resource-meta
+                                  v-model="item.resourceClass"
+                                  :root="root"
+                                  :disabled="true"
+                                ></resource-meta>
+                              </span>
+                            </div>
+                            <div class="content-item">
+                              <label>指标</label>
+                              <span class="text">{{ item.indicatorLabel }}</span>
+                            </div>
+                            <div class="row-btn">
+                              <i class="row-icon el-icon-delete" @click="deleteIndicator(item, index)"></i>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="indicator-item-body" v-if="switchStatus[item.resourceClass+'#'+item.indicator]">
+                          <hite-filter-panel v-model="item.conditions" :columns="properties[item.resourceClass]" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </hite-form-item>
+              </main>
+            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
+    <hite-dialog 
+      title="关联指标"
+      :visible.sync="newMetricsVisible" 
+      width="560px"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      @close="newMetricsVisible = false"
+      destroy-on-close>
+      <div class="dialog-wrapper">
+        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form">
+          <hite-row>
+            <hite-form-item label="资源类型" prop="resourceClass">
+              <resource-meta
+                v-model="newMetricsForm.resourceClass"
+                :root="root"
+                placeholder="请选择"
+                @change="resourceClassChange"
+              ></resource-meta>
+            </hite-form-item>
+          </hite-row>
+          <hite-row v-if="newMetricsForm.resourceClass != null && newMetricsForm.resourceClass != ''">
+            <hite-form-item label="指标" prop="indicator">  
+              <hite-input :value="newMetricsForm.indicatorLabel" placeholder="请选择">
+                <div class="append-icon" slot="append" @click="openDialogIndicator">
+                  <svg-icon
+                    icon-class="select"
+                    style="width: 16px; height: 16px"
+                    class-name="icon-search"
+                  />
+                </div>
+              </hite-input>
+              <input v-model="newMetricsForm.indicator" type="hidden" />
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="newMetricsVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog 
+      title="指标" 
+      :visible.sync="dialogIndicatorVisible" 
+      width="1275px" 
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      @close="dialogIndicatorVisible = false"
+      destroy-on-close>
+      <div class="dialog-wrapper">
+        <div class="account-table">
+          <hite-main-table ref="indicatorTable" v-if="dialogIndicatorVisible" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
+            <template v-slot:row="scope">
+              <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.selectClass } , params:{id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogIndicatorVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -106,5 +226,84 @@
 
 <style lang="scss" scoped>
 .programAdd-container {
+  .a-wrapper {
+    line-height: 36px;
+  }
+  .no-data {
+    border-top: 1px solid #20242F;
+    p {
+      height: 20px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 20px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+  }
+  .indicator-list-container {
+    .indicator-item {
+      .indicator-item-header {
+        display: flex;
+        height: 36px;
+        border-bottom: 1px solid #20242F;
+        border-top: 1px solid #20242F;
+        .header-switch {
+          width: 38px;
+          height: 100%;
+          border-right: 1px solid #20242F;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .header-switch-span {
+            padding: 5px;
+            cursor: pointer;
+          }
+        }
+        .header-content {
+          flex: 1;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          .content-item {
+            display: flex;
+            align-items: center;
+            >label {
+              font-size: 14px;
+              font-weight: 400;
+              color: #FFFFFF;
+              padding-left: 12px;
+              padding-right: 8px;
+            }
+            .text {
+              width: 300px;
+              font-size: 14px;
+              font-weight: 400;
+              color: rgba(255, 255, 255, 0.6);
+            }
+            &:nth-child(n+2) {
+              margin-left: 12px;
+            }
+          }
+          .row-btn {
+            display: flex;
+            align-items: center;
+            margin-left: 12px;
+            .row-icon {
+              color: #39ADFF;
+              font-size: 18px;
+              &:not(:last-of-type) {
+                margin-right: 8px;
+              }
+            }
+          }
+        }
+      }
+      .indicator-item-body {
+        padding: 8px 8px 8px 37px;
+      }
+    }
+  }
 }
 </style>

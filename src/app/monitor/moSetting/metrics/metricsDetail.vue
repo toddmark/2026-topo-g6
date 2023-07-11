@@ -51,11 +51,6 @@
                       <hite-select v-model="form.type" enum="monitor_indicator_type" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="程序" prop="programDataId">
-                      <hite-input v-model="form.programData.label" readonly="readonly"></hite-input>
-                    </hite-form-item>
-                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col>
@@ -96,20 +91,33 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="程序信息" name="3">
+              <main class="content">
+                <hite-form-item label="程序" prop="programData">
+                  <div style="border: 1px solid #20242f">
+                    <hite-static-table ref="table" v-model="form.programData" :config="programTableConfig">
+                    </hite-static-table>
+                  </div>
+                </hite-form-item> 
+              </main>
+            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="程序" :visible.sync="dialogProgramVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+    <hite-dialog 
+      title="查看匹配条件"
+      :visible.sync="filterExpressVisible" 
+      width="880px"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      @close="filterExpressVisible = false"
+      destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
-          <hite-main-table ref="table" v-model="programTableConfig" :page="programPage" @load="getProgramList">
-          </hite-main-table>
-        </div>
+        <hite-filter-panel v-model="filterConditions" :columns="[]" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogProgramVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmProgram">确定</hite-button>
+        <hite-button type="primary" @click="filterExpressVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

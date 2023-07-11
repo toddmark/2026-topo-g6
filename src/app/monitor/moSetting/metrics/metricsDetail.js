@@ -17,8 +17,7 @@ export default {
         flag: '1',
         resourceClass: '',
         type: '',
-        programDataId: null,
-        programData: {},
+        programData: null,
         description: '',
         items: [],
       },
@@ -30,7 +29,7 @@ export default {
           { required: true, message: '请输入指标项', trigger: 'blur'  }
         ]
       },
-      activeNames: ['1', '2'],
+      activeNames: ['1', '2', '3'],
 
       tableConfig: {
         selectMode: false,
@@ -72,19 +71,24 @@ export default {
       }],
       dialogProgramVisible: false,
       programTableConfig: {
-        selectMode: "single",
+        selectMode: false,
         columns: [
           { name: "name", label: "程序标识", width: 100 },
           { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } },
-          { name: "type", label: "语言", width: 100 },
+          { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100 },
           { name: "description", label: "描述", width: 150, sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
           { name: "updatedTime", label: "更新时间", type: Date, width: 100 },
         ],
+        operation: {
+          width: 60,
+          actions: [{ name: "eye-open", label: "查看", icon: "eye-open", isPermission: 'false', act: this.showFilterExpressDialog }]
+        },
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
-      programPage: [],
+      filterExpressVisible: false,
+      filterConditions: null,
     }
   },
   created() {
@@ -98,9 +102,9 @@ export default {
       metricsService.getMetrics(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          if(!this.form.programData) {
-            this.form.programData = {}
-          }
+          programService.getProgramByResourceClassAndName(this.form.resourceClass, this.form.name).then(res => {
+            this.form.programData = res.data
+          })
         } else {
           this.$message.error(res.message);
         }
@@ -132,69 +136,13 @@ export default {
         }
       })
     },
-    closeProgram() {
-      this.form.programDataId = null
-      this.form.programData = null
-    },
-    delOption(row, index) {
-      // if (row.optionType == '1') {
-      //   this.$message({
-      //     message: '系统标识数据，不能删除',
-      //     type: 'warning'
-      //   });
-      //   return
-      // }
-      this.form.items.splice(index, 1)
-    },
-    confirmProgram () {
-      const selectedProgram = this.$refs.table.getSelection()
-      if (selectedProgram == null) {
-        this.$message({
-          message: '请选择程序',
-          type: 'warning'
-        });
-        return
+    showFilterExpressDialog(row, index) {
+      if(row.condition) {
+        this.filterConditions = JSON.parse(row.condition)
+      } else {
+        this.filterConditions = null
       }
-      this.form.programData = {}
-      this.form.programData.id = selectedProgram.id
-      this.form.programData.label = selectedProgram.label
-      this.form.programDataId = selectedProgram.id
-      this.dialogProgramVisible = false
-    },
-    toTop(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(0, 0, row)
-    },
-    moveUp(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(index - 1, 0, row)
-    },
-    moveDown(row, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(index + 1, 0, row)
-    },
-    toBottom(row, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(this.form.items.length, 0, row)
-    },
-    getRowKeys(row) {
-      return row["name"]
-    },
-    headerrowClass({ rowIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px", borderColor: 'black' };
-    },
+      this.filterExpressVisible = true
+    }
   },
 };

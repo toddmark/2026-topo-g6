@@ -3,16 +3,20 @@ import metricsService from '@/api/monitor/moSetting/metrics/metricsService'
 import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
 export default {
   name: 'programDetail',
   components: {
     Snmp,
     Shell,
-    Sql
+    Sql,
+    ResourceMeta
   },
   data() {
     return {
       id: null,
+      root: "",
+      properties: {},
       form: {
         id: null,
         name: "",
@@ -24,7 +28,8 @@ export default {
           params: []
         },
         flag: "",
-        description: ""
+        description: "",
+        programIndicatorDataList: []
       },
       activeNames: ['1', '2', '3'],
       table: [],
@@ -37,6 +42,7 @@ export default {
         { name: "description", label: "描述", sortable: false }],
         stripe: false
       },
+      switchStatus: {}
     }
   },
   created() {
@@ -48,6 +54,35 @@ export default {
       programService.getProgramInfo(this.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          this.form.programIndicatorDataList = res.data.programIndicatorDataList? res.data.programIndicatorDataList: []
+          if(this.form.programIndicatorDataList.length > 0) {
+            this.form.programIndicatorDataList.forEach(item => {
+              metricsService.getMetricsByResourceClassAndName(item.resourceClass, item.indicator).then(res => {
+                if (res.status === 200) {
+                  const metrics = res.data
+                  item.indicatorLabel = metrics.label
+                  if(!item.conditions || JSON.stringify(item.conditions) == "{}") {
+                    this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
+                  } else {
+                    this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
+                  }
+                } else {
+                  this.$message.error(res.message);
+                }
+              })
+              if(!this.properties[item.resourceClass]) {
+                this.properties[item.resourceClass] = []
+                let res = this.$store.getters.resourceMeta[item.resourceClass]
+                if (JSON.stringify(res.properties) == "{}") {
+                  this.$message.error(item.resourceClass + "里没有field值")
+                } else {
+                  for (var key in res.properties) {
+                    this.properties[item.resourceClass].push({ label: res.properties[key].label, value: res.properties[key].name })
+                  }
+                }
+              }
+            })
+          }
         } else {
           this.$message.error(res.message);
         }
@@ -73,5 +108,12 @@ export default {
         }
       })
     },
+    switchIndicator(item) {
+      if(!Object.hasOwn(this.switchStatus, item.resourceClass+'#'+item.indicator)) {
+        this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
+      } else {
+        this.switchStatus[item.resourceClass+'#'+item.indicator] = !this.switchStatus[item.resourceClass+'#'+item.indicator]
+      }
+    }
   },
 };

@@ -50,19 +50,6 @@
                       <hite-select v-model="form.type" enum="monitor_indicator_type" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="程序" prop="programDataId">
-                      <hite-mul-clear-input :items="form.programData" paramKey="id" paramLabel="label" @closeItem="closeProgram" placeholder="请选择">
-                        <div class="append-icon" @click="dialogProgramVisible=true">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
-                        </div>
-                      </hite-mul-clear-input>
-                    </hite-form-item>
-                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col>
@@ -119,18 +106,6 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="程序" :visible.sync="dialogProgramVisible" width="1275px" height="80%" append-to-body destroy-on-close>
-      <div class="dialog-wrapper">
-        <div class="account-table">
-          <hite-main-table ref="table" v-model="programTableConfig" :page="programPage" @load="getProgramList">
-          </hite-main-table>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogProgramVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmProgram">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 

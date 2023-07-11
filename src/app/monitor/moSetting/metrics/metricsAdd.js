@@ -16,7 +16,6 @@ export default {
         flag: '1',
         resourceClass: '',
         type: 'struct',
-        programDataId: null,
         programData: null,
         description: '',
         items: [],
@@ -78,21 +77,7 @@ export default {
         value: true
       }],
       dialogProgramVisible: false,
-      programTableConfig: {
-        selectMode: "single",
-        columns: [
-          { name: "name", label: "程序标识", width: 100 },
-          { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } },
-          { name: "type", label: "语言", width: 100 },
-          { name: "description", label: "描述", width: 150, sortable: false },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100 },
-        ],
-        sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
-      },
-      programPage: [],
-      initialData: null
+      initialData: null,
     }
   },
   created() {
@@ -103,16 +88,6 @@ export default {
   },
 
   methods: {
-    getProgramList(config) {
-      programService.queryProgram(config).then(res => {
-        if (res.status == 200) {
-          this.programPage = res.data.rows;
-          this.programTableConfig.total = res.data.total;
-        } else {
-          this.$message.error(res.message);
-        }
-      })
-    },
     goback() {
       if(JSON.stringify(this.form) !== this.initialData) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
@@ -134,10 +109,6 @@ export default {
           name: 'metrics'
         }, true)
       }
-    },
-    closeProgram() {
-      this.form.programDataId = null
-      this.form.programData = null
     },
     save() {
       this.$refs.form.validate((valid) => {
@@ -208,8 +179,9 @@ export default {
           }
 
 
-          if (this.form.label == '')
+          if (this.form.label == '') {
             this.form.label = this.form.name
+          }
 
           metricsService.saveMetrics(this.form).then(res => {
             if (res.status === 200) {
@@ -249,56 +221,6 @@ export default {
       //   return
       // }
       this.form.items.splice(index, 1)
-    },
-    confirmProgram () {
-      const selectedProgram = this.$refs.table.getSelection()
-      if (selectedProgram == null) {
-        this.$message({
-          message: '请选择程序',
-          type: 'warning'
-        });
-        return
-      }
-      this.form.programData = {}
-      this.form.programData.id = selectedProgram.id
-      this.form.programData.label = selectedProgram.label
-      this.form.programDataId = selectedProgram.id
-      this.dialogProgramVisible = false
-    },
-    toTop(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(0, 0, row)
-    },
-    moveUp(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(index - 1, 0, row)
-    },
-    moveDown(row, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(index + 1, 0, row)
-    },
-    toBottom(row, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(this.form.items.length, 0, row)
-    },
-    getRowKeys(row) {
-      return row["name"]
-    },
-    headerrowClass({ rowIndex }) {
-      if (rowIndex === 0)
-        return { background: "#414654", height: "48px", borderColor: 'black' };
     },
   },
 };

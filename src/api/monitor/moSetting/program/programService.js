@@ -39,10 +39,18 @@ const editProgram = (id,model) => {
     data: model
   })
 }
+const getProgramByResourceClassAndName = (resourceClass, name) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/program/' + resourceClass + '/' + name,
+    method: 'get'
+  })
+}
+
 export default {
   getProgramInfo,
   queryProgram,
   delProgram,
   addProgram,
-  editProgram
+  editProgram,
+  getProgramByResourceClassAndName
 }

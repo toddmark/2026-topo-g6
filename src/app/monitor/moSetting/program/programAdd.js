@@ -1,16 +1,21 @@
 import programService from '@/api/monitor/moSetting/program/programService'
+import metricsService from '@/api/monitor/moSetting/metrics/metricsService'
 import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
 export default {
   name: 'programAdd',
   components: {
     Snmp,
     Shell,
-    Sql
+    Sql,
+    ResourceMeta
   },
   data() {
     return {
+      root: "",
+      properties: {},
       form: {
         name: "",
         label: "",
@@ -21,7 +26,22 @@ export default {
           params: []
         },
         flag: "1",
-        description: ""
+        description: "",
+        programIndicatorDataList: []
+      },
+      newMetricsForm: {
+        resourceClass: null,
+        resourceLabel: '',
+        indicator: null,
+        indicatorLabel: ''
+      },
+      newMetricsRules: {
+        resourceClass: [
+          { required: true, message: '请选择资源类型', trigger: 'change' }
+        ],
+        indicator: [
+          { required: true, message: '请选择指标', trigger: 'change' }
+        ],
       },
       back: {},
       rules: {
@@ -32,38 +52,39 @@ export default {
           { required: true, message: '请输入类型', trigger: 'blur' }
         ],
       },
-      activeNames: ['1', '2'],
-      initialData: null
+      activeNames: ['1', '2', '3'],
+      initialData: null,
+      newMetricsVisible: false,
+      dialogIndicatorVisible: false,
+      indicatorTableConfig: {
+        selectMode: "single",
+        columns: [
+          { name: "name", label: "指标标识", width:100},
+          { name: "label", label: "指标名称", width:120, type:"template" }, 
+          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80}, 
+          { name: "resourceClass", label: "来源", type: 'meta', width:80}, 
+          { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100}
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+        stripe: false
+      },
+      indicatorPage: [],
+      switchStatus: {}
     }
   },
   mounted() {
-    this.initialData = JSON.stringify(this.form)
+    // this.initialData = JSON.stringify(this.form)
   },
   methods: {
     receive(val) {
       this.form.script = val
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$toPage({
-            name: 'program'
-          }, true)
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
-        })
-      } else {
-        this.$toPage({
-          name: 'program'
-        }, true)
-      }
+      this.$toPage({
+        name: 'program'
+      }, true)
     },
     save() {
       this.$refs.form.validate((valid) => {
@@ -121,5 +142,95 @@ export default {
         }
       });
     },
+    newMetrics() {
+      this.newMetricsVisible = true
+      this.newMetricsForm = {
+        resourceClass: null,
+        resourceLabel: '',
+        indicator: null,
+        indicatorLabel: ''
+      }
+    },
+    openDialogIndicator() {
+      this.dialogIndicatorVisible=true
+    },
+    getIndicatorList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      config['selectClass'] = this.newMetricsForm.resourceClass
+      metricsService.queryMetricsList(config).then(res => {
+        if(res.status == 200) {
+          this.indicatorPage = res.data.rows
+          this.indicatorTableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    confirmNewMetrics() {
+      if(this.form.programIndicatorDataList.findIndex(i => i.resourceClass+'#'+i.indicator === this.newMetricsForm.resourceClass+'#'+this.newMetricsForm.indicator) > -1) {
+        this.$message({
+          message: `指标${this.newMetricsForm.indicatorLabel}已经存在，不允许重复添加`,
+          type: 'warning',
+        });
+        return false
+      }
+      this.form.programIndicatorDataList.push({
+        resourceClass: this.newMetricsForm.resourceClass,
+        resourceLabel: this.newMetricsForm.resourceLabel,
+        indicatorLabel: this.newMetricsForm.indicatorLabel,
+        indicator: this.newMetricsForm.indicator,
+        conditions: {}
+      })
+      this.$set(this.switchStatus, this.newMetricsForm.resourceClass+ '#' +this.newMetricsForm.indicator, false)
+      if(!this.properties[this.newMetricsForm.resourceClass]) {
+        this.properties[this.newMetricsForm.resourceClass] = []
+        let res = this.$store.getters.resourceMeta[this.newMetricsForm.resourceClass]
+        if (JSON.stringify(res.properties) == "{}") {
+          this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
+        } else {
+          for (var key in res.properties) {
+            this.properties[this.newMetricsForm.resourceClass].push({ label: res.properties[key].label, value: res.properties[key].name })
+          }
+        }
+      }
+      this.newMetricsVisible = false
+    },
+    deleteIndicator(item, index) {
+      this.form.programIndicatorDataList.splice(index, 1)
+      this.$delete(this.switchStatus, item.resourceClass+'#'+item.indicator)
+    },
+    resourceClassChange(val) {
+      this.newMetricsForm.resourceLabel = val
+    },
+    confirmIndicator() {
+      const selectedIndicator = this.$refs.indicatorTable.getSelection()
+      if (selectedIndicator == null) {
+        this.$message({
+          message: '请选择指标',
+          type: 'warning'
+        });
+        return
+      }
+      this.newMetricsForm.indicator = selectedIndicator.name
+      this.newMetricsForm.indicatorLabel = selectedIndicator.label
+      metricsService.getMetrics(selectedIndicator.id).then(res => {
+        if(res.status == 200) {
+          this.columns = res.data.items
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+      this.dialogIndicatorVisible = false
+    },
+    switchIndicator(item) {
+      if(!Object.hasOwn(this.switchStatus, item.resourceClass+'#'+item.indicator)) {
+        this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
+      } else {
+        this.switchStatus[item.resourceClass+'#'+item.indicator] = !this.switchStatus[item.resourceClass+'#'+item.indicator]
+      }
+    }
+
   },
 };

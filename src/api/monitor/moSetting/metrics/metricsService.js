@@ -46,6 +46,14 @@ const getMetrics = (id) => {
   })
 }
 
+const getMetricsByResourceClassAndName = (resourceClass, name) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/clazz/' + resourceClass + '/' + name,
+    method: 'get',
+  })
+}
+
+
 const inheritMetrics = (id, resourceClass) => {
   return monitorRequest({
     url: '/api/v1/monitor/indicator/inherit/' + id + '/' + resourceClass,
@@ -61,4 +69,5 @@ export default {
   getMetrics,
   getMetricsByProgramId,
   inheritMetrics,
+  getMetricsByResourceClassAndName,
 }
