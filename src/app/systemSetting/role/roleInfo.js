@@ -363,7 +363,7 @@ export default {
         params: {
           id: this.$route.params.id,
         },
-      })
+      }, true)
     },
     handleSizeChangeSelected(val) {
       this.pageSizeSelected = val;

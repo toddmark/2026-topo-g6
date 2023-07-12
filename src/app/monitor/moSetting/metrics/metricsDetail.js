@@ -134,7 +134,7 @@ export default {
         params: {
           id: this.form.id
         }
-      })
+      }, true)
     },
     showFilterExpressDialog(row, index) {
       if(row.condition) {

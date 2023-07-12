@@ -65,7 +65,7 @@ export default {
         params: {
           name: this.name
         }
-      })
+      }, true)
     },
     getRowKeys(row) {
       return row["name"]

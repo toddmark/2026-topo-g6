@@ -76,7 +76,7 @@ export default {
         params: {
           name: this.name
         }
-      })
+      }, true)
     },
   },
 };

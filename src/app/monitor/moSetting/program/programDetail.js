@@ -106,7 +106,7 @@ export default {
         params: {
           id: this.form.id
         }
-      })
+      }, true)
     },
     switchIndicator(item) {
       if(!Object.hasOwn(this.switchStatus, item.resourceClass+'#'+item.indicator)) {

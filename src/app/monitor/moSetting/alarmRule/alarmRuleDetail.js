@@ -92,7 +92,7 @@ export default {
         params: {
           id: this.form.id
         }
-      })
+      }, true)
     },
   },
 };

@@ -112,7 +112,7 @@ export default {
         params: {
           id: this.$route.params.id,
         },
-      })
+      }, true)
     },
 
     handleSizeChangeAccountSelected(val) {

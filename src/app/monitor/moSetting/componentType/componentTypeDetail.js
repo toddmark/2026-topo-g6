@@ -88,7 +88,7 @@ export default {
         params: {
           name: this.form.name
         }
-      })
+      }, true)
     },
     save() {
       this.$refs.form.validate(async (valid) => {
