@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="roleBack">返回</hite-button>
-        <hite-permission-button type="primary" permission="sso:role:edit" @click="roleEdit">编辑</hite-permission-button>
+        <hite-permission-button type="primary" permission="sso:role:edit" @click="roleEdit" v-if="form.flag === '1'">编辑</hite-permission-button>
         <hite-permission-button type="primary" permission="sso:role:add" @click="roleAdd">新增</hite-permission-button>
       </div>
       <div class="main-content">
