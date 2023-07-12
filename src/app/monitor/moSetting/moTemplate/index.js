@@ -143,7 +143,7 @@ export default {
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
-          { name: "indicator", label: "指标", width:120, type: 'template'}, 
+          { name: "indicator", label: "指标", width:120, type: 'template', search: false}, 
           { name: "description", label: "描述", width:150, sortable:false }, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
           { name: "updatedTime", label: "更新时间", type: Date, width:100}],
@@ -547,7 +547,7 @@ export default {
       if(!config) {
         config = {filters: []}
       }
-      config.filters = [{ column: 'indicator', comparison: "EQ", params: this.activeIndicator, condition: "AND" }]
+      config.filters.push({ column: 'indicator', comparison: "EQ", params: this.activeIndicator, condition: "AND" })
       config.resourceClass = this.form.resourceClass
       alarmRuleService.queryAlarmRuleList(config).then(res => {
         if(res.status == 200) {
