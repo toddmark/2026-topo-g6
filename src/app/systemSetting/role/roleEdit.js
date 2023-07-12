@@ -513,6 +513,7 @@ export default {
           });
           // roleService.refreshCache(this.$route.params.id)
           // this.$toPage({ name: "role", }, true)
+          this.getData()
         } else {
           this.$message.error(res.message);
         }

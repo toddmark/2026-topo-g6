@@ -345,7 +345,8 @@ export default {
             message: '编辑成功',
             type: 'success'
           })
-          this.$toPage({ name: "accountGroup", }, true);
+          // this.$toPage({ name: "accountGroup", }, true);
+          this.getData()
         } else {
           this.$message.error(res.message)
         }

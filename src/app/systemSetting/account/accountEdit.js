@@ -334,7 +334,8 @@ export default {
               message: '编辑成功',
               type: 'success'
             });
-            this.$toPage({ name: "account", }, true)
+            // this.$toPage({ name: "account", }, true)
+            this.getData()
           } else {
             this.$message.error(res.message);
           }

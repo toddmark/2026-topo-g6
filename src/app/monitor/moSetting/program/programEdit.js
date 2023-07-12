@@ -177,7 +177,8 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'program' }, true)
+              // this.$toPage({ name: 'program' }, true)
+              this.getData()
             } else
               this.$message.error(res.message)
           })

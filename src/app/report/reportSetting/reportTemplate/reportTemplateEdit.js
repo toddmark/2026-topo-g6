@@ -65,37 +65,37 @@ export default {
     }
   },
   created() {
+    this.id = this.$route.params.id
     this.init()
+    window.addEventListener('resize', () => {
+      if(document.querySelector('.echarts-container')) {
+        const containerWidth = document.querySelector('.echarts-container').offsetWidth
+        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
+        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+        this.layout = []
+        this.elements.forEach((item, index) => {
+          let x = item.x * this.scaleRatio
+          let y = item.y * this.scaleRatio 
+          let w = item.width * this.scaleRatio 
+          let h = item.height * this.scaleRatio 
+          this.layout.push({
+            x,
+            y,
+            w,
+            h,
+            i: index
+          })
+          if(item.type == 'table') {
+            item.tableConfig.tableHeight = h
+          }
+        })
+      }
+    })
   },
   methods: {
     init() {
-      this.id = this.$route.params.id
       this.getData()
-      window.addEventListener('resize', () => {
-        if(document.querySelector('.echarts-container')) {
-          const containerWidth = document.querySelector('.echarts-container').offsetWidth
-          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-          this.layout = []
-          this.elements.forEach((item, index) => {
-            let x = item.x * this.scaleRatio
-            let y = item.y * this.scaleRatio 
-            let w = item.width * this.scaleRatio 
-            let h = item.height * this.scaleRatio 
-            this.layout.push({
-              x,
-              y,
-              w,
-              h,
-              i: index
-            })
-            if(item.type == 'table') {
-              item.tableConfig.tableHeight = h
-            }
-          })
-        }
-      })
     },
     editorInit: function () {
       require('brace/ext/language_tools') //language extension prerequsite...               
@@ -211,7 +211,8 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.$toPage({name: 'reportTemplate'}, true)
+              // this.$toPage({name: 'reportTemplate'}, true)
+              this.init()
             } else {
               this.$message.error(res.message);
             }

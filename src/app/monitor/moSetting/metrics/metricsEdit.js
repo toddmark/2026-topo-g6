@@ -230,7 +230,8 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'metrics' }, true)
+              // this.$toPage({ name: 'metrics' }, true)
+              this.getById()
             } else {
               this.$message.error(res.message);
             }

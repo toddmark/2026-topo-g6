@@ -195,7 +195,8 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.$toPage({name: 'reportRule'}, true)
+              // this.$toPage({name: 'reportRule'}, true)
+              this.getData()
             } else {
               this.$message.error(res.message);
             }

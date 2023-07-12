@@ -90,7 +90,8 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.$toPage({name: 'dataSource'}, true)
+              // this.$toPage({name: 'dataSource'}, true)
+              this.getData()
             } else {
               this.$message.error(res.message);
             }

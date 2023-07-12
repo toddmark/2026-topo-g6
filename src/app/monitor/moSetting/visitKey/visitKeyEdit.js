@@ -121,7 +121,8 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'visitKey' }, true)
+              // this.$toPage({ name: 'visitKey' }, true)
+              this.getData()
             } else
               this.$message.error(res.message)
           })

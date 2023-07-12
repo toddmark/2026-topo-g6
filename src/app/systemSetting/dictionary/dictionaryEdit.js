@@ -193,7 +193,8 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.$toPage({ name: 'dictionary' }, true)
+              // this.$toPage({ name: 'dictionary' }, true)
+              this.getData()
             } else
               this.$message.error(res.message)
           })
