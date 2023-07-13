@@ -567,7 +567,7 @@ export default {
       if(this.propForm.dataType === 'component') {
         if(!Reflect.has(this.propForm, 'meta')) {
           this.$set(this.propForm, 'meta', {
-            template: 'COMPONENT',
+            template: 'component',
             name: '',
             label: '',
             relationType: 'o2o',

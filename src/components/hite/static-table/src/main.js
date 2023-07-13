@@ -90,7 +90,11 @@ export default {
       if(name == null || name == '') {
         return ''
       } else {
-        return this.$store.getters.resourceMeta[name].label
+        if(column.metaTemplate == "component"){
+          return this.$store.getters.componentMeta[name].label
+        }else{
+          return this.$store.getters.resourceMeta[name].label
+        }
       }
     },
     sortChange(params) {

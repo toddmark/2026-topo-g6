@@ -32,7 +32,7 @@
           <el-switch v-model="element.parameters.required"></el-switch>
         </el-form-item>
         <el-form-item label="关联字段">
-          <property-select v-model="element.property" :form-class="formClass" :type="propertyType" @change="onPropertyChange"></property-select>
+          <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate" :type="propertyType" @change="onPropertyChange"></property-select>
         </el-form-item>
         <el-form-item v-if="element.parameters.inputType == 'textarea'" label="行数">
           <el-input-number size="mini" controls-position="right" v-model="properties.parameters.rows" :min="1" :max="20">
@@ -68,12 +68,12 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {
-    },
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
-      propertyType:"string",
+      propertyType:"STRING",
       typeOptions: [{ value: "text", label: "单行文本"}, { value: "textarea", label: "多行文本"}, { value: "password", label: "密码"}],
       validatorOptions: [{ value: "none", label: "不校验"}, { value: "pattern", label: "正则表达式"}]
     };

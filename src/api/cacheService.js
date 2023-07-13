@@ -65,8 +65,8 @@ const loadComponentMeta = () => {
       if (res.status == 200) {
         let components = res.data.rows;
         let map = {};
-        for (let component in components) {
-          map[component.name] = component;
+        for (let comp of components) {
+          map[comp.name] = comp;
         }
         store.dispatch('meta/cacheComponent', map);
         resolve(true);

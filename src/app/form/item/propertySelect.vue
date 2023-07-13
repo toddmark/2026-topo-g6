@@ -14,7 +14,8 @@ export default {
     type: {
       require: true
     },
-    formClass: {},
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
@@ -23,10 +24,13 @@ export default {
     };
   },
   created() {
-    let formClass = this.$store.getters.resourceMeta[this.formClass];
-    if (formClass != null && formClass.properties != null) {
-      // formClass是表名，formClass.properties是表中属性名
-      //this.type固定穿过来string
+    let metaClass = null
+    if(this.metaTemplate == "component"){
+      metaClass = this.$store.getters.componentMeta[this.metaClass];
+    }else{
+      metaClass = this.$store.getters.resourceMeta[this.metaClass];
+    }
+    if (metaClass != null && metaClass.properties != null) {
       let ops = [];
       let type = null;
       //只支持传string或者object；"string"或者{"integer":"xxx(不管value是什么)","string":"xxx"}
@@ -36,13 +40,12 @@ export default {
       }else{
         type = this.type;
       }
-      //formClass.properties是对象，k是cmdb_meta_property表中的name
-      for (let k of Object.keys(formClass.properties)) {
-        let property = formClass.properties[k];
+      for (let k of Object.keys(metaClass.properties)) {
+        let property = metaClass.properties[k];
         //property是cmdb_meta_property对应的每一行对象
         //判断传过来的propertyType是否与dataType对应
         if(type[property.dataType] != null){
-          ops.push({ value: k, label: formClass.properties[k].label, property: formClass.properties[k]});
+          ops.push({ value: k, label: metaClass.properties[k].label, property: metaClass.properties[k]});
           //如meta-class：类型
         }
       }

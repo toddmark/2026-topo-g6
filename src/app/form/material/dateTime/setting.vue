@@ -29,7 +29,7 @@
           <el-switch v-model="element.parameters.required"></el-switch>
         </el-form-item>
         <el-form-item label="关联字段">
-          <property-select v-model="element.property" :form-class="formClass" :type="propertyType" @change="onPropertyChange"></property-select>
+          <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate" :type="propertyType" @change="onPropertyChange"></property-select>
         </el-form-item>
         <el-form-item label="默认值">
           <hite-select v-model="element.parameters.defaultValue" :options="[{'value':'now','label':'当前时间'},{'value':'none','label':'无'}]"></hite-select>
@@ -67,12 +67,12 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {
-    },
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
-      propertyType:{"string":"true","timestamp":"true"},
+      propertyType:{"STRING":"true","TIMESTAMP":"true"},
       validatorOptions: [{ value: "none", label: "不校验"}, { value: "pattern", label: "正则表达式"}]
     };
   },

@@ -66,9 +66,8 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {
-      type: Object,
-    },
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {

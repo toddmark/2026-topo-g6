@@ -16,7 +16,7 @@ const getResourceTree = (root) => {
 
 const page = (template, data) => {
   return cmdbRequest({
-    url: '/api/v1/' + template + '/class/page',
+    url: '/api/v1/' + template.toLowerCase() + '/class/page',
     method: 'post',
     data: data
   })
@@ -24,14 +24,14 @@ const page = (template, data) => {
 
 const get = (template, name) => {
   return cmdbRequest({
-    url: '/api/v1/' + template + '/class/' + name,
+    url: '/api/v1/' + template.toLowerCase() + '/class/' + name,
     method: 'get'
   })
 }
 
 const create = (template, parent, data) => {
   return cmdbRequest({
-    url: 'api/v1/' + template + '/class/' + parent,
+    url: 'api/v1/' + template.toLowerCase() + '/class/' + parent,
     method: 'post',
     data: data
   })
@@ -39,7 +39,7 @@ const create = (template, parent, data) => {
 
 const update = (template, name, data) => {
   return cmdbRequest({
-    url: 'api/v1/' + template + '/class/' + name,
+    url: 'api/v1/' + template.toLowerCase()+ '/class/' + name,
     method: 'put',
     data: data
   })

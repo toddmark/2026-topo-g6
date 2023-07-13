@@ -46,7 +46,7 @@
         <el-form-item label="关联字段">
           <property-select
             v-model="element.property"
-            :form-class="formClass"
+            :meta-class="metaClass" :meta-template="metaTemplate"
             :type="propertyType"
             @change="onPropertyChange"
           ></property-select>
@@ -104,11 +104,12 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {},
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
-      propertyType: "boolean",
+      propertyType: "BOOLEAN",
       validatorOptions: [
         { value: "none", label: "不校验" },
         { value: "pattern", label: "正则表达式" },

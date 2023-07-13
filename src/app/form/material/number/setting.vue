@@ -80,7 +80,7 @@
           <!-- element.property是表中某个字段 -->
           <property-select
             v-model="element.property"
-            :form-class="formClass"
+            :meta-class="metaClass"
             :type="propertyType"
             @change="onPropertyChange"
           ></property-select>
@@ -141,11 +141,12 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {},
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
-      propertyType: "integer",
+      propertyType: "INTEGER",
       validatorOptions: [
         { value: "none", label: "不校验" },
         { value: "pattern", label: "正则表达式" },

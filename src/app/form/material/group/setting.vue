@@ -31,8 +31,8 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {
-    },
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {

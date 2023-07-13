@@ -22,7 +22,7 @@ export default {
         columns: [{ name: "name", label: "表单标识", width: 100 },
         { name: "label", label: "表单名称", width: 100, type: "router", router: { name: this.name + "Detail", params: "name" } },
         { name: "category", label: "表单分类", type: "enum", enum: "form_category", width: 100 },
-        { name: "dataSource.name", label: "数据来源", type:"meta", width: 100 },
+        { name: "dataSource.name", label: "数据来源", type:"meta", metaTemplate: this.category, width: 100 },
         { name: "description", label: "描述", width: 100 },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
         { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],

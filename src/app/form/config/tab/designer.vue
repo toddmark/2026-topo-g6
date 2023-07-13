@@ -81,7 +81,7 @@
       </div>
       <el-scrollbar>
         <div>
-          <setting v-if="selectElement != null" v-model="selectElement" :form-class="form.dataSource.name">
+          <setting v-if="selectElement != null" v-model="selectElement" :meta-class="form.dataSource.name" :meta-template="form.category">
           </setting>
           <form-setting v-else v-model="form"></form-setting>
         </div>

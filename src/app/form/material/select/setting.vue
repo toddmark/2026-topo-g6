@@ -27,7 +27,7 @@
           <el-switch v-model="element.parameters.required"></el-switch>
         </el-form-item>
         <el-form-item label="关联字段">
-          <property-select v-model="element.property" :form-class="formClass" :type="propertyType" @change="onPropertyChange"></property-select>
+          <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate" :type="propertyType" @change="onPropertyChange"></property-select>
         </el-form-item>
         <div v-if="this.element.parameters.dataType =='string' || this.element.parameters.dataType =='number'" style="border: 1px solid #20242f">
             <div class="a-wrapper">
@@ -109,13 +109,13 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {
-    },
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
       default: 0,
-      propertyType:{"string":"true","number":"true","enum":"true"},
+      propertyType:{"STRING":"true","NUMBER":"true","ENUM":"true"},
       //typeOptions: [string,number,enum三种],
       validatorOptions: [{ value: "none", label: "不校验"}, { value: "pattern", label: "正则表达式"}],
 

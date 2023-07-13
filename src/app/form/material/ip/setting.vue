@@ -20,7 +20,7 @@
       <el-switch v-model="element.parameters.required"></el-switch>
     </el-form-item>
     <el-form-item label="关联字段">
-      <property-select v-model="element.property" :form-class="formClass" :type="propertyType"
+      <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate" :type="propertyType"
         @change="onPropertyChange"></property-select>
     </el-form-item>
     <el-form-item label="默认值">
@@ -39,8 +39,8 @@ export default {
     element: {
       type: Object,
     },
-    formClass: {
-    },
+    metaTemplate: {},
+    metaClass: {},
   },
   data() {
     return {
