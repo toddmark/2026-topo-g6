@@ -162,6 +162,7 @@
       &.is-active {
         ::v-deep .el-radio-button__inner {
           background: var(--bg-color);
+          color: var(--text-color);
           opacity: 1;
           font-size: 14px;
           height: 26px;

@@ -20,8 +20,8 @@
         <el-dropdown-menu slot="dropdown" class="login-logout">
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">更改密码</el-dropdown-item>
-          <el-dropdown-item>个人偏好</el-dropdown-item>
-          <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
+          <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
           <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
@@ -186,11 +186,17 @@
         <hite-button type="primary" @click="confirmPassword">确定</hite-button>
       </div>
     </hite-dialog>
-    <theme-change
+    <!-- <theme-change
       :visible="showThemeChange"
       @update:visible="newVal => showThemeChange = newVal"
       @confirm="newVal => showThemeChange = newVal"
       @close="newVal => showThemeChange = newVal"
+    /> -->
+    <user-prefer
+      :visible="dialogUserPreferVisible"
+      @update:visible="newVal => dialogUserPreferVisible = newVal"
+      @confirm="newVal => dialogUserPreferVisible = newVal"
+      @close="newVal => dialogUserPreferVisible = newVal"
     />
   </div>
 </template>
@@ -199,7 +205,8 @@
 import { mapGetters } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
-import ThemeChange from './ThemeChange';
+// import ThemeChange from './ThemeChange';
+import UserPrefer from './UserPrefer.vue';
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
@@ -208,7 +215,8 @@ export default {
   components: {
     Breadcrumb,
     Hamburger,
-    ThemeChange,
+    // ThemeChange,
+    UserPrefer
   },
   data() {
     const checkConfirmPwd = (rule, value, callback) => {
@@ -255,10 +263,11 @@ export default {
       },
       dialogResetPasswordVisible: false,
       dialogUserInfoVisible: false,
+      dialogUserPreferVisible: false,
       showPwd: false,
       showUpdatePwd: false,
       showConfirmPwd: false,
-      showThemeChange: false,
+      // showThemeChange: false,
     }
   },
   computed: {

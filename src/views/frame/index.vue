@@ -66,10 +66,10 @@
       </el-main>
     </el-container>
     <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
-    <hite-dialog title="提示" 
-      :visible.sync="accountChangeVisible" 
+    <hite-dialog title="提示"
+      :visible.sync="accountChangeVisible"
       width="30%"
-      destroy-on-close 
+      destroy-on-close
       :close-on-click-modal="false"
       :close-on-press-escape="false"
       @close="accountChangeVisible=false"
@@ -95,12 +95,12 @@
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/index.scss";
+// @import "@/styles/index.scss";
 
 .app {
   .app_header {
     // width: 100%;
-    background: var(--bg-color);
+    background: var(--menu-bg);
   }
   .header-main {
     width: calc(100% - 170px);
@@ -110,7 +110,7 @@
     position: relative;
     width: 240px;
     height: calc(100vh - 60px);
-    background: var(--bg-color);
+    background: var(--menu-bg);
     overflow: hidden;
     .left_menu_footer {
       position: absolute;
@@ -144,7 +144,7 @@
       background: #343A45;
     }
   }
-  
+
   .divider {
     width: 10px;
     height: 100%;
@@ -160,7 +160,7 @@
       z-index: 999;
     }
   }
-  
+
   .breadcrumb {
     margin: 0;
     padding: 0;
@@ -192,7 +192,7 @@
       width: 144px;
       overflow-wrap: break-word;
       // color: rgba(255, 255, 255, 1);
-      color: var(--text-color);
+      color: var(--menu-text);
       font-size: 24px;
       text-align: right;
       white-space: nowrap;
@@ -200,7 +200,7 @@
       margin-left: 8px;
     }
   }
-  
+
   .header_menu {
     height: 60px;
     display: flex;
@@ -216,14 +216,14 @@
       cursor:pointer;
       //cwt22.12.5修改的地方
       &:hover{
-        background: #393F50;
-        color:#FFFFFF;
+        // background: #393F50;
+        // color:#FFFFFF;
       }
       // span是字体位置
       span {
         height: 60px;
         overflow-wrap: break-word;
-        color: var(--text-color);
+        color: var(--menu-text);
         font-size: 16px;
         font-weight: 600;
         text-align: left;
@@ -231,8 +231,8 @@
         line-height: 60px;
       }
       &.isActive {
-        background: linear-gradient(180deg, #006EF0 0%, #0459BD 100%);
-        border-bottom: 2px solid #147BF4;
+        background: var(--menu-bg-active);
+        border-bottom: var(--menu-border-active);
       }
     }
   }

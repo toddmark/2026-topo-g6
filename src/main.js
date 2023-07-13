@@ -4,7 +4,7 @@ import Vue from "vue";
 import Cookies from "js-cookie";
 import "normalize.css/normalize.css";
 
-import "./styles/element-variables.scss";
+// import "./styles/element-variables.scss";
 import Hite from "@/components/hite";
 import warehouseLoader from "@/app/form/material/loader.js";
 Vue.use(Element, { size: "mini", zIndex: 3000 });

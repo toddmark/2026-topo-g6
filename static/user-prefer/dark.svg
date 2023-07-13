@@ -1,0 +1,19 @@
+<svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="120" height="80" rx="8" fill="#0F0F0F"/>
+<mask id="mask0_12605_12860" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="80">
+<rect width="120" height="80" rx="8" fill="#101113"/>
+</mask>
+<g mask="url(#mask0_12605_12860)">
+<rect width="120" height="12" fill="#232733"/>
+<path d="M39 24.5H121.5V81.5H35.5V28C35.5 26.067 37.067 24.5 39 24.5Z" fill="#232733" stroke="#3D4355"/>
+<path d="M23 0H43V12H23V0Z" fill="url(#paint0_linear_12605_12860)"/>
+<rect y="12" width="23" height="68" fill="#1B1D26"/>
+<rect x="22" y="12" width="1" height="68" fill="#343A45"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_12605_12860" x1="33" y1="0" x2="33" y2="12" gradientUnits="userSpaceOnUse">
+<stop stop-color="#006EF0"/>
+<stop offset="1" stop-color="#0459BD"/>
+</linearGradient>
+</defs>
+</svg>

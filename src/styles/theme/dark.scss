@@ -2,4 +2,17 @@ body.dark {
   --bg-color: #2C3140;
   --text-color: #eee;
   --test-image: url('https://gd-hbimg.huaban.com/bc822338379d298b4820e02cee47a9b95ac6f34a55873a-2PX28W_fw658webp');
+
+  //* button
+  --el-button-default-bg-color: #5F6B7A;
+  --el-button-default-text-color: #fff;
+  --el-button-default-border-color: #5F6B7A;
+
+
+  // *menu
+
+  --menu-bg: #22242F;
+  --menu-bg-active: linear-gradient(180deg, rgba(0,110,240,0.1) 0%, rgba(4,89,189,0.3) 100%);
+  --menu-text: #fff;
+  --menu-border-active: 2px solid #147BF4;
 }
