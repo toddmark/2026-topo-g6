@@ -236,13 +236,13 @@
     },
     {
       "name": "metricsEdit",
-      "path": "metricsEdit/:id",
+      "path": "metricsEdit/:selectClass/:id",
       "url": "monitor/moSetting/metrics/metricsEdit.vue",
       "title": "编辑指标"
     },
     {
       "name": "metricsDetail",
-      "path": "metricsDetail/:id",
+      "path": "metricsDetail/:selectClass/:id",
       "url": "monitor/moSetting/metrics/metricsDetail.vue",
       "title": "指标详情"
     }

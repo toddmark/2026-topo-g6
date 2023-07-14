@@ -101,7 +101,7 @@ export default {
     }
   },
   created() {
-    this.queryResourceClass = this.$route.query.selectClass
+    this.queryResourceClass = this.$route.params.selectClass
     this.form.id = this.$route.params.id
     this.getById()
   },

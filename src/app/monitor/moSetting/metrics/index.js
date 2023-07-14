@@ -88,10 +88,8 @@ export default {
     goDetail(id) {
       this.$toPage({
         name: 'metricsDetail',
-        query: {
-          selectClass: this.config.selectClass
-        },
         params: {
+          selectClass: this.config.selectClass,
           id
         }
       })
@@ -147,10 +145,8 @@ export default {
     metricsEdit({id}) {
       this.$toPage({
         name: 'metricsEdit',
-        query: {
-          selectClass: this.config.selectClass
-        },
         params: {
+          selectClass: this.config.selectClass,
           id
         }
       })
