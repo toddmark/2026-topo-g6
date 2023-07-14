@@ -10,6 +10,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "meta_class_component"
+        },
         columns:[
           { name: "name", label: "标识", width:120, type:"router", router: {name: "componentTypeDetail", params: "name"}}, 
           { name: "label", label: "名称", width:120}, 

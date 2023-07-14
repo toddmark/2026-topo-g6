@@ -48,14 +48,16 @@
      },
    },
    created() {
-     this.getData();
+     this.init();
    },
    methods: {
+     getData() {
+       this.treeData = this.$store.getters.resourceMeta["Resource"].children
+     },
      reload() {
        this.getData()
      },
-     getData() {
-        this.treeData = []
+     init() {
         this.treeData = this.$store.getters.resourceMeta["Resource"].children
         if (this.treeData && this.treeData.length > 0) {
           const firstLeaf = this.getFirstLeaf(this.treeData[0])

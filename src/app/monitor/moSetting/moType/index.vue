@@ -378,6 +378,8 @@
         <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-beeper v-show="false" type="websocket" topics="meta_class_resource"
+      @beep="getTreeData"></hite-beeper>
   </div>
 </template>
 

@@ -179,8 +179,8 @@ export default {
       this.form.icon = ''
       this.$refs.imgupload.resetUpload()
     },
-    getData(hasForm) {
-      metaService.getResourceTree().then(res => {
+    getTreeData() {
+      return metaService.getResourceTree().then(res => {
         if (res.status == 200) {
           this.treeData = res.data.children
           let obj = {}
@@ -190,6 +190,10 @@ export default {
         } else {
           this.$message.error(res.message);
         }
+      })
+    },
+    getData(hasForm) {
+      this.getTreeData().then(() => {
         const name = hasForm? this.form.name: this.treeData[0].name
         metaService.get("resource", name).then(res => {
           if (res.status == 200) {

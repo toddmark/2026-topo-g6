@@ -781,6 +781,9 @@ export default {
           return false;
         }
       });
+    },
+    getResourceTreeData() {
+      this.$refs.resourceTree.reload()
     }
   },
 };

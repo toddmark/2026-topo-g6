@@ -67,6 +67,7 @@ export default {
         if(res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
+          this.init()
         } else {
           this.$message.error(res.message);
         }

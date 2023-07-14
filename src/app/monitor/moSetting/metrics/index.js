@@ -22,6 +22,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "monitor_indicator"
+        },
         columns:[
           { name: "name", label: "指标标识", width:100},
           { name: "label", label: "指标名称", width:120, type:"template" }, 
@@ -195,6 +198,8 @@ export default {
         })
       })
     },
-
+    getResourceTreeData() {
+      this.$refs.resourceTree.reload()
+    }
   },
 };

@@ -22,6 +22,9 @@ export default {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "monitor_detector"
+        },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
@@ -176,6 +179,8 @@ export default {
         })
       })
     },
-
+    getResourceTreeData() {
+      this.$refs.resourceTree.reload()
+    }
   },
 };

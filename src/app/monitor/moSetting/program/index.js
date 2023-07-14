@@ -12,6 +12,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "monitor_program"
+        },
         columns: [{ name: "name", label: "程序标识", width: 100 },
         { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } },
         { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100 },
