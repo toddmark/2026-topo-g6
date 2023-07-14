@@ -17,10 +17,10 @@ export default {
         flag: '1',
         resourceClass: '',
         type: '',
-        programData: null,
         description: '',
         items: [],
       },
+      programData: null,
       rules: {
         name: [
           { required: true, message: '请输入字典标识', trigger: 'blur' }
@@ -89,10 +89,11 @@ export default {
       },
       filterExpressVisible: false,
       filterConditions: null,
+      queryResourceClass: ''
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.selectClass
+    this.queryResourceClass = this.$route.query.selectClass
     this.form.id = this.$route.params.id
     this.getById()
   },
@@ -102,19 +103,9 @@ export default {
       metricsService.getMetrics(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          programService.getProgramByResourceClassAndName(this.form.resourceClass, this.form.name).then(res => {
-            this.form.programData = res.data
+          programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
+            this.programData = res.data
           })
-        } else {
-          this.$message.error(res.message);
-        }
-      })
-    },
-    getProgramList(config) {
-      programService.queryProgram(config).then(res => {
-        if (res.status == 200) {
-          this.programPage = res.data.rows;
-          this.programTableConfig.total = res.data.total;
         } else {
           this.$message.error(res.message);
         }
@@ -129,7 +120,7 @@ export default {
       this.$toPage({
         name: 'metricsEdit',
         query: {
-          selectClass: this.form.resourceClass
+          selectClass: this.queryResourceClass
         },
         params: {
           id: this.form.id

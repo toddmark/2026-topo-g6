@@ -16,7 +16,6 @@ export default {
         flag: '1',
         resourceClass: '',
         type: 'struct',
-        programData: null,
         description: '',
         items: [],
       },

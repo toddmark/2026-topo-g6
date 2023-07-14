@@ -17,10 +17,10 @@ export default {
         flag: '1',
         resourceClass: '',
         type: '',
-        programData: null,
         description: '',
         items: [],
       },
+      programData: null,
       rules: {
         name: [
           { required: true, message: '请输入字典标识', trigger: 'blur' }
@@ -97,10 +97,11 @@ export default {
       initialData: null,
       filterExpressVisible: false,
       filterConditions: null,
+      queryResourceClass: ''
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.selectClass
+    this.queryResourceClass = this.$route.query.selectClass
     this.form.id = this.$route.params.id
     this.getById()
   },
@@ -110,8 +111,8 @@ export default {
       metricsService.getMetrics(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          programService.getProgramByResourceClassAndName(this.form.resourceClass, this.form.name).then(res => {
-            this.form.programData = res.data
+          programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
+            this.programData = res.data
             this.$nextTick(() => {
               this.initialData = JSON.stringify(this.form)
             })
@@ -147,7 +148,7 @@ export default {
       this.$toPage({
         name: 'metricsAdd',
         query: {
-          selectClass: this.form.resourceClass
+          selectClass: this.queryResourceClass
         }
       });
     },
