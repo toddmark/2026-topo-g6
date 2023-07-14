@@ -87,24 +87,8 @@ export default {
       widgetService.queryWidgetById(this.form.id).then(res => {
         if(res.status == 200) {
           this.form.label = res.data? res.data.label: ''
-          this.form.includeListArray = [
-            [
-              '',
-              '',
-              '',
-              '',
-              ''
-            ]
-          ]
-          this.form.excludeListArray = [
-            [
-              '',
-              '',
-              '',
-              '',
-              ''
-            ]
-          ]
+          this.form.includeListArray = [['','']]
+          this.form.excludeListArray = [['','']]
         } else {
           this.$message.error(res.message);
         }
@@ -114,28 +98,26 @@ export default {
       this.step = 2
     },
     addIncludeList() {
-      this.form.includeListArray.push([
-        '',
-        '',
-        '',
-        '',
-        ''
-      ])
+      this.form.includeListArray.push(['', ''])
     },
     delIncludeList(index) {
       this.form.includeListArray.splice(index, 1)
     },
     addExcludeList() {
-      this.form.excludeListArray.push([
-        '',
-        '',
-        '',
-        '',
-        ''
-      ])
+      this.form.excludeListArray.push(['', ''])
     },
     delExcludeList(index) {
       this.form.excludeListArray.splice(index, 1)
+    },
+    updateEndIp(item, params) {
+      if(params.num != 4 && params.value != null && params.value != '') {
+        if(item[1] == null || item[1] == '') {
+          item[1] = '...'
+        }
+        const items = item[1].split('.')
+        items[params.num - 1] = params.value
+        item[1] = items.join('.')
+      }
     }
   },
 };

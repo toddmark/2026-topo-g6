@@ -61,7 +61,7 @@
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div id="custom-menu">
+    <div :id="customMenuId" class="custom-menu">
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -71,7 +71,7 @@
 
 <script>
 import vuedraggable from "vuedraggable";
-import { requestFullScreen } from "@/utils";
+import { requestFullScreen, randomName } from "@/utils";
 
 export default {
   components: {
@@ -91,6 +91,7 @@ export default {
       posIndex: 0,
       scrollStep: 10,
       moveStep: 40,
+      customMenuId: randomName(32)
     };
   },
   computed: {
@@ -340,7 +341,7 @@ export default {
       window.addEventListener("click", this.hideCustomMenu);
     },
     hideCustomMenu() {
-      let _menu = document.querySelector("#custom-menu");
+      let _menu = document.querySelector('#'+this.customMenuId);
       _menu.style.display = "none";
     },
     isActive(path) {
@@ -411,7 +412,7 @@ export default {
       this.activeMenu = tag;
       // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
       // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
-      let _menu = document.querySelector("#custom-menu");
+      let _menu = document.querySelector('#'+this.customMenuId);
       _menu.style.display = "block";
       // _menu.style.left = e.clientX + scrollLeft + 'px';
       // _menu.style.top = e.clientY + scrollTop + 'px';
@@ -548,7 +549,7 @@ export default {
   }
 }
 /* 自定义右键菜单 */
-#custom-menu {
+.custom-menu {
   display: none;
   position: fixed;
   z-index: 999;
@@ -556,11 +557,11 @@ export default {
   border: 1px solid #ccc;
   background-color: antiquewhite;
 }
-#custom-menu ul {
+.custom-menu ul {
   padding-left: 0;
   margin: 6px 0;
 }
-#custom-menu li {
+.custom-menu li {
   height: 30px;
   line-height: 30px;
   color: #21232e;
@@ -570,7 +571,7 @@ export default {
   list-style-type: none;
   // border-bottom: 1px dashed #cecece;
 }
-#custom-menu li:hover {
+.custom-menu li:hover {
   background-color: #cccccc;
 }
 </style>

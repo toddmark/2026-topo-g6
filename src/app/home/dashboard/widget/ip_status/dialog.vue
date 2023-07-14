@@ -41,19 +41,9 @@
                   <hite-col :span="12">
                     <hite-form-item label="生效范围" prop="includeListArray">
                       <div class="ips-item" v-for="(item, index) in form.includeListArray" :key="index">
-                        <div class="ips-start">
-                          <input type="text" class="ip-input" v-model="item[0]">
-                          <input type="text" class="ip-input" v-model="item[1]">
-                          <input type="text" class="ip-input" v-model="item[2]">
-                          <input type="text" class="ip-input" v-model="item[3]">
-                        </div>
+                        <hite-ip v-model="form.includeListArray[index][0]" @inputChange="params => updateEndIp(form.includeListArray[index], params)"></hite-ip>
                         <span class="ip-split">-</span>
-                        <div class="ips-end">
-                          <input type="text" class="ip-input" v-model="item[0]" disabled>
-                          <input type="text" class="ip-input" v-model="item[1]" disabled>
-                          <input type="text" class="ip-input" v-model="item[2]" disabled>
-                          <input type="text" class="ip-input" v-model="item[4]">
-                        </div>
+                        <hite-ip v-model="form.includeListArray[index][1]" :readonlys="[true, true, true, false]"></hite-ip>
                         <div class="row-btn">
                           <i v-if="index === (form.includeListArray.length-1)" class="row-icon el-icon-plus" @click="addIncludeList"></i>
                           <i v-if="form.includeListArray.length !== 1" class="row-icon el-icon-minus" @click="delIncludeList(index)"></i>
@@ -64,19 +54,9 @@
                   <hite-col :span="12">
                     <hite-form-item label="排除范围" prop="excludeListArray">
                       <div class="ips-item" v-for="(item, index) in form.excludeListArray" :key="index">
-                        <div class="ips-start">
-                          <input type="text" class="ip-input" v-model="item[0]">
-                          <input type="text" class="ip-input" v-model="item[1]">
-                          <input type="text" class="ip-input" v-model="item[2]">
-                          <input type="text" class="ip-input" v-model="item[3]">
-                        </div>
+                        <hite-ip v-model="form.excludeListArray[index][0]" @inputChange="params => updateEndIp(form.excludeListArray[index], params)"></hite-ip>
                         <span class="ip-split">-</span>
-                        <div class="ips-end">
-                          <input type="text" class="ip-input" v-model="item[0]" disabled>
-                          <input type="text" class="ip-input" v-model="item[1]" disabled>
-                          <input type="text" class="ip-input" v-model="item[2]" disabled>
-                          <input type="text" class="ip-input" v-model="item[4]">
-                        </div>
+                        <hite-ip v-model="form.excludeListArray[index][1]"></hite-ip>
                         <div class="row-btn">
                           <i v-if="index === (form.excludeListArray.length-1)" class="row-icon el-icon-plus" @click="addExcludeList"></i>
                           <i v-if="form.excludeListArray.length !== 1" class="row-icon el-icon-minus" @click="delExcludeList(index)"></i>

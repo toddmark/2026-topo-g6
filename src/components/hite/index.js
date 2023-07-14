@@ -41,6 +41,7 @@ import PermissionButton from './permission-button/index.js';
 import filterPanel from './filter-panel/index.js';
 import Popover from './popover/index.js';
 import Beeper from './beeper/index.js';
+import Ip from './ip/index.js';
 
 const components = [
   Container,
@@ -84,7 +85,8 @@ const components = [
   PermissionButton,
   filterPanel,
   Popover,
-  Beeper
+  Beeper,
+  Ip
 ]
 
 const install = function(Vue) {
@@ -140,4 +142,5 @@ export default {
   PermissionButton,
   filterPanel,
   Popover,
+  Ip,
 }

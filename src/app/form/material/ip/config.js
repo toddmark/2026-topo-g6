@@ -2,7 +2,7 @@ const material = {
   label: "IP",
   index: 100,
   category: "basic",
-  icon: "basic-input",
+  icon: "basic-ip",
   scripts: ["focus", "blur", "change", "validate"],
 
   data: {
