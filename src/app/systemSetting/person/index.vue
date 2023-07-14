@@ -28,6 +28,8 @@
         </div>
       </div>
     </left-right-template>
+    <hite-beeper v-show="false" type="websocket" topics="department_change"
+      @beep="freshOrgTree"></hite-beeper>
   </div>
 </template>
 

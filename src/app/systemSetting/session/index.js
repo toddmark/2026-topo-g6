@@ -7,9 +7,6 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
-        refresh: {
-          topics: "session_change"
-        },
         columns: [{ name: "sessionId", label: "会话ID", sortable: false, search: false },
         { name: "name", label: "账户" },
         { name: "loginTime", label: "登录时间", type: Date, search: false },
@@ -39,26 +36,7 @@ export default {
     }
   },
   created() {
-    this.getData()
-
-    // ####### HITE-MAIN-TABLE ##########
-    if (this.config.columns != null && this.config.columns.length > 0) {
-      for (let column of this.config.columns) {
-        if (column.search === false || column.search === "false") {
-        } else {
-          this.search.columns.push({ value: column.name, label: column.label });
-        }
-      }
-    }
-    if (this.config.pageNum == null) {
-      this.config.pageNum = 1;
-    }
-    if (this.config.pageSize == null) {
-      this.config.pageSize = 10;
-    }
-    this.sort = this.config.sort;
-    this.loadPage();
-    // ####### HITE-MAIN-TABLE ##########
+    this.init()
   },
   mounted() {
     clearInterval(myTimeDisplay);//销毁之前定时器
@@ -71,6 +49,28 @@ export default {
     })
   },
   methods: {
+    init() {
+      this.getData()
+
+      // ####### HITE-MAIN-TABLE ##########
+      if (this.config.columns != null && this.config.columns.length > 0) {
+        for (let column of this.config.columns) {
+          if (column.search === false || column.search === "false") {
+          } else {
+            this.search.columns.push({ value: column.name, label: column.label });
+          }
+        }
+      }
+      if (this.config.pageNum == null) {
+        this.config.pageNum = 1;
+      }
+      if (this.config.pageSize == null) {
+        this.config.pageSize = 10;
+      }
+      this.sort = this.config.sort;
+      this.loadPage();
+      // ####### HITE-MAIN-TABLE ##########
+    },
     addLogin() {
       for (let v of this.page)
         v.loginDuration = this.loginDuration(v.loginTime, v.name)

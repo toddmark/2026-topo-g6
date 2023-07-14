@@ -119,6 +119,8 @@
         </div>
       </div>
     </div>
+    <hite-beeper v-show="false" type="websocket" topics="session_change"
+      @beep="init"></hite-beeper>
   </div>
 </template>
 
