@@ -293,9 +293,6 @@ export default {
           this.$message.error(res.message);
         }
       })
-      if (this.form.title == '') {
-        this.form.title = this.form.name    
-      }
     },
     filterNode(value, data) {
       if (!value) return true;
