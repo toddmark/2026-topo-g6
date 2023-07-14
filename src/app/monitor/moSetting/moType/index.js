@@ -184,12 +184,20 @@ export default {
         if (res.status == 200) {
           this.treeData = res.data.children
           let obj = {}
-          resourceInfo(this.treeData, obj)
+          this.resourceInfo(this.treeData, obj)
           obj[res.data.name] = res.data
           this.$store.dispatch('meta/setResource', obj)
         } else {
           this.$message.error(res.message);
         }
+      })
+      
+    },
+    resourceInfo(res, obj) {
+      res.forEach(item => {
+        obj[item.name] = item;
+        if (item.children) 
+          this.resourceInfo(item.children, obj);
       })
     },
     getData(hasForm) {
@@ -229,13 +237,6 @@ export default {
         this.toAdd = false
       })
 
-      const resourceInfo = (res, obj) => {
-        res.forEach(item => {
-          obj[item.name] = item;
-          if (item.children) 
-            resourceInfo(item.children, obj);
-        })
-      }
     },
     metaChange(data) {
       if(data.name !== this.form.name && this.originalData !== JSON.stringify(this.form)) {
