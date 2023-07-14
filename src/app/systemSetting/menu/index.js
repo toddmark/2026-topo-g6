@@ -179,10 +179,24 @@ export default {
     this.iconList = {}
     //暂时不考虑权限和仪表盘
     //this.rolesPrivilsSeq = this.form.rolesPrivilsList.length
-    this.getData()
+    this.init()
     //this.getRoles()
   },
   methods: {
+    init() {
+      this.getData().then(() => {
+        this.form = this.treeData[0]
+        if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+          this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
+        }
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(this.form.name);
+        })
+      })
+      this.edite = false
+      this.toAdd = false
+      this.isSelectNodeLeaf = false
+    },
     upfinish(code) {
       this.form.icon = code
       this.iconList[this.form.name] = code
@@ -202,28 +216,13 @@ export default {
       return true
     },
     getData() {
-      menuService.queryMenu().then(res => {
+      return menuService.queryMenu().then(res => {
         if (res.status == 200) {
           this.treeData = res.data
         } else {
           this.$message.error(res.message);
         }
-        this.form = this.treeData[0]
-        if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
-          this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
-        }
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(this.form.name);
-        })
       })
-      this.edite = false
-      this.toAdd = false
-      this.isSelectNodeLeaf = false
-
-      // const permissions = this.$store.getters.permissions
-      // if(permissions.includes('sso:menu:save')) {
-      //   this.visible = true
-      // }
     },
     fetchDashboardLabel(name) {
       dashboardService.queryDashboardByName(name).then(res => {
@@ -416,10 +415,10 @@ export default {
                 message: res.message,
                 type: 'success'
               })
+              location.reload()
             } else
               this.$message.error(res.message)
           })
-          location.reload()
         } else {
           return false;
         }
