@@ -155,7 +155,7 @@ export default {
       })
     },
     download(row){
-      this.$download(this.$getServer().ops, "/api/v1/form/" + this.localCategory + "/export/" + row.name);
+      this.$download(this.$getServer().ops, "/api/v1/form/export/" + row.name);
     },
     openImport(){
       this.importConfig.visible = true;
