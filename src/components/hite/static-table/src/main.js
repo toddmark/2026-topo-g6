@@ -90,10 +90,16 @@ export default {
       if(name == null || name == '') {
         return ''
       } else {
+        let type = null;
         if(column.metaTemplate == "component"){
-          return this.$store.getters.componentMeta[name].label
+          type = this.$store.getters.componentMeta[name];
         }else{
-          return this.$store.getters.resourceMeta[name].label
+          type = this.$store.getters.resourceMeta[name];
+        }
+        if(type != null){
+          return type.label;
+        }else{
+          return name;
         }
       }
     },
