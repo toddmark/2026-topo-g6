@@ -40,7 +40,7 @@ export default {
         }
         if (column.search === false || column.search === "false") {
         } else {
-          this.search.columns.push({ value: column.name, label: column.label, isBoolean: column.isBoolean? true: false });
+          this.search.columns.push({ value: column.name, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum });
         }
       }
     }
@@ -159,6 +159,11 @@ export default {
             if(col.isBoolean) {
               this.search.filters[index].isBoolean = true
             } 
+            if(col.enumName != null && col.enumName != '') {
+              this.search.filters[index].enumName = col.enumName
+            } else {
+              this.search.filters[index].enumName = undefined
+            }
             break
           }
         }
