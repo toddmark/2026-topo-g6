@@ -48,7 +48,15 @@
           <el-col :span="10">
             <hite-select
               v-model="filter.params"
-              :enum = "enumMap[filter.column]"
+              :enum="enumMap[filter.column]"
+            ></hite-select>
+          </el-col>
+        </div>
+        <div v-else-if="optionMap[filter.column] != undefined && optionMap[filter.column] != ''" >
+          <el-col :span="10">
+            <hite-select
+              v-model="filter.params"
+              :options="optionMap[filter.column]"
             ></hite-select>
           </el-col>
         </div>

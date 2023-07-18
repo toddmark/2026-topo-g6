@@ -29,14 +29,17 @@ export default {
         columns: []
       },
       sort: {},
-      enumMap: {}
+      enumMap: {},
+      optionMap: {}
     }
   },
   created() {
     if (this.config.columns != null && this.config.columns.length > 0) {
       for (let column of this.config.columns) {
-        if(column.enum != undefined && column.enum != ""){
+        if(column.type === 'enum' && column.enum != undefined && column.enum != ""){
           this.enumMap[column.name] = column.enum;
+        } else if(column.type === 'enum' && column.options != undefined && column.options.length > 0) {
+          this.optionMap[column.name] = column.options
         }
         if (column.search === false || column.search === "false") {
         } else {
@@ -44,7 +47,7 @@ export default {
           if(column.column != null){
             value = column.column;
           }
-          this.search.columns.push({ value: value, label: column.label, isBoolean: column.isBoolean? true: false });
+          this.search.columns.push({ value: value, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum, options: column.options });
         }
       }
     }
@@ -124,9 +127,29 @@ export default {
         if(this.search.mode == "keywords"){
           if(!this.isNullOrBlank(this.search.keywords)){
             for(let col of this.search.columns){
-              config.filters.push({column: col.value, comparison: "like", params: this.search.keywords, condition: "or"});
+              if(col.enumName != null && col.enumName != '') {
+                const dictionaryCache = this.$store.getters.dictionaryInfo;
+                const options = dictionaryCache[col.enumName].options;
+                const ks = []
+                for(let option of options) {
+                  if(option.label.includes(this.search.keywords)) {
+                    const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
+                    ks.push(enumValue)
+                  }
+                }
+                ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
+              } else if(col.options != undefined && col.options.length > 0) {
+                const ks = []
+                for(let option of col.options) {
+                  if(option.label.includes(this.search.keywords)) {
+                    ks.push(option.value)
+                  }
+                }
+                ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
+              } else {
+                config.filters.push({column: col.value, comparison: "like", params: this.search.keywords, condition: "or"});
+              }
             }
-            // config.condition = "or";
           }
         }else{
           for(let ft of this.search.filters){
@@ -152,6 +175,16 @@ export default {
       }
       this.$emit("load", config);
     },
+    changeType(val, enumValue) {
+      if (val.dataType === "number"){
+        enumValue = +enumValue;
+      } else if (val.dataType === "boolean" && enumValue === "true"){
+        enumValue = true;
+      }else if (val.dataType === "boolean" && enumValue === "false"){
+        enumValue = false;
+      }
+      return enumValue
+    },
     changeHandle(index,val) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
@@ -163,11 +196,6 @@ export default {
             if(col.isBoolean) {
               this.search.filters[index].isBoolean = true
             } 
-            if(col.enumName != null && col.enumName != '') {
-              this.search.filters[index].enumName = col.enumName
-            } else {
-              this.search.filters[index].enumName = undefined
-            }
             break
           }
         }
