@@ -19,7 +19,9 @@ export default {
     event: ["change"],
   },
   props: {
-    value: {},
+    value: {
+      type: [Object, Array]
+    },
     element: {
       required: false,
     },
@@ -96,10 +98,6 @@ export default {
   },
   computed: {
     autosize() {
-      return {
-        minRows: this.localParameters.rows,
-        maxRows: this.localParameters.rows,
-      };
     },
     rules() {
       let rules = JSON.parse(JSON.stringify(this.element.rules));

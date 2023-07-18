@@ -40,7 +40,11 @@ export default {
         }
         if (column.search === false || column.search === "false") {
         } else {
-          this.search.columns.push({ value: column.name, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum });
+          let value = column.name;
+          if(column.column != null){
+            value = column.column;
+          }
+          this.search.columns.push({ value: value, label: column.label, isBoolean: column.isBoolean? true: false });
         }
       }
     }
