@@ -1,8 +1,7 @@
 <template>
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <el-form-item prop="currentValue" :label="element.label">
-      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange"  :style="localStyle"></el-input>
+      <hite-static-table v-if="tableConfig != null" ref="table" :config="tableConfig" :value="shell.currentValue"></hite-static-table>
     </el-form-item>
   </el-form>
 </template>
@@ -10,6 +9,8 @@
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
+import formUtils from "@/app/form/service/formUtils";
+import formService from '@/api/form/formService';
 
 export default {
   mixins: [mixins, viewMixins],
@@ -51,6 +52,7 @@ export default {
   },
   data() {
     return {
+      tableConfig: null,
       shell: {
         currentValue: null,
       },
@@ -58,6 +60,15 @@ export default {
   },
   created() {
       this.setCurrentValue(this.value);
+      formService.get(this.element.parameters.form).then( res => {
+        if(res.status == 200){
+          this.tableConfig = formUtils.parseTableConfig(res.data.tableConfig, this.rowAction);
+        }else{
+          this.$message.error("加载表单失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("加载表单失败:" + err);
+      })
   },
   watch: {
     value(val) {
@@ -72,6 +83,8 @@ export default {
   methods: {
     setCurrentValue(val) {
       this.shell.currentValue = val;
+    },
+    rowAction(){
     },
     onFocus(event) {
       this.$emit("focus", event);

@@ -1,11 +1,11 @@
 <template>
   <el-collapse v-model="defaultExpand" :style="localStyle">
-    <el-collapse-item :title="element.label" :name="defaultExpand">
+    <el-collapse-item :title="element.label" :name="'expand'">
       <view-pad v-model="value" v-for="(child, index) in element.children" :key="'group_ele' + index" :mode="mode"
         :element="child" :form="form" :temp="temp" :ref="child.name">
       </view-pad>
     </el-collapse-item>
-  </el-collapse>
+  </el-collapse> 
 </template>
 
 <script>
@@ -51,7 +51,7 @@ export default {
   },
   data() {
     return {
-      defaultExpand: "expand",
+      defaultExpand: ["expand"],
       shell: {
         currentValue: null,
       },

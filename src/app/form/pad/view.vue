@@ -1,5 +1,5 @@
 <template>
-  <el-col v-show="!localHidden">
+  <el-col v-show="!localHidden" style="margin-top:10px; margin-bottom: 5px; padding-right:50px;">
     <el-col v-if="depth > 10" class="blank_pad">
       <div class="blank">表单嵌套深度超过10, 不予显示</div>
     </el-col>

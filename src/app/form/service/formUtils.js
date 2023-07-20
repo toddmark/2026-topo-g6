@@ -1,8 +1,5 @@
 function parseTableConfig(val, rowAction){
   let tableConfig = {
-    refresh: {
-      topics: "meta_object_resource_change"
-    },
     selectMode: "multi",
     columns: [],
     sort: { },
@@ -19,18 +16,25 @@ function parseTableConfig(val, rowAction){
       if(col.parameters != null){
         column = col.parameters;
       }
-      column = Object.assign(column, col)
+      column = Object.assign(column, col);
       tableConfig.columns.push(column);
     }
   }
   return tableConfig;
 }
 
-function isGroupType(type){
-  return type == "row" || type == "tab" || type == "tabs" || type == "group" || type == "card"
+function parsePageConfig(val, rowAction){
+  let tableConfig = parseTableConfig(val, rowAction);
+  tableConfig.refresh = { topics: "meta_object_resource_change" };
+  return tableConfig;
 }
 
-export default {  
+function isGroupType(type){
+  return type == "row" || type == "tab" || type == "tabs" || type == "group" || type == "card";
+}
+
+export default {
   parseTableConfig,
+  parsePageConfig,
   isGroupType
 }
