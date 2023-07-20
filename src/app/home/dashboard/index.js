@@ -39,6 +39,7 @@ export default {
       currWidget: null,
       state: 'view',
       renameId: null,
+      renameLabel: '',
       widgetTableConfig: {
         selectMode: "single",
         columns:[
@@ -196,10 +197,11 @@ export default {
     },
     renameDashboard(item) {
       this.renameId = item.id
-      this.handleItem(item.id)
+      // this.handleItem(item.id)
+      this.renameLabel = item.label
     },
     rename(item) {
-      if (item.label == null || item.label == '') {
+      if (this.renameLabel == null || this.renameLabel == '') {
         this.$message({
           message: '请输入仪表盘名称',
           type: 'warning'
@@ -208,6 +210,7 @@ export default {
       }
       if(!this.renameLock) {
         this.renameLock = true
+        item.label = this.renameLabel
         dashboardService.renameDashboard(item).then(res => {
           if(res.status === 200) {
             this.$message({
@@ -215,6 +218,7 @@ export default {
               type: 'success'
             });
             this.renameLock = false
+            this.renameLock = ''
             this.getDashboardList()
           } else {
             this.renameLock = false
@@ -226,6 +230,11 @@ export default {
           this.renameId = null
         })
       }
+    },
+    unRename(item) {
+      console.log('unRename item.label:', item.label);
+      this.renameLabel = ''
+      this.renameId = null
     },
     delDashboard(item) {
       if (item.flag == '0') {

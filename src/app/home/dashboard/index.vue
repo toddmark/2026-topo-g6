@@ -3,15 +3,17 @@
     <div class="left" :style="isUnfold? 'width: 260px; padding: 10px 16px;': 'width: 0px; padding: 10px 0px;'">
       <hite-permission-button type="primary" v-if="isUnfold" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
       <ul class="dashboard-ul" v-if="isUnfold">
-        <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id)}]" v-for="item in dashboardList" :key="item.id">
+        <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
           <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
             <div class="label" @click="handleItem(item.id)">
               {{ item.label }}
             </div>
           </el-tooltip>
-          <el-input class="label-input" v-model="item.label" v-if="renameId === item.id" @keyup.enter.native="rename(item)"></el-input>
-          <svg-icon icon-class="rename" title="重命名" style="width: 20px;height: 32px;padding: 0px 2px; cursor: pointer;" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-          <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
+          <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
+          <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
+          <svg-icon icon-class="account-del" class="li-btn" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
+          <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
+          <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
         </li>
       </ul>
       <div class="switch-div" @click="closeLeft">
@@ -200,8 +202,11 @@
         padding-left: 0px;
         padding-right: 8px;
         position: relative;
-        &.active, &:hover {
+        &.active {
           background: rgba(20,123,244,0.2);
+        }
+        &:not(.rename):hover {
+            background: rgba(20,123,244,0.2);
         }
         .label {
           flex: 1;
@@ -217,10 +222,22 @@
         .label-input {
           flex: 1;
           height: 32px;
-          margin-left: 18px;
+          margin-left: 10px;
+          margin-right: 5px;
           font-size: 14px;
           font-weight: 400;
           color: #FFFFFF;
+        }
+        .li-btn {
+          width: 20px;
+          height: 32px;
+          line-height: 32px;
+          color: #39ADFF;
+          padding: 0px 2px;
+          cursor: pointer;
+          &:not(:first-of-type) {
+            margin-left: 2px;
+          }
         }
       }
       .switch-div {
