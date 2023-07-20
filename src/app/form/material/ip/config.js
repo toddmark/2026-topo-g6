@@ -3,7 +3,7 @@ const material = {
   index: 100,
   category: "basic",
   icon: "basic-ip",
-  scripts: ["focus", "blur", "change", "validate"],
+  scripts: ["change", "validate"],
 
   data: {
     parameters: {

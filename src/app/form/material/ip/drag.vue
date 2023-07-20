@@ -32,11 +32,6 @@ export default {
   },
   created() {
   },
-  watch: {
-    value(v) {
-      console.log('ip v:', v);
-    }
-  },
   methods: {
   },
   computed: {

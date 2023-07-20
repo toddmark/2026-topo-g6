@@ -88,7 +88,7 @@
     justify-content: flex-start;
     align-items: center;
     .ip-input {
-      width: 30px;
+      min-width: 30px;
       height: 32px;
       background: #21242C;
       border: 1px solid #495778;

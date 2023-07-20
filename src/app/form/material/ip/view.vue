@@ -1,8 +1,7 @@
 <template>
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <el-form-item prop="currentValue" :label="element.label">
-      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange"  :style="localStyle"></el-input>
+      <hite-ip v-model="shell.currentValue" :readonlys="[localReadonly, localReadonly, localReadonly, localReadonly]" @change="onChange" :style="localStyle"></hite-ip>
     </el-form-item>
   </el-form>
 </template>
@@ -56,6 +55,8 @@ export default {
   },
   created() {
       this.setCurrentValue(this.value);
+      if(this.value == null || this.value == '')
+        this.shell.currentValue = this.element.parameters.defaultValue
   },
   watch: {
     value(val) {
