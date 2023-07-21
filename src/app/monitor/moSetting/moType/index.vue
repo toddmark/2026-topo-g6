@@ -234,7 +234,7 @@
               <hite-select v-model="propForm.dataType" enum="meta_property_type" @change="dataTypeChange"></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propForm.dataType !== 'component'">
+          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
             <hite-form-item label="字符长度" prop="length">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
@@ -255,8 +255,8 @@
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row v-if="propForm.dataType !==  'component'">
-          <hite-col :span="12"  v-if="propForm.dataType === 'float' || propForm.dataType === 'double'">
+        <hite-row v-if="propForm.dataType !==  'COMPONENT'">
+          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
             <hite-form-item label="小数位数" prop="decimals">
               <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
             </hite-form-item>
@@ -309,7 +309,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="是否为空">
+            <hite-form-item label="非空">
               <hite-checkbox v-model="propDetailData.notNull" disabled></hite-checkbox>
             </hite-form-item>
           </hite-col>
@@ -320,7 +320,7 @@
               <hite-select v-model="propDetailData.dataType" enum="meta_property_type" disabled></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propDetailData.dataType !== 'component'">
+          <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
             <hite-form-item label="字符长度">
               <hite-input v-model="propDetailData.length" :readonly="true"></hite-input>
             </hite-form-item>
@@ -332,9 +332,9 @@
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row v-if="propDetailData.dataType !== 'component'">
+        <hite-row v-if="propDetailData.dataType !== 'COMPONENT'">
           <hite-col :span="12">
-            <hite-form-item label="小数位数">
+            <hite-form-item label="小数位数" v-if="propDetailData.dataType === 'FLOAT' || propDetailData.dataType === 'DOUBLE'">
               <hite-input v-model="propDetailData.decimals" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>

@@ -214,5 +214,18 @@ export default {
       this.propDetailData = data
       this.propDetailVisible = true
     },
+    dataTypeChange() {
+      if(this.propForm.dataType !== 'COMPONENT') {
+        if(!Reflect.has(this.propForm, 'length')) {
+          this.$set(this.propForm, 'length', 255)
+        }
+        if(!Reflect.has(this.propForm, 'decimals')) {
+          this.$set(this.propForm, 'decimals', 2)
+        }
+        if(!Reflect.has(this.propForm, 'defaultValue')) {
+          this.$set(this.propForm, 'defaultValue', "")
+        }
+      }
+    },
   },
 };

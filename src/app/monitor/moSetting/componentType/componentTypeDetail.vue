@@ -138,14 +138,14 @@
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
+          <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
             <hite-form-item label="数据长度" prop="length">
               <el-input-number v-model="propDetailData.length" controls-position="right" disabled></el-input-number>
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row>
-          <hite-col :span="12">
+        <hite-row v-if="propDetailData.dataType !== 'COMPONENT'">
+          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
             <hite-form-item label="小数位数" prop="decimals">
               <el-input-number v-model="propDetailData.decimals" controls-position="right" disabled></el-input-number>
             </hite-form-item>

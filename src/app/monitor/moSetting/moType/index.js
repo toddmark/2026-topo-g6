@@ -51,7 +51,7 @@ export default {
       propForm: {
         name: "",
         label: "",
-        dataType: "string",
+        dataType: "STRING",
         source: "",
         length: 255,
         decimals: 2,
@@ -468,7 +468,7 @@ export default {
       this.propForm = {
         name: "",
         label: "",
-        dataType: "string",
+        dataType: "STRING",
         source: "",
         length: 255,
         decimals: 2,
@@ -492,7 +492,7 @@ export default {
               });
               return
             }
-            if(this.propForm.dataType === 'component') {
+            if(this.propForm.dataType === 'COMPONENT') {
               Reflect.deleteProperty(this.propForm, 'length')
               Reflect.deleteProperty(this.propForm, 'decimals')
               Reflect.deleteProperty(this.propForm, 'defaultValue')
@@ -566,7 +566,7 @@ export default {
       this.dialogComponentTypeVisible = true
     },
     dataTypeChange() {
-      if(this.propForm.dataType === 'component') {
+      if(this.propForm.dataType === 'COMPONENT') {
         if(!Reflect.has(this.propForm, 'meta')) {
           this.$set(this.propForm, 'meta', {
             template: 'component',

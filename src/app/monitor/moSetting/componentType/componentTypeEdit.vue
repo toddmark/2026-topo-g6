@@ -154,17 +154,18 @@
               <hite-select
                 v-model="propForm.dataType"
                 enum="meta_property_type"
+                @change="dataTypeChange"
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="数据长度" prop="length">
+          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
+            <hite-form-item label="字符长度" prop="length">
               <el-input-number v-model="propForm.length" controls-position="right"></el-input-number>
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row>
-          <hite-col :span="12">
+        <hite-row v-if="propForm.dataType !== 'COMPONENT'">
+          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
             <hite-form-item label="小数位数" prop="decimals">
               <el-input-number v-model="propForm.decimals" controls-position="right"></el-input-number>
             </hite-form-item>
@@ -241,14 +242,14 @@
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="数据长度" prop="length">
+          <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
+            <hite-form-item label="字符长度" prop="length">
               <el-input-number v-model="propDetailData.length" controls-position="right" disabled></el-input-number>
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row>
-          <hite-col :span="12">
+        <hite-row v-if="propDetailData.dataType !== 'COMPONENT'">
+          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
             <hite-form-item label="小数位数" prop="decimals">
               <el-input-number v-model="propDetailData.decimals" controls-position="right" disabled></el-input-number>
             </hite-form-item>
