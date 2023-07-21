@@ -35,6 +35,7 @@ export default {
       beforeLwidth: null,
       topics: ['meta_resource', 'meta_component'],
       accountRoleChangeTopic: null,
+      sessionDeleteTopic: null,
       accountChangeVisible: false
     }
   },
@@ -65,7 +66,9 @@ export default {
   created() {
     const userInfo = this.$store.getters.userInfo
     this.accountRoleChangeTopic = 'account_role_change_' + userInfo.id
+    this.sessionDeleteTopic = 'session_delete_' + userInfo.id
     this.topics.push(this.accountRoleChangeTopic)
+    this.topics.push(this.sessionDeleteTopic)
     this.initLeftMenu()
   },
   mounted() {
@@ -158,6 +161,9 @@ export default {
     reloadCache(messages){
       if(messages && Object.keys(messages).includes(this.accountRoleChangeTopic)) {
         this.accountChangeVisible = true
+      }
+      if(messages && Object.keys(messages).includes(this.sessionDeleteTopic)) {
+        this.toLogout()
       }
     },
     async toLogout() {
