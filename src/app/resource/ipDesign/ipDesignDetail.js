@@ -1,0 +1,146 @@
+import ipManagementService from '@/api/ip/ipManagementService.js';
+import ipDesignService from '@/api/ip/ipDesignService.js';
+import imgSeleUpload from '@/app/components/imgSeleUpload'
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+
+export default {
+  name: 'ipDesignDetail',
+  components: {
+    imgSeleUpload,
+    ResourceMeta
+  },
+  data() {
+    return {
+      root: "",
+      form: {
+        id: null,
+        ip: "",
+        mac: "",
+        resourceId: null,
+        resourceClass: "",
+        resourceName: "",
+        portName: "",
+        portStatus: "",
+        upLinkData: {
+          ip: "",
+          resourceId: null,
+          resourceClass: "",
+          resourceName: "",
+          portName: "",
+          portStatus: ""
+        },
+        updatedTime: null
+      },
+      propertiesArray: [],
+      rules: {
+        name: [
+          { required: true, message: '请输入标识', trigger: 'blur' }
+        ],
+      },
+      
+      activeNames: ['1', '2'],
+      
+      tableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "name", label: "标识", width: 100, isRequired: true, sortable: false },
+          { name: "label", label: "名称", width: 120, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', isRequired: true, sortable: false },
+          { name: "length", label: "长度", width: 100, sortable: false },
+          { name: "decimals", label: "小数位数", width: 100, sortable: false },
+          { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "description", label: "描述", width: 100, sortable: false },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
+        ],
+        sort: {},
+      },
+      ip1: undefined,
+      ip2: undefined,
+      ip3: undefined,
+      ip4: undefined,
+      ip5: undefined,
+      ipDesignVisible: false,
+      ipDesignForm: {
+        ipRangeStart: '',
+        ipRangeEnd: ''
+      },
+      ipDesignRules: {
+      },
+    }
+  },
+  created() {
+    this.form.id = this.$route.params.id
+    this.getIp()
+  },
+  methods: {
+    getIp() {
+      ipManagementService.getIp(this.form.id).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    goback() {
+      this.$toPage({
+        name: 'ipDesign'
+      }, true)
+    },
+    createIP() {
+      this.ipDesignForm.ipRangeStart = this.form.ip
+      this.ipDesignForm.ipRangeEnd = undefined
+      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): [undefined, undefined, undefined, undefined]
+      this.ip1 = ipRanges[0]
+      this.ip2 = ipRanges[1]
+      this.ip3 = ipRanges[2]
+      this.ip4 = ipRanges[3]
+      this.ip5 = this.ipDesignForm.ipRangeEnd
+      this.ipDesignVisible = true
+    },
+    focusValid(e, num) {
+      const inv = e.target.value
+      if(num === 1) {
+        if(inv != undefined && inv >= 100) {
+          this.$refs.ip2.focus()
+        }
+      } else if(num === 2) {
+        if(inv != undefined && inv >= 100) {
+          this.$refs.ip3.focus()
+        }
+      } else if(num === 3) {
+        if(inv != undefined && inv >= 100) {
+          this.$refs.ip4.focus()
+        }
+      } else if(num === 4) {
+        if(inv != undefined && inv >= 100) {
+          this.$refs.ip5.focus()
+        }
+      } else if(num === 5) {
+        if(inv != undefined && inv >= 100) {
+          this.$refs.ip5.$refs.input.blur()
+        }
+      }
+    },
+    confirmIpDesign() {
+      this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
+      this.ipDesignForm.ipRangeEnd = this.ip5
+      ipDesignService.addIpDesign({
+        ipRange: this.ipDesignForm.ipRangeStart + '/' + this.ipDesignForm.ipRangeEnd
+      }).then(res => {
+        if(res.status === 200) {
+          this.$message({
+            message: '保存成功',
+            type: 'success'
+          });
+          this.ipDesignVisible = false
+          this.getIpDesign()
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    }
+  },
+};

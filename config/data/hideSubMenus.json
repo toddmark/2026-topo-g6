@@ -314,5 +314,21 @@
       "url": "resource/view.vue",
       "title": "资源详情"
     }
+  ],
+  "ipManagement": [
+    {
+      "name": "ipManagementDetail",
+      "path": "ipManagementDetail/:id",
+      "url": "resource/ipManagement/ipManagementDetail.vue",
+      "title": "IP详情"
+    }
+  ],
+  "ipDesign": [
+    {
+      "name": "ipDesignDetail",
+      "path": "ipDesignDetail/:id",
+      "url": "resource/ipDesign/ipDesignDetail.vue",
+      "title": "IP详情"
+    }
   ]
 }
