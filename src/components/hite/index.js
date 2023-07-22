@@ -42,6 +42,8 @@ import filterPanel from './filter-panel/index.js';
 import Popover from './popover/index.js';
 import Beeper from './beeper/index.js';
 import Ip from './ip/index.js';
+import Icon from './icon/index.js';
+import Attachment from './attachment/index.js';
 
 const components = [
   Container,
@@ -86,7 +88,9 @@ const components = [
   filterPanel,
   Popover,
   Beeper,
-  Ip
+  Ip,
+  Icon,
+  Attachment,
 ]
 
 const install = function(Vue) {
@@ -143,4 +147,6 @@ export default {
   filterPanel,
   Popover,
   Ip,
+  Icon,
+  Attachment,
 }
