@@ -21,7 +21,7 @@ export default {
         resourceName: "",
         portName: "",
         portStatus: "",
-        upLinkData: {
+        connectedTo: {
           ip: "",
           resourceId: null,
           resourceClass: "",

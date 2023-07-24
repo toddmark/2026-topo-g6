@@ -64,24 +64,24 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源名称">
-                      <hite-input v-model="form.upLinkData.resourceName" readonly></hite-input>
+                      <hite-input v-model="form.connectedTo.resourceName" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="IP">
-                      <hite-input v-model="form.upLinkData.ip" readonly></hite-input>
+                      <hite-input v-model="form.connectedTo.ip" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="端口">
-                      <hite-input v-model="form.upLinkData.portName" readonly></hite-input>
+                      <hite-input v-model="form.connectedTo.portName" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口状态">                    
-                      <hite-enum v-model="form.upLinkData.portStatus" enum="port_connect_status" :class="form.upLinkData.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-enum>
+                      <hite-enum v-model="form.connectedTo.portStatus" enum="port_connect_status" :class="form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-enum>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
