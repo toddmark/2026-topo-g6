@@ -20,7 +20,7 @@
                       <svg-icon
                         :icon-class="material.icon"
                         class-name="component-icon"
-                        style="width: 70px; height: 30px;"
+                        style="width: 100%; height: 100%;"
                       />
                     </div>
                     <p class="title">{{ material.label }}</p>
@@ -48,7 +48,35 @@
                       <svg-icon
                         :icon-class="material.icon"
                         class-name="component-icon"
-                        style="width: 70px; height: 30px;"
+                        style="width: 100%; height: 100%;"
+                      />
+                    </div>
+                    <p class="title">{{ material.label }}</p>
+                  </div>
+                </div>
+              </transition-group>
+            </draggable>
+          </div>
+        </el-collapse-item>
+        <el-collapse-item name="advanced">
+          <template slot="title">
+            <svg-icon
+              icon-class="designer-advanced"
+              class-name="designer-advanced"
+              style="width: 20px; height: 20px; margin-right: 4px;"
+            />
+            <span style="margin-left: 4px; margin-right: 8px;">高级控件</span>
+          </template>
+          <div class="components-wrapper clearfix">
+            <draggable :clone="clone" @end="end" v-model="boxes.advanced" v-bind="warehouseOptions">
+              <transition-group type="transition" :name="'flip-list'" tag="div"> 
+                <div class="components-item" v-for="material in boxes.advanced" :key="material.type" :name="material.type">
+                  <div class="components-item-inner">
+                    <div class="icon">
+                      <svg-icon
+                        :icon-class="material.icon"
+                        class-name="component-icon"
+                        style="width: 100%; height: 100%;"
                       />
                     </div>
                     <p class="title">{{ material.label }}</p>
@@ -138,10 +166,11 @@
         .components-item-inner {
           display: inline-block;
           width: 100%;
-          height: 80px;
+          height: 56px;
           background: #262A35;
           border-radius: 4px 4px 4px 4px;
-          padding: 14px 13px 2px 13px;
+          padding-top: 8px;
+          padding-bottom: 2px;
           font-size: 14px;
           line-height: 32px;
           font-weight: 400;
@@ -150,20 +179,19 @@
           cursor: pointer;
           .icon {
             width: 70px;
-            height: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            height: 20px;
+            line-height: 20px;
+            margin: 0 auto;
           }
           .title {
             font-size: 14px;
-            height: 34px;
+            height: 26px;
             line-height: 22px;
             font-weight: 400;
             color: #FFFFFF;
             margin: 0;
-            padding-top: 6px;
-            padding-bottom: 6px;
+            padding-top: 2px;
+            padding-bottom: 2px;
           }
         }
       }

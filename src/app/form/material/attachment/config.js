@@ -2,7 +2,7 @@ const material = {
   label: "附件",
   index: 100,
   category: "basic",
-  icon: "basic-ip",
+  icon: "basic-attachment",
   scripts: ["finish"],
 
   data: {

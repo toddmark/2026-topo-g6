@@ -2,6 +2,7 @@ const material = {
   label: "自定义",
   index: 10,
   category:"advanced",
+  icon: "advanced-custom",
   scripts: ["focus", "blur"],
 
   data: {
