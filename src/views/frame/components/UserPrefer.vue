@@ -94,7 +94,7 @@ export default {
 
 <style lang="scss" scoped>
 .form {
-  padding: 0 28px;
+  padding: 20px 58px 10px;
   .appearance {
     .item {
       display: inline-block;

@@ -130,7 +130,7 @@
     </section>
     <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table ref="indicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
             <template v-slot:row="scope">
               <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.selectClass } , params:{id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>

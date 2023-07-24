@@ -131,7 +131,7 @@
     </left-right-template>
     <hite-dialog title="高级设置" :visible.sync="dialogSetIndicatorVisible" width="560px" height="336px" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
-        <hite-form :model="tempData" :rules="indicatorRules" label-position="left" label-width="80px" ref="indicatorForm" class="passwd-content-form">
+        <hite-form :model="tempData" :rules="indicatorRules" label-position="left" label-width="80px" ref="indicatorForm" class="passwd-content-form dialog-form">
             <hite-row>
               <hite-form-item label="采样频率" prop="interval">
                 <hite-select v-model="tempData.interval" enum="monitor_sampling_interval" :ignore="[0]"></hite-select>
@@ -156,7 +156,7 @@
     </hite-dialog>
     <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
-        <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form">
+        <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form dialog-form">
             <hite-row>
               <hite-form-item label="告警频率" prop="interval">
                 <hite-select v-model="tempAlarmRuleData.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
@@ -176,7 +176,7 @@
     </hite-dialog>
     <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper" v-if="dialogRulesVisible">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table ref="selectRulesTable" v-model="selectRulesTableConfig" :page="selectRulesPage" @load="getRulesPage">
             <template v-slot:row="data">
               <hite-enum
@@ -329,7 +329,7 @@
       @close="closeCopyDialog"
       destroy-on-close>
       <div class="dialog-wrapper">
-        <hite-form :model="copyForm" :rules="copyRules" label-position="left" label-width="80px" ref="copyForm">
+        <hite-form :model="copyForm" :rules="copyRules" label-position="left" label-width="80px" ref="copyForm" class="dialog-form">
           <hite-row>
             <hite-form-item label="监控模板" prop="label">
               <hite-input v-model="copyForm.label" placeholder="请输入"></hite-input>

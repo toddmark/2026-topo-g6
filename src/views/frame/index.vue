@@ -246,6 +246,8 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
+      margin: 0;
+      padding: 32px 0;
       .desc {
         margin-left: 8px;
         font-size: 14px;

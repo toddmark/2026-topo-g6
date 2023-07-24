@@ -8,9 +8,13 @@
     </hite-mul-clear-input>
     <hite-input v-model="this.form.label" readonly v-else/>
     <el-dialog append-to-body :visible.sync="select.show" title="选择表单" width="65%" top="9vh">
-      <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
-        @selectionChange="selectChange">
-      </hite-main-table>
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
+            @selectionChange="selectChange">
+          </hite-main-table>
+        </div>
+      </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确 定</el-button>
         <el-button type="primary" @click="closeSelect">取 消</el-button>

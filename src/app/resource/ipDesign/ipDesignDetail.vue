@@ -105,6 +105,7 @@
         label-position="right"
         label-width="100px"
         ref="form2"
+        class="dialog-form"
       >
         <hite-row>
           <hite-col :span="24">

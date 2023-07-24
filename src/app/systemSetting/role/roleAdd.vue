@@ -190,31 +190,35 @@
       width="90%"
       height="80%"
     >
-      <hite-main-table
-        ref="tableAll"
-        v-model="tableConfigAll"
-        :page="pageAll"
-        @load="loadPageAll"
-      >
-        <template slot-scope="scope" slot="row">
-          <div
-            :class="changeStatusColor(scope.row.status)"
-            style="display: flex; justify-content: left; align-items: center"
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="tableAll"
+            v-model="tableConfigAll"
+            :page="pageAll"
+            @load="loadPageAll"
           >
-            <hite-enum
-              :value="scope.row.status"
-              :enum="'sso_account_status'"
-            ></hite-enum>
-          </div>
-        </template>
-      </hite-main-table>
+            <template slot-scope="scope" slot="row">
+              <div
+                :class="changeStatusColor(scope.row.status)"
+                style="display: flex; justify-content: left; align-items: center"
+              >
+                <hite-enum
+                  :value="scope.row.status"
+                  :enum="'sso_account_status'"
+                ></hite-enum>
+              </div>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogTableVisible = false">取消</hite-button>
         <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" append-to-body destroy-on-close :before-close="closeRowPermisson">
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper dialog-form">
         <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :mode="'tree'"></hite-filter-panel>
       </div>
       <div slot="footer" class="dialog-footer">

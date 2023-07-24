@@ -140,8 +140,10 @@
     }
   }
 }
-.el-form-item__label {
+.el-form-item--mini .el-form-item__label, .el-form-item__label {
+  padding: 0 8px 0 0;
   font-size: 14px;
+  line-height: 32px;
   font-weight: 400;
   color: #FFFFFF;
 }
@@ -383,6 +385,11 @@
   color: #FFFFFF;
   padding: 8px;
 }
+.el-radio-group {
+  .el-radio {
+    margin-right: 8px;
+  }
+}
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
 // ####### element tab组件样式开始 ##########
@@ -478,7 +485,8 @@
     }
   }
   .el-dialog__body {
-    padding: 20px 24px 10px;
+    // padding: 20px 24px 10px;
+    padding: 0;
     background: $dialog-background;
     .pagination::before {
       display: none;

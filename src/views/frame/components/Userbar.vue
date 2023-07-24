@@ -132,7 +132,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" append-to-body destroy-on-close @close="resetPasswordDialog">
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper dialog-form">
         <div class="tip">
           <div class="tip-icon">
             <img src="@/icons/img/tips.png" style="width: 16px;height: 16px;vertical-align: middle;" />

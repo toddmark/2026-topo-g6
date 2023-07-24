@@ -188,6 +188,7 @@
         label-position="right"
         label-width="120px"
         ref="form1"
+        class="dialog-form"
       >
         <hite-form-item label="类型标识" prop="name">
           <hite-input v-model="tempForm.name" placeholder="请输入"></hite-input>
@@ -203,7 +204,7 @@
     </hite-dialog>
     <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000"
       :close-on-click-modal="false" @close="dialogPropertiesDel" :close-on-press-escape="false" destroy-on-close>
-      <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2">
+      <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2" class="dialog-form">
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性标识" prop="name">
@@ -289,7 +290,7 @@
     </hite-dialog>
     <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000" :close-on-click-modal="false"
       :close-on-press-escape="false" destroy-on-close>
-      <hite-form :model="propDetailData" label-position="right" label-width="120px" ref="form2">
+      <hite-form :model="propDetailData" label-position="right" label-width="120px" ref="form2" class="dialog-form">
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性标识">
@@ -367,7 +368,7 @@
     <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" append-to-body
       destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage"
             @load="getComponentTypeList">
           </hite-main-table>

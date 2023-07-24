@@ -217,13 +217,17 @@
       @close="dialogRoleVisible = false"
       append-to-body
     >
-      <hite-main-table
-        ref="tableAll"
-        v-model="tableConfigAll"
-        :page="pageAll"
-        @load="loadPageAll"
-      >
-      </hite-main-table>
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="tableAll"
+            v-model="tableConfigAll"
+            :page="pageAll"
+            @load="loadPageAll"
+          >
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogRoleVisible = false">取消</hite-button>
         <hite-button type="primary" @click="chooseRoleAll">确定</hite-button>
@@ -239,20 +243,24 @@
       @close="dialogPersonVisible = false"
       append-to-body
     >
-      <hite-main-table
-        ref="tablePerson"
-        v-model="tableConfigPerson"
-        :page="pagePerson"
-        @load="loadPagePerson"
-      >
-        <template v-slot:row="data">
-          <hite-org-nav
-            v-if="data.column.name =='departmentId'"
-            :orgId="data.row.departmentId"  
-            >
-          </hite-org-nav>
-        </template>
-      </hite-main-table>
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="tablePerson"
+            v-model="tableConfigPerson"
+            :page="pagePerson"
+            @load="loadPagePerson"
+          >
+            <template v-slot:row="data">
+              <hite-org-nav
+                v-if="data.column.name =='departmentId'"
+                :orgId="data.row.departmentId"  
+                >
+              </hite-org-nav>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPersonVisible = false">取消</hite-button>
         <hite-button type="primary" @click="choosePerson">确定</hite-button>

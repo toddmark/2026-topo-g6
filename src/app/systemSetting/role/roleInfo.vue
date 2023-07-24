@@ -154,7 +154,7 @@
       </div>
     </div>
     <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" append-to-body destroy-on-close :before-close="closeRowPermisson">
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper dialog-form">
         <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :mode="'tree'" readonly></hite-filter-panel>
       </div>
       <div slot="footer" class="dialog-footer">

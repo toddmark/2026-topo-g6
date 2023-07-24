@@ -103,7 +103,7 @@
 
     <hite-dialog title="账户表" :visible.sync="dialogAccountVisible" width="90%" height="80%" append-to-body destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table
             ref="table"
             v-model="tableConfig"
@@ -152,7 +152,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" append-to-body destroy-on-close>
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper dialog-form">
         <org-tree 
           :nodeClick="getOrgS"
           :nodeId="form.departmentId"

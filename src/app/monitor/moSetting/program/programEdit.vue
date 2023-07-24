@@ -172,7 +172,7 @@
       @close="newMetricsVisible = false"
       destroy-on-close>
       <div class="dialog-wrapper">
-        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm">
+        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="dialog-form">
           <hite-row>
             <hite-form-item label="资源类型" prop="resourceClass">
               <resource-meta
@@ -213,7 +213,7 @@
       @close="dialogIndicatorVisible = false"
       destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table ref="indicatorTable" v-if="dialogIndicatorVisible" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
             <template v-slot:row="scope">
               <a @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.selectClass } , params:{id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>

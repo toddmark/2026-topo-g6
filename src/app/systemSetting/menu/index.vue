@@ -257,7 +257,7 @@
     </left-right-template>
     <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" @close="dialogDashBoardVisible = false" width="80%" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table ref="dashBoardTable" v-model="dashboardTableConfig" :page="dashboardPage" @load="getDashboardList">
           </hite-main-table>
         </div>
@@ -300,7 +300,7 @@
         label-position="right"
         label-width="120px"
         ref="form1"
-        class="content-form"
+        class="dialog-form"
       >
         <hite-form-item label="菜单标识" prop="name">
           <hite-input

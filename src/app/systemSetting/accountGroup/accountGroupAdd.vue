@@ -189,24 +189,28 @@
       width="90%"
       height="80%"
     >
-      <hite-main-table
-        ref="tableAccountAll"
-        v-model="tableConfigAccountAll"
-        :page="pageAccountAll"
-        @load="loadPageAccountAll"
-      >
-        <template slot-scope="scope" slot="row">
-          <div
-            :class="changeStatusColor(scope.row.status)"
-            style="display: flex; justify-content: left; align-items: center"
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="tableAccountAll"
+            v-model="tableConfigAccountAll"
+            :page="pageAccountAll"
+            @load="loadPageAccountAll"
           >
-            <hite-enum
-              :value="scope.row.status"
-              :enum="'sso_account_status'"
-            ></hite-enum>
-          </div>
-        </template>
-      </hite-main-table>
+            <template slot-scope="scope" slot="row">
+              <div
+                :class="changeStatusColor(scope.row.status)"
+                style="display: flex; justify-content: left; align-items: center"
+              >
+                <hite-enum
+                  :value="scope.row.status"
+                  :enum="'sso_account_status'"
+                ></hite-enum>
+              </div>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogAccountVisible = false">取消</hite-button>
         <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
@@ -222,13 +226,17 @@
       width="90%"
       height="80%"
     >
-      <hite-main-table
-        ref="tableRoleAll"
-        v-model="tableConfigRoleAll"
-        :page="pageRoleAll"
-        @load="loadPageRoleAll"
-      >
-      </hite-main-table>
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="tableRoleAll"
+            v-model="tableConfigRoleAll"
+            :page="pageRoleAll"
+            @load="loadPageRoleAll"
+          >
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogRoleVisible = false">取消</hite-button>
         <hite-button type="primary" @click="chooseRoleAll">确定</hite-button>

@@ -123,6 +123,7 @@
         label-position="right"
         label-width="120px"
         ref="form2"
+        class="dialog-form"
       >
         <hite-row>
           <hite-col :span="12">
@@ -201,13 +202,14 @@
       :close-on-press-escape="false"
       destroy-on-close
     >
-    <hite-form
-        :model="propDetailData"
-        :rules="propRules"
-        label-position="right"
-        label-width="120px"
-        ref="form2"
-      >
+      <hite-form
+          :model="propDetailData"
+          :rules="propRules"
+          label-position="right"
+          label-width="120px"
+          ref="form2"
+          class="dialog-form"
+        >
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="标识" prop="name">
