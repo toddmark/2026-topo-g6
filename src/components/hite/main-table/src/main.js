@@ -19,6 +19,12 @@ export default {
         return false;
       }
     },
+    searchBar: {
+      type: Boolean,
+      default() {
+        return true;
+      }
+    }
   },
   data() {
     return {
