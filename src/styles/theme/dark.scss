@@ -1,16 +1,26 @@
+// 主题名
 body.dark {
-  --bg-color: #2C3140;
+
+  // 一般变量名
+  --main-content-bg-color: #2C3140;
   --text-color: #eee;
   --test-image: url('https://gd-hbimg.huaban.com/bc822338379d298b4820e02cee47a9b95ac6f34a55873a-2PX28W_fw658webp');
+
+/*
+  组件变量名
+*/
 
   //* button
   --el-button-default-bg-color: #5F6B7A;
   --el-button-default-text-color: #fff;
   --el-button-default-border-color: #5F6B7A;
 
+  //* input
+  --input-bg-color: #21242C;
+  --input-border-color: #556487;
+  --input-text-color: #8C8C8C;
 
   // *menu
-
   --menu-bg: #22242F;
   --menu-bg-active: linear-gradient(180deg, rgba(0,110,240,0.1) 0%, rgba(4,89,189,0.3) 100%);
   --menu-text: #fff;

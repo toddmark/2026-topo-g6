@@ -1,14 +1,26 @@
+// 主题名
 body.light{
-  --bg-color: #eee;
+
+  // 一般变量名
+  --main-content-bg-color: #fafafa;
   --text-color: #2C3140;
   --test-image: url('https://gd-hbimg.huaban.com/c1ddc70937d885acfc22a1493ffb86ec6507e5829384c-DntanP_fw658webp');
+
+/*
+  组件变量名
+*/
 
   //* button
   --el-button-default-bg-color: #fff;
   --el-button-default-text-color: #262626;
   --el-button-default-border-color: #B1B1B1;
 
-  // *menu
+  //* input
+  --input-bg-color: #fff;
+  --input-border-color: #D9D9D9;
+  --input-text-color: #8C8C8C;
+
+  //* menu
   --menu-bg: #0F4F9B;
   --menu-bg-active: linear-gradient(180deg, rgba(0,110,240,0.1) 0%, rgba(4,89,189,0.3) 100%);
   --menu-text: #DDE8FA;

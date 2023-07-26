@@ -435,7 +435,7 @@ export default {
 
 <style lang="scss">
 .tags-view-container {
-  background: var(--bg-color);
+  background: var(--main-content-bg-color);
   position: relative;
   display: flex;
   height: 40px;
