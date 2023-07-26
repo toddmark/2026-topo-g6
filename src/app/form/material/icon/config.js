@@ -2,7 +2,7 @@ const material = {
   label: "图标",
   index: 100,
   category: "basic",
-  icon: "basic-ip",
+  icon: "basic-icon",
   scripts: ["finish"],
 
   data: {

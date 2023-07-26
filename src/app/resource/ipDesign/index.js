@@ -27,9 +27,9 @@ export default {
           { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},
           { name: "portName", label: "端口", width:60},
           { name: "portStatus", label: "端口状态", type:"template", width:60}, 
-          { name: "upLinkData.resourceId", label: "上联设备", width:160, type:"template", },
-          { name: "upLinkData.portName", label: "上联设备端口", width:120},
-          { name: "upLinkData.portStatus", label: "上联设备端口状态", type:"template", width:130}, 
+          { name: "connectedTo.resourceId", label: "上联设备", width:160, type:"template", },
+          { name: "connectedTo.portName", label: "上联设备端口", width:120},
+          { name: "connectedTo.portStatus", label: "上联设备端口状态", type:"template", width:130}, 
           { name: "updatedTime", label: "最近更新时间", type: Date, width:120},
         ],
         operation:{
