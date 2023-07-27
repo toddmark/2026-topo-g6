@@ -46,7 +46,6 @@
     data() {
       return {
         form: null,
-        timer: null,
         isBeeper: false,
       }
     },

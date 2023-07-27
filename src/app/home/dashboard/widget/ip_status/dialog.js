@@ -21,10 +21,22 @@ export default {
           if(!flag) {
             break
           }
+          if(!arr || arr.length === 0) {
+            flag = false
+            break
+          }
           for(let v of arr) {
             if(v === null || v === '') {
               flag = false
               break
+            } else {
+              const ips = v.split('.')
+              for(let i of ips) {
+                if(i === null || i === '') {
+                  flag = false
+                  break
+                }
+              }
             }
           }
         }
@@ -168,6 +180,7 @@ export default {
       this.form.excludeListArray.splice(index, 1)
     },
     updateEndIp(item, params) {
+      console.log('updateEndIp params:', params);
       if(params.num != 4 && params.value != null && params.value != '') {
         if(item[1] == null || item[1] == '') {
           item[1] = '...'
