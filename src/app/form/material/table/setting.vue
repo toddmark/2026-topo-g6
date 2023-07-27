@@ -23,7 +23,12 @@
         :type="propertyType" @change="onCompPropertyChange"></property-select>
     </el-form-item>
     <el-form-item label="部件类型" v-if="element.property != null">
-      <el-input v-model="element.parameters.meta" disabled></el-input>
+      <el-col :span="16">
+        <el-input v-model="element.parameters.meta" disabled></el-input>
+      </el-col>
+      <el-col :span="8">
+        <hite-select v-model="element.parameters.relationType" :enum="'meta_relation_type'" placeholder="请选择" disabled></hite-select>
+      </el-col>
     </el-form-item>
     <el-form-item label="表单" v-if="element.parameters.meta != null">
       <form-select v-model="element.parameters.form" :category="'component'"
@@ -91,6 +96,7 @@ export default {
       if (property.meta != null) {
         if (property.meta.name != null) {
           this.element.parameters.meta = property.meta.name;
+          this.element.parameters.relationType = property.meta.relationType
         }
       }
 

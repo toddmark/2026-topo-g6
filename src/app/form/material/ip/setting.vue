@@ -44,7 +44,7 @@ export default {
   },
   data() {
     return {
-      propertyType: {"STRING":"true","NUMBER":"true"},
+      propertyType: {"IP":"true"},
     };
   },
   computed: {

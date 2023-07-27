@@ -271,8 +271,7 @@
         <hite-row v-else>
           <hite-col :span="12">
             <hite-form-item label="关系类型" prop="meta.relationType">
-              <hite-select v-model="propForm.meta.relationType" :options="relationTypeOptions"
-                placeholder="请选择"></hite-select>
+              <hite-select v-model="propForm.meta.relationType" :enum="'meta_relation_type'" placeholder="请选择"></hite-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
