@@ -129,12 +129,6 @@ export default {
       propDetailData: {},
       originalData: '',
       dialogComponentTypeVisible: false,
-      relationTypeOptions: [
-        { value: 'o2o', label: '一对一' },
-        { value: 'o2n', label: '一对多' },
-        { value: 'n2o', label: '多对一' },
-        { value: 'n2n ', label: '多对多' },
-      ],
       componentTypeTableConfig: {
         selectMode: "single",
         columns:[

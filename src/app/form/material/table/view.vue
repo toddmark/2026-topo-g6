@@ -10,12 +10,20 @@
         </template>
       </hite-static-table>
     </el-form-item>
-    <el-dialog append-to-body :visible.sync="add.show" title="新增" width="65%" top="9vh"
+    <el-dialog append-to-body :visible.sync="add.show" v-if="add.show" title="新增" width="65%" top="9vh"
       :close-on-click-modal="false" :close-on-press-escape="false">
-      <form-body v-model="add.data" :form="formInstance" :mode="{ type: 'add' }" style="height: 600px"></form-body>
+      <form-body v-model="add.data" ref="add_form" :form="formInstance" :mode="{ type: 'add' }" style="height: 600px"></form-body>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="confirmAdd">确 定</el-button>
         <el-button type="primary" @click="closeAdd">取 消</el-button>
+      </span>
+    </el-dialog>
+    <el-dialog append-to-body :visible.sync="edit.show" title="编辑" width="65%" top="9vh"
+      :close-on-click-modal="false" :close-on-press-escape="false">
+      <form-body v-model="edit.data" ref="edit_form" :form="formInstance" :mode="{ type: 'edit' }" style="height: 600px"></form-body>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="confirmEdit">确 定</el-button>
+        <el-button type="primary" @click="closeEdit">关 闭</el-button>
       </span>
     </el-dialog>
   </el-form>
@@ -74,6 +82,15 @@ export default {
         show: false,
         data: {}
       },
+      edit: {
+        show: false,
+        data: {},
+        index: -1
+      },
+      view: {
+        show: false,
+        data: {}
+      },
       select: {
         show: false,
         tableConfig: null
@@ -115,17 +132,63 @@ export default {
     setCurrentValue(val) {
       this.shell.currentValue = val;
     },
-    rowAction() {
+    rowAction(row, index, action) {
+      if(action == 'edit'){
+        this.onEditClick(row, index);
+      }else if(action == "delete"){
+        this.onDeleteClick(row, index);
+      }else{
+        this.console.log(action)
+      }
     },
     onAddClick() {
       this.add.show = true;
     },
     confirmAdd(){
+      this.$refs.add_form.$validate().then(res => {
+        this.saveAdd();
+      }).catch(err => {
+        this.$message.error("保存失败");
+        console.log(err);
+      })
+    },
+    saveAdd(){
+      let arr = this.shell.currentValue;
+      if(arr == null){
+        arr = [];
+      }
+      arr.push(this.add.data);
+      this.shell.currentValue = arr;
       this.closeAdd();
     },
     closeAdd(){
       this.add.show = false;
       this.add.data = {};
+    },
+    onEditClick(row, index) {
+      this.edit.data = JSON.parse(JSON.stringify(row));
+      this.edit.index = index;
+      this.edit.show = true;
+    },
+    confirmEdit(){
+      this.$refs.edit_form.$validate().then(res => {
+        this.saveEdit();
+      }).catch(err => {
+        this.$message.error("保存失败");
+        console.log(err);
+      })
+    },
+    saveEdit(){
+      this.$set(this.shell.currentValue, this.edit.index, this.edit.data);
+      this.closeEdit();
+    },
+    closeEdit(){
+      this.edit.show = false;
+      this.edit.data = {};
+      this.edit.index = -1;
+    },
+    onDeleteClick(row, index) {
+
     },
     onFocus(event) {
       this.$emit("focus", event);
