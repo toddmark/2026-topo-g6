@@ -14,17 +14,17 @@
         data: {
           dataSource: {
             title: {
-              text: 'bar'
+              text: 'CPU使用率'
             },
-            xAxis: [1, 2],
+            xAxis: [20, 25, 30],
             series: [{
               type: 'bar',
-              name: '小明',
-              data: [30, 15]
+              name: '192.168.1.1',
+              data: [32.0, 38.0, 40.0]
             }, {
               type: 'bar',
-              name: '小黄',
-              data: [20, 50]
+              name: '192.168.1.2',
+              data: [50.0, 55.0, 60.0]
             }]
           }
         }
