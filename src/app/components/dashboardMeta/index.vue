@@ -37,14 +37,16 @@
               </div>
             </div>
             <div class="widget-item-body">
-              <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" v-if="item.config.hasSetting"/>
+              <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" :params="params" v-if="item.config.hasSetting"/>
               <p class="no-setting" v-else>请配置面板</p>
             </div>
           </div>
         </grid-item>
       </grid-layout>
       <p class="no-config" v-else>
-        暂无配置
+        <span>
+          暂无配置
+        </span>
       </p>
     </div>
     <hite-beeper v-show="false" type="websocket" topics="dashboard_change"
@@ -60,7 +62,6 @@
   .dashboardMeta-main {
     height: 100%;
     overflow: auto;
-    position: relative;
     .widget-item {
       height: 100%;
       display: flex;
@@ -104,6 +105,7 @@
         overflow: hidden;
         position: relative;
         .no-setting {
+          height: 52px;
           position: absolute;
           top: 50%;
           width: 100%;
@@ -147,15 +149,20 @@
       
     }
     .no-config {
-      text-align: center;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 16px;
-      text-align: center;
-      font-weight: 400;
-      color: #fff;
+      margin: 0;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      span {
+        display: inline-block;
+        height: 50px;
+        line-height: 50px;
+        font-size: 16px;
+        text-align: center;
+        font-weight: 400;
+        color: #fff;
+      }
     }
   }
 }

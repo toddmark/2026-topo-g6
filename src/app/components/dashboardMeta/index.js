@@ -11,6 +11,11 @@ export default {
   name: 'dashboardMeta',
   props: {
     dashboardName: null,
+    params: {
+      type: Object,
+      default: null
+    },
+
   },
   components: {
     GridLayout,
@@ -39,6 +44,12 @@ export default {
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
   },
+  watch: {
+    dashboardName(v) {
+      this.boardName = v
+      this.init()
+    }
+  },
   methods: {
     init() {
       if(this.boardName != null && this.boardName != '') {
@@ -53,6 +64,7 @@ export default {
             if(this.currItem && this.currItem.widgets) {
               this.widgets = this.currItem.widgets
               for(let w of this.widgets){
+                Object.assign(w.config, this.config)
                 w.i = w.name + randomName(16);
                 w.w = w.width
                 w.h = w.height
