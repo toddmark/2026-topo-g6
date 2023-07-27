@@ -334,7 +334,7 @@ export default {
         }
       }
       return res;
-    }
+    },
   },
   mounted() {
   },

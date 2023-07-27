@@ -1,12 +1,10 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
-    <el-form-item v-if="element.parameters.dataType == 'enum'" prop="currentValue" :label="element.label">
-      <hite-select v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="currentValue">
+      <hite-select v-if="element.parameters.dataType == 'enum'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         :enum="element.parameters.enum" :style="localStyle">
       </hite-select>
-    </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="element.label">
-      <hite-select v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+      <hite-select v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         :options="element.parameters.options"  :style="localStyle"></hite-select>
     </el-form-item>
   </el-form>

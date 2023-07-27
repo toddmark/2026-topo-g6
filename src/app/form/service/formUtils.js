@@ -1,14 +1,10 @@
-function parseTableConfig(val, rowAction){
+function parseTableConfig(val, operation){
   let tableConfig = {
     selectMode: "multi",
     columns: [],
     sort: { },
     stripe: false,
-    operation: {
-      actions: [
-        { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: rowAction }, 
-        { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: rowAction}]
-    },
+    operation: operation
   };
   if(val != null && val.columns != null && val.columns.length > 0){
     for(let col of val.columns){
@@ -23,8 +19,8 @@ function parseTableConfig(val, rowAction){
   return tableConfig;
 }
 
-function parsePageConfig(val, rowAction){
-  let tableConfig = parseTableConfig(val, rowAction);
+function parsePageConfig(val, operation){
+  let tableConfig = parseTableConfig(val, operation);
   tableConfig.refresh = { topics: "meta_object_resource_change" };
   return tableConfig;
 }

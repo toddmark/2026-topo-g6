@@ -2,7 +2,7 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSeleUpload from '@/app/components/imgSeleUpload'
-import formSelect from '@/app/components/formSelect'
+import formSelect from '@/app/components/form/select'
 import iconService from "@/api/icon/iconService.js";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 

@@ -328,7 +328,6 @@
 </template>
 
 <script src="./index.js">
-import formSelect from "@/app/form/item/formSelect.vue";
 </script>
 
 <style lang="scss">

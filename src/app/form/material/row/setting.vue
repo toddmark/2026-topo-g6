@@ -5,9 +5,9 @@
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
         </el-form-item>
-        <el-form-item label="名称">
+        <!-- <el-form-item label="名称">
           <el-input v-model="element.label"></el-input>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="只读">
           <el-switch v-model="element.readonly"></el-switch>
         </el-form-item>

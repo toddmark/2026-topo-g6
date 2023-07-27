@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth">
-    <el-form-item :label="element.label">
+  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label">
       <hite-static-table ref="table" :config="tableConfig" :value="page"></hite-static-table>
     </el-form-item>
   </el-form>

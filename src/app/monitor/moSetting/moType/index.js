@@ -4,7 +4,7 @@ import iconService from "@/api/icon/iconService.js";
 import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
 import metaSelect from '@/app/components/metaSelect';
-import formSelect from '@/app/components/formSelect';
+import formSelect from '@/app/components/form/select';
 
 export default {
   name: 'moType',

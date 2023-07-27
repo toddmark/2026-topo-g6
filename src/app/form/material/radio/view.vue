@@ -1,12 +1,11 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
-    <el-form-item v-if="element.parameters.dataType == 'enum'" prop="currentValue" :label="element.label">
-      <hite-radio-group v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="currentValue">
+      <hite-radio-group v-if="element.parameters.dataType == 'enum'" 
+        v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
         :enum="element.parameters.enum" :style="localStyle">
       </hite-radio-group>
-    </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="element.label">
-      <hite-radio-group v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
+      <hite-radio-group v-else v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
         :options="element.parameters.options"  :style="localStyle"></hite-radio-group>
     </el-form-item>
   </el-form>

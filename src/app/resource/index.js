@@ -89,14 +89,14 @@ export default {
         })
       }
     },
-    editAction(row){
+    editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
     },
-    deleteAction(row){
+    deleteAction(row) {
       formDataService.deleteOne(this.formName, row.id).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.$message.success("删除成功");
-        }else{
+        } else {
           this.$message.error("删除失败:" + res.message);
         }
       }).catch(err => {
@@ -114,7 +114,13 @@ export default {
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
-              this.tableConfig = formUtils.parsePageConfig(res.data.tableConfig, this.rowAction);
+
+              let operation = {
+                actions: [
+                  { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.rowAction },
+                  { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.rowAction }]
+              };
+              this.tableConfig = formUtils.parsePageConfig(res.data.tableConfig, operation);
               this.tableLoaded = true;
             }
           }).catch(err => {

@@ -2,7 +2,7 @@ import viewPad from "@/app/form/pad/view.vue";
 import scriptUtils from "../service/scriptUtils";
 
 export default {
-  name: "form-detail",
+  name: "form-body",
   props: {
     value: {
       required: true,
@@ -19,13 +19,6 @@ export default {
     },
     mode: {
       required: true,
-    },
-    hidden: {
-      type: Boolean,
-      required: false,
-      default: function () {
-        return false;
-      },
     },
     readonly: {
       type: Boolean,

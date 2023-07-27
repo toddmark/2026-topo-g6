@@ -6,7 +6,7 @@
         <hite-button type="primary" @click="save">保存</hite-button>
       </div>
       <section class="main-content">
-        <form-detail v-model="object" :form="form" :mode="mode" ref="form"></form-detail>
+        <form-body v-model="object" :form="form" :mode="mode" ref="form"></form-body>
       </section>
     </section>
   </div>

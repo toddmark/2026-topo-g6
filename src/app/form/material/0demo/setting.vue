@@ -6,7 +6,7 @@
           <el-input v-model="element.name"></el-input>
         </el-form-item>
         <el-form-item label="名称">
-          <el-input v-model="element.label"></el-input>
+          <label-setting v-model="element"></label-setting>
         </el-form-item>
         <el-form-item label="只读">
           <el-switch v-model="element.readonly"></el-switch>
@@ -47,7 +47,8 @@
           </el-select>
         </el-form-item>
         <el-form-item label="正则表达式" v-if="element.parameters.validator == 'pattern'">
-          <el-input textType="textarea" v-model="element.rules.currentValue[1].pattern" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+          <el-input textType="textarea" v-model="element.rules.currentValue[1].pattern"
+            :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
         </el-form-item>
         <el-form-item label="提示信息" v-if="element.parameters.validator == 'pattern'">
           <el-input textType="textarea" v-model="element.rules.currentValue[1].message" autosize></el-input>
@@ -59,9 +60,10 @@
 
 <script>
 import mixins from "../settingMixins.js";
+import labelSetting from "../../item/labelSetting.vue";
 export default {
   mixins: [mixins],
-  components: {},
+  components: {labelSetting},
   props: {
     element: {
       type: Object,
@@ -71,8 +73,8 @@ export default {
   },
   data() {
     return {
-      typeOptions: [{ value: "text", label: "单行文本"}, { value: "textarea", label: "多行文本"}, { value: "password", label: "密码"}],
-      validatorOptions: [{ value: "none", label: "不校验"}, { value: "pattern", label: "正则表达式"}]
+      typeOptions: [{ value: "text", label: "单行文本" }, { value: "textarea", label: "多行文本" }, { value: "password", label: "密码" }],
+      validatorOptions: [{ value: "none", label: "不校验" }, { value: "pattern", label: "正则表达式" }]
     };
   },
   computed: {
