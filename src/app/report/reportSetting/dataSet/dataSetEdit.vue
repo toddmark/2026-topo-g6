@@ -15,7 +15,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据集标识" prop="alias">
-                      <hite-input v-model="form.alias" placeholder="请输入"></hite-input>
+                      <hite-input v-model="form.alias" placeholder="请输入" disabled></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
