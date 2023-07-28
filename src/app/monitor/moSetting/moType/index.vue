@@ -77,7 +77,7 @@
                                       :readonly="true"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="配置表单" prop="form">
-                                    <form-select v-model="form.settings.form" :category="'resource'" :meta="form.name"></form-select>
+                                    <form-select v-model="form.settings.form.config" :category="'resource'" :meta="form.name"></form-select>
                                   </hite-form-item>
                                 </hite-col>
                               </hite-row>
@@ -252,7 +252,7 @@
                 </div>
               </hite-input>
               <input v-model="propForm.meta.name" type="hidden" /> -->
-              <metaSelect v-model="propForm.meta.name" template="component"></metaSelect>
+              <meta-select v-model="propForm.meta.name" template="component"></meta-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
@@ -328,7 +328,7 @@
           <hite-col :span="12" v-else>
             <hite-form-item label="部件">
               <!-- <hite-input v-model="propDetailData.meta.name" :readonly="true"></hite-input> -->
-              <metaSelect v-model="propDetailData.meta.name" template="component" readonly></metaSelect>
+              <meta-select v-model="propDetailData.meta.name" template="component" readonly></meta-select>
             </hite-form-item>
           </hite-col>
         </hite-row>

@@ -3,7 +3,7 @@ import imgSeleUpload from '@/app/components/imgSeleUpload'
 import iconService from "@/api/icon/iconService.js";
 import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
-import metaSelect from '@/app/components/metaSelect';
+import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 
 export default {

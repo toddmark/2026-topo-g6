@@ -51,8 +51,8 @@ export default {
         return "resource_basic_form";
       }
       let settings = node.data.settings;
-      if (settings != null && settings.form != null && settings.form != "") {
-        return settings.form;
+      if (settings != null && settings.form != null && settings.form.config != null && settings.form.config != "") {
+        return settings.form.config;
       } else if (node.parent != null) {
         return this.getForm(node.parent);
       }

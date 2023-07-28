@@ -1,6 +1,6 @@
 import formService from "@/api/form/formService";
 import resourceMeta from "@/app/components/resourceMeta/index.vue";
-import metaSelect from "@/app/components/metaSelect/index.vue";
+import metaSelect from "@/app/components/meta/select/index.vue";
 
 export default {
   components: {resourceMeta, metaSelect},

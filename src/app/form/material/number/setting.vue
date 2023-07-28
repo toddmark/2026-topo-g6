@@ -1,6 +1,4 @@
 <template>
-  <!-- <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="display"> -->
   <el-form :model="element" ref="element" label-width="100px">
     <el-form-item label="标识">
       <el-input v-model="element.name"></el-input>
@@ -17,10 +15,6 @@
     <el-form-item label="描述">
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
     </el-form-item>
-    <!-- </el-form>
-    </el-collapse-item>
-    <el-collapse-item title="数据" name="data">
-      <el-form :model="element" ref="element" label-width="70px"> -->
     <el-form-item label="最大值">
       <el-input-number v-model="element.parameters.max" :controls="false" :min="0" :max="Infinity"
         @change="change"></el-input-number>
@@ -45,7 +39,6 @@
       <el-switch v-model="element.parameters.required"></el-switch>
     </el-form-item>
     <el-form-item label="关联字段">
-      <!-- element.property是表中某个字段 -->
       <property-select v-model="element.property" :meta-class="metaClass" :type="propertyType"
         @change="onPropertyChange"></property-select>
     </el-form-item>
@@ -66,8 +59,6 @@
       <el-input textType="textarea" v-model="element.rules.currentValue[1].message" autosize></el-input>
     </el-form-item>
   </el-form>
-  <!-- </el-collapse-item>
-  </el-collapse> -->
 </template>
 
 <script>
