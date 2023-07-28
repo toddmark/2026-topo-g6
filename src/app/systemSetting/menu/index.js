@@ -215,6 +215,12 @@ export default {
       }
       return true
     },
+    allowDrag(node) {
+      if(node.level === 1) {
+        return false
+      }
+      return true
+    },
     getData() {
       return menuService.queryMenu().then(res => {
         if (res.status == 200) {

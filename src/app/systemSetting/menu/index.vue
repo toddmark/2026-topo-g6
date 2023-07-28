@@ -63,6 +63,7 @@
             :expand-on-click-node="false"
             :draggable="true"
             :allow-drop="allowDrop"
+            :allow-drag="allowDrag"
             node-key="name"
             default-expand-all
             :filter-node-method="filterNode"
