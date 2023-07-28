@@ -103,6 +103,10 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
+          selection = selection.filter(sel => sel.accountId !== this.$store.getters.userInfo.id)
+          if(selection.length === 0) {
+            return
+          }
           this.multipleSelection = selection.map(item => item.id);
           personService.deletePersons(this.multipleSelection).then(res => {
             if(res.status === 200) {
