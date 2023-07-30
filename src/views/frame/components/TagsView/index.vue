@@ -61,7 +61,7 @@
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div :id="customMenuId" class="custom-menu">
+    <div :id="'cm' + customMenuId" class="custom-menu">
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -91,7 +91,7 @@ export default {
       posIndex: 0,
       scrollStep: 10,
       moveStep: 40,
-      customMenuId: randomName(16)
+      customMenuId: randomName(12)
     };
   },
   computed: {
@@ -341,7 +341,7 @@ export default {
       window.addEventListener("click", this.hideCustomMenu);
     },
     hideCustomMenu() {
-      let _menu = document.querySelector('#'+this.customMenuId);
+      let _menu = document.querySelector('#cm'+this.customMenuId);
       _menu.style.display = "none";
     },
     isActive(path) {
@@ -412,7 +412,7 @@ export default {
       this.activeMenu = tag;
       // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
       // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
-      let _menu = document.querySelector('#'+this.customMenuId);
+      let _menu = document.querySelector('#cm'+this.customMenuId);
       _menu.style.display = "block";
       // _menu.style.left = e.clientX + scrollLeft + 'px';
       // _menu.style.top = e.clientY + scrollTop + 'px';
