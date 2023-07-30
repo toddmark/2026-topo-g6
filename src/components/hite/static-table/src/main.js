@@ -235,6 +235,20 @@ export default {
     },
     getCellValue(row, name) {
       try {
+        // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
+        const ns = name.split('.')
+        if(ns.length > 1) {
+          let nsJoint = ns[0]
+          if(eval("row." + nsJoint) == null) {
+            return
+          }
+          for(let i = 1; i < ns.length -1; i++) {
+            nsJoint += '.' + ns[i]
+            if(eval("row." + nsJoint) == null) {
+              return
+            }
+          }
+        }
         let result = eval("row." + name);
         if (result != null) {
           return result;
