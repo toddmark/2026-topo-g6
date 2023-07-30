@@ -91,7 +91,7 @@ export default {
       posIndex: 0,
       scrollStep: 10,
       moveStep: 40,
-      customMenuId: randomName(32)
+      customMenuId: randomName(16)
     };
   },
   computed: {
