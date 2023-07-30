@@ -30,14 +30,15 @@ export default {
       currItem: null,
       rowHeight: 50,
       widgets: [],
-      boardName: this.dashboardName
+      boardName: this.dashboardName,
+      dashboardMetaId: randomName(12)
     }
   },
   created() {
     this.init()
   },
   mounted() {
-    const contextWidth = this.$refs.dashboardMetaMain.offsetWidth
+    const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
@@ -85,7 +86,7 @@ export default {
     },
     resize() {
       this.$nextTick(() => {
-        const contextWidth = this.$refs.dashboardMetaMain.offsetWidth
+        const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })
