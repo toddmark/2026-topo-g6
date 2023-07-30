@@ -62,7 +62,7 @@ export default {
       propForm: {
         name: "",
         label: "",
-        dataType: "string",
+        dataType: "STRING",
         length: 255,
         decimals: 2,
         notNull: false,
@@ -109,13 +109,18 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(this.code) {
-            await iconService.confirmUpload(this.code)
-            this.form.icon = this.code
+          var numReg = /^[a-zA-Z_0-9]+$/
+          var numRe = new RegExp(numReg)
+          if (this.form.name != '' && !numRe.test(this.form.name)) {
+            this.$message({
+              message: '标识必须为英文、数字或下划线',
+              type: 'warning',
+            })
+            return false
           }
-          if (this.form.label == '')
+          if (this.form.label == '') {
             this.form.label = this.form.name 
-
+          }
           if (Object.keys(this.form.properties).length === 0) {
             this.$message({
               message: '属性至少配置一条',
@@ -123,6 +128,12 @@ export default {
             });
             return false;
           }
+
+          if(this.code) {
+            await iconService.confirmUpload(this.code)
+            this.form.icon = this.code
+          }
+
           componentTypeService.addComponentType(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -178,7 +189,7 @@ export default {
       this.propForm = {
         name: "",
         label: "",
-        dataType: "string",
+        dataType: "STRING",
         length: 255,
         decimals: 2,
         notNull: false,
