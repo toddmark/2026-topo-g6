@@ -1,6 +1,6 @@
 <template>
   <div class="dashboardMeta-container">
-    <div class="dashboardMeta-main">
+    <div class="dashboardMeta-main" ref="dashboardMetaMain">
       <grid-layout
         :layout="widgets"
         :col-num="24"

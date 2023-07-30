@@ -1,5 +1,4 @@
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
-import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceDialog from '@/app/home/dashboard/widget/resource/dialog.vue'
 import ResourceChart from '@/app/home/dashboard/widget/resource/chart.vue'
 import Ip_statusDialog from '@/app/home/dashboard/widget/ip_status/dialog.vue'
@@ -15,7 +14,6 @@ export default {
       type: Object,
       default: null
     },
-
   },
   components: {
     GridLayout,
@@ -39,7 +37,7 @@ export default {
     this.init()
   },
   mounted() {
-    const contextWidth = document.querySelector('.dashboardMeta-main').offsetWidth
+    const contextWidth = this.$refs.dashboardMetaMain.offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
@@ -87,7 +85,7 @@ export default {
     },
     resize() {
       this.$nextTick(() => {
-        const contextWidth = document.querySelector('.dashboardMeta-main').offsetWidth
+        const contextWidth = this.$refs.dashboardMetaMain.offsetWidth
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })
