@@ -21,7 +21,7 @@ export default {
           topics: "ip_data_change"
         },
         columns:[
-          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipDesignDetail", params: "id"}}, 
+          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipDesignDetail", params: "ip", query: 'linkId'}}, 
           { name: "mac", label: "MAC地址", width:120},
           { name: "resourceName", label: "所属资源", width:120, type:"router", },
           { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},
@@ -48,11 +48,11 @@ export default {
       ipDesign: [],
       ipDesignCopy: [],
       unusedIpsCount: 0,
-      ip1: undefined,
-      ip2: undefined,
-      ip3: undefined,
-      ip4: undefined,
-      ip5: undefined,
+      ip1: '',
+      ip2: '',
+      ip3: '',
+      ip4: '',
+      ip5: '',
       ipDesignVisible: false,
       ipDesignForm: {
         ipRangeStart: '',
@@ -67,14 +67,18 @@ export default {
           topics: ""
         },
         columns:[
-          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipDesignDetail", params: "name"}}, 
+          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipManagementDetail", params: "ip", query: 'linkId'}}, 
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
       },
       unusedIpsPage: [],
       config: {
-        ipRange: '-1'
+        ipRange: '-1',
+        partitionId: null
+      },
+      designConfig: {
+        partitionId: null
       }
     }
   },
@@ -101,10 +105,12 @@ export default {
         if(this.ipDesign && this.ipDesign.length > 0) {
           this.activeId = this.ipDesign[0].id
           this.config.ipRange = this.ipDesign[0].ipRange
+          this.config.partitionId = this.ipDesign[0].id
           this.getIpDesign()
         } else {
           this.activeId = -1
           this.config.ipRange = '-1'
+          this.config.partitionId = -1
         }
         this.$refs.table.reloadData()
       })
@@ -143,10 +149,26 @@ export default {
       })
     },
     getIpDesign() {
-      ipDesignService.getIpDesign(this.activeId).then(res => {
+      ipDesignService.getIpDesign({
+        partitionId: this.config.partitionId,
+      }).then(res => {
         if(res.status == 200) {
-          this.unusedIpsCount = res.data.unUseCount
-          this.unusedIpsPage = res.data.unUseList
+          this.unusedIpsCount = res.data.total
+          this.unusedIpsPage = res.data.rows
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    getUnusedIpsPage(config) {
+      config = {...this.config, ...config}
+      ipDesignService.getIpDesign(config).then(res => {
+        if(res.status == 200) {
+          this.unusedIpsCount = res.data.total
+          this.unusedIpsPage = res.data.rows.map(item => ({
+            ip: item
+          }))
+          this.unusedIpsTableConfig.total = res.data.total
         } else {
           this.$message.error(res.message);
         }
@@ -156,8 +178,9 @@ export default {
       this.activeId = id
       this.ipRange = ipRange
       this.config.ipRange = this.ipRange
-      this.$refs.table.reloadData()
+      this.config.partitionId = id
       this.getIpDesign()
+      this.$refs.table.reloadData()
     },
     delIpDesign(item) {
       this.$confirm('确认删除吗?', '提示', {
@@ -175,9 +198,15 @@ export default {
               if(this.activeId === item.id) {
                 if(this.ipDesign && this.ipDesign.length > 0) {
                   this.activeId = this.ipDesign[0].id
+                  this.config.ipRange = this.ipDesign[0].ipRange
+                  this.config.partitionId = this.ipDesign[0].id
                   this.getIpDesign()
+                  this.$refs.table.reloadData()
                 } else {
                   this.activeId = -1
+                  this.config.ipRange = '-1'
+                  this.config.partitionId = -1
+                  this.$refs.table.reloadData()
                 }
               }
             })
@@ -197,42 +226,75 @@ export default {
     },
     createIP(params) {
       if(!params) {
-        this.ipDesignForm.ipRangeStart = undefined
-        this.ipDesignForm.ipRangeEnd = undefined
+        this.ipDesignForm.ipRangeStart = ''
+        this.ipDesignForm.ipRangeEnd = ''
       } else {
         this.ipDesignForm.ipRangeStart = params.ip
-        this.ipDesignForm.ipRangeEnd = undefined
+        this.ipDesignForm.ipRangeEnd = ''
       }
-      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): [undefined, undefined, undefined, undefined]
-      this.ip1 = ipRanges[0]
-      this.ip2 = ipRanges[1]
-      this.ip3 = ipRanges[2]
-      this.ip4 = ipRanges[3]
+      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): []
+      this.ip1 = ipRanges[0]||''
+      this.ip2 = ipRanges[1]||''
+      this.ip3 = ipRanges[2]||''
+      this.ip4 = ipRanges[3]||''
       this.ip5 = this.ipDesignForm.ipRangeEnd
       this.ipDesignVisible = true
     },
     focusValid(e, num) {
-      const inv = e.target.value
+      e.target.value = e.target.value.replace(/[^\d]/g,'')
+      if(parseInt(e.target.value) > 255) {
+        e.target.value = '255'
+      }
+      if(e.key == '.') {
+        if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
+          if(num === 1) {
+            this.$refs.ip2.focus()
+          } else if(num === 2) {
+            this.$refs.ip3.focus()
+          } else if(num === 3) {
+            this.$refs.ip4.focus()
+          } else if(num === 4) {
+            this.$refs.ip5.focus()
+          } else if(num === 5) {
+            this.$refs.ip5.blur()
+          }
+        }
+        return
+      }
+      if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
+        const inv = parseInt(e.target.value)
+        if(num === 1) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip2.focus()
+          }
+        } else if(num === 2) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip3.focus()
+          }
+        } else if(num === 3) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip4.focus()
+          }
+        } else if(num === 4) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip5.focus()
+          }
+        } else if(num === 5) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip5.blur()
+          }
+        }
+      }
       if(num === 1) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip2.focus()
-        }
+        this.ip1 = e.target.value
       } else if(num === 2) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip3.focus()
-        }
+        this.ip2 = e.target.value
       } else if(num === 3) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip4.focus()
-        }
+        this.ip3 = e.target.value
       } else if(num === 4) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip5.focus()
-        }
+        this.ip4 = e.target.value
       } else if(num === 5) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip5.$refs.input.blur()
-        }
+        this.ip5 = e.target.value
       }
     },
     confirmIpDesign() {
@@ -254,7 +316,7 @@ export default {
       })
     },
     showUnusedIps() {
-      if(unusedIpsCount <= 0) {
+      if(this.unusedIpsCount <= 0) {
         return
       }
       this.unusedIpsVisible = true
@@ -266,12 +328,14 @@ export default {
           if(index <= 0) { // 找不到id等于activeId，说明此规划被删了
             this.activeId = this.ipDesign[0].id
             this.config.ipRange = this.ipDesign[0].ipRange
+            this.config.partitionId = this.ipDesign[0].id
             this.getIpDesign()
             this.$refs.table.reloadData()
           }
         } else if(this.activeId !== -1 && (!this.ipDesign || this.ipDesign.length === 0)) {
           this.activeId = -1
           this.config.ipRange = '-1'
+          this.config.partitionId = -1
           this.$refs.table.reloadData()
         }
       })

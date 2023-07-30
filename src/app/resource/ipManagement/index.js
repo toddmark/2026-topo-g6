@@ -8,13 +8,16 @@ export default {
   },
   data(){
     return {
+      config: {
+        partitionId: null
+      },
       tableConfig: {
         selectMode: false,
         refresh: {
           topics: "ip_data_change"
         },
         columns:[
-          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipManagementDetail", params: "id"}}, 
+          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipManagementDetail", params: "ip", query: 'linkId'}}, 
           { name: "mac", label: "MAC地址", width:120},
           { name: "resourceName", label: "所属资源", width:120, type:"router", },
           { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},
@@ -36,6 +39,7 @@ export default {
   },
   methods: {
     queryIpList(config) {
+      config = {...this.config, ...config}
       ipManagementService.queryIpList(config).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows

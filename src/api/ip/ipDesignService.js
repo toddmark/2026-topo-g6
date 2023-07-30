@@ -30,10 +30,11 @@ const editIpDesign  = (params) => {
   })
 }
 
-const getIpDesign= (id) => {
+const getIpDesign= (params) => {
   return cmdbRequest({
-    url: 'api/v1/ip/partition/'+id,
-    method: 'get',
+    url: 'api/v1/ip/partition/page/detail',
+    method: 'post',
+    data: params
   })
 }
 

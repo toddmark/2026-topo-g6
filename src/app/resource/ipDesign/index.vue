@@ -48,19 +48,23 @@
                   enum="port_connect_status"
                 ></hite-enum>
               </div>
-              <div
-                :class="data.row.connectedTo.portStatus === '1'? 'green-column': 'gray-column'"
-                v-if="data.column.name =='connectedTo.portStatus'"
-              >
-                <hite-enum
-                  :value="data.row.connectedTo.portStatus"
-                  enum="port_connect_status"
-                ></hite-enum>
-              </div>
+              <template v-if="data.column.name =='connectedTo.portStatus'">
+                <div
+                  :class="data.row.connectedTo.portStatus === '1'? 'green-column': 'gray-column'"
+                  v-if="data.row.connectedTo != null"
+                >
+                  <hite-enum
+                    :value="data.row.connectedTo.portStatus"
+                    enum="port_connect_status"
+                  ></hite-enum>
+                </div>
+              </template>
               <template v-if="data.column.name =='connectedTo.resourceId'">
                 <a 
                   @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicator.id}})" 
-                  style="color:#18AFFF">
+                  style="color:#18AFFF"
+                  v-if="data.row.connectedTo != null"
+                  >
                   {{ data.row.connectedTo.resourceName + '(' + data.row.connectedTo.ip + ')'}}
                 </a>
               </template>
@@ -81,7 +85,7 @@
         :model="ipDesignForm"
         :rules="ipDesignRules"
         label-position="right"
-        label-width="100px"
+        label-width="80px"
         ref="form2"
         class="dialog-form"
         >
@@ -89,15 +93,15 @@
           <hite-col :span="24">
             <hite-form-item label="IP范围" prop="ipRangeStart">
               <div class="ips-wrapper">
-                <el-input-number v-model="ip1" ref="ip1" @keyup.native="e => focusValid(e, 1)" :min="1" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip2" ref="ip2" @keyup.native="e => focusValid(e, 2)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip3" ref="ip3" @keyup.native="e => focusValid(e, 3)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip4" ref="ip4" @keyup.native="e => focusValid(e, 4)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="ip-input" />
                 <span class="dot">/</span>
-                <el-input-number v-model="ip5" ref="ip5" @keyup.native="e => focusValid(e, 5)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="ip-input" />
               </div>
             </hite-form-item>
           </hite-col>
@@ -111,15 +115,15 @@
     <hite-dialog
       title="未使用IP"
       :visible.sync="unusedIpsVisible"
-      width="420px"
+      width="800px"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
       destroy-on-close
       >
       <div class="dialog-wrapper">
-        <div class="content-table">
-          <hite-static-table ref="unusedIpsTable" :config="unusedIpsTableConfig" :value="unusedIpsPage" >
-          </hite-static-table>
+        <div class="dialog-table">
+          <hite-main-table ref="unusedIpsTable" v-model="unusedIpsTableConfig" :page="unusedIpsPage" @load="getUnusedIpsPage">
+          </hite-main-table>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -197,25 +201,14 @@
       justify-content: flex-start;
       align-items: center;
       .ip-input {
-        width: 30px;
+        width: 100%;
+        min-width: 30px;
         height: 32px;
         background: #21242C;
         border: 1px solid #495778;
         color: #fff;
         outline-style: none;
         border-radius: 4px;
-        ::v-deep {
-          .el-input {
-            height: 100%;
-            .el-input__inner {
-              padding-left: 4px;
-              padding-right: 4px;
-              font-size: 12px;
-              border: 0 none;
-              height: 100%;
-            }
-          }
-        }
       }
       .dot {
         width: 8px;

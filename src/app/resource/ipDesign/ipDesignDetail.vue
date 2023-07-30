@@ -64,24 +64,24 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源名称">
-                      <hite-input v-model="form.connectedTo.resourceName" readonly></hite-input>
+                      <hite-input v-model="form.connectedTo.resourceName" readonly v-if="form.connectedTo != null"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="IP">
-                      <hite-input v-model="form.connectedTo.ip" readonly></hite-input>
+                      <hite-input v-model="form.connectedTo.ip" readonly v-if="form.connectedTo != null"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="端口">
-                      <hite-input v-model="form.connectedTo.portName" readonly></hite-input>
+                      <hite-input v-model="form.connectedTo.portName" readonly v-if="form.connectedTo != null"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口状态">                    
-                      <hite-enum v-model="form.connectedTo.portStatus" enum="port_connect_status" :class="form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-enum>
+                      <hite-enum v-model="form.connectedTo.portStatus" enum="port_connect_status" :class="form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled v-if="form.connectedTo != null"></hite-enum>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -103,7 +103,7 @@
         :model="ipDesignForm"
         :rules="ipDesignRules"
         label-position="right"
-        label-width="100px"
+        label-width="80px"
         ref="form2"
         class="dialog-form"
       >
@@ -111,15 +111,15 @@
           <hite-col :span="24">
             <hite-form-item label="IP范围" prop="ipRangeStart">
               <div class="ips-wrapper">
-                <el-input-number v-model="ip1" ref="ip1" @keyup.native="e => focusValid(e, 1)" :min="1" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip2" ref="ip2" @keyup.native="e => focusValid(e, 2)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip3" ref="ip3" @keyup.native="e => focusValid(e, 3)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip4" ref="ip4" @keyup.native="e => focusValid(e, 4)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="ip-input" />
                 <span class="dot">/</span>
-                <el-input-number v-model="ip5" ref="ip5" @keyup.native="e => focusValid(e, 5)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="ip-input" />
               </div>
             </hite-form-item>
           </hite-col>
@@ -179,7 +179,8 @@
       justify-content: flex-start;
       align-items: center;
       .ip-input {
-        width: 30px;
+        width: 100%;
+        min-width: 30px;
         height: 32px;
         background: #21242C;
         border: 1px solid #495778;

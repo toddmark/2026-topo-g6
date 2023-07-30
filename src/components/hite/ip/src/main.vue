@@ -1,12 +1,12 @@
 <template>
    <div class="ips-wrapper">
-    <input :value="ip1" ref="ip1" :disabled="readonlys[0]" @keyup="e => focusValid(e, 1)" class="ip-input" />
+    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="ip-input" />
     <span class="dot">.</span>
-    <input :value="ip2" ref="ip2" :disabled="readonlys[1]" @keyup="e => focusValid(e, 2)" class="ip-input" />
+    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="ip-input" />
     <span class="dot">.</span>
-    <input :value="ip3" ref="ip3" :disabled="readonlys[2]" @keyup="e => focusValid(e, 3)" class="ip-input" />
+    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="ip-input" />
     <span class="dot">.</span>
-    <input :value="ip4" ref="ip4" :disabled="readonlys[3]" @keyup="e => focusValid(e, 4)" class="ip-input" />
+    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="ip-input" />
   </div>
 </template>
 
@@ -38,20 +38,18 @@
     },
     created() {
       const vs = this.value? this.value.split('.'): []
-      const len = vs.length
       this.ip1 = vs[0]||''
-      this.ip2 = len >=2 ? vs[1]||'': ''
-      this.ip3 = len >=3 ? vs[2]||'': ''
-      this.ip4 = len >=4 ? vs[3]||'': ''
+      this.ip2 = vs[1]||''
+      this.ip3 = vs[2]||''
+      this.ip4 = vs[3]||''
     },
     watch: {
       value() {
         const vs = this.value? this.value.split('.'): []
-        const len = vs.length
         this.ip1 = vs[0]||''
-        this.ip2 = len >=2 ? vs[1]||'': ''
-        this.ip3 = len >=3 ? vs[2]||'': ''
-        this.ip4 = len >=4 ? vs[3]||'': ''
+        this.ip2 = vs[1]||''
+        this.ip3 = vs[2]||''
+        this.ip4 = vs[3]||''
       }
     },
     methods: {
@@ -69,7 +67,7 @@
             } else if(num === 3) {
               this.$refs.ip4.focus()
             } else if(num === 4) {
-              this.$refs.ip4.$refs.input.blur()
+              this.$refs.ip4.blur()
             }
           }
           return

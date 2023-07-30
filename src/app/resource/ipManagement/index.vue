@@ -13,19 +13,23 @@
                 enum="port_connect_status"
               ></hite-enum>
             </div>
-            <div
-              :class="data.row.connectedTo.portStatus === '1'? 'green-column': 'gray-column'"
-              v-if="data.column.name =='connectedTo.portStatus'"
-            >
-              <hite-enum
-                :value="data.row.connectedTo.portStatus"
-                enum="port_connect_status"
-              ></hite-enum>
-            </div>
+            <template v-if="data.column.name =='connectedTo.portStatus'">
+              <div
+                :class="data.row.connectedTo.portStatus === '1'? 'green-column': 'gray-column'"
+                v-if="data.row.connectedTo != null"
+              >
+                <hite-enum
+                  :value="data.row.connectedTo.portStatus"
+                  enum="port_connect_status"
+                ></hite-enum>
+              </div>
+            </template>
             <template v-if="data.column.name =='connectedTo.resourceId'">
               <a 
                 @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicator.id}})" 
-                style="color:#18AFFF">
+                style="color:#18AFFF"
+                v-if="data.row.connectedTo != null"
+                >
                 {{ data.row.connectedTo.resourceName + '(' + data.row.connectedTo.ip + ')'}}
               </a>
             </template>

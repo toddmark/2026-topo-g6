@@ -15,6 +15,7 @@ export default {
       form: {
         id: null,
         ip: "",
+        linkId: null,
         mac: "",
         resourceId: null,
         resourceClass: "",
@@ -71,12 +72,16 @@ export default {
     }
   },
   created() {
-    this.form.id = this.$route.params.id
+    this.form.ip = this.$route.params.ip
+    this.form.linkId = this.$route.query.linkId
     this.getIp()
   },
   methods: {
     getIp() {
-      ipManagementService.getIp(this.form.id).then(res => {
+      ipManagementService.getIp({
+        ip: this.form.ip,
+        linkId: this.form.linkId
+      }).then(res => {
         if(res.status == 200) {
           this.form = res.data
         } else {
@@ -91,37 +96,70 @@ export default {
     },
     createIP() {
       this.ipDesignForm.ipRangeStart = this.form.ip
-      this.ipDesignForm.ipRangeEnd = undefined
-      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): [undefined, undefined, undefined, undefined]
-      this.ip1 = ipRanges[0]
-      this.ip2 = ipRanges[1]
-      this.ip3 = ipRanges[2]
-      this.ip4 = ipRanges[3]
+      this.ipDesignForm.ipRangeEnd = ''
+      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): []
+      this.ip1 = ipRanges[0]||''
+      this.ip2 = ipRanges[1]||''
+      this.ip3 = ipRanges[2]||''
+      this.ip4 = ipRanges[3]||''
       this.ip5 = this.ipDesignForm.ipRangeEnd
       this.ipDesignVisible = true
     },
     focusValid(e, num) {
-      const inv = e.target.value
+      e.target.value = e.target.value.replace(/[^\d]/g,'')
+      if(parseInt(e.target.value) > 255) {
+        e.target.value = '255'
+      }
+      if(e.key == '.') {
+        if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
+          if(num === 1) {
+            this.$refs.ip2.focus()
+          } else if(num === 2) {
+            this.$refs.ip3.focus()
+          } else if(num === 3) {
+            this.$refs.ip4.focus()
+          } else if(num === 4) {
+            this.$refs.ip5.focus()
+          } else if(num === 5) {
+            this.$refs.ip5.blur()
+          }
+        }
+        return
+      }
+      if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
+        const inv = parseInt(e.target.value)
+        if(num === 1) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip2.focus()
+          }
+        } else if(num === 2) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip3.focus()
+          }
+        } else if(num === 3) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip4.focus()
+          }
+        } else if(num === 4) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip5.focus()
+          }
+        } else if(num === 5) {
+          if(inv != undefined && inv >= 100) {
+            this.$refs.ip5.blur()
+          }
+        }
+      }
       if(num === 1) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip2.focus()
-        }
+        this.ip1 = e.target.value
       } else if(num === 2) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip3.focus()
-        }
+        this.ip2 = e.target.value
       } else if(num === 3) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip4.focus()
-        }
+        this.ip3 = e.target.value
       } else if(num === 4) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip5.focus()
-        }
+        this.ip4 = e.target.value
       } else if(num === 5) {
-        if(inv != undefined && inv >= 100) {
-          this.$refs.ip5.$refs.input.blur()
-        }
+        this.ip5 = e.target.value
       }
     },
     confirmIpDesign() {

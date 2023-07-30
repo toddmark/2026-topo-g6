@@ -8,10 +8,11 @@ const queryIpList = (params) => {
   })
 }
 
-const getIp = (id) => {
+const getIp = (data) => {
   return cmdbRequest({
-    url: 'api/v1/ip/object/'+id,
-    method: 'get',
+    url: 'api/v1/ip/object/detail',
+    method: 'post',
+    data: data
   })
 }
 

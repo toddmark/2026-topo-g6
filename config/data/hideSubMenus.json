@@ -318,7 +318,7 @@
   "ipManagement": [
     {
       "name": "ipManagementDetail",
-      "path": "ipManagementDetail/:id",
+      "path": "ipManagementDetail/:ip",
       "url": "resource/ipManagement/ipManagementDetail.vue",
       "title": "IP详情"
     }
@@ -326,7 +326,7 @@
   "ipDesign": [
     {
       "name": "ipDesignDetail",
-      "path": "ipDesignDetail/:id",
+      "path": "ipDesignDetail/:ip",
       "url": "resource/ipDesign/ipDesignDetail.vue",
       "title": "IP详情"
     }
