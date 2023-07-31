@@ -25,7 +25,7 @@
             </hite-select>
           </el-col>
   
-          <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
+          <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
             <el-col :span="4">
               <hite-select v-model="filter.comparison" :enum="'system_comparison'" :ignore="['GT','LT','GE','LE','LIKE','NOT_LIKE','BT','IS_N','IS_NN']"  @change="changeCom(index)" first>
               </hite-select>
@@ -51,6 +51,13 @@
                 v-model="filter.params"
                 :enum="enumMap[filter.column]"
               ></hite-select>
+            </el-col>
+          </div>
+          <div v-else-if="filter.column && filter.meta" >
+            <el-col :span="10">
+              <resource-meta
+                v-model="filter.params"
+              ></resource-meta>
             </el-col>
           </div>
           <div v-else-if="optionMap[filter.column] != undefined && optionMap[filter.column] != ''" >
