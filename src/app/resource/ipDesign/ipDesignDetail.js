@@ -110,6 +110,11 @@ export default {
       if(parseInt(e.target.value) > 255) {
         e.target.value = '255'
       }
+      if(num === 1 && parseInt(e.target.value) <= 0) {
+        e.target.value = '1'
+      } else if(num === 5 && parseInt(e.target.value) > 32) {
+        e.target.value = '32'
+      }
       if(e.key == '.') {
         if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
           if(num === 1) {

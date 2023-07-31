@@ -53,7 +53,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口状态">                    
-                      <hite-enum v-model="form.portStatus" enum="port_connect_status" :class="form.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-enum>
+                      <hite-enum v-model="form.portStatus" enum="port_status" :class="form.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-enum>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -81,7 +81,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口状态">                    
-                      <hite-enum v-model="form.connectedTo.portStatus" enum="port_connect_status" :class="form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled v-if="form.connectedTo != null"></hite-enum>
+                      <hite-enum v-model="form.connectedTo.portStatus" enum="port_status" :class="form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled v-if="form.connectedTo != null"></hite-enum>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

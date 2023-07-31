@@ -10,7 +10,7 @@
             >
               <hite-enum
                 :value="data.row.portStatus"
-                enum="port_connect_status"
+                enum="port_status"
               ></hite-enum>
             </div>
             <template v-if="data.column.name =='connectedTo.portStatus'">
@@ -20,7 +20,7 @@
               >
                 <hite-enum
                   :value="data.row.connectedTo.portStatus"
-                  enum="port_connect_status"
+                  enum="port_status"
                 ></hite-enum>
               </div>
             </template>

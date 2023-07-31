@@ -23,14 +23,14 @@ export default {
         columns:[
           { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipDesignDetail", params: "ip", query: 'linkId'}}, 
           { name: "mac", label: "MAC地址", width:120},
-          { name: "resourceName", label: "所属资源", width:120, type:"router", },
-          { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},
-          { name: "portName", label: "端口", width:60},
-          { name: "portStatus", label: "端口状态", type:"template", width:60}, 
-          { name: "connectedTo.resourceId", label: "上联设备", width:160, type:"template", },
-          { name: "connectedTo.portName", label: "上联设备端口", width:120},
-          { name: "connectedTo.portStatus", label: "上联设备端口状态", type:"template", width:130}, 
-          { name: "updatedTime", label: "最近更新时间", type: Date, width:120},
+          { name: "resourceName", label: "所属资源", width:120, type:"router", search: false, },
+          { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource', search: false},
+          { name: "portName", label: "端口", width:60, search: false},
+          { name: "portStatus", label: "端口状态", type:"template", width:60, search: false}, 
+          { name: "connectedTo.resourceId", label: "上联设备", width:160, type:"template", search: false, },
+          { name: "connectedTo.portName", label: "上联设备端口", width:120, search: false},
+          { name: "connectedTo.portStatus", label: "上联设备端口状态", type:"template", width:130, search: false}, 
+          { name: "updatedTime", label: "最近更新时间", type: Date, width:120, search: false},
         ],
         operation:{
           width: 150,
@@ -67,7 +67,7 @@ export default {
           topics: ""
         },
         columns:[
-          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipManagementDetail", params: "ip", query: 'linkId'}}, 
+          { name: "ip", label: "IP", width:120 }, 
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
@@ -244,6 +244,11 @@ export default {
       e.target.value = e.target.value.replace(/[^\d]/g,'')
       if(parseInt(e.target.value) > 255) {
         e.target.value = '255'
+      }
+      if(num === 1 && parseInt(e.target.value) <= 0) {
+        e.target.value = '1'
+      } else if(num === 5 && parseInt(e.target.value) > 32) {
+        e.target.value = '32'
       }
       if(e.key == '.') {
         if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
