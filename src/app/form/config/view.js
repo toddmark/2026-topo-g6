@@ -4,7 +4,7 @@ import metaSelect from "@/app/components/meta/select/index.vue";
 
 export default {
   components: {resourceMeta, metaSelect},
-    name: 'resourceFormDetail',
+    name: 'formView',
     props: {
         name: ""
     },

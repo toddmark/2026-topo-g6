@@ -48,7 +48,7 @@ export default {
     },
     getForm(node) {
       if (node.parent == null) {
-        return "resource_basic_form";
+        return "default_config";
       }
       let settings = node.data.settings;
       if (settings != null && settings.form != null && settings.form.config != null && settings.form.config != "") {
@@ -74,6 +74,8 @@ export default {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current }, query: { form: this.formName } });
     },
     batchDelete() {
+      
+      this.$toPage({ name: "resourceShow", params: { meta: "Host" , template: "resource", id: 1}});
     },
     rowAction(row, index, action) {
       if (action == "edit") {

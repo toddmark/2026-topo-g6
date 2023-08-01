@@ -299,20 +299,26 @@
     {
       "name": "resourceAdd",
       "path": "add/:meta",
-      "url": "resource/add.vue",
+      "url": "resource/db/add.vue",
       "title": "新增资源"
     },
     {
       "name": "resourceEdit",
       "path": "edit/:meta/:id",
-      "url": "resource/edit.vue",
+      "url": "resource/db/edit.vue",
       "title": "编辑资源"
     },
     {
       "name": "resourceView",
       "path": "view/:meta/:id",
-      "url": "resource/view.vue",
+      "url": "resource/db/view.vue",
       "title": "资源详情"
+    },
+    {
+      "name": "resourceShow",
+      "path": "show/:template/:meta/:id",
+      "url": "resource/db/show.vue",
+      "title": "资源展示"
     }
   ],
   "ipManagement": [
