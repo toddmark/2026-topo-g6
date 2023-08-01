@@ -134,7 +134,8 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
       if(children != null && children.length > 0){
         children.map(item => {
         route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames, category.name));
-      })
+        })
+      }
     }
 
   }
