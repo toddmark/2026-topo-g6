@@ -239,7 +239,6 @@
       :visible.sync="dialogPersonVisible"
       width="90%"
       @close="dialogPersonVisible = false"
-      append-to-body
     >
       <div class="dialog-wrapper">
         <div class="dialog-table">
