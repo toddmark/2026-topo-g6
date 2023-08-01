@@ -42,7 +42,6 @@
           :visible.sync="dialogVisible"
           width="560px"
           height="336px"
-          append-to-body
           destroy-on-close
         >
           <div class="dialog-wrapper">

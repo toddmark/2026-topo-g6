@@ -275,7 +275,6 @@
       width="80%"
       height="80%"
       @close="dialogReviewVisible = false"
-      append-to-body
     >
       <div class="dialog-wrapper">
         <iframe :src="form.path" style="height: 100%; width: 100%" />

@@ -10,7 +10,7 @@
         </hite-main-table>
       </div>
     </div>
-    <el-dialog append-to-body :visible.sync="add.show" title="新增采集器" width="65%" top="9vh" :close-on-click-modal="false"
+    <el-dialog :visible.sync="add.show" title="新增采集器" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false">
       <el-form>
       <el-row>

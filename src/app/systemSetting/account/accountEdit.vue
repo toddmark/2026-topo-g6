@@ -215,7 +215,6 @@
       width="90%"
       height="80%"
       @close="dialogRoleVisible = false"
-      append-to-body
     >
       <div class="dialog-wrapper">
         <div class="dialog-table">
@@ -239,7 +238,6 @@
       title="选择人员"
       :visible.sync="dialogPersonVisible"
       width="90%"
-      height="80%"
       @close="dialogPersonVisible = false"
       append-to-body
     >
@@ -315,33 +313,6 @@
     background: white;
     display: inline-block;
     border-radius: 8px 8px 8px 8px;
-  }
-  .el-dialog__wrapper {
-    text-align: center;
-    .el-dialog {
-      width: 360px;
-      height: 400px;
-      background: transparent;
-    }
-    .el-dialog__header {
-      height: 100px;
-      background-color: #363a43;
-      border: none;
-      padding: 0 24px;
-      .el-dialog__title {
-        font-size: 24px;
-        font-weight: 500;
-        color: #ffffff;
-        line-height: 100px;
-        text-align: center;
-        display: inline-block;
-      }
-    }
-    .el-dialog__body {
-      height: 300px;
-      padding: 20px 24px 0px;
-      background: #363a43;
-    }
   }
 }
 </style>

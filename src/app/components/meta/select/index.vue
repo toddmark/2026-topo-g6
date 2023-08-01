@@ -7,7 +7,7 @@
       </div>
     </hite-mul-clear-input>
     <hite-input v-model="this.meta.label" readonly v-else/>
-    <el-dialog append-to-body :visible.sync="select.show" title="选择类型" width="65%" top="9vh" :close-on-click-modal="false"
+    <el-dialog :visible.sync="select.show" title="选择类型" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false">
       <div class="dialog-wrapper">
         <div class="dialog-table">

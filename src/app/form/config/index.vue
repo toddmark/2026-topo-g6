@@ -11,7 +11,7 @@
         </hite-main-table>
       </div>
     </div>
-    <el-dialog title="导入" append-to-body :visible.sync="importConfig.visible" :show-close="false"
+    <el-dialog title="导入" :visible.sync="importConfig.visible" :show-close="false"
       :close-on-press-escape="false" :close-on-click-modal="false">
       <el-form v-if="importConfig.visible">
         <el-row>

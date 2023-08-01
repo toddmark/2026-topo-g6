@@ -364,8 +364,7 @@
         <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" append-to-body
-      destroy-on-close>
+    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage"
