@@ -75,7 +75,6 @@ export default {
     },
     batchDelete() {
       
-      this.$toPage({ name: "resourceShow", params: { meta: "Host" , template: "resource", id: 1}});
     },
     rowAction(row, index, action) {
       if (action == "edit") {
