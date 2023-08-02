@@ -214,7 +214,11 @@ export default {
           paramKey = param.paramKey;
         }
       }
-      params[paramKey] = row[key];
+      if(key != null){
+        params[paramKey] = row[key];
+      }else{
+        params = Object.assign(params, param)
+      }
       return params;
     },
     addQuery(queries, query, row) {
