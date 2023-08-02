@@ -277,7 +277,9 @@
       @close="dialogReviewVisible = false"
     >
       <div class="dialog-wrapper">
-        <iframe :src="form.path" style="height: 100%; width: 100%" />
+        <div class="dialog-table">
+          <iframe :src="form.path" style="height: 100%; width: 100%" />
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogReviewVisible = false">取消</hite-button>

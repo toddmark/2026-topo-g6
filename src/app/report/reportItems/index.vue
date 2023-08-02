@@ -52,10 +52,6 @@
 
 <style lang="scss">
   .reportItems-container {
-    .scrollbar-wrapper {
-      overflow-x: hidden;
-    }
-
     .search-wrapper {
       display: flex;
       align-items: center;
