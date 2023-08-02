@@ -1,6 +1,7 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
+import rowPermission from "@/api/data/rowPermission.json";
 
 export default {
   name: 'roleInfo',
