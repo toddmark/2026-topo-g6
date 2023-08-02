@@ -26,7 +26,7 @@
             </template>
             <template v-if="data.column.name =='connectedTo.resourceId'">
               <a 
-                @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicator.id}})" 
+                @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})" 
                 style="color:#18AFFF"
                 v-if="data.row.connectedTo != null"
                 >
