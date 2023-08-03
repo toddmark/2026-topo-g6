@@ -11,7 +11,7 @@
             <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
           </hite-input>
           <div class="btn-wrapper" title="IP" @click="createIP(null)">
-            <i class="el-icon-position"></i>
+            <svg-icon icon-class="icon-ip" slot="suffix" class-name="icon-ip" style="width: 18px; height: 18px; vertical-align: middle;" />
           </div>
         </div>
         <ul class="ipDesign-ul">
