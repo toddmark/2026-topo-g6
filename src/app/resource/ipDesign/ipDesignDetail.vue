@@ -118,7 +118,7 @@
                 <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="ip-input" />
                 <span class="dot">.</span>
                 <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="ip-input" />
-                <span class="dot">/</span>
+                <span class="dot split">/</span>
                 <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="ip-input" />
               </div>
             </hite-form-item>
@@ -179,7 +179,7 @@
       justify-content: flex-start;
       align-items: center;
       .ip-input {
-        width: 100%;
+        flex: 1;
         min-width: 30px;
         height: 32px;
         background: #21242C;
@@ -187,25 +187,21 @@
         color: #fff;
         outline-style: none;
         border-radius: 4px;
-        ::v-deep {
-          .el-input {
-            height: 100%;
-            .el-input__inner {
-              padding-left: 4px;
-              padding-right: 4px;
-              font-size: 12px;
-              border: 0 none;
-              height: 100%;
-            }
-          }
-        }
       }
       .dot {
-        width: 8px;
+        display: inline-block;
+        width: 2px;
         height: 32px;
-        line-height: 32px;
-        color: #495778;
+        line-height: 30px;
+        margin-left: 6px;
+        margin-right: 6px;
+        color: #FFFFFF;
         text-align: center;
+        &.split {
+          width: 6px;
+          margin-left: 4px;
+          margin-right: 4px;
+        }
       }
     }
   }

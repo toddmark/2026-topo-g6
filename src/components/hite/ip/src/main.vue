@@ -114,7 +114,7 @@
     justify-content: flex-start;
     align-items: center;
     .ip-input {
-      width: 100%;
+      flex: 1;
       min-width: 30px;
       height: 32px;
       background: #21242C;
@@ -124,10 +124,13 @@
       border-radius: 4px;
     }
     .dot {
-      width: 8px;
+      display: inline-block;
+      width: 2px;
       height: 32px;
-      line-height: 32px;
-      color: #495778;
+      line-height: 30px;
+      margin-left: 6px;
+      margin-right: 6px;
+      color: #FFFFFF;
       text-align: center;
     }
   }
