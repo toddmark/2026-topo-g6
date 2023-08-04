@@ -1,7 +1,7 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
-    <el-form-item prop="element.parameters.dashboardName" :label="element.label">
-      <dashboard-setting :dashboardName="element.parameters.dashboardName" :formConfig="element.parameters.formConfig" :style="localStyle"></dashboard-setting>
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="element.parameters.dashboardName">
+      <dashboard :dashboardName="element.parameters.dashboardName" :params="params" :style="localStyle"></dashboard>
     </el-form-item>
   </el-form>
 </template>
@@ -9,12 +9,12 @@
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
-import DashboardSetting from '@/app/components/dashboardSetting/index.vue'
+import dashboard from '@/app/components/dashboard/index.vue'
 
 export default {
   mixins: [mixins, viewMixins],
   components: {
-    DashboardSetting
+    dashboard
   },
   props: {
     element: {
@@ -22,6 +22,8 @@ export default {
     },
     form: {
       required: false,
+    },
+    data: {
     },
     hidden: {
       type: Boolean,
@@ -34,9 +36,12 @@ export default {
   data() {
     return {
       shell: null,
+      params: {}
     };
   },
   created() {
+    this.params.id = this.data.id;
+
   },
   watch: {
   },

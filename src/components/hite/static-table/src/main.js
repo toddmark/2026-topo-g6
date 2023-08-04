@@ -179,7 +179,6 @@ export default {
     linkClick(row, column) {
       let params = {};
       let queries = {};
-debugger;
       if (column.router.params != null && column.router.params != "") {
         if (Array.isArray(column.router.params)) {
           for (let param of column.router.params) {

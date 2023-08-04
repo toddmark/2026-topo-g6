@@ -1,0 +1,146 @@
+<template>
+  <el-col :span="24">
+    <hite-mul-clear-input :items="form" paramKey="name" paramLabel="label"
+      @closeItem="deleteForm" placeholder="请选择" v-if="!readonly">
+      <div class="append-icon" @click="openSelect">
+        <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+      </div>
+    </hite-mul-clear-input>
+    <hite-input v-model="this.form.label" readonly v-else/>
+    <el-dialog :visible.sync="select.show" title="选择表单" width="65%" top="9vh">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
+            @selectionChange="selectChange">
+          </hite-main-table>
+        </div>
+      </div>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确 定</el-button>
+        <el-button type="primary" @click="closeSelect">取 消</el-button>
+      </span>
+    </el-dialog>
+    <el-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh">
+      <span>表单预览组件，暂时放空</span>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="closeDetail">确 定</el-button>
+      </span>
+    </el-dialog>
+  </el-col>
+</template>
+<script>
+import formService from "@/api/form/formService";
+
+export default {
+  model: {
+    prop: ["value"],
+    event: ["change"],
+  },
+  props: {
+    value: {},
+    meta:{
+      type: String,
+      require: true
+    },
+    readonly: {
+      type: Boolean,
+      default: false
+    }
+  },
+  data() {
+    return {
+    };
+  },
+
+  created() {
+    if (this.value != null && this.value != "") {
+      this.getForm(this.value);
+    }
+  },
+  watch: {
+    value: {
+      handler(val) {
+        if(this.value != null && this.value != ""){
+          this.getForm(val);
+        }else{
+          this.form = {};
+        }
+      },
+      deep: true
+    },
+    form: {
+      handler(val) {
+        if (val == null || val.name == null) {
+          this.$emit("change", "");
+        } else {
+          this.$emit("change", val.name);
+        }
+      },
+      deep: true
+    }
+  },
+  methods: {
+    getForm(val){
+      formService.get(val).then(res => {
+        if (res.status == 200) {
+          this.form = res.data;
+        } else {
+          this.$message.error("表单查询失败");
+        }
+      })
+    },
+    openDetail() {
+      this.detail.show = true;
+    },
+    closeDetail() {
+      this.detail.show = false;
+      this.detail.item = null;
+    },
+    deleteForm() {
+      this.form = {};
+    },
+    openSelect() {
+      this.select.show = true;
+    },
+    loadPage(config) {
+      config.category = this.category;
+      if(this.meta != null && this.meta.length > 0){
+        config.dataSource = this.meta;
+      }
+      formService.page(config).then(res => {
+        if (res.status == 200) {
+          this.select.page = res.data.rows;
+          this.select.config.total = res.data.total;
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    selectChange(val) {
+      this.select.item = val;
+    },
+    confirmSelect() {
+      this.form = this.select.item;
+      this.closeSelect();
+    },
+    closeSelect() {
+      this.select.item = null;
+      this.select.page = [];
+      this.select.show = false;
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.form_input {
+  margin-bottom: 0;
+  padding: 0;
+  width: 100%;
+
+
+  .iconfont {
+    font-size: 12px;
+  }
+}
+</style>

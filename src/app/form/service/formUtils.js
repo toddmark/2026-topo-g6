@@ -8,7 +8,6 @@ function parseTableConfig(val, operation){
     stripe: false,
     operation: operation
   };
-  debugger;
   if(val != null && val.columns != null && val.columns.length > 0){
     for(let col of val.columns){
       let column = {};

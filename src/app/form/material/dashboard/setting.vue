@@ -4,8 +4,7 @@
       <el-input v-model="element.name"></el-input>
     </el-form-item>
     <el-form-item label="名称">
-      <el-input v-model="element.label"></el-input>
-      <el-slider v-model="element.parameters.labelWidth" :step="10" :min="120" :max="200"></el-slider>
+      <label-setting v-model="element"></label-setting>
     </el-form-item>
     <el-form-item label="只读">
       <el-switch v-model="element.readonly"></el-switch>
@@ -54,10 +53,11 @@
 import propertySelect from "../../item/propertySelect.vue";
 import mixins from "../settingMixins.js";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
+import labelSetting from "../../item/labelSetting.vue";
 
 export default {
   mixins: [mixins],
-  components: { propertySelect },
+  components: { propertySelect, labelSetting },
   props: {
     element: {
       type: Object,
@@ -89,12 +89,6 @@ export default {
     "element.parameters.dashboardName": {
       deep: true,
       handler: function (val) {
-      },
-    },
-    "element.parameters.formConfig": {
-      deep: true,
-      immediate: true,
-      handler(val) {
       },
     },
   },

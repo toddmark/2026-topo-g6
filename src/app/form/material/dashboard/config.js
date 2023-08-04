@@ -11,7 +11,6 @@ const material = {
       category: "",
       defaultValue: "",
       dashboardName: '',
-      formConfig: {},
     },
     style: {
     },

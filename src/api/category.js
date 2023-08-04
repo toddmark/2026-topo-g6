@@ -102,16 +102,16 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         },
         children: []
       };
-      if(category.type === 'dashboard' && (category.url == null || category.url == "")) {
-        category.url = "@/app/components/dashboardMeta/index.vue";
-        subRoute.component = () => import(`@/app/components/dashboardMeta/index.vue`);
+      if(category.type === 'dashboard') {
+        // category.url = "@/app/components/dashboardMeta/index.vue";
+        subRoute.component = () => import(`@/app/dashboard/index.vue`);
         if (category.parameters != null) {
           if (category.parameters.props != null) {
             subRoute.props = category.parameters.props;
             Object.assign(subRoute.props, {name: subRoute.name})
           }
         }
-      } else if (category.type !== 'dashboard' && (category.url == null || category.url == "")) {
+      } else if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       } else if (category.url == "form/config/index.vue") {
