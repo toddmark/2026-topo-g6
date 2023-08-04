@@ -7,7 +7,7 @@
       </div>
     </hite-mul-clear-input>
     <hite-input v-model="this.form.label" readonly v-else/>
-    <el-dialog :visible.sync="select.show" title="选择表单" width="65%" top="9vh">
+    <el-dialog :visible.sync="select.show" title="选择表单" width="65%" top="9vh" :close-on-click-modal="false" :close-on-press-escape="false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
@@ -20,7 +20,7 @@
         <el-button type="primary" @click="closeSelect">取 消</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh">
+    <el-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh"  :close-on-click-modal="false" :close-on-press-escape="false">
       <span>表单预览组件，暂时放空</span>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeDetail">确 定</el-button>

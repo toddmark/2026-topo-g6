@@ -6,7 +6,8 @@
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
     </hite-mul-clear-input>
-    <el-dialog :visible.sync="select.visible" title="选择资源" width="65%" top="9vh">
+    <el-dialog :visible.sync="select.visible" title="选择资源" width="65%" top="9vh" :close-on-click-modal="false"
+      :close-on-press-escape="false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
@@ -19,8 +20,11 @@
         <el-button type="primary" @click="closeSelect">取 消</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh">
-      <span>资源详情</span>
+    <el-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh" :close-on-click-modal="false"
+      :close-on-press-escape="false">
+      <span>
+        <form-body v-model="data" :form="form" :mode="mode" :readonly="true" style="height: 600px"></form-body>
+      </span>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeDetail">确 定</el-button>
       </span>
@@ -31,8 +35,10 @@
 import formService from "@/api/form/formService";
 import formUtils from "@/app/form/service/formUtils";
 import formDataService from "@/api/form/formDataService.js";
+import formBody from "@/app/form/running/body.vue";
 
 export default {
+  components: { formBody },
   model: {
     prop: ["value"],
     event: ["change"],
@@ -50,6 +56,7 @@ export default {
   },
   data() {
     return {
+      mode: { type: "view" },
       data: {},
       formName: "",
       form: null,
@@ -64,33 +71,33 @@ export default {
       },
     };
   },
-  async created() {
+  created() {
     this.formName = formUtils.getMetaForm("resource", this.meta, "config");
-    let res = await formService.get(this.formName);
-    if (res.status == 200) {
-      this.form = res.data;
-      this.select.config = formUtils.parsePageConfig(this.form.tableConfig, {});
-      this.select.config.selectMode = "single";
-      if (this.id != null) {
-        let objectRes = await formDataService.get(this.formName, this.id);
-        if (objectRes.status == 200) {
-          this.data = objectRes.data;
-        } else {
-          this.data = {};
-          this.$message.error("读取资源失败:" + objectRes.message);
-        }
+    formService.get(this.formName).then(res => {
+      if (res.status == 200) {
+        this.form = res.data;
+        this.select.config = formUtils.parsePageConfig(this.form.tableConfig, {});
+        this.select.config.selectMode = "single";
+      } else {
+        this.$message.error("加载表单失败:" + res.message);
       }
-    } else {
-      this.$message.error("加载表单失败:" + res.message);
+    }).catch(err=>{
+      this.$message.error("加载表单失败:" + err);      
+    });
+    if (this.value != null) {
+      this.getResource(this.value);
     }
   },
   watch: {
     value: {
       handler(val) {
-        this.id = val;
+        if (this.value != null) {
+          this.getResource(val);
+        } else {
+          this.data = {};
+        }
       },
-      deep: true,
-      immediate: true
+      deep: true
     },
     data: {
       handler(val) {
@@ -100,6 +107,18 @@ export default {
     },
   },
   methods: {
+    getResource(val) {
+      formDataService.get(this.formName, val).then(res => {
+        if (res.status == 200) {
+          this.data = res.data;
+        } else {
+          this.data = {};
+          this.$message.error("读取资源失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("读取资源失败:" + err);
+      });
+    },
     openDetail(item, event) {
       this.detail.visible = true;
     },
@@ -126,14 +145,13 @@ export default {
       this.select.item = val;
     },
     confirmSelect() {
-      debugger;
       this.data = this.select.item;
       this.closeSelect();
     },
     closeSelect() {
       this.select.item = null;
       this.select.page = [];
-      this.select.visble = false;
+      this.select.visible = false;
     }
   }
 }

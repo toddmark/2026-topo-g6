@@ -1,10 +1,9 @@
 import formService from "@/api/form/formService";
 import resourceMeta from "@/app/components/resourceMeta/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
-import resourceSelect from "@/app/components/resource/select/index.vue";
 
 export default {
-  components: {resourceMeta, metaSelect, resourceSelect},
+  components: {resourceMeta, metaSelect},
   name: 'resourceFormAdd',
   props: {
     category: {},
@@ -12,7 +11,6 @@ export default {
   },
   data() {
     return {
-      resId: null,
       form: {
         name: '',
         label: '',

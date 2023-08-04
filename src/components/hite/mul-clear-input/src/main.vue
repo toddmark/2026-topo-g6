@@ -139,7 +139,7 @@ export default {
       }
       event.stopPropagation();
     },
-    clickItem(event, ) {
+    clickItem(event, item) {
       this.$emit('clickItem', item, event)
     }
   },
