@@ -65,21 +65,13 @@ export default {
       
     },
     rowAction(row, index, action) {
-      if (action == "edit") {
-        this.editAction(row);
+      if (action == "config") {
+        this.goConfig(row);
       } else if (action == "delete") {
-        this.$confirm('确认删除吗?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.deleteAction(row);
-        }).catch(() => {
-        })
       }
     },
-    editAction(row) {
-      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
+    goConfig(row) {
+      this.$toPage({ name: "resourceShow", params: { id: row.id, meta: row.metaClass, template:"resource" }});
     },
     deleteAction(row) {
       formDataService.deleteOne(this.formName, row.id).then(res => {
@@ -106,8 +98,7 @@ export default {
 
               let operation = {
                 actions: [
-                  { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.rowAction },
-                  { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.rowAction }]
+                  { name: "config", label: "查看资源", icon: "setting", isPermission: 'false', act: this.rowAction }]
               };
               this.tableConfig = formUtils.parsePageConfig(res.data.tableConfig, operation);
               this.tableLoaded = true;

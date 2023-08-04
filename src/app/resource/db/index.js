@@ -109,7 +109,9 @@ export default {
                   { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.rowAction },
                   { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.rowAction }]
               };
-              this.tableConfig = formUtils.parsePageConfig(res.data.tableConfig, operation);
+              let tableConfig = formUtils.parsePageConfig(res.data.tableConfig, operation);
+              tableConfig.refresh = { topics: "meta_object_resource_change" };
+              this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }
           }).catch(err => {

@@ -8,13 +8,21 @@ function parseTableConfig(val, operation){
     stripe: false,
     operation: operation
   };
+  debugger;
   if(val != null && val.columns != null && val.columns.length > 0){
     for(let col of val.columns){
       let column = {};
       if(col.parameters != null){
-        column = col.parameters;
+        column = JSON.parse(JSON.stringify(col.parameters));
       }
       column = Object.assign(column, col);
+      if(column.router != null && column.router.params != null){
+        try{
+          column.router.params = JSON.parse(column.router.params);
+        }catch(ex){
+          console.log(ex);
+        }
+      }
       tableConfig.columns.push(column);
     }
   }
@@ -23,7 +31,6 @@ function parseTableConfig(val, operation){
 
 function parsePageConfig(val, operation){
   let tableConfig = parseTableConfig(val, operation);
-  tableConfig.refresh = { topics: "meta_object_resource_change" };
   return tableConfig;
 }
 

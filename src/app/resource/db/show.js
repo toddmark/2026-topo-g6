@@ -26,7 +26,11 @@ export default {
     this.meta = this.$route.params.meta;
     this.id = this.$route.params.id;
     this.template = this.$route.params.template;
-    this.formName = formUtils.getMetaForm(this.template, this.meta, "config");
+    let formName = this.$route.query.form;
+    if(formName == null || formName == ""){
+      formName = formUtils.getMetaForm(this.template, this.meta, "config");
+    }
+    this.formName = formName;
     
     let res = await formService.get(this.formName);
     if (res.status == 200) {
