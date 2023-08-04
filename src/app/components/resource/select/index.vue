@@ -7,7 +7,7 @@
       </div>
     </hite-mul-clear-input>
     <el-dialog :visible.sync="select.visible" title="选择资源" width="65%" top="9vh" :close-on-click-modal="false"
-      :close-on-press-escape="false">
+      :close-on-press-escape="false" append-to-body>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
@@ -21,7 +21,7 @@
       </span>
     </el-dialog>
     <el-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh" :close-on-click-modal="false"
-      :close-on-press-escape="false">
+      :close-on-press-escape="false" append-to-body>
       <span>
         <form-body v-model="data" :form="form" :mode="mode" :readonly="true" style="height: 600px"></form-body>
       </span>
