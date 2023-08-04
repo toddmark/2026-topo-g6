@@ -6,7 +6,7 @@
           <el-tag
             v-for="item in getItems" 
             :key="item[paramKey]"
-            :closable="true"
+            :closable="!readonly"
             type="info"
             @close="deleteTag($event, item)"
             @click="clickItem($event, item)"
@@ -46,6 +46,10 @@ export default {
       default: 'name'
     },
     multiple: {
+      type: Boolean,
+      default: false
+    },
+    readonly: {
       type: Boolean,
       default: false
     },

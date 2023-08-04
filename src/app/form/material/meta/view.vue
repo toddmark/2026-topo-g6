@@ -1,7 +1,8 @@
 <template>
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <el-form-item :label="label" prop="currentValue">        
-        <meta-select v-model="shell.currentValue" :template="element.parameters.template" :readonly="localReadonly"></meta-select>
+        <resource-meta v-if="element.parameters.template == 'resource'" v-model="shell.currentValue" :readonly="localReadonly"></resource-meta>
+        <meta-select v-else v-model="shell.currentValue" :template="element.parameters.template" :readonly="localReadonly"></meta-select>
     </el-form-item>
   </el-form>
 </template>

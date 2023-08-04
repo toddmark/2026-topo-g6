@@ -1,7 +1,7 @@
 <template>
   <el-col :span="24">
     <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
-      placeholder="请选择">
+      placeholder="请选择" :readonly="readonly">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
