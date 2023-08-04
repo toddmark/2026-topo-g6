@@ -88,7 +88,7 @@
             }
           } else if(num === 4) {
             if(inv != undefined && inv >= 100) {
-              this.$refs.ip4.$refs.input.blur()
+              this.$refs.ip4.blur()
             }
           }
         }
