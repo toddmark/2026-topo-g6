@@ -321,6 +321,14 @@
       "title": "资源展示"
     }
   ],
+  "performance": [
+    {
+      "name": "performanceDetail",
+      "path": "detail/:meta/:id",
+      "url": "monitor/performance/detail.vue",
+      "title": "性能详情"
+    }
+  ],
   "ipManagement": [
     {
       "name": "ipManagementDetail",

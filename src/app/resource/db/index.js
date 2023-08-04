@@ -46,18 +46,6 @@ export default {
     metaChange(data) {
       this.current = data.name;
     },
-    getForm(node) {
-      if (node.parent == null) {
-        return "default_config";
-      }
-      let settings = node.data.settings;
-      if (settings != null && settings.form != null && settings.form.config != null && settings.form.config != "") {
-        return settings.form.config;
-      } else if (node.parent != null) {
-        return this.getForm(node.parent);
-      }
-      return "";
-    },
     loadPage(model) {
       formDataService.page(this.formName, model).then(res => {
         if (res.status == 200) {
@@ -111,7 +99,7 @@ export default {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);
         if (node != null) {
-          this.formName = this.getForm(node);
+          this.formName = formUtils.getMetaForm("resource", node.data.name, "config");
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {

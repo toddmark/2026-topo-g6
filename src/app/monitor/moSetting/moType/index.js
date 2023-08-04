@@ -25,7 +25,7 @@ export default {
         label: 'label'
       },
       tabName: 'overview',
-      form: {
+      meta: {
         id: null,
         name: "",
         label: "",
@@ -161,16 +161,16 @@ export default {
     },
     createProp() {
       this.isPropEdit = false
-      this.propForm.source = this.form.name
+      this.propForm.source = this.meta.name
       this.addPropertiesVisible = true
     },
     upfinish(code) {
-      this.form.icon = code
+      this.meta.icon = code
       this.code = code
     },
     deleteImg() {
       this.code = ''
-      this.form.icon = ''
+      this.meta.icon = ''
       this.$refs.imgupload.resetUpload()
     },
     getTreeData() {
@@ -196,19 +196,19 @@ export default {
     },
     getData(hasForm) {
       this.getTreeData().then(() => {
-        const name = hasForm? this.form.name: this.treeData[0].name
+        const name = hasForm? this.meta.name: this.treeData[0].name
         metaService.get("resource", name).then(res => {
           if (res.status == 200) {
-            this.form = res.data
-            this.originalData = JSON.stringify(this.form)
-            const propertiesArray = Object.values(this.form.properties)
+            this.meta = res.data
+            this.originalData = JSON.stringify(this.meta)
+            const propertiesArray = Object.values(this.meta.properties)
             this.propertiesValues = {}
             this.systemPropertiesValues = []
             this.ownPropertiesValues = []
             propertiesArray.forEach(item => {
               if(item.source === 'Resource') {
                 this.systemPropertiesValues.push(item)
-              } else if(item.source === this.form.name) {
+              } else if(item.source === this.meta.name) {
                 this.ownPropertiesValues.push(item)
               } else {
                 if(!this.propertiesValues[item.source]) {
@@ -222,7 +222,7 @@ export default {
               this.activeNames.push(i + '')
             }
             this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(this.form.name);
+              this.$refs.tree.setCurrentKey(this.meta.name);
             })
           } else {
             this.$message.error(res.message);
@@ -233,7 +233,7 @@ export default {
 
     },
     metaChange(data) {
-      if(data.name !== this.form.name && this.originalData !== JSON.stringify(this.form)) {
+      if(data.name !== this.meta.name && this.originalData !== JSON.stringify(this.meta)) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -246,10 +246,10 @@ export default {
             message: '已取消操作'
           })
           this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.form.name);
+            this.$refs.tree.setCurrentKey(this.meta.name);
           })     
         })
-      } else if(data.name !== this.form.name) {
+      } else if(data.name !== this.meta.name) {
         this.getNodeInfo(data.name)
       }
     },
@@ -257,16 +257,16 @@ export default {
       this.toAdd = false
       metaService.get("resource", name).then(res => {
         if (res.status == 200) {
-          this.form = res.data
-          this.originalData = JSON.stringify(this.form)
-          const propertiesArray = Object.values(this.form.properties)
+          this.meta = res.data
+          this.originalData = JSON.stringify(this.meta)
+          const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           this.systemPropertiesValues = []
           this.ownPropertiesValues = []
           propertiesArray.forEach(item => {
             if(item.source === 'Resource') {
               this.systemPropertiesValues.push(item)
-            } else if(item.source === this.form.name) {
+            } else if(item.source === this.meta.name) {
               this.ownPropertiesValues.push(item)
             } else {
               if(!this.propertiesValues[item.source]) {
@@ -281,7 +281,7 @@ export default {
             this.activeNames.push(i + '')
           }
           this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.form.name);
+            this.$refs.tree.setCurrentKey(this.meta.name);
           })
         } else {
           this.$message.error(res.message);
@@ -298,7 +298,7 @@ export default {
       } else {
         e.cancelBubble = true
       }
-      if(this.originalData !== JSON.stringify(this.form)) {
+      if(this.originalData !== JSON.stringify(this.meta)) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -322,7 +322,7 @@ export default {
             message: '已取消操作'
           })
           // this.$nextTick(() => {
-          //   this.$refs.tree.setCurrentKey(this.form.name);
+          //   this.$refs.tree.setCurrentKey(this.meta.name);
           // })     
         })
       } else {
@@ -372,7 +372,7 @@ export default {
     },
     nameIsRepeated(node = []) {
       for (let item of node) {
-        if (this.form.name == item.name) {
+        if (this.meta.name == item.name) {
           this.isNameRepeated = true
           return
         }
@@ -393,7 +393,7 @@ export default {
         type: 'warning'
       }).then(() => { 
         this.ownPropertiesValues.splice(this.ownPropertiesValues.findIndex(item => item.name == name), 1)
-        Reflect.deleteProperty(this.form.properties, name)
+        Reflect.deleteProperty(this.meta.properties, name)
       })
     },
     dialogAdd() {
@@ -427,14 +427,14 @@ export default {
               message: '成功',
               type: 'success'
             })
-            this.form.name = this.tempForm.name
-            this.form.label = this.tempForm.label
-            this.form.parent = this.tempForm.parent
-            this.form.template = this.tempForm.template
-            this.form.icon = this.tempForm.icon
-            this.form.description = this.tempForm.description
-            this.form.flag = this.tempForm.flag
-            this.form.children = this.tempForm.children
+            this.meta.name = this.tempForm.name
+            this.meta.label = this.tempForm.label
+            this.meta.parent = this.tempForm.parent
+            this.meta.template = this.tempForm.template
+            this.meta.icon = this.tempForm.icon
+            this.meta.description = this.tempForm.description
+            this.meta.flag = this.tempForm.flag
+            this.meta.children = this.tempForm.children
             this.refreshResourceTree(true)
 
             this.dialogAddVisible = false
@@ -452,9 +452,9 @@ export default {
     dialogDel() {
       this.dialogAddVisible = false
       this.toAdd = false
-      // this.getNodeInfo(this.form.name)
+      // this.getNodeInfo(this.meta.name)
       this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(this.form.name)
+        this.$refs.tree.setCurrentKey(this.meta.name)
       })
     },
     dialogPropertiesDel() {
@@ -479,7 +479,7 @@ export default {
             this.propForm.label = this.propForm.name
           }
           if(!this.isPropEdit) { // 新增属性
-            if(Object.keys(this.form.properties).includes(this.propForm.name)) {
+            if(Object.keys(this.meta.properties).includes(this.propForm.name)) {
               this.$message({
                 message: '属性标识不能重复',
                 type: 'warning',
@@ -495,7 +495,7 @@ export default {
             }
             this.ownPropertiesValues.push(this.propForm)
           }
-          this.form.properties[this.propForm.name] = this.propForm
+          this.meta.properties[this.propForm.name] = this.propForm
           this.addPropertiesVisible = false
         } else {
           return false
@@ -521,13 +521,13 @@ export default {
         if (valid) {
           if(this.code) {
             await iconService.confirmUpload(this.code)
-            this.form.icon = this.code
+            this.meta.icon = this.code
           }
-          if (this.form.label == '')
-            this.form.label = this.form.name
+          if (this.meta.label == '')
+            this.meta.label = this.meta.name
           
           if(this.toAdd) {
-            metaService.create("resource", this.form.parent, this.form).then(res => {
+            metaService.create("resource", this.meta.parent, this.meta).then(res => {
               if (res.status === 200) {
                 this.$message({
                   message: '成功',
@@ -539,7 +539,7 @@ export default {
                 this.$message.error(res.message)
             })
           } else {
-            metaService.update("resource", this.form.name, this.form).then(res => {
+            metaService.update("resource", this.meta.name, this.meta).then(res => {
               if (res.status === 200) {
                 this.$message({
                   message: '成功',

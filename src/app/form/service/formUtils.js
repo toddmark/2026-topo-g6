@@ -1,3 +1,5 @@
+import store from "@/store/index.js";
+
 function parseTableConfig(val, operation){
   let tableConfig = {
     selectMode: "multi",
@@ -29,8 +31,32 @@ function isGroupType(type){
   return type == "row" || type == "tab" || type == "tabs" || type == "group" || type == "card";
 }
 
+function getMetaForm(template, metaClass, type){
+
+  let meta = null;
+  if(template == "resource"){
+    meta = store.getters.resourceMeta[metaClass];
+  }else{
+    meta = store.getters.componentMeta[metaClass];
+  }
+  if(meta != null){
+    let formSetting = meta.settings.form;
+    let form = "";
+    if(formSetting !=null){
+      form = formSetting[type];
+    }
+    if(form != null && form != ""){
+      return form;
+    }else if(meta.parent != null && meta.parent != ""){
+      return getMetaForm(template, meta.parent, type);
+    }
+  }
+  return null;
+}
+
 export default {
   parseTableConfig,
   parsePageConfig,
-  isGroupType
+  isGroupType,
+  getMetaForm,
 }

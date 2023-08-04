@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import formUtils from "@/app/form/service/formUtils";
 
 export default {
   components: {
@@ -25,18 +26,8 @@ export default {
     this.meta = this.$route.params.meta;
     this.id = this.$route.params.id;
     this.template = this.$route.params.template;
-
-    let data;
-    if(this.template == "resource"){
-      data = this.$store.getters.resourceMeta[this.meta];
-    }else{
-      data = this.$store.getters.componentMeta[this.meta];
-    }
+    this.formName = formUtils.getMetaForm(this.template, this.meta, "config");
     
-    let settings = data.settings;
-    if (settings != null && settings.form != null && settings.form.config != null && settings.form.config != "") {
-      this.formName = settings.form.config;
-    }
     let res = await formService.get(this.formName);
     if (res.status == 200) {
       this.form = res.data;
