@@ -60,16 +60,19 @@ export default {
 
   created() {
     if (this.value != null && this.value != "") {
-      metaService.get(this.template, this.value).then(res => {
-        if (res.status == 200) {
-          this.meta = res.data;
-        } else {
-          this.$message.error("查询类型失败");
-        }
-      })
+      this.getMeta(this.value);
     }
   },
   watch: {
+    value: {
+      handler(val) {
+        if (val == null || val.name == null) {
+          this.getMeta(val);
+        } else {
+          this.meta = {};
+        }
+      },
+    },
     meta: {
       handler(val) {
         if (val == null || val.name == null) {
@@ -82,6 +85,15 @@ export default {
     }
   },
   methods: {
+    getMeta(val){
+      metaService.get(this.template, val).then(res => {
+        if (res.status == 200) {
+          this.meta = res.data;
+        } else {
+          this.$message.error("查询类型失败");
+        }
+      })
+    },
     deleteMeta() {
       this.meta = {};
     },

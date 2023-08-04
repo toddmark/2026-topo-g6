@@ -72,7 +72,11 @@ export default {
     };
   },
   created() {
-    this.formName = formUtils.getMetaForm("resource", this.meta, "config");
+    let meta = this.meta;
+    if(meta == null || meta == ""){
+      meta = "Resource";
+    }
+    this.formName = formUtils.getMetaForm("resource", meta, "config");
     formService.get(this.formName).then(res => {
       if (res.status == 200) {
         this.form = res.data;
@@ -101,7 +105,7 @@ export default {
     },
     data: {
       handler(val) {
-        this.$emit("change", val.id);
+        this.$emit("change", val.id, val);
       },
       deep: true
     },
