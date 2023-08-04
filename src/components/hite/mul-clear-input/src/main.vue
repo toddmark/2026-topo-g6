@@ -9,6 +9,7 @@
             :closable="true"
             type="info"
             @close="deleteTag($event, item)"
+            @click="clickItem($event, item)"
             disable-transitions>
             <span class="el-select__tags-text">{{ item[paramLabel] }}</span>
           </el-tag>
@@ -138,6 +139,9 @@ export default {
       }
       event.stopPropagation();
     },
+    clickItem(event, ) {
+      this.$emit('clickItem', item, event)
+    }
   },
 };
 </script>

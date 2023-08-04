@@ -1,16 +1,15 @@
 <template>
   <el-col :span="24">
-    <hite-mul-clear-input :items="form" paramKey="name" paramLabel="label"
-      @closeItem="deleteForm" placeholder="请选择" v-if="!readonly">
-      <div class="append-icon" @click="openSelect">
+    <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
+      placeholder="请选择">
+      <div class="append-icon" @click="openSelect" v-if="!readonly">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
     </hite-mul-clear-input>
-    <hite-input v-model="this.form.label" readonly v-else/>
-    <el-dialog :visible.sync="select.show" title="选择表单" width="65%" top="9vh">
+    <el-dialog :visible.sync="select.visible" title="选择资源" width="65%" top="9vh">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
+          <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
             @selectionChange="selectChange">
           </hite-main-table>
         </div>
@@ -20,8 +19,8 @@
         <el-button type="primary" @click="closeSelect">取 消</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh">
-      <span>表单预览组件，暂时放空</span>
+    <el-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh">
+      <span>资源详情</span>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeDetail">确 定</el-button>
       </span>
@@ -30,6 +29,8 @@
 </template>
 <script>
 import formService from "@/api/form/formService";
+import formUtils from "@/app/form/service/formUtils";
+import formDataService from "@/api/form/formDataService.js";
 
 export default {
   model: {
@@ -38,7 +39,7 @@ export default {
   },
   props: {
     value: {},
-    meta:{
+    meta: {
       type: String,
       require: true
     },
@@ -49,65 +50,70 @@ export default {
   },
   data() {
     return {
+      data: {},
+      formName: "",
+      form: null,
+      select: {
+        visible: false,
+        config: {},
+        page: [],
+        item: null
+      },
+      detail: {
+        visible: false,
+      },
     };
   },
-
-  created() {
-    if (this.value != null && this.value != "") {
-      this.getForm(this.value);
+  async created() {
+    this.formName = formUtils.getMetaForm("resource", this.meta, "config");
+    let res = await formService.get(this.formName);
+    if (res.status == 200) {
+      this.form = res.data;
+      this.select.config = formUtils.parsePageConfig(this.form.tableConfig, {});
+      this.select.config.selectMode = "single";
+      if (this.id != null) {
+        let objectRes = await formDataService.get(this.formName, this.id);
+        if (objectRes.status == 200) {
+          this.data = objectRes.data;
+        } else {
+          this.data = {};
+          this.$message.error("读取资源失败:" + objectRes.message);
+        }
+      }
+    } else {
+      this.$message.error("加载表单失败:" + res.message);
     }
   },
   watch: {
     value: {
       handler(val) {
-        if(this.value != null && this.value != ""){
-          this.getForm(val);
-        }else{
-          this.form = {};
-        }
+        this.id = val;
+      },
+      deep: true,
+      immediate: true
+    },
+    data: {
+      handler(val) {
+        this.$emit("change", val.id);
       },
       deep: true
     },
-    form: {
-      handler(val) {
-        if (val == null || val.name == null) {
-          this.$emit("change", "");
-        } else {
-          this.$emit("change", val.name);
-        }
-      },
-      deep: true
-    }
   },
   methods: {
-    getForm(val){
-      formService.get(val).then(res => {
-        if (res.status == 200) {
-          this.form = res.data;
-        } else {
-          this.$message.error("表单查询失败");
-        }
-      })
-    },
-    openDetail() {
-      this.detail.show = true;
+    openDetail(item, event) {
+      this.detail.visible = true;
     },
     closeDetail() {
-      this.detail.show = false;
-      this.detail.item = null;
+      this.detail.visible = false;
     },
-    deleteForm() {
-      this.form = {};
+    deleteData() {
+      this.data = {};
     },
     openSelect() {
-      this.select.show = true;
+      this.select.visible = true;
     },
     loadPage(config) {
-      config.category = this.category;
-      if(this.meta != null && this.meta.length > 0){
-        config.dataSource = this.meta;
-      }
-      formService.page(config).then(res => {
+      formDataService.page(this.formName, config).then(res => {
         if (res.status == 200) {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
@@ -120,13 +126,14 @@ export default {
       this.select.item = val;
     },
     confirmSelect() {
-      this.form = this.select.item;
+      debugger;
+      this.data = this.select.item;
       this.closeSelect();
     },
     closeSelect() {
       this.select.item = null;
       this.select.page = [];
-      this.select.show = false;
+      this.select.visble = false;
     }
   }
 }

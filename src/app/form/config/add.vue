@@ -21,6 +21,7 @@
                   <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="表单标识" prop="name">
+                        <resource-select v-model="resId" :meta="'Network'" ></resource-select>
                         <hite-input
                           v-model="form.name"
                           placeholder="请输入"
