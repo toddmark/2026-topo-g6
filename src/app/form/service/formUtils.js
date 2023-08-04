@@ -48,7 +48,7 @@ function getMetaForm(template, metaClass, type){
     if(form != null && form != ""){
       return form;
     }else if(meta.parent != null && meta.parent != ""){
-      return getMetaForm(meta.parent, type);
+      return getMetaForm(template, meta.parent, type);
     }
   }
   return null;
