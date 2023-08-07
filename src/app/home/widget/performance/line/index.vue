@@ -27,7 +27,7 @@
     },
     methods: {
       init() {
-        this.myChart = echarts.init(this.$refs.chart)
+        this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
         this.form = [
           {
             "label": 'cpu利用率',
@@ -161,6 +161,7 @@
             }
           },
           legend: {
+            type: 'scroll',
             bottom : '8',
             data: legendData
           },
@@ -220,6 +221,9 @@
   .lineChart-container {
     width: 900px;
     height: 356px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
     margin: 0 auto;
     background: #2C303B;
   }

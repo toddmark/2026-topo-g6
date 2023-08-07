@@ -50,7 +50,7 @@
             if(!this.form || this.form.length === 0) {
               return
             }
-            this.myChart = echarts.init(this.$refs.chart)
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             let xAxisArr = []
             const yAxisOptions = []
             const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -141,6 +141,7 @@
                 }
               },
               legend: {
+                type: 'scroll',
                 bottom : '8',
                 data: legendData
               },
@@ -236,7 +237,6 @@
             }
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
-            console.log('xAxisArr:', xAxisArr);
             yAxisOptions.push({
               type: 'value',
               name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
@@ -293,6 +293,7 @@
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData
+            this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);
           }
@@ -314,6 +315,9 @@
   .lineChart-container {
     width: 100%;
     height: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
     margin: 0 auto;
     background: #2C303B;
   }
