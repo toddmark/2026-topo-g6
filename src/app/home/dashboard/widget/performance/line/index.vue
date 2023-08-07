@@ -191,10 +191,10 @@
           "config": this.settingData,
           "resourceId": this.settingData.resourceId,
           "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
-            "name": item.indicatorName,
-            "itemName": item.itemName,
-            "alias": item.alias,
-            "unit": item.unit
+              "name": item.indicatorName,
+              "itemName": item.itemName,
+              "alias": item.alias,
+              "unit": item.unit
             })
           )
         }).then(res => {

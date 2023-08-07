@@ -73,6 +73,11 @@ export default {
     },
     getItems() {
       if(this.multiple) { // 多选
+        console.log('this.seriItems:', this.seriItems);
+        console.log('this.items:', this.items);
+        if(this.items == null || this.items.length === 0) {
+          return []
+        }
         if(typeof this.items[0] == 'object') { // 数组每一项是对象类型
           return this.seriItems
         } else { // 数组每一项是基本类型
