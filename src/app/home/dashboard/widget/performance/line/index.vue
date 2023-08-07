@@ -47,88 +47,89 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            if(!this.form || this.form.length === 0) {
+              return
+            }
             this.myChart = echarts.init(this.$refs.chart)
             let xAxisArr = []
             const yAxisOptions = []
             const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
             const legendData = []
             const seriesData = []
-            if(this.form && this.form.length > 0 ) {
-              this.form.forEach((item, index) => {
-                if(item.unit === '%') {
-                  leftYAxisIndexs.push(index)
+
+            this.form.forEach((item, index) => {
+              if(item.unit === '%') {
+                leftYAxisIndexs.push(index)
+              }
+              legendData.push({
+                name: JSON.parse(item.config).alias,
+                // 强制设置图形为圆。
+                icon: 'circle',
+                textStyle: {
+                  color: '#fff'
                 }
-                legendData.push({
-                  name: JSON.parse(item.config).alias,
-                  // 强制设置图形为圆。
-                  icon: 'circle',
-                  textStyle: {
-                    color: '#fff'
+              })
+              item.data && item.data.length > 0 && item.data.forEach(im => {
+                xAxisArr.push(im.time)
+              })
+            })
+            if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+              leftYAxisIndexs.push(0)
+            }
+            xAxisArr = Array.from(new Set(xAxisArr))
+            xAxisArr.sort()
+            yAxisOptions.push({
+              type: 'value',
+              name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
+              position: 'left',
+              splitLine: {
+                show: true,
+                lineStyle: {
+                  type: 'dashed'
+                },
+                color: ['#DEDEDE'] ,
+              }
+            })
+            leftYAxisIndexs.forEach(i => {
+              seriesData.push({
+                name: JSON.parse(this.form[i].config).alias,
+                type: 'line',
+                yAxisIndex: 0,
+                areaStyle: {},
+                emphasis: {
+                  focus: 'series'
+                },
+                data: this.form[i].data.map(item => [item.time, item.value])
+              })
+            })
+            if(this.form.length > leftYAxisIndexs.length) {
+              this.form.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
+                yAxisOptions.push({
+                  type: 'value',
+                  name: '单位：' + item.unit,
+                  position: 'right',
+                  offset : 40 * index,
+                  splitLine: {
+                    show: true,
+                    lineStyle: {
+                      type: 'dashed'
+                    },
+                    color: ['#DEDEDE'] ,
                   }
                 })
-                item.data && item.data.length > 0 && item.data.forEach(im => {
-                  xAxisArr.push(im.time)
-                })
-              })
-              if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-                leftYAxisIndexs.push(0)
-              }
-              xAxisArr = Array.from(new Set(xAxisArr))
-              xAxisArr.sort()
-              console.log('xAxisArr:', xAxisArr);
-              yAxisOptions.push({
-                type: 'value',
-                name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
-                position: 'left',
-                splitLine: {
-                  show: true,
-                  lineStyle: {
-                    type: 'dashed'
-                  },
-                  color: ['#DEDEDE'] ,
-                }
-              })
-              leftYAxisIndexs.forEach(i => {
                 seriesData.push({
-                  name: JSON.parse(this.form[i].config).alias,
+                  name: JSON.parse(item.config).alias,
                   type: 'line',
-                  yAxisIndex: 0,
+                  yAxisIndex: index + 1,
                   areaStyle: {},
                   emphasis: {
                     focus: 'series'
                   },
-                  data: this.form[i].data.map(item => [item.time, item.value])
+                  data: item.data.map(im => [im.time, im.value])
                 })
               })
-              if(this.form.length > leftYAxisIndexs.length) {
-                this.form.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
-                  yAxisOptions.push({
-                    type: 'value',
-                    name: '单位：' + item.unit,
-                    position: 'right',
-                    offset : 40 * index,
-                    splitLine: {
-                      show: true,
-                      lineStyle: {
-                        type: 'dashed'
-                      },
-                      color: ['#DEDEDE'] ,
-                    }
-                  })
-                  seriesData.push({
-                    name: JSON.parse(item.config).alias,
-                    type: 'line',
-                    yAxisIndex: index + 1,
-                    areaStyle: {},
-                    emphasis: {
-                      focus: 'series'
-                    },
-                    data: item.data.map(im => [im.time, im.value])
-                  })
-                })
-              }
             }
-    
+
             this.options = {
               tooltip: {
                 trigger: 'axis',
@@ -202,89 +203,92 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            if(!this.form || this.form.length === 0) {
+              return
+            }
             let xAxisArr = []
             const yAxisOptions = []
             const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
             const legendData = []
             const seriesData = []
-            if(this.form && this.form.length > 0 ) {
-              this.form.forEach((item, index) => {
-                if(item.unit === '%') {
-                  leftYAxisIndexs.push(index)
+
+            this.form.forEach((item, index) => {
+              if(item.unit === '%') {
+                leftYAxisIndexs.push(index)
+              }
+              legendData.push({
+                name: JSON.parse(item.config).alias,
+                // 强制设置图形为圆。
+                icon: 'circle',
+                // itemStyle: {
+                //   color: 'green'
+                // },
+                textStyle: {
+                  color: '#fff'
                 }
-                legendData.push({
-                  name: JSON.parse(item.config).alias,
-                  // 强制设置图形为圆。
-                  icon: 'circle',
-                  // itemStyle: {
-                  //   color: 'green'
-                  // },
-                  textStyle: {
-                    color: '#fff'
+              })
+              item.data && item.data.length > 0 && item.data.forEach(im => {
+                xAxisArr.push(im.time)
+              })
+            })
+            if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+              leftYAxisIndexs.push(0)
+            }
+            xAxisArr = Array.from(new Set(xAxisArr))
+            xAxisArr.sort()
+            console.log('xAxisArr:', xAxisArr);
+            yAxisOptions.push({
+              type: 'value',
+              name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
+              position: 'left',
+              splitLine: {
+                show: true,
+                lineStyle: {
+                  type: 'dashed'
+                },
+                color: ['#DEDEDE'] ,
+              }
+            })
+            leftYAxisIndexs.forEach(i => {
+              seriesData.push({
+                name: JSON.parse(this.form[i].config).alias,
+                type: 'line',
+                yAxisIndex: 0,
+                areaStyle: {},
+                emphasis: {
+                  focus: 'series'
+                },
+                data: this.form[i].data.map(item => [item.time, item.value])
+              })
+            })
+            if(this.form.length > leftYAxisIndexs.length) {
+              this.form.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
+                yAxisOptions.push({
+                  type: 'value',
+                  name: '单位：' + item.unit,
+                  position: 'right',
+                  offset : 40 * index,
+                  splitLine: {
+                    show: true,
+                    lineStyle: {
+                      type: 'dashed'
+                    },
+                    color: ['#DEDEDE'] ,
                   }
                 })
-                item.data && item.data.length > 0 && item.data.forEach(im => {
-                  xAxisArr.push(im.time)
-                })
-              })
-              if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-                leftYAxisIndexs.push(0)
-              }
-              xAxisArr = Array.from(new Set(xAxisArr))
-              xAxisArr.sort()
-              console.log('xAxisArr:', xAxisArr);
-              yAxisOptions.push({
-                type: 'value',
-                name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
-                position: 'left',
-                splitLine: {
-                  show: true,
-                  lineStyle: {
-                    type: 'dashed'
-                  },
-                  color: ['#DEDEDE'] ,
-                }
-              })
-              leftYAxisIndexs.forEach(i => {
                 seriesData.push({
-                  name: JSON.parse(this.form[i].config).alias,
+                  name: JSON.parse(item.config).alias,
                   type: 'line',
-                  yAxisIndex: 0,
+                  yAxisIndex: index + 1,
                   areaStyle: {},
                   emphasis: {
                     focus: 'series'
                   },
-                  data: this.form[i].data.map(item => [item.time, item.value])
+                  data: item.data.map(im => [im.time, im.value])
                 })
               })
-              if(this.form.length > leftYAxisIndexs.length) {
-                this.form.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
-                  yAxisOptions.push({
-                    type: 'value',
-                    name: '单位：' + item.unit,
-                    position: 'right',
-                    offset : 40 * index,
-                    splitLine: {
-                      show: true,
-                      lineStyle: {
-                        type: 'dashed'
-                      },
-                      color: ['#DEDEDE'] ,
-                    }
-                  })
-                  seriesData.push({
-                    name: JSON.parse(item.config).alias,
-                    type: 'line',
-                    yAxisIndex: index + 1,
-                    areaStyle: {},
-                    emphasis: {
-                      focus: 'series'
-                    },
-                    data: item.data.map(im => [im.time, im.value])
-                  })
-                })
-              }
             }
+
             this.options.legend.data = legendData
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions

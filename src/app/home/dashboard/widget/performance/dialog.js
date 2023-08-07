@@ -276,12 +276,9 @@ export default {
         })
       }
     },
-    closeResource() {
-
-    },
     confirmIndicator() {
       let selection = this.$refs.indicatorTable.getSelection();
-      if(selection.length == 0) {
+      if(selection == null || selection.length == 0) {
         this.$message({
           message: '请选择指标',
           type: 'warning'

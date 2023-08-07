@@ -10,6 +10,7 @@
       <div class="dialog-wrapper">
         <resource v-if="chartName === 'resource'" ref="resource" :previewId="previewId"></resource>
         <ip_status v-if="chartName === 'ip_status'" ref="ip_status" :previewId="previewId"></ip_status>
+        <performance v-if="chartName === 'performance'" ref="performance" :previewId="previewId"></performance>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>
