@@ -40,7 +40,7 @@ export default {
     };
   },
   created() {
-    this.params.id = this.data.id;
+    this.params.resourceId = this.data.id;
   },
   watch: {
   },
