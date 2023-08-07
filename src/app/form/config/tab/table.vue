@@ -73,8 +73,8 @@
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="字典标识" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'enum'">
-                      <el-input v-model="column.parameters.enum"></el-input>
+                    <el-form-item label="字典" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'enum'">
+                      <enum-select v-model="column.parameters.enum" placeholder="请选择"></enum-select>
                     </el-form-item>
                   </el-row>
                   <el-row>

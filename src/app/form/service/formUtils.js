@@ -25,6 +25,9 @@ function parseTableConfig(val, operation){
       tableConfig.columns.push(column);
     }
   }
+  if(tableConfig.columns.length == 0){
+    tableConfig.columns.push({name:"id", label: "ID"})
+  }
   return tableConfig;
 }
 

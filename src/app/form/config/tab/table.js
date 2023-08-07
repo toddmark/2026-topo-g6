@@ -1,10 +1,12 @@
 import draggable from "vuedraggable";
 import editor from "vue2-ace-editor";
+import enumSelect from '@/app/components/enum/select';
 
 export default {
   components: {
     draggable,
-    editor
+    editor,
+    enumSelect
   },
   model: {
     prop: "config",
