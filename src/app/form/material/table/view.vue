@@ -157,6 +157,7 @@ export default {
       if(arr == null){
         arr = [];
       }
+      this.add.data.metaClass = this.element.parameters.meta;
       arr.push(this.add.data);
       this.shell.currentValue = arr;
       this.closeAdd();
