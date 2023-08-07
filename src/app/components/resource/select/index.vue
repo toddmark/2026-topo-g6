@@ -136,7 +136,7 @@ export default {
       this.select.visible = true;
     },
     loadPage(config) {
-      formDataService.page(this.formName, config).then(res => {
+      formDataService.page(this.formName, this.meta, config).then(res => {
         if (res.status == 200) {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
