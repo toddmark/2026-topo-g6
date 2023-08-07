@@ -146,7 +146,7 @@
                   console.log('formatter params:', params);
                   params.forEach((item) => {
                     str +=
-                      '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+item.color+'"></span>' + item.seriesName + " : " + item.data[1] + item.data[2] + "<br />";
+                      '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+item.color+'"></span>' + item.seriesName + " : " + item.data[1] + (item.data[2] != null? item.data[2]: '') + "<br />";
                   });
                   return str;
                 }
