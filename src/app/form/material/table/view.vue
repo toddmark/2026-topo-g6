@@ -188,7 +188,7 @@ export default {
       this.edit.index = -1;
     },
     onDeleteClick(row, index) {
-
+      this.shell.currentValue.splice(index, 1);
     },
     onFocus(event) {
       this.$emit("focus", event);
