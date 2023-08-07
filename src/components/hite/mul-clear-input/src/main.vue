@@ -73,8 +73,6 @@ export default {
     },
     getItems() {
       if(this.multiple) { // 多选
-        console.log('this.seriItems:', this.seriItems);
-        console.log('this.items:', this.items);
         if(this.items == null || this.items.length === 0) {
           return []
         }

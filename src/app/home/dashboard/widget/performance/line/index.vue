@@ -40,7 +40,8 @@
             "name": item.indicatorName,
             "itemName": item.itemName,
             "alias": item.alias,
-            "unit": item.unit
+            "unit": item.unit,
+            "key": item.keyValue
             })
           )
         }).then(res => {
@@ -194,7 +195,8 @@
               "name": item.indicatorName,
               "itemName": item.itemName,
               "alias": item.alias,
-              "unit": item.unit
+              "unit": item.unit,
+              "key": item.keyValue
             })
           )
         }).then(res => {
