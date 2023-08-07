@@ -50,8 +50,6 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="settingData.frequency"
-      @beep="repaitTable"></hite-beeper>
   </div>
 </template>
 <script>
@@ -105,45 +103,188 @@
     },
     methods: {
       init() {
-        this.repaitTable().then(() => {
-          this.isBeeper = true
-        })
+        this.repaitTable()
       },
       repaitTable() {
-        let indicatorParams = null
-        if(this.settingData.indicatorType === 'struct') {
-          indicatorParams = this.settingData.indicators.map(item => ({
-              name: item.name,
-          }))
-        } else {
-          indicatorParams = [
-            { name: this.settingData.indicators.name }
-          ]
-        }
-        return widgetService.queryWidgetByName('concerned_indicators', {
-          resourceId: this.settingData.resourceId,
-          config: this.settingData,
-          indicatorType: this.settingData.indicatorType,
-          indicatorParams: indicatorParams
-        }).then(res => {
-          if(res.status == 200) {
-            if (this.settingData.indicatorType === 'struct') { // 单实例
-              this.singlePage = res.data[0].objectList
-              this.singleTableConfig.total = res.data[0].objectList.length
-            } else { // 多实例
-              this.multiTableConfig.columns = Object.entries(res.data[0].propertyObject).map(item => ({
-                name: item[0], 
-                label: item[1], 
-                width: 100
-              }))
-              this.multiPage = res.data[0].objectList
-              this.multiTableConfig.total = res.data[0].objectList.length
-              this.multiTableConfig.sort = { column: this.multiTableConfig.columns[0].name, order: 'desc' }
+        if (this.settingData.indicatorType === 'struct') { // 单实例
+          this.singlePage = [
+            {
+                "indicatorItemLabel": "CPU使用率",
+                "indicatorItemName": "cpuUsage",
+                "indicatorLabel": "设备性能",
+                "indicatorName": "sw_devperf",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390878279,
+                "unit": "%",
+                "value": "6"
+            },
+            {
+                "indicatorItemLabel": "内存总数",
+                "indicatorItemName": "memTotal",
+                "indicatorLabel": "设备性能",
+                "indicatorName": "sw_devperf",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390878279,
+                "unit": "Byte",
+                "value": "524288"
+            },
+            {
+                "indicatorItemLabel": "内存使用率",
+                "indicatorItemName": "memUsage",
+                "indicatorLabel": "设备性能",
+                "indicatorName": "sw_devperf",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390878279,
+                "unit": "%",
+                "value": "12"
+            },
+            {
+                "indicatorItemLabel": "MAC地址",
+                "indicatorItemName": "addr",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "00:22:6f:2c:36:76"
+            },
+            {
+                "indicatorItemLabel": "联系方式",
+                "indicatorItemName": "contact",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "ShangHaiChina"
+            },
+            {
+                "indicatorItemLabel": "说明",
+                "indicatorItemName": "desc",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "10PORT"
+            },
+            {
+                "indicatorItemLabel": "软件版本",
+                "indicatorItemName": "fmVersion",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "1.0.0 B2020120604R0A00000"
+            },
+            {
+                "indicatorItemLabel": "硬件版本",
+                "indicatorItemName": "hwVersion",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "V1.0.0"
+            },
+            {
+                "indicatorItemLabel": "型号",
+                "indicatorItemName": "model",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "ManagedSwitch2"
+            },
+            {
+                "indicatorItemLabel": "名称",
+                "indicatorItemName": "name",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "04"
+            },
+            {
+                "indicatorItemLabel": "端口数",
+                "indicatorItemName": "portNum",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "10"
+            },
+            {
+                "indicatorItemLabel": "序列号",
+                "indicatorItemName": "sn",
+                "indicatorLabel": "设备信息",
+                "indicatorName": "sw_devinfo",
+                "key": "",
+                "resourceId": 1,
+                "time": 1691390883390,
+                "unit": "",
+                "value": "YBA0615000743"
             }
-          } else {
-            this.$message.error(res.message);
-          }
-        })
+          ]
+          this.singleTableConfig.total = this.singlePage.length
+        } else { // 多实例
+          this.multiTableConfig.columns = [
+            {
+              name: 'bcastAddr',
+              label: '广播地址',
+              width: 100
+            },
+            {
+              name: 'ifIndex',
+              label: '端口索引',
+              width: 100
+            },
+            {
+              name: 'netMask',
+              label: '子网掩码',
+              width: 100
+            },
+            {
+              name: 'addr',
+              label: 'IP地址',
+              width: 100
+            }
+          ]
+          this.multiPage = [
+            {
+                "bcastAddr": "1",
+                "ifIndex": "4098",
+                "_index": "192.168.200.2",
+                "netMask": "255.255.255.0",
+                "addr": "192.168.200.2"
+            },
+            {
+                "bcastAddr": "0",
+                "ifIndex": "4096",
+                "_index": "127.0.0.1",
+                "netMask": "255.0.0.0",
+                "addr": "127.0.0.1"
+            }
+          ]
+          this.multiTableConfig.total = this.multiPage.length
+          this.multiTableConfig.sort = { column: 'bcastAddr', order: 'desc' }
+        }
+
       },
       singleHandleSizeChange(val) {
         this.singleTableConfig.pageSize = val;

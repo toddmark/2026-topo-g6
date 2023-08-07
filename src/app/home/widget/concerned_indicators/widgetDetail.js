@@ -2,6 +2,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceMeta from '@/app/components/resourceMeta/index.vue'
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import TableChart from './table/index.vue'
+import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
 
 export default {
   name: 'widgetDetail',
