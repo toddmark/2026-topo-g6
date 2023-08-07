@@ -2,13 +2,15 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import Resource from './resource/widgetDetail.vue'
 import Ip_status from './ip_status/widgetDetail.vue'
 import Performance from './performance/widgetDetail.vue'
+import Concerned_indicators from './concerned_indicators/widgetDetail.vue'
 
 export default {
   name: 'widget',
   components: {
     Resource,
     Ip_status,
-    Performance
+    Performance,
+    Concerned_indicators
   },
   computed: {
   },
@@ -67,6 +69,8 @@ export default {
           this.$refs.ip_status.showChart()
         } else if(this.chartName === 'performance') {
           this.$refs.performance.showChart()
+        } else if(this.chartName === 'concerned_indicators') {
+          this.$refs.concerned_indicators.showChart()
         }
       } else {
         this.currStep = 'closeChart'

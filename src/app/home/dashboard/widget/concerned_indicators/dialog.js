@@ -143,9 +143,6 @@ export default {
         this.form.indicators.splice(index, 1)
       }
     },
-    closeResource() {
-
-    },
     openIndicatorDialog() {
       this.dialogIndicatorVisible = true
       this.$nextTick(() => {

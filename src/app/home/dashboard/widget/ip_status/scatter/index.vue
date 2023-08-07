@@ -57,7 +57,7 @@
     methods: {
       init() {
         this.$nextTick(() => {
-          widgetService.queryWidgetByName(this.settingData.name, {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
+          widgetService.queryWidgetByName('ip_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
             if(res.status == 200) {
               this.form = [
                 {
@@ -6669,7 +6669,7 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName(this.settingData.name, {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
+        widgetService.queryWidgetByName('ip_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
           if(res.status == 200) {
             this.form = res.data
           } else {

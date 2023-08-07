@@ -180,7 +180,6 @@ export default {
       this.form.excludeListArray.splice(index, 1)
     },
     updateEndIp(item, params) {
-      console.log('updateEndIp params:', params);
       if(params.num != 4 && params.value != null && params.value != '') {
         if(item[1] == null || item[1] == '') {
           item[1] = '...'

@@ -30,7 +30,7 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
             this.myChart = echarts.init(this.$refs.chart)
@@ -81,7 +81,7 @@
 
       },
       repaitChart() {
-        widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
             this.options.xAxis.data = this.form.map(item => item.label)
