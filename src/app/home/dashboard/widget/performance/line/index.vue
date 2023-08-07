@@ -100,7 +100,7 @@
                 emphasis: {
                   focus: 'series'
                 },
-                data: this.form[i].data.map(item => [item.time, item.value])
+                data: this.form[i].data.map(item => [item.time, item.value, this.form[i].unit])
               })
             })
             if(this.form.length > leftYAxisIndexs.length) {
@@ -127,7 +127,7 @@
                   emphasis: {
                     focus: 'series'
                   },
-                  data: item.data.map(im => [im.time, im.value])
+                  data: item.data.map(im => [im.time, im.value, item.unit])
                 })
               })
             }
@@ -140,6 +140,15 @@
                   label: {
                     backgroundColor: '#6a7985'
                   }
+                },
+                formatter: function(params) {
+                  let str = params[0].data[0] + "<br />";
+                  console.log('formatter params:', params);
+                  params.forEach((item) => {
+                    str +=
+                      '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+item.color+'"></span>' + item.seriesName + " : " + item.data[1] + item.data[2] + "<br />";
+                  });
+                  return str;
                 }
               },
               legend: {
@@ -261,7 +270,7 @@
                 emphasis: {
                   focus: 'series'
                 },
-                data: this.form[i].data.map(item => [item.time, item.value])
+                data: this.form[i].data.map(item => [item.time, item.value, this.form[i].unit])
               })
             })
             if(this.form.length > leftYAxisIndexs.length) {
@@ -288,7 +297,7 @@
                   emphasis: {
                     focus: 'series'
                   },
-                  data: item.data.map(im => [im.time, im.value])
+                  data: item.data.map(im => [im.time, im.value, item.unit])
                 })
               })
             }
