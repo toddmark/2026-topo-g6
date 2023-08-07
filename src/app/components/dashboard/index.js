@@ -3,6 +3,10 @@ import ResourceDialog from '@/app/home/dashboard/widget/resource/dialog.vue'
 import ResourceChart from '@/app/home/dashboard/widget/resource/chart.vue'
 import Ip_statusDialog from '@/app/home/dashboard/widget/ip_status/dialog.vue'
 import Ip_statusChart from '@/app/home/dashboard/widget/ip_status/chart.vue'
+import Concerned_indicatorsDialog from '@/app/home/dashboard/widget/concerned_indicators/dialog.vue'
+import Concerned_indicatorsChart from '@/app/home/dashboard/widget/concerned_indicators/chart.vue'
+import PerformanceDialog from '@/app/home/dashboard/widget/performance/dialog.vue'
+import PerformanceChart from '@/app/home/dashboard/widget/performance/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -22,6 +26,10 @@ export default {
     ResourceChart,
     Ip_statusDialog,
     Ip_statusChart,
+    Concerned_indicatorsDialog,
+    Concerned_indicatorsChart,
+    PerformanceDialog,
+    PerformanceChart,
   },
   computed: {
   },
