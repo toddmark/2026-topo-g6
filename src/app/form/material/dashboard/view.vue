@@ -41,7 +41,6 @@ export default {
   },
   created() {
     this.params.id = this.data.id;
-
   },
   watch: {
   },

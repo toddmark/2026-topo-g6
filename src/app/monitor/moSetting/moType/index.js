@@ -5,6 +5,7 @@ import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
+import enumSelect from '@/app/components/enum/select';
 
 export default {
   name: 'moType',
@@ -12,7 +13,8 @@ export default {
     LeftRightTemplate,
     imgSeleUpload,
     metaSelect,
-    formSelect
+    formSelect,
+    enumSelect,
   },
   data() {
     return {
@@ -34,7 +36,7 @@ export default {
         icon: "",
         description: "",
         flag: "1",
-        settings:{},
+        settings:{form:{}},
         properties: {},
         children: [],
       },
@@ -58,6 +60,7 @@ export default {
         notNull: false,
         defaultValue: "",
         description: "",
+        settings: {},
         flag: "1"
       },
       dialogAddVisible: false,
@@ -469,6 +472,7 @@ export default {
         notNull: false,
         defaultValue: "",
         description: "",
+        settings: {},
         flag: "1"
       }
     },
@@ -517,7 +521,7 @@ export default {
       this.getData(hasForm)
     },
     saveMoType() {
-      this.$refs.form.validate(async (valid) => {
+      this.$refs.meta.validate(async (valid) => {
         if (valid) {
           if(this.code) {
             await iconService.confirmUpload(this.code)

@@ -219,34 +219,33 @@
               <hite-select v-model="propForm.dataType" enum="meta_property_type" @change="dataTypeChange"></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
-            <hite-form-item label="字符长度" prop="length">
+          <hite-col :span="12">
+            <hite-form-item label="字符长度" prop="length" v-if="propForm.dataType == 'STRING'">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
-          </hite-col>
-          <hite-col :span="12" v-else>
-            <hite-form-item label="部件" prop="meta.name">
-              <meta-select v-model="propForm.meta.name" template="component"></meta-select>
-            </hite-form-item>
-          </hite-col>
-        </hite-row>
-        <hite-row v-if="propForm.dataType !== 'COMPONENT'">
-          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
-            <hite-form-item label="小数位数" prop="decimals">
+            <hite-form-item label="小数位数" prop="decimals" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
               <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
             </hite-form-item>
-          </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="默认值" prop="defaultValue">
-              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            <hite-form-item label="关系类型" prop="meta.relationType" v-if="propForm.dataType == 'COMPONENT'">
+              <hite-select v-model="propForm.meta.relationType" :enum="'meta_relation_type'"
+                placeholder="请选择"></hite-select>
+            </hite-form-item>
+            <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
+              <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row v-else>
+        <hite-row>
           <hite-col :span="12">
-            <hite-form-item label="关系类型" prop="meta.relationType">
-              <hite-select v-model="propForm.meta.relationType" :enum="'meta_relation_type'"
-                placeholder="请选择"></hite-select>
+            <hite-form-item label="部件" prop="meta.name" v-if="propForm.dataType == 'COMPONENT'">
+              <meta-select v-model="propForm.meta.name" template="component"></meta-select>   
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
+            <hite-form-item label="默认值" prop="defaultValue">
+              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>

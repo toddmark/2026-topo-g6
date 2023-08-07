@@ -20,11 +20,7 @@
     </el-form-item>
     <el-form-item label="仪表盘">
       <input v-model="element.parameters.dashboardName" type="hidden" />
-      <hite-input
-        :value="dashboardLabel"
-        readonly="readonly"
-        placeholder="请选择"
-      >
+      <hite-input :value="dashboardLabel" readonly="readonly" placeholder="请选择">
         <div class="append-icon" slot="append" @click="openDashBoard">
           <svg-icon
           icon-class="select"
