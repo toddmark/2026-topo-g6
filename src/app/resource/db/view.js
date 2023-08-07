@@ -16,8 +16,7 @@ export default {
       formName: "",
       meta: "",
       form: {},
-      object: null,
-      template: ""
+      object: null
     };
   },
   computed: {
@@ -25,10 +24,9 @@ export default {
   async created() {
     this.meta = this.$route.params.meta;
     this.id = this.$route.params.id;
-    this.template = this.$route.params.template;
     let formName = this.$route.query.form;
     if(formName == null || formName == ""){
-      formName = formUtils.getMetaForm(this.template, this.meta, "config");
+      formName = formUtils.getMetaForm("resource", this.meta, "config");
     }
     this.formName = formName;
     

@@ -17,7 +17,6 @@ export default {
       meta: "",
       form: {},
       object: null,
-      template: ""
     };
   },
   computed: {
@@ -25,9 +24,8 @@ export default {
   async created() {
     this.meta = this.$route.params.meta;
     this.id = this.$route.params.id;
-    this.template = this.$route.params.template;
 
-    this.formName = formUtils.getMetaForm(this.template, this.meta, "performance");
+    this.formName = formUtils.getMetaForm("resource", this.meta, "performance");
     
     let res = await formService.get(this.formName);
     if (res.status == 200) {

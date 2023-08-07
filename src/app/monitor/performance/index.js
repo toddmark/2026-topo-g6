@@ -58,32 +58,14 @@ export default {
         this.$message.error("数据读取失败:" + err);
       });
     },
-    addClick() {
-      this.$toPage({ name: "resourceAdd", params: { meta: this.current }, query: { form: this.formName } });
-    },
-    batchDelete() {
-      
-    },
     rowAction(row, index, action) {
       if (action == "config") {
         this.goConfig(row);
-      } else if (action == "delete") {
       }
     },
     goConfig(row) {
-      this.$toPage({ name: "resourceShow", params: { id: row.id, meta: row.metaClass, template:"resource" }});
+      this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass}});
     },
-    deleteAction(row) {
-      formDataService.deleteOne(this.formName, row.id).then(res => {
-        if (res.status == 200) {
-          this.$message.success("删除成功");
-        } else {
-          this.$message.error("删除失败:" + res.message);
-        }
-      }).catch(err => {
-        this.$message.error("删除失败:" + err);
-      })
-    }
   },
   watch: {
     current(val) {
@@ -95,7 +77,6 @@ export default {
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
-
               let operation = {
                 actions: [
                   { name: "config", label: "查看资源", icon: "setting", isPermission: 'false', act: this.rowAction }]
