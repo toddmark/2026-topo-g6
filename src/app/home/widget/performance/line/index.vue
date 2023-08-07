@@ -113,6 +113,7 @@
             seriesData.push({
               name: JSON.parse(this.form[i].config).alias,
               type: 'line',
+              symbolSize:0,
               yAxisIndex: 0,
               areaStyle: {},
               emphasis: {
@@ -139,6 +140,7 @@
               seriesData.push({
                 name: JSON.parse(item.config).alias,
                 type: 'line',
+                symbolSize:0,
                 yAxisIndex: index + 1,
                 areaStyle: {},
                 emphasis: {
