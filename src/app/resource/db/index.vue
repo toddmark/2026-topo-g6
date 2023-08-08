@@ -21,6 +21,8 @@
         </section>
       </div>
     </left-right-template>
+    <hite-beeper v-show="false" type="websocket" topics="meta_object_resource_change"
+      @beep="refreshTree"></hite-beeper>
   </div>
 </template>
 

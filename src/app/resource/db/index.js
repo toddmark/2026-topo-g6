@@ -43,6 +43,18 @@ export default {
     }
   },
   methods: {
+    refreshTree() {
+      resourceService.tree().then(res => {
+        if (res.status == 200) {
+          if (res.data != null && res.data.length > 0) {
+            let tree = res.data[0];
+            this.metaTree = tree.children;
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
     metaChange(data) {
       this.current = data.name;
     },
