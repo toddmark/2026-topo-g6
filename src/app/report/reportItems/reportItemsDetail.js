@@ -47,31 +47,7 @@ export default {
   methods: {
     init() {
       this.getData()
-      window.addEventListener('resize', () => {
-        if(document.querySelector('.echarts-container')) {
-          const containerWidth = document.querySelector('.echarts-container').offsetWidth
-          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-          this.layout = []
-          this.elements.forEach((item, index) => {
-            let x = item.x * this.scaleRatio
-            let y = item.y * this.scaleRatio 
-            let w = item.width * this.scaleRatio 
-            let h = item.height * this.scaleRatio 
-            this.layout.push({
-              x,
-              y,
-              w,
-              h,
-              i: index
-            })
-            if(item.type == 'table') {
-              item.tableConfig.tableHeight = h
-            }
-          })
-        }
-      })
+      window.addEventListener('resize', this.resize)
     },
     extractExpress(reg, regExpression) {
       let newExpression = {}
@@ -398,5 +374,36 @@ export default {
       aLink.click()
       aLink.remove();
     },
+    resize() {
+      if(this.$route.name !== 'reportItemsDetail') {
+        return
+      }
+      if(document.querySelector('.echarts-container')) {
+        const containerWidth = document.querySelector('.echarts-container').offsetWidth
+        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
+        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+        this.layout = []
+        this.elements.forEach((item, index) => {
+          let x = item.x * this.scaleRatio
+          let y = item.y * this.scaleRatio 
+          let w = item.width * this.scaleRatio 
+          let h = item.height * this.scaleRatio 
+          this.layout.push({
+            x,
+            y,
+            w,
+            h,
+            i: index
+          })
+          if(item.type == 'table') {
+            item.tableConfig.tableHeight = h
+          }
+        })
+      }
+    }
   },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resize)
+  }
 };

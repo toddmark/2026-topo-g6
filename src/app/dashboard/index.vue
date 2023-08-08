@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-container">
+  <div class="dashboard-wrapper">
     <dashboard :dashboardName="dashboardName"></dashboard>
   </div>
 </template>
@@ -19,3 +19,8 @@ export default {
   }
 }
 </script>
+<style lang="scss" scoped>
+  .dashboard-wrapper {
+    height: 100%;
+  }
+</style>
