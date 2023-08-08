@@ -73,8 +73,8 @@ export default {
               for(let w of this.widgets){
                 Object.assign(w.config, this.config)
                 w.i = w.name + randomName(16);
-                w.w = w.width
-                w.h = w.height
+                this.$set(w, 'w', w.width)
+                this.$set(w, 'h', w.height)
               }
             }
           } else {

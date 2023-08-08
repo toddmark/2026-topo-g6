@@ -109,8 +109,8 @@ export default {
             this.widgets = this.currItem.widgets
             for(let w of this.widgets){
               w.i = w.name + randomName(16);
-              w.w = w.width
-              w.h = w.height
+              this.$set(w, 'w', w.width)
+              this.$set(w, 'h', w.height)
             }
           }
         } else {
@@ -414,6 +414,9 @@ export default {
       }
     },
     resize() {
+      if(this.$route.name !== 'dashboard') {
+        return
+      }
       this.$nextTick(() => {
         const contextWidth = this.$refs.mainContext.offsetWidth
         const scaleRatio = contextWidth / 1400
