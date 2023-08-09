@@ -29,6 +29,12 @@ export default {
       default() {
         return true;
       }
+    },
+    immediate: {
+      type: Boolean,
+      default() {
+        return true;
+      }
     }
   },
   data() {
@@ -70,7 +76,9 @@ export default {
       this.config.pageSize = 10;
     }
     this.sort = this.config.sort;
-    this.loadPage();
+    if(this.immediate) {
+      this.loadPage();
+    }
   },
   mounted() {
     const resourceData = this.$store.getters.resourceMeta["Resource"].children
