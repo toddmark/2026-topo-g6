@@ -1,6 +1,6 @@
 const material = {
   label: "资源",
-  index: 100,
+  index: 400,
   category: "advanced",
   icon: "basic-input",
   scripts: ["change"],

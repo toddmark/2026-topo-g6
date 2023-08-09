@@ -1,7 +1,7 @@
 <template>
   <div class="app-main-wrapper" style="height: 100%; overflow: auto;">
     <section class="app-main">
-      <keep-alive :include="cachedViews">
+      <keep-alive>
         <router-view :key="key" />
       </keep-alive>
     </section>

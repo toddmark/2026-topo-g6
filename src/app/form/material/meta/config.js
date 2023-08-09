@@ -1,6 +1,6 @@
 const material = {
   label: "元类型",
-  index: 100,
+  index: 500,
   category: "advanced",
   icon: "basic-input",
   scripts: [],
