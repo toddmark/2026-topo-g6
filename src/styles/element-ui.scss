@@ -109,7 +109,7 @@
 
   &:hover {
     // background: #3B404D;
-    background-color: var(--text-color-hover);
+    background-color: var(--el-tree-node-content-hover);
   }
 }
 
@@ -118,7 +118,7 @@
 }
 
 .el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
-  background-color: #234E85;
+  background-color: var(--el-tree--highlight-current);
 }
 
 // ####### element tree组件样式结束 ##########

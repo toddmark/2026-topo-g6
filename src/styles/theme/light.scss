@@ -1,5 +1,5 @@
 // 主题名
-body.light{
+body.light {
 
   // 一般变量名
   --main-content-bg-color: #fafafa;
@@ -7,7 +7,7 @@ body.light{
   --text-color-hover: #147BF4;
   --test-image: url('https://gd-hbimg.huaban.com/c1ddc70937d885acfc22a1493ffb86ec6507e5829384c-DntanP_fw658webp');
 
-/*
+  /*
   组件变量名
 */
 
@@ -23,10 +23,13 @@ body.light{
 
   //* menu
   --menu-bg: #0F4F9B;
-  --menu-bg-active: linear-gradient(180deg, rgba(0,110,240,0.1) 0%, rgba(4,89,189,0.3) 100%);
+  --menu-bg-active: linear-gradient(180deg, rgba(0, 110, 240, 0.1) 0%, rgba(4, 89, 189, 0.3) 100%);
   --menu-text: #DDE8FA;
   --menu-border-active: 2px solid #147BF4;
   --top-nav-color: #DDE8FA;
   --top-nav-active-color: #fff;
 
+  //* tree
+  --el-tree--highlight-current: rgba(20, 123, 244, 0.2);
+  --el-tree-node-content-hover: #F3F6F9;
 }
