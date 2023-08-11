@@ -1,7 +1,7 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
-import server from '@/api/server.js'
+import rowPermission from "@/api/data/rowPermission.json";
 
 export default {
   name: 'roleInfo',
@@ -58,7 +58,7 @@ export default {
     }
   },
   created() {
-    this.menuRowPermission = server.getMenuRowPermission()
+    this.menuRowPermission = rowPermission;
     this.getData()
   },
   mounted() {

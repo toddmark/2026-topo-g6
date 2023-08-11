@@ -1,5 +1,10 @@
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+
 export default {
   name: "HiteFilterPanel",
+  components: {
+    ResourceMeta
+  },
   model: {
     prop: 'value',
     event: "change"
@@ -64,11 +69,25 @@ export default {
       return data;
     },
     columnChange(val, data) {
+      data.params = null
       for(let col of this.columns) {
         if(col.value === val) {
           if(col.type && col.type === 'enum') {
             this.$set(data, 'type', 'enum')
             this.$set(data, 'enum', col.enum)
+            break
+          } else if(col.type && col.type === 'meta') {
+            this.$set(data, 'type', 'meta')
+            this.$delete(data, 'enum')
+            break
+          } else if(typeof col.isBoolean !== 'undefined' && col.isBoolean) {
+            this.$set(data, 'type', 'boolean')
+            this.$delete(data, 'type')
+            this.$delete(data, 'enum')
+            break
+          } else {
+            this.$delete(data, 'type')
+            this.$delete(data, 'enum')
             break
           }
         }

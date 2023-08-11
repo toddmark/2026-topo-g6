@@ -111,15 +111,19 @@ export default {
         });
         return
       }
+      selection = selection.filter(sel => sel.resourceClass === this.config.selectClass)
+      if(selection.length === 0) {
+        this.$message({
+          message: '没有来源于自身的指标，不能进行删除',
+          type: 'warning'
+        });
+        return
+      }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        selection = selection.filter(sel => sel.resourceClass === this.config.selectClass)
-        if(selection.length === 0) {
-          return
-        }
         this.multipleSelection = selection.map(item => item.id);
         metricsService.deleteMetrics(this.multipleSelection.join(',')).then(res => {
           if(res.status === 200) {

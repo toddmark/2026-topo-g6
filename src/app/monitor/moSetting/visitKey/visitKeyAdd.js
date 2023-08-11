@@ -95,7 +95,7 @@ export default {
               this.$toPage({
                 name: 'visitKeyEdit',
                 params: {
-                  name: res.data.id
+                  name: res.data.name
                 }
               }, true)
             } else

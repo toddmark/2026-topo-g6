@@ -1,0 +1,106 @@
+import dashboardService from '@/api/home/dashboard/dashboardService.js';
+import ResourceDialog from '@/app/home/dashboard/widget/resource/dialog.vue'
+import ResourceChart from '@/app/home/dashboard/widget/resource/chart.vue'
+import Ip_statusDialog from '@/app/home/dashboard/widget/ip_status/dialog.vue'
+import Ip_statusChart from '@/app/home/dashboard/widget/ip_status/chart.vue'
+import Concerned_indicatorsDialog from '@/app/home/dashboard/widget/concerned_indicators/dialog.vue'
+import Concerned_indicatorsChart from '@/app/home/dashboard/widget/concerned_indicators/chart.vue'
+import PerformanceDialog from '@/app/home/dashboard/widget/performance/dialog.vue'
+import PerformanceChart from '@/app/home/dashboard/widget/performance/chart.vue'
+import { randomName } from '@/utils/index.js'
+import { GridLayout, GridItem } from "vue-grid-layout"
+
+export default {
+  name: 'dashboardMeta',
+  props: {
+    dashboardName: null,
+    params: {
+      type: Object,
+      default: null
+    },
+  },
+  components: {
+    GridLayout,
+    GridItem,
+    ResourceDialog,
+    ResourceChart,
+    Ip_statusDialog,
+    Ip_statusChart,
+    Concerned_indicatorsDialog,
+    Concerned_indicatorsChart,
+    PerformanceDialog,
+    PerformanceChart,
+  },
+  computed: {
+  },
+  data(){
+    return {
+      currItem: null,
+      rowHeight: 50,
+      widgets: [],
+      boardName: this.dashboardName,
+      dashboardMetaId: randomName(12)
+    }
+  },
+  created() {
+    this.init()
+  },
+  mounted() {
+    const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
+    const scaleRatio = contextWidth / 1400
+    this.rowHeight = Math.floor(scaleRatio * 50)
+    window.addEventListener('resize', this.resize)
+  },
+  watch: {
+    dashboardName(v) {
+      this.boardName = v
+      this.init()
+    }
+  },
+  methods: {
+    init() {
+      if(this.boardName != null && this.boardName != '') {
+        this.handleItem(this.boardName)
+      }
+    },
+    handleItem(name) {
+      dashboardService.queryDashboardByName(name).then(res => {
+        if(res.status == 200) {
+          if(res.data) {
+            this.currItem = res.data
+            if(this.currItem && this.currItem.widgets) {
+              this.widgets = this.currItem.widgets
+              for(let w of this.widgets){
+                Object.assign(w.config, this.config)
+                w.i = w.name + randomName(16);
+                this.$set(w, 'w', w.width)
+                this.$set(w, 'h', w.height)
+              }
+            }
+          } else {
+            this.$message({
+              message: '仪表盘被删除',
+              type: 'warning',
+            });
+            return
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    refreshWidget(item) {
+      item.config.hasSetting && this.$refs[item.i][0].refreshChart()
+    },
+    resize() {
+      this.$nextTick(() => {
+        const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
+        const scaleRatio = contextWidth / 1400
+        this.rowHeight = Math.floor(scaleRatio * 50)
+      })
+    }
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resize)
+  }
+};

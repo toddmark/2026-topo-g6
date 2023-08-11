@@ -4,6 +4,10 @@ import ResourceDialog from './widget/resource/dialog.vue'
 import ResourceChart from './widget/resource/chart.vue'
 import Ip_statusDialog from './widget/ip_status/dialog.vue'
 import Ip_statusChart from './widget/ip_status/chart.vue'
+import Concerned_indicatorsDialog from './widget/concerned_indicators/dialog.vue'
+import Concerned_indicatorsChart from './widget/concerned_indicators/chart.vue'
+import PerformanceDialog from './widget/performance/dialog.vue'
+import PerformanceChart from './widget/performance/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -16,6 +20,10 @@ export default {
     ResourceChart,
     Ip_statusDialog,
     Ip_statusChart,
+    Concerned_indicatorsDialog,
+    Concerned_indicatorsChart,
+    PerformanceDialog,
+    PerformanceChart,
   },
   computed: {
   },
@@ -67,7 +75,7 @@ export default {
     })
   },
   mounted() {
-    const contextWidth = document.querySelector('.main-context').offsetWidth
+    const contextWidth = this.$refs.mainContext.offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
@@ -101,8 +109,8 @@ export default {
             this.widgets = this.currItem.widgets
             for(let w of this.widgets){
               w.i = w.name + randomName(16);
-              w.w = w.width
-              w.h = w.height
+              this.$set(w, 'w', w.width)
+              this.$set(w, 'h', w.height)
             }
           }
         } else {
@@ -232,7 +240,6 @@ export default {
       }
     },
     unRename(item) {
-      console.log('unRename item.label:', item.label);
       this.renameLabel = ''
       this.renameId = null
     },
@@ -340,6 +347,64 @@ export default {
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
+      } else if(this.currWidget.name === 'concerned_indicators') {
+        this.$refs.focusIndicatorDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'performance') {
+        this.$refs.performanceTrendDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.timeRangeChange(data.timeRange)
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      }
+    },
+    timeRangeChange(val) {
+      if(val === '1') {
+        const times = new Date()
+        this.currWidget.config.beginTime = times.getTime() - 86400000
+        this.currWidget.config.endTime = times.getTime()
+      } else if(val === '3') {
+        const times = new Date()
+        this.currWidget.config.beginTime = times.getTime() - 86400000*3
+        this.currWidget.config.endTime = times.getTime()
+      } else if(val === '7') {
+        const times = new Date()
+        this.currWidget.config.beginTime = times.getTime() - 86400000*7
+        this.currWidget.config.endTime = times.getTime()
+      } else if(val === '30') {
+        const times = new Date()
+        this.currWidget.config.beginTime = times.getTime() - 86400000*30
+        this.currWidget.config.endTime = times.getTime()
+      } else if(val === 'few') {
+        const times = new Date()
+        if(this.currWidget.config.fewHours > 0) {
+          this.currWidget.config.beginTime = times.getTime() - 3600000 * this.currWidget.config.fewHours
+          this.currWidget.config.endTime = times.getTime()
+        } else {
+          this.currWidget.config.beginTime = times.getTime()
+          this.currWidget.config.endTime = times.getTime()
+        }
+      } else if(val === 'custom') {
+        this.currWidget.config.beginTime = this.form.beginTime
+        this.currWidget.config.endTime = this.form.endTime
       }
     },
     delWidget(item) {
@@ -349,8 +414,11 @@ export default {
       }
     },
     resize() {
+      if(this.$route.name !== 'dashboard') {
+        return
+      }
       this.$nextTick(() => {
-        const contextWidth = document.querySelector('.main-context').offsetWidth
+        const contextWidth = this.$refs.mainContext.offsetWidth
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })

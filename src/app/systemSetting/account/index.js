@@ -119,15 +119,19 @@ export default {
         });
         return
       }
+      selection = selection.filter(sel => sel.flag == "1")
+      if (selection.length === 0) {
+        this.$message({
+          message: '没有自定义账户，不能进行删除',
+          type: 'warning'
+        });
+        return
+      }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        selection = selection.filter(sel => sel.flag == "1")
-        if (selection.length === 0) {
-          return
-        }
         this.multipleSelection = selection.map(item => item.id);
         accountService.deleteAccount(this.multipleSelection).then(res => {
           if (res.status === 200) {

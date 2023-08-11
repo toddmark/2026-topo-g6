@@ -1,5 +1,5 @@
 <template>
-    <div class="container formDetail-container">
+    <div class="container formBody-container">
       <section class="main-collapse-wrapper">
         <div class="btns-wrapper">
           <hite-button type="primary" @click="goback">返回</hite-button>
@@ -80,7 +80,7 @@
   </script>
   
   <style lang="scss" scoped>
-  .formDetail-container {
+  .formBody-container {
     .el-form.content-form.el-form--label-right {
     margin-top:20px;
     .el-tabs.el-tabs--top.el-tabs--border-card {

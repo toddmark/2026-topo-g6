@@ -26,7 +26,7 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
-    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px" append-to-body destroy-on-close>
+    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px" destroy-on-close append-to-body>
       <div class="dialog-wrapper">
         <div class="tip-avatar">
           <div class="user-avatar">
@@ -131,7 +131,7 @@
         <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" append-to-body destroy-on-close @close="resetPasswordDialog">
+    <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" destroy-on-close @close="resetPasswordDialog">
       <div class="dialog-wrapper dialog-form">
         <div class="tip">
           <div class="tip-icon">

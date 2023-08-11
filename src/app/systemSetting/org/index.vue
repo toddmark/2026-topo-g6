@@ -86,7 +86,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="用户" :visible.sync="dialogPersonVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="用户" :visible.sync="dialogPersonVisible" width="1275px" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">

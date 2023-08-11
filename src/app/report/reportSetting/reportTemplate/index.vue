@@ -10,7 +10,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="echarts-container">
           <grid-layout

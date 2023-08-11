@@ -82,6 +82,7 @@
   }
   .ips-item {
     display: flex;
+    width: 100%;
     &:nth-child(n + 2) {
       margin-top: 8px;
     }

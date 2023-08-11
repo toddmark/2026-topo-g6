@@ -11,7 +11,7 @@
             <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
           </hite-input>
           <div class="btn-wrapper" title="IP" @click="createIP(null)">
-            <i class="el-icon-position"></i>
+            <svg-icon icon-class="icon-ip" slot="suffix" class-name="icon-ip" style="width: 18px; height: 18px; vertical-align: middle;" />
           </div>
         </div>
         <ul class="ipDesign-ul">
@@ -34,7 +34,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList" :immediate="false">
             <template #headers>
               <hite-button type="primary" @click="showUnusedIps" v-if="activeId !== -1">未使用IP: {{ unusedIpsCount }}</hite-button>
             </template>
@@ -45,22 +45,26 @@
               >
                 <hite-enum
                   :value="data.row.portStatus"
-                  enum="port_connect_status"
+                  enum="port_status"
                 ></hite-enum>
               </div>
-              <div
-                :class="data.row.connectedTo.portStatus === '1'? 'green-column': 'gray-column'"
-                v-if="data.column.name =='connectedTo.portStatus'"
-              >
-                <hite-enum
-                  :value="data.row.connectedTo.portStatus"
-                  enum="port_connect_status"
-                ></hite-enum>
-              </div>
+              <template v-if="data.column.name =='connectedTo.portStatus'">
+                <div
+                  :class="data.row.connectedTo.portStatus === '1'? 'green-column': 'gray-column'"
+                  v-if="data.row.connectedTo != null"
+                >
+                  <hite-enum
+                    :value="data.row.connectedTo.portStatus"
+                    enum="port_status"
+                  ></hite-enum>
+                </div>
+              </template>
               <template v-if="data.column.name =='connectedTo.resourceId'">
                 <a 
-                  @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicator.id}})" 
-                  style="color:#18AFFF">
+                  @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})" 
+                  style="color:#18AFFF"
+                  v-if="data.row.connectedTo != null"
+                  >
                   {{ data.row.connectedTo.resourceName + '(' + data.row.connectedTo.ip + ')'}}
                 </a>
               </template>
@@ -81,7 +85,7 @@
         :model="ipDesignForm"
         :rules="ipDesignRules"
         label-position="right"
-        label-width="100px"
+        label-width="80px"
         ref="form2"
         class="dialog-form"
         >
@@ -89,15 +93,15 @@
           <hite-col :span="24">
             <hite-form-item label="IP范围" prop="ipRangeStart">
               <div class="ips-wrapper">
-                <el-input-number v-model="ip1" ref="ip1" @keyup.native="e => focusValid(e, 1)" :min="1" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip2" ref="ip2" @keyup.native="e => focusValid(e, 2)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip3" ref="ip3" @keyup.native="e => focusValid(e, 3)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="ip-input" />
                 <span class="dot">.</span>
-                <el-input-number v-model="ip4" ref="ip4" @keyup.native="e => focusValid(e, 4)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
-                <span class="dot">/</span>
-                <el-input-number v-model="ip5" ref="ip5" @keyup.native="e => focusValid(e, 5)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+                <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="ip-input" />
+                <span class="dot split">/</span>
+                <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="ip-input" />
               </div>
             </hite-form-item>
           </hite-col>
@@ -111,15 +115,15 @@
     <hite-dialog
       title="未使用IP"
       :visible.sync="unusedIpsVisible"
-      width="420px"
+      width="800px"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
       destroy-on-close
       >
       <div class="dialog-wrapper">
-        <div class="content-table">
-          <hite-static-table ref="unusedIpsTable" :config="unusedIpsTableConfig" :value="unusedIpsPage" >
-          </hite-static-table>
+        <div class="dialog-table">
+          <hite-main-table ref="unusedIpsTable" v-model="unusedIpsTableConfig" :page="unusedIpsPage" @load="getUnusedIpsPage">
+          </hite-main-table>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -197,36 +201,32 @@
       justify-content: flex-start;
       align-items: center;
       .ip-input {
-        width: 30px;
+        flex: 1;
+        min-width: 30px;
         height: 32px;
         background: #21242C;
         border: 1px solid #495778;
         color: #fff;
         outline-style: none;
         border-radius: 4px;
-        ::v-deep {
-          .el-input {
-            height: 100%;
-            .el-input__inner {
-              padding-left: 4px;
-              padding-right: 4px;
-              font-size: 12px;
-              border: 0 none;
-              height: 100%;
-            }
-          }
-        }
       }
       .dot {
-        width: 8px;
+        display: inline-block;
+        width: 2px;
         height: 32px;
-        line-height: 32px;
-        color: #495778;
+        line-height: 30px;
+        margin-left: 6px;
+        margin-right: 6px;
+        color: #FFFFFF;
         text-align: center;
+        &.split {
+          width: 6px;
+          margin-left: 4px;
+          margin-right: 4px;
+        }
       }
     }
     .dialog-wrapper {
-
       .content-table {
         min-height: 78px;
         max-height: 360px;

@@ -63,6 +63,7 @@
             :expand-on-click-node="false"
             :draggable="true"
             :allow-drop="allowDrop"
+            :allow-drag="allowDrag"
             node-key="name"
             default-expand-all
             :filter-node-method="filterNode"
@@ -274,10 +275,11 @@
       width="80%"
       height="80%"
       @close="dialogReviewVisible = false"
-      append-to-body
     >
       <div class="dialog-wrapper">
-        <iframe :src="form.path" style="height: 100%; width: 100%" />
+        <div class="dialog-table">
+          <iframe :src="form.path" style="height: 100%; width: 100%" />
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogReviewVisible = false">取消</hite-button>
@@ -328,7 +330,6 @@
 </template>
 
 <script src="./index.js">
-import formSelect from "@/app/form/item/formSelect.vue";
 </script>
 
 <style lang="scss">

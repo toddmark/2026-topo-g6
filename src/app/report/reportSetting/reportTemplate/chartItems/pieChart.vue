@@ -26,7 +26,7 @@
         this.myChart = echarts.init(document.getElementById('main' + this.index))
         this.myChart.setOption({
           title: {
-            text: 'pie'
+            text: 'CPU使用率'
           },
           toolbox: {
             show: false
@@ -41,17 +41,37 @@
             bottom: 20,
             containLabel: true
           },
+          tooltip: {
+            trigger: 'item',
+            formatter: params => {
+              return params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
+            }
+          },
           series: [
           {
-              name: 'Access From',
               type: 'pie',
               radius: '50%',
               data: [
-                { value: 1048, name: 'Search Engine' },
-                { value: 735, name: 'Direct' },
-                { value: 580, name: 'Email' },
-                { value: 484, name: 'Union Ads' },
-                { value: 300, name: 'Video Ads' }
+                { 
+                  label: {
+                    labelName: '40',
+                    formatter: () => {
+                      return '192.168.1.1'
+                    }
+                  },
+                  name: '192.168.1.1',
+                  value: '40'
+                },
+                { 
+                  label: {
+                    labelName: '60',
+                    formatter: () => {
+                      return '192.168.1.2'
+                    }
+                  },
+                  name: '192.168.1.2',
+                  value: '60'
+                },
               ],
               emphasis: {
                 itemStyle: {

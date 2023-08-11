@@ -1,6 +1,6 @@
 <template>
   <el-row>
-    <form-detail v-model="object" :form="form" :mode="mode"></form-detail>
+    <form-body v-model="object" :form="form" :mode="mode"></form-body>
   </el-row>
 </template>
 

@@ -53,12 +53,12 @@ function beforeSubmit(form, data, mode) {
   }
 }
 
-function elementScript(element, method, params, formScripts, data, mode) {
+function elementScript(element, method, value, params, formScripts, data, mode) {
   try {
     let scriptText = getScriptText(method, element.scripts, formScripts);
     if (scriptText != null) {
-      new Function("params", "data", "mode", "sysServices",
-        scriptText)(params, data, mode, buildSysServices(null),
+      new Function("value", "params", "data", "mode", "sysServices",
+        scriptText)(value, params, data, mode, buildSysServices(null),
         );
     }
   } catch (err) {
@@ -82,10 +82,10 @@ function validate(element, data, formScripts, mode, resolve, reject) {
 }
 
 function getScriptText(key, scripts, formScripts) {
-  if (scripts == null || scripts[key] == null || scripts[key].trim().length == 0) {
+  if (scripts == null || scripts[key] == null || scripts[key].script == null || scripts[key].script.trim().length == 0) {
     return null;
   }
-  let scriptText = scripts[key];
+  let scriptText = scripts[key].script;
   if (scripts != null) {
     let methods = Object.keys(formScripts);
     for (let method of methods) {
@@ -106,7 +106,8 @@ function getScriptText(key, scripts, formScripts) {
 }
 
 function buildSysServices(callback) {
-  let sys = {callback: callback, message: this.$message, fresh: this.$forceUpdate };
+  // let sys = {callback: callback, message: this.$message, fresh: this.$forceUpdate };
+  let sys = {callback: callback};
   return sys;
 }
 

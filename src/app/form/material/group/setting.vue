@@ -1,6 +1,4 @@
 <template>
-  <!-- <el-collapse v-model="activeNames">
-    <el-collapse-item title="显示" name="display"> -->
       <el-form label-width="70px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
@@ -18,8 +16,6 @@
           <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
         </el-form-item>
       </el-form>
-    <!-- </el-collapse-item>
-  </el-collapse> -->
 </template>
 
 <script>

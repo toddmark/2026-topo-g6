@@ -138,12 +138,11 @@ export default {
   created() {
     this.remember = Cookies.get('remember') === 'true'? true: false
     if(this.remember) {
-      this.loginForm.name = Cookies.get('userName')
       this.loginForm.password = crypt.decrypt(Cookies.get('password'))
     } else {
-      Cookies.remove('userName')
       Cookies.remove('password')
     }
+    this.loginForm.name = Cookies.get('userName')
   },
   mounted() {
     if (this.loginForm.name === '') {
@@ -190,12 +189,11 @@ export default {
               this.loading = false
               Cookies.set('remember', this.remember)
               if(this.remember) {
-                Cookies.set('userName', this.loginForm.name)
                 Cookies.set('password', crypt.encrypt(this.loginForm.password))
               } else {
-                Cookies.remove('userName')
                 Cookies.remove('password')
               }
+              Cookies.set('userName', this.loginForm.name)
             })
             .catch((errObj) => {
               console.log('handleLogin err:', errObj.msg);

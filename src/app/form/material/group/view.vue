@@ -2,7 +2,7 @@
   <el-collapse v-model="defaultExpand" :style="localStyle">
     <el-collapse-item :title="element.label" :name="'expand'">
       <view-pad v-model="value" v-for="(child, index) in element.children" :key="'group_ele' + index" :mode="mode"
-        :element="child" :form="form" :temp="temp" :ref="child.name">
+        :element="child" :form="form" :temp="temp" :ref="child.name" :readonly="readonly">
       </view-pad>
     </el-collapse-item>
   </el-collapse> 

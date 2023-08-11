@@ -1,5 +1,4 @@
 import { opsRequest } from '@/api/restful-api'
-import server from '../../server.js'
 
 //保存全部
 const saveMenu = (params) => {
@@ -18,13 +17,7 @@ const queryMenu = () => {
   })
 }
 
-const getChildren = (name) => {
-  const mockHideSubMenus = server.getHideMenu()
-  return mockHideSubMenus[name]? mockHideSubMenus[name]: null
-}
-
 export default {
   queryMenu,
-  getChildren,
   saveMenu,
 }

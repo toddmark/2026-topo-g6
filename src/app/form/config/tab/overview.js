@@ -1,8 +1,8 @@
-import formDetail from "@/app/form/running/detail.vue";
+import formBody from "@/app/form/running/body.vue";
 
 export default {
   components: {
-    formDetail
+    formBody
   },
   props: {
     form: {

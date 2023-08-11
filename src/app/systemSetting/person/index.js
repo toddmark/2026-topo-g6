@@ -98,6 +98,14 @@ export default {
           });
           return
         }
+        selection = selection.filter(sel => sel.accountId !== this.$store.getters.userInfo.id)
+        if(selection.length === 0) {
+          this.$message({
+            message: '没有非登录人账户人员，不能进行删除',
+            type: 'warning'
+          });
+          return
+        }
         this.$confirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',

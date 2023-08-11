@@ -43,7 +43,7 @@
           </div>
         </div>
       </div>
-      <div class="main-context">
+      <div class="main-context" ref="mainContext">
         <grid-layout
           :layout="widgets"
           :col-num="24"
@@ -54,6 +54,7 @@
           :vertical-compact="true"
           :margin="[10, 10]"
           :use-css-transforms="true"
+          v-if="widgets && widgets.length > 0"
         >
           <grid-item v-for="item in widgets"
             :x="item.x"
@@ -61,7 +62,10 @@
             :w="item.w"
             :h="item.h"
             :i="item.i"
-            :key="item.i">
+            :key="item.i"
+            drag-allow-from=".widget-item-header"
+            drag-ignore-from=".widget-item-body"
+          >
             <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
               <div class="widget-item-header">
                 <div class="title">{{ item.label }}</div>
@@ -118,6 +122,11 @@
             </div>
           </grid-item>
         </grid-layout>
+        <p class="no-config" v-else>
+          <span>
+            暂无配置
+          </span>
+        </p>
       </div>
     </div>
     <hite-dialog
@@ -136,6 +145,7 @@
         label-position="right"
         label-width="80px"
         ref="addDashboardForm"
+        class="dialog-form"
       >
         <hite-form-item label="名称" prop="label">
           <hite-input v-model="addForm.label" placeholder="请输入"></hite-input>
@@ -148,7 +158,7 @@
     </hite-dialog>
     <hite-dialog title="添加面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%" :close-on-click-modal="false" destroy-on-close>
       <div class="dialog-wrapper">
-        <div class="account-table">
+        <div class="dialog-table">
           <hite-main-table ref="table" v-model="widgetTableConfig" :page="widgetPage" @load="getWidgetList">
           </hite-main-table>
         </div>
@@ -162,6 +172,8 @@
       <div class="dialog-wrapper">
         <resource-dialog v-if="currWidget && currWidget.name === 'resource'" ref="resourceDialog" :key="currWidget.i" :data="currWidget"></resource-dialog>
         <ip_status-dialog v-if="currWidget && currWidget.name === 'ip_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget"></ip_status-dialog>
+        <concerned_indicators-dialog v-if="currWidget && currWidget.name === 'concerned_indicators'" ref="focusIndicatorDialog" :key="currWidget.i" :data="currWidget"></concerned_indicators-dialog>
+        <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget"></performance-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
@@ -355,6 +367,7 @@
             overflow: hidden;
             position: relative;
             .no-setting {
+              height: 52px;
               position: absolute;
               top: 50%;
               width: 100%;
@@ -396,6 +409,22 @@
             }
           }
           
+        }
+        .no-config {
+          margin: 0;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          span {
+            display: inline-block;
+            height: 50px;
+            line-height: 50px;
+            font-size: 16px;
+            text-align: center;
+            font-weight: 400;
+            color: #fff;
+          }
         }
       }
 

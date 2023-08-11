@@ -21,10 +21,22 @@ export default {
           if(!flag) {
             break
           }
+          if(!arr || arr.length === 0) {
+            flag = false
+            break
+          }
           for(let v of arr) {
             if(v === null || v === '') {
               flag = false
               break
+            } else {
+              const ips = v.split('.')
+              for(let i of ips) {
+                if(i === null || i === '') {
+                  flag = false
+                  break
+                }
+              }
             }
           }
         }

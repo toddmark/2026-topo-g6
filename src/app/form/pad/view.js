@@ -70,13 +70,13 @@ export default {
   components: {},
   methods: {
     onFocus(event) {
-      scriptUtils.elementScript(this.element, "focus", event, this.form.scripts, this.currentValue, this.getMode());
+      scriptUtils.elementScript(this.element, "focus", "", event, this.form.scripts, this.currentValue, this.getMode());
     },
     onBlur(event) {
-      scriptUtils.elementScript(this.element, "blur", event, this.form.scripts, this.currentValue, this.getMode());
+      scriptUtils.elementScript(this.element, "blur", "", event, this.form.scripts, this.currentValue, this.getMode());
     },
-    onChange(val) {
-      // scriptUtils.elementScript(this.element, "change", val, this.form.scripts, this.currentValue, this.getMode());
+    onChange(val, content) {
+      scriptUtils.elementScript(this.element, "change", val, content, this.form.scripts, this.currentValue, this.getMode());
       this.$emit("dirty", val);
     },
     onDirty() {
@@ -103,6 +103,7 @@ export default {
         mode.id = this.currentValue.id;
       }
       mode.action = action;
+      return mode;
     },
   },
   computed: {

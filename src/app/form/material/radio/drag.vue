@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth">
-    <el-form-item :label="element.label">
+  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label">
       <hite-radio-group
         v-if="element.parameters.dataType == 'enum'"
         v-model="value"

@@ -62,15 +62,19 @@ export default {
         });
         return
       }
+      selection = selection.filter(sel => sel.flag == "1")
+      if(selection.length === 0) {
+        this.$message({
+          message: '没有自定义访问凭据，不能进行删除',
+          type: 'warning'
+        });
+        return
+      }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        selection = selection.filter(sel => sel.flag == "1")
-        if(selection.length === 0) {
-          return
-        }
         let temp = ""
         for(let o of selection){
           temp += o.name;

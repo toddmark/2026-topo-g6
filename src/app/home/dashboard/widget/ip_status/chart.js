@@ -9,6 +9,10 @@ export default {
   props: {
     settingData: {
       type: Object
+    },
+    params: {
+      type: Object,
+      default: null
     }
   },
   data() {
@@ -17,6 +21,17 @@ export default {
     }
   },
   created() {
+    if(this.params != null && this.params != '') {
+      if(this.params.effectIpType != null && this.params.effectIpType != '') {
+        this.settingData.effectIpType = this.params.effectIpType
+      }
+      if(this.params.includeList != null && this.params.includeList != '') {
+        this.settingData.includeList = this.params.includeList
+      }
+      if(this.params.excludeList != null && this.params.excludeList != '') {
+        this.settingData.excludeList = this.params.excludeList
+      }
+    }
   },
   computed: {
   },

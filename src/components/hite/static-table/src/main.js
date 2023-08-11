@@ -179,7 +179,6 @@ export default {
     linkClick(row, column) {
       let params = {};
       let queries = {};
-
       if (column.router.params != null && column.router.params != "") {
         if (Array.isArray(column.router.params)) {
           for (let param of column.router.params) {
@@ -214,7 +213,11 @@ export default {
           paramKey = param.paramKey;
         }
       }
-      params[paramKey] = row[key];
+      if(key != null){
+        params[paramKey] = row[key];
+      }else{
+        params = Object.assign(params, param)
+      }
       return params;
     },
     addQuery(queries, query, row) {
@@ -235,6 +238,20 @@ export default {
     },
     getCellValue(row, name) {
       try {
+        // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
+        const ns = name.split('.')
+        if(ns.length > 1) {
+          let nsJoint = ns[0]
+          if(eval("row." + nsJoint) == null) {
+            return
+          }
+          for(let i = 1; i < ns.length -1; i++) {
+            nsJoint += '.' + ns[i]
+            if(eval("row." + nsJoint) == null) {
+              return
+            }
+          }
+        }
         let result = eval("row." + name);
         if (result != null) {
           return result;
@@ -334,7 +351,7 @@ export default {
         }
       }
       return res;
-    }
+    },
   },
   mounted() {
   },

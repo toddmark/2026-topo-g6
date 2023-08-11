@@ -22,8 +22,6 @@ export default {
       currRuleId: null,
       tableData: [],
       config: {
-        pageNum: 1,
-        pageSize: 10,
         category: null,
       },
       multipleSelection: [],

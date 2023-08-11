@@ -2,7 +2,7 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSeleUpload from '@/app/components/imgSeleUpload'
-import formSelect from '@/app/components/formSelect'
+import formSelect from '@/app/components/form/select'
 import iconService from "@/api/icon/iconService.js";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 
@@ -211,6 +211,12 @@ export default {
     },
     allowDrop(draggingNode, dropNode, type) {
       if ((dropNode.data.type === "group" && (dropNode.parent == null || dropNode.parent.parent == null)) || (dropNode.data.flag == 0 && type != "prev")) {
+        return false
+      }
+      return true
+    },
+    allowDrag(node) {
+      if(node.level === 1) {
         return false
       }
       return true

@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
-    <el-form-item prop="currentValue" :label="element.label">
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="currentValue">
       <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" :precision="element.parameters.precision" :controls-position="element.parameters.controlsPosition" 
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" :placeholder="element.parameters.defaultValue+''"> </el-input-number>
     </el-form-item>

@@ -114,7 +114,9 @@
       @close="filterExpressVisible = false"
       destroy-on-close>
       <div class="dialog-wrapper">
-        <hite-filter-panel v-model="filterConditions" :columns="[]" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+        <div class="dialog-table">
+          <hite-filter-panel v-model="filterConditions" :columns="[]" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="filterExpressVisible = false">确定</hite-button>

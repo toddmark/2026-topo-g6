@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth">
-    <el-form-item :label="element.label">
+  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label">
       <tinymce :height="300" v-model="value" :disabled="localReadonly"
       @click.native="onSelect(element)"/>
     </el-form-item>

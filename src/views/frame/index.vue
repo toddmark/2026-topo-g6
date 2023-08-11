@@ -210,8 +210,8 @@
     // div是for循环位置
     .top-nav {
       height: 100%;
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: 30px;
+      padding-right: 30px;
       min-width: 50px;
       cursor:pointer;
       //cwt22.12.5修改的地方
@@ -223,7 +223,7 @@
       span {
         height: 60px;
         overflow-wrap: break-word;
-        color: var(--menu-text);
+        color: var(--top-nav-color);
         font-size: 16px;
         font-weight: 600;
         text-align: left;
@@ -233,6 +233,9 @@
       &.isActive {
         background: var(--menu-bg-active);
         border-bottom: var(--menu-border-active);
+        span {
+          color: var(--top-nav-active-color);
+        }
       }
     }
   }

@@ -1,10 +1,8 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
-    <el-form-item v-if="localParameters.type == 'switch'" prop="currentValue" :label="element.label">
-      <el-switch v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-switch>
-    </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="element.label">
-      <el-checkbox v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-checkbox>
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="currentValue">
+      <el-switch v-if="localParameters.type == 'switch'" v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-switch>
+      <el-checkbox v-else v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-checkbox>
     </el-form-item>
   </el-form>
 </template>

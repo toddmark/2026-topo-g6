@@ -32,6 +32,11 @@
             <!-- 参数 -->
             <div style="width:200px;" :class="{'left-border': showHeader}">
               <hite-select v-model="data.params" :enum="data.enum" v-if="data.type === 'enum'" :disabled="readonly"></hite-select>
+              <resource-meta
+                v-model="data.params" v-else-if="data.type === 'meta'" :disabled="readonly"
+              ></resource-meta>
+              <hite-select v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]"  v-else-if="data.type === 'boolean'">
+              </hite-select>
               <el-input  v-model="data.params" :readonly="readonly" v-else></el-input>
             </div>
             <!-- 关联条件 -->

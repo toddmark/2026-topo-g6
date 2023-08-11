@@ -1,5 +1,10 @@
+import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+
 export default {
   name: "HiteMainTable",
+  components: {
+    ResourceMeta
+  },
   model: {
     prop: 'config'
   },
@@ -24,6 +29,12 @@ export default {
       default() {
         return true;
       }
+    },
+    immediate: {
+      type: Boolean,
+      default() {
+        return true;
+      }
     }
   },
   data() {
@@ -36,7 +47,8 @@ export default {
       },
       sort: {},
       enumMap: {},
-      optionMap: {}
+      optionMap: {},
+      resourceNameLabelMap: {}
     }
   },
   created() {
@@ -53,7 +65,7 @@ export default {
           if(column.column != null){
             value = column.column;
           }
-          this.search.columns.push({ value: value, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum, options: column.options });
+          this.search.columns.push({ value: value, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum, options: column.options, meta: column.type === 'meta'? true: false });
         }
       }
     }
@@ -64,9 +76,13 @@ export default {
       this.config.pageSize = 10;
     }
     this.sort = this.config.sort;
-    this.loadPage();
+    if(this.immediate) {
+      this.loadPage();
+    }
   },
   mounted() {
+    const resourceData = this.$store.getters.resourceMeta["Resource"].children
+    resourceData && resourceData.length > 0 && this.resourceInfo(resourceData)
   },
   methods: {
     reloadData(){
@@ -152,6 +168,14 @@ export default {
                   }
                 }
                 ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
+              } else if(col.meta) {
+                const ks = []
+                for(let entry of Object.entries(this.resourceNameLabelMap)) {
+                  if(entry[1].includes(this.search.keywords)) {
+                    ks.push(entry[0])
+                  }
+                }
+                ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
               } else {
                 config.filters.push({column: col.value, comparison: "like", params: this.search.keywords, condition: "or"});
               }
@@ -199,9 +223,12 @@ export default {
         for(let col of this.search.columns){
           if(col.value == val) {
             this.search.filters[index].isBoolean = false
+            this.search.filters[index].meta = false
             if(col.isBoolean) {
               this.search.filters[index].isBoolean = true
-            } 
+            } else if(col.meta) {
+              this.search.filters[index].meta = true
+            }
             break
           }
         }
@@ -210,7 +237,15 @@ export default {
     },
     changeCom(index) {
       this.search.filters[index].params = ""
-    }
+    },
+    resourceInfo(res) {
+      res.forEach(item => {
+        this.resourceNameLabelMap[item.name] = item.label;
+        if (item.children && item.children.length > 0) {
+          this.resourceInfo(item.children);
+        }
+      })
+    },
   },
   watch: {
     "search.mode": {

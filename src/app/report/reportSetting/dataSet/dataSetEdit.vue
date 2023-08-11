@@ -15,7 +15,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="数据集标识" prop="alias">
-                      <hite-input v-model="form.alias" placeholder="请输入"></hite-input>
+                      <hite-input v-model="form.alias" placeholder="请输入" disabled></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -61,7 +61,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="数据源" :visible.sync="dialogReportDataSourceVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="数据源" :visible.sync="dialogReportDataSourceVisible" width="1275px" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSourceList">
@@ -73,7 +73,7 @@
         <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-static-table ref="accountTable" v-model="testTableData" :config="testTableConfig">

@@ -1,34 +1,11 @@
 <template>
-  <el-form
-    ref="control_view"
-    :model="shell"
-    :rules="rules"
-    :label-width="labelWidth"
-  >
-    <el-form-item
-      v-if="localParameters.type == 'dateTime'"
-      prop="currentValue"
-      :label="element.label"
-    >
-      <el-date-picker
-        v-model="shell.currentValue"
-        value-format="yyyy-MM-dd HH:mm:ss"
-        :disabled="localReadonly"
-        @focus="onFocus"
-        type="datetime"
-        :style="localStyle"
-      >
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="currentValue">
+      <el-date-picker v-if="localParameters.type == 'dateTime'" v-model="shell.currentValue" value-format="yyyy-MM-dd HH:mm:ss" :disabled="localReadonly"
+        @focus="onFocus" type="datetime" :style="localStyle">
       </el-date-picker>
-    </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="element.label">
-      <el-date-picker
-        v-model="shell.currentValue"
-        value-format="yyyy-MM-dd"
-        :disabled="localReadonly"
-        @focus="onFocus"
-        type="date"
-        :style="localStyle"
-      >
+      <el-date-picker v-else v-model="shell.currentValue" value-format="yyyy-MM-dd" :disabled="localReadonly" @focus="onFocus"
+        type="date" :style="localStyle">
       </el-date-picker>
     </el-form-item>
   </el-form>
@@ -148,7 +125,7 @@ export default {
         var reg =
           /^[1-9]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])\s+(20|21|22|23|[0-1]\d):[0-5]\d:[0-5]\d$/;
         var regExp = new RegExp(reg);
-        if (!regExp.test(val) && val !="") {
+        if (!regExp.test(val) && val != "") {
           this.$message({
             message: "传入时间格式出错",
             type: "error",

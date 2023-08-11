@@ -1,27 +1,9 @@
 <template>
-  <el-form
-    ref="control_view"
-    :model="shell"
-    :rules="rules"
-    :label-width="labelWidth"
-  >
-    <el-form-item
-      v-if="localReadonly"
-      prop="currentValue"
-      :label="element.label"
-    >
-      <div v-html="shell.currentValue"></div>
-    </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="element.label">
-      <tinymce
-        :height="300"
-        v-model="shell.currentValue"
-        :isReadOnly="localReadonly"
-        @focus="onFocus"
-        @blur="onBlur"
-        @change="onChange"
-        :style="localStyle"
-      />
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="currentValue">
+      <div v-if="localReadonly" v-html="shell.currentValue"></div>
+      <tinymce v-else :height="300" v-model="shell.currentValue" :isReadOnly="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange" :style="localStyle" />
     </el-form-item>
   </el-form>
 </template>

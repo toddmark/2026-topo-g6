@@ -36,6 +36,14 @@ export default {
     }
   },
   created() {
+    if (this.config.columns != null && this.config.columns.length > 0) {
+      for (let column of this.config.columns) {
+        if (column.search === false || column.search === "false") {
+        } else {
+          this.search.columns.push({ value: column.name, label: column.label });
+        }
+      }
+    }
     this.init()
   },
   mounted() {
@@ -53,14 +61,6 @@ export default {
       this.getData()
 
       // ####### HITE-MAIN-TABLE ##########
-      if (this.config.columns != null && this.config.columns.length > 0) {
-        for (let column of this.config.columns) {
-          if (column.search === false || column.search === "false") {
-          } else {
-            this.search.columns.push({ value: column.name, label: column.label });
-          }
-        }
-      }
       if (this.config.pageNum == null) {
         this.config.pageNum = 1;
       }
@@ -183,7 +183,6 @@ export default {
               message: '退出成功',
               type: 'success'
             });
-            location.reload()
           } else {
             this.$message({
               message: '退出失败:' + res.message,
@@ -219,7 +218,6 @@ export default {
               message: '删除成功',
               type: 'success'
             });
-            location.reload()
           } else {
             this.$message({
               message: '删除失败:' + res.message,

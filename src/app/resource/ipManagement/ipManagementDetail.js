@@ -15,6 +15,7 @@ export default {
       form: {
         id: null,
         ip: "",
+        linkId: null,
         mac: "",
         resourceId: null,
         resourceClass: "",
@@ -35,12 +36,16 @@ export default {
     }
   },
   created() {
-    this.form.id = this.$route.params.id
+    this.form.ip = this.$route.params.ip
+    this.form.linkId = this.$route.query.linkId
     this.getIp()
   },
   methods: {
     getIp() {
-      ipManagementService.getIp(this.form.id).then(res => {
+      ipManagementService.getIp({
+        ip: this.form.ip,
+        linkId: this.form.linkId
+      }).then(res => {
         if(res.status == 200) {
           this.form = res.data
         } else {

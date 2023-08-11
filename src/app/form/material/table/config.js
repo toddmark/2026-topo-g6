@@ -7,6 +7,12 @@ const material = {
 
   data: {
     parameters: {
+      action: {
+        create: true,
+        select: true,
+        update: true,
+        delete: true
+      }
     },
     style: {
     },

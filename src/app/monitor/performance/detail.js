@@ -1,0 +1,52 @@
+import formService from "@/api/form/formService.js";
+import formDataService from "@/api/form/formDataService.js";
+import formBody from "@/app/form/running/body.vue";
+import formUtils from "@/app/form/service/formUtils";
+
+export default {
+  components: {
+    formBody
+  },
+  props: {
+  },
+  data() {
+    return {
+      id: null,
+      mode: { type: "view", id: this.$route.params.id },
+      formName: "",
+      meta: "",
+      form: {},
+      object: null,
+    };
+  },
+  computed: {
+  },
+  async created() {
+    this.meta = this.$route.params.meta;
+    this.id = this.$route.params.id;
+
+    this.formName = formUtils.getMetaForm("resource", this.meta, "performance");
+    
+    let res = await formService.get(this.formName);
+    if (res.status == 200) {
+      this.form = res.data;
+      let objectRes = await formDataService.get(this.formName, this.id);
+      if (objectRes.status == 200) {
+        this.object = objectRes.data;
+      }else{
+        this.object = {};
+        this.$message.error("加载数据失败:" + objectRes.message);
+      }
+    } else {
+      this.$message.error("加载表单失败:" + res.message);
+    }
+  },
+  mounted(){
+  },
+  methods: {
+    close(){
+    },
+  },
+  watch: {
+  }
+};

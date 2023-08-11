@@ -65,21 +65,31 @@ Vue.mixin({
       }
     },
     _switchPage(to) {
-      let rt = this.$route;
-      this.$deleteStore(rt);
-      let appMain = this.findAppMain(this.$parent); // TODO 此方法获取不到appMain
-      this.$deleteCache(rt.path, appMain);
+      this._deleteCache();
       this.$router.push(to);
     },
-    findAppMain(vc) {
-      if (vc.myName == "appMain") {
-        return vc;
+    findAppMain(arr) {
+      let fd = null
+      for(let vc of arr){
+        if (vc.myName == "appMain") {
+          fd = vc;
+          break;
+        }
+        if (vc.$children != null) {
+          fd = this.findAppMain(vc.$children);
+          if(fd != null){
+            break;
+          }
+        }
       }
-      if (vc.$parent != null) {
-        return this.findAppMain(vc.$parent);
-      } else {
-        return null;
-      }
+      return fd;
+    },
+    _deleteCache(){
+      this.$deleteStore(this.$route);
+      let rt = this.$route;
+      let root = this.$root;
+      let appMain = this.findAppMain(root.$children);
+      this.$deleteCache(rt.path, appMain);
     },
     $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
@@ -90,12 +100,12 @@ Vue.mixin({
           confirmButtonText: "确 定",
           type: "warning"
         }).then(() => {
-          this.$deleteStore(this.$route);
+          this._deleteCache();
           callback && callback()
         }).catch(err => {
         });
       } else {
-        this.$deleteStore(this.$route);
+        this._deleteCache();
         callback && callback()
       }
     },
@@ -108,12 +118,12 @@ Vue.mixin({
           confirmButtonText: "确 定",
           type: "warning"
         }).then(() => {
-          this.$deleteStore(routeInfo);
+          this._deleteCache();
           callback && callback()
         }).catch(err => {
         });
       } else {
-        this.$deleteStore(routeInfo);
+        this._deleteCache();
         callback && callback()
       }
     },

@@ -38,10 +38,6 @@
 
 <style lang="scss">
   .person-container {
-    .scrollbar-wrapper {
-      overflow-x: hidden;
-    }
-    
     .node-btns {
       font-size: 16px;
       .btn-icon {

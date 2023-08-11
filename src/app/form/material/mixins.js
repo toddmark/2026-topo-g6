@@ -1,3 +1,4 @@
+
 export default {
   data() {
     return { 
@@ -45,9 +46,24 @@ export default {
       params = Object.assign(params, this.element.parameters);
       return params;
     },
+    label(){
+      if(this.labelPosition == "hidden"){
+        return "";
+      }else{
+        return this.element.label;
+      }
+    },
+    labelPosition() {
+      let params = this.localParameters;
+      return (params.labelPosition == null ? 'right':params.labelPosition);
+    },
     labelWidth() {
       let params = this.localParameters;
-      return (params.labelWidth == null ? 120:params.labelWidth) + "px";
+      let width = (params.labelWidth == null ? 120:params.labelWidth) + "px";
+      if(this.labelPosition == "hidden"){
+        width = "10px";
+      }
+      return width;
     },
   },
 }

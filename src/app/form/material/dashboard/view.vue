@@ -1,0 +1,77 @@
+<template>
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label" prop="element.parameters.dashboardName">
+      <dashboard :dashboardName="element.parameters.dashboardName" :params="params" :style="localStyle"></dashboard>
+    </el-form-item>
+  </el-form>
+</template>
+
+<script>
+import viewMixins from "@/app/form/material/viewMixins.js";
+import mixins from "@/app/form/material/mixins.js";
+import dashboard from '@/app/components/dashboard/index.vue'
+
+export default {
+  mixins: [mixins, viewMixins],
+  components: {
+    dashboard
+  },
+  props: {
+    element: {
+      required: false,
+    },
+    form: {
+      required: false,
+    },
+    data: {
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+  },
+  data() {
+    return {
+      shell: null,
+      params: {}
+    };
+  },
+  created() {
+    this.params.resourceId = this.data.id;
+  },
+  watch: {
+  },
+  methods: {
+    $validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.control_view;
+        if (v != null && v.validate != null) {
+          v.validate()
+            .then((valid, info) => {
+              resolve(valid);
+            })
+            .catch((res, info) => {
+              reject(res);
+            });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+  },
+  computed: {
+    rules() {
+      let rules = JSON.parse(JSON.stringify(this.element.rules));
+      if (rules.currentValue.length > 1) {
+        if (this.localParameters.required) {
+          rules.currentValue[0].required = true;
+        }
+      }
+      return rules;
+    },
+  },
+};
+</script>

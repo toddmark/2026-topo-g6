@@ -6,9 +6,10 @@
           <el-tag
             v-for="item in getItems" 
             :key="item[paramKey]"
-            :closable="true"
+            :closable="!readonly"
             type="info"
             @close="deleteTag($event, item)"
+            @click="clickItem($event, item)"
             disable-transitions>
             <span class="el-select__tags-text">{{ item[paramLabel] }}</span>
           </el-tag>
@@ -48,6 +49,10 @@ export default {
       type: Boolean,
       default: false
     },
+    readonly: {
+      type: Boolean,
+      default: false
+    },
     placeholder: String
   },
   model: {},
@@ -68,6 +73,9 @@ export default {
     },
     getItems() {
       if(this.multiple) { // 多选
+        if(this.items == null || this.items.length === 0) {
+          return []
+        }
         if(typeof this.items[0] == 'object') { // 数组每一项是对象类型
           return this.seriItems
         } else { // 数组每一项是基本类型
@@ -138,6 +146,9 @@ export default {
       }
       event.stopPropagation();
     },
+    clickItem(event, item) {
+      this.$emit('clickItem', item, event)
+    }
   },
 };
 </script>

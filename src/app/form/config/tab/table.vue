@@ -73,8 +73,8 @@
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="字典标识" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'enum'">
-                      <el-input v-model="column.parameters.enum"></el-input>
+                    <el-form-item label="字典" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'enum'">
+                      <enum-select v-model="column.parameters.enum" placeholder="请选择"></enum-select>
                     </el-form-item>
                   </el-row>
                   <el-row>
@@ -116,7 +116,7 @@
           </el-form>
         </div>
       </div>
-      <hite-dialog :title="currColumn.type === 'eval'? 'eval': currColumn.type === 'html'? 'html': 'vue'" :visible.sync="dialogTextVisible" width="1275px" height="80%" append-to-body destroy-on-close @close="closeText">
+      <hite-dialog :title="currColumn.type === 'eval'? 'eval': currColumn.type === 'html'? 'html': 'vue'" :visible.sync="dialogTextVisible" width="1275px" height="80%" destroy-on-close @close="closeText">
         <editor v-model="currText" @init="editorInit" lang="currColumn.type === 'eval'? 'javascript': currColumn.type === 'html'? 'html': 'xml'" theme="chrome" min-width="500" height="300"
           :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
         </editor>

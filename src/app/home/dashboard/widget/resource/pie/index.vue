@@ -30,7 +30,7 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
             let sum = 0

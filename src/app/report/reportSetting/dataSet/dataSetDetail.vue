@@ -51,7 +51,7 @@
         </hite-form>
       </section>
     </section> 
-    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-static-table ref="accountTable" v-model="testTableData" :config="testTableConfig">

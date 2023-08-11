@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth">
-    <el-form-item :label="element.label">
+  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <el-form-item :label="label">
       <el-input v-if="element.parameters.inputType == 'textarea'" v-model="value" type="textarea" :autosize="autosize" @click.native="onSelect(element)">
       </el-input>
       <el-input v-else-if="element.parameters.inputType == 'password'" v-model="value" @click.native="onSelect(element)"

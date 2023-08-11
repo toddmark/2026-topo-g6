@@ -1,21 +1,15 @@
 import Element from "element-ui";
 import Vue from "vue";
-
-import Cookies from "js-cookie";
 import "normalize.css/normalize.css";
 
-// import "./styles/element-variables.scss";
 import Hite from "@/components/hite";
 import warehouseLoader from "@/app/form/material/loader.js";
 Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 
-// import enLang from 'element-ui/lib/locale/lang/en'
-
 import "@/styles/index.scss"; // global css
 
-import App from "./App";
-//import store from './store'
+import App from "./App.vue";
 
 import router from "./router";
 import '@/styles/theme/index.scss';
@@ -23,7 +17,6 @@ import '@/styles/theme/index.scss';
 import "./mixins";
 
 import "./icons"; // icon
-// import './permission' // permission control
 import "./utils/error-log"; // error log
 import { getQueryObject } from "./utils"; // error log
 
@@ -36,33 +29,36 @@ import accountService from "@/api/systemSetting/account/accountService";
 
 import store from "@/store/index.js";
 import userService from "@/api/userService";
-
-//cwt新加的获取当前时间、
-//同时还npm install moment --save
 import moment from "moment";
+import * as echarts from 'echarts';
 
-//cwt新加的获取当前时间
+echarts.registerTheme('hiteTheme', {
+  color: [
+    '#2F8FFF',
+    '#4BC53F',
+    '#3DB8BF',
+    '#616F8F',
+    '#F4CB5E',
+    '#6C5FF0',
+    '#D2CEF9',
+    '#83C6E8',
+    '#D8EDF8',
+    '#8C61B4',
+    '#A1A8E8',
+    '#607FA7',
+    '#FBA44F',
+    '#D46965',
+    '#8BB9B6',
+    '#72A461',
+    '#F5E33F',
+    '#AB83A4',
+    '#82CDA2',
+    '#617BD6'
+  ]
+});
+
 Vue.prototype.$moment = moment;
 
-/**
- * If you don't want to use mock-server
- * you want to use MockJs for mock api
- * you can execute: mockXHR()
- *
- * Currently MockJs will be used in the production environment,
- * please remove it before going online ! ! !
- */
-// if (process.env.NODE_ENV === "debugger") {
-//   const { mockXHR } = require("../mock");
-//   mockXHR();
-// }
-
-// Vue.use(Element, {
-//   size: Cookies.get('size') || 'medium', // set element-ui default size
-//   locale: enLang // 如果使用中文，无需设置，请删除
-// })
-
-// register global utility filters
 Object.keys(filters).forEach((key) => {
   Vue.filter(key, filters[key]);
 });
@@ -160,5 +156,4 @@ async function init() {
       })
     })
   }
-
 }

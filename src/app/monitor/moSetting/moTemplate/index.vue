@@ -129,7 +129,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="高级设置" :visible.sync="dialogSetIndicatorVisible" width="560px" height="336px" append-to-body destroy-on-close>
+    <hite-dialog title="高级设置" :visible.sync="dialogSetIndicatorVisible" width="560px" height="336px" destroy-on-close>
       <div class="dialog-wrapper">
         <hite-form :model="tempData" :rules="indicatorRules" label-position="left" label-width="80px" ref="indicatorForm" class="passwd-content-form dialog-form">
             <hite-row>
@@ -154,7 +154,7 @@
         <hite-button type="primary" @click="confirmSetIndicator">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" append-to-body destroy-on-close>
+    <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" destroy-on-close>
       <div class="dialog-wrapper">
         <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form dialog-form">
             <hite-row>
@@ -174,7 +174,7 @@
         <hite-button type="primary" @click="confirmSetAlarmRule">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" append-to-body destroy-on-close>
+    <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" destroy-on-close>
       <div class="dialog-wrapper" v-if="dialogRulesVisible">
         <div class="dialog-table">
           <hite-main-table ref="selectRulesTable" v-model="selectRulesTableConfig" :page="selectRulesPage" @load="getRulesPage">
@@ -202,7 +202,7 @@
         <hite-button type="primary" @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="新增规则" :visible.sync="dialogNewRuleVisible" width="80%" append-to-body destroy-on-close>
+    <hite-dialog title="新增规则" :visible.sync="dialogNewRuleVisible" width="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="container newAlarmRule-container">
           <section class="main-collapse-wrapper">

@@ -29,9 +29,13 @@ function saveClient(identify, client) {
 }
 
 function sendAction(operation, topics) {
-  let pkg = { operation: operation, reqId: new Date().format("yyyy-MM-dd HH:mm:ss"), topics: topics };
-  let str = JSON.stringify(pkg);
-  sock.send(str);
+  try{
+    let pkg = { operation: operation, reqId: new Date().format("yyyy-MM-dd HH:mm:ss"), topics: topics };
+    let str = JSON.stringify(pkg);
+    sock.send(str);
+  }catch(ex){
+    console.log(ex);
+  }
 }
 
 function connectWS() {
@@ -89,6 +93,7 @@ function connectWS() {
       this.$emit("beep", data);
       this.store = {}
       console.log(e);
+      saveCache();
       reConnect();
     };
   });
@@ -135,6 +140,9 @@ function unSubscribeTopics(topics) {
   for (let topic of topics) {
     let last = true;
     for (let client of cache.clients) {
+      if(client.topics == null){
+        client.topics = [];
+      }
       if (has(topic, client.topics)) {
         last = false;
         break;

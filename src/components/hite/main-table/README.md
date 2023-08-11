@@ -53,6 +53,7 @@
         }
 * page： 当页数据
   searchBar：是否显示搜索栏，true：显示；false：不显示。默认true(显示)
+  immediate: 表格初始化完毕是否立即请求接口，true：是；false：否。默认true(是)
 
 ## events
 * load: 加载回调, 回调参数:config(通用的分页查询参数), 手动完成数据加载，需要修改 config.total 

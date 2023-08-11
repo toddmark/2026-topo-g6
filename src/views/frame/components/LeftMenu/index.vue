@@ -1,5 +1,5 @@
 <template>
-  <div class="scrollbar-wrapper" style="height: 100%; overflow-y: auto;">
+  <div style="height: 100%; overflow-y: auto; overflow-x: hidden; padding-top: 7px; padding-bottom: 7px;">
     <el-menu class="left_menu flex-col" :show-timeout="200"
       :default-active="activeName" :collapse="false" ref="leftMenu">
       <template v-for="item in items">
@@ -84,6 +84,3 @@ export default {
   },
 };
 </script>
-<style lang="scss">
-@import "@/styles/left-menu.scss";
-</style>

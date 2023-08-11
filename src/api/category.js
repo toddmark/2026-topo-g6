@@ -3,6 +3,7 @@ import router from '../router';
 import menuService from './systemSetting/menu/menuService.js';
 import store from '@/store'
 import { Message } from 'element-ui'
+import menuChildren from "@/api/data/menuChildren.json";
 
 let homePage = '';
 export default {
@@ -101,16 +102,16 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         },
         children: []
       };
-      if(category.type === 'dashboard' && (category.url == null || category.url == "")) {
-        category.url = "@/app/components/dashboardMeta/index.vue";
-        subRoute.component = () => import(`@/app/components/dashboardMeta/index.vue`);
+      if(category.type === 'dashboard') {
+        // category.url = "@/app/components/dashboardMeta/index.vue";
+        subRoute.component = () => import(`@/app/dashboard/index.vue`);
         if (category.parameters != null) {
           if (category.parameters.props != null) {
             subRoute.props = category.parameters.props;
             Object.assign(subRoute.props, {name: subRoute.name})
           }
         }
-      } else if (category.type !== 'dashboard' && (category.url == null || category.url == "")) {
+      } else if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/blank.vue";
         subRoute.component = () => import(`@/views/frame/components/blank.vue`);
       } else if (category.url == "form/config/index.vue") {
@@ -129,10 +130,12 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         }
       }
       route.push(subRoute);
-      const res = await menuService.getChildren(category.name);
-      res != null && res.length > 0 && res.map(item => {
+      let children = menuChildren[category.name];
+      if(children != null && children.length > 0){
+        children.map(item => {
         route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames, category.name));
-      })
+        })
+      }
     }
 
   }

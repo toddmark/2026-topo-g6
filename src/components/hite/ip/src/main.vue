@@ -1,12 +1,12 @@
 <template>
    <div class="ips-wrapper">
-    <el-input-number v-model="ip1" ref="ip1" :disabled="readonlys[0]" @change="ipChange" @keyup.native="e => focusValid(e, 1)" :min="1" :max="255" class="ip-input" :controls="false"></el-input-number>
+    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="ip-input" />
     <span class="dot">.</span>
-    <el-input-number v-model="ip2" ref="ip2" :disabled="readonlys[1]" @change="ipChange" @keyup.native="e => focusValid(e, 2)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="ip-input" />
     <span class="dot">.</span>
-    <el-input-number v-model="ip3" ref="ip3" :disabled="readonlys[2]" @change="ipChange" @keyup.native="e => focusValid(e, 3)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="ip-input" />
     <span class="dot">.</span>
-    <el-input-number v-model="ip4" ref="ip4" :disabled="readonlys[3]" @change="ipChange" @keyup.native="e => focusValid(e, 4)" :min="0" :max="255" class="ip-input" :controls="false"></el-input-number>
+    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="ip-input" />
   </div>
 </template>
 
@@ -30,54 +30,80 @@
     },
     data() {
       return {
-        ip1: undefined,
-        ip2: undefined,
-        ip3: undefined,
-        ip4: undefined
+        ip1: '',
+        ip2: '',
+        ip3: '',
+        ip4: ''
       }
     },
     created() {
       const vs = this.value? this.value.split('.'): []
-      const len = vs.length
-      this.ip1 = vs[0]
-      this.ip2 = len >=2 ? vs[1]: undefined
-      this.ip3 = len >=3 ? vs[2]: undefined
-      this.ip4 = len >=4 ? vs[3]: undefined
+      this.ip1 = vs[0]||''
+      this.ip2 = vs[1]||''
+      this.ip3 = vs[2]||''
+      this.ip4 = vs[3]||''
     },
     watch: {
       value() {
         const vs = this.value? this.value.split('.'): []
-        const len = vs.length
-        this.ip1 = vs[0]
-        this.ip2 = len >=2 ? vs[1]: undefined
-        this.ip3 = len >=3 ? vs[2]: undefined
-        this.ip4 = len >=4 ? vs[3]: undefined
+        this.ip1 = vs[0]||''
+        this.ip2 = vs[1]||''
+        this.ip3 = vs[2]||''
+        this.ip4 = vs[3]||''
       }
     },
     methods: {
-      ipChange() {
-        this.$emit('change', this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4)
-      },
       focusValid(e, num) {
-        const inv = e.target.value
-        if(num === 1) {
-          if(inv != undefined && inv >= 100) {
-            this.$refs.ip2.focus()
+        e.target.value = e.target.value.replace(/[^\d]/g,'')
+        if(parseInt(e.target.value) > 255) {
+          e.target.value = '255'
+        }
+        if(e.key == '.') {
+          if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
+            if(num === 1) {
+              this.$refs.ip2.focus()
+            } else if(num === 2) {
+              this.$refs.ip3.focus()
+            } else if(num === 3) {
+              this.$refs.ip4.focus()
+            } else if(num === 4) {
+              this.$refs.ip4.blur()
+            }
           }
-        } else if(num === 2) {
-          if(inv != undefined && inv >= 100) {
-            this.$refs.ip3.focus()
-          }
-        } else if(num === 3) {
-          if(inv != undefined && inv >= 100) {
-            this.$refs.ip4.focus()
-          }
-        } else if(num === 4) {
-          if(inv != undefined && inv >= 100) {
-            this.$refs.ip4.$refs.input.blur()
+          return
+        }
+        if(e.target.value != undefined && e.target.value != null && e.target.value != '') {
+          const inv = parseInt(e.target.value)
+          if(num === 1) {
+            if(inv != undefined && inv >= 100) {
+              this.$refs.ip2.focus()
+            }
+          } else if(num === 2) {
+            if(inv != undefined && inv >= 100) {
+              this.$refs.ip3.focus()
+            }
+          } else if(num === 3) {
+            if(inv != undefined && inv >= 100) {
+              this.$refs.ip4.focus()
+            }
+          } else if(num === 4) {
+            if(inv != undefined && inv >= 100) {
+              this.$refs.ip4.blur()
+            }
           }
         }
-        this.$emit('inputChange', {num: num, value: inv})
+        this.$emit('inputChange', {num: num, value: e.target.value})
+
+        if(num === 1) {
+          this.ip1 = e.target.value
+        } else if(num === 2) {
+          this.ip2 = e.target.value
+        } else if(num === 3) {
+          this.ip3 = e.target.value
+        } else if(num === 4) {
+          this.ip4 = e.target.value
+        }
+        this.$emit('change', this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4)
       }
     }
   };
@@ -88,6 +114,7 @@
     justify-content: flex-start;
     align-items: center;
     .ip-input {
+      flex: 1;
       min-width: 30px;
       height: 32px;
       background: #21242C;
@@ -95,24 +122,15 @@
       color: #fff;
       outline-style: none;
       border-radius: 4px;
-      ::v-deep {
-        .el-input {
-          height: 100%;
-          .el-input__inner {
-            padding-left: 4px;
-            padding-right: 4px;
-            font-size: 12px;
-            border: 0 none;
-            height: 100%;
-          }
-        }
-      }
     }
     .dot {
-      width: 8px;
+      display: inline-block;
+      width: 2px;
       height: 32px;
-      line-height: 32px;
-      color: #495778;
+      line-height: 30px;
+      margin-left: 6px;
+      margin-right: 6px;
+      color: #FFFFFF;
       text-align: center;
     }
   }

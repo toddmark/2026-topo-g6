@@ -3,7 +3,6 @@
     :visible.sync="show"
     width="560px"
     height="336px"
-    append-to-body
     destroy-on-close
     @close="$emit('update:visible', false)"
   >

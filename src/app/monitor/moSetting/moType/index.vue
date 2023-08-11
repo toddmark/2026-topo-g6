@@ -21,7 +21,7 @@
         <section class="right-flexible-wrapper">
           <div class="tab-content">
             <div class="form-wrapper">
-              <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
+              <hite-form :model="meta" :rules="rules" label-position="right" label-width="120px" ref="meta"
                 class="mo-form">
                 <div class="tab-content-wrapper">
                   <el-tabs v-model="tabName" tab-position="left" class="left-tab">
@@ -32,25 +32,25 @@
                             <main class="content">
                               <hite-row>
                                 <hite-col :span="12">
-                                  <hite-row>
-                                    <hite-form-item label="类型标识" prop="name">
-                                      <hite-input v-model="form.name" ref="form1" :disabled="true"
-                                        placeholder="请输入"></hite-input>
-                                    </hite-form-item>
-                                  </hite-row>
-                                  <hite-row>
-                                    <hite-form-item label="类型名称" prop="label">
-                                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
-                                    </hite-form-item>
-                                  </hite-row>
+                                  <hite-form-item label="类型标识" prop="name">
+                                    <hite-input v-model="meta.name" ref="form1" :disabled="true"
+                                      placeholder="请输入"></hite-input>
+                                  </hite-form-item>
+                                  <hite-form-item label="类型名称" prop="label">
+                                    <hite-input v-model="meta.label" placeholder="请输入"></hite-input>
+                                  </hite-form-item>
+                                  <hite-form-item label="父类型" prop="parent">
+                                    <hite-input :value="meta.parent ? resourceList[meta.parent].label : ''"
+                                      :readonly="true"></hite-input>
+                                  </hite-form-item>
                                 </hite-col>
                                 <hite-col :span="12" class="avater-col">
                                   <hite-row>
                                     <hite-form-item label="类型图标">
                                       <div class="avater">
                                         <img-sele-upload @finish="upfinish" category="motype.icon" ref="imgupload">
-                                          <div class="avater-img" v-if="form.icon">
-                                            <img :src="'ops/api/v1/icon/download/' + form.icon"
+                                          <div class="avater-img" v-if="meta.icon">
+                                            <img :src="'ops/api/v1/icon/download/' + meta.icon"
                                               style="height: 100%; width: 100%; border-radius: 8px;" />
                                             <div class="img-cover" @click.stop="deleteImg">
                                               <svg-icon class="icon-item white-close" icon-class="white-close"
@@ -62,7 +62,7 @@
                                               style="transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
                                           </div>
                                         </img-sele-upload>
-                                        <div class="avater-word" v-if="!form.icon">
+                                        <div class="avater-word" v-if="!meta.icon">
                                           <span>(请上传图片,尺寸24*24像素)</span>
                                         </div>
                                       </div>
@@ -72,18 +72,21 @@
                               </hite-row>
                               <hite-row>
                                 <hite-col :span="12">
-                                  <hite-form-item label="父类型" prop="parent">
-                                    <hite-input :value="form.parent ? resourceList[form.parent].label : ''"
-                                      :readonly="true"></hite-input>
-                                  </hite-form-item>
                                   <hite-form-item label="配置表单" prop="form">
-                                    <form-select v-model="form.settings.form" :category="'resource'" :meta="form.name"></form-select>
+                                    <form-select v-model="meta.settings.form.config" :category="'resource'"
+                                      :meta="meta.name"></form-select>
+                                  </hite-form-item>
+                                </hite-col>
+                                <hite-col :span="12">
+                                  <hite-form-item label="性能表单" prop="form">
+                                    <form-select v-model="meta.settings.form.performance" :category="'resource'"
+                                      :meta="meta.name"></form-select>
                                   </hite-form-item>
                                 </hite-col>
                               </hite-row>
                               <hite-row>
                                 <hite-form-item label="描述" prop="description">
-                                  <hite-input v-model="form.description" placeholder="请输入" type="textarea" maxlength="255"
+                                  <hite-input v-model="meta.description" placeholder="请输入" type="textarea" maxlength="255"
                                     :rows="3"></hite-input>
                                 </hite-form-item>
                               </hite-row>
@@ -95,7 +98,7 @@
                     <el-tab-pane label="属性" name="properties" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse v-model="activeNames">
-                          <hite-collapse-item :title="form.label" name="2">
+                          <hite-collapse-item :title="meta.label" name="2">
                             <main class="content">
                               <hite-form-item label="属性">
                                 <div style="border: 1px solid #20242f">
@@ -111,8 +114,6 @@
                                         disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name == 'label'" type="primary"
                                         @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
-                                        enum="monitor_indicator_data_type" /> -->
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -130,8 +131,6 @@
                                         disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name == 'label'" type="primary"
                                         @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
-                                        enum="monitor_indicator_data_type" /> -->
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -150,8 +149,6 @@
                                         disabled></hite-checkbox>
                                       <hite-link v-if="scope.column.name == 'label'" type="primary"
                                         @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                      <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType"
-                                        enum="monitor_indicator_data_type" /> -->
                                     </template>
                                   </hite-static-table>
                                 </div>
@@ -172,24 +169,10 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog
-      title="提示"
-      :visible.sync="dialogAddVisible"
-      width="30%"
-      :show-close="false"
-      :close-on-click-modal="false"
-      @close="dialogAddVisible = false"
-      :close-on-press-escape="false"
-      destroy-on-close
-    >
-      <hite-form
-        :model="tempForm"
-        :rules="tempAddRules"
-        label-position="right"
-        label-width="120px"
-        ref="form1"
-        class="dialog-form"
-      >
+    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%" :show-close="false" :close-on-click-modal="false"
+      @close="dialogAddVisible = false" :close-on-press-escape="false" destroy-on-close>
+      <hite-form :model="tempForm" :rules="tempAddRules" label-position="right" label-width="120px" ref="form1"
+        class="dialog-form">
         <hite-form-item label="类型标识" prop="name">
           <hite-input v-model="tempForm.name" placeholder="请输入"></hite-input>
         </hite-form-item>
@@ -204,7 +187,8 @@
     </hite-dialog>
     <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000"
       :close-on-click-modal="false" @close="dialogPropertiesDel" :close-on-press-escape="false" destroy-on-close>
-      <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2" class="dialog-form">
+      <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2"
+        class="dialog-form">
         <hite-row>
           <hite-col :span="12">
             <hite-form-item label="属性标识" prop="name">
@@ -235,44 +219,33 @@
               <hite-select v-model="propForm.dataType" enum="meta_property_type" @change="dataTypeChange"></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
-            <hite-form-item label="字符长度" prop="length">
+          <hite-col :span="12">
+            <hite-form-item label="字符长度" prop="length" v-if="propForm.dataType == 'STRING'">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
-          </hite-col>
-          <hite-col :span="12" v-else>
-            <hite-form-item label="部件" prop="meta.name">
-              <!-- <hite-input :value="propForm.meta.label" placeholder="请选择">
-                <div class="append-icon" slot="append" @click="openComponentTypeDialog">
-                  <svg-icon
-                    icon-class="select"
-                    style="width: 16px; height: 16px"
-                    class-name="icon-search"
-                  />
-                </div>
-              </hite-input>
-              <input v-model="propForm.meta.name" type="hidden" /> -->
-              <metaSelect v-model="propForm.meta.name" template="component"></metaSelect>
-            </hite-form-item>
-          </hite-col>
-        </hite-row>
-        <hite-row v-if="propForm.dataType !==  'COMPONENT'">
-          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
-            <hite-form-item label="小数位数" prop="decimals">
+            <hite-form-item label="小数位数" prop="decimals" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
               <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
             </hite-form-item>
-          </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="默认值" prop="defaultValue">
-              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            <hite-form-item label="关系类型" prop="meta.relationType" v-if="propForm.dataType == 'COMPONENT'">
+              <hite-select v-model="propForm.meta.relationType" :enum="'meta_relation_type'"
+                placeholder="请选择"></hite-select>
+            </hite-form-item>
+            <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
+              <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row v-else>
+        <hite-row>
           <hite-col :span="12">
-            <hite-form-item label="关系类型" prop="meta.relationType">
-              <hite-select v-model="propForm.meta.relationType" :options="relationTypeOptions"
-                placeholder="请选择"></hite-select>
+            <hite-form-item label="部件" prop="meta.name" v-if="propForm.dataType == 'COMPONENT'">
+              <meta-select v-model="propForm.meta.name" template="component"></meta-select>   
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
+            <hite-form-item label="默认值" prop="defaultValue">
+              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>
@@ -329,13 +302,14 @@
           <hite-col :span="12" v-else>
             <hite-form-item label="部件">
               <!-- <hite-input v-model="propDetailData.meta.name" :readonly="true"></hite-input> -->
-              <metaSelect v-model="propDetailData.meta.name" template="component" readonly></metaSelect>
+              <meta-select v-model="propDetailData.meta.name" template="component" readonly></meta-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row v-if="propDetailData.dataType !== 'COMPONENT'">
           <hite-col :span="12">
-            <hite-form-item label="小数位数" v-if="propDetailData.dataType === 'FLOAT' || propDetailData.dataType === 'DOUBLE'">
+            <hite-form-item label="小数位数"
+              v-if="propDetailData.dataType === 'FLOAT' || propDetailData.dataType === 'DOUBLE'">
               <hite-input v-model="propDetailData.decimals" :readonly="true"></hite-input>
             </hite-form-item>
           </hite-col>
@@ -365,8 +339,7 @@
         <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" append-to-body
-      destroy-on-close>
+    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage"
@@ -379,8 +352,7 @@
         <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-show="false" type="websocket" topics="meta_class_resource"
-      @beep="getTreeData"></hite-beeper>
+    <hite-beeper v-show="false" type="websocket" topics="meta_class_resource" @beep="getTreeData"></hite-beeper>
   </div>
 </template>
 
