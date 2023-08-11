@@ -2,7 +2,7 @@
   height: 100%;
   .leftsideBody {
     height: 100%;
-    background: #2C303B;
+    background: var(--main-content-bg-color);
     // margin-right: 6px;
     // border-radius: 8px 8px 8px 8px;
     opacity: 1;
@@ -11,7 +11,7 @@
     border-top: 0 none;
     font-size: 14px;
     font-weight: 400;
-    color: #FFFFFF;
+    color: var(--text-color);
     line-height: 22px;
     // padding: 20px 16px;
     padding: 8px;

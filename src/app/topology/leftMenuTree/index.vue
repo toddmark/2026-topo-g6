@@ -29,74 +29,84 @@
           </svg>
         </span>
       </el-popover>
+      <el-tree
+        class="filter-tree"
+        :data="treeData"
+        default-expand-all
+        :filter-node-method="filterNode"
+        ref="tree"
+      >
+      </el-tree>
     </div>
-    <vue-tree-list
-      class="left-tree-list"
-      @click="onClick"
-      @change-name="onChangeName"
-      @delete-node="onDel"
-      @add-node="onAddNode"
-      :model="treeData"
-      default-tree-node-name="自定义"
-      default-leaf-node-name="自定义拓扑图"
-      v-bind:default-expanded="false"
-    >
-      <template v-slot:leafNameDisplay="slotProps">
-        <span
-          class="label"
-          :ref="`RefTreeNode${slotProps.model.renderId}`"
-          >{{ slotProps.model.name }}</span
-        >
-        <span class="operate">
-          <span @click="treeNodeClick('add')" class="item-ope">
-            <svg class="hite-iconfont" aria-hidden="true">
-              <use xlink:href="#icon-xinjian"></use>
-            </svg>
-          </span>
-          <span @click="treeNodeClick('more')" class="item-ope">
-            <svg class="hite-iconfont" aria-hidden="true">
-              <use xlink:href="#icon-gengduo"></use>
-            </svg>
-          </span>
-        </span>
-      </template>
-      <span class="icon" slot="treeNodeIcon">
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-wenjianjia"></use>
-        </svg>
-      </span>
 
-      <span class="icon" slot="leafNodeIcon">
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-tu"></use>
-        </svg>
-      </span>
-      <!-- <span class="icon" slot="addTreeNodeIcon">📂</span>
-      <span class="icon" slot="addLeafNodeIcon">＋</span>
-      <span class="icon" slot="editNodeIcon">📃</span>
-      <span class="icon" slot="delNodeIcon">✂️</span> -->
-    </vue-tree-list>
     <AddTreeNodeVue ref="AddTreeNode" @getNewName="createTreeNode" />
     <!-- <button @click="addNode">Add Node</button> -->
   </div>
 </template>
 
 <script>
-import { VueTreeList, Tree, TreeNode } from "vue-tree-list";
 import { addCategory, getCategoryTree, addTopology } from "@/api/topology";
 import AddTreeNodeVue from "../topoComps/AddTreeNode.vue";
 
 export default {
   components: {
-    VueTreeList,
     AddTreeNodeVue,
   },
   data() {
     return {
       inputTreeVal: "",
-      currentTreeId: -1,
-      RefTreNode: null,
-      treeData: new Tree({name: "",}),
+      filterText: "",
+      treeData: [
+        {
+          id: 1,
+          label: "一级 1",
+          children: [
+            {
+              id: 4,
+              label: "二级 1-1",
+              children: [
+                {
+                  id: 9,
+                  label: "三级 1-1-1",
+                },
+                {
+                  id: 10,
+                  label: "三级 1-1-2",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 2,
+          label: "一级 2",
+          children: [
+            {
+              id: 5,
+              label: "二级 2-1",
+            },
+            {
+              id: 6,
+              label: "二级 2-2",
+            },
+          ],
+        },
+        {
+          id: 3,
+          label: "一级 3",
+          children: [
+            {
+              id: 7,
+              label: "二级 3-1",
+            },
+            {
+              id: 8,
+              label: "二级 3-2",
+            },
+          ],
+        },
+      ],
+
       title: "",
     };
   },
@@ -115,60 +125,10 @@ export default {
     // this.currentTreeId = 1;
   },
   methods: {
-    // 因为 category 和 topology id 有可能重复，需要加上 leaf 区分
-    generateRefCurrentId(params) {
-      return (
-        params.id +
-        "Leaf-" +
-        params.isLeaf.toString() +
-        params.label.substring(0, 3)
-      );
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
     },
-    toggleClassNameForCorrectDom(ref, className) {
-      // *由于使用了 vue-tree-list 没有提供相关渲染足够灵活的slot，所以需要处理真正希望添加的节点
-      try {
-        const targetNode = ref?.parentElement?.parentElement;
-        if (!targetNode) {
-          return;
-        }
-        if (!targetNode.classList.contains("vtl-node-main")) {
-          console.error(new Error("注意，左侧树添加了不恰当的节点类名"));
-        }
-        const getTreeRefs = Object.keys(this.$refs).filter(
-          (item) => this.$refs[item] && item.includes("RefTreeNode")
-        );
-        getTreeRefs.forEach((item) => {
-          // *移除其他包含 current-node 类(其实这里如果能缓存上一次的节点，直接移除上次节点就行，因为没有缓存，就对全部其他节点处理)
-          this.$refs[item]?.parentElement.parentElement.classList.remove(
-            className
-          );
-        });
-        targetNode.classList.add(className);
-      } catch (error) {
-        console.error(error);
-      }
-    },
-    onDel(node) {
-      console.log(node);
-      node.remove();
-    },
-
-    onChangeName(params) {
-      console.log(params);
-    },
-
-    onAddNode(params) {
-      console.log(params);
-    },
-
-    onClick(params) {
-      this.toggleClassNameForCorrectDom(
-        this.$refs[`RefTreeNode${params.renderId}`],
-        "current-node"
-      );
-      this.currentTreeId = params.renderId;
-    },
-
     // addNode() {
     //   var node = new TreeNode({ name: "new node", isLeaf: false });
     //   if (!this.treeData.children) {
@@ -176,25 +136,6 @@ export default {
     //   }
     //   this.treeData.addChildren(node);
     // },
-
-    transformServerData(treeData) {
-      function recurse(array) {
-        let tempArr = [];
-        array.forEach((item) => {
-          const newItem = {
-            ...item,
-            renderId: `${item.id}-isLeaf-${item.isLeaf}`,
-          };
-          newItem.name = item.label;
-          if (item.children && item.children.length > 0) {
-            newItem.children = recurse(item.children);
-          }
-          tempArr.push(newItem);
-        });
-        return tempArr;
-      }
-      return recurse(treeData);
-    },
 
     getCategoryTree() {
       getCategoryTree().then((res) => {
@@ -205,15 +146,6 @@ export default {
 
     openNameDialog(type) {
       this.$refs["AddTreeNode"].toggleVisible(type);
-    },
-
-    treeNodeClick(type) {
-      if (type === "add") {
-        alert("add is coming");
-      }
-      if (type === "more") {
-        alert("more is coming");
-      }
     },
 
     createTreeNode(name, type) {

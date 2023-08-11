@@ -1,5 +1,5 @@
 // cover some element-ui styles
-
+// 该页面与 src\styles\theme\override-elementui.scss 功能重复
 .el-breadcrumb__inner,
 .el-breadcrumb__inner a {
   font-weight: 400 !important;
@@ -43,13 +43,16 @@
 // ####### element collapse组件样式开始 ##########
 .el-collapse {
   border: 0 none;
+
   .el-collapse-item {
     border: 1px solid $collapse-item-border-color;
     border-radius: 8px;
+
     &:not(:first-child) {
       margin-top: 16px;
     }
   }
+
   .el-collapse-item__header {
     height: 48px;
     background: #262A35;
@@ -61,9 +64,11 @@
     padding-left: 20px;
     border-color: $collapse-item-border-color;
     position: relative;
+
     &.is-active {
-        border-bottom: 1px solid $collapse-item-border-color;
+      border-bottom: 1px solid $collapse-item-border-color;
     }
+
     &::before {
       content: '';
       position: absolute;
@@ -75,10 +80,12 @@
       background: #1890FF;
     }
   }
+
   .el-collapse-item__wrap {
     border-bottom: 0 none;
     background: $collapse-item-tabs-background;
     border-radius: 0 0 8px 8px;
+
     .el-collapse-item__content {
       font-size: 14px;
       font-weight: 400;
@@ -87,37 +94,48 @@
     }
   }
 }
+
 // ####### element collapse组件样式结束 ##########
 
 // ####### element tree组件样式开始 ##########
 .el-tree {
   background: transparent;
 }
+
 .el-tree-node__content {
-  color: #fff;
+  // color: #fff;
+  color: var(--text-color);
   height: 32px;
+
   &:hover {
-    background: #3B404D;
+    // background: #3B404D;
+    background-color: var(--text-color-hover);
   }
 }
-.el-tree-node:focus > .el-tree-node__content {
+
+.el-tree-node:focus>.el-tree-node__content {
   background-color: transparent;
 }
-.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+
+.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
   background-color: #234E85;
 }
+
 // ####### element tree组件样式结束 ##########
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
 .el-select-dropdown.el-popper {
   background-color: $main-background;
   border: 1px solid $main-border-color;
+
   &[x-placement^=bottom] {
     margin-top: 8px;
   }
+
   &[x-placement^=top] {
     margin-bottom: 8px;
   }
+
   .el-scrollbar {
     .el-select-dropdown__item {
       margin-left: 5px;
@@ -126,27 +144,33 @@
       border-radius: 4px 4px 4px 4px;
       color: #fff;
       background-color: $main-background;
+
       &:hover {
-        background-color: rgba(20,123,244,0.4);
+        background-color: rgba(20, 123, 244, 0.4);
       }
     }
   }
+
   .popper__arrow {
     border-bottom-color: $main-border-color;
     border-top-color: $main-border-color;
+
     &::after {
       border-bottom-color: $main-background;
       border-top-color: $main-background;
     }
   }
 }
-.el-form-item--mini .el-form-item__label, .el-form-item__label {
+
+.el-form-item--mini .el-form-item__label,
+.el-form-item__label {
   padding: 0 8px 0 0;
   font-size: 14px;
   line-height: 32px;
   font-weight: 400;
   color: #FFFFFF;
 }
+
 .el-row .el-form-item {
   margin-bottom: 16px;
 }
@@ -157,13 +181,17 @@
     font-size: 14px;
     background: $main-background;
     border: 1px solid $main-border-color;
+
     &:hover {
-      border-color:$input-hover-border-color;
+      border-color: $input-hover-border-color;
     }
+
     &:focus {
       border-color: $input-active-color;
     }
-    &[disabled], &[readonly] {
+
+    &[disabled],
+    &[readonly] {
       color: rgba(255, 255, 255, 0.6);
       background-color: $input-disabled-background;
       border-color: $input-disabled-border-color;
@@ -171,6 +199,7 @@
     }
   }
 }
+
 .el-input {
   .el-input__inner {
     color: #fff;
@@ -180,13 +209,17 @@
     height: 32px;
     line-height: 30px;
     padding: 0 12px;
+
     &:hover {
       border-color: $input-hover-border-color;
     }
+
     &:focus {
       border-color: $input-active-color;
     }
-    &[disabled], &[readonly] {
+
+    &[disabled],
+    &[readonly] {
       color: rgba(255, 255, 255, 0.6);
       background: $input-disabled-background;
       border-color: $input-disabled-border-color;
@@ -194,20 +227,25 @@
     }
   }
 }
+
 .el-select {
   width: 100%;
+
   .el-input__suffix {
     border: 0 none;
     background: transparent;
   }
+
   .el-input.is-disabled {
     .el-input__suffix {
       display: none;
     }
+
     .el-input__inner:hover {
       border-color: $input-disabled-border-color;
     }
   }
+
   .el-input {
     .el-input__inner {
       color: #fff;
@@ -216,17 +254,21 @@
       border: 1px solid $main-border-color;
       height: 32px;
       line-height: 30px;
+
       &[readonly] {
         color: #fff;
         background: $main-background;
         border: 1px solid $main-border-color;
       }
+
       &:hover {
         border-color: $input-hover-border-color;
       }
+
       &:focus {
         border-color: $input-active-color;
       }
+
       &[disabled] {
         color: rgba(255, 255, 255, 0.6);
         background: $input-disabled-background;
@@ -234,11 +276,13 @@
         cursor: default;
       }
     }
+
     .el-select__caret {
       color: $main-border-color;
     }
   }
 }
+
 .el-input__suffix {
   height: 30px;
   right: 0;
@@ -246,6 +290,7 @@
   top: 1px;
   line-height: 30px;
   padding-right: 8px;
+
   .el-input__suffix-inner {
     .svg-icon {
       width: 14px;
@@ -253,12 +298,14 @@
     }
   }
 }
+
 .el-input-group__append {
   background: transparent;
   border: 1px solid $main-border-color;
   border-left: 0 none;
   padding-left: 0px;
   padding-right: 0px;
+
   .append-icon {
     padding-left: 9px;
     padding-right: 9px;
@@ -267,92 +314,119 @@
     cursor: pointer;
   }
 }
-.el-checkbox__label, .el-radio__label {
+
+.el-checkbox__label,
+.el-radio__label {
   color: #fff;
   padding-left: 4px;
 }
+
 .el-button {
   font-size: 14px;
 }
-.el-button, .el-button:hover, .el-button:focus {
+
+.el-button,
+.el-button:hover,
+.el-button:focus {
   border: 0 none !important;
 }
+
 .el-button--default {
   background: $button-default-color;
   border: 1px solid $button-default-color;
   border-radius: 4px 4px 4px 4px;
   color: #FFFFFF;
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: $button-default-hover-color;
     border: 1px solid $button-default-hover-color;
     color: #FFFFFF;
   }
 }
+
 .el-button--primary {
   background: $input-active-color;
   border: 1px solid $input-active-color;
   border-radius: 4px 4px 4px 4px;
   color: #FFFFFF;
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: $button-primary-hover-color;
     border: 1px solid $button-primary-hover-color;
     color: #FFFFFF;
   }
 }
+
 .el-switch__label {
   display: none;
+
   &.el-switch__label--left {
     position: absolute;
     left: 50px;
     white-space: nowrap;
   }
+
   &.is-active {
     display: block;
   }
 }
+
 // 常态checkbox
 .el-checkbox__inner {
   background: $checkbox-color;
   border-radius: 2px 2px 2px 2px;
   border: 1px solid $main-border-color;
+
   &::after {
     border-color: $checkbox-before-after-color;
   }
 }
+
 .el-checkbox__input.is-checked .el-checkbox__inner {
   background-color: $input-active-color;
   border-color: $input-active-color;
 }
+
 .el-checkbox__input.is-indeterminate .el-checkbox__inner {
   background-color: $input-active-color;
   border-color: $input-active-color;
+
   &::before {
     background-color: $checkbox-before-after-color;
     border-color: $checkbox-before-after-color;
   }
 }
+
 // 禁止态checkbox
 .el-checkbox__input.is-disabled .el-checkbox__inner {
   background-color: #C3C3C3;
   border-color: #7B7B7B;
 }
+
 .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
   background-color: $checkbox-disabled-color;
   border-color: $checkbox-disabled-color;
+
   &::after {
     border-color: $checkbox-disabled-before-after-color;
   }
 }
+
 .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
   background-color: $checkbox-disabled-color;
   border-color: $checkbox-disabled-color;
+
   &::before {
     background-color: $checkbox-disabled-before-after-color;
     border-color: $checkbox-disabled-before-after-color;
   }
 }
+
 .el-input-number {
   width: 100%;
+
   &.is-controls-right[class*=mini] {
     .el-input-number__decrease {
       width: 40px;
@@ -361,6 +435,7 @@
       border-color: $input-disabled-border-color;
       color: $main-border-color;
     }
+
     .el-input-number__increase {
       width: 40px;
       line-height: 15px;
@@ -375,7 +450,8 @@
   }
 }
 
-.el-tooltip__popper, .el-tooltip__popper.is-dark {
+.el-tooltip__popper,
+.el-tooltip__popper.is-dark {
   max-width: 800px;
   background: #373C48;
   border-radius: 4px 4px 4px 4px;
@@ -385,11 +461,13 @@
   color: #FFFFFF;
   padding: 8px;
 }
+
 .el-radio-group {
   .el-radio {
     margin-right: 8px;
   }
 }
+
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
 // ####### element tab组件样式开始 ##########
@@ -400,9 +478,11 @@
       margin-right: 0;
       padding-top: 16px;
       padding-bottom: 16px;
+
       .el-tabs__nav-wrap.is-left::after {
         display: none;
       }
+
       .el-tabs__active-bar.is-left {
         display: none;
       }
@@ -414,43 +494,50 @@
         font-weight: 400;
         color: #FFFFFF;
         line-height: 36px;
+
         &.is-active {
           background: $collapse-item-tabs-background;
           color: #39ADFF;
         }
       }
     }
+
     .el-tabs__content {
       padding: 8px;
       background: $collapse-item-tabs-background;
     }
   }
+
   &.el-tabs--card {
     .el-tabs__header {
+
       // border-bottom: 0 none !important;
       .el-tabs__nav-wrap {
         &::after {
           height: 1px;
           background-color: #3C4253;
         }
+
         .el-tabs__nav {
           border: 0 none;
         }
       }
+
       .el-tabs__item {
         // border: 0 none !important;
         // background: transparent !important;
         font-size: 14px;
         font-weight: 400;
         color: #FFFFFF;
+
         &.is-active {
           color: #39ADFF;
         }
       }
     }
+
     .el-tabs__content {
-      .el-tab-pane {
-      }
+      .el-tab-pane {}
     }
   }
 }
@@ -462,36 +549,43 @@
   .el-dialog {
     background: transparent;
   }
+
   .el-dialog__header {
     height: 49px;
     background-color: $dialog-background;
     padding: 0 24px;
     border-bottom: 1px solid $dialog-border-color;
     border-radius: 8px 8px 0 0;
+
     .el-dialog__title {
       font-size: 16px;
       font-weight: 400;
       color: #FFFFFF;
       line-height: 48px;
     }
+
     .el-dialog__headerbtn {
       top: 24px;
       right: 24px;
       transform: translateY(-50%);
+
       .el-icon {
         height: 12px;
         color: #FFFFFF;
       }
     }
   }
+
   .el-dialog__body {
     // padding: 20px 24px 10px;
     padding: 0;
     background: $dialog-background;
+
     .pagination::before {
       display: none;
     }
   }
+
   .el-dialog__footer {
     background: $dialog-background;
     height: 49px;
@@ -499,21 +593,25 @@
     padding: 0 24px;
     border-top: 1px solid $dialog-border-color;
     border-radius: 0 0 8px 8px;
+
     .dialog-footer {
       display: flex;
       justify-content: flex-end;
       align-items: center;
       height: 48px;
+
       .el-button {
         height: 32px;
       }
-      .el-button + .el-button {
+
+      .el-button+.el-button {
         margin-left: 8px;
       }
     }
   }
 
 }
+
 // ####### element dialog组件样式结束 ##########
 
 // ####### element表格组件样式开始 ##########
@@ -523,63 +621,80 @@
 // ####### element菜单组件样式开始 ##########
 .el-menu {
   background-color: transparent;
+
   .el-menu-item {
     outline: none;
     font-size: 0;
+
     &.is-active {
-      background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+      background: linear-gradient(90deg, rgba(40, 117, 207, 0.3) 0%, rgba(40, 117, 207, 0.5) 100%);
       box-shadow: inset -3px 0px 0px 0px $input-active-color;
     }
-    &:hover:not(.is-active), &:focus:not(.is-active) {
+
+    &:hover:not(.is-active),
+    &:focus:not(.is-active) {
       background: $menu-hover-focus-background;
     }
   }
-  .el-submenu .el-submenu__title:hover, .el-submenu .el-submenu__title:focus {
+
+  .el-submenu .el-submenu__title:hover,
+  .el-submenu .el-submenu__title:focus {
     background: $menu-hover-focus-background;
   }
 }
+
 // ####### element菜单组件样式结束 ##########
 
 // ####### element分页组件样式开始 ##########
 .el-pagination {
   padding: 0;
+
   .el-pagination__total {
-      color: rgba(255,255,255,0.6);
+    color: rgba(255, 255, 255, 0.6);
   }
+
   .el-pager li {
     height: 32px;
     line-height: 32px;
     background: transparent;
-    color: rgba(255,255,255,0.6); //字体颜色
+    color: rgba(255, 255, 255, 0.6); //字体颜色
+
     &.active {
-        //选中时字体颜色、背景色变化
-        color: #FFFFFF;
-        background: transparent;
+      //选中时字体颜色、背景色变化
+      color: #FFFFFF;
+      background: transparent;
     }
   }
+
   .btn-next {
-      color: rgba(255,255,255,0.6);
-      background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    background: transparent;
   }
+
   .btn-prev {
-      color: rgba(255,255,255,0.6);
-      background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    background: transparent;
   }
+
   button:disabled {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255, 255, 255, 0.6);
     background-color: transparent;
     cursor: not-allowed;
   }
-  span:not([class*=suffix]), button {
+
+  span:not([class*=suffix]),
+  button {
     height: 32px;
     line-height: 32px;
   }
+
   .el-pagination__sizes {
     .el-input__inner {
-      color: rgba(255,255,255,0.6);
+      color: rgba(255, 255, 255, 0.6);
     }
   }
 }
+
 .el-pagination .el-input__suffix {
   right: 0;
   -webkit-transform: scale(1);
@@ -587,34 +702,38 @@
   background: transparent;
   border: none;
 }
+
 //前往按钮
 .el-pagination__jump {
   margin-left: 24px;
   font-weight: normal;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
+
 .el-pagination__editor.el-input .el-input__inner {
   height: 32px;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
+
 //前往xx页
 .el-pagination__editor.el-input {
   margin-right: 11px;
   margin-left: 11px;
 }
+
 //下拉框里10页，20页修改。。。。。看需求修改
 .select_bottom {
   background: $select-dropdown-background;
 
   .el-select-dropdown__item.selected {
-      background: $select-dropdown-background;
-      color: #3395FF;
+    background: $select-dropdown-background;
+    color: #3395FF;
   }
 
   .el-select-dropdown__item.hover,
   .el-select-dropdown__item:hover {
-      background: $select-dropdown-background;
-      color: #fff;
+    background: $select-dropdown-background;
+    color: #fff;
   }
 }
 
@@ -624,16 +743,21 @@
 .el-cascader {
   width: 100%;
 }
+
 .el-cascader__dropdown.el-popper {
   background-color: $main-background;
   border: 1px solid $main-border-color;
+
   &[x-placement^=bottom] {
     margin-top: 8px;
   }
+
   &[x-placement^=top] {
     margin-bottom: 8px;
   }
+
   .el-cascader-panel {
+
     //将el-radio覆盖在label上
     .el-radio {
       width: 100%;
@@ -641,18 +765,24 @@
       position: absolute;
       left: 0px;
     }
-    .el-radio__input, .el-radio__label {
+
+    .el-radio__input,
+    .el-radio__label {
       display: none;
     }
+
     .el-cascader-menu {
       border-right: 1px solid #495778;
+
       &:last-child {
         border-right: none;
       }
+
       .el-cascader-menu__list {
         padding-left: 5px;
         padding-right: 5px;
       }
+
       .el-cascader-node {
         padding-left: 11px;
         padding-right: 5px;
@@ -661,21 +791,26 @@
         font-weight: 400;
         color: #fff;
         background-color: $main-background;
+
         &:hover {
-          background-color: rgba(20,123,244,0.4);
+          background-color: rgba(20, 123, 244, 0.4);
         }
+
         .el-checkbox {
           margin-right: 8px;
         }
+
         .el-cascader-node__label {
           padding: 0;
         }
       }
     }
   }
+
   .popper__arrow {
     border-bottom-color: $main-border-color;
     border-top-color: $main-border-color;
+
     &::after {
       border-bottom-color: $main-background;
       border-top-color: $main-background;
@@ -683,27 +818,30 @@
   }
 }
 
-.el-cascader{
-  .el-input{
-      .el-input__inner {
-        &[readonly] {
-          color: #fff;
-          background: $main-background;
-          border-color: $input-disabled-border-color;
-          cursor: default;
-        }
-        &[disabled] {
-          color: rgba(255, 255, 255, 0.6);
-          background: $input-disabled-background;
-          border-color: $input-disabled-border-color;
-          cursor: default;
-        }
+.el-cascader {
+  .el-input {
+    .el-input__inner {
+      &[readonly] {
+        color: #fff;
+        background: $main-background;
+        border-color: $input-disabled-border-color;
+        cursor: default;
       }
+
+      &[disabled] {
+        color: rgba(255, 255, 255, 0.6);
+        background: $input-disabled-background;
+        border-color: $input-disabled-border-color;
+        cursor: default;
+      }
+    }
   }
+
   .el-input.is-disabled {
     .el-input__suffix {
       display: none;
     }
+
     .el-input__inner:hover {
       border-color: $input-disabled-border-color;
     }
