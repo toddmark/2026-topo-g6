@@ -10,13 +10,13 @@
       </el-input>
       <el-popover placement="bottom-start" width="126" trigger="hover">
         <ul class="popover-menu">
-          <li class="menu-item">
+          <li @click="openNameDialog('类目')" class="menu-item">
             <svg class="hite-iconfont">
               <use xlink:href="#icon-wenjianjia"></use>
             </svg>
             新建文件夹
           </li>
-          <li class="menu-item">
+          <li @click="openNameDialog('拓扑图')" class="menu-item">
             <svg class="hite-iconfont">
               <use xlink:href="#icon-tu"></use>
             </svg>
@@ -42,72 +42,112 @@
       v-bind:default-expanded="false"
     >
       <template v-slot:leafNameDisplay="slotProps">
-        <span>
-          {{ slotProps.model.name }}
-          <!-- <span class="muted">#{{ slotProps.model.id.toString().substring(0,3) }}</span> -->
+        <span
+          class="label"
+          :ref="`RefTreeNode${slotProps.model.renderId}`"
+          >{{ slotProps.model.name }}</span
+        >
+        <span class="operate">
+          <span @click="treeNodeClick('add')" class="item-ope">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-xinjian"></use>
+            </svg>
+          </span>
+          <span @click="treeNodeClick('more')" class="item-ope">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-gengduo"></use>
+            </svg>
+          </span>
         </span>
       </template>
-      <span class="icon" slot="addTreeNodeIcon">📂</span>
+      <span class="icon" slot="treeNodeIcon">
+        <svg class="hite-iconfont" aria-hidden="true">
+          <use xlink:href="#icon-wenjianjia"></use>
+        </svg>
+      </span>
+
+      <span class="icon" slot="leafNodeIcon">
+        <svg class="hite-iconfont" aria-hidden="true">
+          <use xlink:href="#icon-tu"></use>
+        </svg>
+      </span>
+      <!-- <span class="icon" slot="addTreeNodeIcon">📂</span>
       <span class="icon" slot="addLeafNodeIcon">＋</span>
       <span class="icon" slot="editNodeIcon">📃</span>
-      <span class="icon" slot="delNodeIcon">✂️</span>
+      <span class="icon" slot="delNodeIcon">✂️</span> -->
     </vue-tree-list>
-    <button @click="getNewTree">Get new tree</button>
-    <button @click="addNode">Add Node</button>
-    <pre>
-      {{ newTree }}
-    </pre>
+    <AddTreeNodeVue ref="AddTreeNode" @getNewName="createTreeNode" />
+    <!-- <button @click="addNode">Add Node</button> -->
   </div>
 </template>
 
 <script>
 import { VueTreeList, Tree, TreeNode } from "vue-tree-list";
+import { addCategory, getCategoryTree, addTopology } from "@/api/topology";
+import AddTreeNodeVue from "../topoComps/AddTreeNode.vue";
+
 export default {
   components: {
     VueTreeList,
+    AddTreeNodeVue,
   },
   data() {
     return {
-      newTree: {},
       inputTreeVal: "",
-      treeData: new Tree([
-        {
-          name: "网络拓扑图",
-          id: 1,
-          pid: 0,
-          dragDisabled: true,
-          addTreeNodeDisabled: true,
-          addLeafNodeDisabled: true,
-          editNodeDisabled: true,
-          delNodeDisabled: true,
-          children: [
-            {
-              name: "Node 1-2",
-              id: 2,
-              isLeaf: true,
-              pid: 1,
-            },
-          ],
-        },
-        {
-          name: "平庄煤矿一厂",
-          id: 3,
-          pid: 0,
-        },
-        {
-          name: "Node 3",
-          id: 4,
-          pid: 0,
-        },
-        {
-          name: "testnode",
-          id: 5,
-          pid: 0,
-        },
-      ]),
+      currentTreeId: -1,
+      RefTreNode: null,
+      treeData: new Tree({name: "",}),
+      title: "",
     };
   },
+  watch: {
+    currentTreeId(newVal) {
+      this.toggleClassNameForCorrectDom(
+        this.$refs[`RefTreeNode${newVal}`],
+        "current-node"
+      );
+    },
+  },
+  mounted() {
+    this.getCategoryTree();
+
+    // *test code, simulate other component lint to, such as $route.query
+    // this.currentTreeId = 1;
+  },
   methods: {
+    // 因为 category 和 topology id 有可能重复，需要加上 leaf 区分
+    generateRefCurrentId(params) {
+      return (
+        params.id +
+        "Leaf-" +
+        params.isLeaf.toString() +
+        params.label.substring(0, 3)
+      );
+    },
+    toggleClassNameForCorrectDom(ref, className) {
+      // *由于使用了 vue-tree-list 没有提供相关渲染足够灵活的slot，所以需要处理真正希望添加的节点
+      try {
+        const targetNode = ref?.parentElement?.parentElement;
+        if (!targetNode) {
+          return;
+        }
+        if (!targetNode.classList.contains("vtl-node-main")) {
+          console.error(new Error("注意，左侧树添加了不恰当的节点类名"));
+        }
+        const getTreeRefs = Object.keys(this.$refs).filter(
+          (item) => this.$refs[item] && item.includes("RefTreeNode")
+        );
+        getTreeRefs.forEach((item) => {
+          // *移除其他包含 current-node 类(其实这里如果能缓存上一次的节点，直接移除上次节点就行，因为没有缓存，就对全部其他节点处理)
+          this.$refs[item]?.parentElement.parentElement.classList.remove(
+            className
+          );
+        });
+        targetNode.classList.add(className);
+      } catch (error) {
+        console.error(error);
+      }
+    },
     onDel(node) {
       console.log(node);
       node.remove();
@@ -122,39 +162,80 @@ export default {
     },
 
     onClick(params) {
-      console.log(params);
+      this.toggleClassNameForCorrectDom(
+        this.$refs[`RefTreeNode${params.renderId}`],
+        "current-node"
+      );
+      this.currentTreeId = params.renderId;
     },
 
-    addNode() {
-      var node = new TreeNode({ name: "new node", isLeaf: false });
-      if (!this.treeData.children) {
-        this.treeData.children = [];
+    // addNode() {
+    //   var node = new TreeNode({ name: "new node", isLeaf: false });
+    //   if (!this.treeData.children) {
+    //     this.treeData.children = [];
+    //   }
+    //   this.treeData.addChildren(node);
+    // },
+
+    transformServerData(treeData) {
+      function recurse(array) {
+        let tempArr = [];
+        array.forEach((item) => {
+          const newItem = {
+            ...item,
+            renderId: `${item.id}-isLeaf-${item.isLeaf}`,
+          };
+          newItem.name = item.label;
+          if (item.children && item.children.length > 0) {
+            newItem.children = recurse(item.children);
+          }
+          tempArr.push(newItem);
+        });
+        return tempArr;
       }
-      this.treeData.addChildren(node);
+      return recurse(treeData);
     },
 
-    getNewTree() {
-      function _dfs(oldNode, level) {
-        var newNode = {};
+    getCategoryTree() {
+      getCategoryTree().then((res) => {
+        const renderTreeData = this.transformServerData(res.data);
+        this.treeData = new Tree(renderTreeData);
+      });
+    },
 
-        newNode.level = level;
-        for (var k in oldNode) {
-          if (k !== "children" && k !== "parent") {
-            newNode[k] = oldNode[k];
-          }
-        }
+    openNameDialog(type) {
+      this.$refs["AddTreeNode"].toggleVisible(type);
+    },
 
-        if (oldNode.children && oldNode.children.length > 0) {
-          newNode.children = [];
-          level += 1;
-          for (var i = 0, len = oldNode.children.length; i < len; i++) {
-            newNode.children.push(_dfs(oldNode.children[i], level));
-          }
-        }
-        return newNode;
+    treeNodeClick(type) {
+      if (type === "add") {
+        alert("add is coming");
       }
+      if (type === "more") {
+        alert("more is coming");
+      }
+    },
 
-      this.newTree = _dfs(this.treeData, 0);
+    createTreeNode(name, type) {
+      console.log("🚀 ~ createTreeNode ~ type:", type);
+      if (type === "类目") {
+        addCategory({ label: name, parentId: 0, sort: 0 }).then((res) => {
+          if (res.data === null) {
+            this.$message.error(res.message);
+            return;
+          }
+          this.getCategoryTree();
+        });
+      }
+      if (type === "拓扑图") {
+        addTopology({ label: name, categoryId: 0, sort: 0 }).then((res) => {
+          if (res.data === null) {
+            this.$message.error(res.message);
+            return;
+          }
+          this.getCategoryTree();
+        });
+      }
     },
   },
 };
@@ -212,18 +293,59 @@ export default {
     .vtl-node-main {
       position: relative;
       height: 35px;
-      line-height: 35px;
       &.vtl-active {
         z-index: 1;
       }
       &:hover {
         background: #cde2f8;
       }
+      &.current-node {
+        background: #cde2f8;
+      }
+      .vtl-operation {
+        // 不要库自带的操作栏
+        opacity: 0;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      .icon {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        vertical-align: super;
+        margin-right: 4px;
+      }
+      // .vtl-icon-caret-right:before {
+      //   content: "";
+      //   display: block;
+      //   width: 0;
+      //   height: 0;
+      //   border-top: 5px solid transparent;
+      //   border-bottom: 5px solid transparent;
+      //   border-left: 5px solid #C0C4CC;
+      // }
     }
     .vtl-node-content {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      position: relative;
+      width: 220px;
+      .label {
+        display: inline-block;
+        width: 80%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 14px;
+      }
+      .operate {
+        position: absolute;
+        right: 0;
+        .item-ope {
+          display: inline-block;
+          width: 16px;
+          height: 16px;
+        }
+      }
     }
   }
   .vtl-border.vtl-up {

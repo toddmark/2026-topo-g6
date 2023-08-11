@@ -209,6 +209,10 @@ Vue.mixin({
       }
     },
 
+    $getLocaleStorage(item) {
+      return window.localStorage.getItem(item);
+    },
+
     isNullOrBlank(string) {
       if (string != null) {
         if (string.trim().length > 0) {

@@ -25,7 +25,7 @@
             <svg-icon
               icon-class="white-edit"
               style="width: 16px; height: 16px"
-              class-name="white-edit"         
+              class-name="white-edit"
             />
           </div>
           <div class="btn-wrapper" title="刷新" v-else-if="!isReadonly && visible" @click="getData">
