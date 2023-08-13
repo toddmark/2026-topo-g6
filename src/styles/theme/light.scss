@@ -12,14 +12,37 @@ body.light {
 */
 
   //* button
-  --el-button-default-bg-color: #fff;
-  --el-button-default-text-color: #262626;
-  --el-button-default-border-color: #B1B1B1;
+  --el-button--default-bg: #FFFFFF;
+  --el-button--default-color: #262626;
+  --el-button--default-border: 1px solid #D9D9D9;
+  --el-button--default-active-bg: #5F6B7A;
+  --el-button--primary-bg: #46A0FC;
+  --el-button--primary-color: #FFFFFF;
+  --el-button--primary-border: 0 none;
+  --el-button--primary-active-bg: #74B9FF;
 
   //* input
   --input-bg-color: #fff;
   --input-border-color: #D9D9D9;
   --input__inner-color: #262626;
+  --input__inner-hover-border: #46A0FC;
+  --input__inner-focus-border: #46A0FC;
+  --input__inner-disabled-color: #262626;
+  --input__inner-disabled-bg: #F5F5F5;
+  --input__inner-disabled-border: #D9D9D9;
+
+  //* select
+  --select-el-input__inner-color: #262626;
+  --select-el-input__inner-bg: #FFFFFF;
+  --select-el-input__inner-border: #D9D9D9;
+  --select-el-input__inner-readonly-color: #262626;
+  --select-el-input__inner-readonly-bg: #FFFFFF;
+  --select-el-input__inner-readonly-border: #D9D9D9;
+  --select-el-input__inner-hover-border: #46A0FC;
+  --select-el-input__inner-focus-border: #46A0FC;
+  --select-el-input__inner-disabled-color: #262626;
+  --select-el-input__inner-disabled-bg: #F5F5F5;
+  --select-el-input__inner-disabled-border: #D9D9D9;
 
   //* tree
   --el-tree-node__content-color: #262626;
@@ -38,6 +61,10 @@ body.light {
 
   //* table
   --pagination-before-bg: #D9D9D9;
+  --filter-group-add-row-color: #262626;
+  --filter-group-add-row-border-color: #D9D9D9;
+  --pagination-color: rgba(38,38,38,0.6);
+  --pagination-active-color: #262626;
 
   //* menu
   --head-menu-bg: #002654;
@@ -51,6 +78,16 @@ body.light {
   --left-menu-item-color: #262626;
   --left-menu-item-active-color: #147BF4;
   --left-menu-item-active-shadow: none;
+
+   //* collapse
+   --el-collapse-item-border-color:#D9D9D9;
+   --el-collapse-item__header-bg:#F9FAFB;
+   --el-collapse-item__header-color:#262626;
+   --el-collapse-item__header-border-color:#D9D9D9;
+   --el-collapse-item__wrap-bg:#FFFFFF;
+
+   //* form
+   --el-form-item__label-color: #262626;
 
    // *中间主体区
    --right-main-section-border-left: #D9D9D9;

@@ -197,12 +197,12 @@
         height: 32px;
         width: 32px;
         line-height: 32px;
-        color: #fff;
+        color: var(--filter-group-add-row-color);
         font-weight: 600;
         text-align: center;
         font-size: 14px;
         border-radius: 4px 4px 4px 4px;
-        border: 1px solid #495778;
+        border: 1px solid var(--filter-group-add-row-border-color);
         cursor: pointer;
       }
     }
@@ -218,7 +218,6 @@
     height: 41px;
     padding-top: 1px;
     padding: 0px 24px;
-    // border-top: 1px solid #3D4355;
     display: flex;
     align-items: center;
     justify-content: flex-end;
