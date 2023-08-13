@@ -31,9 +31,5 @@
       flex-direction: column;
     }
     
-    .table_first {
-        color: #1890FF;
-    }
-    
   }
 </style>

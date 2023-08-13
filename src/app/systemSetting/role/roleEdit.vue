@@ -285,9 +285,6 @@
       .filter-tree {
         background: transparent;
       }
-      .el-tree-node__content {
-        margin-bottom: 4px;
-      }
       .custom-tree-node {
         height: 32px;
         line-height: 32px;
@@ -311,12 +308,6 @@
         .row-permission {
           margin-left: 15px;
         }
-      }
-      .menu-tree .el-tree-node.is-checked .el-tree-node__content:has(.el-icon-caret-right.is-leaf) {
-        background: #363B48;
-      }
-      .resource-tree .el-tree-node.is-checked .el-tree-node__content {
-        background: #363B48;
       }
     }
   }

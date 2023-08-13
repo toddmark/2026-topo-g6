@@ -26,9 +26,5 @@
       }
     }
     
-    .table_first {
-        color: #1890FF;
-    }
-    
   }
 </style>

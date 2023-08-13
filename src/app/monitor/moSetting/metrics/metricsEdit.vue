@@ -151,12 +151,6 @@
   .a-wrapper {
     line-height: 36px;
   }
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
 
   .dialog-wrapper {
     height: 100%;
@@ -164,8 +158,5 @@
     flex-direction: column;
   }
 
-  .table_first {
-    color: #1890ff;
-  }
 }
 </style>

@@ -44,10 +44,6 @@
         padding: 3px 3px;
       }
     }
-
-    .table_first {
-        color: #1890FF;
-    }
        
   }
 </style>

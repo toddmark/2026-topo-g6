@@ -233,19 +233,8 @@ export default {
 .snmp-container {
   width: 100%;
   height: 100%;
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
   .a-wrapper {
     line-height: 36px;
-  }
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
   }
 }
 </style>

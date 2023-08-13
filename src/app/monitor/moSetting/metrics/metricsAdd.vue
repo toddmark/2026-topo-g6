@@ -114,29 +114,8 @@
 
 <style lang="scss" scoped>
 .metricsAdd-container {
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
   .a-wrapper {
     line-height: 36px;
-  }
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .table_first {
-    color: #1890ff;
   }
 }
 </style>

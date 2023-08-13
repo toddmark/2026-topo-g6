@@ -204,12 +204,6 @@
 
 <style lang="scss">
 .account-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
   .passwd-content-form {
     margin-top: 16px;
     padding-left: 20px;
