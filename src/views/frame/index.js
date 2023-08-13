@@ -28,7 +28,7 @@ export default {
       menuItem: homePageMenu,
       tabData: {},
       includeViews: [],
-      lwidth: 240,
+      lwidth: 220,
       // isUnfold: true, // 是否展开状态
       beforeLastCloseWidth: -1,
       switchIcon: 'to-left',
@@ -36,7 +36,8 @@ export default {
       topics: ['meta_resource', 'meta_component'],
       accountRoleChangeTopic: null,
       sessionDeleteTopic: null,
-      accountChangeVisible: false
+      accountChangeVisible: false,
+      theme: 'dark'
     }
   },
   mixins: [ResizeMixin],
@@ -72,7 +73,14 @@ export default {
     this.initLeftMenu()
   },
   mounted() {
+    this.theme = window.localStorage.getItem('theme') || 'dark'
     this.updateWidth()
+    const _this = this
+    window.addEventListener("setItemEvent",function(e){
+      if(e.key === "theme"){
+        _this.theme = e.newValue
+      }
+    })
   },
   methods: {
     initLeftMenu() {

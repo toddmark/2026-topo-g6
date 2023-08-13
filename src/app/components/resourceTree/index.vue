@@ -84,7 +84,7 @@
 <style lang="scss" scoped>
  .tree-container{
    height: 100%;
-   background: #2C303B;
+   background: var(--main-wrapper-bg);
    margin-right: 5px;
    border-radius: 8px 8px 8px 8px;
    opacity: 1;

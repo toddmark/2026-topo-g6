@@ -1,14 +1,14 @@
 <template>
-    <div class="left_right_container" :style="{backgroundColor: containerBackGroundColor, height: height}">
-        <div class="left-side" :style="{width: lwidth + 'px'}">
-            <slot name="leftside"></slot>
-        </div>
-        <div class="hidden-middle">
-          <div class="hidden-middle-inner"></div>
-        </div>
-        <div class="right-side" :style="{}">
-            <slot name="rightside"></slot>
-        </div>
+    <div class="left_right_container" :style="{height: height}">
+      <div class="left-side" :style="{width: lwidth + 'px'}">
+          <slot name="leftside"></slot>
+      </div>
+      <div class="hidden-middle">
+        <div class="hidden-middle-inner"></div>
+      </div>
+      <div class="right-side" :style="{}">
+          <slot name="rightside"></slot>
+      </div>
     </div>
   </template>
   
@@ -17,36 +17,24 @@
   export default {
     name: 'LeftRightTemplate',
     props: {
-        leftWidth: {
-            type: Number,
-            default: 200
-        },
-        containerBackGroundColor: {
-            type: String,
-            default: '#fff'
-        },
-        leftBackGroundColor: {
-            type: String,
-            default: '#fff'
-        },
-        rightBackGroundColor: {
-            type: String,
-            default: '#fff'
-        },
-        height: {
-            type: String,
-            default: '100%'
-        }
+      leftWidth: {
+        type: Number,
+        default: 200
+      },
+      height: {
+        type: String,
+        default: '100%'
+      }
     },
     computed: {
-        // lwidth: {
-        //   get() {
-        //     return this.leftWidth
-        //   },
-        //   set(v) {
-        //     return v
-        //   }
-        // }
+      // lwidth: {
+      //   get() {
+      //     return this.leftWidth
+      //   },
+      //   set(v) {
+      //     return v
+      //   }
+      // }
     },
     data(){
       return {
@@ -56,29 +44,29 @@
     },
     created() { },
     mounted() {
-        this.updateWidth()
+      this.updateWidth()
     },
     methods: {
-        updateWidth() {
-            let resize= document.querySelector('.hidden-middle')
-            const _this = this
-            resize.onmousedown = function(e) {
-                // resize.style.background = "#818181"
-                let startX = e.clientX
-                // resize.left = resize.offsetLeft
-                document.onmousemove = function(e) {
-                    let endX = e.clientX
-                    let moveLen = endX - startX
-                    startX = endX
-                    _this.lwidth += moveLen
-                }
-                document.onmouseup = function() {
-                    document.onmousemove = null
-                    document.onmouseup = null
-                }
-                return false
-            }
-        },
+      updateWidth() {
+        let resize= document.querySelector('.hidden-middle')
+        const _this = this
+        resize.onmousedown = function(e) {
+          // resize.style.background = "#818181"
+          let startX = e.clientX
+          // resize.left = resize.offsetLeft
+          document.onmousemove = function(e) {
+            let endX = e.clientX
+            let moveLen = endX - startX
+            startX = endX
+            _this.lwidth += moveLen
+          }
+          document.onmouseup = function() {
+            document.onmousemove = null
+            document.onmouseup = null
+          }
+          return false
+        }
+      },
     },
   }
   </script>
@@ -86,6 +74,7 @@
   .left_right_container {
       display: flex;
       height: 100%;
+      background: var(--main-wrapper-bg);
       .right-side {
         flex: 1;
         overflow: hidden;
@@ -106,7 +95,7 @@
         &:hover {
           cursor: col-resize;
           .hidden-middle-inner {
-            background: #343A45;
+            background: var(--right-main-section-border-left);
           }
         }
       }

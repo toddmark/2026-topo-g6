@@ -6,6 +6,34 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "36835177",
+      "name": "标签蓝-全屏",
+      "font_class": "quanping1",
+      "unicode": "e61c",
+      "unicode_decimal": 58908
+    },
+    {
+      "icon_id": "36835176",
+      "name": "标签蓝-刷新",
+      "font_class": "shuaxin",
+      "unicode": "e61d",
+      "unicode_decimal": 58909
+    },
+    {
+      "icon_id": "36835175",
+      "name": "标签蓝-关闭",
+      "font_class": "guanbi",
+      "unicode": "e62f",
+      "unicode_decimal": 58927
+    },
+    {
+      "icon_id": "36687763",
+      "name": "IP规划",
+      "font_class": "a-IPguihua1",
+      "unicode": "e61b",
+      "unicode_decimal": 58907
+    },
+    {
       "icon_id": "36625162",
       "name": "画线",
       "font_class": "huaxian",

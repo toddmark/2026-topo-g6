@@ -105,11 +105,6 @@
         .expanded, .is-leaf {
           display: none;
         }
-        .el-tree-node__content {
-          margin-bottom: 4px;
-          height: 48px;
-          background: #272B35;
-        }
         .custom-tree-node {
           display: flex;
           align-items: center;

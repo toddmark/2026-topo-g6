@@ -1,8 +1,6 @@
 // 该页面与 src\styles\element-ui.scss 功能重复
 
 .el-button--default {
-  background: var(--el-button-default-bg-color);
-  color: var(--el-button-default-text-color);
   // *因为原始样式使用了important，不得已只能继续覆盖
   border:1px solid var(--el-button-default-border-color) !important;
 }

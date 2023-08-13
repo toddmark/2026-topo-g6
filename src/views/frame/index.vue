@@ -31,24 +31,22 @@
           <div class="hidden-right-inner"></div>
         </div>
       </el-aside>
-      <!-- <div class="divider" :style="{left: lwidth+'px'}">
-        <div class="switch-div" @click="closeLeft">
-          <svg-icon
-              :icon-class="switchIcon"
-              :key="switchIcon"
-              style="width: 10px; height: 120px;"
-            />
-        </div>
-      </div> -->
-      <el-main style="padding: 0; border-left: 1px solid #343A45;">
+      <el-main class="right_main_section">
         <el-container style="padding: 0; height: 100%;">
-          <el-header style="padding: 0px 0px; background: #14161A; height: auto; border-bottom: 1px solid #343A45;">
-            <div class="breadcrumb flex-row">
+          <el-header style="padding: 0px 0px; height: auto;">
+            <div class="breadcrumb-nav flex-row">
               <div class="menu-switch" @click="closeLeft">
                 <svg-icon
                   :icon-class="showLeft? 'menu-drawer-unfold': 'menu-drawer-pinch'"
                   :key="showLeft? 'menu-drawer-unfold': 'menu-drawer-pinch'"
                   style="width: 16px; height: 16px;"
+                  v-if="theme === 'dark'"
+                />
+                <svg-icon
+                  :icon-class="showLeft? 'menu-drawer-unfold-dark': 'menu-drawer-pinch-dark'"
+                  :key="showLeft? 'menu-drawer-unfold-dark': 'menu-drawer-pinch-dark'"
+                  style="width: 16px; height: 16px;"
+                  v-else
                 />
               </div>
               <breadcrumb class="item"/>
@@ -57,7 +55,7 @@
               <tags-view @changeTopNav="initLeftMenu"/>
             </div>
           </el-header>
-          <el-main style="padding: 0; overflow: hidden;">
+          <el-main style="padding: 0; border-top: 1px solid var(--breadcrumb-nav-bg-border-color); overflow: hidden;">
               <div class="app_main_container">
                 <app-main />
               </div>
@@ -100,7 +98,7 @@
 .app {
   .app_header {
     // width: 100%;
-    background: var(--menu-bg);
+    background: var(--head-menu-bg);
   }
   .header-main {
     width: calc(100% - 170px);
@@ -108,23 +106,10 @@
   }
   .left_menu_container {
     position: relative;
-    width: 240px;
+    width: 220px;
     height: calc(100vh - 60px);
-    background: var(--menu-bg);
+    background: var(--left-menu-bg);
     overflow: hidden;
-    .left_menu_footer {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 40px;
-      width: 100%;
-      background: rgba(217,217,217,0);
-      font-size: 16px;
-      color: #FFFFFF;
-      line-height: 40px;
-      padding-left: 6px;
-      border-top: 1px solid #343A45;
-    }
     .hidden-right {
       position: absolute;
       height: 100%;
@@ -141,8 +126,13 @@
     .hidden-right-inner {
       height: 100%;
       width: 1px;
-      background: #343A45;
+      background: var(--right-main-section-border-left);
     }
+  }
+
+  .right_main_section {
+    padding: 0; 
+    border-left: 1px solid var(--right-main-section-border-left);
   }
 
   .divider {
@@ -161,10 +151,11 @@
     }
   }
 
-  .breadcrumb {
+  .breadcrumb-nav {
     margin: 0;
     padding: 0;
-    border-bottom: 1px solid #3D4355;
+    background: var(--breadcrumb-nav-bg); 
+    border-bottom: 1px solid var(--breadcrumb-nav-bg-border-color);
     display: flex;
     align-items: center;
     .menu-switch {
@@ -172,7 +163,7 @@
       height: 36px;
       line-height: 36px;
       text-align: center;
-      border-right: 1px solid #343A45;
+      border-right: 1px solid var(--breadcrumb-nav-bg-border-color);
       margin-right: 8px;
       cursor: pointer;
     }
@@ -231,7 +222,7 @@
         line-height: 60px;
       }
       &.isActive {
-        background: var(--menu-bg-active);
+        background: var(--head-menu-bg-active);
         border-bottom: var(--menu-border-active);
         span {
           color: var(--top-nav-active-color);

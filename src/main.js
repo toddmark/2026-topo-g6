@@ -13,7 +13,6 @@ import App from "./App.vue";
 
 import router from "./router";
 import '@/styles/theme/index.scss';
-
 import "./mixins";
 
 import "./icons"; // icon
@@ -31,6 +30,7 @@ import store from "@/store/index.js";
 import userService from "@/api/userService";
 import moment from "moment";
 import * as echarts from 'echarts';
+import tools from '@/utils/tools'
 
 echarts.registerTheme('hiteTheme', {
   color: [
@@ -57,6 +57,7 @@ echarts.registerTheme('hiteTheme', {
   ]
 });
 
+Vue.use(tools)
 Vue.prototype.$moment = moment;
 
 Object.keys(filters).forEach((key) => {

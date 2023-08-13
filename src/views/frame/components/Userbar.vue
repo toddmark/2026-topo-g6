@@ -131,7 +131,7 @@
         <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" destroy-on-close @close="resetPasswordDialog">
+    <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" destroy-on-close @close="resetPasswordDialog" append-to-body>
       <div class="dialog-wrapper dialog-form">
         <div class="tip">
           <div class="tip-icon">

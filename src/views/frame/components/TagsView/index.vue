@@ -28,31 +28,17 @@
             v-if="isActive(tag.path)"
             @click="fullScreen(tag)"
           >
-            <!-- <i class="icon-item el-icon-view" title="全屏" @click="fullScreen(tag)"></i> -->
-            <svg-icon
-              class="icon-item fullscreen"
-              icon-class="fullscreen"
-              title="全屏"
-            />
+            <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
           </span>
           <span
             class="tab-item-btn"
             v-if="isActive(tag.path)"
             @click="refresh(tag)"
           >
-            <!-- <i class="icon-item el-icon-refresh" title="刷新" @click="refresh(tag)"></i> -->
-            <svg-icon
-              class="icon-item white-refresh"
-              icon-class="white-refresh"
-              title="刷新"
-            />
+            <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
           </span>
           <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'overview' ">
-            <svg-icon
-              class="icon-item white-close"
-              icon-class="white-close"
-              title="关闭"
-            />
+            <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
           </span>
         </div>
       </div>
@@ -443,7 +429,7 @@ export default {
   .switch-btn {
     height: 40px;
     width: 24px;
-    background: #21242C;
+    background: var(--tags-view-item-bg);
     text-align: center;
     position: absolute;
     z-index: 10;
@@ -462,11 +448,11 @@ export default {
       cursor: not-allowed;
     }
     &.pre-btn {
-      border-right: 1px solid #3D4355;
+      border-right: 1px solid var(--tags-view-border-color);
       left: 0;
     }
     &.next-btn {
-      border-left: 1px solid #3D4355;
+      border-left: 1px solid var(--tags-view-border-color);
       right: 0;
     }
   }
@@ -481,69 +467,83 @@ export default {
     .tab-item {
       white-space: nowrap;
       opacity: 1;
-      background: #21242C;
-      border: 1px solid #3D4355;
+      background: var(--tags-view-item-bg);
+      border: 1px solid var(--tags-view-border-color);
       padding: 0 12px 0 0px;
       height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 4px;
+      .tab-title {
+        display: inline-block;
+        padding-left: 16px;
+        padding-right: 6px;
+        cursor: pointer;
+        height: 100%;
+      }
+      .tab-item-title {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--tags-view-item-color);
+        height: 100%;
+        line-height: 34px;
+      }
+      .tab-item-btns {
+        // display: inline-block;
+        font-size: 0;
+        height: 100%;
+      }
+      .tab-item-btn {
+        display: inline-block;
+        cursor: pointer;
+        padding-left: 1px;
+        padding-right: 1px;
+        height: 100%;
+        line-height: 34px;
+        .icon-item {
+          font-size: 12px;
+          font-weight: 400;
+          color: var(--tags-view-item-color);
+          // line-height: 24px;
+          vertical-align: middle;
+          width: 16px;
+          height: 16px;
+          padding: 2px;
+          border-radius: 50%;
+          &:hover {
+            background: #2D3440;
+          }
+        }
+      }
       &.active {
-        background: #464D5A;
-        border-color: #3D4355;
+        background: var(--tags-view-item-active-bg);
+        border-color: var(--tags-view-border-color);
+        .tab-item-title {
+          font-weight: 600;
+          color: var(--tags-view-item-active-color);
+        }
+        .tab-item-btn .icon-item {
+          color: var(--tags-view-item-active-color);
+        }
       }
       &:hover {
-        background: #464D5A;
-        border-color: #3D4355;
+        background: var(--tags-view-item-active-bg);
+        border-color: var(--tags-view-border-color);
+        .tab-item-title {
+          font-weight: 600;
+          color: var(--tags-view-item-active-color);
+        }
+        .tab-item-btn .icon-item {
+          color: var(--tags-view-item-active-color);
+        }
       }
       // &:nth-child(n+2) {
       //   margin-left: 4px;
       // }
       &:nth-child(n) {
         margin-left: 4px;
-      }
-    }
-    .tab-title {
-      display: inline-block;
-      padding-left: 16px;
-      padding-right: 6px;
-      cursor: pointer;
-      height: 100%;
-    }
-    .tab-item-title {
-      display: inline-block;
-      font-size: 14px;
-      font-weight: 400;
-      color: #ffffff;
-      height: 100%;
-      line-height: 34px;
-    }
-    .tab-item-btns {
-      // display: inline-block;
-      font-size: 0;
-      height: 100%;
-    }
-    .tab-item-btn {
-      display: inline-block;
-      cursor: pointer;
-      padding-left: 1px;
-      padding-right: 1px;
-      height: 100%;
-      line-height: 34px;
-      .icon-item {
-        font-size: 12px;
-        font-weight: 400;
-        color: #ffffff;
-        // line-height: 24px;
-        vertical-align: middle;
-        width: 16px;
-        height: 16px;
-        padding: 2px;
-        border-radius: 50%;
-        &:hover {
-          background: #2D3440;
-        }
       }
     }
   }
