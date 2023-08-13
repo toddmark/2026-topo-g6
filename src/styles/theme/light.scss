@@ -19,17 +19,62 @@ body.light {
   //* input
   --input-bg-color: #fff;
   --input-border-color: #D9D9D9;
-  --input-text-color: #8C8C8C;
-
-  //* menu
-  --menu-bg: #0F4F9B;
-  --menu-bg-active: linear-gradient(180deg, rgba(0, 110, 240, 0.1) 0%, rgba(4, 89, 189, 0.3) 100%);
-  --menu-text: #DDE8FA;
-  --menu-border-active: 2px solid #147BF4;
-  --top-nav-color: #DDE8FA;
-  --top-nav-active-color: #fff;
+  --input__inner-color: #262626;
 
   //* tree
-  --el-tree--highlight-current: rgba(20, 123, 244, 0.2);
-  --el-tree-node-content-hover: #F3F6F9;
+  --el-tree-node__content-color: #262626;
+  --el-tree-node__content-active-color: #39ADFF;
+  --el-tree-node__content-hover-color: #262626;
+  --el-tree-node__content-active-bg: rgba(20,123,244,0.2);
+  --el-tree-node__content-hover-bg: #3B404D;
+
+  //* radio
+  --el-radio-button__inner-bg: #FFFFFF;
+  --el-radio-button__inner-active-bg:#46A0FC;
+  --el-radio-button__inner-border-color: #D9D9D9;
+  --el-radio-button__inner-border-active-color: #46A0FC;
+  --el-radio-button__inner-color: #8C8C8C;
+  --el-radio-button__inner-active-color: #FFFFFF;
+
+  //* table
+  --pagination-before-bg: #D9D9D9;
+
+  //* menu
+  --head-menu-bg: #002654;
+  --head-menu-bg-active: #0D69C7;
+  --menu-text: #DDE8FA;
+  --menu-border-active: 0 none;
+  --top-nav-color: #DDE8FA;
+  --top-nav-active-color: #fff;
+  --left-menu-bg: #FBFBFB;
+  --left-menu-item-active-bg: rgba(20, 123, 244, 0.1);
+  --left-menu-item-color: #262626;
+  --left-menu-item-active-color: #147BF4;
+  --left-menu-item-active-shadow: none;
+
+   // *中间主体区
+   --right-main-section-border-left: #D9D9D9;
+   --breadcrumb-nav-bg: #F9FAFB;
+   --breadcrumb-nav-bg-border-color: #D9D9D9;
+   --bread_title-color: #262626;
+
+   --tags-view-item-bg: #FFFFFF;
+   --tags-view-item-active-bg: #FFFFFF;
+   --tags-view-border-color: #D9D9D9;
+   --tags-view-item-color: #262626;
+   --tags-view-item-active-color: #46A0FC;
+
+   // * page-layout
+   --main-wrapper-bg: #FFFFFF;
+   --leftside-body-bg: #FAFAFA;
+   --rightside-body-bg: #FFFFFF;
+   --leftside-body-border-color: #D9D9D9;
+
+  /*
+    页面变量名
+  */
+  //* background-color
+  --background-color-table: #F84040;
+  //* border-color
+  //* color
 }

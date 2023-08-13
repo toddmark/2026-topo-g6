@@ -19,19 +19,70 @@ body.dark {
   //* input
   --input-bg-color: #21242C;
   --input-border-color: #556487;
-  --input-text-color: #8C8C8C;
+  --input__inner-color: #FFFFFF;
+
+  //* tree
+  --el-tree-node__content-color: #fff;
+  --el-tree-node__content-active-color: #39ADFF;
+  --el-tree-node__content-hover-color: #fff;
+  --el-tree-node__content-active-bg: #234E85;
+  --el-tree-node__content-hover-bg: #3B404D;
+
+  //* radio
+  --el-radio-button__inner-bg: #5F6B7A;
+  --el-radio-button__inner-active-bg:#147BF4;
+  --el-radio-button__inner-border-color: #5F6B7A;
+  --el-radio-button__inner-border-active-color: #147BF4;
+  --el-radio-button__inner-color: #FFFFFF;
+  --el-radio-button__inner-active-color: #FFFFFF;
+
+  //* table
+  --pagination-before-bg: #3D4355;
+
+  //* button
+  --el-button--default-bg: #5F6B7A;
+  --el-button--default-border: 0 none;
+  --el-button--default-active-bg: #5F6B7A;
+  --el-button--primary-bg: #147BF4;
+  --el-button--primary-border: 0 none;
+  --el-button--primary-active-bg: #5795F7;
 
   // *menu
-  --menu-bg: #22242F;
-  --menu-bg-active: linear-gradient(180deg, rgba(0,110,240,0.1) 0%, rgba(4,89,189,0.3) 100%);
+  --head-menu-bg: #22242F;
+  --head-menu-bg-active: linear-gradient(180deg, rgba(0,110,240,0.1) 0%, rgba(4,89,189,0.3) 100%);
   --menu-text: #fff;
   --menu-border-active: 2px solid #147BF4;
   --top-nav-color: #DDE8FA;
   --top-nav-active-color: #fff;
+  --left-menu-bg: #22242F;
+  --left-menu-item-active-bg: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+  --left-menu-item-color: #fff;
+  --left-menu-item-active-color: #fff;
+  --left-menu-item-active-shadow: inset -3px 0px 0px 0px #147BF4;
 
-  //* tree
-  --el-tree--highlight-current: rgba(20,123,244,0.4);
-  --el-tree-node-content-hover: #3B404D;
+  // *中间主体区
+  --right-main-section-border-left: #343A45;
+  --breadcrumb-nav-bg: #14161A;
+  --breadcrumb-nav-bg-border-color: #343A45;
+  --bread_title-color: #FFFFFF;
 
+  --tags-view-item-bg: #21242C;
+  --tags-view-item-active-bg: #464D5A;
+  --tags-view-border-color: #3D4355;
+  --tags-view-item-color: #ffffff;
+  --tags-view-item-active-color: #ffffff;
 
+  // * page-layout
+  --main-wrapper-bg: #2C303B;
+  --leftside-body-bg: #2C303B;
+  --rightside-body-bg: #2C303B;
+  --leftside-body-border-color: #3D4355;
+
+  /*
+    页面变量名
+  */
+  //* background-color
+  --background-color-table: #F84040;
+  //* border-color
+  //* color
 }

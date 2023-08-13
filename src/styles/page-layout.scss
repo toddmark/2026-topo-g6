@@ -2,11 +2,11 @@
   height: 100%;
   .leftsideBody {
     height: 100%;
-    background: var(--main-content-bg-color);
+    background: var(--leftside-body-bg);
     // margin-right: 6px;
     // border-radius: 8px 8px 8px 8px;
     opacity: 1;
-    border: 1px solid #3D4355;
+    border: 1px solid var(--leftside-body-border-color);
     border-left: 0 none;
     border-top: 0 none;
     font-size: 14px;
@@ -32,7 +32,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    background: #2C303B;
+    background: var(--rightside-body-bg);
     border-radius: 8px 8px 8px 8px;
     .right-flexible-wrapper {
       flex: 1;
@@ -67,7 +67,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    background: #2C303B;
+    background: var(--main-wrapper-bg);
     border-radius: 8px 8px 8px 8px;
     .main-content {
       flex: 1;
