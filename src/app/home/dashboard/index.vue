@@ -1,134 +1,129 @@
 <template>
-  <div class="dashboard-container">
-    <div class="left" :style="isUnfold? 'width: 260px; padding: 10px 16px;': 'width: 0px; padding: 10px 0px;'">
-      <hite-permission-button type="primary" v-if="isUnfold" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
-      <ul class="dashboard-ul" v-if="isUnfold">
-        <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
-          <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
-            <div class="label" @click="handleItem(item.id)">
-              {{ item.label }}
+  <div class="container dashboard-container">
+    <left-right-switch-template :leftWidth="260" height="100%">
+      <div slot="leftside" class="leftsideBody">
+        <hite-permission-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
+        <ul class="dashboard-ul">
+          <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
+            <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
+              <div class="label" @click="handleItem(item.id)">
+                {{ item.label }}
+              </div>
+            </el-tooltip>
+            <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
+            <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
+            <svg-icon icon-class="account-del" class="li-btn" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
+            <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
+            <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
+          </li>
+        </ul>
+      </div>
+      <div slot="rightside"  class="rightsideBody">
+        <div class="action-box-view-wrapper" v-if="state === 'view'">
+          <div class="action-box">
+            <hite-permission-button type="primary" permission="index:dashboard:edit" @click="editDashboard">编辑</hite-permission-button>
+          </div>
+        </div>
+        <div class="action-box-edit-wrapper" v-if="state === 'edit'">
+          <div class="action-box">
+            <div class="img-icon" title="返回" @click="goback">
+              <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
             </div>
-          </el-tooltip>
-          <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
-          <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-          <svg-icon icon-class="account-del" class="li-btn" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
-          <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
-          <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
-        </li>
-      </ul>
-      <div class="switch-div" @click="closeLeft">
-        <svg-icon
-            :icon-class="switchIcon"
-            :key="switchIcon"
-            style="width: 10px; height: 120px;"
-          />
-      </div>
-    </div>
-    <div class="main">
-      <div class="action-box-view-wrapper" v-if="state === 'view'">
-        <div class="action-box">
-          <hite-permission-button type="primary" permission="index:dashboard:edit" @click="editDashboard">编辑</hite-permission-button>
-        </div>
-      </div>
-      <div class="action-box-edit-wrapper" v-if="state === 'edit'">
-        <div class="action-box">
-          <div class="img-icon" title="返回" @click="goback">
-            <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
-          </div>
-          <div class="img-icon" title="保存" @click="save">
-            <svg-icon icon-class="save" style="width: 24px; height: 24px;" class-name="save" />
-          </div>
-          <div class="img-icon" title="添加面板" @click="addWidget">
-            <svg-icon icon-class="add-widget" style="width: 24px; height: 24px;" class-name="add-widget" />
+            <div class="img-icon" title="保存" @click="save">
+              <svg-icon icon-class="save" style="width: 24px; height: 24px;" class-name="save" />
+            </div>
+            <div class="img-icon" title="添加面板" @click="addWidget">
+              <svg-icon icon-class="add-widget" style="width: 24px; height: 24px;" class-name="add-widget" />
+            </div>
           </div>
         </div>
-      </div>
-      <div class="main-context" ref="mainContext">
-        <grid-layout
-          :layout="widgets"
-          :col-num="24"
-          :row-height="rowHeight"
-          :is-draggable="state === 'edit'? true: false"
-          :is-resizable="state === 'edit'? true: false"
-          :is-mirrored="false"
-          :vertical-compact="true"
-          :margin="[10, 10]"
-          :use-css-transforms="true"
-          v-if="widgets && widgets.length > 0"
-        >
-          <grid-item v-for="item in widgets"
-            :x="item.x"
-            :y="item.y"
-            :w="item.w"
-            :h="item.h"
-            :i="item.i"
-            :key="item.i"
-            drag-allow-from=".widget-item-header"
-            drag-ignore-from=".widget-item-body"
+        <div class="main-context" ref="mainContext">
+          <grid-layout
+            :layout="widgets"
+            :col-num="24"
+            :row-height="rowHeight"
+            :is-draggable="state === 'edit'? true: false"
+            :is-resizable="state === 'edit'? true: false"
+            :is-mirrored="false"
+            :vertical-compact="true"
+            :margin="[10, 10]"
+            :use-css-transforms="true"
+            v-if="widgets && widgets.length > 0"
           >
-            <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
-              <div class="widget-item-header">
-                <div class="title">{{ item.label }}</div>
-                <div class="btn-action">
-                  <span
-                    class="btn-action-btn"
-                    @click="refreshWidget(item)"
-                  >
-                    <svg-icon
-                      class="icon-item refresh"
-                      icon-class="refresh"
-                      title="刷新"
-                    />
-                  </span>
-                  <span
-                    class="btn-action-btn"
-                    @click="settingWidget(item)"
-                    v-if="state === 'edit'"
-                  >
-                    <svg-icon
-                      class="icon-item setting"
-                      icon-class="setting"
-                      title="设置"
-                    />
-                  </span>
-                  <span
-                    class="btn-action-btn"
-                    @click="copyWidget(item)"
-                    v-if="state === 'edit'"
-                  >
-                    <svg-icon
-                      class="icon-item copy"
-                      icon-class="copy"
-                      title="复制"
-                    />
-                  </span>
-                  <span 
-                    class="btn-action-btn"
-                    @click="delWidget(item)"
-                    v-if="state === 'edit'"
-                  >
-                    <svg-icon
-                      class="icon-item account-del"
-                      icon-class="account-del"
-                      title="删除"
-                    />
-                  </span>
+            <grid-item v-for="item in widgets"
+              :x="item.x"
+              :y="item.y"
+              :w="item.w"
+              :h="item.h"
+              :i="item.i"
+              :key="item.i"
+              drag-allow-from=".widget-item-header"
+              drag-ignore-from=".widget-item-body"
+            >
+              <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
+                <div class="widget-item-header">
+                  <div class="title">{{ item.label }}</div>
+                  <div class="btn-action">
+                    <span
+                      class="btn-action-btn"
+                      @click="refreshWidget(item)"
+                    >
+                      <svg-icon
+                        class="icon-item refresh"
+                        icon-class="refresh"
+                        title="刷新"
+                      />
+                    </span>
+                    <span
+                      class="btn-action-btn"
+                      @click="settingWidget(item)"
+                      v-if="state === 'edit'"
+                    >
+                      <svg-icon
+                        class="icon-item setting"
+                        icon-class="setting"
+                        title="设置"
+                      />
+                    </span>
+                    <span
+                      class="btn-action-btn"
+                      @click="copyWidget(item)"
+                      v-if="state === 'edit'"
+                    >
+                      <svg-icon
+                        class="icon-item copy"
+                        icon-class="copy"
+                        title="复制"
+                      />
+                    </span>
+                    <span 
+                      class="btn-action-btn"
+                      @click="delWidget(item)"
+                      v-if="state === 'edit'"
+                    >
+                      <svg-icon
+                        class="icon-item account-del"
+                        icon-class="account-del"
+                        title="删除"
+                      />
+                    </span>
+                  </div>
+                </div>
+                <div class="widget-item-body">
+                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" v-if="item.config.hasSetting"/>
+                  <p class="no-setting" v-else>请配置面板</p>
                 </div>
               </div>
-              <div class="widget-item-body">
-                <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" v-if="item.config.hasSetting"/>
-                <p class="no-setting" v-else>请配置面板</p>
-              </div>
-            </div>
-          </grid-item>
-        </grid-layout>
-        <p class="no-config" v-else>
-          <span>
-            暂无配置
-          </span>
-        </p>
+            </grid-item>
+          </grid-layout>
+          <p class="no-config" v-else>
+            <span>
+              暂无配置
+            </span>
+          </p>
+        </div>
       </div>
-    </div>
+    </left-right-switch-template>
     <hite-dialog
       title="新增仪表盘"
       :visible.sync="dialogAddDashboardVisible"
@@ -190,84 +185,64 @@
 
 <style lang="scss">
   .dashboard-container {
-    display: flex;
-    background: #1E2128;
     height: 100%;
-    .left {
-      background: #313541;
-      border-right: 1px solid #3D4355;
-      position: relative;
-      height: 100%;
+    .leftsideBody {
       .dashboard-ul {
         padding: 0;
         margin: 0;
         padding-top: 13px;
         height: calc(100% - 32px);
         overflow-y: auto;
-      }
-      .dashboard-li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 32px;
-        line-height: 32px;
-        padding-left: 0px;
-        padding-right: 8px;
-        position: relative;
-        &.active {
-          background: rgba(20,123,244,0.2);
-        }
-        &:not(.rename):hover {
-            background: rgba(20,123,244,0.2);
-        }
-        .label {
-          flex: 1;
-          padding-left: 22px;
-          font-size: 14px;
-          font-weight: 400;
-          color: #fff;
-          cursor: pointer;
-          white-space: nowrap;
-          text-overflow: ellipsis;
-          overflow: hidden;
-        }
-        .label-input {
-          flex: 1;
-          height: 32px;
-          margin-left: 10px;
-          margin-right: 5px;
-          font-size: 14px;
-          font-weight: 400;
-          color: #FFFFFF;
-        }
-        .li-btn {
-          width: 20px;
+        .dashboard-li {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
           height: 32px;
           line-height: 32px;
-          color: #39ADFF;
-          padding: 0px 2px;
-          cursor: pointer;
-          &:not(:first-of-type) {
-            margin-left: 2px;
+          padding-left: 0px;
+          padding-right: 8px;
+          position: relative;
+          &.active {
+            background: rgba(20,123,244,0.2);
+          }
+          &:not(.rename):hover {
+              background: rgba(20,123,244,0.2);
+          }
+          .label {
+            flex: 1;
+            padding-left: 22px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #fff;
+            cursor: pointer;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+          }
+          .label-input {
+            flex: 1;
+            height: 32px;
+            margin-left: 10px;
+            margin-right: 5px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #FFFFFF;
+          }
+          .li-btn {
+            width: 20px;
+            height: 32px;
+            line-height: 32px;
+            color: #39ADFF;
+            padding: 0px 2px;
+            cursor: pointer;
+            &:not(:first-of-type) {
+              margin-left: 2px;
+            }
           }
         }
       }
-      .switch-div {
-        width: 10px;
-        height: 120px;
-        position: absolute;
-        right: -10px;
-        top: 250px;
-        cursor: pointer;
-        z-index: 999;
-      }
     }
-    .main {
-      flex: 1;
-      height: 100%;
-      position: relative;
-      display: flex;
-      flex-direction: column;
+    .rightsideBody {
       .action-box-view-wrapper {
         position: relative;
         width: 100%;
@@ -423,7 +398,7 @@
             font-size: 16px;
             text-align: center;
             font-weight: 400;
-            color: #fff;
+            color: var(--input__inner-color);
           }
         }
       }
