@@ -8,7 +8,7 @@
     </hite-mul-clear-input>
     <hite-input v-model="this.meta.label" readonly v-else/>
     <el-dialog :visible.sync="select.show" title="选择类型" width="65%" top="9vh" :close-on-click-modal="false"
-      :close-on-press-escape="false">
+      :close-on-press-escape="false" append-to-body>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
