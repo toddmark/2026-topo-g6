@@ -122,11 +122,11 @@ async function init() {
         })
       })
     } else {
-      const p1 = category.init()
-      const initCache = cacheService.initCache();
+      const initMenu = category.init()
+      const initCache = cacheService.init();
       const p4 = store.dispatch('user/getUserInfo')
       const p5 = accountService.cacheAccountMap()
-      await Promise.all([p1, initCache, p4, p5])
+      await Promise.all([initMenu, initCache, p4, p5])
       setInterval(() => {
         userService.ping()
       }, 600000)

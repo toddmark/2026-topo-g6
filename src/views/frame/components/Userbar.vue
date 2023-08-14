@@ -1,11 +1,7 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
-    <hite-badge class="userbar-badge">
-      <div class="msg-wrapper">
-        <svg-icon icon-class="hite-msg"></svg-icon>
-      </div>
-    </hite-badge>
+    <user-message></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
@@ -207,6 +203,7 @@ import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
+import UserMessage from './UserMessage.vue';
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
@@ -216,7 +213,8 @@ export default {
     Breadcrumb,
     Hamburger,
     // ThemeChange,
-    UserPrefer
+    UserPrefer,
+    UserMessage
   },
   data() {
     const checkConfirmPwd = (rule, value, callback) => {
@@ -355,8 +353,8 @@ export default {
 
 <style lang="scss" scoped>
 .userbar-container {
-  position:fixed;
-  right: 20px;
+  position:absolute;
+  right: 2px;
   top: 10px;
   width: 136px;
   display: flex;
@@ -379,6 +377,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-right: 18px;
   }
   .avatar-wraper {
     padding: 0 5px;

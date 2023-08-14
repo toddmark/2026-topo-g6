@@ -2,7 +2,7 @@ import dictionaryService from './systemSetting/dictionary/dictionaryService.js';
 import metaService from './cmdb/metaService.js';
 import store from "@/store/index.js";
 
-const initCache = () => {
+const init = () => {
   return new Promise((resolve, reject) => {
     Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta()]).then(res => {
       resolve(res)
@@ -80,8 +80,8 @@ const loadComponentMeta = () => {
 }
 
 export default {
-  initCache,
+  init,
   loadDictionary,
   loadResourceMeta,
-  loadComponentMeta
+  loadComponentMeta,
 }
