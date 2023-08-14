@@ -1,18 +1,23 @@
 <template>
   <div style="display: contents;" v-if="showLeft">
-    <menu-item :icon="item.icon" :item="item" :level="level" v-if="item.children == null || item.children.length == 0"/>
+    <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="item.children == null || item.children.length == 0"/>
     <el-submenu :index="item.name" v-else>
       <div slot="title">
         <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" 
-        style="transform: translateX(-200px); filter: drop-shadow(blue 200px 0)" 
-        v-if="level === 2" />
+          style="transform: translateX(-200px);"
+          :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+          v-if="level === 2 && theme == 'light'" />
+        <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg"
+          style="transform: translateX(-200px);"
+          :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+          v-else-if="level === 2" />
         <span class="menu-text text-title">{{ item.title }}</span>
       </div>
       <left-item v-for="(child, index) in item.children" :index="child.name" :key="index" :item="child" :base-path="resolvePath(item.name)" :level="level + 1"></left-item>
     </el-submenu>
   </div>
   <div style="display: contents;" v-else>
-    <menu-item :icon="item.icon" :item="item" :level="level" v-if="(item.children == null || item.children.length == 0) && level === 2"/>
+    <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="(item.children == null || item.children.length == 0) && level === 2"/>
     <el-popover
       placement="right"
       width="200"
@@ -31,11 +36,27 @@
       <el-submenu :index="item.name">
         <template slot="title"></template>
         <el-menu-item :index="child.name" v-for="(child, index) in item.children" :key="index" @click="toPage(child)">
-          <img :src="'ops/api/v1/icon/download/' + child.icon" class="menu-text text-svg" v-if="level === 2 && child.icon" />
+          <img :src="'ops/api/v1/icon/download/' + child.icon" class="menu-text text-svg" 
+            style="transform: translateX(-200px);"
+            :style="child.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+            v-if="level === 2 && child.icon && theme == 'light'" />
+          <img :src="'ops/api/v1/icon/download/' + child.icon" class="menu-text text-svg"
+            style="transform: translateX(-200px);"
+            :style="child.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+            v-else-if="level === 2 && child.icon" />
           <span class="menu-text text-title">{{ child.title }}</span>
         </el-menu-item>
       </el-submenu>
-      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" slot="reference" />
+      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" 
+        style="transform: translateX(-200px);"
+        :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+        slot="reference"
+        v-if="theme == 'light'" />
+      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg"
+        style="transform: translateX(-200px);"
+        :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+        slot="reference"
+        v-else />
     </el-popover>
   </div>
 </template>
@@ -69,9 +90,18 @@ export default {
     }
   },
   data() {
-    return {};
+    return {
+      theme: 'dark'
+    };
   },
   mounted() {
+    this.theme = window.localStorage.getItem('theme') || 'dark'
+    const _this = this
+    window.addEventListener("setItemEvent",function(e){
+      if(e.key === "theme"){
+        _this.theme = e.newValue
+      }
+    })
   },
   computed:{
     showLeft() {
