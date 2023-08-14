@@ -128,9 +128,6 @@
 
 <style lang="scss" scoped>
 .alarmRuleDetail-container {
-  .a-wrapper {
-    line-height: 36px;
-  }
 
   .dialog-wrapper {
     height: 100%;

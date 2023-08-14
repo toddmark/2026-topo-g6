@@ -123,25 +123,25 @@
 
   &::before,
   &::after {
-    background: #20242F;
+    background: var(--static-table-wrapper-border-color);
   }
 
   ::v-deep {
-    border-color: #20242F;
+    border-color: var(--static-table-wrapper-border-color);
 
     .el-table__empty-block {
-      background: #2C303B;
+      background: var(--el-table__empty-block-bg);
     }
 
     .el-table__body tr:hover>td {
-      background-color: #3A3F4F;
+      background-color: var(--el-table__body-tr-hover-td-bg);
     }
 
     .el-table__body tr.hover-row>td,
     .el-table__body tr.hover-row.current-row>td,
     .el-table__body tr.hover-row.el-table__row--striped>td,
     .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-      background-color: #3A3F4F;
+      background-color: var(--el-table__body-tr-hover-td-bg);
     }
 
     .el-table__fixed,
@@ -151,21 +151,21 @@
 
     .el-table__fixed::before,
     .el-table__fixed-right::before {
-      background-color: #20242F;
+      background-color: var(--static-table-wrapper-border-color);
     }
 
     td {
-      border-color: #20242F;
+      border-color: var(--static-table-wrapper-border-color);
     }
 
     .headerRowClassName {
-      background: #414654;
-      color: #FFFFFF;
+      background: var(--header-row-class-name-bg);
+      color: var(--header-row-class-name-color);
       font-size: 14px;
 
       th {
-        background: #414654;
-        border-color: #20242F;
+        background: var(--header-row-class-name-bg);
+        border-color: var(--header-row-class-name-border-color);
       }
     }
 
@@ -181,13 +181,13 @@
     }
 
     .rowClassName {
-      background: #2C303B;
-      color: #FFFFFF;
+      background: var(--row-class-name-bg);
+      color: var(--row-class-name-color);
       font-size: 14px;
     }
 
     .cellClassName {
-      border-color: #20242F;
+      border-color: var(--header-row-class-name-border-color);
       padding: 0;
       height: 36px;
       line-height: 36px;
@@ -200,10 +200,10 @@
 
     .el-table__expanded-cell[class*=cell] {
       padding: 8px 8px 8px 97px;
-      background: #2C303B;
+      background: var(--el-table__expanded-cell-bg);
 
       &:hover {
-        background-color: #2C303B !important;
+        background-color: var(--el-table__expanded-cell-bg) !important;
       }
     }
 

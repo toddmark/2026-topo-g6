@@ -63,7 +63,7 @@
             <hite-collapse-item title="指标项" name="2">
               <main class="content">
                 <hite-form-item label="指标项" prop="items">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <div class="a-wrapper">
                       <a
                         @click="createItems"
@@ -114,8 +114,5 @@
 
 <style lang="scss" scoped>
 .metricsAdd-container {
-  .a-wrapper {
-    line-height: 36px;
-  }
 }
 </style>

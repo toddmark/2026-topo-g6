@@ -11,7 +11,7 @@
       <hite-row>
         <hite-col :span="24">
           <hite-form-item label="参数" prop="programParams">
-            <div style="border: 1px solid #20242f">
+            <div>
               <div class="a-wrapper" v-if="!readonly">
                 <a
                   @click="createParams"
@@ -233,8 +233,5 @@ export default {
 .sql-container {
   width: 100%;
   height: 100%;
-  .a-wrapper {
-    line-height: 36px;
-  }
 }
 </style>

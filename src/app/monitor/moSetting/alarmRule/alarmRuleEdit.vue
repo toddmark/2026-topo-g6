@@ -143,10 +143,6 @@
 
 <style lang="scss" scoped>
 .alarmRuleEdit-container {
-  .a-wrapper {
-    line-height: 36px;
-  }
-
   .dialog-wrapper {
     height: 100%;
     display: flex;

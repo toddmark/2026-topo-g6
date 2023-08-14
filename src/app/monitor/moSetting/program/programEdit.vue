@@ -105,7 +105,7 @@
             <hite-collapse-item title="指标信息" name="3">
               <main class="content">
                 <hite-form-item label="指标">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <div class="a-wrapper">
                       <a
                         @click="newMetrics"
@@ -234,9 +234,6 @@
 
 <style lang="scss" scoped>
 .programEdit-container {
-  .a-wrapper {
-    line-height: 36px;
-  }
   .no-data {
     border-top: 1px solid #20242F;
     p {

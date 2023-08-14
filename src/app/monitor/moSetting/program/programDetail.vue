@@ -148,9 +148,6 @@
 
 <style lang="scss" scoped>
 .programDetail-container {
-  .a-wrapper {
-    line-height: 36px;
-  }
   .no-data {
     border-top: 1px solid #20242F;
     p {

@@ -79,7 +79,7 @@
             <hite-collapse-item title="选项信息" name="2">
               <main class="content">
                 <hite-form-item label="选项" prop="options">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <div class="a-wrapper">
                       <a
                         @click="createOption"
@@ -130,13 +130,5 @@
 
 <style lang="scss" scoped>
 .dictionaryEdit-container {
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
-  .a-wrapper {
-    line-height: 36px;
-  }
 }
 </style>

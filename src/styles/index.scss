@@ -311,3 +311,10 @@ aside {
   fill: currentColor;
   overflow: hidden;
 }
+
+.a-wrapper {
+  line-height: 36px;
+  background: var(--row-class-name-bg);
+  border: 1px solid var(--header-row-class-name-border-color);
+  border-bottom: 0 none;
+}

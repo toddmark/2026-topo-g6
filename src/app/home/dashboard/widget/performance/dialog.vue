@@ -68,7 +68,7 @@
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="指标" prop="indicatorPageSelected">
-                      <div style="border: 1px solid #20242f">
+                      <div>
                         <div class="a-wrapper" v-if="form.resourceClass != null && form.resourceClass != ''">
                           <a @click="popMetricsDialog" style="margin-left: 12px; color: #39adff">
                             <svg-icon

@@ -135,9 +135,6 @@
     border: none;
     border-collapse: collapse;
   }
-  .a-wrapper {
-    line-height: 36px;
-  }
 
   .dialog-wrapper {
     height: 100%;

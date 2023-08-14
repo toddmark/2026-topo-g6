@@ -236,9 +236,6 @@
         }
       }
     }
-    .a-wrapper {
-      line-height: 36px;
-    }
   }
 }
 </style>

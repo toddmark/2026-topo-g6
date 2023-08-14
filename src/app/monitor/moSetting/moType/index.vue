@@ -101,7 +101,7 @@
                           <hite-collapse-item :title="meta.label" name="2">
                             <main class="content">
                               <hite-form-item label="属性">
-                                <div style="border: 1px solid #20242f">
+                                <div>
                                   <div class="a-wrapper">
                                     <a @click="createProp" style="margin-left: 12px; color: #39adff">
                                       <svg-icon icon-class="add" style="width: 16px; height: 16px"

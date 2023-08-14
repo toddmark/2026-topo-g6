@@ -85,7 +85,7 @@
                         <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', query:{ selectClass: form.resourceClass } , params:{id: scope.row.indicatorId}})" style="color:#18AFFF">{{ scope.row.label }}</a>
                       </template>
                       <template v-slot:expand="expand">
-                        <div style="border: 1px solid #20242f;background: #2C303B;">
+                        <div>
                           <div class="a-wrapper" v-if="mode !== 'review'">
                             <a
                               @click="selectRules(expand.row.indicator)"
@@ -382,9 +382,7 @@
     padding-top: 11px;
     padding-left: 24px;
   }
-  .a-wrapper {
-    line-height: 36px;
-  }
+  
   .right-top {
     display: flex;
     justify-content: flex-start;
@@ -432,9 +430,6 @@
   }
 }
 .newAlarmRule-container {
-  .a-wrapper {
-    line-height: 36px;
-  }
 
   .dialog-wrapper {
     height: 100%;

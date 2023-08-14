@@ -22,8 +22,7 @@
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
         :type="propertyType" @change="onPropertyChange"></property-select>
     </el-form-item>
-    <div v-if="this.element.parameters.dataType == 'string' || this.element.parameters.dataType == 'number'"
-      style="border: 1px solid #20242f">
+    <div v-if="this.element.parameters.dataType == 'string' || this.element.parameters.dataType == 'number'">
       <div class="a-wrapper">
         <a @click="createOption" style="margin-left: 12px; color: #39adff">
           <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span

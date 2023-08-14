@@ -146,7 +146,7 @@
             <hite-collapse-item title="角色信息" name="2">
               <main class="content">
                 <hite-form-item label="角色" prop="role">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <div class="a-wrapper">
                       <a
                         @click="dialogRoleVisible = true"
@@ -286,14 +286,6 @@
 
 <style lang="scss">
 .accountAdd-container {
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
-  .a-wrapper {
-    line-height: 36px;
-  }
   .pagination {
     margin-left: 24px;
     margin-right: 24px;

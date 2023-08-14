@@ -64,7 +64,7 @@
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
                 <hite-form-item label="账户" prop="account">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <div class="a-wrapper">
                       <a
                         @click="dialogTableVisible = true"
@@ -238,14 +238,6 @@
 
 <style lang="scss">
 .roleEdit-container {
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
-  .a-wrapper {
-    line-height: 36px;
-  }
   .pagination {
     margin-left: 24px;
     margin-right: 24px;
