@@ -1,5 +1,5 @@
 <template>
-  <div class="left-right-switch_container" :style="{height: height}">
+  <div class="template_switch_container" :style="{height: height}">
     <div class="left" :style="isUnfold? 'width: '+ leftWidth +'px;': 'width: 0px;'">
       <div class="left-content">
         <slot name="leftside"></slot>
@@ -21,7 +21,7 @@
 <script>
 
 export default {
-  name: 'LeftRightSwitchTemplate',
+  name: 'templateSwitch',
   props: {
     leftWidth: {
       type: Number,
@@ -54,7 +54,7 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.left-right-switch_container {
+.template_switch_container {
   display: flex;
   height: 100%;
   background: var(--main-wrapper-bg);

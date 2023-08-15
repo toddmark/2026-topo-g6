@@ -1,6 +1,6 @@
 <template>
   <div class="container dashboard-container">
-    <left-right-switch-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="260" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <hite-permission-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
         <ul class="dashboard-ul">
@@ -123,7 +123,7 @@
           </p>
         </div>
       </div>
-    </left-right-switch-template>
+    </left-right-template>
     <hite-dialog
       title="新增仪表盘"
       :visible.sync="dialogAddDashboardVisible"
@@ -202,22 +202,25 @@
           padding-left: 0px;
           padding-right: 8px;
           position: relative;
-          &.active {
-            background: rgba(20,123,244,0.2);
-          }
-          &:not(.rename):hover {
-              background: rgba(20,123,244,0.2);
-          }
           .label {
             flex: 1;
             padding-left: 22px;
             font-size: 14px;
             font-weight: 400;
-            color: #fff;
+            color: var(--el-tree-node__content-color);
             cursor: pointer;
             white-space: nowrap;
             text-overflow: ellipsis;
             overflow: hidden;
+          }
+          &.active {
+            background: var(--el-tree-node__content-active-bg);
+            .label {
+              color: var(--el-tree-node__content-active-color);
+            }
+          }
+          &:not(.rename):hover {
+              background: var(--el-tree-node__content-active-bg);
           }
           .label-input {
             flex: 1;
@@ -226,7 +229,6 @@
             margin-right: 5px;
             font-size: 14px;
             font-weight: 400;
-            color: #FFFFFF;
           }
           .li-btn {
             width: 20px;
@@ -243,6 +245,7 @@
       }
     }
     .rightsideBody {
+      padding: 0;
       .action-box-view-wrapper {
         position: relative;
         width: 100%;
@@ -254,7 +257,7 @@
           justify-content: flex-start;
           align-items: center;
           display: none;
-          background: rgba(49,53,65,0.8);
+          background: var(--main-wrapper-bg);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
           padding-left: 8px;
           .el-button {

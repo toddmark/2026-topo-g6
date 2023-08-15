@@ -1,6 +1,6 @@
 <template>
   <div class="container resource-container">
-    <left-right-template :leftWidth="260" height="100%" containerBackGroundColor="#2C303B">
+    <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
           <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
