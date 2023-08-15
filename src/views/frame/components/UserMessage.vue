@@ -12,7 +12,7 @@
       </div>
       <span v-for="(item, index) in list" :key="index">
         <div class="notice-message">
-          <el-row v-if="item.type == 'alarm'" :span="24" @click.native="() => clickAlarm(item)">
+          <el-row v-if="item.type == '1'" :span="24" @click.native="() => clickAlarm(item)">
             <el-col :span="3"><svg-icon icon-class="message-alarm"></svg-icon></el-col>
             <el-col :span="21">
               <div>告警时间: {{ item.createdTime }}</div>
