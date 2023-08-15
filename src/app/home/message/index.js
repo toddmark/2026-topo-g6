@@ -9,7 +9,7 @@ export default {
   },
   data() {
     return {
-      type: "alarm",
+      type: "1",
       alarmConfig: {
         refresh: {
           topics: "notice_message_" + this.$store.getters.userInfo.id,

@@ -4,8 +4,8 @@
       <div slot="leftside" class="leftsideBody">
         <div class="left-flexible-wrapper">
           <ul class="item-list">
-            <li :class="type == 'alarm' ? 'li isActive' : 'li'" @click="typeClick('alarm')">告警</li>
-            <li :class="type == 'notice' ? 'li isActive' : 'li'" @click="typeClick('notice')">通知</li>
+            <li :class="type == '1' ? 'li isActive' : 'li'" @click="typeClick('1')">告警</li>
+            <li :class="type == '2' ? 'li isActive' : 'li'" @click="typeClick('2')">通知</li>
           </ul>
         </div>
       </div>
