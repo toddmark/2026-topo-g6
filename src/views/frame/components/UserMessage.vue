@@ -29,7 +29,7 @@
         </div>
       </span>
     </el-card>
-    <hite-beeper v-show="false" type="websocket" :topics="'notice_message'" @beep="loadTotal"></hite-beeper>
+    <hite-beeper v-show="false" type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
 
