@@ -240,7 +240,7 @@ export default {
             color: var(--msg-content-text-color);
             line-height: 26px;
             .content-label {
-              font-weight: 500;
+              font-weight: 600;
             }
           }
         }

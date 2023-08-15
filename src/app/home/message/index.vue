@@ -3,9 +3,9 @@
     <left-right-template :leftWidth="260">
       <div slot="leftside" class="leftsideBody">
         <div class="left-flexible-wrapper">
-          <ul class="item-list">
-            <li :class="type == '1' ? 'li isActive' : 'li'" @click="typeClick('1')">告警</li>
-            <li :class="type == '2' ? 'li isActive' : 'li'" @click="typeClick('2')">通知</li>
+          <ul class="hite-ul">
+            <li :class="type == '1' ? 'usual-li active' : 'usual-li'" @click="typeClick('1')">告警</li>
+            <li :class="type == '2' ? 'usual-li active' : 'usual-li'" @click="typeClick('2')">通知</li>
           </ul>
         </div>
       </div>
@@ -28,38 +28,3 @@
 
 <script src="./index.js">
 </script>
-
-<style lang="scss">
-.left-flexible-wrapper {
-
-  .item-list,
-  .item-list li {
-    outline-style: none;
-    list-style: none;
-  }
-
-  .item-list {
-    padding-left: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    height: 100%;
-    overflow: auto;
-
-    li {
-      font-size: 14px;
-      font-weight: 400;
-      color: #FFFFFF;
-      cursor: pointer;
-      height: 30px;
-      line-height: 30px;
-      padding: 0 16px;
-
-      &.isActive {
-        color: #FFF;
-        background: #147BF4;
-        opacity: 0.8;
-      }
-    }
-  }
-}
-</style>

@@ -3,8 +3,8 @@
     <left-right-template :leftWidth="260" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <hite-permission-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
-        <ul class="dashboard-ul">
-          <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
+        <ul class="hite-ul">
+          <li :class="['tooltip-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
             <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
               <div class="label" @click="handleItem(item.id)">
                 {{ item.label }}
@@ -187,40 +187,12 @@
   .dashboard-container {
     height: 100%;
     .leftsideBody {
-      .dashboard-ul {
-        padding: 0;
-        margin: 0;
+      .hite-ul {
         padding-top: 13px;
         height: calc(100% - 32px);
-        overflow-y: auto;
-        .dashboard-li {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          height: 32px;
-          line-height: 32px;
-          padding-left: 0px;
-          padding-right: 8px;
-          position: relative;
-          .label {
-            flex: 1;
-            padding-left: 22px;
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--el-tree-node__content-color);
-            cursor: pointer;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            overflow: hidden;
-          }
-          &.active {
-            background: var(--el-tree-node__content-active-bg);
-            .label {
-              color: var(--el-tree-node__content-active-color);
-            }
-          }
-          &:not(.rename):hover {
-              background: var(--el-tree-node__content-active-bg);
+        .tooltip-li {
+          &.rename {
+            background: none;
           }
           .label-input {
             flex: 1;

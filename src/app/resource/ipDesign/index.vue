@@ -14,8 +14,8 @@
             <svg-icon icon-class="icon-ip" slot="suffix" class-name="icon-ip" style="width: 18px; height: 18px; vertical-align: middle;" />
           </div>
         </div>
-        <ul class="ipDesign-ul">
-          <li :class="['ipDesign-li', {active: (item.id === activeId)}]" v-for="item in ipDesignCopy" :key="item.id">
+        <ul class="hite-ul">
+          <li :class="['tooltip-li', {active: (item.id === activeId)}]" v-for="item in ipDesignCopy" :key="item.id">
             <el-tooltip effect="dark" :content="item.ipRange" placement="top">
               <div class="label" @click="handleItem(item.id, item.ipRange)">
                 {{ item.ipRange }}
@@ -23,7 +23,7 @@
             </el-tooltip>
             <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" @click="delIpDesign(item)" />
           </li>
-          <li :class="['ipDesign-li', {active: (-1 === activeId)}]" :key="-1">
+          <li :class="['tooltip-li', {active: (-1 === activeId)}]" :key="-1">
             <el-tooltip effect="dark" content="未规划" placement="top">
               <div class="label" @click="handleItem(-1, '-1')">
                 未规划
@@ -156,44 +156,9 @@
         cursor: pointer;
       }
     }
-    .ipDesign-ul {
-      padding: 0;
-      margin: 0;
+    .hite-ul {
       padding-top: 13px;
       height: calc(100% - 32px);
-      overflow-y: auto;
-    }
-    .ipDesign-li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 32px;
-      line-height: 32px;
-      padding-left: 0px;
-      padding-right: 8px;
-      position: relative;
-      &.active, &:hover {
-        background: rgba(20,123,244,0.2);
-      }
-      .label {
-        flex: 1;
-        padding-left: 22px;
-        font-size: 14px;
-        font-weight: 400;
-        color: #fff;
-        cursor: pointer;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        overflow: hidden;
-      }
-      .label-input {
-        flex: 1;
-        height: 32px;
-        margin-left: 18px;
-        font-size: 14px;
-        font-weight: 400;
-        color: #FFFFFF;
-      }
     }
 
     .ips-wrapper {
