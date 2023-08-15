@@ -15,14 +15,14 @@
           <el-row v-if="item.type == '1'" :span="24" @click.native="() => clickAlarm(item)">
             <el-col :span="3"><svg-icon icon-class="message-alarm"></svg-icon></el-col>
             <el-col :span="21">
-              <div>告警时间: {{ item.createdTime }}</div>
+              <div>告警时间: {{ item.time }}</div>
               <div>告警名称: {{ item.title }}</div>
             </el-col>
           </el-row>
           <el-row v-else>
             <el-col :span="3"><svg-icon icon-class="message-notice"></svg-icon></el-col>
             <el-col :span="21">
-              <div>消息时间: {{ item.createdTime }}</div>
+              <div>消息时间: {{ item.time }}</div>
               <div>消息名称: {{ item.title }}</div>
             </el-col>
           </el-row>
@@ -42,7 +42,7 @@ export default {
   data() {
     return {
       show: false,
-      list: [{ id: 11, createdTime: "111", type:"alarm", title: "fdafadf", level: 1}],
+      list: [],
       count: 0,
       topic: "notice_message_" + this.$store.getters.userInfo.id,
     }
