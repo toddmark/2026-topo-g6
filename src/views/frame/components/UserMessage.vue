@@ -59,7 +59,7 @@ export default {
       if (this.show) {
         this.show = false;
       } else {
-        let params = { pageNum: 1, pageSize: 1000000, status:"1", sort: { column: "updatedTime", order: "desc" } };
+        let params = { pageNum: 1, pageSize: 1000000, status:"2", sort: { column: "updatedTime", order: "desc" } };
         userService.pageMessage(params).then(res => {
           if (res.status == 200) {
             for(let row of res.data.rows){
