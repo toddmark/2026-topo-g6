@@ -61,7 +61,7 @@ export default {
         let params = { pageNum: 1, pageSize: 1000000, sort: { column: "updatedTime", order: "desc" } };
         userService.pageMessage(params).then(res => {
           if (res.status == 200) {
-            this.list = res.data;
+            this.list = res.data.rows;
           } else {
             this.$message.error("读取消息失败：" + res.message);
             console.log(res);
