@@ -6,6 +6,55 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "36926483",
+      "name": "全部已读",
+      "font_class": "quanbuyidu",
+      "unicode": "e636",
+      "unicode_decimal": 58934
+    },
+    {
+      "icon_id": "36926484",
+      "name": "全部消息",
+      "font_class": "quanbuxiaoxi",
+      "unicode": "e635",
+      "unicode_decimal": 58933
+    },
+    {
+      "icon_id": "36926496",
+      "name": "消息",
+      "font_class": "xiaoxi",
+      "unicode": "e634",
+      "unicode_decimal": 58932
+    },
+    {
+      "icon_id": "36926127",
+      "name": "实时数据",
+      "font_class": "shishishuju",
+      "unicode": "e632",
+      "unicode_decimal": 58930
+    },
+    {
+      "icon_id": "36926126",
+      "name": "历史数据",
+      "font_class": "lishishuju",
+      "unicode": "e633",
+      "unicode_decimal": 58931
+    },
+    {
+      "icon_id": "36926095",
+      "name": "人工恢复",
+      "font_class": "icon-rengongshengcheng",
+      "unicode": "e630",
+      "unicode_decimal": 58928
+    },
+    {
+      "icon_id": "36926094",
+      "name": "确认告警 ",
+      "font_class": "a-querengaojing1",
+      "unicode": "e631",
+      "unicode_decimal": 58929
+    },
+    {
       "icon_id": "36835177",
       "name": "标签蓝-全屏",
       "font_class": "quanping1",
