@@ -43,7 +43,8 @@ export default {
     return {
       show: false,
       list: [{ id: 11, createdTime: "111", type:"alarm", title: "fdafadf", level: 1}],
-      count: 0
+      count: 0,
+      topic: "notice_message_" + this.$store.getters.userInfo.id,
     }
   },
   computed: {

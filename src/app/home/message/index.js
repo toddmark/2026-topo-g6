@@ -11,6 +11,9 @@ export default {
     return {
       type: "alarm",
       alarmConfig: {
+        refresh: {
+          topics: "notice_message_" + this.$store.getters.userInfo.id,
+        },
         selectMode: "multi",
         columns: [{ name: "title", label: "告警内容", type: "router", router: { name: "告警" }, width: 300 },
         { name: "createdTime", label: "时间", type: Date, width: 100 },
