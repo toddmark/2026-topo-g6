@@ -58,9 +58,18 @@ export default {
       if (this.show) {
         this.show = false;
       } else {
-        let params = { pageNum: 1, pageSize: 1000000, sort: { column: "updatedTime", order: "desc" } };
+        let params = { pageNum: 1, pageSize: 1000000, status:"1", sort: { column: "updatedTime", order: "desc" } };
         userService.pageMessage(params).then(res => {
           if (res.status == 200) {
+            for(let row of res.data.rows){
+              let content = {};
+              try{
+                content = JSON.parse(row.content);
+              }catch(ex){
+                console.log(ex);
+              }
+              row.content = content;
+            }
             this.list = res.data.rows;
           } else {
             this.$message.error("读取消息失败：" + res.message);
@@ -96,7 +105,7 @@ export default {
       })
       
     },
-    readAll(readAllMessage){
+    readAll(){
       userService.readAllMessage().then(res => {
         if (res.status == 200) {
           this.list.splice(0, this.list.length);
