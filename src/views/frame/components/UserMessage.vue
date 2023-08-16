@@ -17,26 +17,38 @@
         </div>
       </div>
       <div class="msg-body">
-        <div class="notice-message" v-for="(item, index) in list" :key="index">
-          <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'" @click.native="() => clickAlarm(item)">
-            <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
-            <div class="msg-content-text">
-              <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
-              <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+        <template v-if="list && list.length > 0">
+          <div class="notice-message" v-for="(item, index) in list" :key="index">
+            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'" @click.native="() => clickAlarm(item)">
+              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
+              <div class="msg-content-text">
+                <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
+                <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+              </div>
+            </div>
+            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click.native="() => clickAlarm(item)">
+              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
+              <div class="msg-content-text">
+                <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
+                <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+              </div>
+            </div>
+            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
+              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
+              <div class="msg-content-text">
+                <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
+                <div><span class="content-label">通知消息：</span><span>{{ item.title }}</span></div>
+              </div>
             </div>
           </div>
-          <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click.native="() => clickAlarm(item)">
-            <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
-            <div class="msg-content-text">
-              <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-              <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+        </template>
+        <div class="no-message">
+          <div class="no-msg-wrapper">
+            <div class="no-msg-icon">
+              <svg-icon class="no-new-msg" icon-class="no-new-msg"></svg-icon>
             </div>
-          </div>
-          <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
-            <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
-            <div class="msg-content-text">
-              <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
-              <div><span class="content-label">通知消息：</span><span>{{ item.title }}</span></div>
+            <div class="no-msg-text">
+              没有新消息
             </div>
           </div>
         </div>
@@ -243,6 +255,26 @@ export default {
               font-weight: 600;
             }
           }
+        }
+      }
+      .no-message {
+        height: 462px;
+        .no-msg-wrapper {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .no-new-msg {
+          width: 64px;
+          height: 64px;
+        }
+        .no-msg-text {
+          height: 26px;
+          line-height: 26px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--msg-content-text-color);
         }
       }
     }
