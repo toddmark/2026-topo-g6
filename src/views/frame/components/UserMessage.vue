@@ -42,7 +42,7 @@
             </div>
           </div>
         </template>
-        <div class="no-message">
+        <div class="no-message" v-else>
           <div class="no-msg-wrapper">
             <div class="no-msg-icon">
               <svg-icon class="no-new-msg" icon-class="no-new-msg"></svg-icon>
