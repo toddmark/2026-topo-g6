@@ -21,8 +21,7 @@ export default {
         { name: "status", label: "状态", enum: "message_status", type: "enum", width: 100 },
         ],
         operation: {
-          actions: [
-            { name: "del", label: "删除", icon: "account-del", isPermission: 'false', act: this.del }]
+          actions: [{ name: "del", label: "删除", icon: "account-del", isPermission: 'false', act: this.del }]
         },
         sort: { column: 'time', order: 'desc' },
         stripe: false
@@ -40,11 +39,11 @@ export default {
       params.type = this.type;
       userService.pageMessage(params).then(res => {
         if (res.status == 200) {
-          for(let row of res.data.rows){
+          for (let row of res.data.rows) {
             let content = {};
-            try{
+            try {
               content = JSON.parse(row.content);
-            }catch(ex){
+            } catch (ex) {
               console.log(ex);
             }
             row.content = content;

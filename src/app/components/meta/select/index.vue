@@ -121,7 +121,7 @@ export default {
       this.select.item = null;
       this.select.page = [];
       this.select.show = false;
-    }
+    },
   }
 }
 </script>
