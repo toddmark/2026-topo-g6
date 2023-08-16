@@ -360,6 +360,7 @@ export default {
   display: flex;
   justify-content:space-between;
   align-items: center;
+  background: var(--head-menu-bg);
   .userbar-right {
     display: flex;
     justify-content: center;

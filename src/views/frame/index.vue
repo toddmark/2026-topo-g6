@@ -10,7 +10,7 @@
               class-name="app-logo"
             />
           </div>
-          <span>工业网管软件</span>
+          <span>工业智能网管软件</span>
         </div>
         <div class="header_menu">
           <div
@@ -171,7 +171,7 @@
 
   .header_logo {
     display: flex;
-    width: 240px;
+    width: 320px;
     height: 48px;
     padding-left: 17px;
     padding-right: 12px;
@@ -180,7 +180,7 @@
     }
 
     span {
-      width: 144px;
+      // width: 144px;
       overflow-wrap: break-word;
       // color: rgba(255, 255, 255, 1);
       color: var(--menu-text);
