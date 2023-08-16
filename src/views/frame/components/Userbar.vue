@@ -355,7 +355,7 @@ export default {
 .userbar-container {
   position:absolute;
   right: 2px;
-  top: 10px;
+  top: 4px;
   width: 136px;
   display: flex;
   justify-content:space-between;
