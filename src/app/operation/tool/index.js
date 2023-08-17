@@ -70,9 +70,9 @@ export default {
     },
     openAct(tool, index){
       this.act.tool = tool;
-      let topic = "tool_" + tool.name + this.$store.getters.userInfo.id + "_" + new Date().getTime();
+      let topic = "tool_" + tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
       this.act.topic = topic;
-      websocket.subscribe(topic, "tool-execute", this.onMessage);
+      websocket.subscribe([topic], "tool-execute", this.onMessage);
       this.act.params = parmsMap[tool.name];
       this.act.visible = true;
     },
@@ -89,6 +89,7 @@ export default {
       })
     },
     closeTool(){
+      websocket.unSubscribe("tool-execute");
       this.act.visible = false;
       this.act.tool = null;
       this.act.topic = "";
