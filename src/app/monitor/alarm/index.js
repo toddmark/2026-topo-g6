@@ -40,7 +40,7 @@ export default {
         },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', width:80},
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "createdTime", label: "告警时间", type: Date, width:100},
@@ -68,7 +68,7 @@ export default {
         },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', width:80},
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "createdTime", label: "告警时间", type: Date, width:100},
@@ -82,7 +82,7 @@ export default {
             {label: "恢复", icon: "&#xe630;", permission: "monitor:alarmRule:del", isPermission: false, act: this.recoverAlarm}
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'createdTime',order: 'desc'},
         stripe: false
       },
       recoverTableConfig: {
@@ -92,7 +92,7 @@ export default {
         },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', width:80},
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "createdTime", label: "告警时间", type: Date, width:100},
@@ -137,7 +137,7 @@ export default {
         if(res.status == 200) {
           if(res.data.rows && res.data.rows.length > 0) {
             res.data.rows.forEach(item => {
-              this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? item.createdTime: item.recoverTime))
+              this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
             })
           }
           this.page = res.data.rows
@@ -175,7 +175,7 @@ export default {
     refreshDuration() {
       if(this.page && this.page.length > 0) {
         this.page.forEach(item => {
-          item.duration = this.alarmDuration(item.alarmStatus == 'ALARM'? item.createdTime: item.recoverTime)
+          item.duration = this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime)
         })
       }
     },
@@ -200,9 +200,8 @@ export default {
       }
     },
     //参数是告警时间，返回的是告警时长
-    alarmDuration(temp) {
-      let time = parseInt(new Date().getTime());
-      let now = Math.floor((time - temp) / 1000);
+    alarmDuration(time1, time2) {
+      let now = Math.floor((time1 - time2) / 1000);
       let h = 0;
       let m = 0;
       let s = 0;
@@ -255,7 +254,7 @@ export default {
       let selection = this.$refs.table.getSelection();
       if(selection.length == 0) {
         this.$message({
-          message: '请至少选择一条记录，再批量删除',
+          message: '请至少选择一条记录，再批量恢复',
           type: 'warning'
         });
         return
