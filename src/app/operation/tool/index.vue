@@ -77,7 +77,7 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="executeTool">执 行</el-button>
+        <el-button type="primary" :disabled="act.started == true" @click="executeTool">执 行</el-button>
         <el-button type="primary" @click="closeTool">关 闭</el-button>
       </span>
     </el-dialog>
