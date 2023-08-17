@@ -77,7 +77,7 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      let params = { executeType: "sync", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
+      let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
       toolService.executeTool(params).then(res => {
         if (res.status == 200) {
           this.act.started = true;
@@ -88,7 +88,7 @@ export default {
         this.$message.error("执行失败:" + err);
       })
     },
-    closeAct(){
+    closeTool(){
       this.act.visible = false;
       this.act.tool = null;
       this.act.topic = "";
