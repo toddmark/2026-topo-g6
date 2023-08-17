@@ -6,8 +6,7 @@ const parmsMap = {
     ipAddress: "",
     wParam: 50,
     lParam: 50,
-    nParam: 5,
-    iParam: 2000
+    nParam: 5
   }
 }
 
@@ -107,7 +106,6 @@ export default {
           this.act.result = this.act.result + line;
         }
       }
-      
     }
   },
 };

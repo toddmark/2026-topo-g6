@@ -32,7 +32,7 @@
       </div>
     </left-right-template>
     <el-dialog v-if="act.visible" :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh"
-      :close-on-click-modal="false" :close-on-press-escape="false" append-to-body>
+      :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false" append-to-body>
       <div style="height: 10px"></div>
       <div>
         <hite-form v-model="act.params" label-width="150px">
