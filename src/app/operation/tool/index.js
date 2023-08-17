@@ -1,6 +1,15 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import toolService from '@/api/operation/toolervice.js';
 import websocket from "@/utils/websocket.js";
+const parmsMap = {
+  "ping": {
+    ipAddress: "",
+    wParam: 50,
+    lParam: 50,
+    nParam: 5,
+    iParam: 2000
+  }
+}
 
 export default {
   components: {
@@ -61,9 +70,10 @@ export default {
     },
     openAct(tool, index){
       this.act.tool = tool;
-      let topic = "tool_" + tool.name + this.$store.getters.userInfo.id + new Date().getTime();
+      let topic = "tool_" + tool.name + this.$store.getters.userInfo.id + "_" + new Date().getTime();
       this.act.topic = topic;
-      websocket.subscribe(topic, "tool-execute", this.onMessage)
+      websocket.subscribe(topic, "tool-execute", this.onMessage);
+      this.act.params = parmsMap[tool.name];
       this.act.visible = true;
     },
     executeTool(){
