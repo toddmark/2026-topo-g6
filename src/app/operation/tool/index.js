@@ -97,8 +97,14 @@ export default {
       this.act.started = false;
       this.act.result = "";
     },
-    onMessage(message){
-      this.act.result = this.act.result + "----" + JSON.stringify(message);
+    onMessage(msg){
+      let messages = msg[this.act.topic];
+      if(messages != null){
+        for(let message of messages){
+          this.act.result = this.act.result + "\r\n" + message;
+        }
+      }
+      
     }
   },
 };
