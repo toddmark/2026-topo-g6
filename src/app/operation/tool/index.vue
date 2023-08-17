@@ -44,24 +44,24 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="命令等待时间(毫秒)">
-                <el-input-number v-model="act.params.wParam" :min="10" controls-position="right" placeholder="请输入" />
+                <el-input-number v-model="act.params.wParam" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="制定ping包数量">
-                <el-input-number v-model="act.params.nParam" :min="1" controls-position="right" placeholder="请输入" />
+                <el-input-number v-model="act.params.nParam" :min="1" :max="100" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="指定包大小(字节)">
-                <el-input-number v-model="act.params.lParam" :min="10" controls-position="right" placeholder="请输入" />
+                <el-input-number v-model="act.params.lParam" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <!-- <hite-col :span="12">
               <hite-form-item label="指定存活时间(毫秒)">
                 <el-input-number v-model="act.params.iParam" :min="1000" controls-position="right" placeholder="请输入" />
               </hite-form-item>
-            </hite-col>
+            </hite-col> -->
           </hite-row>
           <hite-row :span="24" :gutter="20"  style="margin-right: 20px" v-if="act.started == true">
             <hite-col :span="24">
@@ -69,12 +69,12 @@
                 <div style="background-color: rgba(23, 23, 23, 1);height: 240px;width: 789px;">
                   <span style="width: 367px; height: 132px; overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
                     font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
-                    text-align: left; line-height: 22px; margin: 16px 0 0 16px;">{{ act.result }}</span>
+                    text-align: left; line-height: 22px; margin: 16px 0 0 16px;" v-html="act.result"></span>
                 </div>
               </hite-form-item>
             </hite-col>
           </hite-row>
-        </hite-form>
+        </hite-form> 
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" :disabled="act.started == true" @click="executeTool">执 行</el-button>

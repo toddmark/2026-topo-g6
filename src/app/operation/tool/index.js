@@ -73,7 +73,9 @@ export default {
       let topic = "tool_" + tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
       this.act.topic = topic;
       websocket.subscribe([topic], "tool-execute", this.onMessage);
-      this.act.params = parmsMap[tool.name];
+      let params = parmsMap[tool.name];
+      this.act.params = JSON.parse(JSON.stringify(params));
+      this.act.result = "";
       this.act.visible = true;
     },
     executeTool(){
@@ -101,7 +103,8 @@ export default {
       let messages = msg[this.act.topic];
       if(messages != null){
         for(let message of messages){
-          this.act.result = this.act.result + "\r\n" + message;
+          let line = "<span>" + message + "</span><br/>"
+          this.act.result = this.act.result + line;
         }
       }
       
