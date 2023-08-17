@@ -1,29 +1,83 @@
 <template>
-  <left-right-template :leftWidth="250" leftBackGroundColor="#f00" rightBackGroundColor="#0f0" height="300px">
-    <div slot="leftside">
-      <h1>实时告警左侧栏</h1>
-    </div>
-    <div slot="rightside">
-      <h1>实时告警右侧内容</h1>
-    </div>
-  </left-right-template>
+  <div class="container alarm-container">
+    <left-right-template :leftWidth="260" height="100%" mode="switch">
+      <div slot="leftside" class="leftsideBody">
+        <div class="tree-wrapper">
+          <hite-tree
+            class="filter-tree"
+            :data="alarmTreeData"
+            :props="defaultProps"
+            :highlight-current="true"
+            node-key="id"
+            default-expand-all
+            @node-click="nodeClick"
+            ref="tree">
+          </hite-tree>
+        </div>
+      </div>
+      <div slot="rightside" class="rightsideBody">
+        <div class="right-flexible-wrapper">
+          <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
+            <template #headers>
+              <hite-button type="primary" permission="monitor:alarmRule:del" @click="batchRecoverAlarm">人工恢复</hite-button>
+            </template>
+            <template v-slot:row="data">
+              <hite-enum
+                v-if="data.column.name === 'alarmLevel'"
+                :class="getLevelStatusColor(data.row.alarmLevel)"
+                :value="data.row.alarmLevel"
+                enum="monitor_detector_level"
+              ></hite-enum>
+              <hite-enum
+                v-if="data.column.name === 'confirmStatus'"
+                :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
+                :value="data.row.confirmStatus"
+                enum="alarm_confirm_status"
+              ></hite-enum>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+    </left-right-template>
+    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" :show-close="false" :close-on-click-modal="false"
+      @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close>
+      <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
+        class="dialog-form">
+        <hite-form-item label="确认信息" prop="confirmInfo">
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-beeper v-show="false" type="websocket" topics="alarm_change"
+      @beep="initAlarmCount"></hite-beeper>
+    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="1"
+      @beep="refreshDuration"></hite-beeper>
+  </div>
 </template>
 
-<script>
-import LeftRightTemplate from '@/components/template/left-right-template';
-
-export default {
-  name: 'currentAlarm',
-  components: {
-    LeftRightTemplate
-  },
-  computed: {
-  },
-  data(){
-    return {};
-  },
-  created() { },
-  methods: {
-  },
-};
+<script src="./index.js">
 </script>
+
+<style lang="scss" scoped>
+  .alarm-container {
+    .urgency {
+      color: #F84040;
+    }
+    .senior {
+      color: #AC2DE9;
+    }
+    .lurgency {
+      color: #F88240;
+    }
+    .general {
+      color: #F2EB40;
+    }
+    .hint {
+      color: #44B2FF;
+    }
+  }
+</style>

@@ -344,5 +344,13 @@
       "url": "resource/ipDesign/ipDesignDetail.vue",
       "title": "IP详情"
     }
+  ],
+  "alarm": [
+    {
+      "name": "alarmDetail",
+      "path": "alarmDetail/:id",
+      "url": "monitor/alarm/alarmDetail.vue",
+      "title": "告警详情"
+    }
   ]
 }

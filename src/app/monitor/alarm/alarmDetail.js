@@ -1,0 +1,257 @@
+import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
+import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
+import alarmService from '@/api/monitor/moSetting/alarm/alarmService.js'
+import ResourceSelect from "@/app/components/resource/select/index.vue";
+import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
+import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
+import utils from '@/utils/utils.js'
+
+export default {
+  name: 'alarmDetail',
+  components: {
+    ResourceSelect,
+    AlarmChart,
+    HistoryChart
+  },
+  data() {
+    return {
+      form: {
+        alarmLabel: "",
+        alarmLevel: null,
+        alarmStatus: "",
+        alarmType: "",
+        alarmValue: "",
+        confirmStatus: null,
+        detectorExpression: {},
+        detectorId: null,
+        detectorLabel: "",
+        id: null,
+        indicatorName: "", //指标标识
+        indicatorLabel: "", //指标名称
+        recoverReason: "",
+        recoverTime: null,
+        resourceClass: "",
+        resourceId: null,
+        resourceName: "",
+        updatedTime: null,
+        createdTime: null,
+        createdBy: "",
+        updatedBy: ""
+      },
+      newMetricsForm: {
+        itemName: '',
+        itemLabel: '',
+        unit: '',
+        keyValue: '',
+        alias: ''
+      },
+      columns: [],
+      rules: {
+      },
+      activeNames: ['1', '2', '3', '4', '5'],
+      confirmForm: {
+        alarmId: null,
+        confirmInfo: ""
+      },
+      dialogConfirmVisible: false,
+      showRecoverChartVisible: false,
+      showAlarmChartVisible: false,
+      confirmRules: {
+        confirmInfo: [
+          { required: true, message: '请输入确认信息', trigger: 'blur' }
+        ],
+      },
+      isBeeper: false,
+      indicatorItemTableConfig: {
+        selectMode: false,
+        columns:[
+          { name: "itemLabel", label: "指标项名称", width: 100 },
+          { name: "value", label: "当前值", type: 'template', width: 100 }
+        ],
+        operation: {
+          width: 80,
+          actions: [
+            { label: "历史数据", icon: "&#xe633;", permission: "monitor:program:edit", isPermission: false, act: this.showRecoverChart },
+            { label: "实时数据", icon: "&#xe632;", permission: "monitor:program:del", isPermission: false, act: this.showAlarmChart }
+          ]
+        },
+        sort: { column: 'value', order: 'desc' },
+        stripe: false,
+        pageNum: 1,
+        pageSize: 10,
+      },
+      indicatorItemPage: [],
+      showfilterPanel: true,
+    }
+  },
+  created() {
+    this.form.resourceClass = this.$route.query.resourceClass
+    this.form.id = this.$route.params.id
+    this.getAlarm()
+  },
+  methods: {
+    getAlarm() {
+      this.showfilterPanel = false
+      alarmService.getAlarm(this.form.id).then(res => {
+        if(res.status == 200) {
+          this.form = res.data? res.data: {}
+          if(res.data) {
+            this.$set(this.form, 'duration', this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.createdTime))
+            this.getMetrics()
+          }
+          if(this.form.alarmStatus == 'ALARM') {
+            this.isBeeper = true
+          } else {
+            this.isBeeper = false
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    getMetrics() {
+      metricsService.getMetrics(this.form.indicatorId).then(res => {
+        if(res.status == 200) {
+          this.columns = res.data.items
+          this.showfilterPanel = true
+          this.indicatorItemPage = []
+          if(this.form.alarmValue) {
+            const alarmValue = JSON.parse(this.form.alarmValue)
+            alarmValue.forEach(item => {
+              const entry = Object.entries(item)[0]
+              const indicatorItemName = entry[0]
+              const indicatorItemValue = entry[1]
+              const indicatorItem = this.columns.find(c => c.name === indicatorItemName)
+
+              this.indicatorItemPage.push({
+                itemName: indicatorItemName,
+                itemLabel: indicatorItem.label,
+                value: indicatorItemValue,
+                unit: indicatorItem.unit,
+                keyValue: this.form.indicatorKey
+              })
+            })
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    goback() {
+      this.$toPage({
+        name: 'alarm'
+      }, true)
+    },
+    //参数是告警时间，返回的是告警时长
+    alarmDuration(time1, time2) {
+      let now = Math.floor((time1 - time2) / 1000);
+      let h = 0;
+      let m = 0;
+      let s = 0;
+      let d = 0;
+      if (now < 60) {
+        s = now
+        return (s + "秒")
+      } else if (now >= 60 && now < 3600) {
+        m = Math.floor(now / 60)
+        s = now % 60
+        return (m + "分" + s + "秒")
+      } else if (now >= 3600 && now < 86400) {
+        h = Math.floor(now / 3600)
+        m = Math.floor((now % 3600) / 60)
+        s = now % 60
+        return (h + "时" + m + "分" + s + "秒")
+      } else {
+        d = Math.floor(now / 86400)
+        h = Math.floor((now % 86400) / 3600)
+        m = Math.floor((now % 3600) / 60)
+        s = now % 60
+        return (d + "天" + h + "时" + m + "分" + s + "秒")
+      }
+    },
+    popConfirmAlarm() {
+      this.confirmForm.alarmId = this.form.id
+      this.confirmForm.confirmInfo = ""
+      this.dialogConfirmVisible = true
+    },
+    confirmAlarm() {
+      this.$refs.confirmForm.validate(async (valid) => {
+        if (valid) {
+          alarmService.confirmAlarm(this.confirmForm).then(res => {
+            if(res.status === 200) {
+              this.$message({
+                message: '确认成功',
+                type: 'success',
+              });
+              this.getAlarm()
+              this.dialogConfirmVisible = false
+            } else {
+              this.$message.error(res.message);
+            } 
+          })
+        } else {
+          return false
+        }
+      })
+    },
+    recoverAlarm() {
+      this.doRecoverAlarm()
+    },
+    doRecoverAlarm() {
+      this.$confirm('确认恢复吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        alarmService.recoverAlarm(this.form.id).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '恢复成功',
+              type: 'success',
+            });
+            this.getAlarm()
+          } else {
+            this.$message.error(res.message);
+          } 
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
+    refreshDuration() {
+      if(this.form) {
+        this.form.duration = this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.createdTime)
+        if(this.form.alarmStatus == 'ALARM') {
+          this.isBeeper = true
+        } else {
+          this.isBeeper = false
+        }
+      }
+    },
+    showRecoverChart(row) {
+      this.newMetricsForm.itemName = row.itemName
+      this.newMetricsForm.itemLabel = row.itemLabel
+      this.newMetricsForm.unit = row.unit
+      this.newMetricsForm.keyValue = row.keyValue
+      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? this.form.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: this.form.indicatorLabel + '-' + row.itemLabel
+      this.showRecoverChartVisible = true
+    },
+    showAlarmChart(row) {
+      this.newMetricsForm.itemName = row.itemName
+      this.newMetricsForm.itemLabel = row.itemLabel
+      this.newMetricsForm.unit = row.unit
+      this.newMetricsForm.keyValue = row.keyValue
+      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? this.form.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: this.form.indicatorLabel + '-' + row.itemLabel
+      this.showAlarmChartVisible = true
+    },
+    formatterTime(time) {
+      if(!time) {
+        return ''
+      }
+      return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+    }
+  },
+};
