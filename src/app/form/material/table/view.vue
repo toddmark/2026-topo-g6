@@ -14,16 +14,16 @@
       :close-on-click-modal="false" :close-on-press-escape="false">
       <form-body v-model="add.data" ref="add_form" :form="formInstance" :mode="{ type: 'add' }" style="height: 600px"></form-body>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="confirmAdd">确 定</el-button>
-        <el-button type="primary" @click="closeAdd">取 消</el-button>
+        <el-button type="primary" @click="closeAdd">取消</el-button>
+        <el-button type="primary" @click="confirmAdd">确定</el-button>
       </span>
     </el-dialog>
     <el-dialog :visible.sync="edit.show" title="编辑" width="65%" top="9vh"
       :close-on-click-modal="false" :close-on-press-escape="false">
       <form-body v-model="edit.data" ref="edit_form" :form="formInstance" :mode="{ type: 'edit' }" style="height: 600px"></form-body>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="confirmEdit">确 定</el-button>
-        <el-button type="primary" @click="closeEdit">关 闭</el-button>
+        <el-button type="primary" @click="closeEdit">关闭</el-button>
+        <el-button type="primary" @click="confirmEdit">确定</el-button>
       </span>
     </el-dialog>
   </el-form>

@@ -36,9 +36,9 @@
         </el-row>
       </el-form>
       <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeImport">关闭</hite-button>
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(true)">导入(删除已有)</hite-button>
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(false)">导 入</hite-button>
-        <hite-button @click="closeImport">关 闭</hite-button>
       </div>
     </el-dialog>
   </div>

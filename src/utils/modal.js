@@ -6,8 +6,8 @@ function confirm(title,msg,func,cancelFunc) {
   MessageBox.confirm(msg, title, {
     cancelButtonClass: 'el-button--mini',
     confirmButtonClass: 'el-button--mini',
-    cancelButtonText: '取 消',
-    confirmButtonText: '确 定',
+    cancelButtonText: '取消',
+    confirmButtonText: '确定',
     type: 'error'
   }).then(() => {
     func();

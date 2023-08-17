@@ -35,8 +35,8 @@
       :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false" append-to-body>
       <div style="height: 10px"></div>
       <div>
-        <hite-form v-model="act.params" label-width="150px" :disabled="act.started">
-          <hite-row :span="24" :gutter="20"  style="margin-right: 20px" v-if="act.tool.name == 'ping'">
+        <hite-form v-model="act.params" label-width="120px" :disabled="act.started">
+          <hite-row :span="24" :gutter="20"  style="margin-right: 25px" v-if="act.tool.name == 'ping'">
             <hite-col :span="12">
               <hite-form-item label="IP">
                 <hite-input v-model="act.params.ipAddress" maxlength="20" placeholder="请输入" />
@@ -63,11 +63,11 @@
               </hite-form-item>
             </hite-col> -->
           </hite-row>
-          <hite-row :span="24" :gutter="20"  style="margin-right: 20px" v-if="act.started == true">
+          <hite-row :span="24" :gutter="20"  style="margin-right: 25px">
             <hite-col :span="24">
               <hite-form-item label="执行结果">
-                <div style="background-color: rgba(23, 23, 23, 1);height: 240px;width: 789px;">
-                  <span style="width: 367px; height: 132px; overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
+                <div style="background-color: rgba(23, 23, 23, 1); height: 240px; width: 100%;">
+                  <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
                     font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                     text-align: left; line-height: 22px; margin: 16px 0 0 16px;" v-html="act.result"></span>
                 </div>
@@ -77,8 +77,8 @@
         </hite-form> 
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" :disabled="act.started == true" @click="executeTool">执 行</el-button>
-        <el-button type="primary" @click="closeTool">关 闭</el-button>
+        <el-button type="primary" @click="closeTool">关闭</el-button>
+        <el-button type="primary" :disabled="act.started == true" @click="executeTool">执行</el-button>
       </span>
     </el-dialog>
   </div>

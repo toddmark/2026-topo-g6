@@ -17,8 +17,8 @@
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确 定</el-button>
-        <el-button type="primary" @click="closeSelect">取 消</el-button>
+        <el-button type="primary" @click="closeSelect">取消</el-button>
+        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </el-dialog>
   </el-col>

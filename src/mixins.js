@@ -50,8 +50,8 @@ Vue.mixin({
           this.$confirm(this.dirtyInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
-            cancelButtonText: "取 消",
-            confirmButtonText: "确 定",
+            cancelButtonText: "取消",
+            confirmButtonText: "确定",
             type: "warning"
           }).then(() => {
             this._switchPage(to);
@@ -96,8 +96,8 @@ Vue.mixin({
         this.$confirm(this.dirtyInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
-          cancelButtonText: "取 消",
-          confirmButtonText: "确 定",
+          cancelButtonText: "取消",
+          confirmButtonText: "确定",
           type: "warning"
         }).then(() => {
           this._deleteCache();
@@ -114,8 +114,8 @@ Vue.mixin({
         this.$confirm(this.dirtyInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
-          cancelButtonText: "取 消",
-          confirmButtonText: "确 定",
+          cancelButtonText: "取消",
+          confirmButtonText: "确定",
           type: "warning"
         }).then(() => {
           this._deleteCache();

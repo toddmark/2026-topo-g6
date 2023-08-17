@@ -16,14 +16,14 @@
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确 定</el-button>
-        <el-button type="primary" @click="closeSelect">取 消</el-button>
+        <el-button type="primary" @click="closeSelect">取消</el-button>
+        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </el-dialog>
     <el-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh"  :close-on-click-modal="false" :close-on-press-escape="false" append-to-body>
       <span>表单预览组件，暂时放空</span>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeDetail">确 定</el-button>
+        <el-button type="primary" @click="closeDetail">确定</el-button>
       </span>
     </el-dialog>
   </el-col>
