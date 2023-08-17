@@ -5,7 +5,7 @@
         <div class="left-flexible-wrapper">
           <ul class="hite-ul">
             <li :class="type == '1' ? 'usual-li active' : 'usual-li'" @click="typeClick('1')">告警</li>
-            <li :class="type == '2' ? 'usual-li active' : 'usual-li'" @click="typeClick('2')">通知</li>
+            <!-- <li :class="type == '2' ? 'usual-li active' : 'usual-li'" @click="typeClick('2')">通知</li> -->
           </ul>
         </div>
       </div>

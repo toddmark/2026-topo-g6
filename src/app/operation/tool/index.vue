@@ -42,18 +42,18 @@
                 <hite-input v-model="act.params.ipAddress" maxlength="20" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
-            <!-- <hite-col :span="12">
-              <hite-form-item label="命令等待时间(毫秒)">
-                <el-input-number v-model="act.params.wParam" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
-              </hite-form-item>
-            </hite-col> -->
             <hite-col :span="12">
-              <hite-form-item label="制定ping包数量">
+              <hite-form-item label="超时时间(毫秒)">
+                <el-input-number v-model="act.params.packageTimeout" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="包数量">
                 <el-input-number v-model="act.params.packageCount" :min="1" :max="100" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="指定包大小(字节)">
+              <hite-form-item label="包大小(字节)">
                 <el-input-number v-model="act.params.packageSize" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>

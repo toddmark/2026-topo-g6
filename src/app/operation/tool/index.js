@@ -4,7 +4,7 @@ import websocket from "@/utils/websocket.js";
 const parmsMap = {
   "ping": {
     ipAddress: "",
-    // wParam: 50,
+    packageTimeout: 50,
     packageSize: 50,
     packageCount: 5
   }
