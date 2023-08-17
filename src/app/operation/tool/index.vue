@@ -35,7 +35,7 @@
       :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false" append-to-body>
       <div style="height: 10px"></div>
       <div>
-        <hite-form v-model="act.params" label-width="150px">
+        <hite-form v-model="act.params" label-width="150px" :disabled="act.started">
           <hite-row :span="24" :gutter="20"  style="margin-right: 20px" v-if="act.tool.name == 'ping'">
             <hite-col :span="12">
               <hite-form-item label="IP">
