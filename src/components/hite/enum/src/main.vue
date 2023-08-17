@@ -1,7 +1,6 @@
 <template>
-  <span
-  >
-  {{ this.selValue }}
+  <span class="enum-text">
+    {{ this.selValue }}
     <slot></slot>
   </span>
 </template>
@@ -96,3 +95,8 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+  .enum-text {
+    color: var(--input__inner-color);
+  }
+</style>

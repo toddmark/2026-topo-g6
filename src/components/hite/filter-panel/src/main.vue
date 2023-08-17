@@ -63,7 +63,7 @@
 <script src="./main.js"></script>
 <style lang="scss">
   .filter-panel-container {
-    background: transparent;
+    background: #F5F5F5;
     .filter-panel-header {
       height: 36px;
       border: 1px solid #20242F;

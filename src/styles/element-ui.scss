@@ -168,6 +168,11 @@
   color: var(--el-form-item__label-color);
 }
 
+.el-form-item--mini .el-form-item__content,
+.el-form-item__content {
+  line-height: 32px;
+}
+
 .el-row .el-form-item {
   margin-bottom: 16px;
 }
