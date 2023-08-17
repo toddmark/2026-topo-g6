@@ -43,8 +43,8 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="超时时间(毫秒)">
-                <el-input-number v-model="act.params.packageTimeout" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
+              <hite-form-item label="超时时间(秒)">
+                <el-input-number v-model="act.params.packageTimeout" :min="1" :max="5" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
