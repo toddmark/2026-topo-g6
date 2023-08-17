@@ -49,12 +49,12 @@
             </hite-col> -->
             <hite-col :span="12">
               <hite-form-item label="制定ping包数量">
-                <el-input-number v-model="act.params.nParam" :min="1" :max="100" controls-position="right" placeholder="请输入" />
+                <el-input-number v-model="act.params.packageCount" :min="1" :max="100" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="指定包大小(字节)">
-                <el-input-number v-model="act.params.lParam" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
+                <el-input-number v-model="act.params.packageSize" :min="10" :max="1000" controls-position="right" placeholder="请输入" />
               </hite-form-item>
             </hite-col>
             <!-- <hite-col :span="12">

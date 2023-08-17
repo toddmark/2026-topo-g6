@@ -5,8 +5,8 @@ const parmsMap = {
   "ping": {
     ipAddress: "",
     // wParam: 50,
-    lParam: 50,
-    nParam: 5
+    packageSize: 50,
+    packageCount: 5
   }
 }
 
