@@ -8,6 +8,15 @@ const getTools = (meta) => {
   })
 }
 
+const executeTool = (params) => {
+  return monitorRequest({
+    url: '/api/v1/tool/execute',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   getTools,
+  executeTool
 }

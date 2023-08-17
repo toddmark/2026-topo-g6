@@ -1,5 +1,6 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import toolService from '@/api/operation/toolervice.js';
+import websocket from "@/utils/websocket.js";
 
 export default {
   components: {
@@ -18,7 +19,9 @@ export default {
       act:{
         tool: null,
         visible: false,
-        params: {}
+        params: {},
+        started: false,
+        result: ""
       }
     }
   },
@@ -58,14 +61,33 @@ export default {
     },
     openAct(tool, index){
       this.act.tool = tool;
+      let topic = "tool_" + tool.name + this.$store.getters.userInfo.id + new Date().getTime();
+      this.act.topic = topic;
+      websocket.subscribe(topic, "tool-execute", this.onMessage)
       this.act.visible = true;
     },
     executeTool(){
+      let params = { executeType: "sync", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
+      toolService.executeTool(params).then(res => {
+        if (res.status == 200) {
+          this.act.started = true;
+        } else {
+          this.$message.error("执行失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("执行失败:" + err);
+      })
     },
     closeAct(){
       this.act.visible = false;
       this.act.tool = null;
+      this.act.topic = "";
       this.act.params = {};
+      this.act.started = false;
+      this.act.result = "";
+    },
+    onMessage(message){
+      this.act.result = this.act.result + "----" + JSON.stringify(message);
     }
   },
 };
