@@ -92,7 +92,11 @@ export default {
       if (this.show) {
         this.show = false;
       } else {
-        let params = { pageNum: 1, pageSize: 1000000, status:"2", sort: { column: "updatedTime", order: "desc" } };
+        this.show = true;
+      }
+    },
+    loadList(){
+      let params = { pageNum: 1, pageSize: 1000000, status:"2", sort: { column: "updatedTime", order: "desc" } };
         userService.pageMessage(params).then(res => {
           if (res.status == 200) {
             for(let row of res.data.rows){
@@ -112,8 +116,6 @@ export default {
         }).catch(err => {
           console.log(err);
         })
-        this.show = true;
-      }
     },
     loadTotal() {
       userService.getMessageCount(0).then(res => {
@@ -129,6 +131,7 @@ export default {
     clickAlarm(item){
       userService.readMessage(item.id).then(res => {
         if (res.status == 200) {
+          this.show = false;
           this.$toPage()
         } else {
           this.$message.error("已读消息失败：" + res.message);
@@ -152,6 +155,7 @@ export default {
       })
     },
     toAll(){
+      this.show = false;
       this.$toPage("message");
     },
     getLevelStatusColor(level) {
@@ -167,6 +171,15 @@ export default {
         return this.theme === 'light'? "urgency-light": "urgency-dark"
       }
     },
+  },
+  watch: {
+    count: {
+      handler(val){
+        if(val){
+          this.loadList();
+        }
+      }
+    }
   }
 }
 </script>
