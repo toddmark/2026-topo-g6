@@ -69,7 +69,13 @@ const readAllMessage = () => {
   })
 }
 
-  
+const delMessage = (idList) => {
+  return opsRequest({
+    url: 'api/v1/notice/message',
+    method: 'delete',
+    data: idList
+  })
+}  
 
 
 export default {
@@ -82,4 +88,5 @@ export default {
   pageMessage,
   readMessage,
   readAllMessage,
+  delMessage,
 }

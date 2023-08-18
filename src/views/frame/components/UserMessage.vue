@@ -1,10 +1,13 @@
 <template>
   <div class="user-message-container">
-    <el-badge class="userbar-badge" :value="count" :max="99">
+    <el-badge class="userbar-badge" :value="count" :max="99" v-if="count && count > 0">
       <div class="msg-wrapper" @click="setShow">
         <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
       </div>
     </el-badge>
+    <div class="msg-wrapper" @click="setShow" v-else>
+      <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
+    </div>
     <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }">
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
@@ -188,21 +191,21 @@ export default {
 <style lang="scss">
 .user-message-container {
   .userbar-badge {
-    .msg-wrapper {
-      width: 32px;
-      height: 32px;
-      line-height: 32px;
-      text-align: center;
-      // background: rgba(199, 208, 229, 0.1);
-      // border-radius: 4px 4px 4px 4px;
-      .hite-msg {
-        width: 16px;
-        height: 20px;
-        vertical-align: middle;
-      }
-    }
     .el-badge__content.is-fixed {
       top: 6px;
+    }
+  }
+  .msg-wrapper {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background: rgba(199,208,229,0.1);
+    border-radius: 4px 4px 4px 4px;
+    .hite-msg {
+      width: 16px;
+      height: 20px;
+      vertical-align: middle;
     }
   }
 
