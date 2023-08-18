@@ -69,13 +69,20 @@ export default {
     },
     openAct(tool, index){
       this.act.tool = tool;
-      let topic = "tool_" + tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
-      this.act.topic = topic;
-      websocket.subscribe([topic], "tool-execute", this.onMessage);
+      this.buildTopic();
       let params = parmsMap[tool.name];
       this.act.params = JSON.parse(JSON.stringify(params));
       this.act.result = "";
       this.act.visible = true;
+    },
+    buildTopic(){
+      debugger;
+      if(this.act.topic != null && this.act.topic != ""){
+        websocket.unSubscribe("tool-execute");
+      }
+      let topic = "tool_" + this.act.tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
+      this.act.topic = topic;
+      websocket.subscribe([topic], "tool-execute", this.onMessage);
     },
     executeTool(){
       let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
@@ -102,8 +109,14 @@ export default {
       let messages = msg[this.act.topic];
       if(messages != null){
         for(let message of messages){
-          let line = "<span>" + message + "</span><br/>"
-          this.act.result = this.act.result + line;
+          if(message == this.act.topic + " finish"){
+            this.buildTopic();
+            this.act.started = false;
+            break;
+          }else{
+            let line = "<span>" + message + "</span><br/>"
+            this.act.result = this.act.result + line;
+          }
         }
       }
     }
