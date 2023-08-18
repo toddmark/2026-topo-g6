@@ -71,7 +71,8 @@ export default {
       height: 120px;
       position: absolute;
       right: -10px;
-      top: 250px;
+      top: 50%;
+      transform: translateY(-50%);
       cursor: pointer;
       z-index: 999;
     }
@@ -79,9 +80,7 @@ export default {
   .right {
     flex: 1;
     height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
+    overflow: hidden;
   }
 }
 </style>
