@@ -373,7 +373,7 @@
             font-size: 16px;
             text-align: center;
             font-weight: 400;
-            color: var(--input__inner-color);
+            color: var(--basic-font-color);
           }
         }
       }

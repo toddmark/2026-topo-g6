@@ -267,7 +267,7 @@ export default {
           .msg-content-text {
             font-size: 14px;
             font-weight: 400;
-            color: var(--msg-content-text-color);
+            color: var(--basic-font-color);
             line-height: 26px;
             .content-label {
               font-weight: 600;
@@ -292,7 +292,7 @@ export default {
           line-height: 26px;
           font-size: 14px;
           font-weight: 400;
-          color: var(--msg-content-text-color);
+          color: var(--basic-font-color);
         }
       }
     }

@@ -337,7 +337,7 @@ aside {
       padding-left: 22px;
       font-size: 14px;
       font-weight: 400;
-      color: var(--el-tree-node__content-color);
+      color: var(--basic-font-color);
       cursor: pointer;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -360,7 +360,7 @@ aside {
     padding-right: 8px;
     font-size: 14px;
     font-weight: 400;
-    color: var(--el-tree-node__content-color);
+    color: var(--basic-font-color);
     cursor: pointer;
     &.active {
       background: var(--el-tree-node__content-active-bg);

@@ -97,6 +97,6 @@ export default {
 </script>
 <style lang="scss" scoped>
   .enum-text {
-    color: var(--input__inner-color);
+    color: var(--basic-font-color);
   }
 </style>

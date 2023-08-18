@@ -49,7 +49,7 @@
               </template>
               <template v-else>
                 <el-input  v-model="data.params" v-if="!readonly"></el-input>
-                <span style="color: var(--input__inner-color)" v-else>{{ data.params }}</span>
+                <span style="color: var(--basic-font-color)" v-else>{{ data.params }}</span>
               </template>
             </div>
             <!-- 关联条件 -->
@@ -137,7 +137,7 @@
           height: 100%;
           font-size: 14px;
           font-weight: 400;
-          color: var(--row-class-name-color);
+          color: var(--basic-font-color);
           > div {
             height: 100%;
             padding-left: 12px;
@@ -177,7 +177,7 @@
         line-height: 22px;
         font-size: 14px;
         font-weight: 400;
-        color: var(--row-class-name-color);
+        color: var(--basic-font-color);
         margin: 0;
       }
     }
