@@ -207,7 +207,7 @@
                         </div>
                       </div>
                     </div>
-                    <a class="more-recover" @click="$router.push({name: 'alarmHistoryPage', params:{resourceId: form.resourceId, detectorId: form.detectorId}})">更多</a>
+                    <a class="more-recover" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1" @click="$router.push({name: 'alarmHistoryPage', params:{resourceId: form.resourceId, detectorId: form.detectorId}})">更多</a>
                   </div>
                   <div class="fishbone-head" style="width: 139px; height: 152px;">
                     <svg-icon icon-class="fishbone-head" style="width: 100%; height: 100%;" />

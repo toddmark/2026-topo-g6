@@ -50,7 +50,7 @@ export default {
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
           { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
         operation:{
-          width: 100,
+          width: 70,
           actions: [
             {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", isPermission: false, act: this.popConfirmAlarm},
             {label: "恢复", icon: "&#xe630;", permission: "monitor:alarmRule:del", isPermission: false, act: this.recoverAlarm, validate:(row, index)=>{
@@ -76,7 +76,7 @@ export default {
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
           { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
         operation:{
-          width: 100,
+          width: 70,
           actions: [
             {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", isPermission: false, act: this.popConfirmAlarm},
             {label: "恢复", icon: "&#xe630;", permission: "monitor:alarmRule:del", isPermission: false, act: this.recoverAlarm}
@@ -102,7 +102,7 @@ export default {
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
           { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
         operation:{
-          width: 100,
+          width: 55,
           actions: [
             {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", isPermission: false, act: this.popConfirmAlarm}
           ]

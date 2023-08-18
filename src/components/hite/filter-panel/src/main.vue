@@ -63,7 +63,7 @@
 <script src="./main.js"></script>
 <style lang="scss">
   .filter-panel-container {
-    background: #F5F5F5;
+    background: transparent;
     .filter-panel-header {
       height: 36px;
       border: 1px solid #20242F;
@@ -82,21 +82,23 @@
       }
     }
     .filter-panel-main {
-      border: 1px solid #20242F;
+      border: 1px solid var(--static-table-wrapper-border-color);
       // border-top: 0 none;
       .header-title {
         height: 40px;
         display: flex;
         align-items: center;
-        border-bottom: 1px solid #20242F;
+        background: var(--header-row-class-name-bg);
+        color: var(--header-row-class-name-color);
+        border-bottom: 1px solid var(--header-row-class-name-border-color);
         .col {
           height: 100%;
           line-height: 38px;
           padding-left: 12px;
           padding-right: 12px;
-          color: #fff;
+          color: var(--header-row-class-name-color);
           &:nth-child(n+2) {
-            border-left: 1px solid #20242F;
+            border-left: 1px solid var(--header-row-class-name-border-color);
           }
         }
       }
@@ -111,7 +113,7 @@
           height: 100%;
           font-size: 14px;
           font-weight: 400;
-          color: #fff;
+          color: var(--row-class-name-color);
           > div {
             height: 100%;
             padding-left: 12px;
