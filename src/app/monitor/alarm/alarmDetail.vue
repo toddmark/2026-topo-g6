@@ -340,10 +340,10 @@
           flex-direction: column;
           align-items: flex-start;
           justify-content: space-between;
+          color: var(--basic-font-color);
           .msg-text-date {
             font-size: 14px;
             font-weight: 400;
-            color: #262626;
             height: 18px;
             line-height: 18px;
             border-bottom: 1px solid #929292;
@@ -352,7 +352,6 @@
           .msg-text-status {
             font-size: 14px;
             font-weight: 400;
-            color: #262626;
             height: 22px;
             line-height: 22px;
             .enum-text {
@@ -416,7 +415,7 @@
         height: 22px;
         font-size: 14px;
         font-weight: 400;
-        color: #262626;
+        color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
         >span:first-child {
@@ -439,7 +438,7 @@
           padding: 10px;
           font-size: 14px;
           font-weight: 400;
-          color: #262626;
+          color: var(--basic-font-color);
           line-height: 22px;
           word-wrap: break-word;
           text-align: left;
@@ -457,7 +456,7 @@
         height: 22px;
         font-size: 14px;
         font-weight: 400;
-        color: #262626;
+        color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
         >span:first-child {
@@ -480,7 +479,7 @@
           padding: 10px;
           font-size: 14px;
           font-weight: 400;
-          color: #262626;
+          color: var(--basic-font-color);
           line-height: 22px;
           word-wrap: break-word;
           text-align: right;
