@@ -79,29 +79,31 @@ export default {
       if(this.act.topic != null && this.act.topic != ""){
         websocket.unSubscribe("tool-execute");
       }
-      let topic = "tool_" + this.act.tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
-      this.act.topic = topic;
-      websocket.subscribe([topic], "tool-execute", this.onMessage);
+      this.$nextTick(() => {
+        let topic = "tool_" + this.act.tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
+        this.act.topic = topic;
+        websocket.subscribe([topic], "tool-execute", this.onMessage);
+      });
     },
     executeTool(){
-      this.addMessage("开始执行!");
       let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
       toolService.executeTool(params).then(res => {
         if (res.status == 200) {
+          this.addMessage("开始执行!");
           this.act.started = true;
         } else {
           this.addMessage("执行失败:" + res.message);
-          this.$message.error("执行失败:" + res.message);
         }
       }).catch(err => {
         this.addMessage("执行失败:" + err);
-        this.$message.error("执行失败:" + err);
       })
     },
     addMessage(message){
       this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";
-      var end = document.getElementById('message_end')
-      end.scrollIntoView();
+      this.$nextTick(() => {
+        var end = document.getElementById('message_end')
+        end.scrollIntoView();
+      });
     },
     closeTool(){
       websocket.unSubscribe("tool-execute");
