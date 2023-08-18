@@ -66,7 +66,7 @@
           <hite-row :span="24" :gutter="20"  style="margin-right: 25px">
             <hite-col :span="24">
               <hite-form-item label="执行结果">
-                <div style="background-color: rgba(23, 23, 23, 1); height: 240px; width: 100%;">
+                <div style="background-color: rgba(23, 23, 23, 1); height: 240px; width: 100%; overflow:auto;">
                   <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
                     font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                     text-align: left; line-height: 22px; margin: 16px 0 0 16px;" v-html="act.result"></span>

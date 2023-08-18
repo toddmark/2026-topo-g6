@@ -1,5 +1,5 @@
 <template>
-  <el-col :span="24">
+  <div>
     <hite-mul-clear-input :items="meta" paramKey="name" paramLabel="label"
       @closeItem="deleteMeta" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
@@ -21,7 +21,7 @@
         <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </el-dialog>
-  </el-col>
+  </div>
 </template>
 <script>
 import metaService from "@/api/cmdb/metaService";
