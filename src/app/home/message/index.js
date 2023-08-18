@@ -15,7 +15,7 @@ export default {
           topics: "notice_message_" + this.$store.getters.userInfo.id,
         },
         selectMode: "multi",
-        columns: [{ name: "title", label: "告警内容", type: "router", router: { name: "告警" }, width: 300 },
+        columns: [{ name: "title", label: "告警内容", type: "router", router: { name: "alarmDetail", params: { paramKey: 'id', key: "messageId"} }, width: 300 },
         { name: "time", label: "时间", type: Date, width: 100 },
         { name: "alarm_status", label: "类型", type: "template", width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "enum", width: 100 },

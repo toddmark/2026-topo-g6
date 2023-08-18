@@ -40,7 +40,7 @@ export default {
         },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', width:80},
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "createdTime", label: "告警时间", type: Date, width:100},
@@ -68,7 +68,7 @@ export default {
         },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', width:80},
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "createdTime", label: "告警时间", type: Date, width:100},
@@ -92,7 +92,7 @@ export default {
         },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', width:80},
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id", query: 'resourceClass'}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "createdTime", label: "告警时间", type: Date, width:100},

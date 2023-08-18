@@ -19,21 +19,21 @@
       <div class="msg-body">
         <template v-if="list && list.length > 0">
           <div class="notice-message" v-for="(item, index) in list" :key="index">
-            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'" @click.native="() => clickAlarm(item)">
+            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'" @click="() => clickAlarm(item)">
               <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
               <div class="msg-content-text">
                 <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
                 <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
               </div>
             </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click.native="() => clickAlarm(item)">
+            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click="() => clickAlarm(item)">
               <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
               <div class="msg-content-text">
                 <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
                 <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
               </div>
             </div>
-            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
+            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'" @click="() => clickAlarm(item)">
               <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
               <div class="msg-content-text">
                 <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
@@ -132,7 +132,7 @@ export default {
       userService.readMessage(item.id).then(res => {
         if (res.status == 200) {
           this.show = false;
-          this.$toPage()
+          this.$toPage({name: 'alarmDetail', params: {id: item.messageId}})
         } else {
           this.$message.error("已读消息失败：" + res.message);
           console.log(res);

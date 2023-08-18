@@ -85,7 +85,6 @@ export default {
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.resourceClass
     this.form.id = this.$route.params.id
     this.getAlarm()
   },
