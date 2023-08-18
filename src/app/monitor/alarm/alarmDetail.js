@@ -141,6 +141,9 @@ export default {
         name: 'alarm'
       }, true)
     },
+    alarmClick(item) {
+      this.$toPage({name: 'alarmDetail', params: {id: item.id}})
+    },
     //参数是告警时间，返回的是告警时长
     alarmDuration(time1, time2) {
       let now = Math.floor((time1 - time2) / 1000);

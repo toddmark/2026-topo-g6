@@ -252,6 +252,7 @@ export default {
           align-items: center;
           padding: 6px 20px;
           border-radius: 2px 2px 2px 2px;
+          cursor: pointer;
           .msg-content-icon {
             margin-right: 20px;
             .message-icon {

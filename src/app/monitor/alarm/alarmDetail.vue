@@ -120,89 +120,89 @@
                     <div class="fishbone-thorn-wrapper">
                       <div class="fishbone-thorn top-thorn top-thorn1">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 8">
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[7].recoverTime) }}
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[0])">
+                            {{ formatterTime(form.historyAlarmList[0].recoverTime) }}
                           </div>
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[7].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[0].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn bottom-thorn bottom-thorn1">
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 7">
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 2">
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[6].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[1].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[6].recoverTime) }}
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[1])">
+                            {{ formatterTime(form.historyAlarmList[1].recoverTime) }}
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn2">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 6">
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[5].recoverTime) }}
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 3">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[2])">
+                            {{ formatterTime(form.historyAlarmList[2].recoverTime) }}
                           </div>
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[5].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[2].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn bottom-thorn bottom-thorn2">
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 5">
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 4">
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[4].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[3].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[4].recoverTime) }}
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[3])">
+                            {{ formatterTime(form.historyAlarmList[3].recoverTime) }}
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn3">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 4">
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[3].recoverTime) }}
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 5">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[4])">
+                            {{ formatterTime(form.historyAlarmList[4].recoverTime) }}
                           </div>
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[3].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[4].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn bottom-thorn bottom-thorn3">
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 3">
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 6">
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[2].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[5].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[2].recoverTime) }}
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[5])">
+                            {{ formatterTime(form.historyAlarmList[5].recoverTime) }}
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn4">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 2">
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[1].recoverTime) }}
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 7">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[6])">
+                            {{ formatterTime(form.historyAlarmList[6].recoverTime) }}
                           </div>
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[1].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[6].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
                         </div>
                       </div>
                       <div class="fishbone-thorn bottom-thorn bottom-thorn4">
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
-                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 8">
                           <div class="msg-text-status">
-                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[0].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[7].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
                           </div>
-                          <div class="msg-text-date">
-                            {{ formatterTime(form.historyAlarmList[0].recoverTime) }}
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[7])">
+                            {{ formatterTime(form.historyAlarmList[7].recoverTime) }}
                           </div>
                         </div>
                       </div>
@@ -347,6 +347,7 @@
             height: 18px;
             line-height: 18px;
             border-bottom: 1px solid #929292;
+            cursor: pointer;
           }
           .msg-text-status {
             font-size: 14px;
@@ -354,6 +355,9 @@
             color: #262626;
             height: 22px;
             line-height: 22px;
+            .enum-text {
+              color: #52BC47;
+            }
           }
         }
         .top-thorn {
