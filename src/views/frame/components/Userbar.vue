@@ -10,7 +10,7 @@
         </div>
       </div>
       <el-dropdown>
-        <span class="el-dropdown-link" style="padding: 7px; cursor: pointer;">
+        <span class="el-dropdown-link" style="padding: 3px; cursor: pointer;">
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="login-logout">
@@ -355,8 +355,8 @@ export default {
 .userbar-container {
   position:absolute;
   right: 2px;
-  top: 4px;
-  width: 136px;
+  top: 6px;
+  width: 132px;
   display: flex;
   justify-content:space-between;
   align-items: center;
@@ -368,11 +368,11 @@ export default {
     margin-right: 18px;
   }
   .avatar-wraper {
-    padding: 0 5px;
+    padding: 0 2px;
     .avater-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
     }
