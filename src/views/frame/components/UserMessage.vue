@@ -135,6 +135,7 @@ export default {
       userService.readMessage(item.id).then(res => {
         if (res.status == 200) {
           this.show = false;
+          this.loadTotal()
           this.$toPage({name: 'alarmDetail', params: {id: item.messageId}})
         } else {
           this.$message.error("已读消息失败：" + res.message);
