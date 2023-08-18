@@ -22,27 +22,41 @@
             </div>
             <!-- 列名 -->
             <div style="width:200px" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.column" :options="columns" :disabled="readonly" @change="v => columnChange(v, data)"></hite-select>
+              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-if="!readonly"></hite-select>
+              <hite-enum v-model="data.column" :options="columns" v-else > </hite-enum>
             </div>
             <!-- 比较符 -->
             <div style="width:120px;" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.comparison" :enum="'system_comparison'" :disabled="readonly">
+              <hite-select v-model="data.comparison" :enum="'system_comparison'" v-if="!readonly">
               </hite-select>
+              <hite-enum v-model="data.comparison" enum="system_comparison" v-else ></hite-enum>
             </div>
             <!-- 参数 -->
             <div style="width:200px;" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.params" :enum="data.enum" v-if="data.type === 'enum'" :disabled="readonly"></hite-select>
-              <resource-meta
-                v-model="data.params" v-else-if="data.type === 'meta'" :disabled="readonly"
-              ></resource-meta>
-              <hite-select v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]"  v-else-if="data.type === 'boolean'">
-              </hite-select>
-              <el-input  v-model="data.params" :readonly="readonly" v-else></el-input>
+              <template v-if="data.type === 'enum'">
+                <hite-select v-model="data.params" :enum="data.enum" v-if="!readonly"></hite-select>
+                <hite-enum v-model="data.params" :enum="data.enum" v-else > </hite-enum>
+              </template>
+              <template v-else-if="data.type === 'meta'">
+                <resource-meta
+                  v-model="data.params" :disabled="readonly"
+                ></resource-meta>
+              </template>
+              <template v-else-if="data.type === 'boolean'">
+                <hite-select v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]"  v-if="!readonly">
+                </hite-select>
+                <hite-enum v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]" v-else > </hite-enum>
+              </template>
+              <template v-else>
+                <el-input  v-model="data.params" v-if="!readonly"></el-input>
+                <span style="color: var(--input__inner-color)" v-else>{{ data.params }}</span>
+              </template>
             </div>
             <!-- 关联条件 -->
             <div style="width:120px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  :disabled="readonly">
+              <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  v-if="!readonly">
               </hite-select>
+              <hite-enum v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]" v-else > </hite-enum>
             </div>
             <div style="width:120px;" v-else-if="showRelation" :class="{'left-border': showHeader}"></div>
             <!-- 添加/删除按钮 -->
@@ -66,7 +80,7 @@
     background: transparent;
     .filter-panel-header {
       height: 36px;
-      border: 1px solid #20242F;
+      border: 1px solid var(--static-table-wrapper-border-color);
       border-bottom: 0 none;
       padding: 0 12px;
       line-height: 34px;
@@ -103,9 +117,19 @@
         }
       }
       .filter-panel-tree {
-        margin-bottom: -4px;
         .expanded, .is-leaf {
           display: none;
+        }
+        .el-tree-node {
+          margin-top: 4px;
+          
+          .el-tree-node__content {
+            background: var(--filter-panel-el-tree-node-bg);
+            height: 48px;
+          }
+        }
+        >.el-tree-node:first-child {
+          margin-top: 0;
         }
         .custom-tree-node {
           display: flex;
@@ -120,14 +144,14 @@
             padding-right: 12px;
             display: flex;
             align-items: center;
-            justify-content: center;
+            // justify-content: center;
           }
           .left-border {
-            border-left: 1px solid #20242F;
+            border-left: 1px solid var(--header-row-class-name-border-color);
           }
           .node-label {
             height: 100%;
-            background: #20232B;
+            background: var(--filter-panel-node-label-bg);
             text-align: center;
             line-height: 48px;
           }
@@ -153,7 +177,7 @@
         line-height: 22px;
         font-size: 14px;
         font-weight: 400;
-        color: #fff;
+        color: var(--row-class-name-color);
         margin: 0;
       }
     }
