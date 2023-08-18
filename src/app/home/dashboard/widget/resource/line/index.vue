@@ -109,6 +109,6 @@
     width: 100%;
     height: 100%;
     margin: 0 auto;
-    background: #2C303B;
+    background: var(--dashboard-chart-bg);
   }
 </style>
