@@ -49,6 +49,7 @@ export default {
             row.content = content;
           }
           this.page = res.data.rows;
+          this.alarmConfig.total = res.data.total
         } else {
           this.$message.error("读取消息失败：" + res.message);
           console.log(res);
