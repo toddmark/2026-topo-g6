@@ -146,6 +146,7 @@ export default {
       userService.readAllMessage().then(res => {
         if (res.status == 200) {
           this.list.splice(0, this.list.length);
+          this.count = 0;
         } else {
           this.$message.error("全部已读失败：" + res.message);
           console.log(res);

@@ -76,7 +76,6 @@ export default {
       this.act.visible = true;
     },
     buildTopic(){
-      debugger;
       if(this.act.topic != null && this.act.topic != ""){
         websocket.unSubscribe("tool-execute");
       }
@@ -85,16 +84,24 @@ export default {
       websocket.subscribe([topic], "tool-execute", this.onMessage);
     },
     executeTool(){
+      this.addMessage("开始执行!");
       let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
       toolService.executeTool(params).then(res => {
         if (res.status == 200) {
           this.act.started = true;
         } else {
+          this.addMessage("执行失败:" + res.message);
           this.$message.error("执行失败:" + res.message);
         }
       }).catch(err => {
+        this.addMessage("执行失败:" + err);
         this.$message.error("执行失败:" + err);
       })
+    },
+    addMessage(message){
+      this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";
+      var end = document.getElementById('message_end')
+      end.scrollIntoView();
     },
     closeTool(){
       websocket.unSubscribe("tool-execute");
@@ -111,11 +118,11 @@ export default {
         for(let message of messages){
           if(message == this.act.topic + " finish"){
             this.buildTopic();
+            this.addMessage("执行结束!");
             this.act.started = false;
             break;
           }else{
-            let line = "<span>" + message + "</span><br/>"
-            this.act.result = this.act.result + line;
+            this.addMessage(message);
           }
         }
       }
