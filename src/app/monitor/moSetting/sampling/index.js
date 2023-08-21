@@ -13,7 +13,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [{ name: "appId", label: "标识", width: 300 },
-        // { name: "status", label: "状态", type:"enum", enum:"sso_account_status", width: 80},
+        { name: "ip", label: "IP地址", width: 150},
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
         { name: "lastTime", label: "上次访问时间", type: Date, width: 150 },
         { name: "lastLogin", label: "上次登录时间", type: Date, width: 150 },
@@ -33,7 +33,7 @@ export default {
       page: [],
       add:{
         show: false,
-        data: {type: "sampling"}
+        data: {type: "sampling", ip: ""}
       }
     }
 
@@ -61,7 +61,7 @@ export default {
     },
     closeAdd(){
       this.add.show = false;
-      this.add.data = {type: "sampling"};
+      this.add.data = {type: "sampling", ip: ""};
     },
     batchDelete() {
     },

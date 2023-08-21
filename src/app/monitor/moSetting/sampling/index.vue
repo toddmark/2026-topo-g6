@@ -12,8 +12,13 @@
     </div>
     <el-dialog :visible.sync="add.show" title="新增采集器" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false">
-      <el-form>
+      <el-form label-width="150px">
       <el-row>
+          <el-col :span="12">
+            <el-form-item label="IP地址">
+              <hite-ip v-model="add.data.ip"></hite-ip>
+            </el-form-item>
+          </el-col>
           <el-col :span="21">
             <el-form-item label="描述" label-width="150px">
               <hite-input v-model="add.data.description" maxlength="255" type="textarea" :rows="3" placeholder="请输入"></hite-input>
