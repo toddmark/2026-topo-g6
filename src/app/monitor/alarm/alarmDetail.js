@@ -142,6 +142,9 @@ export default {
       }, true)
     },
     alarmClick(item) {
+      if(item.id === this.form.id) { // 该条历史数据就是本详情页的数据，就不用跳转了
+        return
+      }
       this.$toPage({name: 'alarmDetail', params: {id: item.id}})
     },
     //参数是告警时间，返回的是告警时长
@@ -254,6 +257,19 @@ export default {
         return ''
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
-    }
+    },
+    getLevelStatusColor(level) {
+      if (level == "1") {
+        return "hint"
+      } else if (level == "2") {
+        return "general"
+      } else if (level == "3") {
+        return "lurgency"
+      } else if (level == "4") {
+        return "senior"
+      } else if (level == "5") {
+        return "urgency"
+      }
+    },
   },
 };

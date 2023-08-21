@@ -97,6 +97,7 @@ export default {
 </script>
 <style lang="scss" scoped>
   .enum-text {
+    display: inline-block;
     color: var(--basic-font-color);
   }
 </style>

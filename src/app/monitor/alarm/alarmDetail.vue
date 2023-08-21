@@ -26,18 +26,16 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="alarmLevel">
-                      <el-radio-group v-model="form.alarmLevel" disabled class="level-radios">
-                        <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
-                        <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                        <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
-                        <el-radio :label="2"><span class="general">警告</span></el-radio>
-                        <el-radio :label="1"><span class="hint">提示</span></el-radio>
-                      </el-radio-group>
+                      <div class="level-bg" :class="getLevelStatusColor(form.alarmLevel)">
+                        <hite-enum
+                          :value="form.alarmLevel"
+                          enum="monitor_detector_level"
+                        ></hite-enum>
+                      </div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-
                   <hite-col :span="12">
                     <hite-form-item label="资源名称" prop="resourceId">
                       <resource-select v-model="form.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
@@ -496,49 +494,28 @@
     flex-direction: column;
   }
 
-  .level-radios {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    ::v-deep {
-      .el-radio {
-        margin-right: 0;
-      }
-      .el-radio__label {
-        padding-left: 5px;
-      }
-    }
-  }
-
-  .urgency, .senior, .lurgency, .general, .hint {
+  .level-bg {
     display: inline-block;
+    height: 26px;
+    line-height: 26px;
     padding: 0 16px;
-    height: 24px;
-    line-height: 24px;
-    border-radius: 4px 4px 4px 4px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-  .urgency {
-    background: #F84040;
-    color: #FFFFFF;
-  }
-  .senior {
-    background: #AC2DE9;
-    color: #FFFFFF;
-  }
-  .lurgency {
-    background: #F88240;
-    color: #FFFFFF;
-  }
-  .general {
-    background: #F2EB40;
-    color: #90793D;
-  }
-  .hint {
-    background: #44B2FF;
-    color: #FFFFFF;
+    border-radius: 2px 2px 2px 2px;
+    text-align: center;
+    &.urgency {
+      background-color: #F84040;
+    }
+    &.senior {
+      background-color: #AC2DE9;
+    }
+    &.lurgency {
+      background-color: #F88240;
+    }
+    &.general {
+      background-color: #F2EB40;
+    }
+    &.hint {
+      background-color: #44B2FF;
+    }
   }
   
 }

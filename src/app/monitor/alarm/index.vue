@@ -22,12 +22,12 @@
               <hite-button type="primary" permission="monitor:alarmRule:del" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
-              <hite-enum
-                v-if="data.column.name === 'alarmLevel'"
-                :class="getLevelStatusColor(data.row.alarmLevel)"
-                :value="data.row.alarmLevel"
-                enum="monitor_detector_level"
-              ></hite-enum>
+              <div class="level-bg" :class="getLevelStatusColor(data.row.alarmLevel)" v-if="data.column.name === 'alarmLevel'">
+                <hite-enum
+                  :value="data.row.alarmLevel"
+                  enum="monitor_detector_level"
+                ></hite-enum>
+              </div>
               <hite-enum
                 v-if="data.column.name === 'confirmStatus'"
                 :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
@@ -64,20 +64,28 @@
 
 <style lang="scss" scoped>
   .alarm-container {
-    .urgency {
-      color: #F84040;
-    }
-    .senior {
-      color: #AC2DE9;
-    }
-    .lurgency {
-      color: #F88240;
-    }
-    .general {
-      color: #F2EB40;
-    }
-    .hint {
-      color: #44B2FF;
+    .level-bg {
+      display: inline-block;
+      height: 26px;
+      line-height: 26px;
+      padding: 0 16px;
+      border-radius: 2px 2px 2px 2px;
+      text-align: center;
+      &.urgency {
+        background-color: #F84040;
+      }
+      &.senior {
+        background-color: #AC2DE9;
+      }
+      &.lurgency {
+        background-color: #F88240;
+      }
+      &.general {
+        background-color: #F2EB40;
+      }
+      &.hint {
+        background-color: #44B2FF;
+      }
     }
   }
 </style>
