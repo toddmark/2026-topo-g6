@@ -1,5 +1,5 @@
 <template>
-  <div class="app-main-wrapper" style="height: 100%; overflow: auto;">
+  <div class="app-main-wrapper">
     <section class="app-main">
       <keep-alive>
         <router-view :key="key" />
@@ -51,7 +51,8 @@ export default {
     height: 100%;
     width: 100%;
     padding: 0 0px;
-    background-color: var(--main-content-bg-color);
+    // 不能有颜色，会影响拓扑图的辅助线,各模块需自行处理底色即可
+    // background-color: var(--main-content-bg-color);
     position: relative;
   }
 }

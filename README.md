@@ -12,7 +12,7 @@
     src>components>hite 海得公共组件(脱离业务的纯组件)
 
   # 规范说明：在hite目录下先以组件名称（去掉hite-）建立组件目录，组件目录下建立index.js文件，用于输出本组件。在组件目录下新建src文件夹，创建main.vue文件，用来实现组件封装。最后在hite目录下新建index.js文件，用来输出所有需要输出的组件，此文件在入口文件（main.js）注册后，组件即成为全局组件
-    
+
     src>filter/index.js Vue 全局过滤器
     src>icons 动态编译的Svg图片
     src>lang 多语言支持
@@ -21,7 +21,7 @@
     src>styles 全局样式信息
     src>utils 功能工具类
     src>views 目录存放公共框架类页面，如404等
-    
+
     src>mixins.js 全局的mixins
 
   # static 目录存放静态文件，第三方不打包资源等
@@ -53,7 +53,7 @@ npm run echo
 ```
 
 # 开发配置
-端口配置: 
+端口配置:
 浏览器访问 http://localhost: + 端口配置
 
 rest服务器配置

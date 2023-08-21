@@ -1,11 +1,11 @@
 <template>
-  <div class="tree-menu">
-    <div>
+  <div class="tree-menu-container">
+    <div class="search-panel">
       <el-input
         class="tree-search"
         placeholder="关键字查询"
         suffix-icon="el-icon-search"
-        v-model="inputTreeVal"
+        v-model="filterText"
       >
       </el-input>
       <el-popover placement="bottom-start" width="126" trigger="hover">
@@ -29,15 +29,39 @@
           </svg>
         </span>
       </el-popover>
-      <el-tree
-        class="filter-tree"
-        :data="treeData"
-        default-expand-all
-        :filter-node-method="filterNode"
-        ref="tree"
-      >
-      </el-tree>
     </div>
+    <el-tree
+      class="filter-tree"
+      :data="treeData"
+      default-expand-all
+      :filter-node-method="filterNode"
+      ref="tree"
+      draggable
+      highlight-current
+      :allow-drop="allowDrop"
+    >
+      <span class="custom-tree-node" slot-scope="{ node, data }">
+        <svg v-if="!data.isLeaf" class="hite-iconfont">
+          <use xlink:href="#icon-wenjianjia"></use>
+        </svg>
+        <svg v-if="data.isLeaf" class="hite-iconfont">
+          <use xlink:href="#icon-tu"></use>
+        </svg>
+        <span>{{ node.label }}</span>
+        <span>
+          <span class="item-ope">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-xinjian"></use>
+            </svg>
+          </span>
+          <span class="item-ope">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-gengduo"></use>
+            </svg>
+          </span>
+        </span>
+      </span>
+    </el-tree>
 
     <AddTreeNodeVue ref="AddTreeNode" @getNewName="createTreeNode" />
     <!-- <button @click="addNode">Add Node</button> -->
@@ -54,63 +78,16 @@ export default {
   },
   data() {
     return {
-      inputTreeVal: "",
       filterText: "",
-      treeData: [
-        {
-          id: 1,
-          label: "一级 1",
-          children: [
-            {
-              id: 4,
-              label: "二级 1-1",
-              children: [
-                {
-                  id: 9,
-                  label: "三级 1-1-1",
-                },
-                {
-                  id: 10,
-                  label: "三级 1-1-2",
-                },
-              ],
-            },
-          ],
-        },
-        {
-          id: 2,
-          label: "一级 2",
-          children: [
-            {
-              id: 5,
-              label: "二级 2-1",
-            },
-            {
-              id: 6,
-              label: "二级 2-2",
-            },
-          ],
-        },
-        {
-          id: 3,
-          label: "一级 3",
-          children: [
-            {
-              id: 7,
-              label: "二级 3-1",
-            },
-            {
-              id: 8,
-              label: "二级 3-2",
-            },
-          ],
-        },
-      ],
-
+      treeData: [],
       title: "",
     };
   },
   watch: {
+    filterText(val) {
+      console.log("🚀 ~ filterText ~ val:", val);
+      this.$refs.tree.filter(val);
+    },
     currentTreeId(newVal) {
       this.toggleClassNameForCorrectDom(
         this.$refs[`RefTreeNode${newVal}`],
@@ -125,7 +102,15 @@ export default {
     // this.currentTreeId = 1;
   },
   methods: {
+    allowDrop(draggingNode, dropNode, type) {
+      if (dropNode.data.label === "二级 3-1") {
+        return type !== "inner";
+      } else {
+        return true;
+      }
+    },
     filterNode(value, data) {
+      console.log("🚀 ~ filterNode ~ value:", value);
       if (!value) return true;
       return data.label.indexOf(value) !== -1;
     },
@@ -139,8 +124,7 @@ export default {
 
     getCategoryTree() {
       getCategoryTree().then((res) => {
-        const renderTreeData = this.transformServerData(res.data);
-        this.treeData = new Tree(renderTreeData);
+        this.treeData = res.data;
       });
     },
 
@@ -174,13 +158,24 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.tree-menu {
-  margin: 8px 16px;
-  width: 260px;
-
+.tree-menu-container {
+  padding-left: 16px;
+  padding-top: 8px;
+  width: 280px;
+  flex-shrink: 0;
+  border-right: 1px solid #d9d9d9;
+  height: 100vh;
+  background-color: var(--main-content-bg-color);
+  .search-panel {
+    width: 100%;
+  }
   .tree-search {
     width: 212px;
     margin-bottom: 8px;
+  }
+  .hite-iconfont {
+    width: 14px;
+    height: 14px;
   }
   .add-operate-icon {
     float: right;
@@ -192,6 +187,15 @@ export default {
     text-align: center;
     line-height: 32px;
     cursor: pointer;
+    .hite-iconfont {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .item-ope {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
   }
 }
 .popover-menu {
@@ -216,79 +220,6 @@ export default {
 
 <style lang="scss">
 .left-tree-list {
-  .vtl {
-    position: relative;
-    background: var(--main-content-bg-color);
-    // background: var(--menu-bg);
-    // color: var(--menu-text);
-    cursor: pointer;
-    .vtl-node-main {
-      position: relative;
-      height: 35px;
-      &.vtl-active {
-        z-index: 1;
-      }
-      &:hover {
-        background: #cde2f8;
-      }
-      &.current-node {
-        background: #cde2f8;
-      }
-      .vtl-operation {
-        // 不要库自带的操作栏
-        opacity: 0;
-        width: 0;
-        height: 0;
-        overflow: hidden;
-      }
-      .icon {
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        vertical-align: super;
-        margin-right: 4px;
-      }
-      // .vtl-icon-caret-right:before {
-      //   content: "";
-      //   display: block;
-      //   width: 0;
-      //   height: 0;
-      //   border-top: 5px solid transparent;
-      //   border-bottom: 5px solid transparent;
-      //   border-left: 5px solid #C0C4CC;
-      // }
-    }
-    .vtl-node-content {
-      position: relative;
-      width: 220px;
-      .label {
-        display: inline-block;
-        width: 80%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 14px;
-      }
-      .operate {
-        position: absolute;
-        right: 0;
-        .item-ope {
-          display: inline-block;
-          width: 16px;
-          height: 16px;
-        }
-      }
-    }
-  }
-  .vtl-border.vtl-up {
-    height: 5px;
-    position: absolute;
-    width: 100%;
-  }
-  .vtl-operation {
-    position: absolute;
-    right: 0;
-  }
 }
 .el-popover {
   padding: 2px;

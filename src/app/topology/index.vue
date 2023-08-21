@@ -1,35 +1,35 @@
 <template>
-  <div>
+  <div class="topology-edit-container">
     <LeftMenuTree />
-
+    <MainTopo />
   </div>
 </template>
 
 <script>
 import LeftMenuTree from "./leftMenuTree";
+import MainTopo from "./mainTopo";
 
 export default {
-  name: 'TopologyIndex',
+  name: "TopologyIndex",
   components: {
-    LeftMenuTree
+    LeftMenuTree,
+    MainTopo,
   },
 
   data() {
-    return {
-
-    };
+    return {};
   },
 
-  mounted() {
+  mounted() {},
 
-  },
-
-  methods: {
-
-  },
+  methods: {},
 };
 </script>
 
 <style lang="scss" scoped>
-
+.topology-edit-container {
+  display: flex;
+  height: 817px;
+  overflow: hidden;
+}
 </style>
