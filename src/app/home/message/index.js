@@ -15,7 +15,7 @@ export default {
           topics: "notice_message_" + this.$store.getters.userInfo.id,
         },
         selectMode: "multi",
-        columns: [{ name: "title", label: "告警内容", type: "router", router: { name: "alarmDetail", params: { paramKey: 'id', key: "messageId"} }, width: 300 },
+        columns: [{ name: "title", label: "告警内容", type: "template", width: 300 },
         { name: "time", label: "时间", type: Date, width: 100 },
         { name: "alarm_status", label: "类型", type: "template", width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "enum", width: 100 },
@@ -132,5 +132,21 @@ export default {
         })        
       })
     },
+    readAndGoDetail(row) {
+      userService.readMessage(row.id).then(res => {
+        if (res.status == 200) {
+          this.show = false;
+          let setEvent = new Event('setItemEvent')
+          setEvent.key = 'refreshCount'
+          window.dispatchEvent(setEvent)
+          this.$toPage({name: 'alarmDetail', params: {id: row.messageId}})
+        } else {
+          this.$message.error("已读消息失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
+    }
   },
 };

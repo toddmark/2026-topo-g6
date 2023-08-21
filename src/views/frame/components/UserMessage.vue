@@ -87,6 +87,8 @@ export default {
     window.addEventListener("setItemEvent",function(e){
       if(e.key === "theme"){
         _this.theme = e.newValue
+      } else if(e.key === "refreshCount"){
+        _this.loadTotal()
       }
     })
     window.addEventListener('click', function(e) {
