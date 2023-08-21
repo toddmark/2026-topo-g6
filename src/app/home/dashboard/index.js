@@ -27,17 +27,20 @@ export default {
     PerformanceChart,
     LeftRightTemplate,
   },
-  computed: {
+  props:{
+    type: {}
   },
   data(){
     return {
+      dashboardType:this.type,
       dashboardList: [],
       activeId: null,
       currItem: null,
       dialogAddDashboardVisible: false,
       dialogAddWidgetVisible: false,
       addForm: {
-        label: ''
+        label: '',
+        type: this.dashboardType
       },
       addRules: {
         label: [
@@ -84,7 +87,7 @@ export default {
   },
   methods: {
     getDashboardList() {
-      return dashboardService.queryAllDashboard().then(res => {
+      return dashboardService.queryAllDashboard(this.dashboardType).then(res => {
         if(res.status == 200) {
           this.dashboardList = res.data
         } else {
@@ -122,7 +125,8 @@ export default {
     },
     addDashboard() {
       this.addForm = {
-        label: ''
+        label: '',
+        type: this.dashboardType
       }
       this.dialogAddDashboardVisible = true
     },

@@ -343,7 +343,7 @@ export default {
       if(this.config.operation != null){
         let operation = this.config.operation;
         if(operation.actions != null && operation.actions.length > 2){
-          res = (30 * operation.actions.length);
+          res = (35 * operation.actions.length);
         }
 
         if(operation.width != null){

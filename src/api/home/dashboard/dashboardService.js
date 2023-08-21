@@ -7,9 +7,9 @@ const queryDashboardList = (params) => {
     data: params
   })
 }
-const queryAllDashboard = () => {
+const queryAllDashboard = (type) => {
   return opsRequest({
-    url: '/api/v1/index/dashboard/queryList',
+    url: '/api/v1/index/dashboard/queryList/' + type,
     method: 'get',
   })
 }
