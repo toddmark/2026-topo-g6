@@ -27,6 +27,7 @@ export default {
           code: ''
         },
         communicationList: [],
+        currId: null,
         dialogTestVisible: false,
         baseRules: {
           name: [
@@ -58,21 +59,8 @@ export default {
         communicationService.queryCommunicationList().then(res => {
           if(res.status == 200) {
             this.communicationList = res.data
-            const id = this.communicationList[0].id
-            this.getData(id).then(() => {
-              this.$nextTick(() => {
-                document.querySelectorAll('.com-list li').forEach(ele => {
-                  const did = ele.dataset['did']
-                  if(did == id) {
-                    if(!ele.classList.contains('active')) {
-                      ele.classList.add('active')
-                    }
-                  } else {
-                    ele.classList.remove('active')
-                  }
-                })
-              })
-            })
+            this.currId = this.communicationList[0].id
+            this.getData(this.currId)
           } else {
             this.$message.error(res.message);
           }
@@ -152,13 +140,9 @@ export default {
         });
       },
       comClick(item, e) {
-        document.querySelectorAll('.com-list li').forEach(ele => {
-          ele.classList.remove('active')
-        })
-        e.target.classList.add('active')
+        this.currId = item.id
         this.$refs.form.clearValidate()
-        this.form.id = item.id
-        this.getData(this.form.id)
+        this.getData(this.currId)
       },
       openDashBoard() {
         this.dialogDashBoardVisible=true

@@ -310,7 +310,7 @@
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 8px;
-    background: #2C303B;
+    background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
     .table-wrapper {

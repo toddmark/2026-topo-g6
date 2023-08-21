@@ -1,5 +1,5 @@
 <template>
-  <div class="cascader">
+  <!-- <div class="cascader"> -->
     <el-cascader ref="casc" v-model="casValue"
       :options="options"
       :disabled="disabled"
@@ -20,7 +20,7 @@
     >
       <slot></slot>
     </el-cascader>
-  </div>
+  <!-- </div> -->
 </template>
 
 

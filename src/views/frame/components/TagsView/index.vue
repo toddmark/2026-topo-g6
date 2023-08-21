@@ -437,13 +437,13 @@ export default {
     .switch-icon {
       height: 40px;
       line-height: 40px;
-      color: #FFFFFF;
+      color: var(--tags-view-switch-icon-color);
       font-size: 14px;
       top: 0;
     }
     &.inactive {
       .switch-icon {
-        color: #A6A7AB;
+        color: var(--tags-view-switch-icon-inactive-color);
       }
       cursor: not-allowed;
     }

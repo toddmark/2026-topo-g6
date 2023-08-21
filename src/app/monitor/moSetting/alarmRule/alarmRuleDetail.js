@@ -73,6 +73,15 @@ export default {
       alarmRuleService.getAlarmRule(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
+          if(this.form.indicator) {
+            metricsService.getMetrics(this.form.indicator.id).then(res => {
+              if(res.status == 200) {
+                this.columns = res.data.items
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          }
         } else {
           this.$message.error(res.message);
         }

@@ -119,81 +119,10 @@
           </div>
           <div slot="footer" class="dialog-footer">
             <hite-button @click="dialogVisible = false">取消</hite-button>
-            <hite-button type="primary" @click="confirmPassword"
-              >确定</hite-button
+            <hite-button type="primary" @click="confirmPassword">确定</hite-button
             >
           </div>
         </hite-dialog>
-
-        <!-- <hite-dialog
-          destroy-on-close
-          title="重置密码"
-          :visible.sync="dialogVisible"
-          @close="dialogVisible = false"
-          width="30%"
-          height="40%"
-        >
-          <div class="passwordAlert">
-            ！格式要求：字母(不区分大小)+数字+特殊字符组合的6-20位密码
-          </div>
-          <hite-form
-            ref="form"
-            :model="form"
-            label-width="100px"
-            :rules="rules"
-            style="padding-top: 20px"
-          >
-            <hite-form-item label="原密码" prop="oldPassWord">
-              <hite-input
-                v-model="form.oldPassWord"
-                :type="showPwd ? 'text' : 'password'"
-                placeholder="请输入原密码"
-              >
-                <svg-icon
-                  :icon-class="showPwd ? 'eye-see' : 'eye-hidden'"
-                  slot="append"
-                  style="width: 16px; height: 16px"
-                  :class-name="showPwd ? 'eye-see' : 'eye-hidden'"
-                  @click="showPwd = !showPwd"
-                />
-              </hite-input>
-            </hite-form-item>
-            <hite-form-item label="新密码" prop="newPassWord">
-              <hite-input
-                v-model="form.newPassWord"
-                :type="showPwd1 ? 'text' : 'password'"
-                placeholder="请输入原密码"
-              >
-                <svg-icon
-                  :icon-class="showPwd1 ? 'eye-see' : 'eye-hidden'"
-                  slot="append"
-                  style="width: 16px; height: 16px"
-                  :class-name="showPwd1 ? 'eye-see' : 'eye-hidden'"
-                  @click="showPwd1 = !showPwd1"
-                />
-              </hite-input>
-            </hite-form-item>
-            <hite-form-item label="确认密码" prop="confirmPassWord">
-              <hite-input
-                v-model="form.confirmPassWord"
-                :type="showPwd2 ? 'text' : 'password'"
-                placeholder="请输入原密码"
-              >
-                <svg-icon
-                  :icon-class="showPwd2 ? 'eye-see' : 'eye-hidden'"
-                  slot="append"
-                  style="width: 16px; height: 16px"
-                  :class-name="showPwd2 ? 'eye-see' : 'eye-hidden'"
-                  @click="showPwd2 = !showPwd2"
-                />
-              </hite-input>
-            </hite-form-item>
-          </hite-form>
-          <div style="text-align: right; margin: 0">
-            <hite-button @click="dialogVisible = false">取消</hite-button>
-            <hite-button type="primary" @click="editPassword">确定</hite-button>
-          </div>
-        </hite-dialog> -->
       </div>
     </div>
   </div>

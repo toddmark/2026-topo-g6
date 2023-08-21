@@ -57,7 +57,6 @@
 <script src="./index.js"></script>
 <style lang="scss">
 .dashboardMeta-container {
-  background: #1E2128;
   height: 100%;
   .dashboardMeta-main {
     height: 100%;
@@ -73,8 +72,8 @@
         align-items: center;
         height: 40px;
         padding: 0 18px 0 20px;
-        background: #262A35;
-        border: 1px solid #3D4355;
+        background: var(--dashboard-widget-item-header-bg);
+        border: 1px solid var(--dashboard-widget-item-border);
         border-radius: 8px 8px 0 0;
         position: relative;
         &::before {
@@ -90,7 +89,7 @@
         .title {
           font-size: 16px;
           font-weight: 600;
-          color: #FFFFFF;
+          color: var(--basic-font-color);
         }
         .btn-action .btn-action-btn {
           cursor: pointer;
@@ -98,8 +97,8 @@
       }
       .widget-item-body {
         flex: 1;
-        background: #2C303B;
-        border: 1px solid #3D4355;
+        background: var(--dashboard-widget-item-body-bg);
+        border: 1px solid var(--dashboard-widget-item-border);
         border-top: 0 none;
         border-radius: 0 0 8px 8px;
         overflow: hidden;
@@ -113,7 +112,7 @@
           font-size: 16px;
           text-align: center;
           font-weight: 400;
-          color: #fff;
+          color: var(--basic-font-color);
         }
       }
       &.item-header-hide {
@@ -129,7 +128,7 @@
           height: 40px;
           padding: 0 18px 0 20px;
           background: transparent;
-          border: 1px solid #3D4355;
+          border: 1px solid var(--dashboard-widget-item-border);
           border-radius: 8px 8px 0 0;
           z-index: -1;
           opacity: 0;
@@ -161,7 +160,7 @@
         font-size: 16px;
         text-align: center;
         font-weight: 400;
-        color: #fff;
+        color: var(--basic-font-color);
       }
     }
   }

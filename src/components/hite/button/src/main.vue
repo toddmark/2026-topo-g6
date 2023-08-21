@@ -12,8 +12,9 @@
     @click="handleClick"
   >
     <span v-if="!icon && label">{{label}}</span>
-    <svg-icon v-else-if="icon && !icon.startsWith('el-')" :icon-class="icon" style="width: 16px; height: 16px" :style="{opacity: disabled? '0.6': '1'}"/>
-    <i v-else-if="icon" :class="icon" style="width: 16px; height: 16px"/>
+    <svg-icon v-else-if="icon && !icon.startsWith('el-') && !icon.startsWith('&\#x')" :icon-class="icon" style="width: 16px; height: 16px" :style="{opacity: disabled? '0.6': '1'}"/>
+    <i v-else-if="icon && icon.startsWith('el-')" :class="icon" style="width: 16px; height: 16px" :style="{opacity: disabled? '0.6': '1'}"/>
+    <i v-else-if="icon && icon.startsWith('&\#x')" class="iconfont" style="width: 16px; height: 16px" v-html="icon" :style="{opacity: disabled? '0.6': '1'}"/>
     <slot></slot>
   </el-button>
 </template>

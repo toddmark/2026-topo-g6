@@ -86,6 +86,7 @@ export default {
   },
   methods: {
     reloadData(){
+      this.config.pageNum = 1
       this.loadPage();
     },
     onKeywordSearch() {

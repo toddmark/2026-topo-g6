@@ -1,6 +1,6 @@
 <template>
   <el-container style="padding: 0" class="app flex-col">
-    <el-header class="app_header" style="padding: 0; height: 60px;">
+    <el-header class="app_header" style="padding: 0; height: 48px;">
       <div class="header-main">
         <div class="header_logo">
           <div class="log-div">
@@ -10,7 +10,7 @@
               class-name="app-logo"
             />
           </div>
-          <span>工业网管软件</span>
+          <span>工业智能网管软件</span>
         </div>
         <div class="header_menu">
           <div
@@ -24,7 +24,7 @@
       </div>
       <userbar />
     </el-header>
-    <el-container style="position: relative; padding: 0; height: calc(100vh - 60px)">
+    <el-container style="position: relative; padding: 0; height: calc(100vh - 48px)">
       <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
         <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems"/>
         <div class="hidden-right">
@@ -107,7 +107,7 @@
   .left_menu_container {
     position: relative;
     width: 220px;
-    height: calc(100vh - 60px);
+    height: calc(100vh - 48px);
     background: var(--left-menu-bg);
     overflow: hidden;
     .hidden-right {
@@ -171,29 +171,29 @@
 
   .header_logo {
     display: flex;
-    width: 240px;
-    height: 60px;
+    width: 320px;
+    height: 48px;
     padding-left: 17px;
     padding-right: 12px;
     .log-div {
-      line-height: 60px;
+      line-height: 48px;
     }
 
     span {
-      width: 144px;
+      // width: 144px;
       overflow-wrap: break-word;
       // color: rgba(255, 255, 255, 1);
       color: var(--menu-text);
-      font-size: 24px;
+      font-size: 20px;
       text-align: right;
       white-space: nowrap;
-      line-height: 60px;
+      line-height: 48px;
       margin-left: 8px;
     }
   }
 
   .header_menu {
-    height: 60px;
+    height: 48px;
     display: flex;
     flex: 1;
     // margin-left: 15px;
@@ -212,14 +212,14 @@
       }
       // span是字体位置
       span {
-        height: 60px;
+        height: 48px;
         overflow-wrap: break-word;
         color: var(--top-nav-color);
         font-size: 16px;
         font-weight: 600;
         text-align: left;
         white-space: nowrap;
-        line-height: 60px;
+        line-height: 48px;
       }
       &.isActive {
         background: var(--head-menu-bg-active);

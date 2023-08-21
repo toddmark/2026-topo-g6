@@ -1,0 +1,545 @@
+<template>
+  <div class="container alarmDetail-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button type="primary" permission="monitor:alarmRule:del" @click="popConfirmAlarm">确认告警</hite-button>
+        <hite-button type="primary" permission="monitor:alarmRule:del" @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'">人工恢复</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form
+          :model="form"
+          :rules="rules"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse v-model="activeNames">
+            <hite-collapse-item title="告警信息" name="1">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称" prop="alarmLabel">
+                      <hite-input v-model="form.alarmLabel" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警等级" prop="alarmLevel">
+                      <el-radio-group v-model="form.alarmLevel" disabled class="level-radios">
+                        <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                        <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                        <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                        <el-radio :label="2"><span class="general">警告</span></el-radio>
+                        <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                      </el-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+
+                  <hite-col :span="12">
+                    <hite-form-item label="资源名称" prop="resourceId">
+                      <resource-select v-model="form.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警类型" prop="alarmType">
+                      <hite-select v-model="form.alarmType" enum="monitor_detector_type" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="产生时间" prop="createdTime">
+                      <hite-input :value="formatterTime(form.createdTime)" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="持续时间" prop="duration">
+                      <hite-input v-model="form.duration" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="恢复时间" prop="recoverTime">
+                      <hite-input :value="formatterTime(form.recoverTime)" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="恢复原因" prop="recoverReason">
+                      <hite-select v-model="form.recoverReason" enum="alarm_recover_reason" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="告警值" name="2">
+              <main class="content">
+                <hite-form-item label="属性">
+                  <hite-static-table ref="indicatorItemTable" :value="indicatorItemPage" :config="indicatorItemTableConfig">
+                    <template v-slot:row="data">
+                      <span v-if="data.column.name =='value'">
+                        {{ data.row.value + data.row.unit }}
+                      </span>
+                    </template>
+                  </hite-static-table>
+                </hite-form-item>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="告警规则" name="3">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则名称" prop="detectorLabel">
+                      <hite-input v-model="form.detectorLabel" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="指标" prop="indicatorLabel">
+                      <hite-input v-model="form.indicatorLabel" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-form-item label="属性条件" prop="detectorExpression">
+                    <hite-filter-panel v-model="form.detectorExpression" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                  </hite-form-item>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="历史告警" name="4">
+              <main class="content" style="24px 40px 24px 20px;">
+                <div class="fishbone">
+                  <div class="fishbone-tail" style="width: 86px; height: 100px;">
+                    <svg-icon icon-class="fishbone-tail" style="width: 100%; height: 100%;" />
+                  </div>
+                  <div class="fishbone-body">
+                    <svg-icon icon-class="fishbone-body" style="width: calc(100% + 15px); height: 100%; position: absolute; top: 0; left: 0;" />
+                    <div class="fishbone-thorn-wrapper">
+                      <div class="fishbone-thorn top-thorn top-thorn1">
+                        <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[0])">
+                            {{ formatterTime(form.historyAlarmList[0].recoverTime) }}
+                          </div>
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[0].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn bottom-thorn bottom-thorn1">
+                        <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 2">
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[1].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[1])">
+                            {{ formatterTime(form.historyAlarmList[1].recoverTime) }}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn top-thorn top-thorn2">
+                        <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 3">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[2])">
+                            {{ formatterTime(form.historyAlarmList[2].recoverTime) }}
+                          </div>
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[2].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn bottom-thorn bottom-thorn2">
+                        <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 4">
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[3].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[3])">
+                            {{ formatterTime(form.historyAlarmList[3].recoverTime) }}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn top-thorn top-thorn3">
+                        <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 5">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[4])">
+                            {{ formatterTime(form.historyAlarmList[4].recoverTime) }}
+                          </div>
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[4].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn bottom-thorn bottom-thorn3">
+                        <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 6">
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[5].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[5])">
+                            {{ formatterTime(form.historyAlarmList[5].recoverTime) }}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn top-thorn top-thorn4">
+                        <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 7">
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[6])">
+                            {{ formatterTime(form.historyAlarmList[6].recoverTime) }}
+                          </div>
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[6].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fishbone-thorn bottom-thorn bottom-thorn4">
+                        <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
+                        <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 8">
+                          <div class="msg-text-status">
+                            <span>恢复原因：</span><span><hite-enum :value="form.historyAlarmList[7].recoverReason" enum="alarm_recover_reason"></hite-enum></span>
+                          </div>
+                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[7])">
+                            {{ formatterTime(form.historyAlarmList[7].recoverTime) }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <a class="more-recover" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1" @click="$router.push({name: 'alarmHistoryPage', params:{resourceId: form.resourceId, detectorId: form.detectorId}})">更多</a>
+                  </div>
+                  <div class="fishbone-head" style="width: 139px; height: 152px;">
+                    <svg-icon icon-class="fishbone-head" style="width: 100%; height: 100%;" />
+                  </div>
+                </div>
+
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="确认信息" name="5">
+              <main class="msg-container">
+                <template v-for="(item, index) in form.confirmDataList">
+                  <div class="left-msg-container" v-if="index % 2 === 0" :key="item.id">
+                    <div class="msg-head">
+                      <span class="confirm-name">确认人：{{ item.account }}</span>
+                      <span class="confirm-time">确认时间：{{ formatterTime(item.time) }}</span>
+                    </div>
+                    <div class="msg-body">
+                      <div class="confirm-avatar">
+                        <img :src="'ops/api/v1/icon/download/' + item.avatar" v-if="item.avatar" style="height: 100%; width: 100%;" />
+                        <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" />
+                      </div>
+                      <div class="confirm-msg">
+                        {{ item.confirmInfo }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="right-msg-container" v-else  :key="item.id">
+                    <div class="msg-head">
+                      <span class="confirm-name">确认人：{{ item.account }}</span>
+                      <span class="confirm-time">确认时间：{{ formatterTime(item.time) }}</span>
+                    </div>
+                    <div class="msg-body">
+                      <div class="confirm-msg">
+                        {{ item.confirmInfo }}
+                      </div>
+                      <div class="confirm-avatar">
+                        <img :src="'ops/api/v1/icon/download/' + item.avatar" v-if="item.avatar" style="height: 100%; width: 100%;" />
+                        <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" />
+                      </div>
+                    </div>
+                  </div>
+                </template> 
+              </main>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section>
+    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" :show-close="false" :close-on-click-modal="false"
+      @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close>
+      <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
+        class="dialog-form">
+        <hite-form-item label="确认信息" prop="confirmInfo">
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="255" :rows="3"></hite-input>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="历史数据" :visible.sync="showRecoverChartVisible" width="1000px" destroy-on-close>
+      <div class="dialog-wrapper">
+        <history-chart v-if="showRecoverChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="showRecoverChartVisible = false">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="实时数据" :visible.sync="showAlarmChartVisible" width="1000px" destroy-on-close>
+      <div class="dialog-wrapper">
+        <alarm-chart v-if="showAlarmChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="showAlarmChartVisible = false">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-beeper v-if="isBeeper && this.form.alarmStatus === 'ALARM'"  v-show="false" type="timer" :timeout="1"
+      @beep="refreshDuration"></hite-beeper>
+  </div>
+</template>
+
+<script src="./alarmDetail.js">
+</script>
+
+<style lang="scss" scoped>
+.alarmDetail-container {
+  .fishbone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 120px;
+    margin-right: 100px;
+    height: 270px;
+   .fishbone-body {
+      position: relative;
+      flex: 1; 
+      height: 4px; 
+      padding-right: 50px;
+      .more-recover {
+        position: absolute;
+        right: 27px;
+        bottom: 4px;
+        height: 22px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #39ADFF;
+        line-height: 22px;
+      }
+      .fishbone-thorn-wrapper {
+        margin-left: -30px;
+        position: relative;
+        height: 4px;
+        .fishbone-thorn {
+          position: absolute;
+          width: 56px;
+          height: 130px;
+        }
+        .msg-text {
+          width: 190px;
+          height: 60px;
+          padding-left: 38px;
+          padding-top: 6px;
+          padding-bottom: 6px;
+          border: 1px solid #D9D9D9;
+          border-right: 0 none;
+          border-radius: 30px 0 0 30px;
+          position: absolute;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: space-between;
+          color: var(--basic-font-color);
+          .msg-text-date {
+            font-size: 14px;
+            font-weight: 400;
+            height: 18px;
+            line-height: 18px;
+            border-bottom: 1px solid #929292;
+            cursor: pointer;
+          }
+          .msg-text-status {
+            font-size: 14px;
+            font-weight: 400;
+            height: 22px;
+            line-height: 22px;
+            .enum-text {
+              color: #52BC47;
+            }
+          }
+        }
+        .top-thorn {
+          bottom: 4px;
+          .msg-text {
+            top: 0;
+            right: 56px;
+          }
+        }
+        .bottom-thorn {
+          top: 4px;
+          .msg-text {
+            bottom: 0;
+            right: 56px;
+          }
+        }
+        .top-thorn1 {
+          right: 75%;
+          transform: translateX(-21px);
+        }
+        .top-thorn2 {
+          right: 50%;
+          transform: translateX(-21px);
+        }
+        .top-thorn3 {
+          right: 25%;
+          transform: translateX(-21px);
+        }
+        .top-thorn4 {
+          right: 0%;
+          transform: translateX(-21px);
+        }
+        .bottom-thorn1 {
+          right: 75%;
+        }
+        .bottom-thorn2 {
+          right: 50%;
+        }
+        .bottom-thorn3 {
+          right: 25%;
+        }
+        .bottom-thorn4 {
+          right: 0%;
+        }
+      }
+   }
+  }
+  .msg-container {
+    padding: 24px 92px;
+    .left-msg-container {
+      width: 57%;
+      margin-right: auto;
+      .msg-head {
+        padding-left: 56px;
+        text-align: left;
+        height: 22px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+        margin-bottom: 4px;
+        >span:first-child {
+          margin-right: 24px;
+        }
+      }
+      .msg-body {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        .confirm-avatar {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          margin-right: 16px;
+
+        }
+        .confirm-msg {
+          flex: 1;
+          padding: 10px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--basic-font-color);
+          line-height: 22px;
+          word-wrap: break-word;
+          text-align: left;
+          background: rgba(173,211,255,0.4);
+          border-radius: 4px 4px 4px 4px;
+        }
+      }
+    }
+    .right-msg-container {
+      width: 57%;
+      margin-left: auto;
+      .msg-head {
+        padding-right: 56px;
+        text-align: right;
+        height: 22px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+        margin-bottom: 4px;
+        >span:first-child {
+          margin-right: 24px;
+        }
+      }
+      .msg-body {
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        .confirm-avatar {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          margin-left: 16px;
+
+        }
+        .confirm-msg {
+          flex: 1;
+          padding: 10px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--basic-font-color);
+          line-height: 22px;
+          word-wrap: break-word;
+          text-align: right;
+          background: rgba(166,166,166,0.2);
+          border-radius: 4px 4px 4px 4px;
+        }
+      }
+    }
+  }
+
+  .dialog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .level-radios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    ::v-deep {
+      .el-radio {
+        margin-right: 0;
+      }
+      .el-radio__label {
+        padding-left: 5px;
+      }
+    }
+  }
+
+  .urgency, .senior, .lurgency, .general, .hint {
+    display: inline-block;
+    padding: 0 16px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 4px 4px 4px 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .urgency {
+    background: #F84040;
+    color: #FFFFFF;
+  }
+  .senior {
+    background: #AC2DE9;
+    color: #FFFFFF;
+  }
+  .lurgency {
+    background: #F88240;
+    color: #FFFFFF;
+  }
+  .general {
+    background: #F2EB40;
+    color: #90793D;
+  }
+  .hint {
+    background: #44B2FF;
+    color: #FFFFFF;
+  }
+  
+}
+</style>

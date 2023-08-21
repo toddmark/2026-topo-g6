@@ -10,7 +10,7 @@ import PerformanceDialog from './widget/performance/dialog.vue'
 import PerformanceChart from './widget/performance/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
-import LeftRightSwitchTemplate from '@/components/template/left-right-switch-template';
+import LeftRightTemplate from '@/components/template/left-right-template';
 
 export default {
   name: 'dashboard',
@@ -25,7 +25,7 @@ export default {
     Concerned_indicatorsChart,
     PerformanceDialog,
     PerformanceChart,
-    LeftRightSwitchTemplate,
+    LeftRightTemplate,
   },
   computed: {
   },

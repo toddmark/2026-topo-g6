@@ -10,7 +10,7 @@
         </div>
       </div>
       <el-dropdown>
-        <span class="el-dropdown-link" style="padding: 7px; cursor: pointer;">
+        <span class="el-dropdown-link" style="padding: 3px; cursor: pointer;">
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="login-logout">
@@ -355,24 +355,12 @@ export default {
 .userbar-container {
   position:absolute;
   right: 2px;
-  top: 10px;
-  width: 136px;
+  top: 6px;
+  width: 132px;
   display: flex;
   justify-content:space-between;
   align-items: center;
-  .userbar-badge {
-   .msg-wrapper {
-    width: 32px;
-    height: 32px;
-    line-height: 32px;
-    text-align: center;
-    background: rgba(199,208,229,0.1);
-    border-radius: 4px 4px 4px 4px;
-   }
-   ::v-deep .el-badge__content.is-fixed {
-    top: 6px;
-   }
-  }
+  background: var(--head-menu-bg);
   .userbar-right {
     display: flex;
     justify-content: center;
@@ -380,73 +368,13 @@ export default {
     margin-right: 18px;
   }
   .avatar-wraper {
-    padding: 0 5px;
+    padding: 0 2px;
     .avater-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
-    }
-  }
-  .userbar {
-    float: right;
-    width: 200px;
-    height: 60px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
-    background-color: rgb(48, 65, 86);
-
-    .hamburger-container {
-      line-height: 46px;
-      height: 100%;
-      float: left;
-      cursor: pointer;
-      transition: background .3s;
-      -webkit-tap-highlight-color: transparent;
-
-      &:hover {
-        background: rgba(0, 0, 0, .025)
-      }
-    }
-
-    .breadcrumb-container {
-      float: left;
-    }
-
-    .errLog-container {
-      display: inline-block;
-      vertical-align: top;
-    }
-
-    .right-menu {
-      float: right;
-      height: 100%;
-      line-height: 50px;
-
-      &:focus {
-        outline: none;
-      }
-
-      .right-menu-item {
-        display: inline-block;
-        padding: 0 8px;
-        height: 100%;
-        font-size: 18px;
-        color: #5a5e66;
-        vertical-align: text-bottom;
-
-        &.hover-effect {
-          cursor: pointer;
-          transition: background .3s;
-
-          &:hover {
-            background: rgba(0, 0, 0, .025)
-          }
-        }
-      }
-
     }
   }
 }

@@ -36,6 +36,7 @@ const loadResourceMeta = () => {
     metaService.getResourceTree().then(res => {
       if (res.status == 200) {
         let tree = res.data;
+        store.dispatch('meta/cacheResourceTree', tree);
         let map = {};
         walkResource(tree.children, map);
         map[tree.name] = tree;

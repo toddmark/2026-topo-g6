@@ -1,35 +1,63 @@
 <template>
-  <div>
-    <el-badge class="userbar-badge" :value="count" :max="99">
+  <div class="user-message-container">
+    <el-badge class="userbar-badge" :value="count" :max="99" v-if="count && count > 0">
       <div class="msg-wrapper" @click="setShow">
-        <svg-icon icon-class="hite-msg"></svg-icon>
+        <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
       </div>
     </el-badge>
-    <el-card v-show="show" style="position: absolute; width: 400px; top: 55px; right: 2px; z-index: 99;">
-      <div slot="header">
-        <el-button style="float: left; padding: 3px 0" type="text" @click="readAll">全部已读</el-button>
-        <el-button style="float: left; padding: 3px 0" type="text" @click="toAll">全部消息</el-button>
-      </div>
-      <span v-for="(item, index) in list" :key="index">
-        <div class="notice-message">
-          <el-row v-if="item.type == 'alarm'" :span="24" @click.native="() => clickAlarm(item)">
-            <el-col :span="3"><svg-icon icon-class="message-alarm"></svg-icon></el-col>
-            <el-col :span="21">
-              <div>告警时间: {{ item.createdTime }}</div>
-              <div>告警名称: {{ item.title }}</div>
-            </el-col>
-          </el-row>
-          <el-row v-else>
-            <el-col :span="3"><svg-icon icon-class="message-notice"></svg-icon></el-col>
-            <el-col :span="21">
-              <div>消息时间: {{ item.createdTime }}</div>
-              <div>消息名称: {{ item.title }}</div>
-            </el-col>
-          </el-row>
+    <div class="msg-wrapper" @click="setShow" v-else>
+      <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
+    </div>
+    <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard">
+      <div slot="header" class="msg-header">
+        <div class="msg-header-item">
+          <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
+          <el-button style="margin-left: 3px; margin-right: 16px;" type="text" @click="readAll">全部已读</el-button>
         </div>
-      </span>
+        <div class="msg-header-item">
+          <i class="icon-item iconfont" title="全部消息">&#xe635;</i>
+          <el-button style="margin-left: 3px;" type="text" @click="toAll">全部消息</el-button>
+        </div>
+      </div>
+      <div class="msg-body">
+        <template v-if="list && list.length > 0">
+          <div class="notice-message" v-for="(item, index) in list" :key="index">
+            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'" @click="() => clickAlarm(item)">
+              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
+              <div class="msg-content-text">
+                <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
+                <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+              </div>
+            </div>
+            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click="() => clickAlarm(item)">
+              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
+              <div class="msg-content-text">
+                <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
+                <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+              </div>
+            </div>
+            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'" @click="() => clickAlarm(item)">
+              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
+              <div class="msg-content-text">
+                <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
+                <div><span class="content-label">通知消息：</span><span>{{ item.title }}</span></div>
+              </div>
+            </div>
+          </div>
+        </template>
+        <div class="no-message" v-else>
+          <div class="no-msg-wrapper">
+            <div class="no-msg-icon">
+              <svg-icon class="no-new-msg" icon-class="no-new-msg"></svg-icon>
+            </div>
+            <div class="no-msg-text">
+              没有新消息
+            </div>
+          </div>
+        </div>
+      </div>
     </el-card>
-    <hite-beeper v-show="false" type="websocket" :topics="'notice_message'" @beep="loadTotal"></hite-beeper>
+    <hite-beeper v-show="false" type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
 
@@ -42,8 +70,10 @@ export default {
   data() {
     return {
       show: false,
-      list: [{ id: 11, createdTime: "111", type:"alarm", title: "fdafadf", level: 1}],
-      count: 0
+      list: [],
+      count: 0,
+      topic: "notice_message_" + this.$store.getters.userInfo.id,
+      theme: 'dark'
     }
   },
   computed: {
@@ -52,15 +82,45 @@ export default {
     this.loadTotal();
   },
   mounted() {
+    this.theme = window.localStorage.getItem('theme') || 'dark'
+    const _this = this
+    window.addEventListener("setItemEvent",function(e){
+      if(e.key === "theme"){
+        _this.theme = e.newValue
+      } else if(e.key === "refreshCount"){
+        _this.loadTotal()
+      }
+    })
+    window.addEventListener('click', function(e) {
+      if(e.target.className === 'msg-wrapper' || e.target.parentNode.className === 'msg-wrapper' || e.target.parentNode.parentNode.className === 'msg-wrapper') {
+        return
+      }
+      if(!_this.$refs.msgCard.$el.contains(e.target)){
+        _this.show = false
+      }
+    })
   },
   methods: {
     setShow() {
       if (this.show) {
         this.show = false;
       } else {
-        let params = { pageNum: 1, pageSize: 1000000, sort: { column: "updatedTime", order: "desc" } };
+        this.show = true;
+      }
+    },
+    loadList(){
+      let params = { pageNum: 1, pageSize: 1000000, status:"2", sort: { column: "updatedTime", order: "desc" } };
         userService.pageMessage(params).then(res => {
           if (res.status == 200) {
+            for(let row of res.data.rows){
+              let content = {};
+              try{
+                content = JSON.parse(row.content);
+              }catch(ex){
+                console.log(ex);
+              }
+              row.content = content;
+            }
             this.list = res.data.rows;
           } else {
             this.$message.error("读取消息失败：" + res.message);
@@ -69,8 +129,6 @@ export default {
         }).catch(err => {
           console.log(err);
         })
-        this.show = true;
-      }
     },
     loadTotal() {
       userService.getMessageCount(0).then(res => {
@@ -86,7 +144,9 @@ export default {
     clickAlarm(item){
       userService.readMessage(item.id).then(res => {
         if (res.status == 200) {
-          this.$toPage("fadfadf", )
+          this.show = false;
+          this.loadTotal()
+          this.$toPage({name: 'alarmDetail', params: {id: item.messageId}})
         } else {
           this.$message.error("已读消息失败：" + res.message);
           console.log(res);
@@ -96,10 +156,11 @@ export default {
       })
       
     },
-    readAll(readAllMessage){
+    readAll(){
       userService.readAllMessage().then(res => {
         if (res.status == 200) {
           this.list.splice(0, this.list.length);
+          this.count = 0;
         } else {
           this.$message.error("全部已读失败：" + res.message);
           console.log(res);
@@ -109,29 +170,175 @@ export default {
       })
     },
     toAll(){
+      this.show = false;
       this.$toPage("message");
+    },
+    getLevelStatusColor(level) {
+      if (level == "1") {
+        return this.theme === 'light'? "hint-light": "hint-dark"
+      } else if (level == "2") {
+        return this.theme === 'light'? "general-light": "general-dark"
+      } else if (level == "3") {
+        return this.theme === 'light'? "lurgency-light": "lurgency-dark"
+      } else if (level == "4") {
+        return this.theme === 'light'? "senior-light": "senior-dark"
+      } else if (level == "5") {
+        return this.theme === 'light'? "urgency-light": "urgency-dark"
+      }
+    },
+  },
+  watch: {
+    count: {
+      handler(val){
+        if(val){
+          this.loadList();
+        }
+      }
     }
   }
 }
 </script>
 
-<style lang="scss" scoped>
-.userbar-badge {
+<style lang="scss">
+.user-message-container {
+  .userbar-badge {
+    .el-badge__content.is-fixed {
+      top: 6px;
+    }
+  }
   .msg-wrapper {
     width: 32px;
     height: 32px;
     line-height: 32px;
     text-align: center;
-    background: rgba(199, 208, 229, 0.1);
+    background: rgba(199,208,229,0.1);
     border-radius: 4px 4px 4px 4px;
+    .hite-msg {
+      width: 16px;
+      height: 20px;
+      vertical-align: middle;
+    }
   }
-}
 
-.notice-message {
-  background-color: rgba(45, 158, 237, 0.15);
-  ;
-  border-radius: 4px;
-  width: 360px;
-  height: 86px;
+  .msg-card {
+    position: absolute; 
+    width: 400px; 
+    top: 55px; 
+    right: 2px; 
+    z-index: 99;
+    padding: 8px 16px 16px 16px;
+    background: var(--main-wrapper-bg);
+    box-shadow: var(--msg-card-box-shadow);
+    border: 1px solid var(--msg-card-border-color);
+
+    .el-card__header {
+      padding: 0;
+      border-bottom: 1px solid var(--msg-card__header_border-bottom);
+    }
+    .msg-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      .msg-header-item {
+        height: 38px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--msg-header-item-color);
+        line-height: 38px;
+        display: flex;
+        align-items: center;
+        .icon-item {
+          font-size: 16px;
+        }
+      }
+    }
+    .msg-body {
+      max-height: 462px;
+      overflow: auto;
+      .notice-message {
+        border-radius: 4px;
+        width: 360px;
+        &:not(&:last-of-type) {
+          margin-bottom: 8px;
+        }
+        .msg-content {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          padding: 6px 20px;
+          border-radius: 2px 2px 2px 2px;
+          cursor: pointer;
+          .msg-content-icon {
+            margin-right: 20px;
+            .message-icon {
+              width: 24px;
+              height: 24px;
+            }
+          }
+          .msg-content-text {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--basic-font-color);
+            line-height: 26px;
+            .content-label {
+              font-weight: 600;
+            }
+          }
+        }
+      }
+      .no-message {
+        height: 462px;
+        .no-msg-wrapper {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .no-new-msg {
+          width: 64px;
+          height: 64px;
+        }
+        .no-msg-text {
+          height: 26px;
+          line-height: 26px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--basic-font-color);
+        }
+      }
+    }
+
+  }
+
+  .urgency-light {
+    background: rgba(248, 64, 64, 0.15);
+  }
+  .senior-light {
+    background: rgba(172, 45, 233, 0.15)
+  }
+  .lurgency-light {
+    background: rgba(248, 130, 64, 0.15)
+  }
+  .general-light {
+    background: rgba(242, 235, 64, 0.15)
+  }
+  .hint-light {
+    background: rgba(68, 178, 255, 0.15)
+  }
+  .urgency-dark {
+    background: rgba(248, 64, 64, 0.2);
+  }
+  .senior-dark {
+    background: rgba(172, 45, 233, 0.2)
+  }
+  .lurgency-dark {
+    background: rgba(248, 130, 64, 0.2)
+  }
+  .general-dark {
+    background: rgba(242, 235, 64, 0.2)
+  }
+  .hint-dark {
+    background: rgba(68, 178, 255, 0.2)
+  }
 }
 </style>

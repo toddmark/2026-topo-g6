@@ -6,6 +6,7 @@ body.dark {
   --text-color: #eee;
   --text-color-hover: #147BF4;
   --test-image: url('https://gd-hbimg.huaban.com/bc822338379d298b4820e02cee47a9b95ac6f34a55873a-2PX28W_fw658webp');
+  --basic-font-color: #FFFFFF;
 
 /*
   组件变量名
@@ -96,8 +97,23 @@ body.dark {
   --el-collapse-item__header-border-color:#3D4355;
   --el-collapse-item__wrap-bg:#2C303B;
 
+  //* filter-panel
+  --filter-panel-node-label-bg: #20232B;
+  --filter-panel-el-tree-node-bg: #272B35;
+
   //* form
   --el-form-item__label-color: #FFFFFF;
+
+  //* 滚动条
+  --scrollbar-track-bg: #3B3F4B;
+  --scrollbar-thumb-bg: #565D6F;
+
+  //* 顶部右侧个人中心
+  --msg-card-bg: #2C303B;
+  --msg-card-box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.25);
+  --msg-card-border-color: #3E4455;
+  --msg-card__header_border-bottom: #3D4355;
+  --msg-header-item-color: #39ADFF;
 
   // *中间主体区
   --right-main-section-border-left: #343A45;
@@ -110,12 +126,22 @@ body.dark {
   --tags-view-border-color: #3D4355;
   --tags-view-item-color: #ffffff;
   --tags-view-item-active-color: #ffffff;
+  --tags-view-switch-icon-color: #FFFFFF;
+  --tags-view-switch-icon-inactive-color: #A6A7AB;
 
   // * page-layout
   --main-wrapper-bg: #2C303B;
   --leftside-body-bg: #2C303B;
   --rightside-body-bg: #2C303B;
   --leftside-body-border-color: #3D4355;
+
+  //* 仪表盘
+  --dashboard-widget-item-header-bg: #262A35;
+  --dashboard-widget-item-body-bg: #2C303B;
+  --dashboard-widget-item-border: #3D4355;
+  --dashboard-action-box-bg: #313541;
+  --dashboard-action-box-hover-bg: rgba(49,53,65,0.8);
+  --dashboard-chart-bg: #2C303B;
 
   /*
     页面变量名

@@ -1,10 +1,10 @@
 <template>
   <div class="container communication-container">
-    <left-right-template :leftWidth="260" height="100%" containerBackGroundColor="#2C303B">
+    <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
-          <ul class="com-list">
-            <li v-for="item in communicationList" :key="item.id" :data-did="item.id" @click="comClick(item, $event)">{{ item.name }}</li>
+          <ul class="hite-ul">
+            <li v-for="item in communicationList" :class="['usual-li', {active: (item.id === currId)}]" :key="item.id" :data-did="item.id" @click="comClick(item, $event)">{{ item.name }}</li>
           </ul>
         </div>
       </div>
@@ -110,33 +110,6 @@
 
 <style lang="scss">
   .communication-container {
-    .left-flexible-wrapper{
-      .com-list, .com-list li {
-        outline-style: none;
-        list-style: none;
-      }
-      .com-list {
-        padding-left: 0;
-        margin-top: 0;
-        margin-bottom: 0;
-        height: 100%;
-        overflow: auto;
-        li {
-          font-size: 14px;
-          font-weight: 400;
-          color: #FFFFFF;
-          cursor: pointer;
-          height: 30px;
-          line-height: 30px;
-          padding: 0 16px;
-          &.active {
-            color: #FFF;
-            background: #147BF4;
-            opacity: 0.8;
-          }
-        }
-      }
-    }
     .btns-wrapper {
       margin-bottom: 12px;
     }

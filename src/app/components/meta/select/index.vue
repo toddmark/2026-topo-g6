@@ -1,5 +1,5 @@
 <template>
-  <el-col :span="24">
+  <div>
     <hite-mul-clear-input :items="meta" paramKey="name" paramLabel="label"
       @closeItem="deleteMeta" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
@@ -17,11 +17,11 @@
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确 定</el-button>
-        <el-button type="primary" @click="closeSelect">取 消</el-button>
+        <el-button type="primary" @click="closeSelect">取消</el-button>
+        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </el-dialog>
-  </el-col>
+  </div>
 </template>
 <script>
 import metaService from "@/api/cmdb/metaService";
@@ -121,7 +121,7 @@ export default {
       this.select.item = null;
       this.select.page = [];
       this.select.show = false;
-    }
+    },
   }
 }
 </script>

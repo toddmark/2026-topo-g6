@@ -1,10 +1,10 @@
 <template>
   <div class="container dashboard-container">
-    <left-right-switch-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="260" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <hite-permission-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
-        <ul class="dashboard-ul">
-          <li :class="['dashboard-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
+        <ul class="hite-ul">
+          <li :class="['tooltip-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
             <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
               <div class="label" @click="handleItem(item.id)">
                 {{ item.label }}
@@ -123,7 +123,7 @@
           </p>
         </div>
       </div>
-    </left-right-switch-template>
+    </left-right-template>
     <hite-dialog
       title="新增仪表盘"
       :visible.sync="dialogAddDashboardVisible"
@@ -187,37 +187,12 @@
   .dashboard-container {
     height: 100%;
     .leftsideBody {
-      .dashboard-ul {
-        padding: 0;
-        margin: 0;
+      .hite-ul {
         padding-top: 13px;
         height: calc(100% - 32px);
-        overflow-y: auto;
-        .dashboard-li {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          height: 32px;
-          line-height: 32px;
-          padding-left: 0px;
-          padding-right: 8px;
-          position: relative;
-          &.active {
-            background: rgba(20,123,244,0.2);
-          }
-          &:not(.rename):hover {
-              background: rgba(20,123,244,0.2);
-          }
-          .label {
-            flex: 1;
-            padding-left: 22px;
-            font-size: 14px;
-            font-weight: 400;
-            color: #fff;
-            cursor: pointer;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            overflow: hidden;
+        .tooltip-li {
+          &.rename {
+            background: none;
           }
           .label-input {
             flex: 1;
@@ -226,7 +201,6 @@
             margin-right: 5px;
             font-size: 14px;
             font-weight: 400;
-            color: #FFFFFF;
           }
           .li-btn {
             width: 20px;
@@ -243,6 +217,7 @@
       }
     }
     .rightsideBody {
+      padding: 0;
       .action-box-view-wrapper {
         position: relative;
         width: 100%;
@@ -254,7 +229,7 @@
           justify-content: flex-start;
           align-items: center;
           display: none;
-          background: rgba(49,53,65,0.8);
+          background: var(--dashboard-action-box-hover-bg);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
           padding-left: 8px;
           .el-button {
@@ -276,7 +251,7 @@
           justify-content: flex-start;
           align-items: center;
           height: 100%;
-          background: #313541;
+          background: var(--dashboard-action-box-bg);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
           padding-left: 8px;
           .el-button {
@@ -310,8 +285,8 @@
             align-items: center;
             height: 40px;
             padding: 0 18px 0 20px;
-            background: #262A35;
-            border: 1px solid #3D4355;
+            background: var(--dashboard-widget-item-header-bg);
+            border: 1px solid var(--dashboard-widget-item-border);
             border-radius: 8px 8px 0 0;
             position: relative;
             &::before {
@@ -327,7 +302,7 @@
             .title {
               font-size: 16px;
               font-weight: 600;
-              color: #FFFFFF;
+              color: var(--basic-font-color);
             }
             .btn-action .btn-action-btn {
               cursor: pointer;
@@ -335,8 +310,8 @@
           }
           .widget-item-body {
             flex: 1;
-            background: #2C303B;
-            border: 1px solid #3D4355;
+            background: var(--dashboard-widget-item-body-bg);
+            border: 1px solid var(--dashboard-widget-item-border);
             border-top: 0 none;
             border-radius: 0 0 8px 8px;
             overflow: hidden;
@@ -350,7 +325,7 @@
               font-size: 16px;
               text-align: center;
               font-weight: 400;
-              color: #fff;
+              color: var(--basic-font-color);
             }
           }
           &.item-header-hide {
@@ -366,7 +341,7 @@
               height: 40px;
               padding: 0 18px 0 20px;
               background: transparent;
-              border: 1px solid #3D4355;
+              border: 1px solid var(--dashboard-widget-item-border);
               border-radius: 8px 8px 0 0;
               z-index: -1;
               opacity: 0;
@@ -398,7 +373,7 @@
             font-size: 16px;
             text-align: center;
             font-weight: 400;
-            color: var(--input__inner-color);
+            color: var(--basic-font-color);
           }
         }
       }

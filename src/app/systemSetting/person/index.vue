@@ -1,6 +1,6 @@
 <template>
   <div class="container person-container">
-    <left-right-template :leftWidth="260" height="100%" containerBackGroundColor="#2C303B">
+    <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <org-tree 
           :nodeClick="getOrgPersons"

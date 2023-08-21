@@ -3,7 +3,6 @@
     <left-right-template
       :leftWidth="260"
       height="100%"
-      containerBackGroundColor="#2C303B"
     >
       <div class="leftsideBody" slot="leftside">
         <resource-tree 
