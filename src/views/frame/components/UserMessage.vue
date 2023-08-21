@@ -8,7 +8,7 @@
     <div class="msg-wrapper" @click="setShow" v-else>
       <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
     </div>
-    <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }">
+    <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard">
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
@@ -87,6 +87,14 @@ export default {
     window.addEventListener("setItemEvent",function(e){
       if(e.key === "theme"){
         _this.theme = e.newValue
+      }
+    })
+    window.addEventListener('click', function(e) {
+      if(e.target.className === 'msg-wrapper' || e.target.parentNode.className === 'msg-wrapper' || e.target.parentNode.parentNode.className === 'msg-wrapper') {
+        return
+      }
+      if(!_this.$refs.msgCard.$el.contains(e.target)){
+        _this.show = false
       }
     })
   },
