@@ -105,14 +105,13 @@
 <style lang="scss" scoped>
   .tree-container{
     height: 100%;
-    background: #2C303B;
+    background: var(--main-wrapper-bg);
     margin-right: 5px;
     border-radius: 8px 8px 8px 8px;
     opacity: 1;
-    // border: 1px solid #3D4355;
     font-size: 14px;
     font-weight: 400;
-    color: #FFFFFF;
+    color: var(--basic-font-color);
     line-height: 22px;
     // padding: 20px 16px;
     display: flex;

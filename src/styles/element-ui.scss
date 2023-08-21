@@ -87,7 +87,7 @@
     .el-collapse-item__content {
       font-size: 14px;
       font-weight: 400;
-      color: #FFFFFF;
+      color: var(--basic-font-color);
       padding-bottom: 8px;
     }
   }
@@ -120,43 +120,6 @@
 // ####### element tree组件样式结束 ##########
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
-.el-select-dropdown.el-popper {
-  background-color: $main-background;
-  border: 1px solid $main-border-color;
-
-  &[x-placement^=bottom] {
-    margin-top: 8px;
-  }
-
-  &[x-placement^=top] {
-    margin-bottom: 8px;
-  }
-
-  .el-scrollbar {
-    .el-select-dropdown__item {
-      margin-left: 5px;
-      margin-right: 5px;
-      padding: 0 11px;
-      border-radius: 4px 4px 4px 4px;
-      color: #fff;
-      background-color: $main-background;
-
-      &:hover {
-        background-color: rgba(20, 123, 244, 0.4);
-      }
-    }
-  }
-
-  .popper__arrow {
-    border-bottom-color: $main-border-color;
-    border-top-color: $main-border-color;
-
-    &::after {
-      border-bottom-color: $main-background;
-      border-top-color: $main-background;
-    }
-  }
-}
 
 .el-form-item--mini .el-form-item__label,
 .el-form-item__label {
@@ -280,6 +243,44 @@
 
     .el-select__caret {
       color: $main-border-color;
+    }
+  }
+}
+
+.el-select-dropdown.el-popper {
+  background-color: var(--select-el-input__inner-bg);
+  border: 1px solid var(--select-el-input__inner-border);
+
+  &[x-placement^=bottom] {
+    margin-top: 8px;
+  }
+
+  &[x-placement^=top] {
+    margin-bottom: 8px;
+  }
+
+  .el-scrollbar {
+    .el-select-dropdown__item {
+      margin-left: 5px;
+      margin-right: 5px;
+      padding: 0 11px;
+      border-radius: 4px 4px 4px 4px;
+      color: var(--select-el-input__inner-colo);
+      background-color: var(--select-el-input__inner-bg);;
+
+      &:hover {
+        background-color: var(--select-dropdown__item-hover-bg);
+      }
+    }
+  }
+
+  .popper__arrow {
+    border-bottom-color: var(--select-el-input__inner-border);
+    border-top-color: var(--select-el-input__inner-border);
+
+    &::after {
+      border-bottom-color: var(--select-el-input__inner-bg);
+      border-top-color: var(--select-el-input__inner-bg);
     }
   }
 }

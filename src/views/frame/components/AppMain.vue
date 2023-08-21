@@ -46,6 +46,7 @@ export default {
 
 <style lang="scss" scoped>
 .app-main-wrapper {
+  height: 100%;
   .app-main {
     // min-height: calc(100vh - 156px);
     height: 100%;
