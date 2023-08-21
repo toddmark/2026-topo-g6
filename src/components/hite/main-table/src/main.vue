@@ -1,5 +1,5 @@
 <template>
-  <div class="table-wrapper">
+  <div class="main-table-container">
     <template v-if="searchBar">
       <div class="btn-group">
         <el-radio-group v-model="search.mode">
@@ -8,9 +8,9 @@
         </el-radio-group>
         <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
           <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch">
-              <div class="search-wrapper" slot="suffix" @click="onKeywordSearch">
-                <svg-icon icon-class="search" class-name="icon-search"/>
-              </div>
+            <div class="search-wrapper" slot="suffix" @click="onKeywordSearch">
+              <svg-icon icon-class="search" class-name="icon-search"/>
+            </div>
           </el-input>
         </div>
         <div class="split-line"></div>
@@ -135,134 +135,3 @@
 </template>
 
 <script src="./main.js"></script>
-
-<style lang="scss" scoped>
-.table-wrapper {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid transparent;
-  position: relative;
-  .btn-group {
-    margin-bottom: 10px;
-    font-size: 0;
-    > div {
-      vertical-align: middle;
-    }
-    .input-with-select {
-      width: 400px;
-    }
-    .search-wrapper {
-      cursor: pointer;
-      height: 100%;
-      padding: 0 8px;
-      margin-right: -8px;
-    }
-    .el-radio-group {
-      .el-radio-button {
-        &:nth-child(2) {
-          margin-left: 4px;
-        }
-      }
-    }
-    .split-line {
-      display: inline-block;
-      width: 1px;
-      height: 16px;
-      margin-left: 8px;
-      margin-right: 8px;
-      background: var(--leftside-body-border-color);
-    }
-    .header-wrapper {
-      display: inline-block;
-      .el-button {
-        float: left;
-        height: 32px;
-      }
-      .el-button + .el-button {
-        margin-left: 8px;
-      }
-    }
-  }
-  .search-group {
-    margin: 10px 0;
-    .el-button {
-      height: 32px;
-    }
-  }
-  .filter-group {
-    .el-row {
-      margin-top: 8px;
-      .add-row {
-        height: 32px;
-        width: 32px;
-        line-height: 32px;
-        color: var(--filter-group-add-row-color);
-        font-weight: 600;
-        text-align: center;
-        font-size: 14px;
-        border-radius: 4px 4px 4px 4px;
-        border: 1px solid var(--filter-group-add-row-border-color);
-        cursor: pointer;
-      }
-    }
-  }
-  .table-content {
-    flex: 1;
-    overflow: auto;
-    .content {
-      padding: 24px 79px 0px 20px;
-    }
-  }
-  .pagination {
-    height: 41px;
-    padding-top: 1px;
-    padding: 0px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    &::before {
-      content: '';
-      height: 1px;
-      position: absolute;
-      bottom: 41px;
-      left: 0px;
-      right: 0px;
-      background: var(--pagination-before-bg);
-    }
-  }
-
-
-  ::v-deep {
-  .el-tag.el-tag--info {
-    box-sizing: border-box;
-    border-color: transparent;
-    margin: 0;
-    margin-left: 6px;
-    padding-left: 8px;
-    padding-right: 8px;
-    height: 24px;
-    line-height: 24px;
-    background-color: #414654;
-    display: flex;
-    max-width: 100%;
-    align-items: center;
-    border-radius: 4px 4px 4px 4px;
-    .el-select__tags-text {
-      font-size: 14px;
-      font-weight: 400;
-      color: #39ADFF;
-      line-height: 24px;
-    }
-    .el-icon-close {
-      right: 0;
-      top: 1px;
-      margin-left: 6px;
-    }
-  }
-
-
-}
-
-}
-</style>

@@ -76,6 +76,8 @@ body.light {
   --row-class-name-color: #262626;
   --el-table__expanded-cell-bg: #FFFFFF;
   --el-table__expanded-cell-hover-bg: #FFFFFF;
+  --headerCellClassName-checkbox__inner-bg: #FFFFFF;
+  --headerCellClassName-checkbox__inner-border: #D9D9D9;
 
   //* menu
   --head-menu-bg: #002654;
@@ -103,6 +105,14 @@ body.light {
 
    //* form
    --el-form-item__label-color: #262626;
+
+  //* dialog
+  --el-dialog__header-bg: #FFFFFF;
+  --el-dialog__headerbtn-el-icon-color: #C0C4CC;
+  --el-dialog__header-border-bottom: #D9D9D9;
+  --el-dialog__body-bg: #FFFFFF;
+  --el-dialog__footer-bg: #FFFFFF;
+  --el-dialog__footer-border-top: #D9D9D9; 
 
   //* 滚动条
   --scrollbar-track-bg: #F2F2F2;

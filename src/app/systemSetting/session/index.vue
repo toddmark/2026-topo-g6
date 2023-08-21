@@ -2,7 +2,7 @@
   <div class="container session-container">
     <div class="main-wrapper">
       <div class="main-content">
-        <div class="table-wrapper">
+        <div class="main-table-container">
           <div class="btn-group">
             <hite-radio-group v-model="search.mode">
               <hite-radio-button :label="'keywords'" :border="false"
@@ -12,23 +12,12 @@
                 >高级搜索</hite-radio-button
               >
             </hite-radio-group>
-            <div
-              style="display: inline-block; margin-left: 8px"
-              v-on:keyup.enter="onKeywordSearch"
-              v-if="search.mode == 'keywords'"
-            >
-              <hite-input
-                placeholder="关键字查询"
-                v-model="search.keywords"
-                class="input-with-select"
-                v-on:keyup.enter="onKeywordSearch"
-              >
-                <svg-icon
-                  icon-class="search"
-                  slot="suffix"
-                  class-name="icon-search"
-                />
-              </hite-input>
+            <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
+              <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch">
+                  <div class="search-wrapper" slot="suffix" @click="onKeywordSearch">
+                    <svg-icon icon-class="search" class-name="icon-search"/>
+                  </div>
+              </el-input>
             </div>
             <div class="split-line"></div>
             <div class="header-wrapper clearfix">
@@ -124,116 +113,5 @@
   </div>
 </template>
 
-  <script src="./index.js">
+<script src="./index.js">
 </script>
-
-  <style lang="scss" scoped>
-.session-container {
-  .table-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid transparent;
-    .btn-group {
-      margin-bottom: 10px;
-      font-size: 0;
-      > div {
-        vertical-align: middle;
-      }
-      .input-with-select {
-        width: 400px;
-      }
-      .search-wrapper {
-        cursor: pointer;
-        padding: 0 8px;
-        margin-right: -8px;
-      }
-      .el-radio-group {
-        border-radius: 4px;
-        border: 1px solid #495778;
-        background: #2c303b;
-        padding: 2px;
-      }
-      .el-radio-button {
-        ::v-deep .el-radio-button__inner {
-          color: #fff;
-          background: transparent;
-          opacity: 0.6;
-          border-radius: 2px;
-          border: 0 none;
-        }
-        &.is-active {
-          ::v-deep .el-radio-button__inner {
-            background: #147bf4;
-            opacity: 1;
-          }
-        }
-      }
-      .split-line {
-        display: inline-block;
-        width: 1px;
-        height: 16px;
-        margin-left: 8px;
-        margin-right: 8px;
-        background: #3d4355;
-      }
-      .header-wrapper {
-        display: inline-block;
-        .el-button {
-          float: left;
-          height: 32px;
-        }
-        .el-button + .el-button {
-          margin-left: 8px;
-        }
-      }
-    }
-    .search-group {
-      margin: 10px 0;
-      .el-button {
-        height: 32px;
-      }
-    }
-    .filter-group {
-      .el-row {
-        margin-top: 8px;
-        .add-row {
-          height: 32px;
-          width: 32px;
-          line-height: 32px;
-          color: #fff;
-          font-weight: 600;
-          text-align: center;
-          font-size: 14px;
-          border-radius: 4px 4px 4px 4px;
-          border: 1px solid #495778;
-          cursor: pointer;
-        }
-      }
-    }
-    .table-content {
-      flex: 1;
-      overflow: auto;
-      .content {
-        padding: 24px 79px 0px 20px;
-      }
-    }
-    .pagination {
-      padding: 0px 24px;
-      margin-top: 10px;
-      // border-top: 1px solid #3D4355;
-      display: flex;
-      justify-content: flex-end;
-      &::before {
-        content: "";
-        height: 1px;
-        position: absolute;
-        bottom: 48px;
-        left: 0px;
-        right: 0px;
-        background: #3d4355;
-      }
-    }
-  }
-}
-</style>

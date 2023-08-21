@@ -178,24 +178,24 @@
 
 .el-textarea {
   .el-textarea__inner {
-    color: #fff;
+    color: var(--input__inner-color);
     font-size: 14px;
-    background: $main-background;
-    border: 1px solid $main-border-color;
+    background: var(--input-bg-color);
+    border: 1px solid var(--input-border-color);
 
     &:hover {
-      border-color: $input-hover-border-color;
+      border-color: var(--input__inner-hover-border);
     }
 
     &:focus {
-      border-color: $input-active-color;
+      border-color: var(--input__inner-focus-border);
     }
 
     &[disabled],
     &[readonly] {
-      color: rgba(255, 255, 255, 0.6);
-      background-color: $input-disabled-background;
-      border-color: $input-disabled-border-color;
+      color: var(--input__inner-disabled-color);
+      background-color: var(--input__inner-disabled-bg);
+      border-color: var(--input__inner-disabled-border);
       cursor: default;
     }
   }
@@ -302,10 +302,18 @@
 
 .el-input-group__append {
   background: transparent;
-  border: 1px solid $main-border-color;
+  border: 1px solid var(--select-el-input__inner-border);
   border-left: 0 none;
   padding-left: 0px;
   padding-right: 0px;
+
+  &[readonly] {
+    border: 1px solid var(--select-el-input__inner-readonly-border);
+  }
+
+  &[disabled] {
+    border-color: var(--select-el-input__inner-disabled-border);
+  }
 
   .append-icon {
     padding-left: 9px;
@@ -573,15 +581,15 @@
 
   .el-dialog__header {
     height: 49px;
-    background-color: $dialog-background;
+    background-color: var(--el-dialog__header-bg);
     padding: 0 24px;
-    border-bottom: 1px solid $dialog-border-color;
+    border-bottom: 1px solid var(--el-dialog__header-border-bottom);
     border-radius: 8px 8px 0 0;
 
     .el-dialog__title {
       font-size: 16px;
       font-weight: 400;
-      color: #FFFFFF;
+      color: var(--basic-font-color);
       line-height: 48px;
     }
 
@@ -592,7 +600,7 @@
 
       .el-icon {
         height: 12px;
-        color: #FFFFFF;
+        color: var(--el-dialog__headerbtn-el-icon-color);
       }
     }
   }
@@ -600,7 +608,7 @@
   .el-dialog__body {
     // padding: 20px 24px 10px;
     padding: 0;
-    background: $dialog-background;
+    background: var(--el-dialog__body-bg);
 
     .pagination::before {
       display: none;
@@ -608,11 +616,11 @@
   }
 
   .el-dialog__footer {
-    background: $dialog-background;
+    background: var(--el-dialog__footer-bg);
     height: 49px;
     line-height: 48px;
     padding: 0 24px;
-    border-top: 1px solid $dialog-border-color;
+    border-top: 1px solid var(--el-dialog__footer-border-top);
     border-radius: 0 0 8px 8px;
 
     .dialog-footer {

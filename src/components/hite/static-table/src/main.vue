@@ -1,8 +1,8 @@
 <template>
-  <el-row>
-    <el-row>
+  <div class="static-table-container">
+    <el-row v-if="$slots.headers != null">
       <slot name="headers">
-        <div style="display: inline-block; height: 32px;" v-if="$slots.headers != null">
+        <div style="display: inline-block; height: 32px;">
         </div>
       </slot>
     </el-row>
@@ -113,120 +113,7 @@
         </div>
       </div>
     </div>
-  </el-row>
+  </div>
 </template>
 
 <script src="./main.js"></script>
-
-<style lang="scss" scoped>
-.static-table-wrapper {
-
-  &::before,
-  &::after {
-    background: var(--static-table-wrapper-border-color);
-  }
-
-  ::v-deep {
-    border-color: var(--static-table-wrapper-border-color);
-
-    .el-table__empty-block {
-      background: var(--el-table__empty-block-bg);
-    }
-
-    .el-table__body tr:hover>td {
-      background-color: var(--el-table__body-tr-hover-td-bg);
-    }
-
-    .el-table__body tr.hover-row>td,
-    .el-table__body tr.hover-row.current-row>td,
-    .el-table__body tr.hover-row.el-table__row--striped>td,
-    .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-      background-color: var(--el-table__body-tr-hover-td-bg);
-    }
-
-    .el-table__fixed,
-    .el-table__fixed-right {
-      height: 100% !important;
-    }
-
-    .el-table__fixed::before,
-    .el-table__fixed-right::before {
-      background-color: var(--static-table-wrapper-border-color);
-    }
-
-    td {
-      border-color: var(--static-table-wrapper-border-color);
-    }
-
-    .headerRowClassName {
-      background: var(--header-row-class-name-bg);
-      color: var(--header-row-class-name-color);
-      font-size: 14px;
-
-      th {
-        background: var(--header-row-class-name-bg);
-        border-color: var(--header-row-class-name-border-color);
-      }
-    }
-
-    .headerCellClassName {
-      padding: 0;
-
-      .cell {
-        height: 40px;
-        line-height: 40px;
-        padding-left: 12px;
-        padding-right: 12px;
-      }
-    }
-
-    .rowClassName {
-      background: var(--row-class-name-bg);
-      color: var(--row-class-name-color);
-      font-size: 14px;
-    }
-
-    .cellClassName {
-      border-color: var(--header-row-class-name-border-color);
-      padding: 0;
-      height: 36px;
-      line-height: 36px;
-
-      .cell {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
-    }
-
-    .el-table__expanded-cell[class*=cell] {
-      padding: 8px 8px 8px 97px;
-      background: var(--el-table__expanded-cell-bg);
-
-      &:hover {
-        background-color: var(--el-table__expanded-cell-bg) !important;
-      }
-    }
-
-  }
-}
-
-.no-data {
-  padding: 36px 0px 20px 0px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-
-  .no-data-text {
-    font-size: 14px;
-    height: 24px;
-    line-height: 24px;
-    margin: 11px auto;
-  }
-}
-
-.no-column {
-  height: 40px;
-  background: #414654;
-}
-</style>
