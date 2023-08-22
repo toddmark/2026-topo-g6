@@ -1,39 +1,33 @@
 import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
+import JDBC from './dsType/JDBC.vue'
+import PERFORMANCE from './dsType/PERFORMANCE.vue'
 
 export default {
   name: 'dataSourceEdit',
-
+  components: {
+    JDBC,
+    PERFORMANCE
+  },
   data() {
     return {
       id: null,
       form: {
         createdBy: "",
         createdTime: "",
-        dbType: "",
-        description: "",
         dsType: "",
         flag: "",
         id: 0,
         name: "",
-        password: "",
         updatedBy: "",
         updatedTime: "",
-        url: "",
-        username: ""
       },
       rules: {
         name: [
           { required: true, message: '请输入数据源名称', trigger: 'blur' }
         ],
-        url: [
-          { required: true, message: '请输入URL', trigger: 'blur' }
-        ],
-        username: [
-          { required: true, message: '请输入用户名', trigger: 'blur' }
-        ],
       },
+      dsForm: null,
       activeNames: ['1'],
-      showPwd: false,
       initialData: null
     }
   },
@@ -45,9 +39,34 @@ export default {
     getData() {
       dataSourceService.queryDataSourceById(this.id).then(res => {
         if(res.status == 200) {
-          this.form = res.data? res.data: {}
+          const data = res.data? res.data: {}
+          this.form = {
+            createdBy: data.createdBy,
+            createdTime: data.createdTime,
+            dsType: data.dsType,
+            flag: data.flag,
+            id: data.id,
+            name: data.name,
+            updatedBy: data.updatedBy,
+            updatedTime: data.updatedTime,
+          }
+          if(this.form.dsType === 'JDBC') {
+            this.dsForm = {
+              dbType: data.dbType,
+              description: data.description, 
+              url: data.url,
+              username: data.username,
+              password: data.password,
+            }
+          } else if(this.form.dsType === 'PERFORMANCE') {
+            this.dsForm = {
+              dbType: data.dbType,
+              description: data.description, 
+            }
+          }
           this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
+            const tempForm = Object.assign({}, this.form, this.dsForm)
+            this.initialData = JSON.stringify(tempForm)
           })
         } else {
           this.$message.error(res.message);
@@ -55,7 +74,14 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      let dsForm = null
+      if(this.form.dsType === 'JDBC') {
+        dsForm = this.$refs.JDBC.getForm()
+      } else if(this.form.dsType === 'PERFORMANCE') {
+        dsForm = this.$refs.PERFORMANCE.getForm()
+      }
+      const tempForm = Object.assign({}, this.form, dsForm)
+      if(JSON.stringify(tempForm) !== this.initialData) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -82,24 +108,41 @@ export default {
       });
     },
     save() {
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          dataSourceService.editDataSource(this.form).then(res => {
-            if(res.status === 200) {
-              this.$message({
-                message: '保存成功',
-                type: 'success'
-              });
-              // this.$toPage({name: 'dataSource'}, true)
-              this.getData()
-            } else {
-              this.$message.error(res.message);
-            }
-          })
-        } else {
-          return false;
-        }
-      });
+      if(this.form.dsType === 'JDBC') {
+        this.$refs.JDBC.validateForm(vd => {
+          this.validateForm(vd, this.$refs.JDBC.getForm())
+        })
+
+      } else if(this.form.dsType === 'PERFORMANCE') {
+        this.$refs.PERFORMANCE.validateForm(vd => {
+          this.validateForm(vd, this.$refs.PERFORMANCE.getForm())
+        })
+      }
     },
+    validateForm(vd, dsForm) {
+      if(vd) {
+        this.$refs.form.validate((valid) => {
+          if (valid) {
+            const tempForm = Object.assign({}, this.form, dsForm)
+            dataSourceService.editDataSource(tempForm).then(res => {
+              if(res.status === 200) {
+                this.$message({
+                  message: '保存成功',
+                  type: 'success'
+                });
+                this.getData()
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          } else {
+            return false;
+          }
+        });
+      } else {
+        this.$refs.form.validate()
+        return false;
+      }
+    }
   },
 };

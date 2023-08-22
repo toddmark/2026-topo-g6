@@ -29,43 +29,8 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="数据库" prop="dbType">
-                      <hite-select v-model="form.dbType" enum="report_db_type" placeholder="请选择"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-form-item label="URL" prop="url">
-                    <hite-input v-model="form.url" placeholder="请输入"></hite-input>
-                  </hite-form-item>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="用户名" prop="username">
-                      <hite-input v-model="form.username" placeholder="请输入"></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="密码" prop="password">
-                      <hite-input v-model="form.password" :type="showPwd? 'text': 'password'" placeholder="请输入">
-                        <div class="append-icon" slot="append" @click="showPwd = !showPwd">
-                          <svg-icon
-                            :icon-class="showPwd? 'eye-see': 'eye-hidden'"
-                            style="width: 16px; height: 16px"
-                            :class-name="showPwd? 'eye-see': 'eye-hidden'"
-                          />
-                        </div>
-                      </hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                    <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
-                    </hite-form-item>
-                </hite-row>
+                <JDBC v-if="form.dsType === 'JDBC'" ref="JDBC"></JDBC>
+                <PERFORMANCE v-else-if="form.dsType === 'PERFORMANCE'" ref="PERFORMANCE"></PERFORMANCE>
               </main> 
             </hite-collapse-item>
           </hite-collapse>
@@ -82,11 +47,6 @@
 
 <style lang="scss" scoped>
   .dataSourceAdd-container {
-  }
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
   }
   
 </style>
