@@ -1,7 +1,7 @@
 <template>
   <div class="outer-container">
     <div class="about-container">
-      <div class="about-content clearfix">
+      <div class="about-content">
         <div class="content-left">
           <svg-icon     
             icon-class="about"
@@ -10,14 +10,17 @@
           />
         </div>
         <div class="content-right">
-          <div class="content-header">
+          <div class="content content-header">
             <div class="content-title"><h2>软件信息</h2></div>
             <hite-row>
-              <hite-col :span="12">
+              <hite-col :span="10">
                 <span class="content-text">授权单位：上海海得控制系统股份有限公司</span>          
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="6">
                 <span class="content-text">版本：{{ version }}</span>
+              </hite-col>
+              <hite-col :span="8">
+                <span class="content-text">发布时间：2022-02-17</span>
               </hite-col>
             </hite-row>
             <hite-row>
@@ -26,16 +29,30 @@
               </hite-col>
             </hite-row>
           </div>
-          <div class="content-main">
+          <div class="content content-main">
             <div class="content-title"><h2>授权信息</h2></div>
             <hite-row>
+              <hite-col :span="6">
+                <span class="content-text">授权形式：正式</span>          
+              </hite-col>
               <hite-col :span="12">
-                <span class="content-text">授权时效：2022-08-20</span>          
+                <span class="content-text">授权时效：2022-08-20 00:00:00 到期</span>          
+              </hite-col>
+            </hite-row>
+            <hite-row>
+              <hite-col :span="6">
+                <span class="content-text">授权节点：总节点 600</span>
+              </hite-col>
+              <hite-col :span="6">
+                <span class="content-text">已用节点 420</span>
+              </hite-col>
+              <hite-col :span="6">
+                <span class="content-text">剩余节点 100</span>
               </hite-col>
             </hite-row>
             <hite-row>
               <hite-col :span="12">
-                <span class="content-text">授权节点：</span>
+                <span class="content-text">已用节点信息：</span>
               </hite-col>
             </hite-row>
             <div class="table-col">
@@ -47,8 +64,8 @@
               </hite-static-table>
             </div>
           </div>
-          <div class="content-footer">
-            <div class="content-title"><h2>联系信息</h2></div>
+          <div class="content content-footer">
+            <div class="content-title"><h2>联系海得</h2></div>
             <hite-row>
               <hite-col :span="8">
                 <span class="content-text">上海海得控制系统股份有限公司</span>          
@@ -57,7 +74,7 @@
                 <span class="content-text">电话：60572333（总机）</span>          
               </hite-col>
               <hite-col :span="8">
-                <span class="content-text">官网：www.hite.com</span>
+                <span class="content-text">官网：www.hite.com.cn</span>
               </hite-col>
             </hite-row>
             <hite-row>
@@ -68,9 +85,9 @@
           </div>
         </div>
       </div>
-      <div class="about-footer">
-        <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
-      </div>
+    </div>
+    <div class="about-footer">
+      <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
     </div>
   </div>
 </template>
@@ -81,82 +98,73 @@
 <style lang="scss">
   .outer-container {
     height: 100%;
-    overflow: hidden;
-    position: relative;
-  }
-  .about-container {
-    height: 100%;
-    padding: 16px 69px 62px;
-    min-width: 1120px;
-    .about-content {
-      height: 100%;
-      .content-left {
-        float: left;
+    padding: 45px 85px 0px;
+    display: flex;
+    flex-direction: column;
+    .about-container {
+      flex: 1;
+      overflow: hidden;
+      .about-content {
         height: 100%;
-        width: 191px;
-        border-radius: 8px 0 0 8px;
-        overflow: hidden;
-      }
-      .content-right {
-        height: 100%;
-        overflow: auto;
-        padding: 28px 69px 28px 85px;
-        background: linear-gradient(180deg, #3D4453 0%, #262A34 100%);
         display: flex;
-        flex-direction: column;
-        border-radius: 0 8px 8px 0;
-        .content-title {
-          height: 32px;
-          padding-left: 4px;
-          width: 110px;
-          border-bottom: 5px solid #0758EE;
-          margin-top: 16px;
-          margin-bottom: 16px;
-          > h2 {
-            height: 36px;
-            font-size: 24px;
-            font-weight: 600;
-            color: #FFFFFF;
-            line-height: 36px;
-            margin: 0;
-          }
+        .content-left {
+          height: 100%;
+          width: 191px;
         }
-        .content-text {
-          font-size: 14px;
-          font-weight: 400;
-          color: #FFFFFF;
-          height: 38px;
-          line-height: 38px;
-        }
-      }
-      .content-main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        .table-col {
+        .content-right {
+          height: 100%;
           flex: 1;
-          overflow: hidden;
+          padding: 28px 69px 28px 85px;
+          background: linear-gradient(180deg, #3D4453 0%, #262A34 100%);
+          display: flex;
+          flex-direction: column;
+          border-radius: 0 8px 8px 0;
+          .content {
+            .content-title {
+              height: 32px;
+              padding-left: 4px;
+              width: 110px;
+              border-bottom: 5px solid #0758EE;
+              margin-top: 16px;
+              margin-bottom: 16px;
+              > h2 {
+                height: 36px;
+                font-size: 24px;
+                font-weight: 600;
+                color: #FFFFFF;
+                line-height: 36px;
+                margin: 0;
+              }
+            }
+            .content-text {
+              font-size: 14px;
+              font-weight: 400;
+              color: #FFFFFF;
+              height: 38px;
+              line-height: 38px;
+            }
+          }
+          .content-main {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            .table-col {
+              flex: 1;
+              overflow: hidden;
+            }
+          }
         }
       }
     }
     .about-footer {
-      position: absolute;
-      left: 69px;
-      right: 69px;
-      bottom: 4px;
-      height: 54px;
-      line-height: 54px;
-      background: linear-gradient(180deg, #393E4B 0%, #21242C 100%);
-      border-radius: 8px 8px 8px 8px;
-      overflow: hidden;
-      min-width: 982px;
+      height: 62px;
+      line-height: 62px;
       > p {
         height: 100%;
-        overflow: hidden;
         font-size: 14px;
         font-weight: 400;
         color: #ABB0BB;
-        margin: 0;
         text-align: center;
       }
     }
