@@ -33,7 +33,7 @@ export default {
           { name: "updatedTime", label: "最近更新时间", type: Date, width:120, search: false},
         ],
         operation:{
-          width: 150,
+          width: 55,
           actions: [
             {name: "ip", label: "IP", icon: 'icon-ip', permission: "monitor:componentType:edit", isPermission: false, act: this.createIP, hide: true, validate:(row, index)=>{
               return this.activeId === -1;
