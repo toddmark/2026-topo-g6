@@ -161,6 +161,7 @@
       height: 62px;
       line-height: 62px;
       > p {
+        margin: 0;
         height: 100%;
         font-size: 14px;
         font-weight: 400;
