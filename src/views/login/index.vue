@@ -3,13 +3,14 @@
     <div class="login-logo">
       <svg-icon
         icon-class="logo"
-        style="width: 156; height: 32; vertical-align: middle;"
+        style="width: 72; height: 33; vertical-align: middle;"
         class-name="logo"
       />
+      <span class="logo-name">上海海得工业智能网管软件</span>
     </div>
     <div class="login-block">
       <p class="login-title">
-        iWorx-NMS工业网管软件
+        登录
       </p>
       <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
         <hite-form-item prop="name" style="margin-bottom: 32px; position: relative;">
@@ -51,10 +52,10 @@
         <hite-row>
           <hite-col :span="12">
             <hite-checkbox v-model="remember"></hite-checkbox>
-            <span style="height: 22px;font-size: 14px;font-weight: 400;color: #565656;line-height: 22px;">记住密码</span>
+            <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
           </hite-col>
           <hite-col :span="12" style="text-align: right;">
-            <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; line-height: 22px;">忘记密码?</el-link>
+            <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link>
           </hite-col>
         </hite-row>
   
@@ -234,60 +235,73 @@ export default {
   height: 100vh;
   min-height: 100px;
   width: 100%;
-  background: url(../../icons/img/bg.png) no-repeat;
-  // background-size: cover;
-  background-size: 100% 100%;
+  background: url(/static/images/login.svg) no-repeat;
+  background-size: cover;
+  // background-size: 100% 100%;
   position: relative;
   .login-logo {
     position: absolute;
-    top: 37px;
+    top: 30px;
     left: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    .logo-name {
+      display: inline-block;
+      height: 40px;
+      margin-left: 8px;
+      font-size: 36px;
+      font-weight: 500;
+      color: #262626;
+      line-height: 40px;
+    }
   }
   .copy-right {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    bottom: 24px;
+    bottom: 38px;
     > p {
       height: 22px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 400;
-      color: #FFFFFF;
+      color: #262626;
       line-height: 22px;
+      margin: 0;
     }
   }
   .login-block{
-    height: 60%;
-    min-height: 480px;
-    max-height: 600px;
+    width: 400px;
+    height: 410px;
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
-    right: 226px;
-    width: 500px;
-    background: #FBFDFF;
+    transform: translateY(-251px);
+    right: 355px;
+    background: rgba(255,255,255,0.6);
+    box-shadow: 0px 0px 40px 0px rgba(26,68,131,0.1), 0px 0px 8px 0px rgba(26,68,131,0.08);
     border-radius: 8px 8px 8px 8px;
-    padding: 140px 50px 16px 50px;
+    padding: 30px 20px 16px;
     .login-title {
-      font-size: 32px;
+      height: 32px;
+      font-size: 24px;
       font-weight: 600;
-      color: #211F1F;
-      height: 44px;
-      width: 100%;
-      line-height: 44px;
-      text-align: center;
-      position: absolute;
+      color: #262626;
+      line-height: 32px;
       margin: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 96px;
+      // text-align: center;
+      // position: absolute;
+      // left: 50%;
+      // transform: translateX(-50%);
+      // top: 96px;
     }
     .login-form {
-      position: absolute;
-      top: 140px;
-      bottom: 38px;
-      left: 50px;
-      right: 50px;
+      // position: absolute;
+      // top: 140px;
+      // bottom: 38px;
+      // left: 50px;
+      // right: 50px;
+      margin-top: 32px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -296,23 +310,23 @@ export default {
           .el-input__inner {
             border-radius: 0;
             background: #FFFFFF;
-            border: 1px solid #AAAEB9;
+            border: 1px solid #D9D9D9;
             height: 40px;
             line-height: 38px;
             color: #211F1F;
             font-size: 14px;
             padding-left: 32px;
             &::placeholder {
-              color: #565656;
+              color: #262626;
             }
             &::-webkit-input-placeholder {
-              color: #565656;
+              color: #262626;
             }
             &::-moz-placeholder {
-              color: #565656;
+              color: #262626;
             }
             &::-ms-input-placeholder {
-              color: #565656;
+              color: #262626;
             }
           }
           .el-input__prefix, .el-input__suffix {
@@ -331,11 +345,14 @@ export default {
         }
         .login-btn {
           height: 40px;
+          line-height: 40px;
           width: 100%;
+          padding: 0;
           margin-top: 40px;
           background: #147BF4;
           color: #FFFFFF;
-          font-size: 16px;
+          font-size: 14px;
+          font-weight: 600;
         }
         .password {
           &.pshide {
@@ -377,7 +394,7 @@ export default {
       height: 22px;
       font-size: 14px;
       font-weight: 400;
-      color: #565656;
+      color: #262626;
       line-height: 22px;
       text-align: center;
       position: absolute;
