@@ -84,7 +84,6 @@ export default {
               message: res.message,
               type: 'success'
             });
-            this.$refreshPage()
           } else {
             this.$message({
               message: res.message,
@@ -126,7 +125,6 @@ export default {
               message: res.message,
               type: 'success'
             });
-            this.$refreshPage()
           } else {
             this.$message({
               message: res.message,
