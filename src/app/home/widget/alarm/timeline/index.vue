@@ -59,52 +59,64 @@
         </div>
       </div>
       <div class="chart-body">
-        <div class="alarm-item" v-for="item in tempForm" :key="item.id">
-          <div class="alarm-item-line">
-            <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel)]"></div>
-          </div>
-          <div class="alarm-item-body">
-            <div class="alarm-item-body-head">
-              <div class="head-left">
-                {{ formatterTime(item.createdTime) }}
+        <template v-if="form && form.length > 0">
+          <div class="alarm-item" v-for="item in tempForm" :key="item.id">
+            <div class="alarm-item-line">
+              <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel)]"></div>
+            </div>
+            <div class="alarm-item-body">
+              <div class="alarm-item-body-head">
+                <div class="head-left">
+                  {{ formatterTime(item.createdTime) }}
+                </div>
+                <div class="head-right">
+                  <div class="head-right-item">
+                    <hite-enum
+                      :value="item.alarmType"
+                      enum="monitor_detector_type"
+                    ></hite-enum>
+                  </div>
+                  <div class="head-right-item">
+                    <hite-enum
+                      :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
+                      :value="item.confirmStatus"
+                      enum="alarm_confirm_status"
+                    ></hite-enum>
+                  </div>
+                  <div class="head-right-item">
+                    <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
+                    <i class="icon-item iconfont" @click="recoverAlarm(item)">&#xe630;</i>
+                  </div>
+                </div>
               </div>
-              <div class="head-right">
-                <div class="head-right-item">
-                  <hite-enum
-                    :value="item.alarmType"
-                    enum="monitor_detector_type"
-                  ></hite-enum>
+              <div class="alarm-item-body-content">
+                <div class="content-item">
+                  <span class="content-item-title">
+                    告警名称：
+                  </span>
+                  <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
+                    {{ item.alarmLabel }}
+                  </span>
                 </div>
-                <div class="head-right-item">
-                  <hite-enum
-                    :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
-                    :value="item.confirmStatus"
-                    enum="alarm_confirm_status"
-                  ></hite-enum>
-                </div>
-                <div class="head-right-item">
-                  <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
-                  <i class="icon-item iconfont" @click="recoverAlarm(item)">&#xe630;</i>
+                <div class="content-item">
+                  <span class="content-item-title">
+                    持续时间：
+                  </span>
+                  <span class="content-item-text">
+                    {{ item.duration }}
+                  </span>
                 </div>
               </div>
             </div>
-            <div class="alarm-item-body-content">
-              <div class="content-item">
-                <span class="content-item-title">
-                  告警名称：
-                </span>
-                <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
-                  {{ item.alarmLabel }}
-                </span>
-              </div>
-              <div class="content-item">
-                <span class="content-item-title">
-                  持续时间：
-                </span>
-                <span class="content-item-text">
-                  {{ item.duration }}
-                </span>
-              </div>
+          </div>
+        </template>
+        <div class="no-message" v-else>
+          <div class="no-msg-wrapper">
+            <div class="no-msg-icon">
+              <svg-icon class="no-new-msg" icon-class="no-new-msg"></svg-icon>
+            </div>
+            <div class="no-msg-text">
+              当前无告警
             </div>
           </div>
         </div>
@@ -573,6 +585,27 @@
                 }
               }
             }
+          }
+        }
+
+        .no-message {
+          height: 100%;
+          .no-msg-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+          }
+          .no-new-msg {
+            width: 64px;
+            height: 64px;
+          }
+          .no-msg-text {
+            height: 26px;
+            line-height: 26px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--basic-font-color);
           }
         }
       }
