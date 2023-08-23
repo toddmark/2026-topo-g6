@@ -20,7 +20,7 @@ export default {
       root: "",
       form: {
         id: 0,
-        name: 'concerned_indicators',
+        name: 'alarm',
         label: "",
         showLabel: '1',
         frequency: 300,

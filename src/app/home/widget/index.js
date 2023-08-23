@@ -2,6 +2,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import Resource from './resource/widgetDetail.vue'
 import Ip_status from './ip_status/widgetDetail.vue'
 import Performance from './performance/widgetDetail.vue'
+import Alarm from './alarm/widgetDetail.vue'
 import Concerned_indicators from './concerned_indicators/widgetDetail.vue'
 
 export default {
@@ -10,6 +11,7 @@ export default {
     Resource,
     Ip_status,
     Performance,
+    Alarm,
     Concerned_indicators
   },
   computed: {
@@ -71,6 +73,8 @@ export default {
           this.$refs.performance.showChart()
         } else if(this.chartName === 'concerned_indicators') {
           this.$refs.concerned_indicators.showChart()
+        } else if(this.chartName === 'alarm') {
+          this.$refs.alarm.showChart()
         }
       } else {
         this.currStep = 'closeChart'
