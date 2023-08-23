@@ -93,8 +93,7 @@ export default {
       return (tag) => {
         const q = JSON.parse(JSON.stringify(tag.query ? tag.query : {}));
         return {
-          ...q,
-          _refresh: "false",
+          ...q
         };
       };
     },
@@ -365,8 +364,7 @@ export default {
       return false;
     },
     refresh(view) {
-      //   this.$emit("refresh");
-      this.$refreshPage();
+      this.$refreshPage(view);
     },
     fullScreen() {
       //   this.$emit("fullScreen");
