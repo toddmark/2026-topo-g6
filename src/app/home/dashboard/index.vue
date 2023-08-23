@@ -19,12 +19,12 @@
         </ul>
       </div>
       <div slot="rightside"  class="rightsideBody">
-        <div class="action-box-view-wrapper" v-if="state === 'view'">
+        <div class="action-box-view-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <hite-permission-button type="primary" permission="index:dashboard:edit" @click="editDashboard">编辑</hite-permission-button>
           </div>
         </div>
-        <div class="action-box-edit-wrapper" v-if="state === 'edit'">
+        <div class="action-box-edit-wrapper" v-if="state === 'edit' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <div class="img-icon" title="返回" @click="goback">
               <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
@@ -169,6 +169,7 @@
         <ip_status-dialog v-if="currWidget && currWidget.name === 'ip_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget"></ip_status-dialog>
         <concerned_indicators-dialog v-if="currWidget && currWidget.name === 'concerned_indicators'" ref="focusIndicatorDialog" :key="currWidget.i" :data="currWidget"></concerned_indicators-dialog>
         <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget"></performance-dialog>
+        <alarm-dialog v-if="currWidget && currWidget.name === 'alarm'" ref="alarmdDialog" :key="currWidget.i" :data="currWidget"></alarm-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
