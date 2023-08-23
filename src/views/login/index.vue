@@ -235,6 +235,7 @@ export default {
   height: 100vh;
   min-height: 100px;
   width: 100%;
+  min-width: 600px;
   background: url(/static/images/login.svg) no-repeat;
   background-size: cover;
   // background-size: 100% 100%;
@@ -259,9 +260,9 @@ export default {
   }
   .copy-right {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
     bottom: 38px;
+    width: 100%;
+    text-align: center;
     > p {
       height: 22px;
       font-size: 16px;
@@ -277,8 +278,9 @@ export default {
     position: absolute;
     top: 50%;
     transform: translateY(-251px);
-    right: 355px;
+    right: 16.7%;
     background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(2px);
     box-shadow: 0px 0px 40px 0px rgba(26,68,131,0.1), 0px 0px 8px 0px rgba(26,68,131,0.08);
     border-radius: 8px 8px 8px 8px;
     padding: 30px 20px 16px;
@@ -394,7 +396,7 @@ export default {
       height: 22px;
       font-size: 14px;
       font-weight: 400;
-      color: #262626;
+      color: rgba(38, 38, 38, 0.6);
       line-height: 22px;
       text-align: center;
       position: absolute;
