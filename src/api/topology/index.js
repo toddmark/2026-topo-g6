@@ -25,3 +25,20 @@ export const addTopology = (params) => {
     data: params
   })
 }
+
+// 监控中心--拓扑图 保存
+export const topologySave = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/save',
+    method: 'POST',
+    data: params
+  })
+}
+
+// 监控中心--拓扑图 通过ID查询
+export const getTopology = (id) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/${id}`,
+    method: 'GET',
+  })
+}

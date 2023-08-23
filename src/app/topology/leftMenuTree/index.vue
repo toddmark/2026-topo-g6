@@ -54,11 +54,20 @@
               <use xlink:href="#icon-xinjian"></use>
             </svg>
           </span>
-          <span class="item-ope">
-            <svg class="hite-iconfont" aria-hidden="true">
-              <use xlink:href="#icon-gengduo"></use>
-            </svg>
-          </span>
+          <el-popover placement="bottom-start" trigger="hover">
+            <span slot="reference" class="item-ope">
+              <svg class="hite-iconfont" aria-hidden="true">
+                <use xlink:href="#icon-gengduo"></use>
+              </svg>
+            </span>
+            <ul class="popover-operate">
+              <li @click="operateClick('rename')" class="pop-item">重命名</li>
+              <li @click="operateClick('copy')" class="pop-item">复制拓扑图</li>
+              <li @click="operateClick('delete')" class="pop-item">
+                删除拓扑图
+              </li>
+            </ul>
+          </el-popover>
         </span>
       </span>
     </el-tree>
@@ -71,6 +80,7 @@
 <script>
 import { addCategory, getCategoryTree, addTopology } from "@/api/topology";
 import AddTreeNodeVue from "../topoComps/AddTreeNode.vue";
+import { Dropdown } from "element-ui";
 
 export default {
   components: {
@@ -103,11 +113,9 @@ export default {
   },
   methods: {
     allowDrop(draggingNode, dropNode, type) {
-      if (dropNode.data.label === "二级 3-1") {
-        return type !== "inner";
-      } else {
-        return true;
-      }
+      const { isLeaf } = dropNode.data;
+      // 拓扑图不可作为目录添加子节点
+      return !isLeaf;
     },
     filterNode(value, data) {
       console.log("🚀 ~ filterNode ~ value:", value);
@@ -153,6 +161,19 @@ export default {
         });
       }
     },
+    operateClick(type) {
+      switch (type) {
+        case "rename":
+          console.log("🚀 ~ operateClick ~ rename:")
+          break;
+        case "copy":
+          console.log("🚀 ~ operateClick ~ copy:")
+          break;
+        case "delete":
+          console.log("🚀 ~ operateClick ~ delete:")
+          break;
+      }
+    },
   },
 };
 </script>
@@ -174,8 +195,8 @@ export default {
     margin-bottom: 8px;
   }
   .hite-iconfont {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
   }
   .add-operate-icon {
     float: right;
@@ -194,8 +215,8 @@ export default {
   }
   .item-ope {
     display: inline-block;
-    width: 16px;
-    height: 16px;
+    position: relative;
+    top: 2px;
   }
 }
 .popover-menu {
@@ -211,8 +232,9 @@ export default {
       background: #cde2f8;
     }
     .hite-iconfont {
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
+      vertical-align: text-bottom;
     }
   }
 }
@@ -224,5 +246,22 @@ export default {
 .el-popover {
   padding: 2px;
   min-width: 126px;
+}
+.popover-operate {
+  margin: 0;
+  padding: 0;
+  .pop-item {
+    margin: 0;
+    padding: 0;
+    padding-left: 12px;
+    width: 126px;
+    height: 34px;
+    line-height: 34px;
+    cursor: pointer;
+    &:hover {
+      background: rgba(20, 123, 244, 0.2);
+      color: #46a0fc;
+    }
+  }
 }
 </style>

@@ -1,8 +1,13 @@
 <template>
   <div class="header-tools">
-    <div class="tools-panel">
+    <div class="tools-panel" :class="showAddList && 'active'">
+      <el-tooltip content="预览" placement="bottom">
+        <span @click="clickToolItem('preview')" class="tools-item">
+          <i class="el-icon-edit"></i>
+        </span>
+      </el-tooltip>
       <el-tooltip content="保存" placement="bottom">
-        <span class="tools-item">
+        <span @click="clickToolItem('save')" class="tools-item">
           <i class="el-icon-edit"></i>
         </span>
       </el-tooltip>
@@ -18,11 +23,17 @@
         </span>
       </el-tooltip>
       <!-- 画线 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-huaxian"></use>
-        </svg>
-      </span>
+      <el-tooltip content="添加链路" placement="bottom">
+        <span
+          @click="clickToolItem('addEdge')"
+          class="tools-item"
+          :class="isActive === 'addEdge' && 'active'"
+        >
+          <svg class="hite-iconfont" aria-hidden="true">
+            <use xlink:href="#icon-huaxian"></use>
+          </svg>
+        </span>
+      </el-tooltip>
       <!-- 删除 -->
       <span class="tools-item">
         <svg class="hite-iconfont" aria-hidden="true">
@@ -76,53 +87,59 @@
       <el-divider class="tools-divider" direction="vertical"></el-divider>
       <el-input class="tools-search" placeholder="关键词搜索" />
     </div>
-
     <!-- left -->
-    <div class="add-list" v-show="showAddList">
-      <el-tooltip content="图元" placement="right">
-        <span
-          @dragstart="dragStartElement('node')"
-          @dragend="dragEndElement"
-          class="add-item"
-          draggable="true"
-        >
-          <img src="/static/images/topo/topo-editor/集群.svg" />
-        </span>
-      </el-tooltip>
+    <transition name="panel-left">
+      <div class="add-list" v-show="showAddList">
+        <el-tooltip content="图元" placement="right">
+          <span
+            @dragstart="dragStartElement('node')"
+            @dragend="dragEndElement"
+            class="add-item"
+            draggable="true"
+          >
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-tuyuan"></use>
+            </svg>
+          </span>
+        </el-tooltip>
 
-      <el-divider class="add-item-divider"></el-divider>
+        <el-divider class="add-item-divider"></el-divider>
 
-      <span
-        @dragstart="dragStartElement('edge')"
-        @dragend="dragEndElement"
-        class="add-item"
-        draggable="true"
-      >
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-huaxian"></use>
-        </svg>
-      </span>
+        <el-tooltip content="集群" placement="right">
+          <span
+            @dragstart="dragStartElement('cluster')"
+            @dragend="dragEndElement"
+            class="add-item"
+            draggable="true"
+          >
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-jiqun"></use>
+            </svg>
+          </span>
+        </el-tooltip>
 
-      <el-divider class="add-item-divider"></el-divider>
+        <el-divider class="add-item-divider"></el-divider>
 
-      <span
-        @dragstart="dragStartElement('cluster')"
-        @dragend="dragEndElement"
-        class="add-item"
-        draggable="true"
-      >
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-huaxian"></use>
-        </svg>
-      </span>
+        <el-tooltip content="组" placement="right">
+          <span
+            @dragstart="dragStartElement('edge')"
+            @dragend="dragEndElement"
+            class="add-item"
+            draggable="true"
+          >
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-zu"></use>
+            </svg>
+          </span>
+        </el-tooltip>
 
-      <el-divider class="add-item-divider"></el-divider>
-    </div>
+        <el-divider class="add-item-divider"></el-divider>
+      </div>
+    </transition>
   </div>
 </template>
 
 <script lang="ts">
-
 export default {
   name: "HportalTopoTool",
 
@@ -138,11 +155,23 @@ export default {
 
   methods: {
     clickToolItem(type) {
-      this.isActive = type;
+      if (this.isActive === type) {
+        this.isActive = "";
+      } else {
+        this.isActive = type;
+      }
       switch (type) {
+        case "preview":
+          this.$message.info("preview");
+          break;
         case "addNode":
           this.showAddList = !this.showAddList;
-          this.addNode();
+          break;
+        case "addEdge":
+          this.$emit("emitToolsClick", "addEdge", this.isActive === "addEdge");
+          break;
+        case "save":
+          this.$emit("emitToolsClick", "save");
           break;
       }
     },
@@ -152,7 +181,6 @@ export default {
     dragEndElement() {
       this.dragElementType = "";
     },
-    addNode() {},
   },
 };
 </script>
@@ -164,7 +192,7 @@ export default {
     &-panel {
       display: flex;
       padding: 2px;
-      padding-left: 60px;
+      padding-left: 10px;
       padding-top: 4px;
       padding-bottom: 2px;
       width: 100%;
@@ -172,6 +200,10 @@ export default {
       background: #fafafa;
       border-bottom: 1px solid #d9d9d9;
       height: 40px;
+      transition: all 0.3s;
+      &.active {
+        padding-left: 60px;
+      }
     }
     &-item {
       display: inline-block;
@@ -193,6 +225,9 @@ export default {
       i {
         font-size: 20px;
       }
+      &.active {
+        background: #e4eefb;
+      }
     }
     &-divider {
       height: 32px;
@@ -201,10 +236,23 @@ export default {
       width: 300px;
     }
   }
+  .panel-left-enter-active,
+  .panel-left-leave-active {
+    transition: all 0.3s;
+  }
+  .panel-left-enter,
+  .panel-left-leave-to {
+    left: -50px;
+  }
+  .panel-left-enter-to,
+  .panel-left-leave {
+    left: 0px;
+  }
+
   .add-list {
+    transition: all 0.3s;
     position: absolute;
     top: 0;
-    left: 0;
     width: 50px;
     height: 100vh;
     border-right: 1px solid #d9d9d9;
@@ -213,6 +261,7 @@ export default {
     display: flex;
     flex-direction: column;
     align-items: center;
+    overflow: hidden;
     .add-item {
       display: inline-block;
       margin-top: 5px;

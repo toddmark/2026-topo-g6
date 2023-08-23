@@ -4,13 +4,13 @@ const TopoNode = () => {
   G6.registerNode(
     'topo-node',
     {
-      options: {
-        style: {},
-        stateStyles: {
-          hover: {},
-          selected: {},
-        },
-      },
+      // options: {
+      //   style: {
+      //   },
+      //   stateStyles: {
+      //   },
+      //   // ... 其他状态
+      // },
       /**
        * 绘制节点，包含文本
        * @param  {Object} cfg 节点的配置项
@@ -19,19 +19,44 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        console.log("🚀 ~ draw ~ cfg, group:", cfg, group)
+        // console.log("🚀 ~ draw ~ cfg, group:", cfg, group)
         const size = cfg.size[0];
-        const style = cfg.labelCfg.style;
-        const keyShape = group.addShape('image', {
+        const style = cfg.labelCfg?.style;
+        const keyShape = group.addShape('rect', {
           attrs: {
-            x: 10,
-            y: 10,
+            x: 0,
+            y: 0,
             width: size,
             height: size,
-            img: cfg.img || 'https://g.alicdn.com/cm-design/arms-trace/1.0.155/styles/armsTrace/images/TAIR.png'
+            radius: 0,
+          },
+          name: 'node-rect-shape',
+          draggable: true,
+        });
+        group.addShape('image', {
+          attrs: {
+            x: 0,
+            y: 0,
+            width: size,
+            height: size,
+            img: cfg.img || 'https://g.alicdn.com/cm-design/arms-trace/1.0.155/styles/armsTrace/images/TAIR.png',
           },
           name: 'node-image-shape',
           draggable: true,
+        });
+        group.addShape('text', {
+          position: "bottom",
+          attrs: {
+            ...style,
+            x: size / 2,
+            y: size + 12,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: cfg.label,
+            fontSize: 14,
+            fill: '#000',
+          },
+          name: 'node-text-shape',
         });
         return keyShape;
       },
@@ -40,21 +65,21 @@ const TopoNode = () => {
        * @param  {Object} cfg 节点的配置项
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
-      afterDraw(cfg, group) { },
+      // afterDraw(cfg, group) { },
       /**
        * 更新节点，包含文本
        * @override
        * @param  {Object} cfg 节点的配置项
        * @param  {Node} node 节点
        */
-      update(cfg, node) { },
+      // update(cfg, node) { },
       /**
        * 更新节点后的操作，一般同 afterDraw 配合使用
        * @override
        * @param  {Object} cfg 节点的配置项
        * @param  {Node} node 节点
        */
-      afterUpdate(cfg, node) { },
+      // afterUpdate(cfg, node) { },
       /**
        * 响应节点的状态变化。
        * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
@@ -62,13 +87,14 @@ const TopoNode = () => {
        * @param  {Object} value 状态值
        * @param  {Node} node 节点
        */
-      setState(name, value, node) { },
+      // setState(name, value, node) {
+      // },
       /**
        * 获取锚点（相关边的连入点）
        * @param  {Object} cfg 节点的配置项
        * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
        */
-      getAnchorPoints(cfg) { },
+      // getAnchorPoints(cfg) { },
     },
     // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
     // 当不指定该参数则代表不继承任何内置节点类型

@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37047007",
+      "name": "集群",
+      "font_class": "jiqun",
+      "unicode": "e639",
+      "unicode_decimal": 58937
+    },
+    {
+      "icon_id": "37046984",
+      "name": "组",
+      "font_class": "zu",
+      "unicode": "e638",
+      "unicode_decimal": 58936
+    },
+    {
+      "icon_id": "37039978",
+      "name": "图元",
+      "font_class": "tuyuan",
+      "unicode": "e637",
+      "unicode_decimal": 58935
+    },
+    {
       "icon_id": "36926483",
       "name": "全部已读",
       "font_class": "quanbuyidu",

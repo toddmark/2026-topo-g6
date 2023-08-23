@@ -29,7 +29,7 @@ export default {
 <style lang="scss" scoped>
 .topology-edit-container {
   display: flex;
-  height: 817px;
+  // height: 817px;
   overflow: hidden;
 }
 </style>
