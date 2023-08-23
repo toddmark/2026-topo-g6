@@ -19,6 +19,7 @@ export default {
       filterText: '',
       treeData: [],
       current: "",
+      currentTool : "",
       tools: [],
       defaultProps: {
         children: 'children',
@@ -66,6 +67,9 @@ export default {
     },
     metaChange(data) {
       this.current = data.name;
+    },
+    onClick(tool){
+      this.currentTool = tool;
     },
     openAct(tool, index){
       this.act.tool = tool;

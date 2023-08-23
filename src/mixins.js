@@ -136,21 +136,6 @@ Vue.mixin({
       this.$router.replace({
           path: '/redirect' + fullPath
       });
-
-      // let view = {}
-      // this.$store.state.tagsView.visitedViews.forEach((item, index) => {
-      //   if (item.path == this.$route.path) {
-      //     view = item;
-      //   }
-      // });
-      // this.$store.dispatch("tagsView/refreshSelectedTag", view).then(() => {
-      //   this.$store.dispatch("tagsView/delView", view).then(() => {
-      //     const { fullPath } = view;
-      //     this.$router.push({
-      //       path: "/redirect" + fullPath
-      //     });
-      //   });
-      // });
     },
     $deleteStore(rt) {
       let vvs = this.$store.state.tagsView.visitedViews;
