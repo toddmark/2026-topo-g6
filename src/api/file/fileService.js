@@ -1,12 +1,16 @@
 'use strict';
 import {opsRequest} from '@/api/restful-api'
 import server from '@/api/server.js'
+import { getToken } from '@/utils/auth'
 
-const upload = (data) => {
+const upload = (data, category) => {
   return opsRequest({
     url: '/api/v1/file/upload',
     method: 'post',
-    data: data
+    data: data,
+    params: {
+      category
+    }
   })
 }
 
@@ -14,6 +18,14 @@ const confirmUpload = (code) => {
   return opsRequest({
     url: '/api/v1/file/confirm/' + code,
     method: 'get'
+  })
+}
+
+const queryFileList = (params) => {
+  return opsRequest({
+    url: '/api/v1/file/list',
+    method: 'post',
+    data: params
   })
 }
 
@@ -48,5 +60,6 @@ const download = (code) => {
 export default {
   upload,
   confirmUpload,
+  queryFileList,
   download
 }

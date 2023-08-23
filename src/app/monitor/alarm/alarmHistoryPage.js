@@ -1,5 +1,5 @@
 import alarmService from '@/api/monitor/moSetting/alarm/alarmService.js'
-
+import fileService from "@/api/file/fileService.js";
 
 export default {
   name: 'alarmHistoryPage',
@@ -7,7 +7,9 @@ export default {
     return {
       confirmForm: {
         alarmId: null,
-        confirmInfo: ""
+        confirmInfo: "",
+        fileCode: "",
+        fileName: ""
       },
       config: {
         alarmStatus: 'RECOVER',
@@ -48,6 +50,7 @@ export default {
           { required: true, message: '请输入确认信息', trigger: 'blur' }
         ],
       },
+      fileCategory: 'alarm'
     }
 
   },
@@ -68,13 +71,7 @@ export default {
             })
           }
           this.page = res.data.rows
-          if(this.currTreeId === -1) {
-            this.tableConfig.total = res.data.total
-          } else if(this.currTreeId === 1) {
-            this.alarmTableConfig.total = res.data.total
-          } else {
-            this.recoverTableConfig.total = res.data.total
-          }
+          this.recoverTableConfig.total = res.data.total
           this.isBeeper = true
         } else {
           this.$message.error(res.message);
@@ -138,6 +135,8 @@ export default {
     popConfirmAlarm({id}) {
       this.confirmForm.alarmId = id
       this.confirmForm.confirmInfo = ""
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
       this.dialogConfirmVisible = true
     },
     confirmAlarm() {
@@ -159,6 +158,28 @@ export default {
         }
       })
     },
-    
+    uploadFile() {
+      this.$refs.fileInput.click()
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        const formData = new FormData()
+        formData.append('file', file)
+        fileService.upload(formData, this.fileCategory).then(res => {
+          if (res.status == 200) {
+            this.confirmForm.fileCode = res.data
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      }
+    },
+    removeFile() {
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
+    }
   },
 };
