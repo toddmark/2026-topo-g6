@@ -6,7 +6,6 @@
   "description": "",
   "glyphs": [
     {
-<<<<<<< HEAD
       "icon_id": "37072133",
       "name": "保存",
       "font_class": "baocun",
@@ -21,8 +20,6 @@
       "unicode_decimal": 58962
     },
     {
-=======
->>>>>>> 9f99ecd90fb982d76fc6f08dc818126f5c0dccce
       "icon_id": "37064309",
       "name": "删除",
       "font_class": "shanchu1",
