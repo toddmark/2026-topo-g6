@@ -10,6 +10,8 @@ import PerformanceDialog from './widget/performance/dialog.vue'
 import PerformanceChart from './widget/performance/chart.vue'
 import AlarmDialog from './widget/alarm/dialog.vue'
 import AlarmChart from './widget/alarm/chart.vue'
+import MemoryDialog from './widget/memory/dialog.vue'
+import MemoryChart from './widget/memory/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 import LeftRightTemplate from '@/components/template/left-right-template';
@@ -29,6 +31,8 @@ export default {
     PerformanceChart,
     AlarmDialog,
     AlarmChart,
+    MemoryDialog,
+    MemoryChart,
     LeftRightTemplate,
   },
   props:{
@@ -386,6 +390,19 @@ export default {
         })
       } else if(this.currWidget.name === 'alarm') {
         this.$refs.alarmdDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'memory') {
+        this.$refs.memoryDialog.getForm(data => {
           if(!data) {
             return
           }
