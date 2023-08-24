@@ -269,7 +269,6 @@ export default {
       font-weight: 400;
       color: #262626;
       line-height: 22px;
-      margin: 0;
     }
   }
   .login-block{

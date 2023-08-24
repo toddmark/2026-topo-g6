@@ -178,7 +178,6 @@
         font-size: 14px;
         font-weight: 400;
         color: var(--basic-font-color);
-        margin: 0;
       }
     }
   }
