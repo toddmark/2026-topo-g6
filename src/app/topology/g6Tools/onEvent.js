@@ -23,7 +23,6 @@ function canvasDrop(evt) {
 function canvasDragend(evt) {
   // this.config.canvasX = evt.x;
   // this.config.canvasY = evt.y;
-  // console.log("🚀 ~ canvasDragend ~ this:", evt)
 }
 
 function canvasClick(evt) {
@@ -42,7 +41,6 @@ function nodeMouseenter(evt) {
   const graph = this.graph;
   const { item } = evt;
   graph.setItemState(item, "hover", true);
-  // console.log("🚀 ~ graph.on ~ item:", item)
 }
 
 function nodeMouseleave(evt) {
@@ -63,12 +61,11 @@ function nodeClick(evt) {
 function edgeClick(evt) {
   const graph = this.graph;
   const { item, target } = evt;
-  console.log("🚀 ~ graph.on ~ item, target:", item, target);
   graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
 }
 
 
-function aftercreateedge(e) {
+function aftercreateedge() {
   const graph = this.graph;
   const edges = graph.save().edges;
   G6.Util.processParallelEdges(edges);

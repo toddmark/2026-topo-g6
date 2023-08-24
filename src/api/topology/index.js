@@ -35,6 +35,16 @@ export const topologySave = (params) => {
   })
 }
 
+// 监控中心--拓扑图 删除
+export const topologyDelete = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology',
+    method: 'DELETE',
+    data: params
+  })
+}
+
+
 // 监控中心--拓扑图 通过ID查询
 export const getTopology = (id) => {
   return monitorRequest({

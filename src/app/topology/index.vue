@@ -1,7 +1,7 @@
 <template>
   <div class="topology-edit-container">
-    <LeftMenuTree />
-    <MainTopo />
+    <LeftMenuTree @changeCurrentTopo="changeCurrentTopo" />
+    <MainTopo ref="mainTopo"/>
   </div>
 </template>
 
@@ -22,7 +22,11 @@ export default {
 
   mounted() {},
 
-  methods: {},
+  methods: {
+    changeCurrentTopo(id) {
+      this.$refs["mainTopo"].changeCurrentTopo(id);
+    },
+  },
 };
 </script>
 
