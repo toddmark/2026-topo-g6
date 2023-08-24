@@ -39,6 +39,9 @@
       draggable
       highlight-current
       :allow-drop="allowDrop"
+      @node-click="nodeClick"
+      node-key="treeId"
+      :current-node-key="`${currentId}-true`"
     >
       <span class="custom-tree-node" slot-scope="{ node, data }">
         <svg v-if="!data.isLeaf" class="hite-iconfont">
@@ -61,9 +64,13 @@
               </svg>
             </span>
             <ul class="popover-operate">
-              <li @click="operateClick('rename')" class="pop-item">重命名</li>
-              <li @click="operateClick('copy')" class="pop-item">复制拓扑图</li>
-              <li @click="operateClick('delete')" class="pop-item">
+              <li @click="operateClick('rename', data)" class="pop-item">
+                重命名
+              </li>
+              <li @click="operateClick('copy', data)" class="pop-item">
+                复制拓扑图
+              </li>
+              <li @click="operateClick('delete', data)" class="pop-item">
                 删除拓扑图
               </li>
             </ul>
@@ -78,7 +85,12 @@
 </template>
 
 <script>
-import { addCategory, getCategoryTree, addTopology } from "@/api/topology";
+import {
+  addCategory,
+  getCategoryTree,
+  addTopology,
+  topologyDelete,
+} from "@/api/topology";
 import AddTreeNodeVue from "../topoComps/AddTreeNode.vue";
 import { Dropdown } from "element-ui";
 
@@ -91,18 +103,12 @@ export default {
       filterText: "",
       treeData: [],
       title: "",
+      currentId: window.localStorage.getItem("currentTopoId"),
     };
   },
   watch: {
     filterText(val) {
-      console.log("🚀 ~ filterText ~ val:", val);
       this.$refs.tree.filter(val);
-    },
-    currentTreeId(newVal) {
-      this.toggleClassNameForCorrectDom(
-        this.$refs[`RefTreeNode${newVal}`],
-        "current-node"
-      );
     },
   },
   mounted() {
@@ -118,7 +124,6 @@ export default {
       return !isLeaf;
     },
     filterNode(value, data) {
-      console.log("🚀 ~ filterNode ~ value:", value);
       if (!value) return true;
       return data.label.indexOf(value) !== -1;
     },
@@ -132,7 +137,10 @@ export default {
 
     getCategoryTree() {
       getCategoryTree().then((res) => {
-        this.treeData = res.data;
+        this.treeData = res.data.map((item) => ({
+          ...item,
+          treeId: `${item.id}-${item.isLeaf}`,
+        }));
       });
     },
 
@@ -141,7 +149,6 @@ export default {
     },
 
     createTreeNode(name, type) {
-      console.log("🚀 ~ createTreeNode ~ type:", type);
       if (type === "类目") {
         addCategory({ label: name, parentId: 0, sort: 0 }).then((res) => {
           if (res.data === null) {
@@ -161,17 +168,29 @@ export default {
         });
       }
     },
-    operateClick(type) {
+    operateClick(type, data) {
       switch (type) {
         case "rename":
-          console.log("🚀 ~ operateClick ~ rename:")
           break;
         case "copy":
-          console.log("🚀 ~ operateClick ~ copy:")
           break;
         case "delete":
-          console.log("🚀 ~ operateClick ~ delete:")
+          // 删除拓扑图
+          if (data.isLeaf) {
+            topologyDelete([data.id]).then((res) => {
+              this.getCategoryTree();
+            });
+          } else {
+            // 删除类目
+          }
+
           break;
+      }
+    },
+    nodeClick(data, node, tree) {
+      if (data.isLeaf) {
+        this.$emit("changeCurrentTopo", data.id);
+        window.localStorage.setItem("currentTopoId", data.id);
       }
     },
   },

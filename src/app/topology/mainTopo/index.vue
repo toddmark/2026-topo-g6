@@ -28,6 +28,7 @@ export default {
   },
   data() {
     return {
+      currentTopoId: window.localStorage.getItem("currentTopoId") || null,
       graph: null,
       topoData: { nodes: [], edges: [] },
       loading: false,
@@ -43,19 +44,20 @@ export default {
   },
 
   methods: {
-    async getTopologyData() {
-      const topologyId = 1;
+    async getTopologyData(id) {
+      const topologyId = id || window.localStorage.getItem("currentTopoId");
       this.loading = true;
-      const { data, status } = await getTopology(topologyId);
+      const { data, status, message } = await getTopology(topologyId);
       this.loading = false;
+      if (!data) {
+        this.$message.info(message);
+        return;
+      }
 
       this.config = data.config;
 
       this.topoData.nodes = nodesToG6(data.elements);
       this.topoData.edges = edgesToG6(data.lines);
-
-      console.log("🚀 ~ getTopologyData ~ this.topoData:", this.topoData.edges)
-
       this.initG6();
     },
     initG6() {
@@ -63,7 +65,7 @@ export default {
       const grid = new G6.Grid();
 
       // 为了辅助线生效，必须的处理
-      document.getElementsByClassName("app-main")[0].style.background = "none";
+      // document.getElementsByClassName("app-main")[0].style.background = "none";
 
       this.graph = new G6.Graph({
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
@@ -152,7 +154,7 @@ export default {
       graph.on("edge:click", (evt) => GraphEvent.edgeClick.call(this, evt));
 
       graph.on("aftercreateedge", (evt) =>
-        GraphEvent.aftercreateedge.call(this, evt)
+        GraphEvent.aftercreateedge.call(this)
       );
 
       graph.off("viewportchange").on("viewportchange", (evt) => {
@@ -169,11 +171,14 @@ export default {
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
       graph.render(); // 渲染图
 
+      GraphEvent.aftercreateedge.call(this);
       // graph.zoom(this.config.zoom);
-      graph.translate(
-        parseInt(this.config.canvasX),
-        parseInt(this.config.canvasY)
-      );
+      if (this.config) {
+        graph.translate(
+          parseInt(this.config.canvasX),
+          parseInt(this.config.canvasY)
+        );
+      }
     },
 
     emitToolsClick(type, value) {
@@ -196,7 +201,7 @@ export default {
 
     save() {
       const topologySaveData = {
-        id: 1,
+        id: this.currentTopoId,
         config: this.config,
         elements: [],
         lines: [],
@@ -209,8 +214,6 @@ export default {
 
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
-
-      console.log("🚀topologySaveData:", topologySaveData);
       this.loading = true;
       topologySave(topologySaveData).then((res) => {
         this.loading = false;
@@ -226,6 +229,10 @@ export default {
       } else {
         this.graph.setMode("default");
       }
+    },
+    changeCurrentTopo(id) {
+      this.currentTopoId = id;
+      this.getTopologyData(id);
     },
   },
 };

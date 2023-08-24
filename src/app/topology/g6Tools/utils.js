@@ -25,7 +25,6 @@ const nodesToServer = (g6NodesData) => {
       y,
     };
     tempItem = id.includes("temp") ? tempItem : { ...tempItem, id };
-    // console.log("🚀 ~ nodes.forEach ~ id:", tempItem.id);
     result.push(tempItem);
   });
   return result;
@@ -86,7 +85,6 @@ const edgesToG6 = (serverEdgesData) => {
   const result = [];
   serverEdgesData.forEach(item => {
     const { id, fromId, toId } = item;
-    // console.log("🚀 ~ edgesToG6 ~ item:", item)
     let edge = {
       id: `edge-${id}`,
       originData: item,
