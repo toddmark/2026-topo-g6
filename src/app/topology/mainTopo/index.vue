@@ -13,10 +13,16 @@ import G6 from "@antv/g6";
 import TopoTool from "../topoComps/TopoTool.vue";
 
 import RegistryTopoNode from "../g6Tools/topoNode";
-import * as GraphEvent from "../g6Tools/graphOnEvent";
+import * as GraphEvent from "../g6Tools/onEvent";
+import {
+  nodesToG6,
+  nodesToServer,
+  edgesToG6,
+  edgesToServer,
+} from "../g6Tools/utils";
 
 export default {
-  name: "HportalIndex",
+  name: "HportalMainTopo",
   components: {
     TopoTool,
   },
@@ -25,6 +31,10 @@ export default {
       graph: null,
       topoData: { nodes: [], edges: [] },
       loading: false,
+      config: {
+        canvasX: 0,
+        canvasY: 0,
+      },
     };
   },
 
@@ -38,19 +48,13 @@ export default {
       this.loading = true;
       const { data, status } = await getTopology(topologyId);
       this.loading = false;
-      // handle element to nodes
-      data?.elements.forEach((item) => {
-        const { x, y, width, height, img, label, id } = item;
-        let node = {
-          x,
-          y,
-          size: [width, height],
-          img,
-          label,
-          id: id.toString(),
-        };
-        this.topoData.nodes.push(node);
-      });
+
+      this.config = data.config;
+
+      this.topoData.nodes = nodesToG6(data.elements);
+      this.topoData.edges = edgesToG6(data.lines);
+
+      console.log("🚀 ~ getTopologyData ~ this.topoData:", this.topoData.edges)
 
       this.initG6();
     },
@@ -81,12 +85,13 @@ export default {
           type: "topo-node",
         },
         defaultEdge: {
-          type: "quadratic",
+          type: "line",
           style: {
             stroke: "#52BC47",
             lineWidth: 2,
             endArrow: true,
-            startArrow: true,
+            startArrow: false,
+            lineAppendWidth: 20,
           },
         },
         nodeStateStyles: {
@@ -124,9 +129,11 @@ export default {
       const graph = this.graph;
       graph.on("canvas:drop", (evt) => GraphEvent.canvasDrop.call(this, evt));
 
-      graph.on("canvas:dragend", (evt) =>
-        GraphEvent.canvasDragend.call(this, evt)
-      );
+      graph
+        .off("canvas:dragend")
+        .on("canvas:dragend", (evt) =>
+          GraphEvent.canvasDragend.call(this, evt)
+        );
 
       graph.on("canvas:click", (evt) => GraphEvent.canvasClick.call(this, evt));
 
@@ -148,11 +155,31 @@ export default {
         GraphEvent.aftercreateedge.call(this, evt)
       );
 
+      graph.off("viewportchange").on("viewportchange", (evt) => {
+        let matrix = evt.matrix;
+        if (matrix) {
+          this.config = {
+            canvasX: parseInt(matrix[6]),
+            canvasY: parseInt(matrix[7]),
+            zoom: matrix[0],
+          };
+        }
+      });
+
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
       graph.render(); // 渲染图
+
+      // graph.zoom(this.config.zoom);
+      graph.translate(
+        parseInt(this.config.canvasX),
+        parseInt(this.config.canvasY)
+      );
     },
 
     emitToolsClick(type, value) {
+      if (type !== "addEdge") {
+        this.graph.setMode("default");
+      }
       switch (type) {
         case "save":
           this.save();
@@ -169,48 +196,27 @@ export default {
 
     save() {
       const topologySaveData = {
-        elements: [],
         id: 1,
+        config: this.config,
+        elements: [],
+        lines: [],
       };
-      const nodes = this.graph.getNodes();
 
-      nodes.forEach((item) => {
-        const { x, y, size, img, label, type, id } = item.getModel();
-        let tempItem = {
-          config: {
-            additionalProp1: {},
-            additionalProp2: {},
-            additionalProp3: {},
-          },
-          height: size[1],
-          img,
-          label,
-          // name: "string",
-          parentId: 0,
-          // resourceClass: "string",
-          resourceId: 0,
-          // resourceType: "string",
-          // showHalo: "string",
-          // showLabel: "string",
-          topologyId: 1,
-          type,
-          width: size[0],
-          x,
-          y,
-        };
-        tempItem = id.includes("temp") ? tempItem : { ...tempItem, id };
-        console.log("🚀 ~ nodes.forEach ~ id:", tempItem.id);
-        topologySaveData.elements.push(tempItem);
-      });
-      console.log(
-        "🚀 ~ nodes.forEach ~ topologySaveData.elements:",
-        topologySaveData
-      );
+      topologySaveData.config = this.config;
+
+      const nodes = this.graph.getNodes();
+      topologySaveData.elements = nodesToServer(nodes);
+
+      const edges = this.graph.getEdges();
+      topologySaveData.lines = edgesToServer(edges);
+
+      console.log("🚀topologySaveData:", topologySaveData);
       this.loading = true;
       topologySave(topologySaveData).then((res) => {
         this.loading = false;
         this.$message.success("保存成功");
       });
+      // after save
     },
 
     addEdge(value) {

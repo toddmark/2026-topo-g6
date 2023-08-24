@@ -31,6 +31,8 @@ import userService from "@/api/userService";
 import moment from "moment";
 import * as echarts from 'echarts';
 import tools from '@/utils/tools'
+import Fragment from 'vue-fragment'
+Vue.use(Fragment.Plugin)
 
 echarts.registerTheme('hiteTheme', {
   color: [

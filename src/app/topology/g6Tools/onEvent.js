@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+
 function canvasDrop(evt) {
   const graph = this.graph;
   const type = this.$refs["topoTool"].dragElementType;
@@ -20,7 +21,9 @@ function canvasDrop(evt) {
 }
 
 function canvasDragend(evt) {
-  // console.log("🚀 ~ canvas:dragend ~ evt:", evt.x, evt.y);
+  // this.config.canvasX = evt.x;
+  // this.config.canvasY = evt.y;
+  // console.log("🚀 ~ canvasDragend ~ this:", evt)
 }
 
 function canvasClick(evt) {

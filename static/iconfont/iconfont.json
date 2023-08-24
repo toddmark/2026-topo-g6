@@ -6,6 +6,55 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37072133",
+      "name": "保存",
+      "font_class": "baocun",
+      "unicode": "e653",
+      "unicode_decimal": 58963
+    },
+    {
+      "icon_id": "37071684",
+      "name": "退出编辑",
+      "font_class": "tuichubianji",
+      "unicode": "e652",
+      "unicode_decimal": 58962
+    },
+    {
+      "icon_id": "37064309",
+      "name": "删除",
+      "font_class": "shanchu1",
+      "unicode": "e63e",
+      "unicode_decimal": 58942
+    },
+    {
+      "icon_id": "37064398",
+      "name": "正常",
+      "font_class": "zhengchang",
+      "unicode": "e63d",
+      "unicode_decimal": 58941
+    },
+    {
+      "icon_id": "37054610",
+      "name": "lock",
+      "font_class": "lock",
+      "unicode": "e63b",
+      "unicode_decimal": 58939
+    },
+    {
+      "icon_id": "37054609",
+      "name": "user",
+      "font_class": "user",
+      "unicode": "e63c",
+      "unicode_decimal": 58940
+    },
+    {
+      "icon_id": "37053149",
+      "name": "对号",
+      "font_class": "duihao",
+      "unicode": "e63a",
+      "unicode_decimal": 58938
+    },
+    {
       "icon_id": "37047007",
       "name": "集群",
       "font_class": "jiqun",

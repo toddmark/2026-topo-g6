@@ -1,53 +1,64 @@
 <template>
   <div class="header-tools">
     <div class="tools-panel" :class="showAddList && 'active'">
-      <el-tooltip content="预览" placement="bottom">
-        <span @click="clickToolItem('preview')" class="tools-item">
-          <i class="el-icon-edit"></i>
-        </span>
-      </el-tooltip>
-      <el-tooltip content="保存" placement="bottom">
-        <span @click="clickToolItem('save')" class="tools-item">
-          <i class="el-icon-edit"></i>
+      <fragment v-if="isEdit">
+        <el-tooltip content="退出编辑" placement="bottom">
+          <span @click="clickToolItem('preview')" class="tools-item">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-tuichubianji"></use>
+            </svg>
+          </span>
+        </el-tooltip>
+        <el-tooltip content="保存" placement="bottom">
+          <span @click="clickToolItem('save')" class="tools-item">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-baocun"></use>
+            </svg>
+          </span>
+        </el-tooltip>
+      </fragment>
+      <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
+        <span @click="clickToolItem('edit')" class="tools-item">
+          <svg class="hite-iconfont" aria-hidden="true">
+            <use xlink:href="#icon-bianji"></use>
+          </svg>
         </span>
       </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
       <!-- 添加节点 -->
-      <el-tooltip content="添加节点" placement="bottom">
-        <span @click="clickToolItem('addNode')" class="tools-item" title="">
-          <svg class="hite-iconfont" aria-hidden="true">
-            <use xlink:href="#icon-tianjiajiedian"></use>
-          </svg>
-        </span>
-      </el-tooltip>
-      <!-- 画线 -->
-      <el-tooltip content="添加链路" placement="bottom">
-        <span
-          @click="clickToolItem('addEdge')"
-          class="tools-item"
-          :class="isActive === 'addEdge' && 'active'"
-        >
-          <svg class="hite-iconfont" aria-hidden="true">
-            <use xlink:href="#icon-huaxian"></use>
-          </svg>
-        </span>
-      </el-tooltip>
-      <!-- 删除 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-shanchu"></use>
-        </svg>
-      </span>
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
+      <fragment v-if="isEdit">
+        <el-tooltip content="添加节点" placement="bottom">
+          <span @click="clickToolItem('addNode')" class="tools-item">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-tianjiajiedian"></use>
+            </svg>
+          </span>
+        </el-tooltip>
+        <!-- 画线 -->
+        <el-tooltip content="添加链路" placement="bottom">
+          <span
+            @click="clickToolItem('addEdge')"
+            class="tools-item"
+            :class="activeType === 'addEdge' && 'active'"
+          >
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-huaxian"></use>
+            </svg>
+          </span>
+        </el-tooltip>
+        <!-- 删除 -->
+        <el-tooltip content="删除" placement="bottom">
+          <span class="tools-item">
+            <svg class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-shanchu"></use>
+            </svg>
+          </span>
+        </el-tooltip>
+        <el-divider class="tools-divider" direction="vertical"></el-divider>
+      </fragment>
 
-      <!-- 添加节点 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
-          <use xlink:href="#icon-tianjiajiedian"></use>
-        </svg>
-      </span>
       <!-- 整图放大 -->
       <span class="tools-item">
         <svg class="hite-iconfont" aria-hidden="true">
@@ -145,33 +156,44 @@ export default {
 
   data() {
     return {
-      isActive: false,
-      showAddList: true,
+      activeType: false,
+      showAddList: false,
       dragElementType: "",
+      isEdit: false,
     };
+  },
+
+  watch: {
+    isEdit(newVal) {
+      console.log("🚀 ~ isEdit ~ newVal:", newVal);
+    },
   },
 
   mounted() {},
 
   methods: {
     clickToolItem(type) {
-      if (this.isActive === type) {
-        this.isActive = "";
-      } else {
-        this.isActive = type;
-      }
+      this.activeType = this.activeType === type ? "" : type;
       switch (type) {
         case "preview":
-          this.$message.info("preview");
+          this.isEdit = false;
           break;
         case "addNode":
           this.showAddList = !this.showAddList;
+          this.$emit("emitToolsClick", "addNode");
           break;
         case "addEdge":
-          this.$emit("emitToolsClick", "addEdge", this.isActive === "addEdge");
+          this.$emit(
+            "emitToolsClick",
+            "addEdge",
+            this.activeType === "addEdge"
+          );
           break;
         case "save":
           this.$emit("emitToolsClick", "save");
+          break;
+        case "edit":
+          this.isEdit = true;
           break;
       }
     },
