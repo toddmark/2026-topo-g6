@@ -2,7 +2,7 @@
   <div class="container alarmHistoryPage-container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
+        <hite-main-table ref="table" :config="recoverTableConfig" :page="page" @load="loadPage">
           <template v-slot:row="data">
             <div class="level-bg" :class="getLevelStatusColor(data.row.alarmLevel)" v-if="data.column.name === 'alarmLevel'">
               <hite-enum
@@ -24,6 +24,18 @@
       @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close>
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
+        <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
+          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击</a><span style="line-height: 32px;">上传附件</span>
+          <form ref="fileform" style="display: none;">
+            <input type="file" ref="fileInput" @change="fileChange" />
+          </form>
+          <div class="file-list" v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''">
+            <i class="el-icon-document"></i>
+            <span>{{ confirmForm.fileName }}</span>
+            <i class="file-success iconfont">&#xe63a;</i>
+            <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+          </div>
+        </hite-form-item>
         <hite-form-item label="确认信息" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
@@ -64,6 +76,33 @@
       }
       &.hint {
         background-color: #44B2FF;
+      }
+    }
+
+    .file-list {
+      float: right;
+      height: 32px;
+      line-height: 32px;
+      margin-right: 5px;
+      .file-success, .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52BC47;
+      }
+      .file-remove {
+        display: none;
+        color: #606266;
+        cursor: pointer;
+      }
+      &:hover {
+        .file-success {
+          display: none;
+        }
+        .file-remove {
+          display: inline-block;
+        }
       }
     }
   }

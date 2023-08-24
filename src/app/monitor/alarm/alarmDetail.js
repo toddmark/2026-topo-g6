@@ -5,6 +5,7 @@ import ResourceSelect from "@/app/components/resource/select/index.vue";
 import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
+import fileService from "@/api/file/fileService.js";
 
 export default {
   name: 'alarmDetail',
@@ -51,7 +52,9 @@ export default {
       activeNames: ['1', '2', '3', '4', '5'],
       confirmForm: {
         alarmId: null,
-        confirmInfo: ""
+        confirmInfo: "",
+        fileCode: "",
+        fileName: ""
       },
       dialogConfirmVisible: false,
       showRecoverChartVisible: false,
@@ -82,6 +85,7 @@ export default {
       },
       indicatorItemPage: [],
       showfilterPanel: true,
+      fileCategory: 'alarm'
     }
   },
   created() {
@@ -177,6 +181,8 @@ export default {
     popConfirmAlarm() {
       this.confirmForm.alarmId = this.form.id
       this.confirmForm.confirmInfo = ""
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
       this.dialogConfirmVisible = true
     },
     confirmAlarm() {
@@ -271,5 +277,31 @@ export default {
         return "urgency"
       }
     },
+    downFile(fileCode) {
+      fileService.download(fileCode)
+    },
+    uploadFile() {
+      this.$refs.fileInput.click()
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        const formData = new FormData()
+        formData.append('file', file)
+        fileService.upload(formData, this.fileCategory).then(res => {
+          if (res.status == 200) {
+            this.confirmForm.fileCode = res.data
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      }
+    },
+    removeFile() {
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
+    }
   },
 };

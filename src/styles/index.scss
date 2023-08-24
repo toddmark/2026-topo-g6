@@ -448,12 +448,18 @@ aside {
     }
 
     .headerCellClassName, .cellClassName {
-      .cell {
-        .el-checkbox__inner {
+      .el-checkbox__input{
+        .el-checkbox__inner { 
           background: var(--headerCellClassName-checkbox__inner-bg);
           border: 1px solid var(--headerCellClassName-checkbox__inner-border);
         }
-      }
+        &.is-checked {
+          .el-checkbox__inner { 
+            background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
+            border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
+          }
+        }
+      } 
     }
 
     .el-table__expanded-cell[class*=cell] {

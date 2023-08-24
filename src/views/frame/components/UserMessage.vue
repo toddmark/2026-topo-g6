@@ -92,7 +92,7 @@ export default {
       }
     })
     window.addEventListener('click', function(e) {
-      if(e.target.className === 'msg-wrapper' || e.target.parentNode.className === 'msg-wrapper' || e.target.parentNode.parentNode.className === 'msg-wrapper') {
+      if(e.target.className === 'msg-wrapper' || e.target.parentNode?.className === 'msg-wrapper' || e.target.parentNode?.parentNode?.className === 'msg-wrapper') {
         return
       }
       if(!_this.$refs.msgCard.$el.contains(e.target)){

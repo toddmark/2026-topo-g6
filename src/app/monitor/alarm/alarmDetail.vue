@@ -221,6 +221,12 @@
                     <div class="msg-head">
                       <span class="confirm-name">确认人：{{ item.account }}</span>
                       <span class="confirm-time">确认时间：{{ formatterTime(item.time) }}</span>
+                      <span class="confirm-file" v-if="item.fileCode != null && item.fileCode != ''">
+                        附件：
+                        <a style="color:#39ADFF; line-height: 32px;" @click="downFile(item.fileCode)">
+                          <i class="el-icon-document"></i><span>{{ item.fileName }}</span>
+                        </a>
+                      </span>
                     </div>
                     <div class="msg-body">
                       <div class="confirm-avatar">
@@ -234,6 +240,12 @@
                   </div>
                   <div class="right-msg-container" v-else  :key="item.id">
                     <div class="msg-head">
+                      <span class="confirm-file" v-if="item.fileCode != null && item.fileCode != ''">
+                        附件：
+                        <a style="color:#39ADFF; line-height: 32px;" @click="downFile(item.fileCode)">
+                          <i class="el-icon-document"></i><span>{{ item.fileName }}</span>
+                        </a>
+                      </span>
                       <span class="confirm-name">确认人：{{ item.account }}</span>
                       <span class="confirm-time">确认时间：{{ formatterTime(item.time) }}</span>
                     </div>
@@ -258,6 +270,18 @@
       @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close>
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
+        <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
+          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击</a><span style="line-height: 32px;">上传附件</span>
+          <form ref="fileform" style="display: none;">
+            <input type="file" ref="fileInput" @change="fileChange" />
+          </form>
+          <div class="file-list" v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''">
+            <i class="el-icon-document"></i>
+            <span>{{ confirmForm.fileName }}</span>
+            <i class="file-success iconfont">&#xe63a;</i>
+            <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+          </div>
+        </hite-form-item>
         <hite-form-item label="确认信息" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="255" :rows="3"></hite-input>
         </hite-form-item>
@@ -416,8 +440,8 @@
         color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
-        >span:first-child {
-          margin-right: 24px;
+        >span:nth-child(n + 2) {
+          margin-left: 24px;
         }
       }
       .msg-body {
@@ -517,6 +541,31 @@
       background-color: #44B2FF;
     }
   }
-  
+  .file-list {
+      float: right;
+      height: 32px;
+      line-height: 32px;
+      margin-right: 5px;
+      .file-success, .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52BC47;
+      }
+      .file-remove {
+        display: none;
+        color: #606266;
+        cursor: pointer;
+      }
+      &:hover {
+        .file-success {
+          display: none;
+        }
+        .file-remove {
+          display: inline-block;
+        }
+      }
+    }
 }
 </style>

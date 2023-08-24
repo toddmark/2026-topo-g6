@@ -15,9 +15,9 @@
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <el-row :span="24">
-          <el-col :span="6" v-for="(tool, index) in tools" :key="index" v-on:dblclick.native="() => openAct(tool, index)">
-            <el-card class="card">
+        <el-row :span="24" :gutter="3">
+          <el-col :span="6" v-for="(tool, index) in tools" :key="index" v-on:click.native="() =>onClick(tool.name)" v-on:dblclick.native="() => openAct(tool, index)">
+            <el-card :class="tool.name == currentTool? 'card_select': 'card'">
               <div class="box_13 flex-row justify-between">
                 <div class="section_5 flex-col">
                   <svg-icon style="width: 54px; height: 54px; margin: 5px" :icon-class="tool.icon"></svg-icon>
@@ -98,6 +98,12 @@
 
   .card {
     background: #2C303B;
+    border: 1px solid rgba(74, 82, 97, 1);
+  }
+  
+  .card_select {
+    background: #2C303B;
+    border: 1px solid rgba(70, 160, 252, 1);
   }
 
   .box_13 {
