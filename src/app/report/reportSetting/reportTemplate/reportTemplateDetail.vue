@@ -54,7 +54,11 @@
       <div class="dialog-wrapper">
         <div class="echarts-container" id="echarts-container">
           <template v-for="(item, index) in layout">
-            <span v-if="elements[index].type=='text'" :key="item.i" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">CPU使用报表</span>
+            <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: center; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
+              <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px;'">
+                {{ elements[index].dataSource }}
+              </div>
+            </div>
             <pie-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
             <bar-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
             <line-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
@@ -79,6 +83,11 @@
 
 <style lang="scss" scoped>
   .reportTemplateDetail-container {
+    .text-content {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 14px;
+    }
   }
   .dialog-wrapper {
     width: 100%;

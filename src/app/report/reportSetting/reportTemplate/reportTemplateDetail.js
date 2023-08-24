@@ -161,6 +161,15 @@ export default {
                 })
                 this.testTableConfig.columns = propLabel
                 item.tableConfig = this.testTableConfig
+              } else if(item.type == 'text') {
+                let text = ''
+                if(typeof item.data !== 'undefined') {
+                  text = item.data
+                } else {
+                  let textFieldExpression = item.textFieldExpression
+                  text = textFieldExpression
+                }
+                item.dataSource = text
               }
             })
             const containerWidth = document.querySelector('.echarts-container').offsetWidth
