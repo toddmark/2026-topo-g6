@@ -265,8 +265,8 @@
       margin-right: 5px;
       padding: 0 11px;
       border-radius: 4px 4px 4px 4px;
-      color: var(--select-el-input__inner-colo);
-      background-color: var(--select-el-input__inner-bg);;
+      color: var(--select-el-input__inner-color);
+      background-color: var(--select-el-input__inner-bg);
 
       &:hover {
         background-color: var(--select-dropdown__item-hover-bg);
@@ -813,13 +813,10 @@
 // ####### element分页组件样式结束 ##########
 
 // ####### element级联选择器组件样式开始 ##########
-.el-cascader {
-  width: 100%;
-}
 
 .el-cascader__dropdown.el-popper {
-  background-color: $main-background;
-  border: 1px solid $main-border-color;
+  background-color: var(--select-el-input__inner-bg);
+  border: 1px solid var(--select-el-input__inner-border);
 
   &[x-placement^=bottom] {
     margin-top: 8px;
@@ -845,7 +842,7 @@
     }
 
     .el-cascader-menu {
-      border-right: 1px solid #495778;
+      border-right: 1px solid var(--select-el-input__inner-border);
 
       &:last-child {
         border-right: none;
@@ -862,11 +859,11 @@
         border-radius: 4px 4px 4px 4px;
         font-size: 14px;
         font-weight: 400;
-        color: #fff;
-        background-color: $main-background;
+        color: var(--select-el-input__inner-color);
+        background-color: var(--select-el-input__inner-bg);
 
         &:hover {
-          background-color: rgba(20, 123, 244, 0.4);
+          background-color: var(--select-dropdown__item-hover-bg);
         }
 
         .el-checkbox {
@@ -881,30 +878,31 @@
   }
 
   .popper__arrow {
-    border-bottom-color: $main-border-color;
-    border-top-color: $main-border-color;
+    border-bottom-color: var(--select-el-input__inner-border);
+    border-top-color: var(--select-el-input__inner-border);
 
     &::after {
-      border-bottom-color: $main-background;
-      border-top-color: $main-background;
+      border-bottom-color: var(--select-el-input__inner-bg);
+      border-top-color: var(--select-el-input__inner-bg);
     }
   }
 }
 
 .el-cascader {
+  width: 100%;
   .el-input {
     .el-input__inner {
       &[readonly] {
-        color: #fff;
-        background: $main-background;
-        border-color: $input-disabled-border-color;
+        color: var(--select-el-input__inner-readonly-color);
+        background: var(--select-el-input__inner-readonly-bg);
+        border-color: var(--select-el-input__inner-readonly-border);
         cursor: default;
       }
 
       &[disabled] {
-        color: rgba(255, 255, 255, 0.6);
-        background: $input-disabled-background;
-        border-color: $input-disabled-border-color;
+        color: var(--select-el-input__inner-disabled-color);
+        background: var(--select-el-input__inner-disabled-bg);
+        border-color: var(--select-el-input__inner-disabled-border);
         cursor: default;
       }
     }
@@ -916,7 +914,7 @@
     }
 
     .el-input__inner:hover {
-      border-color: $input-disabled-border-color;
+      border-color: var(--select-el-input__inner-hover-border);
     }
   }
 }
