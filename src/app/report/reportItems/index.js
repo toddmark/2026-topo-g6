@@ -89,6 +89,9 @@ export default {
           })
         })
         this.rulesData[0].label = `所有(${totalCount})`
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(this.config.category != null? this.config.category: -1)
+        })
       })
     },
     nodeClick(data,node) {
