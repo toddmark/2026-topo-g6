@@ -94,6 +94,15 @@
                     <el-radio label="/static/images/topo/topo-editor/海思科-交换机.svg">
                       <img src="/static/images/topo/topo-editor/海思科-交换机.svg" />
                     </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/5093.svg">
+                      <img src="/static/images/topo/topo-editor/5093.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/5094.svg">
+                      <img src="/static/images/topo/topo-editor/5094.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/5096.svg">
+                      <img src="/static/images/topo/topo-editor/5096.svg" />
+                    </el-radio>
 
                   </el-radio-group>
                 </template>
