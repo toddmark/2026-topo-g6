@@ -19,7 +19,6 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        // console.log("🚀 ~ draw ~ cfg, group:", cfg, group)
         const size = cfg.size[0];
         const style = cfg.labelCfg?.style;
         const keyShape = group.addShape('rect', {
@@ -72,7 +71,8 @@ const TopoNode = () => {
        * @param  {Object} cfg 节点的配置项
        * @param  {Node} node 节点
        */
-      // update(cfg, node) { },
+      // https://github.com/antvis/G6/issues/2082 百度搜索少见的有用
+      update: undefined,
       /**
        * 更新节点后的操作，一般同 afterDraw 配合使用
        * @override

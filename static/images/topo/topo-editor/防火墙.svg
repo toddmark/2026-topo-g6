@@ -1,0 +1,22 @@
+<svg width="47" height="46" viewBox="0 0 47 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect y="5.5" width="41" height="40" fill="url(#paint0_linear_12832_19937)"/>
+<path d="M41 5.5H0L9.5 0H47L41 5.5Z" fill="#FF9A61"/>
+<path d="M41 5.5L47 0V40L41 45.5V5.5Z" fill="#A85D32"/>
+<rect y="15.5" width="41" height="1" fill="#FDFDFD"/>
+<rect y="25.5" width="41" height="1" fill="#FDFDFD"/>
+<rect y="35.5" width="41" height="1" fill="#FDFDFD"/>
+<rect x="12" y="5.5" width="1" height="11" fill="white"/>
+<rect x="12" y="26.5" width="1" height="10" fill="white"/>
+<rect x="20" y="15.5" width="1" height="11" fill="white"/>
+<rect x="28" y="5.5" width="1" height="11" fill="white"/>
+<rect x="28" y="26.5" width="1" height="10" fill="white"/>
+<path d="M47 10.5L41 15.5V16.5L47 11.5V10.5Z" fill="#F9E5E5"/>
+<path d="M47 20.5L41 25.5V26.5L47 21.5V20.5Z" fill="#F9E5E5"/>
+<path d="M47 30.5L41 35.5V36.5L47 31.5V30.5Z" fill="#F9E5E5"/>
+<defs>
+<linearGradient id="paint0_linear_12832_19937" x1="20.5" y1="5.5" x2="20.5" y2="45.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F07F40"/>
+<stop offset="1" stop-color="#F7A475"/>
+</linearGradient>
+</defs>
+</svg>

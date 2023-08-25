@@ -98,6 +98,7 @@
       <el-divider class="tools-divider" direction="vertical"></el-divider>
       <el-input class="tools-search" placeholder="关键词搜索" />
     </div>
+
     <!-- left -->
     <transition name="panel-left">
       <div class="add-list" v-show="showAddList">
@@ -164,8 +165,7 @@ export default {
   },
 
   watch: {
-    isEdit(newVal) {
-    },
+    isEdit(newVal) {},
   },
 
   mounted() {},
@@ -255,6 +255,7 @@ export default {
     }
     &-search {
       width: 300px;
+      user-select: none;
     }
   }
   .panel-left-enter-active,

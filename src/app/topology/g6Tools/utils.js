@@ -52,7 +52,7 @@ const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
     console.log('item model', item.getModel());
-    const { id, source, target } = item.getModel();
+    const { id, source, target, originData } = item.getModel();
     let tempLine = {
       "config": {
         "additionalProp1": {},
@@ -75,7 +75,7 @@ const edgesToServer = (g6EdgesData) => {
       // "topologyId": 0,
       "type": "1" //线类型 数据字典：1：实线 2：虚线
     }
-    tempLine = id.includes("edge-") ? tempLine : { ...tempLine, id };
+    tempLine = originData?.id ? { ...tempLine, id: originData.id } : tempLine;
     result.push(tempLine);
   })
   return result;
@@ -88,8 +88,8 @@ const edgesToG6 = (serverEdgesData) => {
     let edge = {
       id: `edge-${id}`,
       originData: item,
-      source: fromId.toString(),
-      target: toId.toString(),
+      source: fromId?.toString(),
+      target: toId?.toString(),
       // type: "line"
     }
     result.push(edge);
