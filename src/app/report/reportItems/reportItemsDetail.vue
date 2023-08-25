@@ -31,7 +31,7 @@
       <div class="dialog-wrapper">
         <div class="dialog-content">
           <label for="fileType" class="fileType-label">文件类型</label>
-          <hite-radio-group v-model="type" id="fileType">
+          <hite-radio-group v-model="type" id="fileType" class="download-radio-group">
             <hite-radio label="HTML">HTML</hite-radio>
             <hite-radio label="WORD" v-if="reportType.includes('WORD')">WORD</hite-radio>
             <hite-radio label="EXCEL" v-if="reportType.includes('EXCEL')">EXCEL</hite-radio>
@@ -81,12 +81,15 @@
     display: flex;
     flex-direction: column;
     .dialog-content {
-      background: #2C303B;
       padding: 20px 20px;
       .fileType-label {
-        color: #fff;
-        font-weight: 400;
-        margin-right: 30px;
+        color: var(--basic-font-color);
+      }
+      .download-radio-group {
+        margin-left: 8px;
+        ::v-deep .el-radio__label {
+          color: var(--basic-font-color);
+        }
       }
     }
   }
