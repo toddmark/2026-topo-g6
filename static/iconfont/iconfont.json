@@ -6,6 +6,139 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37105923",
+      "name": "整图缩小",
+      "font_class": "zhengtusuoxiao1",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "37105929",
+      "name": "集群",
+      "font_class": "jiqun1",
+      "unicode": "e64a",
+      "unicode_decimal": 58954
+    },
+    {
+      "icon_id": "37105930",
+      "name": "退出编辑",
+      "font_class": "tuichubianji1",
+      "unicode": "e64b",
+      "unicode_decimal": 58955
+    },
+    {
+      "icon_id": "37105927",
+      "name": "删除",
+      "font_class": "shanchu2",
+      "unicode": "e64c",
+      "unicode_decimal": 58956
+    },
+    {
+      "icon_id": "37105925",
+      "name": "拓扑图",
+      "font_class": "tuoputu1",
+      "unicode": "e64d",
+      "unicode_decimal": 58957
+    },
+    {
+      "icon_id": "37105922",
+      "name": "自适应",
+      "font_class": "zishiying1",
+      "unicode": "e64e",
+      "unicode_decimal": 58958
+    },
+    {
+      "icon_id": "37105924",
+      "name": "整图放大",
+      "font_class": "zhengtufangda1",
+      "unicode": "e64f",
+      "unicode_decimal": 58959
+    },
+    {
+      "icon_id": "37105921",
+      "name": "鹰眼",
+      "font_class": "yingyan1",
+      "unicode": "e650",
+      "unicode_decimal": 58960
+    },
+    {
+      "icon_id": "37105920",
+      "name": "组",
+      "font_class": "zu1",
+      "unicode": "e651",
+      "unicode_decimal": 58961
+    },
+    {
+      "icon_id": "37105926",
+      "name": "对其方式",
+      "font_class": "duiqifangshi",
+      "unicode": "e63f",
+      "unicode_decimal": 58943
+    },
+    {
+      "icon_id": "37105938",
+      "name": "编辑",
+      "font_class": "bianji1",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
+      "icon_id": "37105934",
+      "name": "图元",
+      "font_class": "tuyuan1",
+      "unicode": "e641",
+      "unicode_decimal": 58945
+    },
+    {
+      "icon_id": "37105935",
+      "name": "布局方式",
+      "font_class": "bujufangshi",
+      "unicode": "e642",
+      "unicode_decimal": 58946
+    },
+    {
+      "icon_id": "37105936",
+      "name": "画线",
+      "font_class": "huaxian1",
+      "unicode": "e643",
+      "unicode_decimal": 58947
+    },
+    {
+      "icon_id": "37105931",
+      "name": "背景",
+      "font_class": "beijing",
+      "unicode": "e644",
+      "unicode_decimal": 58948
+    },
+    {
+      "icon_id": "37105932",
+      "name": "保存",
+      "font_class": "baocun1",
+      "unicode": "e645",
+      "unicode_decimal": 58949
+    },
+    {
+      "icon_id": "37105937",
+      "name": "快照",
+      "font_class": "kuaizhao1",
+      "unicode": "e646",
+      "unicode_decimal": 58950
+    },
+    {
+      "icon_id": "37105933",
+      "name": "添加节点",
+      "font_class": "tianjiajiedian1",
+      "unicode": "e647",
+      "unicode_decimal": 58951
+    },
+    {
+      "icon_id": "37105928",
+      "name": "还原",
+      "font_class": "huanyuan1",
+      "unicode": "e648",
+      "unicode_decimal": 58952
+    },
+    {
       "icon_id": "37072133",
       "name": "保存",
       "font_class": "baocun",

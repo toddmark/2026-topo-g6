@@ -49,7 +49,7 @@ export default {
 
   mounted() {
     const topologyId = window.localStorage.getItem("currentTopoId");
-    console.log("🚀 ~ mounted ~ topologyId:", topologyId)
+    console.log("🚀 ~ mounted ~ topologyId:", topologyId);
     if (topologyId) {
       this.getTopologyData(topologyId);
     }
@@ -102,7 +102,7 @@ export default {
           style: {
             stroke: "#52BC47",
             lineWidth: 2,
-            endArrow: true,
+            endArrow: false,
             startArrow: false,
             lineAppendWidth: 20,
           },
@@ -262,6 +262,7 @@ export default {
     },
     updateItem(nodeData) {
       const { nodeName, imgUrl } = nodeData;
+      console.log("🚀 ~ updateItem ~ nodeName, imgUrl:", nodeName, imgUrl)
 
       const item = this.graph.findById(this.dblClickNodId);
       const model = item.getModel();

@@ -6,7 +6,7 @@ function canvasDrop(evt) {
   if (["node", "edge", "cluster"].includes(type)) {
     const model = {
       id: `temp_${(Math.random() + 1).toString(36).substring(7)}`,
-      label: "node",
+      label: "未命名",
       x: evt.x - 25,
       y: evt.y - 25,
       type: "topo-node",
@@ -63,7 +63,7 @@ function nodeDoubleClick(evt, isEdit) {
   const { item } = evt;
   const { id } = item.getModel();
   if (isEdit) {
-    this.$refs["rightAttrBox"].toggleVisible(item);
+    this.$refs["rightAttrBox"].toggleVisible(item.getModel());
     this.dblClickNodId = id;
   }
 }
