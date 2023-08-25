@@ -14,6 +14,7 @@
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
         @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" header-cell-class-name="headerCellClassName"
         row-class-name="rowClassName" cell-class-name="cellClassName" class="static-table-wrapper"
+        :span-method="config.spanMethod"
         v-if="config.columns && config.columns.length > 0">
         <template v-if="!readonly">
           <el-table-column type="selection" fixed="left" label width="50" align="center"
