@@ -1,53 +1,80 @@
 <template>
-  <div class="right-attr-box">
-    <el-drawer
-      custom-class="right-drawer"
-      size="300"
-      :visible.sync="drawer"
-      direction="rtl"
-      @close="close"
-    >
+  <transition name="panel-right">
+    <div v-if="drawer" class="right-attr-box">
       <el-collapse
         class="collapse"
         v-model="activeNames"
         @change="handleChange"
       >
         <el-collapse-item title="基本信息" name="1">
-          <el-form ref="form" :model="form" label-width="80px">
+          <el-form
+            label-position="left"
+            ref="form"
+            :model="form"
+            label-width="80px"
+          >
             <el-form-item label="节点名称">
               <el-input v-model="form.nodeName"></el-input>
             </el-form-item>
+            <el-form-item label="显示下标">
+              <el-switch
+                v-model="form.subText"
+                active-color="#13ce66"
+                inactive-color="#ff4949"
+              >
+              </el-switch>
+            </el-form-item>
             <el-form-item label="节点图片">
-              <el-radio-group v-model="form.imgUrl">
-                <el-radio label="/static/images/topo/topo-editor/交换机.svg">
-                  交换机
-                  <img src="/static/images/topo/topo-editor/交换机.svg" />
-                </el-radio>
-                <el-radio label="/static/images/topo/topo-editor/linux.svg">
-                  服务器
-                  <img src="/static/images/topo/topo-editor/linux.svg" />
-                </el-radio>
-                <el-radio label="/static/images/topo/topo-editor/摄像头.svg">
-                  摄像头
-                  <img src="/static/images/topo/topo-editor/摄像头.svg" />
-                </el-radio>
-                <el-radio label="/static/images/topo/topo-editor/路由器.svg">
-                  路由器
-                  <img src="/static/images/topo/topo-editor/路由器.svg" />
-                </el-radio>
-                <el-radio label="/static/images/topo/topo-editor/PLC.svg">
-                  PLC
-                  <img src="/static/images/topo/topo-editor/PLC.svg" />
-                </el-radio>
-                <el-radio label="/static/images/topo/topo-editor/防火墙.svg">
-                  防火墙
-                  <img src="/static/images/topo/topo-editor/防火墙.svg" />
-                </el-radio>
-                <el-radio label="/static/images/topo/topo-editor/集群.svg">
-                  集群
-                  <img src="/static/images/topo/topo-editor/集群.svg" />
-                </el-radio>
-              </el-radio-group>
+              <el-popover
+                placement="right-start"
+                trigger="click"
+                width="400"
+                popper-class="imgUrl-group"
+              >
+                <template>
+                  <el-radio-group v-model="form.imgUrl">
+                    <el-radio
+                      label="/static/images/topo/topo-editor/商业交换机.svg"
+                    >
+                      <span>交换机</span>
+                      <img
+                        src="/static/images/topo/topo-editor/商业交换机.svg"
+                      />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/linux.svg">
+                      <span>服务器</span>
+                      <img src="/static/images/topo/topo-editor/linux.svg" />
+                    </el-radio>
+                    <el-radio
+                      label="/static/images/topo/topo-editor/摄像头.svg"
+                    >
+                      <span>摄像头</span>
+                      <img src="/static/images/topo/topo-editor/摄像头.svg" />
+                    </el-radio>
+                    <el-radio
+                      label="/static/images/topo/topo-editor/路由器.svg"
+                    >
+                      <span>路由器</span>
+                      <img src="/static/images/topo/topo-editor/路由器.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/PLC.svg">
+                      <span>PLC</span>
+                      <img src="/static/images/topo/topo-editor/PLC.svg" />
+                    </el-radio>
+                    <el-radio
+                      label="/static/images/topo/topo-editor/防火墙.svg"
+                    >
+                      <span>防火墙</span>
+                      <img src="/static/images/topo/topo-editor/防火墙.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/集群.svg">
+                      <span>集群</span>
+                      <img src="/static/images/topo/topo-editor/集群.svg" />
+                    </el-radio>
+                  </el-radio-group>
+                </template>
+                <el-button slot="reference">选择图片</el-button>
+              </el-popover>
             </el-form-item>
           </el-form>
         </el-collapse-item>
@@ -61,8 +88,8 @@
           is comming...
         </el-collapse-item>
       </el-collapse>
-    </el-drawer>
-  </div>
+    </div>
+  </transition>
 </template>
 
 <script>
@@ -77,6 +104,7 @@ export default {
       form: {
         nodeName: "",
         imgUrl: "",
+        subText: "",
       },
     };
   },
@@ -99,16 +127,59 @@ export default {
 </script>
 
 <style lang="scss" scope>
+.panel-right-enter-active,
+.panel-right-leave-active {
+  transition: all 0.3s;
+}
+.panel-right-enter,
+.panel-right-leave-to {
+  right: -50px;
+}
+.panel-right-enter-to,
+.panel-right-leave {
+  right: 0px;
+}
 .right-attr-box {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  background: var(--main-content-bg-color);
+  border-left: 1px solid var(--leftside-body-border-color);
   .el-drawer__header {
     display: none;
   }
   .collapse {
     width: 300px;
+    border-top: 1px solid var(--leftside-body-border-color);
+    border-bottom: 1px solid var(--leftside-body-border-color);
     .el-collapse-item__header,
     .el-collapse-item__content {
-      padding: 20px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .el-collapse-item__header,
+    .el-collapse-item__wrap {
+      background: var(--main-content-bg-color);
+      color: var(--text-color);
+    }
+
+    .el-collapse-item__header {
+      height: 40px;
+      font-size: 14px;
+      font-weight: bold;
+      border-bottom: 1px solid var(--leftside-body-border-color);
+    }
+    .el-collapse-item__wrap {
+      border-bottom: 1px solid var(--leftside-body-border-color);
+    }
+    .el-form-item--mini.el-form-item {
+      margin-bottom: 15px;
     }
   }
+}
+</style>
+<style lang="scss">
+.imgUrl-group {
 }
 </style>

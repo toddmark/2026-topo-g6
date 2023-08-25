@@ -1,22 +1,27 @@
-<svg width="47" height="46" viewBox="0 0 47 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect y="5.5" width="41" height="40" fill="url(#paint0_linear_12832_19937)"/>
-<path d="M41 5.5H0L9.5 0H47L41 5.5Z" fill="#FF9A61"/>
-<path d="M41 5.5L47 0V40L41 45.5V5.5Z" fill="#A85D32"/>
-<rect y="15.5" width="41" height="1" fill="#FDFDFD"/>
-<rect y="25.5" width="41" height="1" fill="#FDFDFD"/>
-<rect y="35.5" width="41" height="1" fill="#FDFDFD"/>
-<rect x="12" y="5.5" width="1" height="11" fill="white"/>
-<rect x="12" y="26.5" width="1" height="10" fill="white"/>
-<rect x="20" y="15.5" width="1" height="11" fill="white"/>
-<rect x="28" y="5.5" width="1" height="11" fill="white"/>
-<rect x="28" y="26.5" width="1" height="10" fill="white"/>
-<path d="M47 10.5L41 15.5V16.5L47 11.5V10.5Z" fill="#F9E5E5"/>
-<path d="M47 20.5L41 25.5V26.5L47 21.5V20.5Z" fill="#F9E5E5"/>
-<path d="M47 30.5L41 35.5V36.5L47 31.5V30.5Z" fill="#F9E5E5"/>
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_14834_12572)">
+<path d="M58 22.5H17V62.5H58V22.5Z" fill="url(#paint0_linear_14834_12572)"/>
+<path d="M58 22.5H17L26.5 17H64L58 22.5Z" fill="#FF9A61"/>
+<path d="M58 22.5L64 17V57L58 62.5V22.5Z" fill="#A85D32"/>
+<path d="M58 32.5H17V33.5H58V32.5Z" fill="#FDFDFD"/>
+<path d="M58 42.5H17V43.5H58V42.5Z" fill="#FDFDFD"/>
+<path d="M58 52.5H17V53.5H58V52.5Z" fill="#FDFDFD"/>
+<path d="M30 22.5H29V33.5H30V22.5Z" fill="white"/>
+<path d="M30 43.5H29V53.5H30V43.5Z" fill="white"/>
+<path d="M38 32.5H37V43.5H38V32.5Z" fill="white"/>
+<path d="M46 22.5H45V33.5H46V22.5Z" fill="white"/>
+<path d="M46 43.5H45V53.5H46V43.5Z" fill="white"/>
+<path d="M64 27.5L58 32.5V33.5L64 28.5V27.5Z" fill="#F9E5E5"/>
+<path d="M64 37.5L58 42.5V43.5L64 38.5V37.5Z" fill="#F9E5E5"/>
+<path d="M64 47.5L58 52.5V53.5L64 48.5V47.5Z" fill="#F9E5E5"/>
+</g>
 <defs>
-<linearGradient id="paint0_linear_12832_19937" x1="20.5" y1="5.5" x2="20.5" y2="45.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_14834_12572" x1="37.5" y1="22.5" x2="37.5" y2="62.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#F07F40"/>
 <stop offset="1" stop-color="#F7A475"/>
 </linearGradient>
+<clipPath id="clip0_14834_12572">
+<rect width="47" height="46" fill="white" transform="translate(17 17)"/>
+</clipPath>
 </defs>
 </svg>

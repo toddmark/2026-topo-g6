@@ -217,9 +217,9 @@ export default {
       padding-top: 4px;
       padding-bottom: 2px;
       width: 100%;
-      // background: var(--main-content-bg-color);
-      background: #fafafa;
-      border-bottom: 1px solid #d9d9d9;
+      background: var(--main-content-bg-color);
+      // background: #fafafa;
+      border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;
       transition: all 0.3s;
       &.active {
@@ -252,6 +252,7 @@ export default {
     }
     &-divider {
       height: 32px;
+      background-color: var(--leftside-body-border-color);
     }
     &-search {
       width: 300px;
@@ -288,8 +289,8 @@ export default {
       display: inline-block;
       margin-top: 5px;
       margin-bottom: 5px;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       cursor: move;
       img {
         width: 100%;

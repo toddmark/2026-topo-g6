@@ -14,7 +14,7 @@ function canvasDrop(evt) {
       style: {},
       labelCfg: {},
       stroke: "black",
-      img: "/static/images/topo/topo-editor/交换机.svg",
+      img: "/static/images/topo/topo-editor/商业交换机.svg",
     };
     graph.addItem("node", model);
   }
@@ -58,11 +58,13 @@ function nodeClick(evt) {
   }
 }
 
-function nodeDoubleClick(evt) {
+function nodeDoubleClick(evt, isEdit) {
   const { item } = evt;
   const { id } = item.getModel();
-  this.$refs["rightAttrBox"].toggleVisible(item);
-  this.dblClickNodId = id;
+  if (isEdit) {
+    this.$refs["rightAttrBox"].toggleVisible(item);
+    this.dblClickNodId = id;
+  }
 }
 
 function edgeClick(evt) {

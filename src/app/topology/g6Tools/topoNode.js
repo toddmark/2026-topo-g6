@@ -53,7 +53,7 @@ const TopoNode = () => {
             textBaseline: 'middle',
             text: cfg.label,
             fontSize: 14,
-            fill: '#000',
+            fill: '#eee',
           },
           name: 'node-text-shape',
         });

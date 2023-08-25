@@ -160,7 +160,11 @@ export default {
         .on("node:click", (evt) => GraphEvent.nodeClick.call(this, evt));
 
       graph.off("node:dblclick").on("node:dblclick", (evt) => {
-        GraphEvent.nodeDoubleClick.call(this, evt);
+        GraphEvent.nodeDoubleClick.call(
+          this,
+          evt,
+          this.$refs["topoTool"].isEdit
+        );
       });
 
       graph.on("edge:click", (evt) => GraphEvent.edgeClick.call(this, evt));
@@ -184,6 +188,7 @@ export default {
       graph.render(); // 渲染图
 
       GraphEvent.aftercreateedge.call(this);
+
       // graph.zoom(this.config.zoom);
       if (this.config) {
         graph.translate(
@@ -250,11 +255,16 @@ export default {
       this.getTopologyData(id);
     },
     updateItem(nodeData) {
+      const { nodeName, imgUrl } = nodeData;
+
       const item = this.graph.findById(this.dblClickNodId);
       const model = item.getModel();
-      model.label = nodeData.nodeName;
-      model.img = nodeData.imgUrl;
-      console.log("🚀 ~ updateItem ~ model:", model)
+      if (nodeName) {
+        model.label = nodeData.nodeName;
+      }
+      if (imgUrl) {
+        model.img = nodeData.imgUrl;
+      }
       this.graph.updateItem(item, model);
     },
   },
@@ -263,6 +273,7 @@ export default {
 
 <style lang="scss" scoped>
 .main-topo-container {
+  position: relative;
   width: 100%;
   overflow: hidden;
   .topo-graph {
