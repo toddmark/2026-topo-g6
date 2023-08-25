@@ -48,14 +48,17 @@ export default {
   },
 
   mounted() {
-    this.getTopologyData();
+    const topologyId = window.localStorage.getItem("currentTopoId");
+    console.log("🚀 ~ mounted ~ topologyId:", topologyId)
+    if (topologyId) {
+      this.getTopologyData(topologyId);
+    }
   },
 
   methods: {
     async getTopologyData(id) {
-      const topologyId = id || window.localStorage.getItem("currentTopoId");
       this.loading = true;
-      const { data, status, message } = await getTopology(topologyId);
+      const { data, status, message } = await getTopology(id);
       this.loading = false;
       if (!data) {
         this.$message.info(message);
@@ -203,6 +206,9 @@ export default {
         this.graph.setMode("default");
       }
       switch (type) {
+        case "preview":
+          this.$refs["rightAttrBox"].toggleVisible(false);
+          break;
         case "save":
           this.save();
           break;

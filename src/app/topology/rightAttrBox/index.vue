@@ -113,7 +113,11 @@ export default {
 
   methods: {
     toggleVisible(item) {
-      this.drawer = !this.drawer;
+      if(typeof item === 'boolean') {
+        this.drawer = item;
+      } else {
+        this.drawer = !this.drawer;
+      }
       if (item) {
         this.nodeInfo = item;
       }
@@ -133,16 +137,16 @@ export default {
 }
 .panel-right-enter,
 .panel-right-leave-to {
-  right: -50px;
+  translate: 300px;
 }
 .panel-right-enter-to,
 .panel-right-leave {
-  right: 0px;
+  translate: 0;
 }
 .right-attr-box {
   position: absolute;
-  right: 0;
   top: 0;
+  right: 0;
   height: 100vh;
   background: var(--main-content-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);

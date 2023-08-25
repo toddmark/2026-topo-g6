@@ -35,6 +35,7 @@ function canvasClick(evt) {
   edges.forEach((item) => {
     item.clearStates("selected");
   });
+  this.$refs["rightAttrBox"].toggleVisible(false);
 }
 
 function nodeMouseenter(evt) {

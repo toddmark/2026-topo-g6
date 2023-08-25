@@ -4,14 +4,14 @@
       <fragment v-if="isEdit">
         <el-tooltip content="退出编辑" placement="bottom">
           <span @click="clickToolItem('preview')" class="tools-item">
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-tuichubianji"></use>
             </svg>
           </span>
         </el-tooltip>
         <el-tooltip content="保存" placement="bottom">
           <span @click="clickToolItem('save')" class="tools-item">
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-baocun"></use>
             </svg>
           </span>
@@ -19,7 +19,7 @@
       </fragment>
       <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
-          <svg class="hite-iconfont" aria-hidden="true">
+          <svg class="hite-iconfont">
             <use xlink:href="#icon-bianji"></use>
           </svg>
         </span>
@@ -31,7 +31,7 @@
       <fragment v-if="isEdit">
         <el-tooltip content="添加节点" placement="bottom">
           <span @click="clickToolItem('addNode')" class="tools-item">
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-tianjiajiedian"></use>
             </svg>
           </span>
@@ -43,7 +43,7 @@
             class="tools-item"
             :class="activeType === 'addEdge' && 'active'"
           >
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-huaxian"></use>
             </svg>
           </span>
@@ -51,7 +51,7 @@
         <!-- 删除 -->
         <el-tooltip content="删除" placement="bottom">
           <span class="tools-item">
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-shanchu"></use>
             </svg>
           </span>
@@ -61,37 +61,37 @@
 
       <!-- 整图放大 -->
       <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
+        <svg class="hite-iconfont">
           <use xlink:href="#icon-zhengtufangda"></use>
         </svg>
       </span>
       <!-- 整图缩小 -->
       <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
+        <svg class="hite-iconfont">
           <use xlink:href="#icon-zhengtusuoxiao"></use>
         </svg>
       </span>
       <!-- 还原 -->
       <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
+        <svg class="hite-iconfont">
           <use xlink:href="#icon-huanyuan"></use>
         </svg>
       </span>
       <!-- 自适应 -->
       <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
+        <svg class="hite-iconfont">
           <use xlink:href="#icon-zishiying"></use>
         </svg>
       </span>
       <!-- 鹰眼 -->
       <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
+        <svg class="hite-iconfont">
           <use xlink:href="#icon-yingyan"></use>
         </svg>
       </span>
       <!-- 快照 -->
       <span class="tools-item">
-        <svg class="hite-iconfont" aria-hidden="true">
+        <svg class="hite-iconfont">
           <use xlink:href="#icon-kuaizhao"></use>
         </svg>
       </span>
@@ -109,7 +109,7 @@
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-tuyuan"></use>
             </svg>
           </span>
@@ -124,7 +124,7 @@
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-jiqun"></use>
             </svg>
           </span>
@@ -139,7 +139,7 @@
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg class="hite-iconfont">
               <use xlink:href="#icon-zu"></use>
             </svg>
           </span>
