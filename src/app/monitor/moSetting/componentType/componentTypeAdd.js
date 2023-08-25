@@ -1,4 +1,4 @@
-import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
+import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import iconService from "@/api/icon/iconService.js";
 import imgSeleUpload from '@/app/components/imgSeleUpload'
 

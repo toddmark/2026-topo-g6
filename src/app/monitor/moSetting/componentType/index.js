@@ -1,4 +1,4 @@
-import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
+import componentTypeService from '@/api/cmdb/componentTypeService.js';
 
 export default {
   name: 'componentType',

@@ -27,7 +27,8 @@
                   <span class="text_25">{{ tool.description }}</span>
                 </div>
               </div>
-            </el-card></el-col>
+            </el-card>
+          </el-col>
         </el-row>
       </div>
     </left-right-template>

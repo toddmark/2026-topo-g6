@@ -51,8 +51,7 @@ export default {
       colWidth: 0,
       scaleRatio: 1,
       layout: [],
-      maxEx: 0,
-      maxEy: 0,
+      page: null,
       elements: [],
       testTableConfig: {
         selectMode: 'null',
@@ -70,8 +69,8 @@ export default {
     window.addEventListener('resize', () => {
       if(document.querySelector('.echarts-container')) {
         const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+        this.scaleRatio = containerWidth / this.page.width
+          const containerHeight = this.page.height * this.scaleRatio
         document.querySelector('.echarts-container').style.height = containerHeight + 'px'
         this.layout = []
         this.elements.forEach((item, index) => {
@@ -154,13 +153,8 @@ export default {
           this.$nextTick(() => {
             let retJson = JSON.parse(res.data)
             this.elements = retJson.elements
+            this.page = retJson.page
             this.elements.forEach((item, index) => {
-              if(this.maxEy < (item.y + item.height)) {
-                this.maxEy = item.y + item.height
-              }
-              if(this.maxEx < (item.x + item.width)) {
-                this.maxEx = item.x + item.width
-              }
               if(item.type == 'table') {
                 const propLabel = []
                 const reg=/\$F{(\w+)}/
@@ -186,8 +180,8 @@ export default {
               }
             })
             const containerWidth = document.querySelector('.echarts-container').offsetWidth
-            this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-            const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+            this.scaleRatio = containerWidth / this.page.width
+            const containerHeight = this.page.height * this.scaleRatio
             document.querySelector('.echarts-container').style.height = containerHeight + 'px'
             this.elements.forEach((item, index) => {
               let x = item.x * this.scaleRatio

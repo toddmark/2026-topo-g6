@@ -1,4 +1,4 @@
-import alarmService from '@/api/monitor/moSetting/alarm/alarmService.js'
+import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 
 export default {
@@ -27,7 +27,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "createdTime", label: "告警时间", type: Date, width:100},
+          { name: "alarmTime", label: "告警时间", type: Date, width:100},
           { name: "duration", label: "持续时间", width:100, search: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:100},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
@@ -39,7 +39,7 @@ export default {
             {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", isPermission: false, act: this.popConfirmAlarm}
           ]
         },
-        sort: { column: 'createdTime',order: 'desc'},
+        sort: { column: 'alarmTime',order: 'desc'},
         stripe: false
       },
       page: [],
@@ -67,7 +67,7 @@ export default {
         if(res.status == 200) {
           if(res.data.rows && res.data.rows.length > 0) {
             res.data.rows.forEach(item => {
-              this.$set(item, 'duration', this.alarmDuration(item.recoverTime, item.createdTime))
+              this.$set(item, 'duration', this.alarmDuration(item.recoverTime, item.alarmTime))
             })
           }
           this.page = res.data.rows
@@ -81,7 +81,7 @@ export default {
     refreshDuration() {
       if(this.page && this.page.length > 0) {
         this.page.forEach(item => {
-          item.duration = this.alarmDuration(item.recoverTime, item.createdTime)
+          item.duration = this.alarmDuration(item.recoverTime, item.alarmTime)
         })
       }
     },

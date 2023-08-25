@@ -1,5 +1,5 @@
-import programService from '@/api/monitor/moSetting/program/programService'
-import metricsService from '@/api/monitor/moSetting/metrics/metricsService'
+import programService from '@/api/monitor/programService'
+import metricsService from '@/api/monitor/metricsService'
 import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'

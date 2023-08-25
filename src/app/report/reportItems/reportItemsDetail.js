@@ -23,8 +23,7 @@ export default {
       colWidth: 0,
       scaleRatio: 1,
       layout: [],
-      maxEx: 0,
-      maxEy: 0,
+      page: null,
       elements: [],
       dataList: {},
       dataUrl: '',
@@ -84,6 +83,7 @@ export default {
           let retJson = JSON.parse(res.data)
           this.elements = retJson.elements
           this.dataList = retJson.dataList
+          this.page = retJson.page
           const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
           this.elements.forEach((item, index) => {
@@ -301,16 +301,11 @@ export default {
                 item.tableConfig = this.testTableConfig
               }
             }
-            if(this.maxEy < (item.y + item.height)) {
-              this.maxEy = item.y + item.height
-            }
-            if(this.maxEx < (item.x + item.width)) {
-              this.maxEx = item.x + item.width
-            }
           })
           const containerWidth = document.querySelector('.echarts-container').offsetWidth
-          this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-          const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+          this.scaleRatio = containerWidth / this.page.width
+          const containerHeight = this.page.height * this.scaleRatio
+
           document.querySelector('.echarts-container').style.height = containerHeight + 'px'
           this.elements.forEach((item, index) => {
             let x = item.x * this.scaleRatio
@@ -380,8 +375,8 @@ export default {
       }
       if(document.querySelector('.echarts-container')) {
         const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
+        this.scaleRatio = containerWidth / this.page.width
+        const containerHeight = this.page.height * this.scaleRatio
         document.querySelector('.echarts-container').style.height = containerHeight + 'px'
         this.layout = []
         this.elements.forEach((item, index) => {

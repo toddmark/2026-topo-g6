@@ -1,6 +1,6 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceMeta from '@/app/components/resourceMeta/index.vue'
-import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
+import metricsService from '@/api/monitor/metricsService.js';
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 
 export default {

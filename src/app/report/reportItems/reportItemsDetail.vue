@@ -10,7 +10,7 @@
           <div class="echarts-container" id="echarts-container">
             <template v-for="(item, index) in layout">
               <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: center; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
-                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px;'">
+                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; font-size:' + (elements[index].fontSize? elements[index].fontSize : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'center') ">
                   {{ elements[index].dataSource? elements[index].dataSource: " " }}
                 </div>
               </div>
