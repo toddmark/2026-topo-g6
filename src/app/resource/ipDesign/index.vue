@@ -165,13 +165,15 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
+      overflow: auto;
       .ip-input {
         flex: 1;
         min-width: 30px;
         height: 32px;
-        background: #21242C;
-        border: 1px solid #495778;
-        color: #fff;
+        background: var(--input-bg-color);
+        border: 1px solid var(--input-border-color);
+        color: var(--input__inner-color);
+        text-align: center;
         outline-style: none;
         border-radius: 4px;
       }
@@ -182,7 +184,7 @@
         line-height: 30px;
         margin-left: 6px;
         margin-right: 6px;
-        color: #FFFFFF;
+        color: var(--input__inner-color);
         text-align: center;
         &.split {
           width: 6px;
