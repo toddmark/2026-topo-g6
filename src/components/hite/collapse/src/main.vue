@@ -4,6 +4,7 @@
     :value="value"
     @input="input"
     @change="change"
+    class="hite-collapse"
   >
     <slot></slot>
   </el-collapse>
