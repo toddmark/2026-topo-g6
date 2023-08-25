@@ -48,7 +48,6 @@ export default {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$message.success("保存成功");
-            this.$toPage("resourceEdit", true);
           } else {
             this.$message.error(res.message);
           }
