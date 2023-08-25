@@ -1,4 +1,4 @@
-import visitKeyService from "@/api/monitor/moSetting/visitKey/visitKeyService";
+import visitKeyService from "@/api/monitor/visitKeyService";
 
 export default {
   name: 'visitKey',

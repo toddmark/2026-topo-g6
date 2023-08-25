@@ -358,5 +358,19 @@
       "url": "monitor/alarm/alarmHistoryPage.vue",
       "title": "历史告警"
     }
+  ],
+  "devDiscovery": [
+    {
+      "name": "devDiscoveryAdd",
+      "path": "add",
+      "url": "monitor/discovery/script/add.vue",
+      "title": "新增发现脚本"
+    },
+    {
+      "name": "devDiscoveryEdit",
+      "path": "edit/:name",
+      "url": "monitor/discovery/script/edit.vue",
+      "title": "编辑发现脚本"
+    }
   ]
 }

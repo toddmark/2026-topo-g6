@@ -157,7 +157,7 @@
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
-   import alarmService from '@/api/monitor/moSetting/alarm/alarmService.js'
+   import alarmService from '@/api/monitor/alarmService.js'
    import utils from '@/utils/utils.js'
    import fileService from "@/api/file/fileService.js";
 

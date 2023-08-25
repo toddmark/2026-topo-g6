@@ -1,4 +1,4 @@
-import alarmService from '@/api/monitor/moSetting/alarm/alarmService.js'
+import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 
 export default {

@@ -1,5 +1,5 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
-import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
+import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resourceTree'
 
 export default {

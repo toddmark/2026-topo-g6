@@ -1,5 +1,5 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
-import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
+import metricsService from '@/api/monitor/metricsService.js';
 import ResourceTree from '@/app/components/resourceTree'
 
 export default {

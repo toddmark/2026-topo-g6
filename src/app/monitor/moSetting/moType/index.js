@@ -2,7 +2,7 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import imgSeleUpload from '@/app/components/imgSeleUpload'
 import iconService from "@/api/icon/iconService.js";
 import metaService from "@/api/cmdb/metaService";
-import componentTypeService from '@/api/monitor/moSetting/componentType/componentTypeService.js';
+import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';

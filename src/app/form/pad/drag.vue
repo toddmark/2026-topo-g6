@@ -68,6 +68,7 @@ export default {
   .pad-drag {
     position: relative;
     margin-bottom: 8px;
+    min-height: 33px;
     .del-icon {
       position: absolute;
       top: 50%;

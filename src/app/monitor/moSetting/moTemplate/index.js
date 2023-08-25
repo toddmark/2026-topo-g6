@@ -1,7 +1,7 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
-import moTemplateService from "@/api/monitor/moSetting/moTemplate/moTemplateService.js";
-import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
-import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
+import moTemplateService from "@/api/monitor/moTemplateService.js";
+import metricsService from '@/api/monitor/metricsService.js';
+import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resourceTree'
 import ResourceMeta from '@/app/components/resourceMeta/index.vue'
 

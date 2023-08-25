@@ -1,5 +1,5 @@
-import metricsService from '@/api/monitor/moSetting/metrics/metricsService.js';
-import alarmRuleService from '@/api/monitor/moSetting/alarmRule/alarmRuleService.js';
+import metricsService from '@/api/monitor/metricsService.js';
+import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 
 export default {
   name: 'alarmRuleEdit',

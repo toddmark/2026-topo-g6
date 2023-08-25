@@ -3,8 +3,12 @@
     <el-form-item :label="label" prop="currentValue">
       <hite-static-table v-if="tableConfig != null" ref="table" :config="tableConfig" :value="shell.currentValue">
         <template #headers v-if="!localReadonly">
-          <svg-icon v-if="element.parameters.action.create" @click="onAddClick" 
-            icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+          <a @click="onAddClick" style="margin-left: 12px; color: #39adff">
+            <svg-icon v-if="element.parameters.action.create" @click="onAddClick" 
+            icon-class="select-blue" style="width: 16px; height: 16px" class-name="select-blue"/>
+            <span style="margin-left: 4px">选择</span></a>
+          <!-- <svg-icon v-if="element.parameters.action.create" @click="onAddClick" 
+            icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" /> -->
           <svg-icon v-if="element.parameters.action.create" @click="onAddClick" 
             icon-class="add" style="width: 16px; height: 16px" class-name="icon-search" />
         </template>

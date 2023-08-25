@@ -1,4 +1,4 @@
-import programService from "@/api/monitor/moSetting/program/programService";
+import programService from "@/api/monitor/programService";
 
 export default {
   name: 'program',
