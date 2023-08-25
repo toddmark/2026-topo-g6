@@ -704,6 +704,32 @@
       }
     }
   }
+  .secondPopper {
+    font-size: 0;
+    .menu-text {
+      display: inline-block;
+      color: var(--left-menu-item-color);
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      line-height: 16px;
+      &.text-title {
+        font-size: 14px;
+        margin-left: 8px;
+        width: 100%;
+      }
+    }
+    &.is-active {
+      background: var(--left-menu-item-active-bg);
+      box-shadow: var(--left-menu-item-active-shadow);
+      .menu-text {
+        color: var(--left-menu-item-active-color);
+      }
+    }
+    &:hover:not(.is-active), &:focus:not(.is-active) {
+      background: $menu-hover-focus-background;
+    }
+  }
 }
 
 // ####### element菜单组件样式结束 ##########

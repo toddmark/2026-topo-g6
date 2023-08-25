@@ -157,6 +157,9 @@ body.light {
    --dashboard-action-box-hover-bg:rgba(255,255,255,0.9);
    --dashboard-chart-bg: #FFFFFF;
 
+   //* 面板
+   --memory-progress-outer-bg: #F6F6F6;
+
   /*
     页面变量名
   */
@@ -164,4 +167,6 @@ body.light {
   --background-color-table: #F84040;
   //* border-color
   //* color
+  --about-content-bg: rgba(237,237,237,0.3);
+  --about-footer-p-color: rgba(38,38,38,0.6);
 }

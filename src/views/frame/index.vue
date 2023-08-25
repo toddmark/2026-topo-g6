@@ -6,7 +6,7 @@
           <div class="log-div">
             <svg-icon
               icon-class="hite-logo"
-              style="width: 57px; height: 26px; vertical-align: middle;"
+              style="width: 44px; height: 20px; vertical-align: middle;"
               class-name="app-logo"
             />
           </div>
@@ -176,7 +176,7 @@
     padding-left: 17px;
     padding-right: 12px;
     .log-div {
-      line-height: 48px;
+      line-height: 46px;
     }
 
     span {
@@ -189,6 +189,7 @@
       white-space: nowrap;
       line-height: 48px;
       margin-left: 8px;
+      font-weight: 600;
     }
   }
 

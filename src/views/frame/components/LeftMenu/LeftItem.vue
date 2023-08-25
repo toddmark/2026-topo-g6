@@ -34,29 +34,20 @@
         </li>
       </ul> -->
       <el-submenu :index="item.name">
-        <template slot="title"></template>
         <el-menu-item :index="child.name" v-for="(child, index) in item.children" :key="index" @click="toPage(child)">
-          <img :src="'ops/api/v1/icon/download/' + child.icon" class="menu-text text-svg" 
-            style="transform: translateX(-200px);"
-            :style="child.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
-            v-if="level === 2 && child.icon && theme == 'light'" />
-          <img :src="'ops/api/v1/icon/download/' + child.icon" class="menu-text text-svg"
-            style="transform: translateX(-200px);"
-            :style="child.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
-            v-else-if="level === 2 && child.icon" />
           <span class="menu-text text-title">{{ child.title }}</span>
         </el-menu-item>
       </el-submenu>
-      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" 
-        style="transform: translateX(-200px);"
-        :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
-        slot="reference"
-        v-if="theme == 'light'" />
-      <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg"
-        style="transform: translateX(-200px);"
-        :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
-        slot="reference"
-        v-else />
+      <span class="complex-icon" slot="reference">
+        <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg" 
+          style="transform: translateX(-200px);"
+          :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+          v-if="theme == 'light'" />
+        <img :src="'ops/api/v1/icon/download/' + item.icon" class="menu-text text-svg"
+          style="transform: translateX(-200px);"
+          :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+          v-else />
+      </span>
     </el-popover>
   </div>
 </template>
@@ -149,9 +140,18 @@ export default {
   padding-left: 20px; 
   height: 56px; 
   line-height: 56px;
+  .complex-icon {
+    display: inline-block;
+    width: 16px;
+    height: 100%;
+    line-height: 56px;
+  }
 }
 .activeSecondPopper {
   background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
   box-shadow: inset -2px 0px 0px 0px #147BF4;
+}
+.text-svg {
+  vertical-align: middle;
 }
 </style>

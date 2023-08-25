@@ -175,7 +175,7 @@
             position: relative;
             height: 40px;
             width: 100%;
-            background: #F6F6F6;
+            background: var(--memory-progress-outer-bg);
             border-radius: 4px 4px 4px 4px;
             overflow: hidden;
             .progress-inner {

@@ -1,23 +1,42 @@
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 export default {
   name: 'about',
-  computed: {
-  },
-  created() {
-    this.getData();
-  },
   data() {
     return {
-      table: [],
-      tableConfig: {
+      authorizedTable: [{
+        total: 500,
+        used: 379,
+        remain: 121
+      }],
+      authorizedTableConfig: {
+        selectMode: "null",
+        columns: [
+          { name: "total", label: "总节点", search: false },
+          { name: "used", label: "已用节点", search: false },
+          { name: "remain", label: "剩余节点", search: false }
+        ],
+        stripe: false,
+      },
+      usedTable: [],
+      usedTableConfig: {
         selectMode: "null",
         tableHeight: undefined,
-        columns: [{ name: "resourceClass", label: "节点类型", type: 'meta', search: false },
-        { name: "used", label: "使用点数" }],
+        spanMethod: undefined,
+        columns: [
+          { name: "resourceClass", label: "类型", type: 'meta', search: false },
+          { name: "resouceName", label: "子类型", search: false },
+          { name: "used", label: "已用节点", search: false },
+          { name: 'sumTotal', label: "合计", search: false }
+        ],
         stripe: false,
       },
       version: PRO_VERSION
     };
+  },
+  computed: {
+  },
+  created() {
+    this.getData();
   },
   mounted() {
     window.addEventListener('resize', this.resizeTableHeight)
@@ -27,60 +46,108 @@ export default {
   },
   methods: {
     resizeTableHeight() {
-      const tableHeight = document.querySelector('.table-col').offsetHeight
-      this.tableConfig.tableHeight = tableHeight
+      const tableHeight = document.querySelector('.resize-table').offsetHeight
+      console.log('tableHeight:', tableHeight);
+      this.usedTableConfig.tableHeight = tableHeight
     },
     getData() {
-      this.table = [
+      this.usedTable = [
         {
           resourceClass: 'Network',
-          used: 30
+          resouceName: '三旺交换机',
+          used: 30,
+          sumTotal: 150
+        },
+        {
+          resourceClass: 'Network',
+          resouceName: '东土交换机',
+          used: 40,
+          sumTotal: 150
+        },
+        {
+          resourceClass: 'Network',
+          resouceName: '海思科交换机',
+          used: 50,
+          sumTotal: 150
+        },
+        {
+          resourceClass: 'Network',
+          resouceName: '华为交换机',
+          used: 20,
+          sumTotal: 150
+        },
+        {
+          resourceClass: 'Network',
+          resouceName: '网络摄像机',
+          used: 10,
+          sumTotal: 150
         },
         {
           resourceClass: 'Host',
-          used: 24
+          resouceName: 'Windows',
+          used: 25,
+          sumTotal: 60
+        },
+        {
+          resourceClass: 'Host',
+          resouceName: 'Linux',
+          used: 35,
+          sumTotal: 60
         },
         {
           resourceClass: 'Link',
-          used: 33
-        },
-        {
-          resourceClass: 'Subnet',
-          used: 60
-        },
-        {
-          resourceClass: 'Switch',
-          used: 30
-        },
-        {
-          resourceClass: 'webcam',
-          used: 24
-        },
-        {
-          resourceClass: 'Hirschmann',
-          used: 33
-        },
-        {
-          resourceClass: 'Sub3OneDatanet',
-          used: 60
-        },
-        {
-          resourceClass: 'kyland',
-          used: 33
-        },
-        {
-          resourceClass: 'moxa_switch',
-          used: 60
-        },
-        {
-          resourceClass: 'hiscom',
-          used: 33
-        },
-        {
-          resourceClass: 'cisco',
-          used: 60
-        },
+          resouceName: '物理链路',
+          used: 30,
+          sumTotal: 30
+        }
       ]
+      this.usedTableConfig.spanMethod = ({ row, column, rowIndex, columnIndex }) => {
+        if (columnIndex === 0) {
+          if (rowIndex === 0) {
+            return {
+              rowspan: 5,
+              colspan: 1
+            };
+          } else if(rowIndex === 1 || rowIndex === 2 || rowIndex === 3 || rowIndex === 4) {
+            return {
+              rowspan: 0,
+              colspan: 0
+            };
+          } else if (rowIndex === 5) {
+            return {
+              rowspan: 2,
+              colspan: 1
+            };
+          } else if(rowIndex === 6) {
+            return {
+              rowspan: 0,
+              colspan: 0
+            };
+          } 
+        } else if(columnIndex === 3) {
+          if (rowIndex === 0) {
+            return {
+              rowspan: 5,
+              colspan: 1
+            };
+          } else if(rowIndex === 1 || rowIndex === 2 || rowIndex === 3 || rowIndex === 4) {
+            return {
+              rowspan: 0,
+              colspan: 0
+            };
+          } else if (rowIndex === 5) {
+            return {
+              rowspan: 2,
+              colspan: 1
+            };
+          } else if(rowIndex === 6) {
+            return {
+              rowspan: 0,
+              colspan: 0
+            };
+          } 
+        }
+      }
       this.$nextTick(() => {
         this.resizeTableHeight()
       })
