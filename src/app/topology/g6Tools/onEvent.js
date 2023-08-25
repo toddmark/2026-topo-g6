@@ -58,6 +58,13 @@ function nodeClick(evt) {
   }
 }
 
+function nodeDoubleClick(evt) {
+  const { item } = evt;
+  const { id } = item.getModel();
+  this.$refs["rightAttrBox"].toggleVisible(item);
+  this.dblClickNodId = id;
+}
+
 function edgeClick(evt) {
   const graph = this.graph;
   const { item, target } = evt;
@@ -78,6 +85,6 @@ function aftercreateedge() {
 }
 
 export {
-  canvasDrop, canvasDragend, canvasClick, nodeMouseenter, nodeMouseleave, nodeClick, edgeClick, aftercreateedge
+  canvasDrop, canvasDragend, canvasClick, nodeMouseenter, nodeMouseleave, nodeClick, nodeDoubleClick, edgeClick, aftercreateedge
 
 }

@@ -4,14 +4,18 @@
     <div class="topo-graph">
       <div id="mountNode"></div>
     </div>
+    <RightAttrBox ref="rightAttrBox" @updateItem="updateItem" />
   </div>
 </template>
 
 <script>
-import { getTopology, topologySave } from "@/api/topology";
 import G6 from "@antv/g6";
-import TopoTool from "../topoComps/TopoTool.vue";
 
+//组件
+import TopoTool from "../childComps/TopoTool.vue";
+import RightAttrBox from "../rightAttrBox/index.vue";
+
+// 工具
 import RegistryTopoNode from "../g6Tools/topoNode";
 import * as GraphEvent from "../g6Tools/onEvent";
 import {
@@ -21,10 +25,13 @@ import {
   edgesToServer,
 } from "../g6Tools/utils";
 
+import { getTopology, topologySave } from "@/api/topology";
+
 export default {
   name: "HportalMainTopo",
   components: {
     TopoTool,
+    RightAttrBox,
   },
   data() {
     return {
@@ -36,6 +43,7 @@ export default {
         canvasX: 0,
         canvasY: 0,
       },
+      dblClickNodId: null,
     };
   },
 
@@ -151,6 +159,10 @@ export default {
         .off("node:click")
         .on("node:click", (evt) => GraphEvent.nodeClick.call(this, evt));
 
+      graph.off("node:dblclick").on("node:dblclick", (evt) => {
+        GraphEvent.nodeDoubleClick.call(this, evt);
+      });
+
       graph.on("edge:click", (evt) => GraphEvent.edgeClick.call(this, evt));
 
       graph.on("aftercreateedge", (evt) =>
@@ -232,7 +244,18 @@ export default {
     },
     changeCurrentTopo(id) {
       this.currentTopoId = id;
+      if (this.graph) {
+        this.graph.destroy();
+      }
       this.getTopologyData(id);
+    },
+    updateItem(nodeData) {
+      const item = this.graph.findById(this.dblClickNodId);
+      const model = item.getModel();
+      model.label = nodeData.nodeName;
+      model.img = nodeData.imgUrl;
+      console.log("🚀 ~ updateItem ~ model:", model)
+      this.graph.updateItem(item, model);
     },
   },
 };

@@ -91,7 +91,7 @@ import {
   addTopology,
   topologyDelete,
 } from "@/api/topology";
-import AddTreeNodeVue from "../topoComps/AddTreeNode.vue";
+import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import { Dropdown } from "element-ui";
 
 export default {

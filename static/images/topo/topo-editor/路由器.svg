@@ -1,0 +1,29 @@
+<svg width="85" height="39" viewBox="0 0 85 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="16.5" width="74" height="12" fill="url(#paint0_linear_14776_17409)" stroke="#255B9B"/>
+<path d="M11.9048 0H63.0952L75 16H0L11.9048 0Z" fill="url(#paint1_linear_14776_17409)"/>
+<rect x="8" y="19" width="58" height="7" fill="#F2F2F2"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15 25L15 22L14 22L14 21L11 21L11 22L10 22L10 25L15 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22 25L22 22L21 22L21 21L18 21L18 22L17 22L17 25L22 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29 25L29 22L28 22L28 21L25 21L25 22L24 22L24 25L29 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M36 25L36 22L35 22L35 21L32 21L32 22L31 22L31 25L36 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M43 25L43 22L42 22L42 21L39 21L39 22L38 22L38 25L43 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M50 25L50 22L49 22L49 21L46 21L46 22L45 22L45 25L50 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M57 25L57 22L56 22L56 21L53 21L53 22L52 22L52 25L57 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M64 25L64 22L63 22L63 21L60 21L60 22L59 22L59 25L64 25Z" fill="#0D0D0D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M41.1689 3.46764L37.272 1L33.375 3.46764H35.769V6.61653H38.7689V3.46764H41.1689Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M33.3858 12.4542L37.2827 14.9219L41.1797 12.4542L38.7857 12.4542L38.7857 9.30534L35.7858 9.30534L35.7858 12.4542L33.3858 12.4542Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M45.0314 10.2325L49.2812 7.96978L45.0314 5.70703L45.0314 7.09946L39.6144 7.09946L39.6144 8.84133L45.0314 8.84133L45.0314 10.2325Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.5233 5.68935L25.2734 7.9521L29.5233 10.2148L29.5233 8.82241L34.9403 8.82241L34.9403 7.08055L29.5233 7.08055L29.5233 5.68935Z" fill="white"/>
+<path d="M74 38C79.5228 38 84 33.5228 84 28C84 22.4772 79.5228 18 74 18C68.4772 18 64 22.4772 64 28C64 33.5228 68.4772 38 74 38Z" fill="white" fill-opacity="0.9" stroke="#004187"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M71.271 35.6016H68.1287L69.0532 34.8006V23.1825L67.2031 22.1088H70.0583V21.6017L72.0538 19.6016L71.7182 21.1412H72.9837L74.0942 19.6016L73.6423 21.1412H74.7094L76.2716 19.6016L75.8238 21.1412H77.0276L78.1822 19.814L77.6909 21.8767H71.271L71.7182 22.5268L70.9308 23.1825V28.153C72.0044 26.626 73.3995 25.8626 75.1161 25.8626C76.8326 25.8626 78.195 26.9042 79.2031 28.9876V35.6016H75.8238L77.0276 34.8006V28.9876C76.4736 27.574 75.4061 26.9807 73.8253 27.2077C72.2444 27.4347 71.393 28.2329 71.271 29.6023V35.6016Z" fill="#004187"/>
+<defs>
+<linearGradient id="paint0_linear_14776_17409" x1="37.5" y1="16" x2="37.5" y2="29" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DFDFDF"/>
+<stop offset="1" stop-color="#D9D9D9"/>
+</linearGradient>
+<linearGradient id="paint1_linear_14776_17409" x1="37.5" y1="0" x2="37.5" y2="16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2D75CB"/>
+<stop offset="1" stop-color="#438FEA"/>
+</linearGradient>
+</defs>
+</svg>
