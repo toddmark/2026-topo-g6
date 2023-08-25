@@ -20,6 +20,7 @@ export default {
         alarmLabel: "",
         alarmLevel: null,
         alarmStatus: "",
+        alarmTime: null,
         alarmType: "",
         alarmValue: "",
         confirmStatus: null,
@@ -99,7 +100,7 @@ export default {
         if(res.status == 200) {
           this.form = res.data? res.data: {}
           if(res.data) {
-            this.$set(this.form, 'duration', this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.createdTime))
+            this.$set(this.form, 'duration', this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.alarmTime))
             this.getMetrics()
           }
           if(this.form.alarmStatus == 'ALARM') {
@@ -234,7 +235,7 @@ export default {
     },
     refreshDuration() {
       if(this.form) {
-        this.form.duration = this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.createdTime)
+        this.form.duration = this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.alarmTime)
         if(this.form.alarmStatus == 'ALARM') {
           this.isBeeper = true
         } else {

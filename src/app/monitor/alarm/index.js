@@ -45,7 +45,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "createdTime", label: "告警时间", type: Date, width:100},
+          { name: "alarmTime", label: "告警时间", type: Date, width:100},
           { name: "duration", label: "持续时间", width:100, search: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:100},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
@@ -60,7 +60,7 @@ export default {
             }}
           ]
         },
-        sort: { column: 'createdTime', order: 'desc'},
+        sort: { column: 'alarmTime', order: 'desc'},
         stripe: false
       },
       alarmTableConfig: {
@@ -73,7 +73,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "createdTime", label: "告警时间", type: Date, width:100},
+          { name: "alarmTime", label: "告警时间", type: Date, width:100},
           { name: "duration", label: "持续时间", width:100, search: false },
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
           { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
@@ -84,7 +84,7 @@ export default {
             {label: "恢复", icon: "&#xe630;", permission: "monitor:alarmRule:del", isPermission: false, act: this.recoverAlarm}
           ]
         },
-        sort: { column: 'createdTime',order: 'desc'},
+        sort: { column: 'alarmTime',order: 'desc'},
         stripe: false
       },
       recoverTableConfig: {
@@ -97,7 +97,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", search: false, router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "createdTime", label: "告警时间", type: Date, width:100},
+          { name: "alarmTime", label: "告警时间", type: Date, width:100},
           { name: "duration", label: "持续时间", width:100, search: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:100},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
@@ -142,7 +142,7 @@ export default {
         if(res.status == 200) {
           if(res.data.rows && res.data.rows.length > 0) {
             res.data.rows.forEach(item => {
-              this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
+              this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.alarmTime))
             })
           }
           this.page = res.data.rows
@@ -180,7 +180,7 @@ export default {
     refreshDuration() {
       if(this.page && this.page.length > 0) {
         this.page.forEach(item => {
-          item.duration = this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime)
+          item.duration = this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.alarmTime)
         })
       }
     },

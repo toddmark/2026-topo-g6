@@ -49,8 +49,8 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="产生时间" prop="createdTime">
-                      <hite-input :value="formatterTime(form.createdTime)" readonly="readonly"></hite-input>
+                    <hite-form-item label="产生时间" prop="alarmTime">
+                      <hite-input :value="formatterTime(form.alarmTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
