@@ -1,5 +1,6 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="margin-right: 10px;">
+    <!-- :style="{'margin-right': (labelPosition == 'hidden')? '20px': '100px'}"> -->
     <el-form-item :label="label" prop="currentValue">
       <hite-static-table v-if="tableConfig != null" ref="table" :config="tableConfig" :value="shell.currentValue">
         <template #headers v-if="!localReadonly">
