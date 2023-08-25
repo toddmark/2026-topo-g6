@@ -5,14 +5,14 @@
         <el-tooltip content="退出编辑" placement="bottom">
           <span @click="clickToolItem('preview')" class="tools-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-tuichubianji"></use>
+              <use xlink:href="#icon-tuichubianji1"></use>
             </svg>
           </span>
         </el-tooltip>
         <el-tooltip content="保存" placement="bottom">
           <span @click="clickToolItem('save')" class="tools-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-baocun"></use>
+              <use xlink:href="#icon-baocun1"></use>
             </svg>
           </span>
         </el-tooltip>
@@ -20,7 +20,7 @@
       <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <svg class="hite-iconfont">
-            <use xlink:href="#icon-bianji"></use>
+            <use xlink:href="#icon-bianji1"></use>
           </svg>
         </span>
       </el-tooltip>
@@ -32,7 +32,7 @@
         <el-tooltip content="添加节点" placement="bottom">
           <span @click="clickToolItem('addNode')" class="tools-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-tianjiajiedian"></use>
+              <use xlink:href="#icon-tianjiajiedian1"></use>
             </svg>
           </span>
         </el-tooltip>
@@ -44,55 +44,55 @@
             :class="activeType === 'addEdge' && 'active'"
           >
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-huaxian"></use>
+              <use xlink:href="#icon-huaxian1"></use>
             </svg>
           </span>
         </el-tooltip>
         <!-- 删除 -->
-        <el-tooltip content="删除" placement="bottom">
+        <!-- <el-tooltip content="删除" placement="bottom">
           <span class="tools-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-shanchu"></use>
+              <use xlink:href="#icon-shanchu1"></use>
             </svg>
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
 
       <!-- 整图放大 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
-          <use xlink:href="#icon-zhengtufangda"></use>
+          <use xlink:href="#icon-zhengtufangda1"></use>
         </svg>
       </span>
       <!-- 整图缩小 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
-          <use xlink:href="#icon-zhengtusuoxiao"></use>
+          <use xlink:href="#icon-zhengtusuoxiao1"></use>
         </svg>
       </span>
       <!-- 还原 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
-          <use xlink:href="#icon-huanyuan"></use>
+          <use xlink:href="#icon-huanyuan1"></use>
         </svg>
       </span>
       <!-- 自适应 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
-          <use xlink:href="#icon-zishiying"></use>
+          <use xlink:href="#icon-zishiying1"></use>
         </svg>
       </span>
       <!-- 鹰眼 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
-          <use xlink:href="#icon-yingyan"></use>
+          <use xlink:href="#icon-yingyan1"></use>
         </svg>
       </span>
       <!-- 快照 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
-          <use xlink:href="#icon-kuaizhao"></use>
+          <use xlink:href="#icon-kuaizhao1"></use>
         </svg>
       </span>
       <el-divider class="tools-divider" direction="vertical"></el-divider>
@@ -176,6 +176,7 @@ export default {
       switch (type) {
         case "preview":
           this.isEdit = false;
+          this.$emit("emitToolsClick", "preview");
           break;
         case "addNode":
           this.showAddList = !this.showAddList;
@@ -278,9 +279,10 @@ export default {
     top: 0;
     width: 50px;
     height: 100vh;
-    border-right: 1px solid #d9d9d9;
+    // border-right: 1px solid #d9d9d9;
+    border-right: 1px solid var(--leftside-body-border-color);
     // background: var(--main-content-bg-color);
-    background: #fafafa;
+    background: var(--main-content-bg-color);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -299,6 +301,7 @@ export default {
     .add-item-divider {
       margin: 0;
       width: 60%;
+      background-color: var(--leftside-body-border-color);
     }
   }
 }

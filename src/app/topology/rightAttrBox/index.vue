@@ -28,7 +28,7 @@
               <el-popover
                 placement="right-start"
                 trigger="click"
-                width="400"
+                width="500"
                 popper-class="imgUrl-group"
               >
                 <template>
@@ -36,40 +36,45 @@
                     <el-radio
                       label="/static/images/topo/topo-editor/商业交换机.svg"
                     >
-                      <span>交换机</span>
                       <img
                         src="/static/images/topo/topo-editor/商业交换机.svg"
                       />
                     </el-radio>
                     <el-radio label="/static/images/topo/topo-editor/linux.svg">
-                      <span>服务器</span>
                       <img src="/static/images/topo/topo-editor/linux.svg" />
                     </el-radio>
                     <el-radio
                       label="/static/images/topo/topo-editor/摄像头.svg"
                     >
-                      <span>摄像头</span>
                       <img src="/static/images/topo/topo-editor/摄像头.svg" />
                     </el-radio>
                     <el-radio
                       label="/static/images/topo/topo-editor/路由器.svg"
                     >
-                      <span>路由器</span>
                       <img src="/static/images/topo/topo-editor/路由器.svg" />
                     </el-radio>
                     <el-radio label="/static/images/topo/topo-editor/PLC.svg">
-                      <span>PLC</span>
                       <img src="/static/images/topo/topo-editor/PLC.svg" />
                     </el-radio>
                     <el-radio
                       label="/static/images/topo/topo-editor/防火墙.svg"
                     >
-                      <span>防火墙</span>
                       <img src="/static/images/topo/topo-editor/防火墙.svg" />
                     </el-radio>
                     <el-radio label="/static/images/topo/topo-editor/集群.svg">
-                      <span>集群</span>
                       <img src="/static/images/topo/topo-editor/集群.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/三旺-工业交换机.svg">
+                      <img src="/static/images/topo/topo-editor/三旺-工业交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/三旺-交换机.svg">
+                      <img src="/static/images/topo/topo-editor/三旺-交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/东土-工业交换机.svg">
+                      <img src="/static/images/topo/topo-editor/东土-工业交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/东土-交换机.svg">
+                      <img src="/static/images/topo/topo-editor/东土-交换机.svg" />
                     </el-radio>
                   </el-radio-group>
                 </template>
@@ -113,19 +118,23 @@ export default {
 
   methods: {
     toggleVisible(item) {
-      if(typeof item === 'boolean') {
+      if (typeof item === "boolean") {
         this.drawer = item;
       } else {
         this.drawer = !this.drawer;
       }
       if (item) {
         this.nodeInfo = item;
+        this.form = {
+          nodeName: item.label,
+          imgUrl: item.img,
+        };
+      }
+      if (this.drawer === false) {
+        this.$emit("updateItem", this.form);
       }
     },
     handleChange(val) {},
-    close() {
-      this.$emit("updateItem", this.form);
-    },
   },
 };
 </script>
@@ -185,5 +194,32 @@ export default {
 </style>
 <style lang="scss">
 .imgUrl-group {
+  img {
+    width: 50px;
+  }
+  .el-radio {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 8px;
+  }
+  .el-radio__input {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+  }
+  .el-radio__label {
+    position: absolute;
+    text-align: center;
+    padding-left: 0;
+    span {
+      position: absolute;
+      bottom: -10px;
+      width: 100%;
+      text-align: center;
+    }
+    img {
+    }
+  }
 }
 </style>
