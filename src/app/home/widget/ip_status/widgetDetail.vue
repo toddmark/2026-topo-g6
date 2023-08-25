@@ -99,14 +99,6 @@
         margin-right: 4px;
       }
     }
-    .ip-input {
-      width: 30px;
-      height: 32px;
-      background: #FFFFFF;
-      border: 1px solid #D9D9D9;
-      outline-style: none;
-      border-radius: 4px;
-    }
     .row-btn {
       display: flex;
       align-items: center;
@@ -115,12 +107,12 @@
         height: 32px;
         width: 32px;
         line-height: 32px;
-        color: #fff;
+        color: var(--basic-font-color);
         font-weight: 600;
         text-align: center;
         font-size: 14px;
         border-radius: 4px 4px 4px 4px;
-        border: 1px solid #495778;
+        border: 1px solid var(--input-border-color);
         cursor: pointer;
         &:not(:last-of-type) {
           margin-right: 2px;

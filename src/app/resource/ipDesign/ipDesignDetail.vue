@@ -139,52 +139,20 @@
 
 <style lang="scss" scoped>
   .ipDesignDetail-container {
-    .avater-col {
-      // position: relative;
-    }
-    .avater {
-      display: flex;
-      //align-items: center;
-    }
-    .avater-img {
-      width: 80px;
-      height: 80px;
-      border: 1px solid #495778;
-      border-radius: 8px;
-      background: #222631;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-    .avater-word {
-      margin-left: 10px;
-      padding: 2px;
-      display: flex;
-      color: #A8A8A8;
-    }
-    .avater-noImg {
-      width: 80px;
-      height: 80px;
-      border: 1px dashed #55617D;
-      border-radius: 8px 8px 8px 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-    }
 
     .ips-wrapper {
       display: flex;
       justify-content: flex-start;
       align-items: center;
+      overflow: auto;
       .ip-input {
         flex: 1;
         min-width: 30px;
         height: 32px;
-        background: #21242C;
-        border: 1px solid #495778;
-        color: #fff;
+        background: var(--input-bg-color);
+        border: 1px solid var(--input-border-color);
+        color: var(--input__inner-color);
+        text-align: center;
         outline-style: none;
         border-radius: 4px;
       }
@@ -195,7 +163,7 @@
         line-height: 30px;
         margin-left: 6px;
         margin-right: 6px;
-        color: #FFFFFF;
+        color: var(--input__inner-color);
         text-align: center;
         &.split {
           width: 6px;
