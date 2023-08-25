@@ -7,6 +7,10 @@ import Concerned_indicatorsDialog from '@/app/home/dashboard/widget/concerned_in
 import Concerned_indicatorsChart from '@/app/home/dashboard/widget/concerned_indicators/chart.vue'
 import PerformanceDialog from '@/app/home/dashboard/widget/performance/dialog.vue'
 import PerformanceChart from '@/app/home/dashboard/widget/performance/chart.vue'
+import AlarmDialog from '@/app/home/dashboard/widget/alarm/dialog.vue'
+import AlarmChart from '@/app/home/dashboard/widget/alarm/chart.vue'
+import MemoryDialog from '@/app/home/dashboard/widget/memory/dialog.vue'
+import MemoryChart from '@/app/home/dashboard/widget/memory/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -30,6 +34,10 @@ export default {
     Concerned_indicatorsChart,
     PerformanceDialog,
     PerformanceChart,
+    AlarmDialog,
+    AlarmChart,
+    MemoryDialog,
+    MemoryChart,
   },
   computed: {
   },

@@ -502,7 +502,7 @@
             height: 22px;
             font-size: 14px;
             font-weight: 400;
-            color: #262626;
+            color: var(--basic-font-color);
             line-height: 22px;
           }
           &:nth-child(n + 2) {
@@ -579,7 +579,7 @@
                 height: 100%;
                 font-size: 14px;
                 font-weight: 400;
-                color: #262626;
+                color: var(--basic-font-color);
                 line-height: 22px;
               }
               .head-right {
@@ -590,7 +590,7 @@
                   height: 100%;
                   font-size: 14px;
                   font-weight: 400;
-                  color: #262626;
+                  color: var(--basic-font-color);
                   line-height: 22px;
                   position: relative;
                   padding-left: 8px;
@@ -622,11 +622,11 @@
             }
             .alarm-item-body-content {
               padding: 4px 8px;
-              background: #F6F6F6;
+              background: var(--alarm-alarm-item-body-content-bg);
               .content-item {
                 font-size: 14px;
                 font-weight: 400;
-                color: #262626;
+                color: var(--basic-font-color);
                 line-height: 30px;
                 .content-item-label {
                   color: #39ADFF;
