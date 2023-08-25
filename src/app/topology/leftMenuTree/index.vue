@@ -25,7 +25,7 @@
         </ul>
         <span class="add-operate-icon" slot="reference">
           <svg class="hite-iconfont" aria-hidden="true">
-            <use xlink:href="#icon-tuoputu"></use>
+            <use xlink:href="#icon-tuoputu1"></use>
           </svg>
         </span>
       </el-popover>

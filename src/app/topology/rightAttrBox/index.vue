@@ -76,6 +76,25 @@
                     <el-radio label="/static/images/topo/topo-editor/东土-交换机.svg">
                       <img src="/static/images/topo/topo-editor/东土-交换机.svg" />
                     </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/思科交换机.svg">
+                      <img src="/static/images/topo/topo-editor/思科交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/思科工业交换机.svg">
+                      <img src="/static/images/topo/topo-editor/思科工业交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/摩莎-工业交换机.svg">
+                      <img src="/static/images/topo/topo-editor/摩莎-工业交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/摩莎交换机.svg">
+                      <img src="/static/images/topo/topo-editor/摩莎交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/海思科工业交换机.svg">
+                      <img src="/static/images/topo/topo-editor/海思科工业交换机.svg" />
+                    </el-radio>
+                    <el-radio label="/static/images/topo/topo-editor/海思科-交换机.svg">
+                      <img src="/static/images/topo/topo-editor/海思科-交换机.svg" />
+                    </el-radio>
+
                   </el-radio-group>
                 </template>
                 <el-button slot="reference">选择图片</el-button>
