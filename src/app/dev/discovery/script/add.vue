@@ -12,18 +12,19 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="账户" prop="name">
-                      <hite-input v-model="form.name" maxlength="20" placeholder="请输入"/>
+                    <hite-form-item label="标识" prop="name">
+                      <hite-input v-model="discovery.name" maxlength="50" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="标记">
+                    <hite-form-item label="名称">
+                      <hite-input v-model="discovery.label" maxlength="50" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="手机号" prop="mobile">
+                    <hite-form-item label="脚本类型" prop="mobile">
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
