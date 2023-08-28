@@ -2,7 +2,7 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBach">返回</hite-button>
+        <hite-button type="primary" @click="goBack">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
       </div>
       <div class="main-content">
@@ -17,41 +17,40 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="名称">
+                    <hite-form-item label="名称" prop="name">
                       <hite-input v-model="discovery.label" maxlength="50" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="脚本类型" prop="mobile">
+                    <hite-form-item label="资源类型" prop="metaClass">
+                        <resource-meta v-model="discovery.metaClass"></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="状态" prop="status">
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="人员" prop="userName">
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="微信">
+                    <hite-form-item label="版本" prop="version">
+                      <hite-input v-model="discovery.version" maxlength="50" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="描述" prop="description">
+                      <el-input type="textarea" v-model="discovery.description"></el-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+              </main>
+            </hite-collapse-item>
+            
+            <hite-collapse-item title="脚本" name="2">
+              <main class="content">
                 <hite-row>
                   <hite-col :span="24">
-                    <hite-form-item label="描述" prop="description">
-                    </hite-form-item>
+                    <editor v-model="discovery.script" @init="editorInit" lang="java" theme="eclipse" min-width="1000" height="600"
+                      :options="{ tabSize: 2 }">
+                    </editor>
                   </hite-col>
                 </hite-row>
               </main>
