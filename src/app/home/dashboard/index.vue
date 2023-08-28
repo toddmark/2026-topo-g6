@@ -19,12 +19,14 @@
         </ul>
       </div>
       <div slot="rightside"  class="rightsideBody">
-        <div class="pin-wrapper" v-if="state === 'view' && pinFlag === false && dashboardList && dashboardList.length > 0" @click="pinClick">
-          <svg-icon icon-class="dashboard-pin" class="dashboard-pin" />
-        </div>
-        <div class="action-box-view-wrapper" v-else-if="state === 'view' && pinFlag === true && dashboardList && dashboardList.length > 0" @click="pinClose">
-          <div class="action-box">
-            <hite-permission-button type="primary" permission="index:dashboard:edit" @click.prevent="editDashboard">编辑</hite-permission-button>
+        <div class="pin-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
+          <div class="pin-icon" v-if="pinFlag === false" @mouseenter="pinClick">
+            <svg-icon icon-class="dashboard-pin" class="dashboard-pin" />
+          </div>
+          <div class="action-box-view-wrapper"  v-else-if="pinFlag">
+            <div class="action-box" @mouseleave="pinClose">
+              <hite-permission-button type="primary" permission="index:dashboard:edit" @click.prevent="editDashboard">编辑</hite-permission-button>
+            </div>
           </div>
         </div>
         <div class="action-box-edit-wrapper" v-else-if="state === 'edit' && dashboardList && dashboardList.length > 0">
@@ -224,46 +226,41 @@
     .rightsideBody {
       padding: 0;
       .pin-wrapper {
-        position: relative;
         height: 12px;
-        width: 80px;
-        margin: 0 auto;
         margin-bottom: -10px;
         z-index: 999;
-        cursor: pointer;
-      }
-      .dashboard-pin {
-        position: absolute;
-        width: 80px;
-        height: 4px;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 4px;
+        .pin-icon {
+          position: relative;
+          width: 80px;
+          height: 100%;
+          margin: 0 auto;
+          cursor: pointer;
+        }
+        .dashboard-pin {
+          position: absolute;
+          width: 80px;
+          height: 4px;
+          left: 50%;
+          transform: translateX(-50%);
+          top: 4px;
+        }
       }
       .action-box-view-wrapper {
         height: 48px;
         line-height: 48px;
-        display: flex;
-        justify-content: center;
+        margin: 0 auto;
         .action-box {
-          display: inline-block;
+          display: flex;
+          width: 128px;
           height: 48px;
           line-height: 48px;
           margin: 0 auto;
-          justify-content: flex-start;
+          justify-content: center;
           align-items: center;
           background: var(--dashboard-action-box-hover-bg);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
-          padding-left: 20px;
-          padding-right: 20px;
           .el-button {
             height: 32px;
-          }
-          
-        }
-        &:hover {
-          .action-box {
-            display: flex;
           }
         }
 
@@ -275,7 +272,7 @@
         margin: 0 auto;
         .action-box {
           display: flex;
-          justify-content: flex-start;
+          justify-content: center;
           align-items: center;
           height: 100%;
           background: var(--dashboard-action-box-bg);
