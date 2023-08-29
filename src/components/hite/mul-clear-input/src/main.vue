@@ -164,7 +164,7 @@ export default {
       padding-right: 8px;
       height: 24px;
       line-height: 24px;
-      background-color: #414654;
+      background-color: var(--input-bg-color);
       display: flex;
       max-width: 100%;
       align-items: center;
@@ -172,7 +172,7 @@ export default {
       .el-select__tags-text {
         font-size: 14px;
         font-weight: 400;
-        color: #39ADFF;
+        color: var(--input__inner-color);
         line-height: 24px;
       }
       .el-icon-close {

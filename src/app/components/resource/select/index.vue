@@ -1,5 +1,5 @@
 <template>
-  <el-col :span="24">
+  <div class="resource-select">
     <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
       placeholder="请选择" :readonly="readonly">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
@@ -29,7 +29,7 @@
         <el-button type="primary" @click="closeDetail">确定</el-button>
       </span>
     </el-dialog>
-  </el-col>
+  </div>
 </template>
 <script>
 import formService from "@/api/form/formService";
@@ -162,14 +162,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.form_input {
-  margin-bottom: 0;
-  padding: 0;
-  width: 100%;
-
-
-  .iconfont {
-    font-size: 12px;
-  }
+.resource-select {
+  height: 32px;
+  background: var(--main-wrapper-bg);
 }
 </style>
