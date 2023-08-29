@@ -1,7 +1,7 @@
 <template>
   <div class="basic_info-form-container">
-    <server :settingData="settingData"/>
-    <!-- <network :settingData="settingData"/> -->
+    <server :settingData="settingData" v-if="settingData.resouceGenera === 'Host'"/>
+    <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'Network'"/>
     <hite-beeper
       v-if="isBeeper"
       v-show="false"

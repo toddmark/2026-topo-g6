@@ -36,6 +36,7 @@
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
+                        ref="resourceClass"
                         @change="resourceClassChange"
                       ></resource-meta>
                     </hite-form-item>

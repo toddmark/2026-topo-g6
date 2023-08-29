@@ -28,6 +28,7 @@ export default {
         frequency: 300,
         resourceClass: '',
         resourceId: null,
+        resouceGenera: ''
       },
       rules: {
         label: [
@@ -65,8 +66,30 @@ export default {
     showChart() {
       this.step = 2
     },
-    resourceClassChange() {
+    resourceClassChange(val) {
       this.form.resourceId = null
-    }
+      for(const genera of this.$refs.resourceClass.options) {
+        if(genera.name === val) {
+          this.form.resouceGenera = genera.name
+          break
+        } else if(genera.children && genera.children.length > 0) {
+          this.getGeneral(genera, genera.children, val)
+        }
+      }
+    },
+    getGeneral(genera, children, val) {
+      for(const item of children) {
+        if(item.name === val) {
+          this.form.resouceGenera = genera.name
+          break
+        }
+      }
+      for(const item of children) {
+        if(item.children && item.children.length > 0) {
+          this.getGeneral(genera, item.children, val)
+        }
+      }
+    },
+
   },
 };
