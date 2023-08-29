@@ -176,6 +176,7 @@
         <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget"></performance-dialog>
         <alarm-dialog v-if="currWidget && currWidget.name === 'alarm'" ref="alarmdDialog" :key="currWidget.i" :data="currWidget"></alarm-dialog>
         <memory-dialog v-if="currWidget && currWidget.name === 'memory'" ref="memoryDialog" :key="currWidget.i" :data="currWidget"></memory-dialog>
+        <basic_info-dialog v-if="currWidget && currWidget.name === 'basic_info'" ref="basicInfoDialog" :key="currWidget.i" :data="currWidget"></basic_info-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
