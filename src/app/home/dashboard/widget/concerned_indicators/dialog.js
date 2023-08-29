@@ -185,6 +185,14 @@ export default {
       this.$nextTick(() => {
         this.showIndicatorsVisible = true
       })
+    },
+    resourceClassChange() {
+      this.form.resourceId = null
+      if(this.form.indicatorType === 'struct') {
+        this.form.indicators = []
+      } else {
+        this.form.indicators = null
+      }
     }
   },
 };
