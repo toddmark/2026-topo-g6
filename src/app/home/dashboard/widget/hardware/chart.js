@@ -28,6 +28,9 @@ export default {
       if(this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = this.params.resourceId
       }
+      if(this.params.hardwareType != null && this.params.hardwareType != '') {
+        this.settingData.hardwareType = this.params.hardwareType
+      }
     }
   },
   computed: {

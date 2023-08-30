@@ -26,7 +26,7 @@ export default {
         frequency: 300,
         resourceClass: '',
         resourceId: null,
-        resouceGenera: ''
+        hardwareType: '',
       },
       rules: {
         label: [
@@ -37,6 +37,9 @@ export default {
         ],
         resourceId: [
           { required: true, message: '请选择资源', trigger: 'change' }
+        ],
+        hardwareType: [
+          { required: true, message: '请选择硬件类型', trigger: 'change' }
         ],
       },
       activeNames: ['1', '2'],
@@ -62,7 +65,7 @@ export default {
         this.form.frequency = this.data.frequency
         this.form.resourceClass = this.data.config.resourceClass
         this.form.resourceId = this.data.config.resourceId
-        this.form.resouceGenera = this.data.config.resouceGenera
+        this.form.hardwareType = this.data.config.hardwareType
       } else {
         this.form.id = this.data.config.id
         widgetService.queryWidgetById(this.data.config.id).then(res => {
@@ -85,27 +88,6 @@ export default {
     },
     resourceClassChange(val) {
       this.form.resourceId = null
-      for(const genera of this.$refs.resourceClass.options) {
-        if(genera.name === val) {
-          this.form.resouceGenera = genera.name
-          break
-        } else if(genera.children && genera.children.length > 0) {
-          this.getGeneral(genera, genera.children, val)
-        }
-      }
-    },
-    getGeneral(genera, children, val) {
-      for(const item of children) {
-        if(item.name === val) {
-          this.form.resouceGenera = genera.name
-          break
-        }
-      }
-      for(const item of children) {
-        if(item.children && item.children.length > 0) {
-          this.getGeneral(genera, item.children, val)
-        }
-      }
     },
   },
 };

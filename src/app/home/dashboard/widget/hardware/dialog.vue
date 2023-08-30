@@ -46,6 +46,31 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="硬件类型" prop="hardwareType">
+                      <hite-select v-model="form.hardwareType" :options="[{
+                        name: 'cpu',
+                        label: 'CPU'
+                      }, {
+                        name: 'memory',
+                        label: '内存'
+                      }, {
+                        name: 'fan',
+                        label: '风扇'
+                      }, {
+                        name: 'disk',
+                        label: '磁盘'
+                      }, {
+                        name: 'power',
+                        label: '电源'
+                      }, {
+                        name: 'temperature',
+                        label: '温度'
+                      }]"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main> 
             </hite-collapse-item>
           </hite-collapse>

@@ -1,11 +1,11 @@
 <template>
   <div class="hardware-container">
-    <!-- <cpu :settingData="settingData"/> -->
-    <!-- <memory :settingData="settingData"/> -->
-    <!-- <fan :settingData="settingData"/> -->
-    <!-- <disk :settingData="settingData"/> -->
-    <!-- <power :settingData="settingData"/> -->
-    <temperature :settingData="settingData"/>
+    <cpu :settingData="settingData" v-if="settingData.hardwareType === 'cpu'"/>
+    <memory :settingData="settingData" v-else-if="settingData.hardwareType === 'memory'"/>
+    <fan :settingData="settingData" v-else-if="settingData.hardwareType === 'fan'"/>
+    <disk :settingData="settingData" v-else-if="settingData.hardwareType === 'disk'"/>
+    <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'"/>
+    <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'"/>
     <hite-beeper
       v-if="isBeeper"
       v-show="false"
@@ -41,7 +41,6 @@ export default {
   },
   data() {
     return {
-      root: "",
       form: null,
       isBeeper: false,
     };
@@ -55,6 +54,7 @@ export default {
         widgetService.queryWidgetByName('hardware', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
+          hardwareType: this.settingData.hardwareType,
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
@@ -71,6 +71,7 @@ export default {
       widgetService.queryWidgetByName('hardware', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
+        hardwareType: this.settingData.hardwareType,
         config: this.settingData,
       }).then(res => {
         if(res.status == 200) {

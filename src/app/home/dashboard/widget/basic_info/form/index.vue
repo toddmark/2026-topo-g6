@@ -29,7 +29,6 @@ export default {
   },
   data() {
     return {
-      root: "",
       form: null,
       isBeeper: false,
     };
