@@ -362,7 +362,7 @@ export default {
       border-bottom: 1px solid var(--leftside-body-border-color);
     }
     .el-form-item--mini.el-form-item {
-      margin-bottom: 15px;
+      margin-bottom: 10px;
     }
   }
 }

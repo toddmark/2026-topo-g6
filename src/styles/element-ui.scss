@@ -103,16 +103,18 @@
 .el-tree-node__content {
   color: var(--el-tree-node__content-color);
   height: 32px;
+
   &:hover {
     color: var(--el-tree-node__content-hover-color);
     background: var(--el-tree-node__content-hover-bg);
   }
 }
 
-.el-tree-node:focus > .el-tree-node__content {
+.el-tree-node:focus>.el-tree-node__content {
   background-color: transparent;
 }
-.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+
+.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
   color: var(--el-tree-node__content-active-color);
   background-color: var(--el-tree-node__content-active-bg);
 }
@@ -327,14 +329,17 @@
 
 // .el-checkbox__label,
 // .el-radio__label {
-  // color: #fff;
-  // padding-left: 4px;
+// color: #fff;
+// padding-left: 4px;
 // }
 
 .el-button {
   font-size: 14px;
 }
-.el-button, .el-button:hover, .el-button:focus {
+
+.el-button,
+.el-button:hover,
+.el-button:focus {
   // border: 0 none !important;
 }
 
@@ -343,7 +348,9 @@
   border: var(--el-button--default-border);
   border-radius: 4px 4px 4px 4px;
   color: var(--el-button--default-color);
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: var(--el-button--default-active-bg);
     border: var(--el-button--default-border);
     color: var(--el-button--default-color);
@@ -355,7 +362,9 @@
   border: var(--el-button--primary-border);
   border-radius: 4px 4px 4px 4px;
   color: var(--el-button--primary-color);
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: var(--el-button--primary-active-bg);
     border: var(--el-button--primary-border);
     color: var(--el-button--primary-color);
@@ -471,6 +480,7 @@
     &:nth-child(2) {
       margin-left: 4px;
     }
+
     .el-radio-button__inner {
       background-color: var(--el-radio-button__inner-bg);
       color: var(--el-radio-button__inner-color);
@@ -481,6 +491,7 @@
       line-height: 32px;
       padding: 0 8px;
     }
+
     &.is-active {
       .el-radio-button__inner {
         background-color: var(--el-radio-button__inner-active-bg);
@@ -494,6 +505,7 @@
       }
     }
   }
+
   .el-radio {
     margin-right: 8px;
   }
@@ -653,13 +665,16 @@
 .left_menu {
   background-color: transparent;
   border-right: 0 none;
+
   .el-menu {
     background-color: transparent;
     border-right: 0 none;
   }
+
   .el-menu-item {
     outline: none;
     font-size: 0;
+
     .menu-text {
       display: inline-block;
       color: var(--left-menu-item-color);
@@ -667,20 +682,25 @@
       width: 16px;
       height: 16px;
       line-height: 16px;
+
       &.text-title {
         font-size: 14px;
         margin-left: 8px;
         width: 100%;
       }
     }
+
     &.is-active {
       background: var(--left-menu-item-active-bg);
       box-shadow: var(--left-menu-item-active-shadow);
+
       .menu-text {
         color: var(--left-menu-item-active-color);
       }
     }
-    &:hover:not(.is-active), &:focus:not(.is-active) {
+
+    &:hover:not(.is-active),
+    &:focus:not(.is-active) {
       background: $menu-hover-focus-background;
     }
   }
@@ -693,20 +713,26 @@
       width: 16px;
       height: 16px;
       line-height: 16px;
+
       &.text-title {
         font-size: 14px;
         margin-left: 8px;
         width: 100%;
       }
     }
+
     .el-submenu__title {
-      &:hover, &:focus {
+
+      &:hover,
+      &:focus {
         background: $menu-hover-focus-background;
       }
     }
   }
+
   .secondPopper {
     font-size: 0;
+
     .menu-text {
       display: inline-block;
       color: var(--left-menu-item-color);
@@ -714,20 +740,25 @@
       width: 16px;
       height: 16px;
       line-height: 16px;
+
       &.text-title {
         font-size: 14px;
         margin-left: 8px;
         width: 100%;
       }
     }
+
     &.is-active {
       background: var(--left-menu-item-active-bg);
       box-shadow: var(--left-menu-item-active-shadow);
+
       .menu-text {
         color: var(--left-menu-item-active-color);
       }
     }
-    &:hover:not(.is-active), &:focus:not(.is-active) {
+
+    &:hover:not(.is-active),
+    &:focus:not(.is-active) {
       background: $menu-hover-focus-background;
     }
   }
@@ -763,6 +794,7 @@
   .btn-next {
     color: var(--pagination-color);
     background: transparent;
+
     .el-icon {
       // font-weight: 400;
     }
@@ -771,6 +803,7 @@
   .btn-prev {
     color: var(--pagination-color);
     background: transparent;
+
     .el-icon {
       // font-weight: 400;
     }
@@ -917,6 +950,7 @@
 
 .el-cascader {
   width: 100%;
+
   .el-input {
     .el-input__inner {
       &[readonly] {
@@ -955,3 +989,8 @@
 }
 
 // ####### el-popover组件样式结束 ##########
+
+
+.el-checkbox {
+  color: var(--text-color);
+}

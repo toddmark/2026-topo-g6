@@ -43,7 +43,7 @@ export default {
         canvasX: 0,
         canvasY: 0,
       },
-      dblClickNodId: null,
+      editId: null,
     };
   },
 
@@ -276,7 +276,7 @@ export default {
       this.getTopologyData(id);
     },
     updateNodeInfo(nodeData) {
-      const item = this.graph.findById(this.dblClickNodId);
+      const item = this.graph.findById(this.editId);
       const model = item.getModel();
       const { x, y } = nodeData;
       const newModel = {
