@@ -13,6 +13,8 @@ import MemoryDialog from '@/app/home/dashboard/widget/memory/dialog.vue'
 import MemoryChart from '@/app/home/dashboard/widget/memory/chart.vue'
 import Basic_infoDialog from '@/app/home/dashboard/widget/basic_info/dialog.vue'
 import Basic_infoChart from '@/app/home/dashboard/widget/basic_info/chart.vue'
+import HardwareDialog from '@/app/home/dashboard/widget/hardware/dialog.vue'
+import HardwareChart from '@/app/home/dashboard/widget/hardware/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -42,6 +44,8 @@ export default {
     MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
+    HardwareDialog,
+    HardwareChart,
   },
   computed: {
   },
