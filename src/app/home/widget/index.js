@@ -4,6 +4,8 @@ import Ip_status from './ip_status/widgetDetail.vue'
 import Performance from './performance/widgetDetail.vue'
 import Alarm from './alarm/widgetDetail.vue'
 import Concerned_indicators from './concerned_indicators/widgetDetail.vue'
+import Memory from './memory/widgetDetail.vue'
+import Basic_info from './basic_info/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -12,7 +14,9 @@ export default {
     Ip_status,
     Performance,
     Alarm,
-    Concerned_indicators
+    Concerned_indicators,
+    Memory,
+    Basic_info
   },
   computed: {
   },
@@ -75,6 +79,10 @@ export default {
           this.$refs.concerned_indicators.showChart()
         } else if(this.chartName === 'alarm') {
           this.$refs.alarm.showChart()
+        } else if(this.chartName === 'memory') {
+          this.$refs.memory.showChart()
+        } else if(this.chartName === 'basic_info') {
+          this.$refs.basic_info.showChart()
         }
       } else {
         this.currStep = 'closeChart'

@@ -1,0 +1,216 @@
+<template>
+  <div class="progressChart-container">
+    <div class="progress-wrapper">
+      <div class="progress-item">
+        <div class="progress-item-header clearfix">
+          <div class="header-left">
+            <span class="header-label">
+              已用物理内存：
+            </span>
+            <span class="header-value">
+              19.08GB
+            </span>
+          </div>
+          <div class="header-right">
+            <span class="header-label">
+              物理内存总数：
+            </span>
+            <span class="header-value">
+              63.91GB
+            </span>
+          </div>
+        </div>
+        <div class="progress-item-body">
+          <div class="progress-outer">
+            <div class="progress-inner" :style="'width:' + 32 + '%'"></div>
+            <p class="percent">
+              <span class="percent-value">32</span><span class="percent-symbol">%</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-item-header clearfix">
+          <div class="header-left">
+            <span class="header-label">
+              已用虚拟内存：
+            </span>
+            <span class="header-value">
+              19.08GB
+            </span>
+          </div>
+          <div class="header-right">
+            <span class="header-label">
+              虚拟内存总数：
+            </span>
+            <span class="header-value">
+              63.91GB
+            </span>
+          </div>
+        </div>
+        <div class="progress-item-body">
+          <div class="progress-outer">
+            <div class="progress-inner" :style="'width:' + 68 + '%'"></div>
+            <p class="percent">
+              <span class="percent-value">68</span><span class="percent-symbol">%</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+   import widgetService from '@/api/home/widget/widgetService.js';
+
+   export default {
+    name: 'progressChart',
+    props: {
+      settingData: {
+        type: Object
+      }
+    },
+    data() {
+      return {
+        form: null,
+      }
+    },
+    mounted() {
+    },
+    methods: {
+    },
+  }
+</script>
+
+<style lang="scss" scoped>
+  .progressChart-container {
+    width: 900px;
+    height: 356px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
+    margin: 0 auto;
+    background: var(--dashboard-chart-bg);
+    .progress-wrapper {
+      width: 100%;
+      height: 100%;
+      padding: 50px 58px 50px 56px;
+      .progress-item {
+        .progress-item-header {
+          position: relative;
+          height: 24px;
+          line-height: 24px;
+          padding-left: 12px;
+          margin-bottom: 9px;
+          &::before {
+            position: absolute;
+            content: '';
+            width: 8px;
+            height: 8px;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #52BC47;
+            border-radius: 50%;
+          }
+          .header-left {
+            float: left;
+            height: 100%;
+            line-height: 24px;
+          }
+          .header-right {
+            float: right;
+            height: 100%;
+            line-height: 24px;
+          }
+          .header-label {
+            display: inline-block;
+            height: 100%;
+            font-size: 14px;
+            font-weight: 400;
+            color:var(--pagination-color);
+          }
+          .header-value {
+            display: inline-block;
+            height: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--basic-font-color);
+          }
+        }
+        .progress-item-body {
+          .progress-outer {
+            position: relative;
+            height: 40px;
+            width: 100%;
+            background: var(--memory-progress-outer-bg);
+            border-radius: 4px 4px 4px 4px;
+            overflow: hidden;
+            .progress-inner {
+              position: absolute;
+              height: 40px;
+              left: 0;
+              top: 0;
+              background: linear-gradient(270deg, #6FD665 0%, #44A83A 100%);
+              &::before {
+                position: absolute;
+                content: "";
+                inset: 0;
+                background-color: #ffffff;
+                opacity: 0;
+                animation-name: flow;
+                animation-duration: 2.4s;
+                animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+                animation-iteration-count: infinite;
+              }
+              @keyframes flow {
+                0% {
+                  transform: translateX(-100%) scaleX(0);
+                  opacity: 0.1;
+                }
+                20% {
+                  transform: translateX(-100%) scaleX(0);
+                  opacity: 0.5;
+                }
+                to {
+                  transform: translateX(0) scaleX(1);
+                  opacity: 0;
+                }
+              }
+            }
+
+            .percent {
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 100%;
+              height: 100%;
+              line-height: 40px;
+              text-align: center;
+              >span {
+                display: inline-block;
+              }
+              .percent-value {
+                height: 100%;
+                line-height: 40px;
+                font-size: 24px;
+                font-weight: 600;
+                color: var(--basic-font-color);
+              }
+              .percent-symbol {
+                font-size: 16px;
+                font-weight: 600;
+                color: var(--basic-font-color);
+                vertical-align: baseline;
+              }
+            }
+          }
+          
+        }
+        &:nth-child(n + 2) {
+          margin-top: 41px;
+        }
+      }
+    }
+  }
+</style>

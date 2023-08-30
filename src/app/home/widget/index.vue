@@ -13,6 +13,8 @@
         <performance v-if="chartName === 'performance'" ref="performance" :previewId="previewId"></performance>
         <concerned_indicators v-if="chartName === 'concerned_indicators'" ref="concerned_indicators" :previewId="previewId"></concerned_indicators>
         <alarm v-if="chartName === 'alarm'" ref="alarm" :previewId="previewId"></alarm>
+        <memory v-if="chartName === 'memory'" ref="memory" :previewId="previewId"></memory>
+        <basic_info v-if="chartName === 'basic_info'" ref="basic_info" :previewId="previewId"></basic_info>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

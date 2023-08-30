@@ -178,6 +178,14 @@ export default {
     showChart() {
       this.step = 2
     },
+    resourceClassChange() {
+      this.form.resourceId = null
+      if(this.form.indicatorType === 'struct') {
+        this.form.indicators = []
+      } else {
+        this.form.indicators = null
+      }
+    },
 
   },
 };

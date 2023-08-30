@@ -81,5 +81,8 @@ export default {
         }
       })
     },
+    resourceClassChange() {
+      this.form.resourceId = null
+    },
   },
 };
