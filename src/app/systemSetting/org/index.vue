@@ -144,10 +144,6 @@
     .text {
       font-size: 14px;
     }
-    #menu {
-      position: fixed;
-      z-index: 999;
-    }
     .item {
       margin-bottom: 18px;
     }
@@ -160,10 +156,16 @@
       align-items: center;
       justify-content: space-between;
       font-size: 14px;
-    }
-    .node-btns {
-      display: flex;
-      align-items: center;
+      .node-btns {
+        display: flex;
+        align-items: center;
+        visibility: hidden;
+      }
+      &:hover {
+        .node-btns {
+          visibility: visible;
+        }
+      }
     }
   }
 

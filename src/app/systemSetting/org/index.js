@@ -63,7 +63,8 @@ export default {
           stripe: false
         },
         page: [],
-        selectedPerson: null
+        selectedPerson: null,
+        initialData: null
       }
 
     },
@@ -76,15 +77,17 @@ export default {
               this.currId = this.treeData[0].id
               orgService.queryOrgInfo(this.currId).then(res => {
                 if(res.status === 200) {
-                  this.searchNodeData(this.treeData, this.currId, this.form)
+                  this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
                   this.form.category = res.data.category
                   this.form.description = res.data.description
                   this.form.name = res.data.name
-                  this.form.parentId = res.data.parentId
                   this.form.userId = res.data.userId
                   this.form.userName = res.data.userName
                   this.form.id = res.data.id
                   this.form.parentId = res.data.parentId
+                  this.$nextTick(() => {
+                    this.initialData = JSON.stringify(this.form)
+                  })
                 } else {
                   this.$message.error(res.message);
                 }
@@ -122,17 +125,17 @@ export default {
           } else if(this.currId != null) {
             orgService.queryOrgInfo(this.currId).then(res => {
               if(res.status === 200) {
-                this.searchNodeData(this.treeData, this.currId, this.form)
+                this.searchNodeData(this.treeData, this.currId)
                 this.form.category = res.data.category
                 this.form.description = res.data.description
                 this.form.name = res.data.name
-                this.form.parentId = res.data.parentId
                 this.form.userId = res.data.userId
                 this.form.userName = res.data.userName
                 this.form.id = res.data.id
                 this.form.parentId = res.data.parentId
                 this.$nextTick(() => {
                   this.$refs.tree.setCurrentKey(this.currId);
+                  this.initialData = JSON.stringify(this.form)
                 })
               } else {
                 this.$message.error(res.message);
@@ -151,27 +154,70 @@ export default {
         })
       },
       getOrgInfo(data) {
-        this.toAdd = false
-        this.currId = data.id
-        if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
-          orgService.queryOrgInfo(this.currId).then(res => {
-            if(res.status === 200) {
-              this.form = this.searchNodeData(this.treeData, this.currId)
-              this.form.category = res.data.category
-              this.form.description = res.data.description
-              this.form.name = res.data.name
-              this.form.parentId = res.data.parentId
-              this.form.userId = res.data.userId
-              this.form.userName = res.data.userName
-              this.form.id = res.data.id
-              this.form.parentId = res.data.parentId
+        if(this.initialData !== JSON.stringify(this.form)) {
+          this.$confirm('有数据未保存，要返回吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.toAdd = false
+            this.currId = data.id
+            if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
+              orgService.queryOrgInfo(this.currId).then(res => {
+                if(res.status === 200) {
+                  this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
+                  this.form.category = res.data.category
+                  this.form.description = res.data.description
+                  this.form.name = res.data.name
+                  this.form.userId = res.data.userId
+                  this.form.userName = res.data.userName
+                  this.form.id = res.data.id
+                  this.form.parentId = res.data.parentId
+                  this.$nextTick(() => {
+                    this.initialData = JSON.stringify(this.form)
+                  })
+                } else {
+                  this.$message.error(res.message);
+                }
+              })
             } else {
-              this.$message.error(res.message);
+              this.toAdd = true
+              this.form = JSON.parse(JSON.stringify(data))
             }
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+            this.$nextTick(() => {
+              this.$refs.resourceTree.setCurrentKey(this.nodeId);
+            })  
           })
         } else {
-          this.toAdd = true
-          this.form = data
+          this.toAdd = false
+          this.currId = data.id
+          if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
+            orgService.queryOrgInfo(this.currId).then(res => {
+              if(res.status === 200) {
+                this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
+                this.form.category = res.data.category
+                this.form.description = res.data.description
+                this.form.name = res.data.name
+                this.form.userId = res.data.userId
+                this.form.userName = res.data.userName
+                this.form.id = res.data.id
+                this.form.parentId = res.data.parentId
+                this.$nextTick(() => {
+                  this.initialData = JSON.stringify(this.form)
+                })
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          } else {
+            this.toAdd = true
+            this.form = JSON.parse(JSON.stringify(data))
+          }
         }
       },
       filterNode(value, data) {
@@ -234,6 +280,15 @@ export default {
             if(this.treeData.length === 0 && this.form) {
               this.toAdd = true
               this.treeData.push(this.form)
+            } else if(this.treeData.length > 0 && this.form) {
+              let nodeData = this.searchNodeData(this.treeData, this.currId)
+              nodeData.category = this.form.category
+              nodeData.description = this.form.description
+              nodeData.name = this.form.name
+              nodeData.userId = this.form.userId
+              nodeData.userName = this.form.userName
+              nodeData.id = this.form.id
+              nodeData.parentId = this.form.parentId
             }
             const newTreeData = JSON.parse(JSON.stringify(this.treeData))
             this.delFlagIds(newTreeData)
@@ -267,7 +322,7 @@ export default {
           }
           this.$refs.tree.remove(data)
           if(this.currId === data.id) { 
-            this.form = this.treeData[0]
+            this.form = JSON.parse(JSON.stringify(this.treeData[0]))
             this.currId = this.treeData[0].id
             this.$nextTick(() => {
               this.$refs.tree.setCurrentKey(this.currId);
@@ -288,7 +343,7 @@ export default {
           }).then(() => {
             this.$refs.tree.remove(data)
             if(this.currId === data.id) { 
-              this.form = this.treeData[0]
+              this.form = JSON.parse(JSON.stringify(this.treeData[0]))
               this.currId = this.treeData[0].id
               this.$nextTick(() => {
                 this.$refs.tree.setCurrentKey(this.currId);
@@ -303,14 +358,17 @@ export default {
         }
       },
       renderContent(h, { node, data, store }) {
-        // console.log('renderContent node, data, store:', node, data, store);
         return (
-          <span class="custom-tree-node" on-mouseover={()=>{this.$set(data, 'is_show', true)}}  on-mouseout={()=>{this.$set(data, 'is_show', false)}}>
+          <span class="custom-tree-node">
             <span>{node.label}</span>
-            <span class="node-btns" style={{'visibility': (data.is_show && this.edite)? 'visible': 'hidden'}}>
-              <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />
-              <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delOrg(e, node, data)} />
-            </span>
+            {
+              this.edite && (
+                <span class="node-btns">
+                  <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />
+                  <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delOrg(e, node, data)} />
+                </span>
+              )
+            }
           </span>
         );
       },
