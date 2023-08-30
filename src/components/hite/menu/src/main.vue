@@ -1,14 +1,14 @@
 <template>
-  <el-menu 
-    :mode="mode" 
-    :defaultActive="defaultActive" 
+  <el-menu
+    :mode="mode"
+    :defaultActive="defaultActive"
     :defaultOpeneds="defaultOpeneds"
-    :uniqueOpened="uniqueOpened" 
-    :router="router" 
-    :menuTrigger="menuTrigger" 
+    :uniqueOpened="uniqueOpened"
+    :router="router"
+    :menuTrigger="menuTrigger"
     :collapse="collapse"
-    :backgroundColor="backgroundColor" 
-    :textColor="textColor" 
+    :backgroundColor="backgroundColor"
+    :textColor="textColor"
     :activeTextColor="activeTextColor"
     :collapseTransition="collapseTransition"
   >

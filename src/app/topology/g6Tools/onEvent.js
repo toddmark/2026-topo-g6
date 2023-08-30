@@ -5,16 +5,33 @@ function canvasDrop(evt) {
   const type = this.$refs["topoTool"].dragElementType;
   if (["node", "edge", "cluster"].includes(type)) {
     const model = {
-      id: `temp_${(Math.random() + 1).toString(36).substring(7)}`,
+      id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
       label: "未命名",
       x: evt.x - 25,
       y: evt.y - 25,
       type: "topo-node",
-      size: [50, 50],
-      style: {},
+      width: 50,
+      height: 50,
+      style: {
+        "additionalProp1": {},
+        "additionalProp2": {},
+        "additionalProp3": {}
+      },
       labelCfg: {},
-      stroke: "black",
       img: "/static/images/topo/topo-editor/商业交换机.svg",
+      config: {
+        "additionalProp1": {},
+        "additionalProp2": {},
+        "additionalProp3": {}
+      },
+      // "name": "string",
+      // "parentId": 0,
+      // "resourceClass": "string",
+      // "resourceId": 0,
+      // "resourceType": "string",
+      "showHalo": "1",
+      "showLabel": "1",
+      // "topologyId": 0,
     };
     graph.addItem("node", model);
   }
@@ -68,6 +85,11 @@ function nodeDoubleClick(evt, isEdit) {
   }
 }
 
+function nodeDragend(evt) {
+  const { item } = evt;
+  this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+}
+
 function edgeClick(evt) {
   const graph = this.graph;
   const { item, target } = evt;
@@ -75,7 +97,7 @@ function edgeClick(evt) {
 }
 
 
-function aftercreateedge() {
+function aftercreateEdge() {
   const graph = this.graph;
   const edges = graph.save().edges;
   G6.Util.processParallelEdges(edges);
@@ -88,6 +110,7 @@ function aftercreateedge() {
 }
 
 export {
-  canvasDrop, canvasDragend, canvasClick, nodeMouseenter, nodeMouseleave, nodeClick, nodeDoubleClick, edgeClick, aftercreateedge
-
+  canvasDrop, canvasDragend, canvasClick,
+  nodeMouseenter, nodeMouseleave, nodeClick, nodeDoubleClick, nodeDragend,
+  edgeClick, aftercreateEdge
 }

@@ -160,7 +160,7 @@ export default {
       activeType: false,
       showAddList: false,
       dragElementType: "",
-      isEdit: false,
+      isEdit: true || false,
     };
   },
 

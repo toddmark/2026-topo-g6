@@ -448,8 +448,9 @@
     }
   }
 
+  // 影响全局不能用
   .el-input__inner {
-    text-align: start;
+    // text-align: start;
   }
 }
 

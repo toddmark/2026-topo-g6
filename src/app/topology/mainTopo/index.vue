@@ -4,7 +4,7 @@
     <div class="topo-graph">
       <div id="mountNode"></div>
     </div>
-    <RightAttrBox ref="rightAttrBox" @updateItem="updateItem" />
+    <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
   </div>
 </template>
 
@@ -158,6 +158,10 @@ export default {
         GraphEvent.nodeMouseleave.call(this, evt)
       );
 
+      graph.on("node:dragend", (evt) => {
+        GraphEvent.nodeDragend.call(this, evt);
+      });
+
       graph
         .off("node:click")
         .on("node:click", (evt) => GraphEvent.nodeClick.call(this, evt));
@@ -173,7 +177,7 @@ export default {
       graph.on("edge:click", (evt) => GraphEvent.edgeClick.call(this, evt));
 
       graph.on("aftercreateedge", (evt) =>
-        GraphEvent.aftercreateedge.call(this)
+        GraphEvent.aftercreateEdge.call(this)
       );
 
       graph.off("viewportchange").on("viewportchange", (evt) => {
@@ -190,7 +194,7 @@ export default {
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
       graph.render(); // 渲染图
 
-      GraphEvent.aftercreateedge.call(this);
+      GraphEvent.aftercreateEdge.call(this);
 
       // graph.zoom(this.config.zoom);
       if (this.config) {
@@ -260,19 +264,15 @@ export default {
       }
       this.getTopologyData(id);
     },
-    updateItem(nodeData) {
-      const { nodeName, imgUrl } = nodeData;
-      console.log("🚀 ~ updateItem ~ nodeName, imgUrl:", nodeName, imgUrl)
-
+    updateNodeInfo(nodeData) {
       const item = this.graph.findById(this.dblClickNodId);
       const model = item.getModel();
-      if (nodeName) {
-        model.label = nodeData.nodeName;
-      }
-      if (imgUrl) {
-        model.img = nodeData.imgUrl;
-      }
-      this.graph.updateItem(item, model);
+      const { x, y } = nodeData;
+      const newModel = {
+        ...model,
+        ...nodeData,
+      };
+      this.graph.updateItem(item, newModel);
     },
   },
 };

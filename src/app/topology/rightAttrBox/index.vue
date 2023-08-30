@@ -14,13 +14,14 @@
             label-width="80px"
           >
             <el-form-item label="节点名称">
-              <el-input v-model="form.nodeName"></el-input>
+              <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
             </el-form-item>
             <el-form-item label="显示下标">
               <el-switch
-                v-model="form.subText"
+                v-model="form.showLabel"
                 active-color="#13ce66"
                 inactive-color="#ff4949"
+                @change="updateNodeInfo"
               >
               </el-switch>
             </el-form-item>
@@ -32,7 +33,7 @@
                 popper-class="imgUrl-group"
               >
                 <template>
-                  <el-radio-group v-model="form.imgUrl">
+                  <el-radio-group v-model="form.img" @input="updateNodeInfo">
                     <el-radio
                       label="/static/images/topo/topo-editor/商业交换机.svg"
                     >
@@ -64,35 +65,75 @@
                     <el-radio label="/static/images/topo/topo-editor/集群.svg">
                       <img src="/static/images/topo/topo-editor/集群.svg" />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/三旺-工业交换机.svg">
-                      <img src="/static/images/topo/topo-editor/三旺-工业交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/三旺-工业交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/三旺-工业交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/三旺-交换机.svg">
-                      <img src="/static/images/topo/topo-editor/三旺-交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/三旺-交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/三旺-交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/东土-工业交换机.svg">
-                      <img src="/static/images/topo/topo-editor/东土-工业交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/东土-工业交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/东土-工业交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/东土-交换机.svg">
-                      <img src="/static/images/topo/topo-editor/东土-交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/东土-交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/东土-交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/思科交换机.svg">
-                      <img src="/static/images/topo/topo-editor/思科交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/思科交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/思科交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/思科工业交换机.svg">
-                      <img src="/static/images/topo/topo-editor/思科工业交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/思科工业交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/思科工业交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/摩莎-工业交换机.svg">
-                      <img src="/static/images/topo/topo-editor/摩莎-工业交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/摩莎-工业交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/摩莎-工业交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/摩莎交换机.svg">
-                      <img src="/static/images/topo/topo-editor/摩莎交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/摩莎交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/摩莎交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/海思科工业交换机.svg">
-                      <img src="/static/images/topo/topo-editor/海思科工业交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/海思科工业交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/海思科工业交换机.svg"
+                      />
                     </el-radio>
-                    <el-radio label="/static/images/topo/topo-editor/海思科-交换机.svg">
-                      <img src="/static/images/topo/topo-editor/海思科-交换机.svg" />
+                    <el-radio
+                      label="/static/images/topo/topo-editor/海思科-交换机.svg"
+                    >
+                      <img
+                        src="/static/images/topo/topo-editor/海思科-交换机.svg"
+                      />
                     </el-radio>
                     <el-radio label="/static/images/topo/topo-editor/5093.svg">
                       <img src="/static/images/topo/topo-editor/5093.svg" />
@@ -103,11 +144,28 @@
                     <el-radio label="/static/images/topo/topo-editor/5096.svg">
                       <img src="/static/images/topo/topo-editor/5096.svg" />
                     </el-radio>
-
                   </el-radio-group>
                 </template>
                 <el-button slot="reference">选择图片</el-button>
               </el-popover>
+            </el-form-item>
+            <el-form-item label="图片大小">
+              <el-slider
+                v-model="form.width"
+                @change="updateNodeInfo"
+              ></el-slider>
+            </el-form-item>
+            <el-form-item label="节点坐标">
+              <el-input-number
+                v-model="form.x"
+                @change="updateNodeInfo"
+                label="描述文字"
+              ></el-input-number>
+              <el-input-number
+                v-model="form.y"
+                @change="updateNodeInfo"
+                label="描述文字"
+              ></el-input-number>
             </el-form-item>
           </el-form>
         </el-collapse-item>
@@ -135,9 +193,13 @@ export default {
       nodeInfo: null,
       activeNames: ["1", "2", "3", "4"],
       form: {
-        nodeName: "",
-        imgUrl: "",
-        subText: "",
+        label: "",
+        img: "",
+        showLabel: "",
+        width: "",
+        height: "",
+        x: "",
+        y: "",
       },
     };
   },
@@ -149,20 +211,24 @@ export default {
       if (typeof item === "boolean") {
         this.drawer = item;
       } else {
-        this.drawer = !this.drawer;
-      }
-      if (item) {
-        this.nodeInfo = item;
-        this.form = {
-          nodeName: item.label,
-          imgUrl: item.img,
-        };
-      }
-      if (this.drawer === false) {
-        this.$emit("updateItem", this.form);
+        this.drawer = true;
+        if (item) {
+          this.nodeInfo = item;
+          this.form = {
+            ...item,
+          };
+        } else {
+          console.error(new Error("检测到 toggleVisible 方法 item 类型错误"));
+        }
       }
     },
     handleChange(val) {},
+    updateNodeInfo() {
+      if (this.form.width) {
+        this.form.height = this.form.width;
+      }
+      this.$emit("updateNodeInfo", this.form);
+    },
   },
 };
 </script>

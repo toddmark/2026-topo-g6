@@ -19,14 +19,14 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        const size = cfg.size[0];
-        const style = cfg.labelCfg?.style;
+        console.log("🚀 ~ draw ~ cfg:", cfg)
+        const { width, height, img, label } = cfg;
         const keyShape = group.addShape('rect', {
           attrs: {
-            x: 0,
-            y: 0,
-            width: size,
-            height: size,
+            // x,
+            // y,
+            width,
+            height,
             radius: 0,
           },
           name: 'node-rect-shape',
@@ -34,11 +34,11 @@ const TopoNode = () => {
         });
         group.addShape('image', {
           attrs: {
-            x: 0,
-            y: 0,
-            width: size,
-            height: size,
-            img: cfg.img || 'https://g.alicdn.com/cm-design/arms-trace/1.0.155/styles/armsTrace/images/TAIR.png',
+            // x,
+            // y,
+            width,
+            height,
+            img: img || 'https://g.alicdn.com/cm-design/arms-trace/1.0.155/styles/armsTrace/images/TAIR.png',
           },
           name: 'node-image-shape',
           draggable: true,
@@ -46,12 +46,12 @@ const TopoNode = () => {
         group.addShape('text', {
           position: "bottom",
           attrs: {
-            ...style,
-            x: size / 2,
-            y: size + 12,
+            // ...style,
+            x: width / 2,
+            y: height + 12,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: cfg.label,
+            text: label,
             fontSize: 14,
             fill: '#eee',
           },

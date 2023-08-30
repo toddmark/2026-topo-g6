@@ -1,14 +1,14 @@
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
-    const { x, y, size, img, label, type, id } = item.getModel();
+    const { x, y, width, height, img, label, type, id } = item.getModel();
     let tempItem = {
       config: {
         additionalProp1: {},
         additionalProp2: {},
         additionalProp3: {},
       },
-      height: size[1],
+      height,
       img,
       label,
       // name: "string",
@@ -18,9 +18,9 @@ const nodesToServer = (g6NodesData) => {
       // resourceType: "string",
       // showHalo: "string",
       // showLabel: "string",
-      topologyId: 1,
+      // topologyId: 1,
       type,
-      width: size[0],
+      width,
       x,
       y,
     };
@@ -35,13 +35,8 @@ const nodesToG6 = (serverNodesData) => {
   serverNodesData.forEach((item) => {
     const { x, y, width, height, img, label, id } = item;
     let node = {
-      x,
-      y,
-      size: [width, height],
-      img,
-      label,
-      id: id.toString(),
-      originData: item,
+      ...item,
+      id: id.toString()
     };
     result.push(node);
   });
@@ -52,7 +47,7 @@ const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
     console.log('item model', item.getModel());
-    const { id, source, target, originData } = item.getModel();
+    const { id, source, target } = item.getModel();
     let tempLine = {
       "config": {
         "additionalProp1": {},
@@ -75,7 +70,7 @@ const edgesToServer = (g6EdgesData) => {
       // "topologyId": 0,
       "type": "1" //线类型 数据字典：1：实线 2：虚线
     }
-    tempLine = originData?.id ? { ...tempLine, id: originData.id } : tempLine;
+    tempLine = id ? { ...tempLine, id: parseInt(id) } : tempLine;
     result.push(tempLine);
   })
   return result;
@@ -87,7 +82,6 @@ const edgesToG6 = (serverEdgesData) => {
     const { id, fromId, toId } = item;
     let edge = {
       id: `edge-${id}`,
-      originData: item,
       source: fromId?.toString(),
       target: toId?.toString(),
       // type: "line"
