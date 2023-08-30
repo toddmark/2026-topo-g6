@@ -53,7 +53,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口状态">                    
-                      <hite-enum v-model="form.portStatus" enum="port_status" :class="form.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-enum>
+                      <hite-select v-model="form.portStatus" enum="port_status" :class="form.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -64,24 +64,24 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源名称">
-                      <hite-input v-model="form.connectedTo.resourceName" readonly v-if="form.connectedTo != null"></hite-input>
+                      <hite-input :value="form.connectedTo && form.connectedTo.resourceName" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="IP">
-                      <hite-input v-model="form.connectedTo.ip" readonly v-if="form.connectedTo != null"></hite-input>
+                      <hite-input :value="form.connectedTo && form.connectedTo.ip" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="端口">
-                      <hite-input v-model="form.connectedTo.portName" readonly v-if="form.connectedTo != null"></hite-input>
+                      <hite-input :value="form.connectedTo && form.connectedTo.portName" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口状态">                    
-                      <hite-enum v-model="form.connectedTo.portStatus" enum="port_status" :class="form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled v-if="form.connectedTo != null"></hite-enum>
+                      <hite-select :value="form.connectedTo && form.connectedTo.portStatus" enum="port_status" :class="form.connectedTo && form.connectedTo.portStatus === '1'? 'green-column': 'gray-column'" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

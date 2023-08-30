@@ -44,6 +44,8 @@
         </div>
       </div>
     </left-right-template>
+    <hite-beeper v-show="false" type="websocket" topics="report_record_change"
+      @beep="initTree"></hite-beeper>
   </div>
 </template>
 

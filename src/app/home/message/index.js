@@ -136,9 +136,6 @@ export default {
       userService.readMessage(row.id).then(res => {
         if (res.status == 200) {
           this.show = false;
-          let setEvent = new Event('setItemEvent')
-          setEvent.key = 'refreshCount'
-          window.dispatchEvent(setEvent)
           this.$toPage({name: 'alarmDetail', params: {id: row.messageId}})
         } else {
           this.$message.error("已读消息失败：" + res.message);

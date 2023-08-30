@@ -29,13 +29,11 @@ export default {
   },
   data() {
     return {
-      root: "",
       form: null,
       isBeeper: false,
     };
   },
   mounted() {
-    console.log('this.settingData:', this.settingData);
     this.init();
   },
   methods: {
