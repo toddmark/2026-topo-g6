@@ -56,7 +56,7 @@ export default {
   computed: {
   },
   created() {
-    this.init();
+    this.initTree();
   },
   methods: {
     loadPage(config){
@@ -65,14 +65,12 @@ export default {
         if(res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
-          this.init()
         } else {
           this.$message.error(res.message);
         }
       })
     },
-    init() {
-      //const dictionaryCache = JSON.parse(localStorage.getItem('dictionary'))
+    initTree() {
       const dictionaryCache = this.$store.getters.dictionaryInfo
       reportItemsService.queryByRuleName().then(res => {
         this.rulesData[0].children = []
@@ -134,7 +132,6 @@ export default {
               message: '删除成功',
               type: 'success'
             });
-            this.init()
           } else {
             this.$message({
               message: '删除失败:'+res.message,
@@ -169,7 +166,6 @@ export default {
               message: '删除成功',
               type: 'success'
             });
-            this.init()
           } else {
             this.$message({
               message: '删除失败:'+res.message,
