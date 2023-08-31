@@ -1,10 +1,12 @@
 import visitKeyService from '@/api/monitor/visitKeyService'
 import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import resourceList from './resourceList.vue';
 
 export default {
   name: 'visitKeyEdit',
   components: {
-    ResourceMeta
+    ResourceMeta,
+    resourceList
   },
   data() {
     return {

@@ -189,7 +189,7 @@ Vue.mixin({
         console.log("cache deleted")
       }
     },
-    getSessionInfo(name) {
+    $getSessionInfo(name) {
       let str = window.sessionStorage.getItem(name);
       if (str == null || str == "") {
         return null;
@@ -202,7 +202,7 @@ Vue.mixin({
         }
       }
     },
-    setSessionInfo(name, info) {
+    $setSessionInfo(name, info) {
       if (info != null) {
         try {
           let infoStr = JSON.stringify(info);
@@ -216,8 +216,24 @@ Vue.mixin({
     $getLocaleStorage(item) {
       return window.localStorage.getItem(item);
     },
+    _andFilters(source, target){
+      let result = [];
 
-    isNullOrBlank(string) {
+      if(source == null || source.length == 0 ){
+        result = target;
+      }else{
+        if(target != null && target.length > 0){
+          result = [{condition: "AND", filters: source}, {condition: "AND", filters: target}]
+        }else{
+          result = source;
+        }
+      }
+      if(result == null){
+        result = [];
+      }
+      return result;
+    },
+    _isNullOrBlank(string) {
       if (string != null) {
         if (string.trim().length > 0) {
           return false;
