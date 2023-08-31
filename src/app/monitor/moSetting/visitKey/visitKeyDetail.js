@@ -1,10 +1,12 @@
 import visitKeyService from '@/api/monitor/visitKeyService'
 import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import resourceList from './resourceList.vue';
 
 export default {
   name: 'visitKeyDetail',
   components: {
-    ResourceMeta
+    ResourceMeta,
+    resourceList
   },
   data() {
     return {
@@ -45,12 +47,6 @@ export default {
     }
   },
   methods: {
-    isFilterPanel(data) {
-      if (data == null || data.filters == null)
-        return false
-      else
-        return true
-    },
     getData() {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {

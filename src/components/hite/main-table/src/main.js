@@ -148,7 +148,7 @@ export default {
       }
       if(this.search.columns != null && this.search.columns.length > 0){
         if(this.search.mode == "keywords"){
-          if(!this.isNullOrBlank(this.search.keywords)){
+          if(!this._isNullOrBlank(this.search.keywords)){
             for(let col of this.search.columns){
               if(col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
@@ -184,7 +184,7 @@ export default {
           }
         }else{
           for(let ft of this.search.filters){
-            if(!this.isNullOrBlank(ft.column) && !this.isNullOrBlank(ft.comparison)){
+            if(!this._isNullOrBlank(ft.column) && !this._isNullOrBlank(ft.comparison)){
               if(ft.paramsFR != undefined && ft.paramsBC != undefined && (ft.paramsFR != "" || ft.paramsBC != "") && ft.comparison == "BT"){
                 ft.params = ft.paramsFR+','+ ft.paramsBC            
               }

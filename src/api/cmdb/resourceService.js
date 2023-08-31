@@ -11,6 +11,15 @@ const tree = (root) => {
   })
 }
 
+const page = (config) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/page',
+    method: 'post',
+    data: config
+  })
+}
+
 export default {
   tree,
+  page
 }

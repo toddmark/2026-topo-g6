@@ -7,14 +7,7 @@
         <hite-permission-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
       </div>
       <section class="main-content">
-        <hite-form
-          :model="form"
-          :rules="rules"
-          label-position="right"
-          label-width="120px"
-          ref="form"
-          class="content-form"
-        >
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form" >
           <hite-collapse v-model="activeNames">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
@@ -97,12 +90,16 @@
             </hite-collapse-item>
             <hite-collapse-item title="资源范围" name="2">
               <main class="content">
-                <hite-form-item label="资源条件" prop="conditions" v-if="isFilterPanel(form.conditions) && form.resourceClass !=null && form.resourceClass != ''">
+                <hite-form-item label="资源条件" prop="conditions" v-if="form.resourceClass !=null && form.resourceClass != ''">
                   <hite-filter-panel v-model="form.conditions" :mode="'tree'" :columns="properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="资源清单" name="3"> </hite-collapse-item>
+            <hite-collapse-item title="资源清单" name="3" v-if="form.resourceClass != null && form.resourceClass != ''">
+              <hite-form-item label="资源清单">
+                <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+              </hite-form-item>
+            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
