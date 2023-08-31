@@ -86,7 +86,7 @@ export default {
         this.$message.error("加载表单失败:" + res.message);
       }
     }).catch(err=>{
-      this.$message.error("加载表单失败:" + err);      
+      this.$message.error("加载表单失败:" + err);
     });
     if (this.value != null) {
       this.getResource(this.value);

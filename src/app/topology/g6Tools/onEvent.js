@@ -6,7 +6,7 @@ function canvasDrop(evt) {
   if (["node", "edge", "cluster"].includes(type)) {
     const model = {
       id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-      label: `未命名${new Date().toLocaleTimeString()}`,
+      label: `未保存_${new Date().toLocaleTimeString()}`,
       x: evt.x - 25,
       y: evt.y - 25,
       type: "topo-node",
@@ -89,7 +89,7 @@ function nodeDoubleClick(evt, isEdit) {
 function nodeDragend(evt) {
   const { item } = evt;
   const { id } = item.getModel();
-  this.$refs["rightAttrBox"].updateForm(item.getModel());
+  this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
   this.editId = id;
 }
 

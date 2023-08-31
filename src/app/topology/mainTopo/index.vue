@@ -246,7 +246,6 @@ export default {
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
       topologySave(topologySaveData).then((res) => {
-        this.loading = false;
         this.$message.success("保存成功");
         this.getTopologyData(this.currentTopoId);
       });
