@@ -1,89 +1,24 @@
 <template>
     <div class="hardware-list">
-      <div class="hardware-row">
-        <div class="hardware-item">
+      <div class="hardware-row" v-for="rowIndex in Math.floor((form.length + 1) / 2)" :key="rowIndex">
+      <div class="hardware-item" v-for="(item, index) in form.slice(2*(rowIndex-1), 2*(rowIndex-1)+2)" :key="'item'+(2*(rowIndex-1)+ index)">
           <div class="hardware-icon">
             <svg-icon icon-class="memory" style="width: 100%; height: 100%;" />
           </div>
           <div class="hardware-info">
             <div class="hardware-info-item">
               <span class="info-title">名称：</span>
-              <el-tooltip effect="dark" :content="'1001'" placement="top-start">
-                <span class="info-text">1001</span>
-              </el-tooltip>
+              <el-tooltip effect="dark" :content="item.name" placement="top-start">
+              <span class="info-text">{{ item.name }}</span>
+            </el-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">状态：</span>
-              <span class="info-text">正常</span>
+              <span class="info-text">{{ item.status }}</span>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">容量：</span>
-              <span class="info-text">8Gb</span>
-            </div>
-          </div>
-        </div>
-        <div class="hardware-item">
-          <div class="hardware-icon">
-            <svg-icon icon-class="memory" style="width: 100%; height: 100%;" />
-          </div>
-          <div class="hardware-info">
-            <div class="hardware-info-item">
-              <span class="info-title">名称：</span>
-              <el-tooltip effect="dark" :content="'1001'" placement="top-start">
-                <span class="info-text">1001</span>
-              </el-tooltip>
-            </div>
-            <div class="hardware-info-item">
-              <span class="info-title">状态：</span>
-              <span class="info-text">正常</span>
-            </div>
-            <div class="hardware-info-item">
-              <span class="info-title">容量：</span>
-              <span class="info-text">8Gb</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hardware-row">
-        <div class="hardware-item">
-          <div class="hardware-icon">
-            <svg-icon icon-class="memory" style="width: 100%; height: 100%;" />
-          </div>
-          <div class="hardware-info">
-            <div class="hardware-info-item">
-              <span class="info-title">名称：</span>
-              <el-tooltip effect="dark" :content="'1001'" placement="top-start">
-                <span class="info-text">1001</span>
-              </el-tooltip>
-            </div>
-            <div class="hardware-info-item">
-              <span class="info-title">状态：</span>
-              <span class="info-text">正常</span>
-            </div>
-            <div class="hardware-info-item">
-              <span class="info-title">容量：</span>
-              <span class="info-text">8Gb</span>
-            </div>
-          </div>
-        </div>
-        <div class="hardware-item">
-          <div class="hardware-icon">
-            <svg-icon icon-class="memory" style="width: 100%; height: 100%;" />
-          </div>
-          <div class="hardware-info">
-            <div class="hardware-info-item">
-              <span class="info-title">名称：</span>
-              <el-tooltip effect="dark" :content="'1001'" placement="top-start">
-                <span class="info-text">1001</span>
-              </el-tooltip>
-            </div>
-            <div class="hardware-info-item">
-              <span class="info-title">状态：</span>
-              <span class="info-text">正常</span>
-            </div>
-            <div class="hardware-info-item">
-              <span class="info-title">容量：</span>
-              <span class="info-text">8Gb</span>
+              <span class="info-text">{{ item.value + item.unit }}</span>
             </div>
           </div>
         </div>
@@ -92,14 +27,11 @@
     
 </template>
 <script>
-import ResourceSelect from "@/app/components/resource/select/index.vue";
-import ResourceMeta from "@/app/components/resourceMeta/index.vue";
+import widgetService from '@/api/home/widget/widgetService.js';
 
 export default {
   name: "memory",
   components: {
-    ResourceSelect,
-    ResourceMeta,
   },
   props: {
     settingData: {
@@ -109,7 +41,7 @@ export default {
   data() {
     return {
       root: "",
-      form: null,
+      form: [],
       isBeeper: false,
     };
   },
@@ -117,8 +49,37 @@ export default {
     this.init();
   },
   methods: {
-    init() {},
-    repaitTable() {},
+    init() {
+      this.$nextTick(() => {
+        widgetService.queryWidgetByName('hardware', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          hardwareType: 'memory',
+          config: this.settingData,
+        }).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            this.isBeeper = true
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      })
+    },
+    repaitTable() {
+      widgetService.queryWidgetByName('hardware', {
+        resourceClass: this.settingData.resourceClass,
+        resourceId: this.settingData.resourceId,
+        hardwareType: 'memory',
+        config: this.settingData,
+      }).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
   },
 };
 </script>

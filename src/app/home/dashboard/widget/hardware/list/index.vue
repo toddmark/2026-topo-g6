@@ -6,17 +6,10 @@
     <disk :settingData="settingData" v-else-if="settingData.hardwareType === 'disk'"/>
     <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'"/>
     <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'"/>
-    <hite-beeper
-      v-if="isBeeper"
-      v-show="false"
-      type="timer"
-      :timeout="settingData.frequency"
-      @beep="repaitTable"
-    ></hite-beeper>
+    
   </div>
 </template>
 <script>
-import widgetService from '@/api/home/widget/widgetService.js';
 import cpu from "./cpu.vue"
 import memory from "./memory.vue"
 import fan from "./fan.vue"
@@ -41,46 +34,11 @@ export default {
   },
   data() {
     return {
-      form: null,
-      isBeeper: false,
     };
   },
   mounted() {
-    this.init();
   },
   methods: {
-    init() {
-      this.$nextTick(() => {
-        widgetService.queryWidgetByName('hardware', {
-          resourceClass: this.settingData.resourceClass,
-          resourceId: this.settingData.resourceId,
-          hardwareType: this.settingData.hardwareType,
-          config: this.settingData,
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data
-
-            this.isBeeper = true
-          } else {
-            this.$message.error(res.message);
-          }
-        })
-      })
-    },
-    repaitTable() {
-      widgetService.queryWidgetByName('hardware', {
-        resourceClass: this.settingData.resourceClass,
-        resourceId: this.settingData.resourceId,
-        hardwareType: this.settingData.hardwareType,
-        config: this.settingData,
-      }).then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-        } else {
-          this.$message.error(res.message);
-        }
-      })
-    },
   },
 };
 </script>
@@ -90,12 +48,16 @@ export default {
   height: 100%;
   padding-left: 16px;
   padding-right: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--dashboard-chart-bg);
   .hardware-list {
     .hardware-row {
       border-bottom: 1px solid var(--static-table-wrapper-border-color);
+      padding-top: 10px;
+      padding-bottom: 10px;
       &::after {
         visibility: hidden;
         display: block;
@@ -107,9 +69,9 @@ export default {
       .hardware-item {
         float: left;
         width: 50%;
-        height: 120px;
-        padding-left: 41px;
-        padding-right: 24px;
+        min-height: 86px;
+        padding-left: 52px;
+        padding-right: 13px;
         overflow: hidden;
         display: flex;
         justify-content: flex-start;
