@@ -34,7 +34,7 @@ export default {
           { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 
           { name: "endTime", label: "结束时间", type: Date, width:100}, 
-          { name: "duration", label: "总耗时(秒)", type:"template", width:100}, 
+          { name: "duration", label: "总耗时(秒)", width:100}, 
           { name: "status", label: "执行状态", type:"template", width:100}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
           { name: "operator", label: "执行人", width:100}],
