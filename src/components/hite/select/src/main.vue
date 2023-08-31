@@ -97,6 +97,9 @@ export default {
     disabled(val) {
       this.listDict();
     },
+    ignore(val) {
+      this.listDict();
+    }
   },
   mounted() {
     this.listDict();

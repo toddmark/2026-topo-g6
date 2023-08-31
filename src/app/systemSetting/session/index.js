@@ -7,9 +7,9 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
-        columns: [{ name: "sessionId", label: "会话ID", sortable: false, search: false },
+        columns: [{ name: "sessionId", label: "会话ID", sortable: false },
         { name: "name", label: "账户" },
-        { name: "loginTime", label: "登录时间", type: Date, search: false },
+        { name: "loginTime", label: "登录时间", type: Date},
         { name: "ip", label: "登录IP" },
         { name: "loginDuration", label: "登录时长", type: "template", search: false }],
         operation: {
@@ -87,16 +87,16 @@ export default {
             && o.sessionId.indexOf(this.search.keywords) == -1
             && moment(o.loginTime).format("YYYY-MM-DD HH:mm:ss").indexOf(this.search.keywords) == -1
             && o.ip.indexOf(this.search.keywords) == -1) {
-            this.page.splice(this.page.findIndex(v => v.id === o.id), 1)
+            this.page.splice(this.page.findIndex(v => v.sessionId === o.sessionId), 1)
           }
         }
         //高级查询
       } else if (this.search.mode == "advanced") {
         for (let o of this.search.filters) {
           let temp = this.advancedSearch(o)
-          //temp传来的是不符合条件的id，直接删掉
+          //temp传来的是不符合条件的sessionId，直接删掉
           this.page = this.page.filter(
-            (item) => !temp.some((e) => e === item.id)
+            (item) => !temp.some((e) => e === item.sessionId)
           )
           if (this.page.length < 1)
             break
@@ -112,28 +112,40 @@ export default {
         return []
       if (arr.comparison.toUpperCase() == "EQ") {
         for (let o of this.page) {
-          //不等于的存进去
-          if (o[arr.column] != arr.params)
-            res.push(o.id)
+          if(arr.column === 'loginTime') {
+            //不等于的存进去
+            if (moment(o[arr.column]).format("YYYY-MM-DD HH:mm:ss") != arr.params)
+              res.push(o.sessionId)
+          } else {
+            //不等于的存进去
+            if (o[arr.column] != arr.params)
+              res.push(o.sessionId)
+          }
         }
       }
       else if (arr.comparison.toUpperCase() == "NE") {
         for (let o of this.page) {
-          if (o[arr.column] == arr.params)
-            res.push(o.id)
+          if(arr.column === 'loginTime') {
+            if (moment(o[arr.column]).format("YYYY-MM-DD HH:mm:ss") == arr.params)
+              res.push(o.sessionId)
+          } else {
+            if (o[arr.column] == arr.params)
+              res.push(o.sessionId)
+
+          }
         }
       }
       else if (arr.comparison.toUpperCase() == "LIKE") {
         for (let o of this.page) {
           if (o[arr.column].indexOf(arr.params) == -1)
-            res.push(o.id)
+            res.push(o.sessionId)
         }
       }
       else if (arr.comparison.toUpperCase() == "NOT_LIKE") {
         for (let o of this.page) {
           //包含的存进去
           if (o[arr.column].indexOf(arr.params) != -1)
-            res.push(o.id)
+            res.push(o.sessionId)
         }
       }
       return res
@@ -281,36 +293,31 @@ export default {
       this.$emit("selectionChange", selection);
     },
     loadPage() {
-      let config = {
-        pageNum: this.config.pageNum || 1,
-        pageSize: this.config.pageSize || 10,
-        filters: [],
-        order: "",
-      }
-      if (this.search.columns != null && this.search.columns.length > 0) {
-        if (this.search.mode == "keywords") {
-          if (!this.isNullOrBlank(this.search.keywords)) {
-            for (let col of this.search.columns) {
-              config.filters.push({ column: col.value, comparison: "like", params: this.search.keywords, condition: "or" });
+      this.loadPageConfig()
+    },
+    changeHandle(index,val) {
+      //介于和在列表中的paramsFR等暂时不清空
+      this.search.filters[index].params = ""
+      this.search.filters[index].comparison = ""
+      if(this.search.columns && this.search.columns.length > 0) {
+        for(let col of this.search.columns){
+          if(col.value == val) {
+            this.search.filters[index].isBoolean = false
+            this.search.filters[index].meta = false
+            if(col.isBoolean) {
+              this.search.filters[index].isBoolean = true
+            } else if(col.meta) {
+              this.search.filters[index].meta = true
             }
-          }
-        } else {
-          for (let ft of this.search.filters) {
-            if (!this.isNullOrBlank(ft.column) && !this.isNullOrBlank(ft.comparison)) {
-              config.filters.push(JSON.parse(JSON.stringify(ft)));
-            }
+            break
           }
         }
       }
-      if (this.sort != null) {
-        config.sort = this.sort;
-      }
-      //修改  this.$emit("load", config);
-      this.loadPageConfig()
+      
     },
-    changeHandle(index) {
+    changeCom(index) {
       this.search.filters[index].params = ""
-    }
+    },
   },
   watch: {
     "search.mode": {

@@ -41,6 +41,7 @@
                   v-model="filter.column"
                   :options="search.columns"
                   first
+                  @change="changeHandle(index, filter.column)"
                 >
                 </hite-select>
               </hite-col>
@@ -48,8 +49,8 @@
                 <hite-select
                   v-model="filter.comparison"
                   :enum="'system_comparison'"
-                  :ignore="['GT','LT','GE','LE','IN','N_I','BT','IS_N','IS_NN']"
-                  @change="changeHandle(index)"
+                  :ignore="filter.column === 'loginTime'? ['GT','LT','GE','LE','IN','N_I','BT','IS_N','IS_NN', 'LIKE', 'NOT_LIKE']: ['GT','LT','GE','LE','IN','N_I','BT','IS_N','IS_NN']"
+                  @change="changeCom(index)"
                 >
                 </hite-select>
               </hite-col>
