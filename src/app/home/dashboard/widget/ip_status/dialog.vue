@@ -31,14 +31,6 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="生效IP" prop="effectIpType">
-                      <hite-radio-group v-model="form.effectIpType" :options="effectIpTypeOptions">
-                      </hite-radio-group>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
                     <hite-form-item label="生效范围" prop="includeListArray">
                       <div class="ips-item" v-for="(item, index) in form.includeListArray" :key="index">
                         <hite-ip v-model="form.includeListArray[index][0]" @inputChange="params => updateEndIp(form.includeListArray[index], params)"></hite-ip>
