@@ -1,18 +1,18 @@
 <template>
   <transition name="panel-right">
     <div v-if="drawer" class="right-attr-box">
-      <el-collapse
-        class="collapse"
-        v-model="activeNames"
-        @change="handleChange"
+      <el-form
+        label-position="left"
+        ref="form"
+        :model="form"
+        label-width="80px"
       >
-        <el-collapse-item title="基本信息" name="1">
-          <el-form
-            label-position="left"
-            ref="form"
-            :model="form"
-            label-width="80px"
-          >
+        <el-collapse
+          class="collapse"
+          v-model="activeNames"
+          @change="handleChange"
+        >
+          <el-collapse-item title="基本信息" name="1">
             <el-form-item label="节点名称">
               <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
             </el-form-item>
@@ -21,6 +21,8 @@
                 v-model="form.showLabel"
                 active-color="#13ce66"
                 inactive-color="#ff4949"
+                :active-value="'1'"
+                :inactive-value="'2'"
                 @change="updateNodeInfo"
               >
               </el-switch>
@@ -153,32 +155,94 @@
               <el-slider
                 v-model="form.width"
                 @change="updateNodeInfo"
+                :min="50"
+                :max="200"
               ></el-slider>
             </el-form-item>
             <el-form-item label="节点坐标">
-              <el-input-number
-                v-model="form.x"
-                @change="updateNodeInfo"
-                label="描述文字"
-              ></el-input-number>
-              <el-input-number
-                v-model="form.y"
-                @change="updateNodeInfo"
-                label="描述文字"
-              ></el-input-number>
+              <div class="pos-input">
+                <span class="label">X</span>
+                <el-input-number
+                  v-model="form.x"
+                  @change="updateNodeInfo"
+                  label="描述文字"
+                  :controls="false"
+                  size="mini"
+                ></el-input-number>
+              </div>
+              <div class="pos-input">
+                <span class="label">Y</span>
+                <el-input-number
+                  v-model="form.y"
+                  @change="updateNodeInfo"
+                  label="描述文字"
+                  :controls="false"
+                  size="mini"
+                ></el-input-number>
+              </div>
             </el-form-item>
-          </el-form>
-        </el-collapse-item>
-        <el-collapse-item title="资源信息" name="2">
-          is comming...
-        </el-collapse-item>
-        <el-collapse-item title="TIP信息" name="3">
-          is comming...
-        </el-collapse-item>
-        <el-collapse-item title="右键菜单信息" name="4">
-          is comming...
-        </el-collapse-item>
-      </el-collapse>
+          </el-collapse-item>
+          <el-collapse-item title="资源信息" name="2">
+            <el-form-item label="关联资源">
+              <el-input v-model="form.resourceId" @change="updateNodeInfo" />
+            </el-form-item>
+            <el-form-item label="显示光圈">
+              <el-switch
+                v-model="form.showHalo"
+                active-color="#13ce66"
+                inactive-color="#ff4949"
+                :active-value="'1'"
+                :inactive-value="'2'"
+                @change="showHaloChange"
+              >
+              </el-switch>
+            </el-form-item>
+            <el-form-item label="性能指标">
+              <el-input v-model="form.resourceClass" @change="updateNodeInfo" />
+            </el-form-item>
+            <el-form-item label="阈值范围">
+              <el-slider
+                v-model="form.config.valueRange"
+                range
+                show-stops
+                :max="10"
+              >
+              </el-slider>
+            </el-form-item>
+          </el-collapse-item>
+          <el-collapse-item title="TIP信息" name="3">
+            <el-checkbox-group
+              v-model="form.config.tipInfo"
+              @change="updateNodeInfo"
+            >
+              <el-checkbox label="资源名称"></el-checkbox>
+              <el-checkbox label="IP"></el-checkbox>
+              <br />
+              <el-checkbox label="资源类型"></el-checkbox>
+              <el-checkbox label="型号/操作系统"></el-checkbox>
+              <br />
+              <el-checkbox label="总CPU"></el-checkbox>
+              <el-checkbox label="总内存"></el-checkbox>
+              <br />
+              <el-checkbox label="通断状态"></el-checkbox>
+              <el-checkbox label="端口状态"></el-checkbox>
+              <br />
+              <el-checkbox label="持续运行时间"></el-checkbox>
+            </el-checkbox-group>
+          </el-collapse-item>
+          <el-collapse-item title="右键菜单信息" name="4">
+            <el-checkbox-group
+              v-model="form.config.contextMenuInfo"
+              @change="updateNodeInfo"
+            >
+              <el-checkbox label="仪表盘"></el-checkbox>
+              <el-checkbox label="实时告警"></el-checkbox>
+              <br />
+              <el-checkbox label="Ping"></el-checkbox>
+            </el-checkbox-group>
+          </el-collapse-item>
+        </el-collapse>
+      </el-form>
     </div>
   </transition>
 </template>
@@ -200,6 +264,14 @@ export default {
         height: "",
         x: "",
         y: "",
+        showHalo: "",
+        resourceId: "",
+        resourceClass: "",
+        config: {
+          valueRange: "",
+          tipInfo: [],
+          contextMenuInfo: [],
+        },
       },
     };
   },
@@ -212,22 +284,32 @@ export default {
         this.drawer = item;
       } else {
         this.drawer = true;
-        if (item) {
-          this.nodeInfo = item;
-          this.form = {
-            ...item,
-          };
-        } else {
-          console.error(new Error("检测到 toggleVisible 方法 item 类型错误"));
-        }
+        this.updateForm(item);
       }
     },
     handleChange(val) {},
+    updateForm(item) {
+      if (item) {
+        this.nodeInfo = item;
+        this.form = {
+          ...item,
+        };
+        if (!this.form.config.tipInfo) {
+          this.form.config.tipInfo = [];
+        }
+      } else {
+        console.error(new Error("检测到 updateForm 方法 item 类型错误"));
+      }
+    },
     updateNodeInfo() {
       if (this.form.width) {
         this.form.height = this.form.width;
       }
       this.$emit("updateNodeInfo", this.form);
+    },
+    showHaloChange(val) {
+      console.log("🚀 ~ showHaloChange ~ val:", val);
+      this.updateNodeInfo();
     },
   },
 };
@@ -262,8 +344,7 @@ export default {
     border-bottom: 1px solid var(--leftside-body-border-color);
     .el-collapse-item__header,
     .el-collapse-item__content {
-      padding-left: 20px;
-      padding-right: 20px;
+      padding: 10px 20px;
     }
     .el-collapse-item__header,
     .el-collapse-item__wrap {
@@ -281,7 +362,7 @@ export default {
       border-bottom: 1px solid var(--leftside-body-border-color);
     }
     .el-form-item--mini.el-form-item {
-      margin-bottom: 15px;
+      margin-bottom: 10px;
     }
   }
 }
@@ -314,6 +395,18 @@ export default {
     }
     img {
     }
+  }
+}
+.pos-input {
+  display: inline-block;
+  position: relative;
+  width: 86px;
+  .label {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    color: var(--text-color);
+    z-index: 1;
   }
 }
 </style>

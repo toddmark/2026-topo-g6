@@ -1,8 +1,8 @@
-import { opsRequest } from '@/api/restful-api'
+import { ssoRequest } from '@/api/restful-api'
 
 //保存全部
 const saveMenu = (params) => {
-  return opsRequest({
+  return ssoRequest({
     url: '/api/v1/system/menu',
     method: 'put',
     data: params
@@ -10,7 +10,7 @@ const saveMenu = (params) => {
 }
 //查询全部
 const queryMenu = () => {
-  return opsRequest({
+  return ssoRequest({
     url: '/api/v1/system/menu',
     method: 'get',
     params: {}

@@ -6,7 +6,7 @@ function canvasDrop(evt) {
   if (["node", "edge", "cluster"].includes(type)) {
     const model = {
       id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-      label: "未命名",
+      label: `未命名${new Date().toLocaleTimeString()}`,
       x: evt.x - 25,
       y: evt.y - 25,
       type: "topo-node",
@@ -20,9 +20,10 @@ function canvasDrop(evt) {
       labelCfg: {},
       img: "/static/images/topo/topo-editor/商业交换机.svg",
       config: {
-        "additionalProp1": {},
-        "additionalProp2": {},
+        tipInfo: [],
+        contextMenuInfo: [],
         "additionalProp3": {}
+
       },
       // "name": "string",
       // "parentId": 0,
@@ -81,13 +82,15 @@ function nodeDoubleClick(evt, isEdit) {
   const { id } = item.getModel();
   if (isEdit) {
     this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-    this.dblClickNodId = id;
+    this.editId = id;
   }
 }
 
 function nodeDragend(evt) {
   const { item } = evt;
-  this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+  const { id } = item.getModel();
+  this.$refs["rightAttrBox"].updateForm(item.getModel());
+  this.editId = id;
 }
 
 function edgeClick(evt) {

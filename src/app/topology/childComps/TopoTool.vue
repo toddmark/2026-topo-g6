@@ -248,7 +248,7 @@ export default {
         font-size: 20px;
       }
       &.active {
-        background: #e4eefb;
+        background: #000;
       }
     }
     &-divider {

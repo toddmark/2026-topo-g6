@@ -43,7 +43,7 @@ export default {
         canvasX: 0,
         canvasY: 0,
       },
-      dblClickNodId: null,
+      editId: null,
     };
   },
 
@@ -77,6 +77,9 @@ export default {
 
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
+      if (this.graph) {
+        this.graph.destroy();
+      }
 
       this.graph = new G6.Graph({
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
@@ -245,12 +248,20 @@ export default {
       topologySave(topologySaveData).then((res) => {
         this.loading = false;
         this.$message.success("保存成功");
+        this.getTopologyData(this.currentTopoId);
       });
       // after save
     },
 
     addEdge(value) {
       if (value) {
+        const findTempNode = this.graph
+          .save()
+          .nodes.some((item) => item.id.includes("temp"));
+        if (findTempNode) {
+          this.$message.warning("请先保存新建的节点，然后再添加链路");
+          return;
+        }
         this.graph.emit("canvas:click", {});
         this.graph.setMode("editEdge");
       } else {
@@ -265,7 +276,7 @@ export default {
       this.getTopologyData(id);
     },
     updateNodeInfo(nodeData) {
-      const item = this.graph.findById(this.dblClickNodId);
+      const item = this.graph.findById(this.editId);
       const model = item.getModel();
       const { x, y } = nodeData;
       const newModel = {
