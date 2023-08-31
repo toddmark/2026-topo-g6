@@ -92,7 +92,7 @@
             </hite-collapse-item>
             <hite-collapse-item title="资源范围" name="2">
               <main class="content">
-                <hite-form-item label="资源条件" prop="conditions" v-if="isFilterPanel(form.conditions) && form.resourceClass !=null && form.resourceClass != ''">
+                <hite-form-item label="资源条件" prop="conditions" v-if="form.resourceClass !=null && form.resourceClass != ''">
                   <hite-filter-panel v-model="form.conditions" :mode="'tree'" :columns="properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                 </hite-form-item>
               </main>

@@ -5,12 +5,8 @@
         <div class="main-table-container">
           <div class="btn-group">
             <hite-radio-group v-model="search.mode">
-              <hite-radio-button :label="'keywords'" :border="false"
-                >模糊搜索</hite-radio-button
-              >
-              <hite-radio-button :label="'advanced'" :border="false"
-                >高级搜索</hite-radio-button
-              >
+              <hite-radio-button :label="'keywords'" :border="false">模糊搜索</hite-radio-button>
+              <hite-radio-button :label="'advanced'" :border="false">高级搜索</hite-radio-button>
             </hite-radio-group>
             <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
               <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch">

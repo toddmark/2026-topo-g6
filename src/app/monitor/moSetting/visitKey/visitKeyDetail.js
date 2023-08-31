@@ -47,12 +47,6 @@ export default {
     }
   },
   methods: {
-    isFilterPanel(data) {
-      if (data == null || data.filters == null)
-        return false
-      else
-        return true
-    },
     getData() {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
