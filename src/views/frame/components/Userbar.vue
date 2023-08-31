@@ -17,6 +17,7 @@
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">更改密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogLicenseVisible=true">License管理</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
           <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
         </el-dropdown-menu>
@@ -188,6 +189,40 @@
       @confirm="newVal => showThemeChange = newVal"
       @close="newVal => showThemeChange = newVal"
     /> -->
+    <hite-dialog title="License许可证书" :visible.sync="dialogLicenseVisible" width="560px" height="222px" destroy-on-close @close="closeLicense" append-to-body>
+      <div class="dialog-wrapper dialog-form">
+        <div class="certificate-steps">
+            <div class="step-item">
+              <div class="step-item-line">
+                <div class="step-item-line-ball">1</div>
+              </div>
+              <div class="step-item-text">
+                <a style="color:#46A0FC; line-height: 24px;" @click="downloadCategory">点击</a><span style="line-height: 24px;">下载产品标识</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-item-line">
+                <div class="step-item-line-ball">2</div>
+              </div>
+              <div class="step-item-text">
+                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传License证书</span>
+                <form ref="fileform" style="display: none;">
+                  <input type="file" ref="fileInput" @change="fileChange" />
+                </form>
+                <div class="file-list" v-if="certificateSuccess">
+                  <i class="el-icon-document"></i>
+                  <span>{{ confirmForm.fileName }}</span>
+                  <i class="file-success iconfont">&#xe63a;</i>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeLicense">取消</hite-button>
+        <hite-button type="primary" @click="confirmLicense">确定</hite-button>
+      </div>
+    </hite-dialog>
     <user-prefer
       :visible="dialogUserPreferVisible"
       @update:visible="newVal => dialogUserPreferVisible = newVal"
@@ -207,6 +242,7 @@ import UserMessage from './UserMessage.vue';
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
+import aboutService from "@/api/systemSetting/about/aboutService.js";
 
 export default {
   components: {
@@ -262,10 +298,15 @@ export default {
       dialogResetPasswordVisible: false,
       dialogUserInfoVisible: false,
       dialogUserPreferVisible: false,
+      dialogLicenseVisible: false,
       showPwd: false,
       showUpdatePwd: false,
       showConfirmPwd: false,
       // showThemeChange: false,
+      confirmForm: {
+        fileName: ""
+      },
+      certificateSuccess: false
     }
   },
   computed: {
@@ -346,6 +387,46 @@ export default {
           return false;
         }
       });
+    },
+    downloadCategory() {
+      aboutService.licenseDownload()
+    },
+    uploadFile() {
+      this.$refs.fileInput.click()
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        const formData = new FormData()
+        formData.append('file', file)
+        aboutService.licenseUpload(formData).then(res => {
+          if (res.status == 200) {
+            this.certificateSuccess = true
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+          } else {
+            this.certificateSuccess = false
+            this.$message.error(res.message);
+          }
+        })
+      }
+    },
+    closeLicense() {
+      this.confirmForm.fileName = ""
+      this.dialogLicenseVisible = false
+      this.certificateSuccess = false
+    },
+    confirmLicense() {
+      if(this.certificateSuccess) {
+        this.confirmForm.fileName = ""
+        this.dialogLicenseVisible = false
+      } else {
+        this.dialogLicenseVisible = true
+        this.$message({
+          message: '请完成License许可证书注册！',
+          type: 'warning'
+        });
+      }
     }
   }
 }
@@ -452,5 +533,77 @@ export default {
 .user-content-form {
   margin-top: 24px;
   padding-right: 34px;
+}
+.certificate-steps {
+  margin: 4px auto 30px;
+  width: 210px;
+  .step-item {
+    display: flex;
+    align-items: stretch;
+    .step-item-line {
+      position: relative;
+      width: 24px;
+      margin-right: 21px;
+      .step-item-line-ball {
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        border-radius: 50%;
+        background: #39ADFF;
+        font-size: 14px;
+        font-weight: 400;
+        color: #FFFFFF;
+        text-align: center;
+        opacity: 1;
+        position: absolute;
+        top: 0px;
+        left: 0;
+        z-index: 1;
+      }
+      &::after {
+        position: absolute;
+        content: '';
+        width: 2px;
+        background: #D9D9D9;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 0;
+      }
+    }
+    .step-item-text {
+      height: 24px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #262626;
+      line-height: 24px;
+    }
+    &:not(:last-child) {
+      .step-item-text {
+        margin-bottom: 25px;
+      }
+    }
+    .file-list {
+      height: 32px;
+      line-height: 32px;
+      margin-right: 5px;
+      opacity: 0;
+      animation: fadeInAnimation ease .3s;
+      animation-iteration-count: 1; 
+      animation-fill-mode: forwards;
+      .file-success, .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52BC47;
+      }
+    }
+    @keyframes fadeInAnimation {
+        0% { opacity: 0; } 
+        100% { opacity: 1; } 
+    }
+  }
 }
 </style>

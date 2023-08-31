@@ -9,59 +9,97 @@
       <span class="logo-name">上海海得工业智能网管软件</span>
     </div>
     <div class="login-block">
-      <p class="login-title">
-        登录
-      </p>
-      <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
-        <hite-form-item prop="name" style="margin-bottom: 32px; position: relative;">
-          <hite-input
-            ref="name"
-            v-model="loginForm.name"
-            placeholder="账户"
-            name="name"
-            type="text"
-            tabindex="1"
-            autocomplete="on">
-            <svg-icon slot="prefix" icon-class="user" />
-          </hite-input>
-          <div class="login-err" v-if="loginMsg && loginMsg.code === 3000"><span>{{ loginMsg.msg }}</span></div>
-        </hite-form-item>
-        <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-          <hite-form-item prop="password" style="margin-bottom: 24px; position: relative;">
+      <template v-if="!showCertificate">
+        <p class="login-title">
+          登录
+        </p>
+        <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
+          <hite-form-item prop="name" style="margin-bottom: 32px; position: relative;">
             <hite-input
-              :key="passwordType"
-              ref="password"
-              v-model="loginForm.password"
+              ref="name"
+              v-model="loginForm.name"
+              placeholder="账户"
+              name="name"
               type="text"
-              :class="[{ pshide: passwordType === 'password' }, 'password']"
-              placeholder="密码"
-              name="password"
-              tabindex="2"
-              autocomplete="off"
-              @keyup.native="checkCapslock"
-              @blur="capsTooltip = false"
-              @keyup.enter.native="handleLogin">
-              <svg-icon slot="prefix" icon-class="password" />
-              <span slot="suffix" class="show-pwd" @click="showPwd">
-                <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
-              </span>
+              tabindex="1"
+              autocomplete="on">
+              <svg-icon slot="prefix" icon-class="user" />
             </hite-input>
-            <div class="login-err" v-if="loginMsg && loginMsg.code === 3001"><span>{{ loginMsg.msg }}</span></div>
+            <div class="login-err" v-if="loginMsg && loginMsg.code === 3000"><span>{{ loginMsg.msg }}</span></div>
           </hite-form-item>
-        </hite-tooltip>
-        <hite-row>
-          <hite-col :span="12">
-            <hite-checkbox v-model="remember"></hite-checkbox>
-            <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
-          </hite-col>
-          <hite-col :span="12" style="text-align: right;">
-            <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link>
-          </hite-col>
-        </hite-row>
-  
-        <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登 录</hite-button>
-      </hite-form>
-      <p class="version">版本号：{{ version }}</p>
+          <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
+            <hite-form-item prop="password" style="margin-bottom: 24px; position: relative;">
+              <hite-input
+                :key="passwordType"
+                ref="password"
+                v-model="loginForm.password"
+                type="text"
+                :class="[{ pshide: passwordType === 'password' }, 'password']"
+                placeholder="密码"
+                name="password"
+                tabindex="2"
+                autocomplete="off"
+                @keyup.native="checkCapslock"
+                @blur="capsTooltip = false"
+                @keyup.enter.native="handleLogin">
+                <svg-icon slot="prefix" icon-class="password" />
+                <span slot="suffix" class="show-pwd" @click="showPwd">
+                  <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
+                </span>
+              </hite-input>
+              <div class="login-err" v-if="loginMsg && loginMsg.code === 3001"><span>{{ loginMsg.msg }}</span></div>
+            </hite-form-item>
+          </hite-tooltip>
+          <hite-row>
+            <hite-col :span="12">
+              <hite-checkbox v-model="remember"></hite-checkbox>
+              <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
+            </hite-col>
+            <hite-col :span="12" style="text-align: right;">
+              <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link>
+            </hite-col>
+          </hite-row>
+    
+          <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
+        </hite-form>
+      </template>
+      <template v-else>
+        <p class="certificate-title">
+          License许可证书
+        </p>
+        <div class="certificate-body">
+          <p class="certificate-tip">
+            {{ loginMsg && loginMsg.code === 5000? '首次登录请注册License许可证书': loginMsg && loginMsg.code === 5001? '您的License许可证书无效请更新':  loginMsg && loginMsg.code === 5002? '您的License许可证书已过期请更新': '请注册License许可证书' }}
+          </p>
+          <div class="certificate-steps">
+            <div class="step-item">
+              <div class="step-item-line">
+                <div class="step-item-line-ball">1</div>
+              </div>
+              <div class="step-item-text">
+                <a style="color:#46A0FC; line-height: 24px;" @click="downloadCategory">点击</a><span style="line-height: 24px;">下载产品标识</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-item-line">
+                <div class="step-item-line-ball">2</div>
+              </div>
+              <div class="step-item-text">
+                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传License证书</span>
+                <form ref="fileform" style="display: none;">
+                  <input type="file" ref="fileInput" @change="fileChange" />
+                </form>
+                <div class="file-list" v-if="certificateSuccess">
+                  <i class="el-icon-document"></i>
+                  <span>{{ confirmForm.fileName }}</span>
+                  <i class="file-success iconfont">&#xe63a;</i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="confirmCertificate">确定</hite-button>
+      </template>
     </div>
     <div class="copy-right">
       <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
@@ -99,6 +137,7 @@ import userService from "@/api/userService";
 import accountService from "@/api/systemSetting/account/accountService";
 import crypt from '@/utils/crypt.js'
 import cacheService from "@/api/cacheService.js";
+import aboutService from "@/api/systemSetting/about/aboutService.js";
 
 export default {
   name: 'Login',
@@ -121,7 +160,12 @@ export default {
       otherQuery: {},
       version: PRO_VERSION,
       loginMsg: null,
-      lockAccountVisible: false
+      lockAccountVisible: false,
+      showCertificate: false,
+      confirmForm: {
+        fileName: ""
+      },
+      certificateSuccess: false
     }
   },
   watch: {
@@ -206,6 +250,9 @@ export default {
               } else if(errObj.code === 3002 || errObj.code === 3003) {
                 this.loginMsg = errObj
                 this.lockAccountVisible = true
+              } else if(errObj.code === 5000 || errObj.code === 5001 || errObj.code === 5002) {
+                this.loginMsg = errObj
+                this.showCertificate = true
               } else {
                 this.loginMsg = null
                 this.$message.error(errObj.msg);
@@ -224,7 +271,42 @@ export default {
         }
         return acc
       }, {})
+    },
+    downloadCategory() {
+      aboutService.licenseDownload()
+    },
+    uploadFile() {
+      this.$refs.fileInput.click()
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        const formData = new FormData()
+        formData.append('file', file)
+        aboutService.licenseUpload(formData).then(res => {
+          if (res.status == 200) {
+            this.certificateSuccess = true
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+          } else {
+            this.certificateSuccess = false
+            this.$message.error(res.message);
+          }
+        })
+      }
+    },
+    confirmCertificate() {
+      if(this.certificateSuccess) {
+        this.showCertificate = false
+      } else {
+        this.showCertificate = true
+        this.$message({
+          message: '请完成License许可证书注册！',
+          type: 'warning'
+        });
+      }
     }
+    
   }
 }
 </script>
@@ -289,7 +371,6 @@ export default {
       font-weight: 600;
       color: #262626;
       line-height: 32px;
-      margin: 0;
       // text-align: center;
       // position: absolute;
       // left: 50%;
@@ -344,17 +425,7 @@ export default {
             right: 8px;
           }
         }
-        .login-btn {
-          height: 40px;
-          line-height: 40px;
-          width: 100%;
-          padding: 0;
-          margin-top: 40px;
-          background: #147BF4;
-          color: #FFFFFF;
-          font-size: 14px;
-          font-weight: 600;
-        }
+        
         .password {
           &.pshide {
             .el-input__inner {
@@ -391,18 +462,116 @@ export default {
         line-height: 18px;
       }
     }
-    .version {
-      height: 22px;
+
+    .login-btn {
+      height: 40px;
+      line-height: 40px;
+      width: 100%;
+      padding: 0;
+      margin-top: 40px;
+      background: #147BF4;
+      color: #FFFFFF;
       font-size: 14px;
-      font-weight: 400;
-      color: rgba(38, 38, 38, 0.6);
-      line-height: 22px;
+      font-weight: 600;
+    }
+
+    .certificate-title {
+      height: 32px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #262626;
+      line-height: 32px;
       text-align: center;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 16px;
-      margin: 0;
+      margin-bottom: 24px;
+    }
+    .certificate-body {
+      padding-left: 9px;
+      padding-right: 9px;
+      padding-top: 32px;
+      height: 165px;
+      border-top: 1px solid #D9D9D9;
+      .certificate-tip {
+        height: 22px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #262626;
+        line-height: 22px;
+        text-align: center;
+        width: 210px;
+        margin: 0 auto;
+      }
+      .certificate-steps {
+        margin: 25px auto 0;
+        width: 210px;
+        .step-item {
+          display: flex;
+          align-items: stretch;
+          .step-item-line {
+            position: relative;
+            width: 24px;
+            margin-right: 21px;
+            .step-item-line-ball {
+              width: 24px;
+              height: 24px;
+              line-height: 24px;
+              border-radius: 50%;
+              background: #39ADFF;
+              font-size: 14px;
+              font-weight: 400;
+              color: #FFFFFF;
+              text-align: center;
+              opacity: 1;
+              position: absolute;
+              top: 0px;
+              left: 0;
+              z-index: 1;
+            }
+            &::after {
+              position: absolute;
+              content: '';
+              width: 2px;
+              background: #D9D9D9;
+              top: 0;
+              bottom: 0;
+              left: 50%;
+              transform: translateX(-50%);
+              z-index: 0;
+            }
+          }
+          .step-item-text {
+            height: 24px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #262626;
+            line-height: 24px;
+          }
+          &:not(:last-child) {
+            .step-item-text {
+              margin-bottom: 25px;
+            }
+          }
+          .file-list {
+            height: 32px;
+            line-height: 32px;
+            margin-right: 5px;
+            opacity: 0;
+            animation: fadeInAnimation ease .3s;
+            animation-iteration-count: 1; 
+            animation-fill-mode: forwards;
+            .file-success, .file-remove {
+              font-size: 12px;
+            }
+            .file-success {
+              display: inline-block;
+              color: #52BC47;
+            }
+          }
+          @keyframes fadeInAnimation {
+             0% { opacity: 0; } 
+             100% { opacity: 1; } 
+          }
+        }
+      }
     }
   }
   ::v-deep {

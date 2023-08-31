@@ -38,7 +38,6 @@
                 :value="data.row.status"
                 enum="report_exec_status"
               ></hite-enum>
-              <span v-if="data.column.name =='duration'">{{ data.row.duration != null ?data.row.duration / 1000: '' }}</span>
             </template>
           </hite-main-table>
         </div>

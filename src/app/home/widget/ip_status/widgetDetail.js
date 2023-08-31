@@ -46,7 +46,6 @@ export default {
         label: "",
         showLabel: '1',
         frequency: 300,
-        effectIpType: 'all',
         includeList: [],
         excludeList: [],
         includeListArray: [],
@@ -62,10 +61,6 @@ export default {
       },
       activeNames: ['1', '2'],
       step: 1,
-      effectIpTypeOptions: [
-        { value: 'all', label: '全网段'},
-        { value: 'custom', label: '自定义'}
-      ]
     }
   },
   created() {

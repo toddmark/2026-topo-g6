@@ -56,7 +56,6 @@ export default {
         label: "",
         showLabel: '1',
         frequency: 300,
-        effectIpType: 'all',
         includeList: [],
         excludeList: [],
         includeListArray: [],
@@ -71,10 +70,6 @@ export default {
         ]
       },
       activeNames: ['1', '2'],
-      effectIpTypeOptions: [
-        { value: 'all', label: '全网段'},
-        { value: 'custom', label: '自定义'}
-      ]
     }
   },
   created() {
@@ -100,7 +95,6 @@ export default {
         this.form.label = this.data.label
         this.form.showLabel = this.data.showLabel
         this.form.frequency = this.data.frequency
-        this.form.effectIpType = this.data.config.effectIpType
         this.form.includeList = this.data.config.includeList
         if(this.form.includeList && this.form.includeList.length > 0) {
           this.form.includeListArray = this.form.includeList.map(item => {
