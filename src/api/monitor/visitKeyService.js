@@ -39,10 +39,21 @@ const editVisitKey = (name,model) => {
     data: model
   })
 }
+
+const importData = (name, json, overwrite) => {
+  let data = { name: name, json: json, overwrite: overwrite };
+  return monitorRequest({
+    url: 'api/v1/monitor/credential/import',
+    method: 'post',
+    data: data
+  })
+}
+
 export default {
   getVisitKeyInfo,
   queryVisitKey,
   delVisitKey,
   addVisitKey,
-  editVisitKey
+  editVisitKey,
+  importData
 }
