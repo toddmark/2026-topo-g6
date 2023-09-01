@@ -30,27 +30,43 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 
 export default {
-name: "fan",
-components: {
-},
-props: {
-  settingData: {
-    type: Object,
+  name: "fan",
+  components: {
   },
-},
-data() {
-  return {
-    root: "",
-    form: [],
-    isBeeper: false,
-  };
-},
-mounted() {
-  this.init();
-},
-methods: {
-  init() {
-    this.$nextTick(() => {
+  props: {
+    settingData: {
+      type: Object,
+    },
+  },
+  data() {
+    return {
+      root: "",
+      form: [],
+      isBeeper: false,
+    };
+  },
+  mounted() {
+    this.init();
+  },
+  methods: {
+    init() {
+      this.$nextTick(() => {
+        widgetService.queryWidgetByName('hardware', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          hardwareType: 'fan',
+          config: this.settingData,
+        }).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            this.isBeeper = true
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      })
+    },
+    repaitTable() {
       widgetService.queryWidgetByName('hardware', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
@@ -59,27 +75,11 @@ methods: {
       }).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          this.isBeeper = true
         } else {
           this.$message.error(res.message);
         }
       })
-    })
+    },
   },
-  repaitTable() {
-    widgetService.queryWidgetByName('hardware', {
-      resourceClass: this.settingData.resourceClass,
-      resourceId: this.settingData.resourceId,
-      hardwareType: 'fan',
-      config: this.settingData,
-    }).then(res => {
-      if(res.status == 200) {
-        this.form = res.data
-      } else {
-        this.$message.error(res.message);
-      }
-    })
-  },
-},
 };
 </script>

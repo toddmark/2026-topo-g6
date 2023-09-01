@@ -43,7 +43,6 @@ export default {
         ],
       },
       activeNames: ['1', '2'],
-      page: [],
     }
   },
   created() {
