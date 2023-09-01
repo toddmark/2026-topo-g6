@@ -2,17 +2,9 @@
   <div class="basic_info-form-container">
     <server :settingData="settingData" v-if="settingData.resouceGenera === 'Host'"/>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'Network'"/>
-    <hite-beeper
-      v-if="isBeeper"
-      v-show="false"
-      type="timer"
-      :timeout="settingData.frequency"
-      @beep="repaitTable"
-    ></hite-beeper>
   </div>
 </template>
 <script>
-import widgetService from '@/api/home/widget/widgetService.js';
 import server from "./server.vue"
 import network from "./network.vue"
 
@@ -28,45 +20,10 @@ export default {
     },
   },
   data() {
-    return {
-      form: null,
-      isBeeper: false,
-    };
   },
   mounted() {
-    this.init();
   },
   methods: {
-    init() {
-      this.$nextTick(() => {
-        widgetService.queryWidgetByName('basic_info', {
-          resourceClass: this.settingData.resourceClass,
-          resourceId: this.settingData.resourceId,
-          config: this.settingData,
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data
-
-            this.isBeeper = true
-          } else {
-            this.$message.error(res.message);
-          }
-        })
-      })
-    },
-    repaitTable() {
-      widgetService.queryWidgetByName('basic_info', {
-        resourceClass: this.settingData.resourceClass,
-        resourceId: this.settingData.resourceId,
-        config: this.settingData,
-      }).then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-        } else {
-          this.$message.error(res.message);
-        }
-      })
-    },
   },
 };
 </script>
