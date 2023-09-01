@@ -8,7 +8,7 @@
             <span class="content-text">授权单位：上海海得控制系统股份有限公司</span>          
           </hite-col>
           <hite-col :span="12">
-            <span class="content-text">使用单位：内蒙古平庄煤业( 集团) 有限责任公司</span>
+            <span class="content-text">使用单位：{{ form.empower }}</span>
           </hite-col>
         </hite-row>
         <hite-row>
@@ -16,7 +16,7 @@
             <span class="content-text">系统版本：{{ version }}</span>
           </hite-col>
           <hite-col :span="12">
-            <span class="content-text">发布时间：2022-02-17</span>
+            <span class="content-text">发布时间：{{ releaseTime }}</span>
           </hite-col>
         </hite-row>
       </div>
@@ -24,10 +24,10 @@
         <div class="content-title" style="align-self: flex-start;"><h2>授权信息</h2></div>
         <hite-row>
           <hite-col :span="12">
-            <span class="content-text">授权形式：正式</span>          
+            <span class="content-text">授权形式：{{ form.type === 'official'? '正式': form.type === 'trial'? '试用': ''  }}</span>          
           </hite-col>
           <hite-col :span="12">
-            <span class="content-text">授权时效：2022-08-20 00:00:00 到期</span>          
+            <span class="content-text">授权时效：{{ form.endDate }} 到期</span>          
           </hite-col>
         </hite-row>
         <div class="table-row authorized-row">
@@ -122,6 +122,7 @@
           font-size: 14px;
           font-weight: 400;
           color: var(--basic-font-color);
+          white-space: nowrap;
           height: 30px;
           line-height: 30px;
         }
@@ -145,9 +146,7 @@
         }
         .content-table {
           flex: 1;
-          &.resize-table {
-            overflow: hidden;
-          }
+          overflow: hidden;
         }
       }
 

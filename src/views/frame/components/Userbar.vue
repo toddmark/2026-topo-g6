@@ -576,7 +576,7 @@ export default {
       height: 24px;
       font-size: 14px;
       font-weight: 400;
-      color: #262626;
+      color: var(--basic-font-color);
       line-height: 24px;
     }
     &:not(:last-child) {
