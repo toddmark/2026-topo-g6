@@ -53,15 +53,13 @@ export default {
       aboutService.queryLicense().then(res => {
         if(res.status == 200){
           this.form = res.data
-          this.authorizedTable = [{
-            total: this.form.nodeCount,
-            used: 379,
-            remain: 121
-          }]
+          
           this.usedTable = []
           const tableRowSpan = []
           let currIndex = 0
+          let usedCount = 0
           this.form?.metaCount?.children?.length > 0 && this.form.metaCount.children.forEach(firstItem => {
+            usedCount += firstItem.count
             tableRowSpan.push({
               rowIndex: currIndex,
               rowspan: firstItem.children && firstItem.children.length > 0? firstItem.children.length: 1,
@@ -105,6 +103,11 @@ export default {
               }
             }
           }
+          this.authorizedTable = [{
+            total: this.form.nodeCount,
+            used: usedCount,
+            remain: this.form.nodeCount - usedCount
+          }]
         }else{
           this.$message.error(res.message);
         }
