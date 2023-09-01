@@ -168,7 +168,7 @@ export default {
   },
   computed: {
     expressionShow() {
-      return this.calExpression(this.currentValue.filters, 1);;
+      return this.calExpression(this.currentValue.filters, 1);
     },
     showHeader() {
       return !!this.headerTitles && this.headerTitles.length > 0

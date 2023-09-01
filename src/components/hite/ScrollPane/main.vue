@@ -68,19 +68,19 @@ export default {
     overflow: hidden;
     width: 100%;
 
-    /deep/ {
-        .el-scrollbar__bar {
-            bottom: 0px;
-        }
+    // /deep/ {
+    //     .el-scrollbar__bar {
+    //         bottom: 0px;
+    //     }
 
-        .el-scrollbar__wrap {
-            height: 34px;
+    //     .el-scrollbar__wrap {
+    //         height: 34px;
 
-            .el-scrollbar__view {
-                display: inline-block;
-                height: 800px;
-            }
-        }
-    }
+    //         .el-scrollbar__view {
+    //             display: inline-block;
+    //             height: 800px;
+    //         }
+    //     }
+    // }
 }
 </style>

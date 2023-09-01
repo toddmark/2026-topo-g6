@@ -35,12 +35,12 @@ export default {
           actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", act: this.accountEdit },
           {
             name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-              return row.status == "1" && row.id !== this.$store.getters.userInfo.id;;
+              return row.status == "1" && row.id !== this.$store.getters.userInfo.id;
             }
           },
           {
             name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
-              return row.status == "2" && row.id !== this.$store.getters.userInfo.id;;
+              return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
             }
           },
           { name: "reset", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
