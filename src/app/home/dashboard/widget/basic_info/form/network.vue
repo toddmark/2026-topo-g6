@@ -15,7 +15,7 @@
               :meta="'Resource'"
               :readonly="true"
             ></resource-select> -->
-            {{ form.label }}
+            <span>{{ form.label }}</span>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">

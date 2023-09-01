@@ -1,5 +1,5 @@
 <template>
-  <div class="basic_info-form-container">
+  <div class="basic_info-container">
     <server :settingData="settingData" v-if="settingData.resouceGenera === 'Host'"/>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'Network'"/>
   </div>
@@ -28,7 +28,7 @@ export default {
 };
 </script>
 <style lang="scss">
-.basic_info-form-container {
+.basic_info-container {
   width: 100%;
   height: 100%;
   padding-left: 8px;
