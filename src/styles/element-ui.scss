@@ -77,6 +77,9 @@
       height: 15px;
       background: #1890FF;
     }
+    .el-collapse-item__arrow {
+      color: #D9D9D9;
+    }
   }
 
   .el-collapse-item__wrap {
@@ -440,21 +443,45 @@
   width: 100%;
 
   &.is-controls-right[class*=mini] {
-    .el-input-number__decrease {
+    .el-input-number__decrease, .el-input-number__increase {
       width: 40px;
-      line-height: 16px;
-      background: $main-background;
-      border-color: $input-disabled-border-color;
-      color: $main-border-color;
+      background: var(--input-bg-color);
+      border-color: var(--input-border-color);
+      color: var(--input__inner-color);
+      .el-icon-arrow-down, .el-icon-arrow-up {
+        color: #A6A7AB;
+      }
+    }
+    &:hover {
+      .el-input-number__decrease, .el-input-number__increase {
+        border-color: var(--input__inner-hover-border);
+      }
     }
 
-    .el-input-number__increase {
-      width: 40px;
-      line-height: 15px;
-      background: $main-background;
-      border-color: $input-disabled-border-color;
-      color: $main-border-color;
+    &:focus {
+      .el-input-number__decrease, .el-input-number__increase {
+        border-color: var(--input__inner-focus-border);
+      }
     }
+
+    &.is-disabled, &[readonly] {
+      .el-input-number__decrease, .el-input-number__increase {
+        color: var(--input__inner-disabled-color);
+        background: var(--input__inner-disabled-bg);
+        border-color: var(--input__inner-disabled-border);
+        .el-icon-arrow-down, .el-icon-arrow-up {
+          color: rgba(166, 167, 171, 0.6)
+        }
+      }
+    }
+    .el-input-number__decrease {
+      line-height: 16px;
+      
+    }
+    .el-input-number__increase {
+      line-height: 15px;
+    }
+
   }
 
   // 影响全局不能用
@@ -488,7 +515,7 @@
       border: 1px solid var(--el-radio-button__inner-border-color);
       font-size: 14px;
       height: 32px;
-      line-height: 32px;
+      line-height: 30px;
       padding: 0 8px;
     }
 
@@ -500,7 +527,7 @@
         border: 1px solid var(--el-radio-button__inner-border-active-color);
         font-size: 14px;
         height: 32px;
-        line-height: 32px;
+        line-height: 30px;
         padding: 0 8px;
       }
     }

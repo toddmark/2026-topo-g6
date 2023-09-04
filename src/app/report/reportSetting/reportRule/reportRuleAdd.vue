@@ -221,15 +221,6 @@
           }
         }
       }
-      .el-input-number__decrease, .el-input-number__increase {
-        background: #21242C;
-        border-color: #556487;
-      }
-      .el-input-number {
-        .el-input {
-          background: #21242C;
-        }
-      }
     }
   }
 

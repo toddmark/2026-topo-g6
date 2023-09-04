@@ -155,16 +155,6 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    .echarts-container {
-      background: #fff;
-      width: 100%;
-      border: 1px solid #1890ff;
-      position: relative;
-    }
-    .table-wrapper {
-      height: 100%;
-      overflow: auto;
-    }
   }
   .cron-tab {
     color: #fff;
@@ -231,10 +221,6 @@
             border: 1px solid #5F6B7A;
           }
         }
-      }
-      .el-input-number__decrease, .el-input-number__increase {
-        background: #21242C;
-        border-color: #556487;
       }
       .el-input-number {
         .el-input {
