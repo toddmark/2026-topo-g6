@@ -22,8 +22,9 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
         { name: "updatedTime", label: "更新时间", type: Date, width: 100 },],
         operation: {
-          width: 150,
+          width: 120,
           actions: [
+            { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 
             { label: "编辑", icon: "account-edit", permission: "monitor:credential:edit", act: this.goEdit },
             {
               label: "删除", icon: "account-del", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
@@ -35,6 +36,11 @@ export default {
         stripe: false
       },
       page: [],
+      importConfig:{
+        visible: false,
+        text: "",
+        name: "",
+      }
     }
   },
   methods: {
@@ -143,6 +149,48 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    download(row){
+      this.$download(this.$getServer().monitor, "/api/v1/monitor/credential/export/" + row.name);
+    },
+    openImport(){
+      this.importConfig.visible = true;
+    },
+    confirmImport(overwrite){
+      visitKeyService.importData(this.importConfig.name, this.importConfig.text, overwrite).then(res => {
+          if (res.status == 200) {
+              this.$message.success("导入成功");
+              this.closeImport();
+          } else {
+              this.$message({
+                  message: "导入失败：" + res.message,
+                  type: "error"
+              });
+          }
+      }).catch(err => {
+          this.$message.error("导入失败：" + err);
+      });
+    },
+    closeImport(){
+      this.importConfig.name = "";
+      this.importConfig.text = "";
+      this.importConfig.visible = false;
+    },
+    importFileChanged(file) {
+        var reader = new FileReader();
+        reader.onload = (file) => {
+            try {
+                let text = file.currentTarget.result;
+                let data = JSON.parse(text);
+                this.importConfig.name = data.name;
+                this.importConfig.text = text;
+            } catch (error) {
+                this.$message.error( "文件解析失败" + error);
+                this.$refs.upload.clearFiles();
+            }
+
+        };
+        reader.readAsText(file.raw, 'UTF-8');
     },
   },
 };

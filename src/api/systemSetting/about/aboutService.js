@@ -9,6 +9,13 @@ const queryLicense = () => {
     method: 'get',
   })
 }
+
+const queryLicenseStatus = () => {
+  return ssoRequest({
+    url: 'api/v1/sso/license/getStatus',
+    method: 'get',
+  })
+}
 const licenseDownload = () => {
   const href = server.getServer().sso + '/api/v1/sso/license/download'
   let xhr = new XMLHttpRequest()
@@ -47,6 +54,7 @@ const licenseUpload = (data) => {
 
 export default {
   queryLicense,
+  queryLicenseStatus,
   licenseDownload,
   licenseUpload,
 }

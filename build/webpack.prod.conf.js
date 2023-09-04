@@ -12,7 +12,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 var GenerateAssetPlugin = require('generate-asset-webpack-plugin');
-const { version } = require("../package.json")
+const { version, releaseTime } = require("../package.json")
 
 const fs = require("fs");
 const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config + '');
@@ -72,7 +72,8 @@ const webpackConfig = merge(baseWebpackConfig, {
     // http://vuejs.github.io/vue-loader/en/workflow/production.html
     new webpack.DefinePlugin({
       // 'process.env': env
-      PRO_VERSION: JSON.stringify(version)
+      PRO_VERSION: JSON.stringify(version),
+      PRO_RELEASE_TIME: JSON.stringify(releaseTime)
     }),
     // extract css into its own file
     new MiniCssExtractPlugin({

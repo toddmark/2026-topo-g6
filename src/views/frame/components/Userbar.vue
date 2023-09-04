@@ -209,7 +209,7 @@
                 <form ref="fileform" style="display: none;">
                   <input type="file" ref="fileInput" @change="fileChange" />
                 </form>
-                <div class="file-list" v-if="certificateSuccess">
+                <div class="file-list" v-if="confirmForm.fileName">
                   <i class="el-icon-document"></i>
                   <span>{{ confirmForm.fileName }}</span>
                   <i class="file-success iconfont">&#xe63a;</i>
@@ -306,7 +306,7 @@ export default {
       confirmForm: {
         fileName: ""
       },
-      certificateSuccess: false
+      formData: null
     }
   },
   computed: {
@@ -396,34 +396,37 @@ export default {
     },
     fileChange(e) {
       const file = e.target.files[0]
+      this.formData = new FormData()
+      this.formData.append('file', file)
       if(file) {
-        const formData = new FormData()
-        formData.append('file', file)
-        aboutService.licenseUpload(formData).then(res => {
-          if (res.status == 200) {
-            this.certificateSuccess = true
-            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
-            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
-          } else {
-            this.certificateSuccess = false
-            this.$message.error(res.message);
-          }
-        })
+        const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+        this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+      } else {
+        this.confirmForm.fileName = ''
       }
     },
     closeLicense() {
-      this.confirmForm.fileName = ""
       this.dialogLicenseVisible = false
-      this.certificateSuccess = false
+      this.confirmForm.fileName = ""
+      this.formData = null
     },
     confirmLicense() {
-      if(this.certificateSuccess) {
-        this.confirmForm.fileName = ""
-        this.dialogLicenseVisible = false
+      if(this.formData != null) {
+        aboutService.licenseUpload(this.formData).then(res => {
+          if (res.status == 200) {
+            this.dialogLicenseVisible = false
+            this.confirmForm.fileName = ""
+            this.formData = null
+            location.reload()
+          } else {
+            this.dialogLicenseVisible = true
+            this.$message.error(res.message);
+          }
+        })
+
       } else {
-        this.dialogLicenseVisible = true
         this.$message({
-          message: '请完成License许可证书注册！',
+          message: '请上传License证书！',
           type: 'warning'
         });
       }
@@ -576,7 +579,7 @@ export default {
       height: 24px;
       font-size: 14px;
       font-weight: 400;
-      color: #262626;
+      color: var(--basic-font-color);
       line-height: 24px;
     }
     &:not(:last-child) {

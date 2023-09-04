@@ -10,11 +10,12 @@
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="资源名称" prop="resourceId">
-            <resource-select
+            <!-- <resource-select
               v-model="settingData.resourceId"
               :meta="'Resource'"
               :readonly="true"
-            ></resource-select>
+            ></resource-select> -->
+            <span>{{ form.label }}</span>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
@@ -30,36 +31,36 @@
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="管理IP">
-            <span>192.168.200.34</span>
+            <span>{{ form.ip }}</span>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="厂商">
-            <span>联想</span>
+            <span>{{ form.manufacturer }}</span>
           </hite-form-item>
         </hite-col>
       </hite-row>
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="操作系统">
-            <span>Linux 7</span>
+            <span>{{ form.os }}</span>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="型号">
-            <span>ThinkSystem HR650x</span>
+            <span>{{ form.model }}</span>
           </hite-form-item>
         </hite-col>
       </hite-row>
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="运行时长">
-            <span>321天4小时2分</span>
+            <span>{{ form.upTime }}</span>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="序列号">
-            <span>2312425123sadf23123</span>
+            <span>{{ form.serialNumber }}</span>
           </hite-form-item>
         </hite-col>
       </hite-row>
@@ -67,17 +68,17 @@
         <hite-col :span="12">
           <hite-form-item label="实时告警">
             <div class="alarm">
-              <div class="alarm-level urgency">1</div>
-              <div class="alarm-level senior">3</div>
-              <div class="alarm-level lurgency">1</div>
-              <div class="alarm-level general">0</div>
-              <div class="alarm-level hint">1</div>
+              <div class="alarm-level urgency">{{ urgencyCount }}</div>
+              <div class="alarm-level senior">{{ seniorCount }}</div>
+              <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
+              <div class="alarm-level general">{{ generalCount }}</div>
+              <div class="alarm-level hint">{{ hintCount }}</div>
             </div>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="MAC地址">
-            <span>00:22:46:50:e1:0d</span>
+            <span>{{ form.mac }}</span>
           </hite-form-item>
         </hite-col>
       </hite-row>
@@ -85,18 +86,23 @@
         <hite-col :span="24">
           <hite-form-item label="系统描述">
             <div class="mul-line-text">
-              inux app-centos32-1 2.6.18-164.el5PAE #1 SMP Thu Sep 3 04:10:44
-              EDT 2009 i686inux app-centos32-1 2.6.18-164.el5PAE #1 SMP Thu Sep
-              3 04:10:44 EDT 2009 i686inux app-centos32-1 2.6.18-164.el5PAE #1
-              SMP Thu Sep 3 04:10:44 EDT 2009 i686
+              {{ form.systemDesc }}
             </div>
           </hite-form-item>
         </hite-col>
       </hite-row>
     </main>
+    <hite-beeper
+      v-if="isBeeper"
+      v-show="false"
+      type="timer"
+      :timeout="settingData.frequency"
+      @beep="repaitTable"
+    ></hite-beeper>
   </hite-form>
 </template>
 <script>
+import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import ResourceMeta from "@/app/components/resourceMeta/index.vue";
 
@@ -116,14 +122,72 @@ export default {
       root: "",
       form: null,
       isBeeper: false,
+      urgencyCount: 0,
+      seniorCount: 0,
+      lurgencyCount: 0,
+      generalCount: 0,
+      hintCount: 0,
     };
   },
   mounted() {
     this.init();
   },
   methods: {
-    init() {},
-    repaitTable() {},
+    init() {
+      this.$nextTick(() => {
+        widgetService.queryWidgetByName('basic_info', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          config: this.settingData,
+        }).then(res => {
+          if(res.status == 200) {
+            this.form = res.data[0]
+            this.form.alarmList.forEach(item => {
+              if (item.alarmLevel == "1") {
+                this.hintCount++
+              } else if (item.alarmLevel == "2") {
+                this.generalCount++
+              } else if (item.alarmLevel == "3") {
+                this.lurgencyCount++
+              } else if (item.alarmLevel == "4") {
+                this.seniorCount++
+              } else if (item.alarmLevel == "5") {
+                this.urgencyCount++
+              }
+            })
+            this.isBeeper = true
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      })
+    },
+    repaitTable() {
+      widgetService.queryWidgetByName('basic_info', {
+        resourceClass: this.settingData.resourceClass,
+        resourceId: this.settingData.resourceId,
+        config: this.settingData,
+      }).then(res => {
+        if(res.status == 200) {
+          this.form = res.data[0]
+          this.form.alarmList.forEach(item => {
+            if (item.alarmLevel == "1") {
+              this.hintCount++
+            } else if (item.alarmLevel == "2") {
+              this.generalCount++
+            } else if (item.alarmLevel == "3") {
+              this.lurgencyCount++
+            } else if (item.alarmLevel == "4") {
+              this.seniorCount++
+            } else if (item.alarmLevel == "5") {
+              this.urgencyCount++
+            }
+          })
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
   },
 };
 </script>

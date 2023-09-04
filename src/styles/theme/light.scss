@@ -69,7 +69,7 @@ body.light {
   --pagination-active-color: #262626;
   --static-table-wrapper-border-color: #D9D9D9;
   --el-table__empty-block-bg: #FFFFFF;
-  --el-table__body-tr-hover-td-bg: #3A3F4F;
+  --el-table__body-tr-hover-td-bg: #F3F6F9;
   --header-row-class-name-bg: #F1F4F5;
   --header-row-class-name-color: #262626;
   --header-row-class-name-border-color: #D9D9D9;
@@ -142,6 +142,10 @@ body.light {
    --tags-view-item-active-color: #46A0FC;
    --tags-view-switch-icon-color: #262626;
    --tags-view-switch-icon-inactive-color: rgba(38, 38, 38, 0.4);
+   --tags-view-custom-menu-bg: #FFFFFF;
+   --tags-view-custom-menu-box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
+   --tags-view-custom-menu-ul-bg: #F3F6F9;
+   --tags-view-custom-menu-ul-li-color: #39ADFF;
 
    // * page-layout
    --main-wrapper-bg: #FFFFFF;

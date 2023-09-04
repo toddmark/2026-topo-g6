@@ -552,24 +552,27 @@ export default {
   position: fixed;
   z-index: 999;
   width: 150px;
-  border: 1px solid #ccc;
-  background-color: antiquewhite;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  box-shadow: var(--tags-view-custom-menu-box-shadow);
+  border-radius: 4px 4px 4px 4px;
+  background-color: var(--tags-view-custom-menu-bg);
 }
 .custom-menu ul {
   padding-left: 0;
-  margin: 6px 0;
+  margin: 0;
 }
 .custom-menu li {
-  height: 30px;
-  line-height: 30px;
-  color: #21232e;
-  font-size: 12px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tags-view-custom-menu-ul-li-color);
   text-align: center;
-  cursor: default;
+  cursor: pointer;
   list-style-type: none;
-  // border-bottom: 1px dashed #cecece;
 }
 .custom-menu li:hover {
-  background-color: #cccccc;
+  background: var(--tags-view-custom-menu-ul-bg);
 }
 </style>

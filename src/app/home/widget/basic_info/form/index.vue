@@ -2,13 +2,6 @@
   <div class="basic_info-form-container">
     <server :settingData="settingData" v-if="settingData.resouceGenera === 'Host'"/>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'Network'"/>
-    <hite-beeper
-      v-if="isBeeper"
-      v-show="false"
-      type="timer"
-      :timeout="settingData.frequency"
-      @beep="repaitTable"
-    ></hite-beeper>
   </div>
 </template>
 <script>
@@ -30,7 +23,6 @@ export default {
     return {
       root: "",
       form: null,
-      isBeeper: false,
     };
   },
   mounted() {

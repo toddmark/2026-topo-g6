@@ -3,11 +3,7 @@ export default {
   name: 'about',
   data() {
     return {
-      authorizedTable: [{
-        total: 500,
-        used: 379,
-        remain: 121
-      }],
+      authorizedTable: [],
       authorizedTableConfig: {
         selectMode: "null",
         columns: [
@@ -17,6 +13,9 @@ export default {
         ],
         stripe: false,
       },
+      form: {
+
+      },
       usedTable: [],
       usedTableConfig: {
         selectMode: "null",
@@ -24,13 +23,14 @@ export default {
         spanMethod: undefined,
         columns: [
           { name: "resourceClass", label: "类型", type: 'meta', search: false },
-          { name: "resouceName", label: "子类型", search: false },
+          { name: "subResourceClass", label: "子类型", type: 'meta', search: false },
           { name: "used", label: "已用节点", search: false },
           { name: 'sumTotal', label: "合计", search: false }
         ],
         stripe: false,
       },
-      version: PRO_VERSION
+      version: PRO_VERSION,
+      releaseTime: PRO_RELEASE_TIME
     };
   },
   computed: {
@@ -47,107 +47,71 @@ export default {
   methods: {
     resizeTableHeight() {
       const tableHeight = document.querySelector('.resize-table').offsetHeight
-      console.log('tableHeight:', tableHeight);
       this.usedTableConfig.tableHeight = tableHeight
     },
     getData() {
-      this.usedTable = [
-        {
-          resourceClass: 'Network',
-          resouceName: '三旺交换机',
-          used: 30,
-          sumTotal: 150
-        },
-        {
-          resourceClass: 'Network',
-          resouceName: '东土交换机',
-          used: 40,
-          sumTotal: 150
-        },
-        {
-          resourceClass: 'Network',
-          resouceName: '海思科交换机',
-          used: 50,
-          sumTotal: 150
-        },
-        {
-          resourceClass: 'Network',
-          resouceName: '华为交换机',
-          used: 20,
-          sumTotal: 150
-        },
-        {
-          resourceClass: 'Network',
-          resouceName: '网络摄像机',
-          used: 10,
-          sumTotal: 150
-        },
-        {
-          resourceClass: 'Host',
-          resouceName: 'Windows',
-          used: 25,
-          sumTotal: 60
-        },
-        {
-          resourceClass: 'Host',
-          resouceName: 'Linux',
-          used: 35,
-          sumTotal: 60
-        },
-        {
-          resourceClass: 'Link',
-          resouceName: '物理链路',
-          used: 30,
-          sumTotal: 30
+      aboutService.queryLicense().then(res => {
+        if(res.status == 200){
+          this.form = res.data
+          
+          this.usedTable = []
+          const tableRowSpan = []
+          let currIndex = 0
+          let usedCount = 0
+          this.form?.metaCount?.children?.length > 0 && this.form.metaCount.children.forEach(firstItem => {
+            usedCount += firstItem.count
+            tableRowSpan.push({
+              rowIndex: currIndex,
+              rowspan: firstItem.children && firstItem.children.length > 0? firstItem.children.length: 1,
+              colspan: 1
+            })
+            if(firstItem.children && firstItem.children.length > 0) {
+              let firstChild = true
+              firstItem.children && firstItem.children.forEach(secondItem => {
+                if(!firstChild) {
+                  tableRowSpan.push({
+                    rowIndex: currIndex,
+                    rowspan: 0,
+                    colspan: 0
+                  })
+                }
+                this.usedTable.push({
+                  resourceClass: firstItem.name,
+                  subResourceClass: secondItem.name,
+                  used: secondItem.count,
+                  sumTotal: firstItem.count
+                })
+                currIndex++
+                firstChild = false
+              })
+            } else {
+              this.usedTable.push({
+                resourceClass: firstItem.name,
+                subResourceClass: null,
+                used: null,
+                sumTotal: firstItem.count
+              })
+              currIndex++
+            }
+          })
+          this.usedTableConfig.spanMethod = ({ rowIndex, columnIndex }) => {
+            if (columnIndex === 0 || columnIndex === 3) {
+              const item = tableRowSpan.find(r => r.rowIndex === rowIndex)
+              return {
+                rowspan: item.rowspan,
+                colspan: item.colspan
+              }
+            }
+          }
+          this.authorizedTable = [{
+            total: this.form.nodeCount,
+            used: usedCount,
+            remain: this.form.nodeCount - usedCount
+          }]
+        }else{
+          this.$message.error(res.message);
         }
-      ]
-      this.usedTableConfig.spanMethod = ({ row, column, rowIndex, columnIndex }) => {
-        if (columnIndex === 0) {
-          if (rowIndex === 0) {
-            return {
-              rowspan: 5,
-              colspan: 1
-            };
-          } else if(rowIndex === 1 || rowIndex === 2 || rowIndex === 3 || rowIndex === 4) {
-            return {
-              rowspan: 0,
-              colspan: 0
-            };
-          } else if (rowIndex === 5) {
-            return {
-              rowspan: 2,
-              colspan: 1
-            };
-          } else if(rowIndex === 6) {
-            return {
-              rowspan: 0,
-              colspan: 0
-            };
-          } 
-        } else if(columnIndex === 3) {
-          if (rowIndex === 0) {
-            return {
-              rowspan: 5,
-              colspan: 1
-            };
-          } else if(rowIndex === 1 || rowIndex === 2 || rowIndex === 3 || rowIndex === 4) {
-            return {
-              rowspan: 0,
-              colspan: 0
-            };
-          } else if (rowIndex === 5) {
-            return {
-              rowspan: 2,
-              colspan: 1
-            };
-          } else if(rowIndex === 6) {
-            return {
-              rowspan: 0,
-              colspan: 0
-            };
-          } 
-        }
-      }
+      })
       this.$nextTick(() => {
         this.resizeTableHeight()
       })

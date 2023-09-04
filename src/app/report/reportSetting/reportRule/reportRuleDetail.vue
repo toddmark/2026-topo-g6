@@ -120,20 +120,5 @@
 <style lang="scss" scoped>
   .reportRuleDetail-container {
   }
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    .echarts-container {
-      background: #fff;
-      width: 100%;
-      border: 1px solid #1890ff;
-      position: relative;
-    }
-    .table-wrapper {
-      height: 100%;
-      overflow: auto;
-    }
-  }
   
 </style>

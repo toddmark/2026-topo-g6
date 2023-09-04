@@ -188,6 +188,7 @@ export default {
       Cookies.remove('password')
     }
     this.loginForm.name = Cookies.get('userName')
+    this.checkLicenseStatus()
   },
   mounted() {
     if (this.loginForm.name === '') {
@@ -200,6 +201,20 @@ export default {
     // window.removeEventListener('storage', this.afterQRScan)
   },
   methods: {
+    checkLicenseStatus() {
+      aboutService.queryLicenseStatus().then(res => {
+      if (res.status == 200) {
+        if(res.data != 200) {
+          this.loginMsg = {
+            code: res.data
+          }
+          this.showCertificate = true
+        }
+      } else {
+        this.$message.error(res.message);
+      }
+    })
+    },
     checkCapslock(e) {
       const { key } = e
       this.capsTooltip = key && key.length === 1 && (key >= 'A' && key <= 'Z')
