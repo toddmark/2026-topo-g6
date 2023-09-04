@@ -52,7 +52,7 @@
         </svg>
         <span>{{ node.label }}</span>
         <span>
-          <span class="item-ope">
+          <span @click.stop="operateClick('add', data)" class="item-ope">
             <svg class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>
             </svg>
@@ -86,10 +86,13 @@
 
 <script>
 import {
-  addCategory,
   getCategoryTree,
+  addCategory,
+  deleteCategory,
+  editCategory,
   addTopology,
-  topologyDelete,
+  deleteTopology,
+  editTopology,
 } from "@/api/topology";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import { Dropdown } from "element-ui";
@@ -104,6 +107,7 @@ export default {
       treeData: [],
       title: "",
       currentId: window.localStorage.getItem("currentTopoId"),
+      editNode: null,
     };
   },
   watch: {
@@ -144,48 +148,100 @@ export default {
       });
     },
 
-    openNameDialog(type) {
-      this.$refs["AddTreeNode"].toggleVisible(type);
+    openNameDialog(type, data = null) {
+      this.$refs["AddTreeNode"].toggleVisible(type, data);
     },
 
-    createTreeNode(name, type) {
+    createTreeNode(name, type, isEdit) {
       if (type === "类目") {
-        addCategory({ label: name, parentId: 0, sort: 0 }).then((res) => {
-          if (res.data === null) {
-            this.$message.error(res.message);
-            return;
-          }
-          this.getCategoryTree();
-        });
+        if (isEdit) {
+          editCategory({ ...this.editNode, label: name }).then((res) => {
+            this.getCategoryTree();
+          });
+        } else {
+          addCategory({ label: name, parentId: 0, sort: 0 }).then((res) => {
+            if (res.data === null) {
+              this.$message.error(res.message);
+              return;
+            }
+            this.getCategoryTree();
+          });
+        }
       }
       if (type === "拓扑图") {
-        addTopology({ label: name, categoryId: 0, sort: 0 }).then((res) => {
-          if (res.data === null) {
-            this.$message.error(res.message);
-            return;
-          }
-          this.getCategoryTree();
-        });
+        if (isEdit) {
+          editTopology({ ...this.editNode, label: name }).then((res) => {
+            this.getCategoryTree();
+          });
+        } else {
+          addTopology({ label: name, categoryId: 0, sort: 0 }).then((res) => {
+            if (res.data === null) {
+              this.$message.error(res.message);
+              return;
+            }
+            this.getCategoryTree();
+          });
+        }
       }
     },
     operateClick(type, data) {
       switch (type) {
+        case "add":
+          this.clickAdd(data);
+          break;
         case "rename":
+          this.clickRename(data);
           break;
         case "copy":
+          this.clickCopy(data);
           break;
         case "delete":
-          // 删除拓扑图
-          if (data.isLeaf) {
-            topologyDelete([data.id]).then((res) => {
-              this.getCategoryTree();
-            });
-          } else {
-            // 删除类目
-          }
-
+          this.clickDelete(data);
           break;
       }
+    },
+    clickAdd(data) {
+      if (data.isLeaf) {
+        this.openNameDialog("拓扑图");
+      } else {
+        this.openNameDialog("类目");
+      }
+    },
+    clickRename(data) {
+      this.editNode = data;
+      if (data.isLeaf) {
+        this.openNameDialog("拓扑图", data);
+      } else {
+        this.openNameDialog("类目", data);
+      }
+    },
+    clickCopy(data) {},
+    clickDelete(data) {
+      this.$confirm("此操作将永久删除, 是否继续?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        // 删除拓扑图
+        if (data.isLeaf) {
+          deleteTopology([data.id]).then((res) => {
+            this.getCategoryTree();
+            this.$message({
+              type: "success",
+              message: "删除成功!",
+            });
+          });
+        } else {
+          // 删除类目
+          deleteCategory([data.id]).then((res) => {
+            this.getCategoryTree();
+            this.$message({
+              type: "success",
+              message: "删除成功!",
+            });
+          });
+        }
+      });
     },
     nodeClick(data, node, tree) {
       if (data.isLeaf) {

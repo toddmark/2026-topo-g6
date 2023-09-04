@@ -36,7 +36,7 @@ export const topologySave = (params) => {
 }
 
 // 监控中心--拓扑图 删除
-export const topologyDelete = (params) => {
+export const deleteTopology = (params) => {
   return monitorRequest({
     url: '/api/v1/monitor/topology',
     method: 'DELETE',
@@ -44,11 +44,37 @@ export const topologyDelete = (params) => {
   })
 }
 
-
 // 监控中心--拓扑图 通过ID查询
 export const getTopology = (id) => {
   return monitorRequest({
     url: `/api/v1/monitor/topology/${id}`,
     method: 'GET',
+  })
+}
+
+// 监控中心--拓扑图 编辑
+export const editTopology = (params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology`,
+    method: 'PUT',
+    data: params
+  })
+}
+
+// 监控中心--拓扑图类别 删除
+export const deleteCategory = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/category',
+    method: 'DELETE',
+    data: params
+  })
+}
+
+// 监控中心--拓扑图类别 编辑
+export const editCategory = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/category',
+    method: 'PUT',
+    data: params
   })
 }
