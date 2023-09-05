@@ -12,6 +12,12 @@
         <el-form-item label="描述">
           <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
         </el-form-item>
+        <el-form-item label="标签位置">
+            <hite-radio-group v-model="element.parameters.position">
+              <hite-radio-button :label="'top'" :border="false">顶部</hite-radio-button>
+              <hite-radio-button :label="'left'" :border="false">左侧</hite-radio-button>
+            </hite-radio-group>
+        </el-form-item>
         <el-form-item label="标签">
           <div class="tabs-child" v-for="(child, index) in element.children" :key="index">
             <div class="tabs-child-label">

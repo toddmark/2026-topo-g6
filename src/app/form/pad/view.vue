@@ -5,16 +5,16 @@
     </el-col>
     <el-col v-else>
       <component v-if="isGroup" :is="view" v-model="currentValue" :data="currentValue" :element="element" :form="form"
-        :temp="temp" :mode="mode" :depth="depth" :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus"
+        :temp="temp" :mode="mode" :depth="depth" :in-sight="inSight" :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus"
         @blur="onBlur" @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
       <component v-else-if="this.element.property == null || this.element.property == ''" :is="view"
         v-model="temp[element.name]" :data="currentValue" :element="element" :form="form" :mode="mode" :temp="temp"
-        :depth="depth" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
+        :depth="depth" :in-sight="inSight" :hidden="localHidden" :readonly="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         @dirty="onDirty" ref="viewpad">
       </component>
       <component v-else :is="view" v-model="currentValue[element.property]" :data="currentValue" :element="element"
-        :form="form" :temp="temp" :mode="mode" :depth="depth" :hidden="localHidden" :readonly="localReadonly"
+        :form="form" :temp="temp" :mode="mode" :depth="depth" :in-sight="inSight" :hidden="localHidden" :readonly="localReadonly"
         @focus="onFocus" @blur="onBlur" @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
     </el-col>

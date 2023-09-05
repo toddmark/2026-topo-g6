@@ -1,6 +1,6 @@
 <template>
   <draggable v-model="element.children" :options="designerOptions" @choose="onChoose">
-      <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 50px;">
+      <transition-group type="transition" :name="'flip-list'" tag="div" style="min-height: 150px; background: pink;">
           <drag-pad v-for="(child, index) in element.children" :key="child.name" v-model="value" :element="child"
               :form="form" @select="onSelect" @delete="() => { onDelete(index); }">
           </drag-pad>

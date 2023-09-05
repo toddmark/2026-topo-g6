@@ -1,5 +1,5 @@
 <template>
-  <el-tabs v-model="ac" type="card" class="tabs-setting">
+  <el-tabs v-model="ac" :tab-position="tabPosition" type="card" class="tabs-setting">
     <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
       <form-tab-drag :value="value" :element="child" :form="form" @select="onSelect">
       </form-tab-drag>
@@ -12,40 +12,47 @@ import mixins from "../mixins.js";
 import dragMixins from "../dragMixins.js";
 
 export default {
-    mixins: [mixins, dragMixins],
-    components: {
+  mixins: [mixins, dragMixins],
+  components: {
+  },
+  props: {
+    value: {},
+    element: {
+      required: false
     },
-    props: {
-        value: {},
-        element: {
-            required: false
-        },
-        form: {
-            required: false,
-        },
+    form: {
+      required: false,
     },
-    data() {
-        return {
-            ac: "tab_first"
-        };
-    },
-    watch: {
-    },
-    methods: {
-    },
-    computed: {
+  },
+  data() {
+    return {
+      ac: "tab_first"
+    };
+  },
+  watch: {
+  },
+  methods: {
+  },
+  computed: {
+    tabPosition() {
+      if (this.element.parameters.position == 'left') {
+        return "left"
+      }
+      return "top";
     }
+  }
 }
 </script>
 <style lang="scss">
-  .tabs-setting {
-    &.el-tabs--card {
-      .el-tabs__content {
+.tabs-setting {
+  &.el-tabs--card {
+    .el-tabs__content {
+      overflow: visible;
+
+      .el-tab-pane {
         overflow: visible;
-        .el-tab-pane {
-          overflow: visible;
-        }
       }
     }
   }
+}
 </style>

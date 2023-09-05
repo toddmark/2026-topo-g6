@@ -1,7 +1,9 @@
 <template>  
-  <el-tabs v-model="ac" type="card" class="tabs-view">
+  <el-tabs v-model="ac" :tab-position="tabPosition" type="card" class="tabs-view" >
         <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
-            <form-tab-view v-model="value" :mode="mode" :element="child" :form="form" :temp="temp">
+            <form-tab-view v-if="ac == child.name" v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :in-sight="true">
+            </form-tab-view>
+            <form-tab-view v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :in-sight="false">
             </form-tab-view>
         </el-tab-pane>
     </el-tabs>
@@ -98,6 +100,12 @@ export default {
     },
   },
   computed: {
+    tabPosition(){
+      if(this.element.parameters.position == 'left'){
+        return "left"
+      }
+      return "top";
+    }
   },
 };
 </script>

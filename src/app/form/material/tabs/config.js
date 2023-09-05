@@ -17,6 +17,7 @@ const material = {
       readonly:false,
       hidden:false,
       parameters: {
+        position: "top"
       },
       style: {
       },
