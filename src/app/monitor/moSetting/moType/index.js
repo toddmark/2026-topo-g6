@@ -154,7 +154,7 @@ export default {
     },
   },
   created() {
-    this.resourceList = this._getMetaClass("Resource");
+    this.resourceList = this.$store.getters.resourceMeta;
     this.getData()
   },
   methods: {
@@ -180,10 +180,11 @@ export default {
       return metaService.getResourceTree().then(res => {
         if (res.status == 200) {
           this.treeData = res.data.children
+          this.$store.dispatch('meta/cacheResourceTree', res.data)
           let obj = {}
           this.resourceInfo(this.treeData, obj)
           obj[res.data.name] = res.data
-          this.$store.dispatch('meta/setResource', obj)
+          this.$store.dispatch('meta/cacheResource', obj)
         } else {
           this.$message.error(res.message);
         }
@@ -200,37 +201,7 @@ export default {
     getData(hasForm) {
       this.getTreeData().then(() => {
         const name = hasForm? this.meta.name: this.treeData[0].name
-        metaService.get("resource", name).then(res => {
-          if (res.status == 200) {
-            this.meta = res.data
-            this.originalData = JSON.stringify(this.meta)
-            const propertiesArray = Object.values(this.meta.properties)
-            this.propertiesValues = {}
-            this.systemPropertiesValues = []
-            this.ownPropertiesValues = []
-            propertiesArray.forEach(item => {
-              if(item.source === 'Resource') {
-                this.systemPropertiesValues.push(item)
-              } else if(item.source === this.meta.name) {
-                this.ownPropertiesValues.push(item)
-              } else {
-                if(!this.propertiesValues[item.source]) {
-                  this.propertiesValues[item.source] = []
-                }
-                this.propertiesValues[item.source].push(item)
-              }
-            })
-            this.activeNames = ['1', '2', '3']
-            for(let i = 4; i < Object.keys(this.propertiesValues).length + 4; i++) {
-              this.activeNames.push(i + '')
-            }
-            this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(this.meta.name);
-            })
-          } else {
-            this.$message.error(res.message);
-          }
-        })
+        this.getMeta(name)
         this.toAdd = false
       })
 
@@ -258,7 +229,12 @@ export default {
     },
     getNodeInfo(name) {
       this.toAdd = false
-      metaService.get("resource", name).then(res => {
+      this.getMeta(name).then(res => {
+        this.tabName = 'overview'
+      })
+    },
+    getMeta(name) {
+      return metaService.get("resource", name).then(res => {
         if (res.status == 200) {
           this.meta = res.data
           this.originalData = JSON.stringify(this.meta)
@@ -278,7 +254,6 @@ export default {
               this.propertiesValues[item.source].push(item)
             }
           })
-          this.tabName = 'overview'
           this.activeNames = ['1', '2', '3']
           for(let i = 4; i < Object.keys(this.propertiesValues).length + 4; i++) {
             this.activeNames.push(i + '')
