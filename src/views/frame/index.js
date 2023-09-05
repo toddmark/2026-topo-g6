@@ -171,10 +171,12 @@ export default {
         this.accountChangeVisible = true
       }
       if(messages && Object.keys(messages).includes(this.sessionDeleteTopic)) {
+        console.log('views/frame/index.js reloadCache');
         this.toLogout()
       }
     },
     async toLogout() {
+      console.log('views/frame/index.js toLogout');
       await this.$store.dispatch('user/userLogout')
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     }
