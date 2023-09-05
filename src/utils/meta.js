@@ -5,9 +5,9 @@ function getMetaClass(name, template) {
   if(template == "ASSET"){
     metaClass = store.getters.assetMeta[name];
   }else if(template == "COMPONENT"){
-    metaClass = store.getters.resourceMeta[name];
-  }else{
     metaClass = store.getters.componentMeta[name];
+  }else{
+    metaClass = store.getters.resourceMeta[name];
   }
   return metaClass;
 }
