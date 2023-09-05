@@ -50,7 +50,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item v-if="form.category == 'resource'" label="资源类型">
-                        <resource-meta v-model="form.dataSource.name"></resource-meta>
+                        <meta-resource v-model="form.dataSource.name"></meta-resource>
                       </hite-form-item>
                       <hite-form-item v-else-if="form.category == 'component'" label="部件类型">
                         <meta-select v-model="form.dataSource.name" :template="form.dataSource.template"></meta-select>

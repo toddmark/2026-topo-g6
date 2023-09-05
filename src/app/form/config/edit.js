@@ -2,11 +2,11 @@ import formService from "@/api/form/formService";
 import designer from "./tab/designer.vue";
 import overview from "./tab/overview.vue";
 import tableConfig from "./tab/table.vue";
-import resourceMeta from "@/app/components/resourceMeta/index.vue";
+import metaResource from "@/app/components/meta/resource/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
 
 export default {
-  components: {designer, overview, tableConfig, resourceMeta, metaSelect},
+  components: {designer, overview, tableConfig, metaResource, metaSelect},
   props: {
     name: ""
   },

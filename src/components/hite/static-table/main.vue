@@ -114,6 +114,9 @@
         </div>
       </div>
     </div>
+    
+    <el-row class="its_table_checkCount">
+      可选{{config.limit}}项,已选{{selection.length}}项</el-row>
   </div>
 </template>
 

@@ -90,12 +90,7 @@ export default {
       if(name == null || name == '') {
         return ''
       } else {
-        let type = null;
-        if(column.metaTemplate == "component"){
-          type = this.$store.getters.componentMeta[name];
-        }else{
-          type = this.$store.getters.resourceMeta[name];
-        }
+        let type = this._getMetaClass(name, column.metaTemplate);
         if(type != null){
           return type.label;
         }else{
@@ -352,6 +347,20 @@ export default {
       }
       return res;
     },
+    actionWidth(){
+      let res = 80;
+      if(this.config.operation != null){
+        let operation = this.config.operation;
+        if(operation.actions != null && operation.actions.length > 2){
+          res = (35 * operation.actions.length);
+        }
+
+        if(operation.width != null){
+          res = operation.width
+        }
+      }
+      return res;
+    },
   },
   mounted() {
   },
@@ -374,5 +383,5 @@ export default {
         this.defaultSelection = v;
       }
     }
-  }
+  },
 }

@@ -24,12 +24,7 @@ export default {
     };
   },
   created() {
-    let metaClass = null
-    if(this.metaTemplate == "component"){
-      metaClass = this.$store.getters.componentMeta[this.metaClass];
-    }else{
-      metaClass = this.$store.getters.resourceMeta[this.metaClass];
-    }
+    let metaClass = this._getMetaClass(this.metaClass);
     if (metaClass != null && metaClass.properties != null) {
       let ops = [];
       let type = null;

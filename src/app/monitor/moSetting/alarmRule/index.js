@@ -1,6 +1,6 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
-import ResourceTree from '@/app/components/resourceTree'
+import ResourceTree from '@/app/components/resource/tree';
 
 export default {
   name: 'alarmRule',

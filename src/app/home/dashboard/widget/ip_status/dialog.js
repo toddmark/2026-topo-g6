@@ -1,5 +1,5 @@
 import widgetService from '@/api/home/widget/widgetService.js';
-import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'widgetDialog',

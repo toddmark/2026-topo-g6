@@ -154,7 +154,7 @@ export default {
     },
   },
   created() {
-    this.resourceList = this.$store.getters.resourceMeta
+    this.resourceList = this._getMetaClass("Resource");
     this.getData()
   },
   methods: {
