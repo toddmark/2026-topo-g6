@@ -84,7 +84,7 @@ export default {
     },
     getData() {
       let rt = this.root==""?"Resource": this.root;
-      let res = this.getMetaClass(rt);
+      let res = this._getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
         this.options = this.getTreeData(res.children);
