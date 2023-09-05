@@ -9,7 +9,7 @@
         :is-resizable="false"
         :is-mirrored="false"
         :vertical-compact="true"
-        :margin="[10, 10]"
+        :margin="[4, 4]"
         :use-css-transforms="true"
         v-if="widgets && widgets.length > 0"
       >

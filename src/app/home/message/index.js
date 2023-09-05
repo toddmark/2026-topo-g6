@@ -18,7 +18,7 @@ export default {
         columns: [{ name: "title", label: "告警内容", type: "template", width: 300 },
         { name: "time", label: "时间", type: Date, width: 100 },
         { name: "alarm_status", label: "类型", type: "template", width: 100 },
-        { name: "status", label: "状态", enum: "message_status", type: "enum", width: 100 },
+        { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
           actions: [{ name: "del", label: "删除", icon: "account-del", isPermission: 'false', act: this.del }]
@@ -144,6 +144,13 @@ export default {
       }).catch(err => {
         console.log(err);
       })
-    }
+    },
+    getStatusColor(status) {
+      if (status == "2") {
+        return "#F84040"
+      } else {
+        return ""
+      }
+    },
   },
 };

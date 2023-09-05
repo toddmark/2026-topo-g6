@@ -503,6 +503,19 @@
 }
 
 .el-radio-group {
+  .el-radio {
+    margin-right: 8px;
+    .el-radio__input {
+      height: 32px;
+      line-height: 32px;
+      vertical-align: middle;
+    }
+    .el-radio__label {
+      display: inline-block;
+      height: 32px;
+      line-height: 32px;
+    }
+  }
   .el-radio-button {
     &:nth-child(2) {
       margin-left: 4px;
@@ -533,9 +546,6 @@
     }
   }
 
-  .el-radio {
-    margin-right: 8px;
-  }
 }
 
 // ####### element 输入框，下拉框等基本组件样式结束 ##########

@@ -242,12 +242,12 @@
       justify-content: flex-start;
       align-items: center;
       margin: 0;
-      padding: 32px 0;
+      padding: 32px 15px;
       .desc {
         margin-left: 8px;
         font-size: 14px;
         font-weight: 400;
-        color: #FFFFFF;
+        color: var(--basic-font-color);
         height: 20px;
         line-height: 20px;
       }

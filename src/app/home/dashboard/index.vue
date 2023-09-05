@@ -51,7 +51,7 @@
             :is-resizable="state === 'edit'? true: false"
             :is-mirrored="false"
             :vertical-compact="true"
-            :margin="[10, 10]"
+            :margin="[4, 4]"
             :use-css-transforms="true"
             v-if="widgets && widgets.length > 0"
           >
@@ -229,7 +229,7 @@
       padding: 0;
       .pin-wrapper {
         height: 12px;
-        margin-bottom: -10px;
+        margin-bottom: -4px;
         z-index: 999;
         .pin-icon {
           position: relative;
