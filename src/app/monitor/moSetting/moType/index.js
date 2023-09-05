@@ -237,7 +237,6 @@ export default {
       return metaService.get("resource", name).then(res => {
         if (res.status == 200) {
           this.meta = res.data
-          this.originalData = JSON.stringify(this.meta)
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           this.systemPropertiesValues = []
@@ -259,6 +258,7 @@ export default {
             this.activeNames.push(i + '')
           }
           this.$nextTick(() => {
+            this.originalData = JSON.stringify(this.meta)
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
         } else {
@@ -483,9 +483,9 @@ export default {
     },
     renderContent(h, { node, data, store }) {
       return (
-        <span class="custom-tree-node" on-mouseover={() => { this.$set(node, 'is_show', true) }} on-mouseout={() => { this.$set(node, 'is_show', false) }}>
+        <span class="custom-tree-node">
           <span>{node.label}</span>
-          <span class="node-btns" style={{ 'visibility': node.is_show ? 'visible' : 'hidden' }}>
+          <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
             {(!this.toAdd) && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>

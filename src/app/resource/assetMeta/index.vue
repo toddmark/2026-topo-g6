@@ -73,6 +73,7 @@
                               <hite-row>
                                 <hite-col :span="12">
                                   <hite-form-item label="配置表单" prop="form">
+                                    {{ asset.settings.form.config }}
                                     <form-select v-model="asset.settings.form.config" :category="'asset'"
                                       :meta="asset.name"></form-select>
                                   </hite-form-item>
@@ -494,12 +495,18 @@
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
+    .node-btns {
+      display: flex;
+      align-items: center;
+      visibility: hidden;
+    }
+    &:hover {
+      .node-btns {
+        visibility: visible;
+      }
+    }
   }
 
-  .node-btns {
-    display: flex;
-    align-items: center;
-  }
 }
 </style>
 <style lang="scss" scoped>

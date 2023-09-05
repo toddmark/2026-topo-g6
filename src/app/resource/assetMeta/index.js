@@ -240,7 +240,6 @@ export default {
       return assetService.get(name).then(res => {
         if (res.status == 200) {
           this.asset = res.data
-          this.originalData = JSON.stringify(this.asset)
           const propertiesArray = Object.values(this.asset.properties)
           this.propertiesValues = {}
           this.systemPropertiesValues = []
@@ -262,6 +261,7 @@ export default {
             this.activeNames.push(i + '')
           }
           this.$nextTick(() => {
+            this.originalData = JSON.stringify(this.asset)
             this.$refs.tree.setCurrentKey(this.asset.name);
           })
         } else {
@@ -339,7 +339,7 @@ export default {
               message: '成功',
               type: 'success',
             });
-            this.refreshResourceTree()
+            this.refreshAssetTree()
           } else {
             this.$message.error(res.message);
           } 
@@ -416,7 +416,7 @@ export default {
             this.asset.description = this.tempForm.description
             this.asset.flag = this.tempForm.flag
             this.asset.children = this.tempForm.children
-            this.refreshResourceTree(true)
+            this.refreshAssetTree(true)
 
             this.dialogAddVisible = false
             this.tabName = 'overview'
@@ -485,16 +485,16 @@ export default {
     },
     renderContent(h, { node, data, store }) {
       return (
-        <span class="custom-tree-node" on-mouseover={() => { this.$set(node, 'is_show', true) }} on-mouseout={() => { this.$set(node, 'is_show', false) }}>
+        <span class="custom-tree-node">
           <span>{node.label}</span>
-          <span class="node-btns" style={{ 'visibility': node.is_show ? 'visible' : 'hidden' }}>
+          <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
             {(!this.toAdd) && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
         </span>
       );
     },
-    refreshResourceTree(hasForm) {
+    refreshAssetTree(hasForm) {
       this.getData(hasForm)
     },
     saveMoType() {
@@ -514,7 +514,7 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.refreshResourceTree()
+                this.refreshAssetTree()
                 this.tabName = 'overview'
               } else
                 this.$message.error(res.message)
@@ -526,7 +526,7 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.refreshResourceTree()
+                this.refreshAssetTree()
                 this.tabName = 'overview'
               } else
                 this.$message.error(res.message)

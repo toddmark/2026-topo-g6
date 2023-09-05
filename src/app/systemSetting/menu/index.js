@@ -399,9 +399,9 @@ export default {
       // if(this.form.name == '' && this.form.type != '' && this.toAdd == false)
       //   return false
       return (
-        <span class="custom-tree-node" on-mouseover={() => { this.$set(node, 'is_show', true) }} on-mouseout={() => { this.$set(node, 'is_show', false) }}>
+        <span class="custom-tree-node">
           <span>{node.label}</span>
-          <span class="node-btns" style={{ 'visibility': node.is_show ? 'visible' : 'hidden' }}>
+          <span class="node-btns">
             {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
             {(!this.toAdd && !this.edite) || data.flag != '0' && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
             {(!this.toAdd && !this.edite) || data.flag !== '0' && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMenu(e, data.name, node, data)} />}

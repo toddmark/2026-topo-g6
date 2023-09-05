@@ -493,11 +493,16 @@
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
-  }
-
-  .node-btns {
-    display: flex;
-    align-items: center;
+    .node-btns {
+      display: flex;
+      align-items: center;
+      visibility: hidden;
+    }
+    &:hover {
+      .node-btns {
+        visibility: visible;
+      }
+    }
   }
 
   .dialog-wrapper {
