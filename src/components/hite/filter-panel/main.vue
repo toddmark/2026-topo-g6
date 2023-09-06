@@ -6,9 +6,9 @@
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">
         <div class="col column-name" :style="'width:' + (176 + (level - 1) * 36)   + 'px;'">{{headerTitles[0]}}</div>
-        <div class="col param-key" style="width:200px">{{headerTitles[1]}}</div>
+        <div class="col param-key" style="flex: 2; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[1]}}</div>
         <div class="col param-comparison" style="width:120px;">{{headerTitles[2]}}</div>
-        <div class="col param-value" style="width:200px;">{{headerTitles[3]}}</div>
+        <div class="col param-value" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[3]}}</div>
         <div class="col param-relation" style="width:120px;" v-if="showRelation">{{headerTitles[4]}}</div>
         <div class="col column-operation" v-if="!readonly" style="width:60px;">操作</div>
       </div>
@@ -21,7 +21,7 @@
               <span>{{ aliasMap[data.index] }}</span>
             </div>
             <!-- 列名 -->
-            <div style="width:200px" :class="{'left-border': showHeader}">
+            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
               <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-if="!readonly"></hite-select>
               <hite-enum v-model="data.column" :options="columns" v-else > </hite-enum>
             </div>
@@ -32,7 +32,7 @@
               <hite-enum v-model="data.comparison" enum="system_comparison" v-else ></hite-enum>
             </div>
             <!-- 参数 -->
-            <div style="width:200px;" :class="{'left-border': showHeader}">
+            <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
               <template v-if="data.type === 'enum'">
                 <hite-select v-model="data.params" :enum="data.enum" v-if="!readonly"></hite-select>
                 <hite-enum v-model="data.params" :enum="data.enum" v-else > </hite-enum>
@@ -135,6 +135,7 @@
           display: flex;
           align-items: center;
           height: 100%;
+          width: 100%;
           font-size: 14px;
           font-weight: 400;
           color: var(--basic-font-color);
