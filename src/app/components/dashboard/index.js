@@ -15,6 +15,8 @@ import Basic_infoDialog from '@/app/home/dashboard/widget/basic_info/dialog.vue'
 import Basic_infoChart from '@/app/home/dashboard/widget/basic_info/chart.vue'
 import HardwareDialog from '@/app/home/dashboard/widget/hardware/dialog.vue'
 import HardwareChart from '@/app/home/dashboard/widget/hardware/chart.vue'
+import VlanDialog from '@/app/home/dashboard/widget/vlan/dialog.vue'
+import VlanChart from '@/app/home/dashboard/widget/vlan/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -46,6 +48,8 @@ export default {
     Basic_infoChart,
     HardwareDialog,
     HardwareChart,
+    VlanDialog,
+    VlanChart,
   },
   computed: {
   },

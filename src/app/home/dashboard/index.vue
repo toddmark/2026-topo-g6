@@ -178,6 +178,7 @@
         <memory-dialog v-if="currWidget && currWidget.name === 'memory'" ref="memoryDialog" :key="currWidget.i" :data="currWidget"></memory-dialog>
         <basic_info-dialog v-if="currWidget && currWidget.name === 'basic_info'" ref="basicInfoDialog" :key="currWidget.i" :data="currWidget"></basic_info-dialog>
         <hardware-dialog v-if="currWidget && currWidget.name === 'hardware'" ref="hardwareDialog" :key="currWidget.i" :data="currWidget"></hardware-dialog>
+        <vlan-dialog v-if="currWidget && currWidget.name === 'vlan'" ref="vlanDialog" :key="currWidget.i" :data="currWidget"></vlan-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>

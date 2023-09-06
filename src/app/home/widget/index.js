@@ -7,6 +7,7 @@ import Concerned_indicators from './concerned_indicators/widgetDetail.vue'
 import Memory from './memory/widgetDetail.vue'
 import Basic_info from './basic_info/widgetDetail.vue'
 import Hardware from './hardware/widgetDetail.vue'
+import Vlan from './vlan/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -18,7 +19,8 @@ export default {
     Concerned_indicators,
     Memory,
     Basic_info,
-    Hardware
+    Hardware,
+    Vlan
   },
   computed: {
   },
@@ -87,6 +89,8 @@ export default {
           this.$refs.basic_info.showChart()
         } else if(this.chartName === 'hardware') {
           this.$refs.hardware.showChart()
+        } else if(this.chartName === 'vlan') {
+          this.$refs.vlan.showChart()
         }
       } else {
         this.currStep = 'closeChart'
