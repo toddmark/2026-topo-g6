@@ -76,7 +76,11 @@ export default {
     if(meta == null || meta == ""){
       meta = "Resource";
     }
-    this.formName = formUtils.getMetaForm("resource", meta, "config");
+    let formName = formUtils.getMetaForm("resource", meta, "config");
+    if(formName == null || formName == ""){
+      return;
+    }
+    this.formName = formName;
     formService.get(this.formName).then(res => {
       if (res.status == 200) {
         this.form = res.data;

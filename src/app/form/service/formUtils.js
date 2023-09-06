@@ -1,4 +1,4 @@
-import store from "@/store/index.js";
+import meta from "@/utils/meta.js";
 
 function parseTableConfig(val, operation){
   let tableConfig = {
@@ -40,24 +40,19 @@ function isGroupType(type){
   return type == "row" || type == "tab" || type == "tabs" || type == "group" || type == "card";
 }
 
-function getMetaForm(template, metaClass, type){
 
-  let meta = null;
-  if(template == "resource"){
-    meta = store.getters.resourceMeta[metaClass];
-  }else{
-    meta = store.getters.componentMeta[metaClass];
-  }
-  if(meta != null){
-    let formSetting = meta.settings.form;
+function getMetaForm(template, name, type){
+  let metaClass = meta.getMetaClass(name, template);
+  if(metaClass != null){
+    let formSetting = metaClass.settings.form;
     let form = "";
     if(formSetting !=null){
       form = formSetting[type];
     }
     if(form != null && form != ""){
       return form;
-    }else if(meta.parent != null && meta.parent != ""){
-      return getMetaForm(template, meta.parent, type);
+    }else if(metaClass.parent != null && metaClass.parent != ""){
+      return getMetaForm(template, metaClass.parent, type);
     }
   }
   return null;

@@ -57,6 +57,7 @@ service.interceptors.response.use(
       //   return Promise.reject(new Error(res.message || 'Error'));
       // }
       if(res.status === -1) { // 需要登陆
+        console.log('request.js res.status === -1');
         store.dispatch('user/resetToken').then(() => {
           router.push({
             path: '/login'

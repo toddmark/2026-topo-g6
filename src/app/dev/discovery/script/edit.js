@@ -1,13 +1,13 @@
 import discoveryScriptService from "@/api/monitor/discoveryScriptService.js";
 import editor from "vue2-ace-editor";
-import resourceMeta from "@/app/components/resourceMeta/index.vue";
+import metaResource from "@/app/components/meta/resource/index.vue";
 
 export default {
   props: {
     name: ""
   },
   components: {
-    resourceMeta,
+    metaResource,
     editor
   },
   computed: {

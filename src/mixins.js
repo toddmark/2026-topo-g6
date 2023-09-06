@@ -2,6 +2,7 @@ import Vue from 'vue';
 import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
 import server from '@/api/server.js';
+import meta from "@/utils/meta.js";
 import axios from 'axios';
 
 
@@ -216,6 +217,9 @@ Vue.mixin({
     $getLocaleStorage(item) {
       return window.localStorage.getItem(item);
     },
+    $getServer(){
+      return server.getServer();
+    },
     _andFilters(source, target){
       let result = [];
 
@@ -241,11 +245,9 @@ Vue.mixin({
       }
       return true;
     },
-
-    $getServer(){
-      return server.getServer();
+    _getMetaClass(name, template) {
+      return meta.getMetaClass(name, template);
     },
-
     /**
      * 时间戳转化成时长  用于持续时长
      * @param {*} time // 毫秒

@@ -1,6 +1,6 @@
 import programService from "@/api/monitor/programService";
 import metricsService from '@/api/monitor/metricsService.js';
-import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'metricsDetail',

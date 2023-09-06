@@ -25,7 +25,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="metaClass" :readonly="true">
-                      <resource-meta v-model="discovery.metaClass"></resource-meta>
+                      <meta-resource v-model="discovery.metaClass"></meta-resource>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

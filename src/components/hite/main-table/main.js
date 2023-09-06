@@ -1,4 +1,4 @@
-import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: "HiteMainTable",
@@ -81,7 +81,7 @@ export default {
     }
   },
   mounted() {
-    const resourceData = this.$store.getters.resourceMeta["Resource"].children
+    const resourceData = this._getMetaClass("Resource").children
     resourceData && resourceData.length > 0 && this.resourceInfo(resourceData)
   },
   methods: {

@@ -159,7 +159,7 @@ export default {
       })
     },
     getResourceTree() {
-      this.resourceTreeData = this.$store.getters.resourceMeta["Resource"].children;
+      this.resourceTreeData = this._getMetaClass("Resource").children;
       this.addPermissionId(this.resourceTreeData, 'resource', 1)
       this.$nextTick(() => {
         this.initCheckMenu(this.resourceTreeData, 'resource')

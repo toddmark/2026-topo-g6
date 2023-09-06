@@ -96,9 +96,11 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="资源清单" name="3" v-if="form.resourceClass != null && form.resourceClass != ''">
-              <hite-form-item label="资源清单">
-                <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
-              </hite-form-item>
+              <main class="content">
+                <hite-form-item label="资源清单">
+                  <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+                </hite-form-item>
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>

@@ -98,7 +98,7 @@
 </template>
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
-import ResourceMeta from "@/app/components/resourceMeta/index.vue";
+import ResourceMeta from "@/app/components/meta/resource/index.vue";
 
 export default {
   name: "serverForm",

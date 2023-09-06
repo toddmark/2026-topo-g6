@@ -3,7 +3,9 @@ const meta = {
     state: {
         tree: {},
         resource: {},
-        component: {}
+        component: {},
+        asset: {},
+        assetTree: {},
     },
     mutations: {
         SET_RESOURCE_TREE: (state, tree) => {
@@ -15,6 +17,12 @@ const meta = {
         SET_COMPONENT_META: (state, component) => {
             state.component = component
         },
+        SET_ASSET_META: (state, asset) => {
+            state.asset = asset
+        },
+        SET_ASSET_TREE: (state, assetTree) => {
+            state.assetTree = assetTree
+        },
     },
     actions: {
         cacheResourceTree({ commit }, obj) {
@@ -25,7 +33,13 @@ const meta = {
         },
         cacheComponent({ commit }, obj) {
             commit('SET_COMPONENT_META', obj)
-        }
+        },
+        cacheAsset({ commit }, obj) {
+            commit('SET_ASSET_META', obj)
+        },
+        cacheAssetTree({ commit }, obj) {
+            commit('SET_ASSET_TREE', obj)
+        },
     }
 }
 

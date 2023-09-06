@@ -100,7 +100,7 @@
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceSelect from "@/app/components/resource/select/index.vue";
-import ResourceMeta from "@/app/components/resourceMeta/index.vue";
+import ResourceMeta from "@/app/components/meta/resource/index.vue";
 
 export default {
   name: "networkForm",

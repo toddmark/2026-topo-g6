@@ -83,13 +83,8 @@ export default {
       this.$emit("change", val);
     },
     getData() {
-      let res = null;
-      if (this.root != ""){
-        res = this.$store.getters.resourceMeta[this.root];
-      } 
-      else{
-        res = this.$store.getters.resourceMeta["Resource"];
-      } 
+      let rt = this.root==""?"Resource": this.root;
+      let res = this._getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
         this.options = this.getTreeData(res.children);

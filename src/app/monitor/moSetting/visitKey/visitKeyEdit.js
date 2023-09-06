@@ -1,5 +1,5 @@
 import visitKeyService from '@/api/monitor/visitKeyService'
-import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
 import resourceList from './resourceList.vue';
 
 export default {
@@ -49,7 +49,7 @@ export default {
   watch: {
     "form.resourceClass": {
       handler(val) {
-        let res = this.$store.getters.resourceMeta[val];
+        let res = this._getMetaClass(val);
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")
@@ -70,7 +70,7 @@ export default {
           this.$nextTick(() => {
             this.initialData = JSON.stringify(this.form)
           })
-          let sto = this.$store.getters.resourceMeta[this.form.resourceClass]
+          let sto = this._getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
             this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });

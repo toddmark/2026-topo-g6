@@ -3,7 +3,7 @@ import metricsService from '@/api/monitor/metricsService'
 import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'
-import ResourceMeta from '@/app/components/resourceMeta/index.vue'
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
 export default {
   name: 'programDetail',
   components: {
@@ -62,7 +62,7 @@ export default {
               })
               if(!this.properties[item.resourceClass]) {
                 this.properties[item.resourceClass] = []
-                let res = this.$store.getters.resourceMeta[item.resourceClass]
+                let res = this._getMetaClass(item.resourceClass);
                 if (JSON.stringify(res.properties) == "{}") {
                   this.$message.error(item.resourceClass + "里没有field值")
                 } else {

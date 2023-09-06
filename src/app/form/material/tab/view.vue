@@ -1,7 +1,7 @@
 <template>
-  <el-row :gutter="20" :style="localStyle" style="padding-right: 15px">
+  <el-row :gutter="20" :style="localStyle" style="padding-right: 15px;min-height: 50px;">
     <el-col v-for="(child, index) in element.children" :key="child.name">
-      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :ref="child.name">
+      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :ref="child.name" :in-sight="inSight">
       </view-pad>
     </el-col>
   </el-row>
@@ -32,6 +32,9 @@ export default {
     },
     temp: {
       required: false,
+    },
+    inSight:{
+      type: Boolean
     },
     readonly: {
       type: Boolean,

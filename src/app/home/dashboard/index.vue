@@ -51,7 +51,7 @@
             :is-resizable="state === 'edit'? true: false"
             :is-mirrored="false"
             :vertical-compact="true"
-            :margin="[10, 10]"
+            :margin="[4, 4]"
             :use-css-transforms="true"
             v-if="widgets && widgets.length > 0"
           >
@@ -178,6 +178,7 @@
         <memory-dialog v-if="currWidget && currWidget.name === 'memory'" ref="memoryDialog" :key="currWidget.i" :data="currWidget"></memory-dialog>
         <basic_info-dialog v-if="currWidget && currWidget.name === 'basic_info'" ref="basicInfoDialog" :key="currWidget.i" :data="currWidget"></basic_info-dialog>
         <hardware-dialog v-if="currWidget && currWidget.name === 'hardware'" ref="hardwareDialog" :key="currWidget.i" :data="currWidget"></hardware-dialog>
+        <vlan-dialog v-if="currWidget && currWidget.name === 'vlan'" ref="vlanDialog" :key="currWidget.i" :data="currWidget"></vlan-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
@@ -229,7 +230,7 @@
       padding: 0;
       .pin-wrapper {
         height: 12px;
-        margin-bottom: -10px;
+        margin-bottom: -4px;
         z-index: 999;
         .pin-icon {
           position: relative;

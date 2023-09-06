@@ -42,7 +42,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
-          <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
+          <hite-form :model="form" :rules="edite? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">
             <hite-collapse v-model="activeNames">
               <hite-collapse-item :title="toAdd? '新建组织': '基本信息'" name="1">
                 <main class="content">

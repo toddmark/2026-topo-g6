@@ -19,6 +19,7 @@
             <template v-slot:row="scope">
               <a @click="readAndGoDetail(scope.row)" style="color:#18AFFF" v-if="scope.column.name == 'title'">{{ scope.row.title }}</a>
               <hite-enum v-if="scope.column.name =='alarm_status'" :value="scope.row.content.status" enum="alarm_event_type"></hite-enum>
+              <hite-enum v-if="scope.column.name =='status'" :value="scope.row.status" enum="message_status" :style="'color: ' + getStatusColor(scope.row.status)"></hite-enum>
             </template>
           </hite-main-table>
         </section>

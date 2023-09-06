@@ -1,10 +1,11 @@
 import dictionaryService from './systemSetting/dictionary/dictionaryService.js';
 import metaService from './cmdb/metaService.js';
+import assetService from "@/api/cmdb/assetService";
 import store from "@/store/index.js";
 
 const init = () => {
   return new Promise((resolve, reject) => {
-    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta()]).then(res => {
+    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()]).then(res => {
       resolve(res)
     }).catch(err => {
       reject(err);
@@ -51,6 +52,26 @@ const loadResourceMeta = () => {
   });
 }
 
+const loadAssetMeta = () => {
+  return new Promise((resolve, reject) => {
+    assetService.getAssetTree().then(res => {
+      if (res.status == 200) {
+        let tree = res.data;
+        store.dispatch('meta/cacheAssetTree', tree);
+        let map = {};
+        walkResource(tree.children, map);
+        map[tree.name] = tree;
+        store.dispatch('meta/cacheAsset', map);
+        resolve(true);
+      } else {
+        reject(res.message);
+      }
+    }).catch(err => {
+      reject(err);
+    });
+  });
+}
+
 const walkResource = (arr, map) => {
   arr.forEach(item => {
     map[item.name] = item;
@@ -85,4 +106,5 @@ export default {
   loadDictionary,
   loadResourceMeta,
   loadComponentMeta,
+  loadAssetMeta,
 }

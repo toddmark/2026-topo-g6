@@ -23,12 +23,7 @@ export default {
         if (v == null || v == '') {
           label = "";
         } else {
-          let type = null;
-          if (this.emplate == "COMPONENT") {
-            type = this.$store.getters.componentMeta[v];
-          } else {
-            type = this.$store.getters.resourceMeta[v];
-          }
+          let type = this._getMetaClass(v, this.template);
           if (type != null) {
             label = type.label;
           } else {

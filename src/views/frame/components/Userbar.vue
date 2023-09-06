@@ -348,6 +348,7 @@ export default {
       this.$store.dispatch('app/toggleSideBar')
     },
     async logout() {
+      console.log('Userbar logout');
       await this.$store.dispatch('user/userLogout')
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     },
@@ -378,6 +379,7 @@ export default {
                 type: 'success'
               });
               this.dialogResetPasswordVisible = false
+              console.log('userbar.vue confirmPassword:');
               this.logout()
             } else {
               this.$message.error(res.message);
