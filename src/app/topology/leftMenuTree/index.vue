@@ -79,7 +79,7 @@
       </span>
     </el-tree>
 
-    <AddTreeNodeVue ref="AddTreeNode" @getNewName="createTreeNode" />
+    <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" />
     <!-- <button @click="addNode">Add Node</button> -->
   </div>
 </template>
@@ -215,7 +215,12 @@ export default {
         this.openNameDialog("类目", data);
       }
     },
-    clickCopy(data) {},
+    clickCopy(data) {
+      console.log('copy',data);
+      if (data.isLeaf) {
+      } else {
+      }
+    },
     clickDelete(data) {
       this.$confirm("此操作将永久删除, 是否继续?", "提示", {
         confirmButtonText: "确定",

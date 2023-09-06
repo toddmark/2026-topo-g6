@@ -39,6 +39,7 @@ export default {
         fileName: [{ required: true, message: "请输入名称", trigger: "blur" }],
       },
       isEdit: false,
+      currentNodeData: null,
     };
   },
 
@@ -53,14 +54,18 @@ export default {
         this.$refs["form"].resetFields();
       }
       this.isEdit = data ? true : false;
+      if(data) {
+        this.currentNodeData = data;
+      }
       if (this.isEdit) {
         this.form.fileName = data.label;
       }
     },
     confirm() {
+      console.log('curnod',this.currentNodeData);
       this.$refs["form"].validate((valid) => {
         if (valid) {
-          this.$emit("getNewName", this.form.fileName, this.title, this.isEdit);
+          this.$emit("createTreeNode", this.form.fileName, this.title, this.isEdit);
           this.toggleVisible();
         }
       });

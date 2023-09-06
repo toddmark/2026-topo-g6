@@ -60,11 +60,13 @@
       </fragment>
 
       <!-- 整图放大 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont">
-          <use xlink:href="#icon-zhengtufangda1"></use>
-        </svg>
-      </span>
+      <el-tooltip content="放大" placement="bottom">
+        <span class="tools-item">
+          <svg class="hite-iconfont">
+            <use xlink:href="#icon-zhengtufangda1"></use>
+          </svg>
+        </span>
+      </el-tooltip>
       <!-- 整图缩小 -->
       <span class="tools-item">
         <svg class="hite-iconfont">
