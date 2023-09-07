@@ -52,9 +52,9 @@ const deleteClass = (name) => {
   })
 }
 
-const createSync = (data) => {
+const createSync = (assetClass, data) => {
   return cmdbRequest({
-    url: 'api/v1/asset/sync',
+    url: 'api/v1/asset/sync/' + assetClass,
     method: 'post',
     data: data
   })

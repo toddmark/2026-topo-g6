@@ -74,7 +74,7 @@
                                   </hite-form-item>
                                 </hite-col>
                                 <hite-col :span="12">
-                                  <hite-form-item label="配置表单" prop="form">
+                                  <hite-form-item label="表单" prop="form">
                                     <form-select v-model="asset.settings.form.config" :category="'asset'"
                                       :meta="asset.name"></form-select>
                                   </hite-form-item>
@@ -164,7 +164,7 @@
                               <hite-form :model="syncForm" :rules="syncRules" label-position="right" label-width="120px" ref="syncForm">
                                 <div class="resource-list">
                                   <div class="resource-item" v-for="(item, index) in syncForm.syncList" :key="item.id">
-                                    <div class="item-del">
+                                    <div class="item-del" @click="delSyncItem(index)">
                                       <svg-icon icon-class="account-del" style="width: 16px; height: 16px;" class-name="account-del" />
                                     </div>
                                     <hite-row>
@@ -188,48 +188,17 @@
                                     <hite-row>
                                       <hite-col :span="12">
                                         <hite-form-item label="资源类型" :prop="'syncList.' + index + '.resourceClass'">
-                                          <resource-meta v-model="item.resourceClass" :root="root" placeholder="请选择"></resource-meta>
+                                          <resource-meta v-model="item.resourceClass" :root="root" placeholder="请选择" @change="resourceClassChange(item.resourceClass, index)"></resource-meta>
                                         </hite-form-item>
                                       </hite-col>
                                     </hite-row>
-                                    <hite-form-item label="资源条件" :prop="'syncList.' + index + '.conditions'">
-                                      <hite-filter-panel v-model="item.conditions" :mode="'tree'" :columns="properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" v-if="item.resourceClass !=null && item.resourceClass != ''"></hite-filter-panel>
+                                    <hite-form-item label="资源条件" v-if="item.resourceClass !=null && item.resourceClass != ''" :prop="'syncList.' + index + '.conditions'" :key="'syncList.' + index + '.conditions'">
+                                      <hite-filter-panel v-model="item.conditions" :mode="'tree'" :columns="item.properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" v-if="item.resourceClass !=null && item.resourceClass != ''"></hite-filter-panel>
+                                    </hite-form-item>
+                                    <hite-form-item label="资源条件" v-else :key="'syncList.' + index + '.noconditions'">
+                                      
                                     </hite-form-item>
                                   </div>
-                                  <!-- <div class="resource-item">
-                                    <div class="item-del">
-                                      <svg-icon icon-class="account-del" style="width: 16px; height: 16px;" class-name="account-del" />
-                                    </div>
-        
-                                    <hite-row>
-                                      <hite-col :span="12">
-                                        <hite-form-item label="规则名称" prop="rule.name">
-                                          <hite-input v-model="asset.label" placeholder="请输入"></hite-input>
-                                        </hite-form-item>
-                                      </hite-col>
-                                      <hite-col :span="12">
-                                        <hite-form-item label="自动同步" prop="rule.metaClass">
-                                          <hite-switch
-                                            v-model="asset.auto"
-                                            active-color="#13ce66"
-                                            inactive-color="#ff4949"
-                                            active-value="1"
-                                            inactive-value="2">
-                                          </hite-switch>
-                                        </hite-form-item>
-                                      </hite-col>
-                                    </hite-row>
-                                    <hite-row>
-                                      <hite-col :span="12">
-                                        <hite-form-item label="资源类型" prop="rule.metaClass">
-                                          <meta-resource v-model="asset.metaClass"></meta-resource>
-                                        </hite-form-item>
-                                      </hite-col>
-                                    </hite-row>
-                                    <hite-form-item label="资源条件" prop="conditions">
-                                      <hite-filter-panel v-model="asset.conditions" :mode="'tree'" :columns="properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" v-if="asset.metaClass !=null && asset.metaClass != ''"></hite-filter-panel>
-                                    </hite-form-item>
-                                  </div> -->
                                 </div>
                               </hite-form>
                             </main>
@@ -563,12 +532,18 @@
           position: absolute;
           top: 8px;
           right: 8px;
+          z-index: 999;
           display: none;
+          padding: 2px 4px;
+          cursor: pointer;
         }
         &:hover {
           .item-del {
             display: block;
           }
+        }
+        &:nth-child(n + 2) {
+          margin-top: 8px;
         }
       }
     }

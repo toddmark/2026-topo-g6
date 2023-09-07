@@ -148,19 +148,7 @@ export default {
         stripe: false
       },
       componentTypePage: [],
-      properties: [],
       syncForm: {
-        // assetId: null,
-        // conditions: "",
-        // createdBy: "",
-        // createdTime: "",
-        // flag: "",
-        // id: null,
-        // label: "",
-        // resourceClass: "",
-        // type: "",
-        // updatedBy: "",
-        // updatedTime: ""
         syncList: []
       },
       syncRules: {
@@ -184,7 +172,7 @@ export default {
         this.refreshSyncRules()
       },
       deep: true
-    }
+    },
   },
   created() {
     this.assetList = this.$store.getters.assetMeta
@@ -201,24 +189,39 @@ export default {
       this.addPropertiesVisible = true
     },
     createRule() {
-      this.syncForm.syncList.push({
-        assetClass: this.asset.name,
-        conditions: "",
-        label: "",
-        resourceClass: "",
-        type: 2
+      this.checkRuleEntire(() => {
+        this.syncForm.syncList.push({
+          assetClass: this.asset.name,
+          conditions: {},
+          label: "",
+          resourceClass: "",
+          type: 2,
+          properties: []
+        })
       })
     },
-    checkRuleEntire() {
-      if(!this.syncForm.syncList || this.syncForm.syncList.length === 0) {
-        return false
-      }
-      for(const s of this.syncForm.syncList) {
-        if(!s.conditions || s.conditions.filters == null || s.conditions.filters.length === 0 || s.resourceClass == null || s.resourceClass == '' || s.label == null || s.label == '') {
-          return false
+    resourceClassChange(resourceClass, index) {
+      this.syncForm.syncList[index].properties = []
+      if(resourceClass != null && resourceClass != '') {
+        let res = this._getMetaClass(resourceClass);
+        if (JSON.stringify(res.properties) == "{}") {
+          this.$message.error(val + "里没有field值")
+        }
+        else {
+          for (var key in res.properties) {
+            this.syncForm.syncList[index].properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+          }
         }
       }
-      return true
+    },
+    checkRuleEntire(callback) {
+      this.$refs.syncForm.validate(async (valid) => {
+        if (valid) {
+          callback()
+        } else {
+          return false
+        }
+      })
     },
     upfinish(code) {
       this.asset.icon = code
@@ -323,6 +326,20 @@ export default {
       assetService.querySyncList(name).then(res => {
         if (res.status == 200) {
           this.syncForm.syncList = res.data
+          this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
+            this.$set(item, 'properties', [])
+            if(item.resourceClass != null && item.resourceClass != '') {
+              let res = this._getMetaClass(item.resourceClass);
+              if (JSON.stringify(res.properties) == "{}") {
+                this.$message.error(val + "里没有field值")
+              }
+              else {
+                for (var key in res.properties) {
+                  item.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+                }
+              }
+            }
+          })
         } else {
           this.$message.error(res.message);
         }
@@ -333,6 +350,9 @@ export default {
       this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
         this.syncRules['syncList.'+index+'.label'] = [
           { required: true, message: '请输入规则名称', trigger: 'blur' }
+        ]
+        this.syncRules['syncList.'+index+'.resourceClass'] = [
+          { required: true, message: '请选择资源类型', trigger: 'change' }
         ]
         this.syncRules['syncList.'+index+'.conditions'] = [
           { required: true, validator: this.validateConditions, trigger: 'change' }
@@ -570,38 +590,50 @@ export default {
     saveMoType() {
       this.$refs.asset.validate(async (valid) => {
         if (valid) {
-          if(this.code) {
-            await iconService.confirmUpload(this.code)
-            this.asset.icon = this.code
-          }
-          if (this.asset.label == '')
-            this.asset.label = this.asset.name
+          this.$refs.syncForm.validate(async (valid2) => {
+            if (valid2) {
+              if(this.code) {
+                await iconService.confirmUpload(this.code)
+                this.asset.icon = this.code
+              }
+              if (this.asset.label == '') {
+                this.asset.label = this.asset.name
+              }
+              
+              if(this.toAdd) {
+                assetService.createClass(this.asset.parent, this.asset).then(res => {
+                  if (res.status === 200) {  
+                    assetService.createSync(this.asset.name, this.syncForm.syncList).then(res2 => {
+                      this.$message({
+                        message: '成功',
+                        type: 'success'
+                      })
+                      this.refreshAssetTree()
+                      this.tabName = 'overview'
+                    })
+                  } else
+                    this.$message.error(res.message)
+                })
+              } else {
+                assetService.updateClass(this.asset.name, this.asset).then(res => {
+                  if (res.status === 200) {
+                    assetService.createSync(this.asset.name, this.syncForm.syncList).then(res2 => {
+                      this.$message({
+                        message: '成功',
+                        type: 'success'
+                      })
+                      this.refreshAssetTree()
+                      this.tabName = 'overview'
+                    })
+                  } else
+                    this.$message.error(res.message)
+                })
+              }
+            } else {
+              return false
+            }
+          })
           
-          if(this.toAdd) {
-            assetService.createClass(this.asset.parent, this.asset).then(res => {
-              if (res.status === 200) {
-                this.$message({
-                  message: '成功',
-                  type: 'success'
-                })
-                this.refreshAssetTree()
-                this.tabName = 'overview'
-              } else
-                this.$message.error(res.message)
-            })
-          } else {
-            assetService.updateClass(this.asset.name, this.asset).then(res => {
-              if (res.status === 200) {
-                this.$message({
-                  message: '成功',
-                  type: 'success'
-                })
-                this.refreshAssetTree()
-                this.tabName = 'overview'
-              } else
-                this.$message.error(res.message)
-            })
-          }
         } else {
           return false;
         }
@@ -655,12 +687,20 @@ export default {
       this.propForm.asset.label = selectedComponentType.label
       this.dialogComponentTypeVisible = false
     },
+    delSyncItem(index) {
+      this.syncForm.syncList.splice(index, 1)
+    },
     validateConditions(rule, value, callback) {
-      console.log('validateConditions value:', value);
-      if(!value || !value.conditions || !value.conditions.filters || value.conditions.filters.length === 0) {
-        callback(new Error('请完善资源条件'));
+      if(!value || !value.filters || value.filters.length === 0) {
+        return callback(new Error('请完善资源条件'));
+      } else {
+        for(const f of value.filters) {
+          if(f.column == null || f.column == '' || f.params == null || f.params == '') {
+            return callback(new Error('请完善资源条件'));
+          }
+        }
+        return callback();
       }
-      callback();
     }
   },
 };
