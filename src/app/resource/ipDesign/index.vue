@@ -21,7 +21,7 @@
                 {{ item.ipRange }}
               </div>
             </el-tooltip>
-            <svg-icon icon-class="account-del" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="account-del" @click="delIpDesign(item)" />
+            <svg-icon icon-class="delete" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="delete" @click="delIpDesign(item)" />
           </li>
           <li :class="['tooltip-li', {active: (-1 === activeId)}]" :key="-1">
             <el-tooltip effect="dark" content="未规划" placement="top">

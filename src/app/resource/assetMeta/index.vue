@@ -165,7 +165,7 @@
                                 <div class="resource-list">
                                   <div class="resource-item" v-for="(item, index) in syncForm.syncList" :key="item.id">
                                     <div class="item-del" @click="delSyncItem(index)">
-                                      <svg-icon icon-class="account-del" style="width: 16px; height: 16px;" class-name="account-del" />
+                                      <svg-icon icon-class="delete" style="width: 16px; height: 16px;" class-name="delete" />
                                     </div>
                                     <hite-row>
                                       <hite-col :span="12">

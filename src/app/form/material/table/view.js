@@ -75,8 +75,8 @@ export default {
         this.formInstance = res.data;
         let operation = {
           actions: [
-            { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.rowAction },
-            { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.rowAction }]
+            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
+            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
         };
         this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
       } else {

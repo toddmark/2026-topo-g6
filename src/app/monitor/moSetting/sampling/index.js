@@ -23,7 +23,7 @@ export default {
         operation: {
           actions: [
             {
-              label: "删除", icon: "account-del", act: this.deleteOne, validate: (row, index) => {
+              label: "删除", icon: "delete", act: this.deleteOne, validate: (row, index) => {
                 return row.flag == "1";
               }
           }]

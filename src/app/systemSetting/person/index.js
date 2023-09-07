@@ -41,8 +41,8 @@ export default {
             { name: "updatedTime", label: "更新时间", type: Date, width:100}],
           operation:{
             actions: [
-              {name: "edit", label: "编辑", icon: "account-edit", permission: "sso:user:edit", act: this.personEdit},
-              {name: "del", label: "删除", icon: "account-del", permission: "sso:user:del", act: this.delPerson, validate: (row, index) => {
+              {name: "edit", label: "编辑", icon: "edit", permission: "sso:user:edit", act: this.personEdit},
+              {name: "del", label: "删除", icon: "delete", permission: "sso:user:del", act: this.delPerson, validate: (row, index) => {
                 return row.flag == "1" && row.accountId !== this.$store.getters.userInfo.id;
               }}
             ]

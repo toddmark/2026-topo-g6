@@ -102,7 +102,7 @@ export default {
         operation: {
           width: 140,
           actions: [
-            { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
+            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption },
             {
               name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
                 if (index == 0) return false

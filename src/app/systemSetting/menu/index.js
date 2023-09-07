@@ -404,7 +404,7 @@ export default {
           <span class="node-btns">
             {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
             {(!this.toAdd && !this.edite) || data.flag != '0' && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
-            {(!this.toAdd && !this.edite) || data.flag !== '0' && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
+            {(!this.toAdd && !this.edite) || data.flag !== '0' && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
           </span>
         </span>
       );

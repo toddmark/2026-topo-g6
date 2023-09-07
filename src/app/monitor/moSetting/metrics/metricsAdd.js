@@ -43,7 +43,7 @@ export default {
         ],
         operation: {
           width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption }]
         },
         sort: {},
         stripe: false
@@ -63,7 +63,7 @@ export default {
         ],
         operation: {
           width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption }]
         },
         sort: {},
         stripe: false

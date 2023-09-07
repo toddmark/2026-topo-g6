@@ -14,8 +14,8 @@
         <div class="style-value">
           <el-input v-model="currentValue[key]"></el-input>
           <svg-icon
-            icon-class="account-del"
-            class-name="account-del"
+            icon-class="delete"
+            class-name="delete"
             style="width: 16px; height: 16px; margin-left: 8px;"
             @click="deleteKey(key)"
           />

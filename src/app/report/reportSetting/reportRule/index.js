@@ -35,10 +35,10 @@ export default {
             {name: "stop", label: "停用", icon: "stop", permission: "report:rule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "1";
             }},
-            {name: "edit", name: 'edit', label: "编辑", icon: "account-edit", permission: "report:rule:edit", act: this.reportRuleEdit, validate:(row, index)=>{
+            {name: "edit", name: 'edit', label: "编辑", icon: "edit", permission: "report:rule:edit", act: this.reportRuleEdit, validate:(row, index)=>{
               return row.enable == "2";
             }},
-            {name: "del", label: "删除", icon: "account-del", permission: "report:rule:del", act: this.delReportRule, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", permission: "report:rule:del", act: this.delReportRule, validate:(row, index)=>{
               return row.enable == "2";
             }}
           ]

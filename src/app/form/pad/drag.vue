@@ -2,7 +2,7 @@
   <div class="pad-drag">
     <div class="del-icon" ref="delIcon" @click="onDelete">
       <svg-icon
-        icon-class="account-del"
+        icon-class="delete"
         class-name="del-svg"
         style="width: 16px; height: 16px;"
       />

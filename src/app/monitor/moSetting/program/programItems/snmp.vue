@@ -158,7 +158,7 @@ export default {
             {
               name: "delete",
               label: "删除",
-              icon: "account-del",
+              icon: "delete",
               isPermission: "false",
               act: this.delParams,
             },
