@@ -6,6 +6,7 @@ import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'moType',
@@ -15,10 +16,12 @@ export default {
     metaSelect,
     formSelect,
     enumSelect,
+    ResourceMeta
   },
   data() {
     return {
       filterText: '',
+      root: "",
       assetList: null,
       treeData: [],
       treeDataCopy: [],
@@ -85,7 +88,7 @@ export default {
           { required: true, message: '请选择数据类型', trigger: 'change' }
         ],
       },
-      activeNames: ['1', '2', '3'],
+      activeNames: ['1', '2', '3', '4'],
       code: '',
       tableConfigBase: {
         selectMode: false,
@@ -144,7 +147,31 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
       },
-      componentTypePage: []
+      componentTypePage: [],
+      properties: [],
+      syncForm: {
+        // assetId: null,
+        // conditions: "",
+        // createdBy: "",
+        // createdTime: "",
+        // flag: "",
+        // id: null,
+        // label: "",
+        // resourceClass: "",
+        // type: "",
+        // updatedBy: "",
+        // updatedTime: ""
+        syncList: []
+      },
+      syncRules: {
+        // label: [
+        //   { required: true, message: '请输入规则名称', trigger: 'blur' }
+        // ],
+        // conditions: [
+        //   { required: true, validator: validateConditions, trigger: 'change' }
+        // ],
+      },
+      
     }
 
   },
@@ -152,6 +179,12 @@ export default {
     filterText(val) {
       this.$refs.tree.filter(val);
     },
+    'syncForm.syncList': {
+      handler(val) {
+        this.refreshSyncRules()
+      },
+      deep: true
+    }
   },
   created() {
     this.assetList = this.$store.getters.assetMeta
@@ -167,6 +200,26 @@ export default {
       this.propForm.source = this.asset.name
       this.addPropertiesVisible = true
     },
+    createRule() {
+      this.syncForm.syncList.push({
+        assetClass: this.asset.name,
+        conditions: "",
+        label: "",
+        resourceClass: "",
+        type: 2
+      })
+    },
+    checkRuleEntire() {
+      if(!this.syncForm.syncList || this.syncForm.syncList.length === 0) {
+        return false
+      }
+      for(const s of this.syncForm.syncList) {
+        if(!s.conditions || s.conditions.filters == null || s.conditions.filters.length === 0 || s.resourceClass == null || s.resourceClass == '' || s.label == null || s.label == '') {
+          return false
+        }
+      }
+      return true
+    },
     upfinish(code) {
       this.asset.icon = code
       this.code = code
@@ -180,11 +233,11 @@ export default {
       return assetService.getAssetTree().then(res => {
         if (res.status == 200) {
           this.treeData = res.data.children
-          this.$store.dispatch('meta/cacheResourceTree', res.data)
+          this.$store.dispatch('meta/cacheAssetTree', res.data)
           let obj = {}
           this.assetInfo(this.treeData, obj)
           obj[res.data.name] = res.data
-          this.$store.dispatch('meta/cacheResource', obj)
+          this.$store.dispatch('meta/cacheAsset', obj)
         } else {
           this.$message.error(res.message);
         }
@@ -232,12 +285,11 @@ export default {
     },
     getNodeInfo(name) {
       this.toAdd = false
-      this.getAsset(name).then(() => {
-        this.tabName = 'overview'
-      })
+      this.getAsset(name)
+      this.tabName = 'overview'
     },
     getAsset(name) {
-      return assetService.get(name).then(res => {
+      assetService.getClass(name).then(res => {
         if (res.status == 200) {
           this.asset = res.data
           const propertiesArray = Object.values(this.asset.properties)
@@ -256,8 +308,8 @@ export default {
               this.propertiesValues[item.source].push(item)
             }
           })
-          this.activeNames = ['1', '2', '3']
-          for(let i = 4; i < Object.keys(this.propertiesValues).length + 4; i++) {
+          this.activeNames = ['1', '2', '3', '4']
+          for(let i = 5; i < Object.keys(this.propertiesValues).length + 5; i++) {
             this.activeNames.push(i + '')
           }
           this.$nextTick(() => {
@@ -267,6 +319,24 @@ export default {
         } else {
           this.$message.error(res.message);
         }
+      })
+      assetService.querySyncList(name).then(res => {
+        if (res.status == 200) {
+          this.syncForm.syncList = res.data
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    refreshSyncRules() {
+      this.syncRules = {}
+      this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
+        this.syncRules['syncList.'+index+'.label'] = [
+          { required: true, message: '请输入规则名称', trigger: 'blur' }
+        ]
+        this.syncRules['syncList.'+index+'.conditions'] = [
+          { required: true, validator: this.validateConditions, trigger: 'change' }
+        ]
       })
     },
     filterNode(value, data) {
@@ -333,7 +403,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        assetService.deleteAsset(data.name).then(res => {
+        assetService.deleteClass(data.name).then(res => {
           if(res.status === 200) {
             this.$message({
               message: '成功',
@@ -402,7 +472,7 @@ export default {
           this.tempForm.label = this.tempForm.name
         }
         // 调一下新增接口
-        assetService.create(this.tempForm.parent, this.tempForm).then(res => {
+        assetService.createClass(this.tempForm.parent, this.tempForm).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '成功',
@@ -508,7 +578,7 @@ export default {
             this.asset.label = this.asset.name
           
           if(this.toAdd) {
-            assetService.create(this.asset.parent, this.asset).then(res => {
+            assetService.createClass(this.asset.parent, this.asset).then(res => {
               if (res.status === 200) {
                 this.$message({
                   message: '成功',
@@ -520,7 +590,7 @@ export default {
                 this.$message.error(res.message)
             })
           } else {
-            assetService.update(this.asset.name, this.asset).then(res => {
+            assetService.updateClass(this.asset.name, this.asset).then(res => {
               if (res.status === 200) {
                 this.$message({
                   message: '成功',
@@ -584,6 +654,13 @@ export default {
       this.propForm.asset.name = selectedComponentType.name
       this.propForm.asset.label = selectedComponentType.label
       this.dialogComponentTypeVisible = false
+    },
+    validateConditions(rule, value, callback) {
+      console.log('validateConditions value:', value);
+      if(!value || !value.conditions || !value.conditions.filters || value.conditions.filters.length === 0) {
+        callback(new Error('请完善资源条件'));
+      }
+      callback();
     }
   },
 };
