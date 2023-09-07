@@ -41,7 +41,7 @@
       :allow-drop="allowDrop"
       @node-click="nodeClick"
       node-key="treeId"
-      :current-node-key="`${currentId}-true`"
+      :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
     >
       <span class="custom-tree-node" slot-scope="{ node, data }">
         <svg v-if="!data.isLeaf" class="hite-iconfont">
@@ -106,8 +106,9 @@ export default {
       filterText: "",
       treeData: [],
       title: "",
-      currentId: window.localStorage.getItem("currentTopoId"),
-      editNode: null,
+      currentNode: JSON.parse(
+        window.localStorage.getItem("currentTopoNode")
+      ) || { id: null, isLeaf: null },
     };
   },
   watch: {
@@ -148,18 +149,50 @@ export default {
       });
     },
 
-    openNameDialog(type, data = null) {
-      this.$refs["AddTreeNode"].toggleVisible(type, data);
+    openNameDialog(type, data = null, isEdit = false) {
+      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit);
     },
 
-    createTreeNode(name, type, isEdit) {
+    createTreeNode(treeNode, type, isEdit) {
+      const paramsTreeNode = { ...treeNode };
+      // 当前有选中，则以选中节点开始新建子节点
+      if (this.currentNode.id) {
+        if (!this.currentNode.isLeaf) {
+          // 节点为类目时
+          if (type === "类目") {
+            // 添加类目，parentId  为当前选中的 id
+            paramsTreeNode.parentId = this.currentNode.id;
+          } else {
+            // 添加拓扑图, categoryId 为类目 id
+            paramsTreeNode.categoryId = this.currentNode.id || 0;
+          }
+        } else {
+          // 节点为拓扑图时
+          if (type === "类目") {
+            // 添加类目，parentId 为 当前选中的 parentId
+            paramsTreeNode.parentId = this.currentNode.parentId;
+          } else {
+            // 添加拓扑图, categoryId 为节点的 parentId
+            paramsTreeNode.categoryId = this.currentNode.parentId || 0;
+          }
+        }
+        paramsTreeNode.sort = ++this.currentNode.sort;
+      } else {
+        paramsTreeNode.categoryId = 0;
+        paramsTreeNode.sort = 0;
+      }
+
       if (type === "类目") {
         if (isEdit) {
-          editCategory({ ...this.editNode, label: name }).then((res) => {
+          editCategory(paramsTreeNode).then((res) => {
             this.getCategoryTree();
           });
         } else {
-          addCategory({ label: name, parentId: 0, sort: 0 }).then((res) => {
+          addCategory({
+            label: paramsTreeNode.label,
+            parentId: paramsTreeNode.parentId,
+            sort: paramsTreeNode.sort,
+          }).then((res) => {
             if (res.data === null) {
               this.$message.error(res.message);
               return;
@@ -170,11 +203,15 @@ export default {
       }
       if (type === "拓扑图") {
         if (isEdit) {
-          editTopology({ ...this.editNode, label: name }).then((res) => {
+          editTopology(paramsTreeNode).then((res) => {
             this.getCategoryTree();
           });
         } else {
-          addTopology({ label: name, categoryId: 0, sort: 0 }).then((res) => {
+          addTopology({
+            label: paramsTreeNode.label,
+            categoryId: paramsTreeNode.categoryId,
+            sort: paramsTreeNode.sort,
+          }).then((res) => {
             if (res.data === null) {
               this.$message.error(res.message);
               return;
@@ -202,21 +239,20 @@ export default {
     },
     clickAdd(data) {
       if (data.isLeaf) {
-        this.openNameDialog("拓扑图");
+        this.openNameDialog("拓扑图", data, false);
       } else {
-        this.openNameDialog("类目");
+        this.openNameDialog("类目", data, false);
       }
     },
     clickRename(data) {
-      this.editNode = data;
       if (data.isLeaf) {
-        this.openNameDialog("拓扑图", data);
+        this.openNameDialog("拓扑图", data, true);
       } else {
-        this.openNameDialog("类目", data);
+        this.openNameDialog("类目", data, true);
       }
     },
     clickCopy(data) {
-      console.log('copy',data);
+      console.log("copy", data);
       if (data.isLeaf) {
       } else {
       }
@@ -249,9 +285,21 @@ export default {
       });
     },
     nodeClick(data, node, tree) {
+      this.currentNode = data;
+      // 只写入需要的数据，不要无脑往storage丢东西
+      window.localStorage.setItem(
+        "currentTopoNode",
+        JSON.stringify({
+          id: data.id,
+          isLeaf: data.isLeaf,
+          parentId: data.parentId,
+          sort: data.sort,
+        })
+      );
+
       if (data.isLeaf) {
+        // 更新拓扑图的逻辑
         this.$emit("changeCurrentTopo", data.id);
-        window.localStorage.setItem("currentTopoId", data.id);
       }
     },
   },

@@ -47,25 +47,31 @@ export default {
 
   methods: {
     handleClose() {},
-    toggleVisible(type, data) {
-      this.title = type;
+    toggleVisible(type, data, isEdit = false) {
       this.dialogVisible = !this.dialogVisible;
       if (this.dialogVisible === false) {
         this.$refs["form"].resetFields();
+      } else {
+        this.form.fileName = "";
+        this.title = type;
+        this.isEdit = isEdit;
       }
-      this.isEdit = data ? true : false;
-      if(data) {
+      if (data) {
         this.currentNodeData = data;
-      }
-      if (this.isEdit) {
-        this.form.fileName = data.label;
+        if (isEdit) {
+          this.form.fileName = data.label;
+        }
       }
     },
     confirm() {
-      console.log('curnod',this.currentNodeData);
       this.$refs["form"].validate((valid) => {
         if (valid) {
-          this.$emit("createTreeNode", this.form.fileName, this.title, this.isEdit);
+          this.$emit(
+            "createTreeNode",
+            { ...this.currentNodeData, label: this.form.fileName },
+            this.title,
+            this.isEdit
+          );
           this.toggleVisible();
         }
       });

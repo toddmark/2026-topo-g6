@@ -56,7 +56,7 @@ service.interceptors.response.use(
       //   })
       //   return Promise.reject(new Error(res.message || 'Error'));
       // }
-      if(res.status === -1) { // 需要登陆
+      if (res.status === -1) { // 需要登陆
         console.log('request.js res.status === -1');
         store.dispatch('user/resetToken').then(() => {
           router.push({
@@ -70,7 +70,7 @@ service.interceptors.response.use(
     }
   },
   error => {
-    console.log('err' + error) // for debug
+
     Message({
       message: error.message,
       type: 'error',

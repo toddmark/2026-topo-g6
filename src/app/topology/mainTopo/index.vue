@@ -48,9 +48,8 @@ export default {
   },
 
   mounted() {
-    const topologyId = window.localStorage.getItem("currentTopoId");
-    console.log("🚀 ~ mounted ~ topologyId:", topologyId);
-    if (topologyId) {
+    const node = window.localStorage.getItem("currentTopoNode");
+    if (node && node.isLeaf) {
       this.getTopologyData(topologyId);
     }
   },
@@ -224,6 +223,12 @@ export default {
           this.addEdge(value);
           break;
 
+        case "zoomOut":
+          this.graph.zoom(1.1);
+          break;
+        case "zoomIn":
+          this.graph.zoom(0.9);
+          break;
         default:
           break;
       }

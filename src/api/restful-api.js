@@ -24,4 +24,3 @@ export function monitorRequest(config) {
     baseURL: server.getServer().monitor
   }))
 }
-
