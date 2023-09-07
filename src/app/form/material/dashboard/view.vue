@@ -44,6 +44,7 @@ export default {
   },
   created() {
     this.params.resourceId = this.data.id;
+    this.params.monitorTemplate = this.data.monitorTemplate;
   },
   watch: {
   },

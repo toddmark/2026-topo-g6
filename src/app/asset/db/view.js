@@ -25,7 +25,7 @@ export default {
     this.id = this.$route.params.id;
     let formName = this.$route.query.form;
     if(formName == null || formName == ""){
-      formName = this._getMetaForm(this.meta, "RESOURCE", "config");
+      formName = this._getMetaForm(this.meta, "ASSET", "config");
     }
     this.formName = formName;
     
@@ -47,7 +47,7 @@ export default {
   },
   methods: {
     goback() {
-      this.$toPage("resourceDB", true);
+      this.$toPage("assetDB", true);
     },
     toAdd(){
     },

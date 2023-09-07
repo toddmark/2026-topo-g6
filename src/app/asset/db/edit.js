@@ -38,10 +38,10 @@ export default {
   },
   methods: {
     goback() {
-      this.$toPage("resourceDB", true);
+      this.$toPage("assetDB", true);
     },
     toAdd() {
-      this.$toPage({ name: "resourceAdd", params: { meta: this.meta }, query: { form: this.formName } });
+      this.$toPage({ name: "assetAdd", params: { meta: this.meta }, query: { form: this.formName } });
     },
     save() {
       this.$refs.form.$validate().then(res => {
