@@ -122,7 +122,7 @@ export default {
           width: 80,
           actions: [
             {name: "setting", label: "设置", icon: "setting", permission: "monitor:indicator:edit", act: this.alarmRuleSetting},
-            {name: "del", label: "删除", icon: "account-del", isPermission: false, act: this.delAlarmRule}
+            {name: "del", label: "删除", icon: "delete", isPermission: false, act: this.delAlarmRule}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
