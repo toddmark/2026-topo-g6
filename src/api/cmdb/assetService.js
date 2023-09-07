@@ -98,6 +98,18 @@ const syncAllSync = (assetClass) => {
   })
 }
 
+const tree = (root) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/object/tree',
+    method: 'get',
+    params: {
+      roots: root,
+      count: true
+    }
+  })
+}
+
+
 export default {
   getAssetTree,
   queryClassList,
@@ -111,4 +123,5 @@ export default {
   querySyncList,
   syncSync,
   syncAllSync,
+  tree,
 }

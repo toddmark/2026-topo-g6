@@ -33,7 +33,6 @@
 </template>
 <script>
 import formService from "@/api/form/formService";
-import formUtils from "@/app/form/service/formUtils";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
 
@@ -76,7 +75,7 @@ export default {
     if(meta == null || meta == ""){
       meta = "Resource";
     }
-    let formName = formUtils.getMetaForm("resource", meta, "config");
+    let formName = this._getMetaForm(meta, "RESOURCE", "config");
     if(formName == null || formName == ""){
       return;
     }
@@ -84,7 +83,7 @@ export default {
     formService.get(this.formName).then(res => {
       if (res.status == 200) {
         this.form = res.data;
-        this.select.config = formUtils.parsePageConfig(this.form.tableConfig, {});
+        this.select.config = this._parseTableConfig(this.form.tableConfig, {});
         this.select.config.selectMode = "single";
       } else {
         this.$message.error("加载表单失败:" + res.message);

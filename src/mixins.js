@@ -3,6 +3,7 @@ import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
 import server from '@/api/server.js';
 import meta from "@/utils/meta.js";
+import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
 
 
@@ -247,6 +248,12 @@ Vue.mixin({
     },
     _getMetaClass(name, template) {
       return meta.getMetaClass(name, template);
+    },
+    _getMetaForm(name, template, type) {
+      return formUtils.getMetaForm(name, template, type);
+    },
+    _parseTableConfig(config, operation){
+      return formUtils.parseTableConfig(config, operation);
     },
     /**
      * 时间戳转化成时长  用于持续时长

@@ -321,6 +321,26 @@
       "title": "资源展示"
     }
   ],
+  "assetDB": [
+    {
+      "name": "assetAdd",
+      "path": "add/:meta",
+      "url": "asset/db/add.vue",
+      "title": "新增资产"
+    },
+    {
+      "name": "assetEdit",
+      "path": "edit/:meta/:id",
+      "url": "asset/db/edit.vue",
+      "title": "编辑资产"
+    },
+    {
+      "name": "assetView",
+      "path": "view/:meta/:id",
+      "url": "asset/db/view.vue",
+      "title": "资产详情"
+    }
+  ],
   "performance": [
     {
       "name": "performanceDetail",

@@ -2,7 +2,6 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
-import formUtils from "@/app/form/service/formUtils";
 
 export default {
   props: {
@@ -111,7 +110,7 @@ export default {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);
         if (node != null) {
-          this.formName = formUtils.getMetaForm("resource", node.data.name, "config");
+          this.formName = this._getMetaForm(node.data.name, "RESOURCE", "config");
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
@@ -121,7 +120,7 @@ export default {
                   { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.rowAction },
                   { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.rowAction }]
               };
-              let tableConfig = formUtils.parsePageConfig(res.data.tableConfig, operation);
+              let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
               tableConfig.refresh = { topics: "meta_object_resource_change" };
               this.tableConfig = tableConfig;
               this.tableLoaded = true;

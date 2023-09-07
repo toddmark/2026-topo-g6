@@ -2,7 +2,6 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
-import formUtils from "@/app/form/service/formUtils";
 
 export default {
   props: {
@@ -73,7 +72,7 @@ export default {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);
         if (node != null) {
-          this.formName = formUtils.getMetaForm("resource", node.data.name, "performance");
+          this.formName = this._getMetaForm(node.data.name, "RESOURCE", "performance");
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
@@ -81,7 +80,7 @@ export default {
                 actions: [
                   { name: "config", label: "查看资源", icon: "setting", isPermission: 'false', act: this.rowAction }]
               };
-              this.tableConfig = formUtils.parsePageConfig(res.data.tableConfig, operation);
+              this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
               this.tableLoaded = true;
             }
           }).catch(err => {
