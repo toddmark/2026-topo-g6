@@ -35,7 +35,7 @@ export default {
   },
   data() {
     return {
-      form:"",
+      name:"",
       tableConfig:{},
       page: [],
     };
@@ -45,34 +45,37 @@ export default {
     if(this.formName != null && this.formName != ""){
       form = this.formName;
     }
-
-    if(form != null && form != ""){
-      this.form = form;
-    }
+    this.name = form;
+    this.loadTableConfig();
   },
   mounted() { },
   methods: {
     loadTableConfig(){      
-      formService.get(this.form).then(res => {
+      formService.get(this.name).then(res => {
         if (res.status == 200) {
-          let operation = {
-            actions: [
-              { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
-              { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
-          };
-          let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
-          tableConfig.refresh = { topics: "meta_object_resource_change" };
+          let tableConfig = this._parseTableConfig(res.data.tableConfig, {});
+          tableConfig.limit = this.limit;
           this.tableConfig = tableConfig;
-          this.tableLoaded = true;
         }
       }).catch(err => {
         console.log(err);
       })
     },
     loadPage(config){
+      formDataService.page(this.name, this.meta, config).then(res => {
+        if (res.status == 200) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        } else {
+          this.$message.error("数据读取失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("数据读取失败:" + err);
+      });
     },
-    selectChange(){
-
+    selectChange(val){
+      this.$emit("selectChange", val);
+      this.selection = val;
     }
   },
   watch: {

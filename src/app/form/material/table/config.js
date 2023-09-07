@@ -12,7 +12,8 @@ const material = {
         select: true,
         update: true,
         delete: true
-      }
+      },
+      limit: -1
     },
     style: {
     },

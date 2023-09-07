@@ -1,7 +1,9 @@
 <template>
   <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
     <el-form-item :label="label">
-      <span>表格</span>
+      <div style="height: 160px; width: 100%;background: rgb(49, 53, 65);">
+        <div style="height: 100%; width: 100%;text-align:center;">表格</div>
+      </div>
     </el-form-item>
   </el-form>
 </template>

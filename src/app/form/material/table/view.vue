@@ -31,11 +31,14 @@
         <el-button type="primary" @click="confirmEdit">确定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="select.show" v-if="select.show" title="选择" width="65%" top="9vh"
+    <el-dialog :visible.sync="select.show" v-if="select.show" :title="'选择'+element.label" width="65%" top="9vh"
       :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
+      <object-pick ref="pick" :meta="element.parameters.meta" :template="'COMPONENT'" :form-name="element.parameters.form" :title="'选择'+element.label" :limit="element.parameters.limit" :used="[]"
+        @selectionChange="onSelectionChange">
+      </object-pick>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeSelect">取消</el-button>
-        <el-button type="primary" @click="confirmSelect">确定</el-button>
+        <el-button type="primary" :disabled="select.selection.length == 0"  @click="confirmSelect">确定</el-button>
       </span>
     </el-dialog>
   </el-form>

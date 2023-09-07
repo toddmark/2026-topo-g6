@@ -6,11 +6,9 @@
     <el-form-item label="名称">
       <label-setting v-model="element"></label-setting>
     </el-form-item>
-    <el-form-item label="只读">
-      <el-switch v-model="element.readonly"></el-switch>
-    </el-form-item>
-    <el-form-item label="隐藏">
-      <el-switch v-model="element.hidden"></el-switch>
+    <el-form-item label="权限">
+      <el-checkbox v-model="element.readonly">只读</el-checkbox>
+      <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
     </el-form-item>
     <el-form-item label="描述">
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
@@ -51,6 +49,10 @@
           <el-checkbox v-model="element.parameters.action.delete">删除</el-checkbox>
         </el-col>
       </el-row>
+    </el-form-item>
+    <el-form-item v-if="element.parameters.action.select || element.parameters.action.create" label="数量限制">
+      <el-input-number size="mini" controls-position="right" v-model="element.parameters.limit" :min="-1" :max="100">
+      </el-input-number>
     </el-form-item>
   </el-form>
 </template>

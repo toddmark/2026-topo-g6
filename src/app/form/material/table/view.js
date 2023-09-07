@@ -3,9 +3,10 @@ import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
 import formService from '@/api/form/formService';
 import formBody from "@/app/form/running/body.vue";
+import objectPick from "@/app/form/running/pick.vue";
 
 export default {
-  components: { formBody },
+  components: { formBody, objectPick },
   mixins: [mixins, viewMixins],
   model: {
     prop: "value",
@@ -61,6 +62,7 @@ export default {
       },
       select: {
         show: false,
+        selection: [],
         tableConfig: null
       },
       shell: {
@@ -79,6 +81,7 @@ export default {
             { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
         };
         this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+        this.tableHeight = "150px";
       } else {
         this.$message.error("加载表单失败:" + res.message);
       }
@@ -159,18 +162,23 @@ export default {
     onSelectClick() {
       this.select.show = true;
     },
+    onSelectionChange(val){
+      this.select.selection = val;
+    },
     confirmSelect(){
       let arr = this.shell.currentValue;
       if(arr == null){
         arr = [];
       }
-      arr.push(this.select.selection);
+      for(let one of this.select.selection){
+        arr.push(one);
+      }
       this.shell.currentValue = arr;
       this.closeSelect();
     },
     closeSelect(){
       this.select.show = false;
-      this.select.data = {};
+      this.select.selection = [];
     },
     onDeleteClick(row, index) {
       this.shell.currentValue.splice(index, 1);

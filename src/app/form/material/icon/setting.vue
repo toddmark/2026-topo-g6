@@ -7,11 +7,9 @@
       <el-input v-model="element.label"></el-input>
       <el-slider v-model="element.parameters.labelWidth" :step="10" :min="120" :max="200"></el-slider>
     </el-form-item>
-    <el-form-item label="只读">
-      <el-switch v-model="element.readonly"></el-switch>
-    </el-form-item>
-    <el-form-item label="隐藏">
-      <el-switch v-model="element.hidden"></el-switch>
+    <el-form-item label="权限">
+      <el-checkbox v-model="element.readonly">只读</el-checkbox>
+      <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
     </el-form-item>
     <el-form-item label="描述">
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
