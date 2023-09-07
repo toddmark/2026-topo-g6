@@ -21,7 +21,7 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
+          { required: true, message: '请输入指标标识', trigger: 'blur' }
         ],
         items: [
           { required: true, message: '请输入指标项', trigger: 'blur'  }
@@ -112,16 +112,22 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          var numReg = /^[a-zA-Z_]+$/
+          var numReg = /^[a-zA-Z0-9_]+$/
           var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
-              message: '标识必须为全英文或下划线',
+              message: '标识必须为英文、下划线或数字',
               type: 'warning',
             })
             return false
           }
-
+          if (this.form.name != '' && /^\d/.test(this.form.name)) {
+            this.$message({
+              message: '标识不能以数字开头',
+              type: 'warning',
+            })
+            return false
+          }
           if (this.form.items.length == 0) {
             this.$message({
               message: '请填写至少一个选项',
