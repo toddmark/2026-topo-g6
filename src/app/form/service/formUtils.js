@@ -31,17 +31,12 @@ function parseTableConfig(val, operation){
   return tableConfig;
 }
 
-function parsePageConfig(val, operation){
-  let tableConfig = parseTableConfig(val, operation);
-  return tableConfig;
-}
-
 function isGroupType(type){
   return type == "row" || type == "tab" || type == "tabs" || type == "group" || type == "card";
 }
 
 
-function getMetaForm(template, name, type){
+function getMetaForm(name, template, type){
   let metaClass = meta.getMetaClass(name, template);
   if(metaClass != null){
     let formSetting = metaClass.settings.form;
@@ -52,7 +47,7 @@ function getMetaForm(template, name, type){
     if(form != null && form != ""){
       return form;
     }else if(metaClass.parent != null && metaClass.parent != ""){
-      return getMetaForm(template, metaClass.parent, type);
+      return getMetaForm(metaClass.parent, template, type);
     }
   }
   return null;
@@ -60,7 +55,6 @@ function getMetaForm(template, name, type){
 
 export default {
   parseTableConfig,
-  parsePageConfig,
   isGroupType,
   getMetaForm,
 }

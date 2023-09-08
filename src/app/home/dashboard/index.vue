@@ -12,7 +12,7 @@
             </el-tooltip>
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
             <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-            <svg-icon icon-class="account-del" class="li-btn" class-name="account-del" v-if="renameId !== item.id" @click="delDashboard(item)" />
+            <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-if="renameId !== item.id" @click="delDashboard(item)" />
             <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
             <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
           </li>
@@ -107,8 +107,8 @@
                       v-if="state === 'edit'"
                     >
                       <svg-icon
-                        class="icon-item account-del"
-                        icon-class="account-del"
+                        class="icon-item delete"
+                        icon-class="delete"
                         title="删除"
                       />
                     </span>

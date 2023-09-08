@@ -29,8 +29,8 @@ export default {
         operation: {
           actions: [
             { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 
-            { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.goEdit }, 
-            { name: "del", label: "删除", icon: "account-del", isPermission: 'false', act: this.del, 
+            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit }, 
+            { name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del, 
               validate: (row, index) => { return row.flag == "1"; }
           }]
         },

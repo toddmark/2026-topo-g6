@@ -115,8 +115,8 @@
       </div>
     </div>
     
-    <!-- <el-row class="its_table_checkCount">
-      可选{{config.limit}}项,已选{{selection.length}}项</el-row> -->
+    <el-row class="its_table_checkCount" v-if="limit > -1 && limit != 1">
+      可选{{limit}}项,已选{{selection.length}}项</el-row>
   </div>
 </template>
 

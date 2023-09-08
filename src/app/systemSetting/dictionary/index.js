@@ -22,9 +22,9 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
         { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:dictionary:edit", actionName: "dictionary", act: this.goEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:dictionary:edit", actionName: "dictionary", act: this.goEdit }
             , {
-            name: "del", label: "删除", icon: "account-del", permission: "sso:dictionary:del", actionName: "dictionary", act: this.delDictionary, validate: (row, index) => {
+            name: "del", label: "删除", icon: "delete", permission: "sso:dictionary:del", actionName: "dictionary", act: this.delDictionary, validate: (row, index) => {
               return row.flag == "1";
             }
           }]

@@ -122,7 +122,7 @@ export default {
           width: 80,
           actions: [
             {name: "setting", label: "设置", icon: "setting", permission: "monitor:indicator:edit", act: this.alarmRuleSetting},
-            {name: "del", label: "删除", icon: "account-del", isPermission: false, act: this.delAlarmRule}
+            {name: "del", label: "删除", icon: "delete", isPermission: false, act: this.delAlarmRule}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
@@ -489,6 +489,22 @@ export default {
       })
     },
     saveMoTemplate() {
+      if(this.alarmRulePage) {
+        this.indicatorPage.forEach(ip => {
+          if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
+            this.$refs.indicatorTable.toggleRowSelection(ip, true)
+            const minInterval = this.alarmRulePage[ip.indicator][0].interval
+            this.alarmRulePage[ip.indicator].forEach(item => {
+              if(item.interval < minInterval) {
+                minInterval = item.interval
+              }
+            })
+            if(ip.interval > minInterval) {
+              ip.interval = minInterval
+            }
+          }
+        })
+      }
       if(this.$refs.indicatorTable.getSelection().length > 0) {
         this.form.indicators = this.$refs.indicatorTable.getSelection().map(item => ({
           id: item.id,

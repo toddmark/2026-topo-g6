@@ -24,9 +24,9 @@ export default {
         operation: {
           width: 150,
           actions: [
-            { label: "编辑", icon: "account-edit", permission: "monitor:program:edit", act: this.goEdit },
+            { label: "编辑", icon: "edit", permission: "monitor:program:edit", act: this.goEdit },
             {
-              label: "删除", icon: "account-del", permission: "monitor:program:del", act: this.delProgram, validate: (row, index) => {
+              label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProgram, validate: (row, index) => {
                 return row.flag == "1";
               }
           }]

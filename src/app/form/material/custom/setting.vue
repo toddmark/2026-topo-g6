@@ -8,8 +8,8 @@
         <el-form-item label="宽度">
           <el-slider v-model="field.width" :step="1" :min="1" :max="24"></el-slider>
         </el-form-item>
-        <el-form-item label="隐藏">
-          <el-switch v-model="field.hidden"></el-switch>
+        <el-form-item label="权限">
+          <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
         </el-form-item>
         <el-form-item label="内容">
           <itsnow-textarea :config="{rows:15, maxlength:500 }" :autoSize="{minRows:15, maxRows:30 }" v-model="element.parameters.html" />

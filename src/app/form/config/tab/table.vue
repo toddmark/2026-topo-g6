@@ -18,8 +18,8 @@
                 <div class="table-col" v-for="(column, index) in form.tableConfig.columns" :class="{active: clickIndex===index}" :key="index" @click="clickIndex=index">
                   <div class="del-icon" @click="delColumn(index)">
                     <svg-icon
-                      icon-class="account-del"
-                      class-name="account-del"
+                      icon-class="delete"
+                      class-name="delete"
                       style="width: 16px; height: 16px;"
                     />
                   </div>
@@ -64,7 +64,7 @@
                         </hite-select>
                         <div class="column-type-edit" @click="openTypeDialog(column, column.parameters)" v-if="column.type === 'eval' || column.type === 'html' || column.type === 'vue'">
                           <svg-icon
-                            icon-class="account-edit"
+                            icon-class="edit"
                             style="width: 16px; height: 16px"
                             class-name="edit"
                           />

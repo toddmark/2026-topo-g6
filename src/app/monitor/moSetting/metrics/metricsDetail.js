@@ -23,7 +23,7 @@ export default {
       programData: null,
       rules: {
         name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
+          { required: true, message: '请输入指标标识', trigger: 'blur' }
         ],
         items: [
           { required: true, message: '请输入指标项', trigger: 'blur'  }

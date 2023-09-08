@@ -70,7 +70,7 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.roleDel }],
+          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.roleDel }],
           width: 100
         },
         sort: { column: 'updatedTime', order: 'desc' },

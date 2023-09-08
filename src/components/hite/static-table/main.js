@@ -45,7 +45,6 @@ export default {
   data() {
     return {
       selection: null,
-      single: null,
       sort: { prop: '', order: '' },
       defaultSelection: null,
     };
@@ -360,6 +359,16 @@ export default {
         }
       }
       return res;
+    },
+    limit(){
+      if(this.config.selectMode == "single"){
+        return 1;
+      }
+      if(this.config.limit == null){
+        return -1;
+      }else{
+        return this.config.limit;
+      }
     },
   },
   mounted() {

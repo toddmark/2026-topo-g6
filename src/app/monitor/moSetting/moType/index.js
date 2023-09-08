@@ -117,8 +117,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "修改", icon: "account-edit", permission: "monitor:program:edit", isPermission: false, act: this.editProp },
-            { label: "删除", icon: "account-del", permission: "monitor:program:del", isPermission: false, act: this.delProp }
+            { label: "修改", icon: "edit", permission: "monitor:program:edit", isPermission: false, act: this.editProp },
+            { label: "删除", icon: "delete", permission: "monitor:program:del", isPermission: false, act: this.delProp }
           ]
         },
         sort: {},
@@ -487,7 +487,7 @@ export default {
           <span>{node.label}</span>
           <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
-            {(!this.toAdd) && <svg-icon icon-class="account-del" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="account-del" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
+            {(!this.toAdd) && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
         </span>
       );

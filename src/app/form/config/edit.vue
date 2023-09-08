@@ -38,6 +38,9 @@
                       <hite-form-item v-else-if="form.category == 'component'" label="部件类型">
                         <meta-select v-model="form.dataSource.name" :template="form.dataSource.template" readonly></meta-select>
                       </hite-form-item>
+                      <hite-form-item v-else-if="form.category == 'asset'" label="资产类型">
+                        <meta-select v-model="form.dataSource.name" :template="form.dataSource.template" readonly></meta-select>
+                      </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>

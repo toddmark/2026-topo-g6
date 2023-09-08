@@ -6,11 +6,9 @@
     <el-form-item label="名称">
       <label-setting v-model="element"></label-setting>
     </el-form-item>
-    <el-form-item label="只读">
-      <el-switch v-model="element.readonly"></el-switch>
-    </el-form-item>
-    <el-form-item label="隐藏">
-      <el-switch v-model="element.hidden"></el-switch>
+    <el-form-item label="权限">
+      <el-checkbox v-model="element.readonly">只读</el-checkbox>
+      <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
     </el-form-item>
     <el-form-item label="描述">
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
@@ -102,7 +100,7 @@ export default {
         operation: {
           width: 140,
           actions: [
-            { name: "delete", label: "删除", icon: "account-del", isPermission: 'false', act: this.delOption },
+            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption },
             {
               name: "moveUp", label: "上移", icon: "dictionary-top", isPermission: 'false', act: this.moveUp, validate: (row, index) => {
                 if (index == 0) return false

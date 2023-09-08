@@ -14,9 +14,9 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:group:edit", act: this.accountGroupEdit }
+          actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:group:edit", act: this.accountGroupEdit }
             , {
-            name: "del", label: "删除", icon: "account-del", permission: "sso:group:del", act: this.accountGroupDel, validate: (row, index) => {
+            name: "del", label: "删除", icon: "delete", permission: "sso:group:del", act: this.accountGroupDel, validate: (row, index) => {
               return row.flag == "1";
             }
           }],

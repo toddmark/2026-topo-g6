@@ -169,9 +169,9 @@
                         style="margin-left: 6px; color: #39adff"
                       >
                         <svg-icon
-                          icon-class="account-del"
+                          icon-class="delete"
                           style="width: 16px; height: 16px"
-                          class-name="account-del"
+                          class-name="delete"
                         /><span style="margin-left: 4px">删除</span></a
                       >
                     </div>

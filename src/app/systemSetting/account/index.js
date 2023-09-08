@@ -32,7 +32,7 @@ export default {
         { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "account-edit", permission: "sso:account:edit", act: this.accountEdit },
+          actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit },
           {
             name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
               return row.status == "1" && row.id !== this.$store.getters.userInfo.id;
@@ -45,7 +45,7 @@ export default {
           },
           { name: "reset", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
             , {
-            name: "del", label: "删除", icon: "account-del", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
+            name: "del", label: "删除", icon: "delete", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
               return row.flag == "1" && row.id !== this.$store.getters.userInfo.id;
             }
           }],

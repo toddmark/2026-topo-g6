@@ -14,7 +14,7 @@ const getAssetTree = (root) => {
   })
 }
 
-const page = (data) => {
+const queryClassList = (data) => {
   return cmdbRequest({
     url: '/api/v1/asset/class/page',
     method: 'post',
@@ -22,14 +22,14 @@ const page = (data) => {
   })
 }
 
-const get = (name) => {
+const getClass = (name) => {
   return cmdbRequest({
     url: '/api/v1/asset/class/' + name,
     method: 'get'
   })
 }
 
-const create = (parent, data) => {
+const createClass = (parent, data) => {
   return cmdbRequest({
     url: 'api/v1/asset/class/' + parent,
     method: 'post',
@@ -37,7 +37,7 @@ const create = (parent, data) => {
   })
 }
 
-const update = (name, data) => {
+const updateClass = (name, data) => {
   return cmdbRequest({
     url: 'api/v1/asset/class/' + name,
     method: 'put',
@@ -45,19 +45,83 @@ const update = (name, data) => {
   })
 }
 
-const deleteAsset = (name) => {
+const deleteClass = (name) => {
   return cmdbRequest({
     url: '/api/v1/asset/class/' + name,
     method: 'delete'
   })
 }
 
+const createSync = (assetClass, data) => {
+  return cmdbRequest({
+    url: 'api/v1/asset/sync/' + assetClass,
+    method: 'post',
+    data: data
+  })
+}
+
+const deleteSync  = (idList) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/sync',
+    method: 'delete',
+    data: idList
+  })
+}
+
+const querySyncResourceList = (id, data) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/sync/getResourcePage/'+ id,
+    method: 'post',
+    data: data
+  })
+}
+
+const querySyncList = (assetClass) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/sync/list/' + assetClass,
+    method: 'get',
+  })
+}
+
+const syncSync = (assetClass, idList) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/sync/sync/'+ assetClass,
+    method: 'post',
+    data: idList
+  })
+}
+
+const syncAllSync = (assetClass) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/sync/syncAll/'+ assetClass,
+    method: 'get',
+  })
+}
+
+const tree = (root) => {
+  return cmdbRequest({
+    url: '/api/v1/asset/object/tree',
+    method: 'get',
+    params: {
+      roots: root,
+      count: true
+    }
+  })
+}
+
 
 export default {
   getAssetTree,
-  page,
-  get,
-  create,
-  update,
-  deleteAsset
+  queryClassList,
+  getClass,
+  createClass,
+  updateClass,
+  deleteClass,
+  createSync,
+  deleteSync,
+  querySyncResourceList,
+  querySyncList,
+  syncSync,
+  syncAllSync,
+  tree,
 }

@@ -15,12 +15,12 @@ export default {
         { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
         operation: {
           actions: [
-            { name: "edit", label: "编辑", icon: "account-edit", permission: "sso:role:edit", act: this.roleEdit, validate: (row, index) => {
+            { name: "edit", label: "编辑", icon: "edit", permission: "sso:role:edit", act: this.roleEdit, validate: (row, index) => {
                 return row.flag == "1";
               }
             },
             {
-              name: "del", label: "删除", icon: "account-del", permission: "sso:role:del", act: this.roleDel, validate: (row, index) => {
+              name: "del", label: "删除", icon: "delete", permission: "sso:role:del", act: this.roleDel, validate: (row, index) => {
                 return row.flag == "1";
               }
             }],

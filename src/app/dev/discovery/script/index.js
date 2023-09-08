@@ -25,7 +25,7 @@ export default {
         operation: {
           actions: [
             { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 
-            { name: "edit", label: "编辑", icon: "account-edit", isPermission: 'false', act: this.goEdit }
+            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },

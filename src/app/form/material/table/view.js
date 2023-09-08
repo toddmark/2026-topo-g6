@@ -1,0 +1,222 @@
+
+import viewMixins from "@/app/form/material/viewMixins.js";
+import mixins from "@/app/form/material/mixins.js";
+import formService from '@/api/form/formService';
+import formBody from "@/app/form/running/body.vue";
+import objectPick from "@/app/form/running/pick.vue";
+
+export default {
+  components: { formBody, objectPick },
+  mixins: [mixins, viewMixins],
+  model: {
+    prop: "value",
+    event: ["change"],
+  },
+  props: {
+    value: {
+      type: [Object, Array]
+    },
+    element: {
+      required: false,
+    },
+    mode: {
+      required: true,
+    },
+    form: {
+      required: false,
+    },
+    data: {
+      required: false,
+    },
+    readonly: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+  },
+  data() {
+    return {
+      formInstance: {},
+      tableConfig: null,
+      add: {
+        show: false,
+        data: {}
+      },
+      edit: {
+        show: false,
+        data: {},
+        index: -1
+      },
+      view: {
+        show: false,
+        data: {}
+      },
+      select: {
+        show: false,
+        selection: [],
+        tableConfig: null
+      },
+      shell: {
+        currentValue: null,
+      },
+    };
+  },
+  created() {
+    this.setCurrentValue(this.value);
+    formService.get(this.element.parameters.form).then(res => {
+      if (res.status == 200) {
+        this.formInstance = res.data;
+        let operation = {
+          actions: [
+            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
+            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
+        };
+        this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+        this.tableHeight = "150px";
+      } else {
+        this.$message.error("加载表单失败:" + res.message);
+      }
+    }).catch(err => {
+      this.$message.error("加载表单失败:" + err);
+    })
+  },
+  watch: {
+    value(val) {
+      this.setCurrentValue(val);
+    },
+    "shell.currentValue": {
+      handler(val) {
+        this.$emit("change", val);
+      }
+    },
+  },
+  methods: {
+    setCurrentValue(val) {
+      this.shell.currentValue = val;
+    },
+    rowAction(row, index, action) {
+      if(action == 'edit'){
+        this.onEditClick(row, index);
+      }else if(action == "delete"){
+        this.onDeleteClick(row, index);
+      }else{
+        this.console.log(action)
+      }
+    },
+    onAddClick() {
+      this.add.show = true;
+    },
+    confirmAdd(){
+      this.$refs.add_form.$validate().then(res => {
+        this.saveAdd();
+      }).catch(err => {
+        this.$message.error("保存失败");
+        console.log(err);
+      })
+    },
+    saveAdd(){
+      let arr = this.shell.currentValue;
+      if(arr == null){
+        arr = [];
+      }
+      this.add.data.metaClass = this.element.parameters.meta;
+      arr.push(this.add.data);
+      this.shell.currentValue = arr;
+      this.closeAdd();
+    },
+    closeAdd(){
+      this.add.show = false;
+      this.add.data = {};
+    },
+    onEditClick(row, index) {
+      this.edit.data = JSON.parse(JSON.stringify(row));
+      this.edit.index = index;
+      this.edit.show = true;
+    },
+    confirmEdit(){
+      this.$refs.edit_form.$validate().then(res => {
+        this.saveEdit();
+      }).catch(err => {
+        this.$message.error("保存失败");
+        console.log(err);
+      })
+    },
+    saveEdit(){
+      this.$set(this.shell.currentValue, this.edit.index, this.edit.data);
+      this.closeEdit();
+    },
+    closeEdit(){
+      this.edit.show = false;
+      this.edit.data = {};
+      this.edit.index = -1;
+    },
+    onSelectClick() {
+      this.select.show = true;
+    },
+    onSelectionChange(val){
+      this.select.selection = val;
+    },
+    confirmSelect(){
+      let arr = this.shell.currentValue;
+      if(arr == null){
+        arr = [];
+      }
+      for(let one of this.select.selection){
+        arr.push(one);
+      }
+      this.shell.currentValue = arr;
+      this.closeSelect();
+    },
+    closeSelect(){
+      this.select.show = false;
+      this.select.selection = [];
+    },
+    onDeleteClick(row, index) {
+      this.shell.currentValue.splice(index, 1);
+    },
+    onFocus(event) {
+      this.$emit("focus", event);
+    },
+    onBlur(event) {
+      this.$emit("blur", event);
+    },
+    $validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.control_view;
+        if (v != null && v.validate != null) {
+          v.validate()
+            .then((valid, info) => {
+              resolve(valid);
+            })
+            .catch((res, info) => {
+              reject(res);
+            });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+  },
+  computed: {
+    autosize() {
+    },
+    rules() {
+      let rules = JSON.parse(JSON.stringify(this.element.rules));
+      if (rules.currentValue.length > 1) {
+        if (this.localParameters.required) {
+          rules.currentValue[0].required = true;
+        }
+      }
+      return rules;
+    },
+  },
+};
