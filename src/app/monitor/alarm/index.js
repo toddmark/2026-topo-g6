@@ -50,7 +50,7 @@ export default {
           { name: "recoverTime", label: "恢复时间", type: Date, width:100},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
-          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
+          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, width:80}],
         operation:{
           width: 70,
           actions: [
@@ -76,7 +76,7 @@ export default {
           { name: "alarmTime", label: "告警时间", type: Date, width:100},
           { name: "duration", label: "持续时间", width:100, search: false },
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
-          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
+          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, width:80}],
         operation:{
           width: 70,
           actions: [
@@ -102,7 +102,7 @@ export default {
           { name: "recoverTime", label: "恢复时间", type: Date, width:100},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
-          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", width:80}],
+          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, width:80}],
         operation:{
           width: 55,
           actions: [
