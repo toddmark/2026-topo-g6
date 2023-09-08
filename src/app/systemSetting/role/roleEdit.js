@@ -274,10 +274,10 @@ export default {
           {
             node.isLeaf && isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}>
                 {
                   data.actions.map(action => (
-                    <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
+                    <hite-checkbox label={action.id} key={action.id} disabled={action.id == null || action.id == ''}>{action.label}</hite-checkbox>
                   ))
                 }
               </hite-checkbox-group>
@@ -299,10 +299,10 @@ export default {
           {
             isCheck && data.actions && data.actions.length > 0 && 
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={v => {this.tableDataBackToRole.permissionIdList=v}}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}>
                 {
                   data.actions.map(action => (
-                    <hite-checkbox label={action.id} key={action.id}>{action.label}</hite-checkbox>
+                    <hite-checkbox label={action.id} key={action.id} disabled={action.id == null || action.id == ''}>{action.label}</hite-checkbox>
                   ))
                 }
               </hite-checkbox-group>
