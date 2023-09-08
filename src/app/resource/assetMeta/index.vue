@@ -525,7 +525,7 @@
     .resource-list {
       margin-top: 10px;
       .resource-item {
-        padding: 10px 0px;
+        padding: 10px;
         border: 1px solid var(--el-collapse-item-border-color);
         position: relative;
         .item-del {
