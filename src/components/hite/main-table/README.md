@@ -14,7 +14,7 @@
                                             label: "标记",  -- 标题
                                             width:80,       -- 宽度 非必填，默认100
                                             widthFixed:true -- 固定宽度 非必填，默认false
-                                            sort: true,     -- 是否可排序，非必填，默认值 true
+                                            sortable: true,     -- 是否可排序，非必填，默认值 true
                                             search: true,   -- 是否可搜索(包括高级搜索和模糊匹配)，非必填，默认值 true
                                             type: String,   -- 类型，非必填, 默认String 
                                                                     目前可选项String, Date, "enum", "router", "template", "eval", "ip", "person"

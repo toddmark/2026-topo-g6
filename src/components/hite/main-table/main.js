@@ -54,7 +54,7 @@ export default {
   created() {
     if (this.config.columns != null && this.config.columns.length > 0) {
       for (let column of this.config.columns) {
-        if(column.type === 'enum' && column.enum != undefined && column.enum != ""){
+        if(column.enum != undefined && column.enum != ""){
           this.enumMap[column.name] = column.enum;
         } else if(column.type === 'enum' && column.options != undefined && column.options.length > 0) {
           this.optionMap[column.name] = column.options
