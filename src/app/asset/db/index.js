@@ -19,9 +19,10 @@ export default {
         if (res.data != null && res.data.length > 0) {
           let tree = res.data[0];
           this.metaTree = tree.children;
-          this.current = this.metaTree[0].name;
+          this.currentNode = this.metaTree[0];
+          this.getRuleOptions()
           this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.current);
+            this.$refs.tree.setCurrentKey(this.currentNode.name);
           });
         }
       } else {
@@ -34,17 +35,62 @@ export default {
     return {
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
-      tableLoaded: false,
-      current: "",
+      currentNode: null,
       formName: "",
       page: [],
       tableConfig: {},
       sync: {
         visible: false,
-      }
+      },
+      syncOptions: [],
+      syncId: null,
+      resourceTableConfig: {
+        selectMode: "multi",
+        columns:[
+          { name: "label", label: "资源名称", width:120},
+          { name: "metaClass", label: "资源类型", type:"meta",  width:80}, 
+          { name: "ip", label: "IP地址", width:100 },
+          { name: "description", label: "描述", width:120 }
+        ],
+        sort: { column: 'updateTime', order: 'desc'},
+        stripe: false
+      },
+      resourcePage: [],
+      selResourceTableConfig: {
+        selectMode: "multi",
+        columns:[
+          { name: "label", label: "资源名称", width:120},
+          { name: "metaClass", label: "资源类型", type:"meta",  width:80}, 
+          { name: "ip", label: "IP地址", width:100 },
+          { name: "description", label: "描述", width:120 }
+        ],
+        sort: { column: 'updateTime', order: 'desc'},
+        stripe: false
+      },
+      selResourcePage: []
     }
   },
   methods: {
+    getRuleOptions() {
+      assetService.querySyncList(this.currentNode.name).then(res => {
+        if (res.status == 200) {
+          const datas = res.data
+          if(datas && datas.length > 0) {
+            this.syncOptions = datas.map(item => ({
+              label: item.label,
+              value: item.id
+            }))
+            this.syncId = datas[0].id
+          } else {
+            this.syncOptions = []
+            this.syncId = null
+          }
+          this.$refs.resourceTable.reloadData()
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
     refreshTree() {
       assetService.tree().then(res => {
         if (res.status == 200) {
@@ -58,10 +104,32 @@ export default {
       })
     },
     metaChange(data) {
-      this.current = data.name;
+      this.currentNode = data;
+      this.getRuleOptions()
+    },
+    typeChange(v) {
+      this.$refs.resourceTable.reloadData()
+    },
+    getResourceList(config) {
+      if(this.syncId == null) {
+        this.resourcePage = []
+        this.resourceTableConfig.total = 0
+        return
+      }
+      config.metaClass = this.currentNode.name
+      assetService.querySyncResourceList(this.syncId, config).then(res => {
+        if (res.status == 200) {
+          this.resourcePage = res.data.rows;
+          this.resourceTableConfig.total = res.data.total;
+        } else {
+          this.$message.error(res.message);
+        }
+      }).catch(err => {
+        this.$message.error(err);
+      });
     },
     loadPage(model) {
-      formDataService.page(this.formName, this.current, model).then(res => {
+      formDataService.page(this.formName, this.currentNode.name, model).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
@@ -73,10 +141,31 @@ export default {
       });
     },
     addClick() {
-      this.$toPage({ name: "assetAdd", params: { meta: this.current }, query: { form: this.formName } });
+      this.$toPage({ name: "assetAdd", params: { meta: this.currentNode.name }, query: { form: this.formName } });
     },
     batchDelete() {
       
+    },
+    batchDelSelResource() {
+      let selection = this.$refs.selResourceTable.getSelection()
+      if(selection.length == 0) {
+        return
+      }
+      selection.forEach(sel => {
+        const index = this.selResourcePage.findIndex(item => item.id === sel.id)
+        index >= 0 && this.selResourcePage.splice(index, 1)
+      })
+
+    },
+    addResource() {
+      let selection = this.$refs.resourceTable.getSelection()
+      if(selection.length == 0) {
+        return
+      }
+      selection = selection.filter(sel => this.selResourcePage.findIndex(item => item.id === sel.id) < 0)
+      selection.forEach(item => {
+        this.selResourcePage.push(item)
+      })
     },
     rowAction(row, index, action) {
       if (action == "edit") {
@@ -108,40 +197,76 @@ export default {
     },
     syncClick(){
       this.sync.visible = true;
+      this.$nextTick(() => {
+        const tableHeight = document.querySelector('.right-table').offsetHeight
+        this.selResourceTableConfig.tableHeight = tableHeight
+      })
     },
     closeSync(){
       this.sync.visible = false;
+      this.selResourcePage = []
+    },
+    confirmAllSync() {
+      assetService.syncAllSync(this.currentNode.name).then(res => {
+        if (res.status == 200) {
+          this.$message.success("同步成功");
+          this.closeSync()
+        } else {
+          this.$message.error("同步失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("同步失败:" + err);
+      })
     },
     confirmSync(){
-      this.closeSync()
+      if(!this.selResourcePage || this.selResourcePage.length == 0) {
+        this.$message({
+          message: '请先选择资源，再进行同步',
+          type: 'warning'
+        });
+        return
+      }
+      const idList = this.selResourcePage.map(item => item.id);
+      assetService.syncSync(this.currentNode.name, idList).then(res => {
+        if (res.status == 200) {
+          this.$message.success("同步成功");
+          this.closeSync()
+        } else {
+          this.$message.error("同步失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("同步失败:" + err);
+      })
     }
   },
   watch: {
-    current(val) {
-      this.$nextTick(() => {
-        let data = this.$refs.tree.getCurrentNode();
-        let node = this.$refs.tree.getNode(data);
-        if (node != null) {
-          this.formName = this._getMetaForm(node.data.name, "ASSET", "config");
-          this.tableLoaded = false;
-          formService.get(this.formName).then(res => {
-            if (res.status == 200) {
-
-              let operation = {
-                actions: [
-                  { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
-                  { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
-              };
-              let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
-              tableConfig.refresh = { topics: "meta_object_asset_change" };
-              this.tableConfig = tableConfig;
-              this.tableLoaded = true;
-            }
-          }).catch(err => {
-            console.log(err);
-          })
-        }
-      });
+    'currentNode.name': {
+      handler(val) {
+        this.$nextTick(() => {
+          let data = this.$refs.tree.getCurrentNode();
+          let node = this.$refs.tree.getNode(data);
+          if (node != null) {
+            this.formName = this._getMetaForm(node.data.name, "ASSET", "config");
+            formService.get(this.formName).then(res => {
+              if (res.status == 200) {
+  
+                let operation = {
+                  actions: [
+                    { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
+                    { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }
+                  ]
+                };
+                let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+                tableConfig.refresh = { topics: "meta_object_asset_change" };
+                this.tableConfig = tableConfig;
+                this.$refs.table.reloadData()
+              }
+            }).catch(err => {
+              console.log(err);
+            })
+          }
+        });
+      }
     },
   }
 };

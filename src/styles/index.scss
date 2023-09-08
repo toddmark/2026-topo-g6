@@ -378,7 +378,7 @@ aside {
 
 .static-table-container {
   .static-table-wrapper {
-  
+    background: transparent;
     &::before,
     &::after {
       background: var(--static-table-wrapper-border-color);

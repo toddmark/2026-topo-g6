@@ -191,7 +191,6 @@ export default {
     createRule() {
       this.checkRuleEntire(() => {
         this.syncForm.syncList.push({
-          assetClass: this.asset.name,
           conditions: {},
           label: "",
           resourceClass: "",
