@@ -40,21 +40,15 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="选择资源" prop="resource">
+                    <hite-form-item label="资源" prop="resourceId">
                       <resource-select v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="指标分类" prop="indicatorType">
-                      <hite-radio-group-enum v-model="form.indicatorType" enum="monitor_indicator_type" @change="indicatorTypeChange">
-                      </hite-radio-group-enum>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="选择指标" prop="indicators">
-                      <hite-mul-clear-input :items="form.indicators" paramKey="name" paramLabel="label" @closeItem="closeIndicator" v-if="showIndicatorsVisible" :multiple="form.indicatorType === 'struct'? true: false" placeholder="请选择">
+                    <hite-form-item label="指标" prop="indicator">
+                      <hite-mul-clear-input :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
                           <svg-icon
                             icon-class="select"
@@ -63,6 +57,36 @@
                           />
                         </div>
                       </hite-mul-clear-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="指标项" prop="indicatorItem">
+                      <hite-select v-model="form.indicatorItem" :options="metricsItemsColumns" multiple @change="indicatorItemChange"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="默认排序" prop="orderItem">
+                      <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="排序方式" prop="orderType">
+                      <hite-radio-group v-model="form.orderType" :options="orderTypeOptions">
+                      </hite-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="分页" prop="isPage">
+                      <hite-checkbox v-model="form.isPage"></hite-checkbox>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="默认分页" prop="defaultPageSize">
+                      <hite-select v-model="form.defaultPageSize" :options="pageSizeOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -76,7 +100,7 @@
     <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%" destroy-on-close append-to-body>
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getMetricsList" v-if="dialogIndicatorVisible">
+          <hite-main-table ref="indicatorTable" v-model="tableConfig" :page="page" @load="getMetricsList" v-if="dialogIndicatorVisible">
             <template v-slot:row="scope">
               <a @click="$router.push({name: 'metricsDetail', params:{selectClass: form.resourceClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
             </template>

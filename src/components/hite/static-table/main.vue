@@ -16,6 +16,9 @@
         row-class-name="rowClassName" cell-class-name="cellClassName" class="static-table-wrapper"
         :span-method="config.spanMethod"
         v-if="config.columns && config.columns.length > 0">
+        <template v-if="config.showIndex">
+          <el-table-column type="index" width="50"></el-table-column>
+        </template>
         <template v-if="!readonly">
           <el-table-column type="selection" fixed="left" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
