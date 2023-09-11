@@ -2,7 +2,7 @@
   <div class="table-container">
     <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
     <div class="wd-table-wrapper">
-      <div class="table-content">
+      <div class="wd-table-content">
         <hite-static-table
           ref="multiTable"
           :value="settingData.isPage? multiPage.slice((multiTableConfig.pageNum - 1) * multiTableConfig.pageSize, multiTableConfig.pageNum * multiTableConfig.pageSize): multiPage"
@@ -64,7 +64,7 @@
       init() {
         this.repaitTable()
         this.$nextTick(() => {
-          const tableHeight = document.querySelector('.table-content').clientHeight
+          const tableHeight = document.querySelector('.wd-table-content').clientHeight
           this.multiTableConfig.tableHeight = tableHeight
         })
       },
@@ -144,7 +144,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      .table-content {
+      .wd-table-content {
         flex: 1;
         overflow: auto;
         border: 1px solid var(--static-table-wrapper-border-color);

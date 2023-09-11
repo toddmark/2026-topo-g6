@@ -2,7 +2,7 @@
   <div class="table-container">
     <!-- <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select> -->
     <div class="wd-table-wrapper">
-      <div class="table-content">
+      <div class="wd-table-content">
         <hite-static-table
           ref="table"
           :value="pageCopy"
@@ -72,7 +72,8 @@
       init() {
         this.repaitTable()
         this.$nextTick(() => {
-          const tableHeight = document.querySelector('.table-content').clientHeight
+          const tableHeight = document.querySelector('.wd-table-content').clientHeight
+          console.log('tableHeight:', tableHeight);
           this.tableConfig.tableHeight = tableHeight
         })
       },
@@ -374,7 +375,6 @@
             })
           }
         })
-        console.log('tableRowSpan:', tableRowSpan);
         this.tableConfig.spanMethod = ({ rowIndex, columnIndex }) => {
           if (columnIndex === 0 || columnIndex === 1 || columnIndex === 2 || columnIndex === 3) {
             return {
@@ -413,7 +413,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      .table-content {
+      .wd-table-content {
         flex: 1;
         overflow: auto;
         border: 1px solid var(--static-table-wrapper-border-color);

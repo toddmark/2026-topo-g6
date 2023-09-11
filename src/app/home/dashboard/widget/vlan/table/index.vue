@@ -2,7 +2,7 @@
   <div class="table-container">
     <!-- <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select> -->
     <div class="wd-table-wrapper">
-      <div class="table-content">
+      <div class="wd-table-content">
         <hite-static-table
           ref="table"
           :value="pageCopy"
@@ -77,7 +77,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.table-content').clientHeight
+            const tableHeight = document.querySelector('.wd-table-content').clientHeight
             this.tableConfig.tableHeight = tableHeight
           })
         })
@@ -96,7 +96,7 @@
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
-            this.page = res.data
+            this.page = !res.data[0]? []: res.data[0].objectList
             this.pageDataGroup(this.orderColName, this.orderRank)
           } else {
             this.$message.error(res.message);
@@ -202,7 +202,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      .table-content {
+      .wd-table-content {
         flex: 1;
         overflow: auto;
         border: 1px solid var(--static-table-wrapper-border-color);
