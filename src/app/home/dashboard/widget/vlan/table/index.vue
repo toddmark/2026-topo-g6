@@ -1,14 +1,31 @@
 <template>
   <div class="table-container">
     <!-- <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select> -->
-    <div class="table-wrapper">
-      <div class="table-content">
+    <div class="wd-table-wrapper">
+      <div class="wd-table-content">
         <hite-static-table
           ref="table"
-          :value="page"
+          :value="pageCopy"
           :config="tableConfig"
+          @sortChange="sortChange"
         >
+          <template v-slot:row="data">
+            <hite-checkbox v-if="data.column.name =='untaggedPorts'" :value="data.row.untaggedPorts === 1? true: false" disabled></hite-checkbox>
+          </template>
         </hite-static-table>
+      </div>
+      <div class="pagination">
+        <el-pagination
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          :current-page.sync="tableConfig.pageNum"
+          :page-sizes="[10, 20, 50, 100]"
+          :page-size="tableConfig.pageSize"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="tableConfig.total"
+          popper-class="select_bottom"
+        >
+        </el-pagination>
       </div>
     </div>
     <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="settingData.frequency"
@@ -32,19 +49,24 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "vlanId", label: "VlanID", width: 80 },
-            { name: "label", label: "Vlan名称", width: 100 },
-            { name: "unTaggedPort", label: "UnTagged端口", width: 100 },
-            { name: "status", label: "当前状态", width: 80 },
-            { name: "createTime", label: "创建时间", type: 'Date', width: 100 },
-            { name: "portLabel", label: "端口名称", width: 80, sortable: false }
+            { name: "vlanId", label: "VlanID", width: 70, sortable: 'custom' },
+            { name: "vlanLabel", label: "Vlan名称", width: 100, sortable: 'custom' },
+            { name: "status", label: "当前状态", width: 80, sortable: 'custom' },
+            { name: "createTime", label: "创建时间", type: 'Date', width: 100, sortable: 'custom' },
+            { name: "egressPorts", label: "当前端口名称", width: 100, sortable: false },
+            { name: "untaggedPorts", label: "UnTagged端口", type: 'template', sortable: false, width: 100 },
           ],
+          tableHeight: undefined,
           sort: { column: 'value', order: 'desc' },
           stripe: false,
           pageNum: 1,
-          pageSize: 10000,
+          pageSize: 10,
         },
         page: [],
+        pageCopy: [],
+        pageObjArr: [],
+        orderColName: null,
+        orderRank: null
       }
     },
     mounted() {
@@ -54,110 +76,73 @@
       init() {
         this.repaitTable().then(() => {
           this.isBeeper = true
+          this.$nextTick(() => {
+            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            this.tableConfig.tableHeight = tableHeight
+          })
         })
       },
+      sortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.orderColName = sort.column
+        this.orderRank = sort.order
+        this.pageDataGroup(this.orderColName, this.orderRank)
+      },
       repaitTable() {
-        // return widgetService.queryWidgetByName('vlan', {
-        //   resourceId: this.settingData.resourceId,
-        //   config: this.settingData,
-        // }).then(res => {
-        //   if(res.status == 200) {
-        //     this.page = res.data
-        //   } else {
-        //     this.$message.error(res.message);
-        //   }
-        // })
-        this.page = [{
-          id: 1,
-          vlanId: 100,
-          label: 'Vlan1',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/1'          
-        }, {
-          id: 2,
-          vlanId: 100,
-          label: 'Vlan1',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/2'          
-        }, {
-          id: 3,
-          vlanId: 100,
-          label: 'Vlan1',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/3'          
-        }, {
-          id: 4,
-          vlanId: 100,
-          label: 'Vlan1',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/4'          
-        }, {
-          id: 5,
-          vlanId: 100,
-          label: 'Vlan1',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/5'          
-        }, {
-          id: 6,
-          vlanId: 200,
-          label: 'Vlan2',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/6'          
-        }, {
-          id: 7,
-          vlanId: 200,
-          label: 'Vlan2',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/7'          
-        }, {
-          id: 8,
-          vlanId: 200,
-          label: 'Vlan2',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/8'          
-        }, {
-          id: 9,
-          vlanId: 200,
-          label: 'Vlan2',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/9'          
-        }, {
-          id: 10,
-          vlanId: 200,
-          label: 'Vlan2',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/10'          
-        }, {
-          id: 11,
-          vlanId: 200,
-          label: 'Vlan2',
-          unTaggedPort: 80,
-          status: '正常',
-          createTime: 1693976870848,
-          portLabel: 'Gi0/0/11'          
-        }]
+        return widgetService.queryWidgetByName('vlan', {
+          resourceId: this.settingData.resourceId,
+          config: this.settingData,
+        }).then(res => {
+          if(res.status == 200) {
+            this.page = !res.data[0]? []: res.data[0].objectList
+            this.pageDataGroup(this.orderColName, this.orderRank)
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
+      pageDataGroup(orderColName, orderRank) {
+        this.pageObjArr = []
+        this.pageCopy = []
         const vlanIdCount = {}
         this.page.forEach((p, index) => {
+          const pageObj = this.pageObjArr.find(po => po.vlanId === p.vlanId)
+          if(pageObj) {
+            pageObj.vlanIdPage.push(p)
+          } else {
+            this.pageObjArr.push({
+              vlanId: p.vlanId,
+              vlanIdPage: [p]
+            })
+          }
+        })
+        orderColName && this.pageObjArr.length > 0 && this.pageObjArr.sort((a, b) => {
+          if(orderRank === 'desc') {
+            if(Number.isNaN(b.vlanIdPage[0][orderColName])) {
+              return b.vlanIdPage[0][orderColName] - a.vlanIdPage[0][orderColName]
+            } else {
+              return (b.vlanIdPage[0][orderColName] + '').localeCompare(a.vlanIdPage[0][orderColName] + '')
+            }
+          } else {
+            if(Number.isNaN(a.vlanIdPage[0][orderColName])) {
+              return a.vlanIdPage[0][orderColName] - b.vlanIdPage[0][orderColName]
+            } else {
+              return (a.vlanIdPage[0][orderColName] + '').localeCompare(b.vlanIdPage[0][orderColName] + '')
+            }
+          }
+        })
+        this.tableConfig.total = this.pageObjArr.length
+        const slicePage = this.pageObjArr.slice((this.tableConfig.pageNum - 1) * this.tableConfig.pageSize, this.tableConfig.pageNum * this.tableConfig.pageSize)
+        if(slicePage && slicePage.length > 0) {
+          slicePage.forEach(outer => {
+            outer.vlanIdPage && outer.vlanIdPage.length > 0 && outer.vlanIdPage.forEach((inner) => {
+              this.pageCopy.push(inner)
+            })
+          })
+        }
+        this.pageCopy.forEach((p, index) => {
           if(!vlanIdCount.hasOwnProperty(p.vlanId)) {
             vlanIdCount[p.vlanId] = { count: 1, index}
           } else {
@@ -165,7 +150,7 @@
           }
         })
         const tableRowSpan = []
-        this.page.forEach((p, index) => {
+        this.pageCopy.forEach((p, index) => {
           if(vlanIdCount[p.vlanId].index === index) {
             tableRowSpan.push({
               rowIndex: index,
@@ -181,7 +166,7 @@
           }
         })
         this.tableConfig.spanMethod = ({ rowIndex, columnIndex }) => {
-          if (columnIndex === 0 || columnIndex === 1 || columnIndex === 2 || columnIndex === 3 || columnIndex === 4) {
+          if (columnIndex === 0 || columnIndex === 1 || columnIndex === 2 || columnIndex === 3) {
             return {
               rowspan: tableRowSpan[rowIndex].rowspan,
               colspan: tableRowSpan[rowIndex].colspan
@@ -189,6 +174,15 @@
           }
         }
       },
+      handleSizeChange(val) {
+        this.tableConfig.pageSize = val;
+        this.tableConfig.pageNum = 1;
+        this.pageDataGroup(this.orderColName, this.orderRank)
+      },
+      handleCurrentChange(val) {
+        this.tableConfig.pageNum = val
+        this.pageDataGroup(this.orderColName, this.orderRank)
+      }
     },
   }
 </script>
@@ -202,15 +196,42 @@
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
-    .table-wrapper {
+    .wd-table-wrapper {
       height: 100%;
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
       position: relative;
-      .table-content {
+      .wd-table-content {
         flex: 1;
         overflow: auto;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container .static-table-wrapper{
+          border: 0 none;
+          &::before {
+            height: 0;
+          }
+          &::after {
+            width: 0;
+          }
+        }
+      }
+      .pagination {
+        height: 41px;
+        padding-top: 1px;
+        padding: 0px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        &::before {
+          content: '';
+          height: 1px;
+          position: absolute;
+          bottom: 41px;
+          left: 0px;
+          right: 0px;
+          background: var(--static-table-wrapper-border-color);
+        }
       }
     }
   }

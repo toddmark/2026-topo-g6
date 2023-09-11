@@ -1,8 +1,8 @@
 <template>
   <div class="table-container">
     <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
-    <div class="table-wrapper">
-      <div class="table-content">
+    <div class="wd-table-wrapper">
+      <div class="wd-table-content">
         <hite-static-table
           ref="multiTable"
           :value="settingData.isPage? multiPage.slice((multiTableConfig.pageNum - 1) * multiTableConfig.pageSize, multiTableConfig.pageNum * multiTableConfig.pageSize): multiPage"
@@ -63,6 +63,10 @@
     methods: {
       init() {
         this.repaitTable()
+        this.$nextTick(() => {
+          const tableHeight = document.querySelector('.wd-table-content').clientHeight
+          this.multiTableConfig.tableHeight = tableHeight
+        })
       },
       repaitTable() {
         this.multiTableConfig.columns = [
@@ -125,29 +129,36 @@
 </script>
 <style lang="scss" scoped>
   .table-container {
-    width: 100%;
-    height: 100%;
+    width: 900px;
+    height: 356px;
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 8px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
-    .table-wrapper {
+    .wd-table-wrapper {
       height: calc(100% - 32px);
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
       position: relative;
-      .table-content {
+      .wd-table-content {
         flex: 1;
         overflow: auto;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container .static-table-wrapper{
+          border: 0 none;
+          &::before, &::after {
+            height: 0;
+          }
+        }
       }
       .pagination {
         height: 41px;
         padding-top: 1px;
         padding: 0px 24px;
-        // border-top: 1px solid #3D4355;
         display: flex;
         align-items: center;
         justify-content: flex-end;
@@ -158,7 +169,7 @@
           bottom: 41px;
           left: 0px;
           right: 0px;
-          background: #3D4355;
+          background: var(--static-table-wrapper-border-color);
         }
       }
     }
