@@ -52,9 +52,10 @@
           stripe: false,
           showIndex: true,
           pageNum: 1,
-          pageSize: 10,
+          pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,
         },
         multiPage: [],
+        metricsItems: [],
       }
     },
     mounted() {
@@ -71,51 +72,308 @@
       repaitTable() {
         this.multiTableConfig.columns = [
           {
-            name: 'bcastAddr',
-            label: '广播地址',
-            width: 100
+            name: 'ifAdminStatus',
+            label: '管理状态',
+            width: 100,
+            type: 'enum',
+            enum: 'port_admin_status'
           },
           {
-            name: 'ifIndex',
-            label: '端口索引',
-            width: 100
+            name: 'ifSpeed',
+            label: '端口速率',
+            width: 100,
+            type: 'String'
           },
           {
-            name: 'netMask',
-            label: '子网掩码',
-            width: 100
+            name: 'ifOperStatus',
+            label: '运行状态',
+            width: 100,
+            type: 'enum',
+            enum: 'port_status'
           },
-          {
-            name: 'addr',
-            label: 'IP地址',
-            width: 100
-          }
         ]
         this.multiPage = [
-          {
-            "bcastAddr": "1",
-            "ifIndex": "4098",
-            "_index": "192.168.200.2",
-            "netMask": "255.255.255.0",
-            "addr": "192.168.200.2"
-          },
-          { 
-            "bcastAddr": "0",
-            "ifIndex": "4096",
-            "_index": "127.0.0.1",
-            "netMask": "255.0.0.0",
-            "addr": "127.0.0.1"
-          }
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 21,
+                "_index": "21",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/21"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 20,
+                "_index": "20",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/20"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 9,
+                "_index": "9",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/9"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 8,
+                "_index": "8",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/8"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 7,
+                "_index": "7",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/7"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 6,
+                "_index": "6",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/6"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 5,
+                "_index": "5",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/5"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 4,
+                "_index": "4",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/4"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 3,
+                "_index": "3",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/3"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 2,
+                "_index": "2",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 1,
+                "ifDescr": "ge1/2"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 1,
+                "_index": "1",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/1"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 19,
+                "_index": "19",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/19"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 18,
+                "_index": "18",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/18"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 17,
+                "_index": "17",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/17"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 16,
+                "_index": "16",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/16"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 15,
+                "_index": "15",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/15"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 14,
+                "_index": "14",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/14"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 58,
+                "_index": "58",
+                "ifType": 161,
+                "ifOperStatus": 1,
+                "ifDescr": "Link Aggregate"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 13,
+                "_index": "13",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/13"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 57,
+                "_index": "57",
+                "ifType": 1,
+                "ifSpeed": "0bps",
+                "ifOperStatus": 1,
+                "ifDescr": "CPU Interface for Module: 4 Port: 1"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 12,
+                "_index": "12",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/12"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 11,
+                "_index": "11",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/11"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 10,
+                "_index": "10",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/10"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 28,
+                "_index": "28",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 1,
+                "ifDescr": "xe1/28"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 27,
+                "_index": "27",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 2,
+                "ifDescr": "xe1/27"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 26,
+                "_index": "26",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 2,
+                "ifDescr": "xe1/26"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 25,
+                "_index": "25",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 2,
+                "ifDescr": "xe1/25"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 4098,
+                "_index": "4098",
+                "ifType": 136,
+                "ifSpeed": "0bps",
+                "ifOperStatus": 1,
+                "ifDescr": "vlanif1"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 24,
+                "_index": "24",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/24"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 23,
+                "_index": "23",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/23"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 22,
+                "_index": "22",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/22"
+            }
         ]
         this.multiTableConfig.total = this.multiPage.length
-        this.multiTableConfig.sort = { column: 'bcastAddr', order: 'desc' }
-      },
-      singleHandleSizeChange(val) {
-        this.singleTableConfig.pageSize = val;
-        this.singleTableConfig.pageNum = 1;
-      },
-      singleHandleCurrentChange(val) {
-        this.singleTableConfig.pageNum = val
+        this.multiTableConfig.sort = { column: 'ifAdminStatus', order: 'desc' }
       },
       multiHandleSizeChange(val) {
         this.multiTableConfig.pageSize = val;

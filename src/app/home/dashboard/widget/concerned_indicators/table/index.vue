@@ -31,6 +31,7 @@
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import ResourceSelect from "@/app/components/resource/select/index.vue";
+   import metricsService from '@/api/monitor/metricsService.js';
 
    export default {
     name: 'tableChart',
@@ -57,6 +58,7 @@
           pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,
         },
         multiPage: [],
+        metricsItems: [],
       }
     },
     mounted() {
@@ -64,13 +66,23 @@
     },
     methods: {
       init() {
-        this.repaitTable().then(() => {
-          this.isBeeper = true
-          this.$nextTick(() => {
-            const tableHeight = document.querySelector('.wd-table-content').clientHeight
-            this.multiTableConfig.tableHeight = tableHeight
+        this.getMetricsItems(this.settingData.indicator.id).then(() => {
+          this.repaitTable().then(() => {
+            this.isBeeper = true
+            this.$nextTick(() => {
+              const tableHeight = document.querySelector('.wd-table-content').clientHeight
+              this.multiTableConfig.tableHeight = tableHeight
+            })
           })
-        })
+        }).catch(err => {
+          this.repaitTable().then(() => {
+            this.isBeeper = true
+            this.$nextTick(() => {
+              const tableHeight = document.querySelector('.wd-table-content').clientHeight
+              this.multiTableConfig.tableHeight = tableHeight
+            })
+          })
+        });
       },
       repaitTable() {
         return widgetService.queryWidgetByName('concerned_indicators', {
@@ -83,12 +95,17 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            if(res.data[0].propertyObject != null) {
-              this.multiTableConfig.columns = Object.entries(res.data[0].propertyObject).map(item => ({
-                name: item[0], 
-                label: item[1], 
-                width: 100
-              }))
+            if(res.data[0].propertyObject != null) { 
+              this.multiTableConfig.columns = Object.entries(res.data[0].propertyObject).map(item => {
+                const metricsItem = this.metricsItems.find(mi => mi.name === item[0])
+                return {
+                  name: item[0], 
+                  label: item[1], 
+                  width: 100,
+                  type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
+                  enum: metricsItem && metricsItem.dict? metricsItem.dict: ''
+                }
+              })
               this.multiPage = res.data[0].objectList
               this.multiTableConfig.total = this.multiPage.length
               this.multiTableConfig.sort = { column: this.settingData.orderItem? this.settingData.orderItem: this.multiTableConfig.columns[0].name, order: this.settingData.orderType? this.settingData.orderType: 'asc'}
@@ -97,6 +114,15 @@
               this.multiTableConfig.total = 0
               this.multiTableConfig.sort = {}
             }
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
+      getMetricsItems(indicatorId) {
+        return metricsService.getMetrics(indicatorId).then(res => {
+          if(res.status == 200) {
+            this.metricsItems = res.data.items
           } else {
             this.$message.error(res.message);
           }
