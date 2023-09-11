@@ -16,7 +16,7 @@ const get = (id) => {
   })
 }
 
-const create = (parent, data) => {
+const create = (data) => {
   return opsRequest({
     url: '/api/v1/display/indicator',
     method: 'post',
