@@ -63,7 +63,7 @@
             <pie-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
             <bar-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
             <line-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-            <div v-if="elements[index].type=='table'" class="table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
+            <div v-if="elements[index].type=='table'" class="wd-table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
               <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
               </hite-static-table>
             </div>
@@ -101,7 +101,7 @@
       width: 100%;
       position: relative;
     }
-    .table-wrapper {
+    .wd-table-wrapper {
       height: 100%;
       overflow: auto;
     }

@@ -34,7 +34,7 @@
               <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
               <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
               <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
-              <div v-if="elements[index].type=='table'" class="table-wrapper">
+              <div v-if="elements[index].type=='table'" class="wd-table-wrapper">
                 <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
                 </hite-static-table>
               </div>
@@ -75,7 +75,7 @@
     width: 100%;
     position: relative;
   }
-  .table-wrapper {
+  .wd-table-wrapper {
     height: 100%;
     overflow: auto;
   }
