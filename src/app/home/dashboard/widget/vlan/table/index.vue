@@ -51,7 +51,7 @@
           columns:[
             { name: "vlanId", label: "VlanID", width: 70, sortable: 'custom' },
             { name: "vlanLabel", label: "Vlan名称", width: 100, sortable: 'custom' },
-            { name: "status", label: "当前状态", width: 80, sortable: 'custom' },
+            { name: "status", label: "当前状态", width: 80, type: "enum", enum: "vlan_current_status", sortable: 'custom' },
             { name: "createTime", label: "创建时间", type: 'Date', width: 100, sortable: 'custom' },
             { name: "egressPorts", label: "当前端口名称", width: 100, sortable: false },
             { name: "untaggedPorts", label: "UnTagged端口", type: 'template', sortable: false, width: 100 },

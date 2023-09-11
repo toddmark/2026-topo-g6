@@ -47,7 +47,7 @@
           columns:[
             { name: "vlanId", label: "VlanID", width: 70, sortable: 'custom' },
             { name: "vlanLabel", label: "Vlan名称", width: 100, sortable: 'custom' },
-            { name: "status", label: "当前状态", width: 80, sortable: 'custom' },
+            { name: "status", label: "当前状态", width: 80, type: "enum", enum: "vlan_current_status", sortable: 'custom' },
             { name: "createTime", label: "创建时间", type: 'Date', width: 100, sortable: 'custom' },
             { name: "egressPorts", label: "当前端口名称", width: 100, sortable: false },
             { name: "untaggedPorts", label: "UnTagged端口", type: 'template', sortable: false, width: 100 },
@@ -91,7 +91,7 @@
           vlanId: 100,
           vlanLabel: 'Vlan1',
           untaggedPorts: 0,
-          status: '正常',
+          status: 1,
           createTime: 1693976870848,
           egressPorts: 'Gi0/0/1'          
         }, {
@@ -99,7 +99,7 @@
           vlanId: 100,
           vlanLabel: 'Vlan1',
           untaggedPorts: 1,
-          status: '正常',
+          status: 2,
           createTime: 1693976870848,
           egressPorts: 'Gi0/0/2'          
         }, {
@@ -107,7 +107,7 @@
           vlanId: 100,
           vlanLabel: 'Vlan1',
           untaggedPorts: 0,
-          status: '正常',
+          status: 3,
           createTime: 1693976870848,
           egressPorts: 'Gi0/0/3'          
         }, {
@@ -115,7 +115,7 @@
           vlanId: 100,
           vlanLabel: 'Vlan1',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870848,
           egressPorts: 'Gi0/0/4'          
         }, {
@@ -123,7 +123,7 @@
           vlanId: 100,
           vlanLabel: 'Vlan1',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870848,
           egressPorts: 'Gi0/0/5'          
         }, {
@@ -131,7 +131,7 @@
           vlanId: 200,
           vlanLabel: 'Vlan2',
           untaggedPorts: 1,
-          status: '正常',
+          status: 1,
           createTime: 1693976870830,
           egressPorts: 'Gi0/0/6'          
         }, {
@@ -139,7 +139,7 @@
           vlanId: 200,
           vlanLabel: 'Vlan2',
           untaggedPorts: 0,
-          status: '正常',
+          status: 1,
           createTime: 1693976870830,
           egressPorts: 'Gi0/0/7'          
         }, {
@@ -147,7 +147,7 @@
           vlanId: 200,
           vlanLabel: 'Vlan2',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870830,
           egressPorts: 'Gi0/0/8'          
         }, {
@@ -155,7 +155,7 @@
           vlanId: 200,
           vlanLabel: 'Vlan2',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870830,
           egressPorts: 'Gi0/0/9'          
         }, {
@@ -163,7 +163,7 @@
           vlanId: 200,
           vlanLabel: 'Vlan2',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870830,
           egressPorts: 'Gi0/0/10'          
         }, {
@@ -171,7 +171,7 @@
           vlanId: 200,
           vlanLabel: 'Vlan2',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870830,
           egressPorts: 'Gi0/0/11'          
         }, {
@@ -179,7 +179,7 @@
           vlanId: 300,
           vlanLabel: 'Vlan3',
           untaggedPorts: 1,
-          status: '正常',
+          status: 1,
           createTime: 1693976870810,
           egressPorts: 'Gi0/0/12'          
         }, {
@@ -187,7 +187,7 @@
           vlanId: 300,
           vlanLabel: 'Vlan3',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870810,
           egressPorts: 'Gi0/0/13'          
         }, {
@@ -195,7 +195,7 @@
           vlanId: 400,
           vlanLabel: 'Vlan4',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870700,
           egressPorts: 'Gi0/0/14'          
         }, {
@@ -203,7 +203,7 @@
           vlanId: 500,
           vlanLabel: 'Vlan5',
           untaggedPorts: 1,
-          status: '正常',
+          status: 1,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -211,7 +211,7 @@
           vlanId: 500,
           vlanLabel: 'Vlan5',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }, {
@@ -219,7 +219,7 @@
           vlanId: 600,
           vlanLabel: 'Vlan6',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -227,7 +227,7 @@
           vlanId: 600,
           vlanLabel: 'Vlan6',
           untaggedPorts: 0,
-          status: '正常',
+          status: 3,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }, {
@@ -235,7 +235,7 @@
           vlanId: 700,
           vlanLabel: 'Vlan7',
           untaggedPorts: 1,
-          status: '正常',
+          status: 2,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -243,7 +243,7 @@
           vlanId: 700,
           vlanLabel: 'Vlan7',
           untaggedPorts: 0,
-          status: '正常',
+          status: 1,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }, {
@@ -251,7 +251,7 @@
           vlanId: 800,
           vlanLabel: 'Vlan8',
           untaggedPorts: 1,
-          status: '正常',
+          status: 1,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -259,7 +259,7 @@
           vlanId: 800,
           vlanLabel: 'Vlan8',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }, {
@@ -267,7 +267,7 @@
           vlanId: 900,
           vlanLabel: 'Vlan9',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -275,7 +275,7 @@
           vlanId: 900,
           vlanLabel: 'Vlan9',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }, {
@@ -283,7 +283,7 @@
           vlanId: 1000,
           vlanLabel: 'Vlan10',
           untaggedPorts: 1,
-          status: '正常',
+          status: 1,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -291,7 +291,7 @@
           vlanId: 1000,
           vlanLabel: 'Vlan10',
           untaggedPorts: 0,
-          status: '正常',
+          status: 2,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }, {
@@ -299,7 +299,7 @@
           vlanId: 1100,
           vlanLabel: 'Vlan11',
           untaggedPorts: 1,
-          status: '正常',
+          status: 3,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/15'          
         }, {
@@ -307,7 +307,7 @@
           vlanId: 1100,
           vlanLabel: 'Vlan11',
           untaggedPorts: 0,
-          status: '正常',
+          status: 1,
           createTime: 1693976870600,
           egressPorts: 'Gi0/0/16'          
         }]
