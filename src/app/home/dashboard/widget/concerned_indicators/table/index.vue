@@ -1,7 +1,7 @@
 <template>
   <div class="table-container">
     <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
-    <div class="table-wrapper">
+    <div class="wd-table-wrapper">
       <div class="table-content">
         <hite-static-table
           ref="multiTable"
@@ -67,7 +67,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.table-content').offsetHeight
+            const tableHeight = document.querySelector('.table-content').clientHeight
             this.multiTableConfig.tableHeight = tableHeight
           })
         })
@@ -83,14 +83,20 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            this.multiTableConfig.columns = Object.entries(res.data[0].propertyObject).map(item => ({
-              name: item[0], 
-              label: item[1], 
-              width: 100
-            }))
-            this.multiPage = res.data[0].objectList
-            this.multiTableConfig.total = this.multiPage.length
-            this.multiTableConfig.sort = { column: this.settingData.orderItem? this.settingData.orderItem: this.multiTableConfig.columns[0].name, order: this.settingData.orderType? this.settingData.orderType: 'asc'}
+            if(res.data[0].propertyObject != null) {
+              this.multiTableConfig.columns = Object.entries(res.data[0].propertyObject).map(item => ({
+                name: item[0], 
+                label: item[1], 
+                width: 100
+              }))
+              this.multiPage = res.data[0].objectList
+              this.multiTableConfig.total = this.multiPage.length
+              this.multiTableConfig.sort = { column: this.settingData.orderItem? this.settingData.orderItem: this.multiTableConfig.columns[0].name, order: this.settingData.orderType? this.settingData.orderType: 'asc'}
+            } else {
+              this.multiPage = []
+              this.multiTableConfig.total = 0
+              this.multiTableConfig.sort = {}
+            }
           } else {
             this.$message.error(res.message);
           }
@@ -116,7 +122,7 @@
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
-    .table-wrapper {
+    .wd-table-wrapper {
       height: calc(100% - 32px);
       border: 1px solid transparent;
       display: flex;
@@ -125,12 +131,18 @@
       .table-content {
         flex: 1;
         overflow: auto;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container .static-table-wrapper{
+          border: 0 none;
+          &::before, &::after {
+            height: 0;
+          }
+        }
       }
       .pagination {
         height: 41px;
         padding-top: 1px;
         padding: 0px 24px;
-        // border-top: 1px solid #3D4355;
         display: flex;
         align-items: center;
         justify-content: flex-end;
@@ -141,7 +153,7 @@
           bottom: 41px;
           left: 0px;
           right: 0px;
-          background: #3D4355;
+          background: var(--static-table-wrapper-border-color);
         }
       }
     }
