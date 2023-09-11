@@ -53,7 +53,7 @@
             :vertical-compact="true"
             :margin="[4, 4]"
             :use-css-transforms="true"
-            v-if="widgets && widgets.length > 0"
+            v-if="widgets && widgets.length > 0 && showWdList"
           >
             <grid-item v-for="item in widgets"
               :x="item.x"

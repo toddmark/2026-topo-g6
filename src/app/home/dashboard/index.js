@@ -91,6 +91,7 @@ export default {
       switchIcon: 'to-left',
       renameLock: false,
       pinFlag: false,
+      showWdList: true,
     }
   },
   created() {
@@ -105,6 +106,19 @@ export default {
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
+  },
+  activated() {
+    this.showWdList = true
+    this.$nextTick(() => {
+      const contextWidth = this.$refs.mainContext.offsetWidth
+      const scaleRatio = contextWidth / 1400
+      this.rowHeight = Math.floor(scaleRatio * 50)
+      window.addEventListener('resize', this.resize)
+    })
+  },
+  deactivated() {
+    this.showWdList = false
+    window.removeEventListener('resize', this.resize)
   },
   methods: {
     getDashboardList() {
@@ -185,9 +199,15 @@ export default {
       this.dialogAddWidgetVisible = true
     },
     copyWidget(item) {
+      let maxY = 0
+      this.widgets.forEach(w => {
+        if(maxY < w.y) {
+          maxY = w.y
+        }
+      })
       this.widgets.push({
         x: 0,
-        y: 0,
+        y: maxY,
         width: 12,
         w: 12,
         height: 8,
@@ -211,9 +231,15 @@ export default {
         });
         return
       }
+      let maxY = 0
+      this.widgets.forEach(w => {
+        if(maxY < w.y) {
+          maxY = w.y
+        }
+      })
       this.widgets.push({
         x: 0,
-        y: 0,
+        y: maxY,
         width: 12,
         w: 12,
         height: 8,
