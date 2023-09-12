@@ -1,7 +1,7 @@
 <template>
   <div class="resource-select">
-    <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
-      placeholder="请选择" :readonly="readonly">
+    <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData"
+      @clickItem="openDetail" placeholder="请选择" :readonly="readonly">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
@@ -48,6 +48,10 @@ export default {
       type: String,
       require: true
     },
+    defaultLabel: {
+      type: String,
+      require: false
+    },
     readonly: {
       type: Boolean,
       default: false
@@ -57,6 +61,7 @@ export default {
     return {
       mode: { type: "view" },
       data: {},
+      status:0,
       formName: "",
       form: null,
       select: {
@@ -68,15 +73,16 @@ export default {
       detail: {
         visible: false,
       },
+      label: this.defaultLabel
     };
   },
   created() {
     let meta = this.meta;
-    if(meta == null || meta == ""){
+    if (meta == null || meta == "") {
       meta = "Resource";
     }
     let formName = this._getMetaForm(meta, "RESOURCE", "config");
-    if(formName == null || formName == ""){
+    if (formName == null || formName == "") {
       return;
     }
     this.formName = formName;
@@ -88,7 +94,7 @@ export default {
       } else {
         this.$message.error("加载表单失败:" + res.message);
       }
-    }).catch(err=>{
+    }).catch(err => {
       this.$message.error("加载表单失败:" + err);
     });
     if (this.value != null) {
@@ -116,8 +122,14 @@ export default {
   methods: {
     getResource(val) {
       formDataService.get(this.formName, val).then(res => {
+        this.status = res.status;
         if (res.status == 200) {
           this.data = res.data;
+        } else if (res.status == 404) {
+          if (this.defaultLabel == null || this.defaultLabel == "") {
+            this.label = "已删除";
+          }
+          this.data = {id: val, label: this.label};
         } else {
           this.data = {};
           this.$message.error("读取资源失败:" + res.message);
@@ -127,7 +139,9 @@ export default {
       });
     },
     openDetail(item, event) {
-      this.detail.visible = true;
+      if(this.status == 200){
+        this.detail.visible = true;
+      }
     },
     closeDetail() {
       this.detail.visible = false;

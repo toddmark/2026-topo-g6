@@ -1,51 +1,25 @@
 <template>
   <div class="table-container">
     <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
-    <div class="table-wrapper">
-      <div class="table-content">
-        <hite-static-table
-          ref="singleTable"
-          :value="singlePage.slice((singleTableConfig.pageNum - 1) * singleTableConfig.pageSize, singleTableConfig.pageNum * singleTableConfig.pageSize)"
-          :config="singleTableConfig"
-          v-if="settingData.indicatorType === 'struct'"
-        >
-          <template v-slot:row="data">
-            <span v-if="data.column.name =='value'">
-              {{ data.row.value + data.row.unit }}
-            </span>
-          </template>
-        </hite-static-table>
+    <div class="wd-table-wrapper">
+      <div class="wd-table-content">
         <hite-static-table
           ref="multiTable"
-          :value="multiPage.slice((multiTableConfig.pageNum - 1) * multiTableConfig.pageSize, multiTableConfig.pageNum * multiTableConfig.pageSize)"
+          :value="settingData.isPage? multiPage.slice((multiTableConfig.pageNum - 1) * multiTableConfig.pageSize, multiTableConfig.pageNum * multiTableConfig.pageSize): multiPage"
           :config="multiTableConfig"
-          v-else
         >
         </hite-static-table>
       </div>
-      <div class="pagination">
-        <el-pagination
-          @size-change="singleHandleSizeChange"
-          @current-change="singleHandleCurrentChange"
-          :current-page.sync="singleTableConfig.pageNum"
-          :page-sizes="[2,10, 20, 50, 100]"
-          :page-size="singleTableConfig.pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="singleTableConfig.total"
-          popper-class="select_bottom"
-          v-if="settingData.indicatorType === 'struct'"
-        >
-        </el-pagination>
+      <div class="pagination" v-if="settingData.isPage">
         <el-pagination
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
           :current-page.sync="multiTableConfig.pageNum"
-          :page-sizes="[2,10, 20, 50, 100]"
+          :page-sizes="[10, 20, 50, 100]"
           :page-size="multiTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="multiTableConfig.total"
           popper-class="select_bottom"
-          v-else
         >
         </el-pagination>
       </div>
@@ -70,32 +44,18 @@
       return {
         form: null,
         isBeeper: false,
-        singleTableConfig: {
-          selectMode: false,
-          columns:[
-            { name: "indicatorLabel", label: "指标名称", width: 100 },
-            { name: "indicatorItemLabel", label: "指标项名称", width: 100 },
-            { name: "value", label: "值", type: 'template', width: 100 }
-          ],
-          tableHeight: undefined,
-          sort: { column: 'value', order: 'desc' },
-          stripe: false,
-          pageNum: 1,
-          pageSize: 10,
-        },
         multiTableConfig: {
           selectMode: false,
           columns:[],
           tableHeight: undefined,
           sort: {},
           stripe: false,
+          showIndex: true,
           pageNum: 1,
-          pageSize: 10,
+          pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,
         },
-        singlePage: [],
-        singlePageCopy: [],
         multiPage: [],
-        multiPageCopy: [],
+        metricsItems: [],
       }
     },
     mounted() {
@@ -104,194 +64,316 @@
     methods: {
       init() {
         this.repaitTable()
+        this.$nextTick(() => {
+          const tableHeight = document.querySelector('.wd-table-content').clientHeight
+          this.multiTableConfig.tableHeight = tableHeight
+        })
       },
       repaitTable() {
-        if (this.settingData.indicatorType === 'struct') { // 单实例
-          this.singlePage = [
+        this.multiTableConfig.columns = [
+          {
+            name: 'ifAdminStatus',
+            label: '管理状态',
+            width: 100,
+            type: 'enum',
+            enum: 'port_admin_status'
+          },
+          {
+            name: 'ifSpeed',
+            label: '端口速率',
+            width: 100,
+            type: 'String'
+          },
+          {
+            name: 'ifOperStatus',
+            label: '运行状态',
+            width: 100,
+            type: 'enum',
+            enum: 'port_status'
+          },
+        ]
+        this.multiPage = [
             {
-                "indicatorItemLabel": "CPU使用率",
-                "indicatorItemName": "cpuUsage",
-                "indicatorLabel": "设备性能",
-                "indicatorName": "sw_devperf",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390878279,
-                "unit": "%",
-                "value": "6"
+                "ifAdminStatus": 1,
+                "ifIndex": 21,
+                "_index": "21",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/21"
             },
             {
-                "indicatorItemLabel": "内存总数",
-                "indicatorItemName": "memTotal",
-                "indicatorLabel": "设备性能",
-                "indicatorName": "sw_devperf",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390878279,
-                "unit": "Byte",
-                "value": "524288"
+                "ifAdminStatus": 1,
+                "ifIndex": 20,
+                "_index": "20",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/20"
             },
             {
-                "indicatorItemLabel": "内存使用率",
-                "indicatorItemName": "memUsage",
-                "indicatorLabel": "设备性能",
-                "indicatorName": "sw_devperf",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390878279,
-                "unit": "%",
-                "value": "12"
+                "ifAdminStatus": 1,
+                "ifIndex": 9,
+                "_index": "9",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/9"
             },
             {
-                "indicatorItemLabel": "MAC地址",
-                "indicatorItemName": "addr",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "00:22:6f:2c:36:76"
+                "ifAdminStatus": 1,
+                "ifIndex": 8,
+                "_index": "8",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/8"
             },
             {
-                "indicatorItemLabel": "联系方式",
-                "indicatorItemName": "contact",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "ShangHaiChina"
+                "ifAdminStatus": 1,
+                "ifIndex": 7,
+                "_index": "7",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/7"
             },
             {
-                "indicatorItemLabel": "说明",
-                "indicatorItemName": "desc",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "10PORT"
+                "ifAdminStatus": 1,
+                "ifIndex": 6,
+                "_index": "6",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/6"
             },
             {
-                "indicatorItemLabel": "软件版本",
-                "indicatorItemName": "fmVersion",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "1.0.0 B2020120604R0A00000"
+                "ifAdminStatus": 1,
+                "ifIndex": 5,
+                "_index": "5",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/5"
             },
             {
-                "indicatorItemLabel": "硬件版本",
-                "indicatorItemName": "hwVersion",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "V1.0.0"
+                "ifAdminStatus": 1,
+                "ifIndex": 4,
+                "_index": "4",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/4"
             },
             {
-                "indicatorItemLabel": "型号",
-                "indicatorItemName": "model",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "ManagedSwitch2"
+                "ifAdminStatus": 1,
+                "ifIndex": 3,
+                "_index": "3",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/3"
             },
             {
-                "indicatorItemLabel": "名称",
-                "indicatorItemName": "name",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "04"
+                "ifAdminStatus": 1,
+                "ifIndex": 2,
+                "_index": "2",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 1,
+                "ifDescr": "ge1/2"
             },
             {
-                "indicatorItemLabel": "端口数",
-                "indicatorItemName": "portNum",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "10"
+                "ifAdminStatus": 1,
+                "ifIndex": 1,
+                "_index": "1",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/1"
             },
             {
-                "indicatorItemLabel": "序列号",
-                "indicatorItemName": "sn",
-                "indicatorLabel": "设备信息",
-                "indicatorName": "sw_devinfo",
-                "key": "",
-                "resourceId": 1,
-                "time": 1691390883390,
-                "unit": "",
-                "value": "YBA0615000743"
+                "ifAdminStatus": 1,
+                "ifIndex": 19,
+                "_index": "19",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/19"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 18,
+                "_index": "18",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/18"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 17,
+                "_index": "17",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/17"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 16,
+                "_index": "16",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/16"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 15,
+                "_index": "15",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/15"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 14,
+                "_index": "14",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/14"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 58,
+                "_index": "58",
+                "ifType": 161,
+                "ifOperStatus": 1,
+                "ifDescr": "Link Aggregate"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 13,
+                "_index": "13",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/13"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 57,
+                "_index": "57",
+                "ifType": 1,
+                "ifSpeed": "0bps",
+                "ifOperStatus": 1,
+                "ifDescr": "CPU Interface for Module: 4 Port: 1"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 12,
+                "_index": "12",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/12"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 11,
+                "_index": "11",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/11"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 10,
+                "_index": "10",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/10"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 28,
+                "_index": "28",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 1,
+                "ifDescr": "xe1/28"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 27,
+                "_index": "27",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 2,
+                "ifDescr": "xe1/27"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 26,
+                "_index": "26",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 2,
+                "ifDescr": "xe1/26"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 25,
+                "_index": "25",
+                "ifType": 6,
+                "ifSpeed": "1410bps",
+                "ifOperStatus": 2,
+                "ifDescr": "xe1/25"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 4098,
+                "_index": "4098",
+                "ifType": 136,
+                "ifSpeed": "0bps",
+                "ifOperStatus": 1,
+                "ifDescr": "vlanif1"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 24,
+                "_index": "24",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/24"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 23,
+                "_index": "23",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/23"
+            },
+            {
+                "ifAdminStatus": 1,
+                "ifIndex": 22,
+                "_index": "22",
+                "ifType": 6,
+                "ifSpeed": "1000bps",
+                "ifOperStatus": 2,
+                "ifDescr": "ge1/22"
             }
-          ]
-          this.singleTableConfig.total = this.singlePage.length
-        } else { // 多实例
-          this.multiTableConfig.columns = [
-            {
-              name: 'bcastAddr',
-              label: '广播地址',
-              width: 100
-            },
-            {
-              name: 'ifIndex',
-              label: '端口索引',
-              width: 100
-            },
-            {
-              name: 'netMask',
-              label: '子网掩码',
-              width: 100
-            },
-            {
-              name: 'addr',
-              label: 'IP地址',
-              width: 100
-            }
-          ]
-          this.multiPage = [
-            {
-                "bcastAddr": "1",
-                "ifIndex": "4098",
-                "_index": "192.168.200.2",
-                "netMask": "255.255.255.0",
-                "addr": "192.168.200.2"
-            },
-            {
-                "bcastAddr": "0",
-                "ifIndex": "4096",
-                "_index": "127.0.0.1",
-                "netMask": "255.0.0.0",
-                "addr": "127.0.0.1"
-            }
-          ]
-          this.multiTableConfig.total = this.multiPage.length
-          this.multiTableConfig.sort = { column: 'bcastAddr', order: 'desc' }
-        }
-
-      },
-      singleHandleSizeChange(val) {
-        this.singleTableConfig.pageSize = val;
-        this.singleTableConfig.pageNum = 1;
-      },
-      singleHandleCurrentChange(val) {
-        this.singleTableConfig.pageNum = val
+        ]
+        this.multiTableConfig.total = this.multiPage.length
+        this.multiTableConfig.sort = { column: 'ifAdminStatus', order: 'desc' }
       },
       multiHandleSizeChange(val) {
         this.multiTableConfig.pageSize = val;
@@ -305,29 +387,36 @@
 </script>
 <style lang="scss" scoped>
   .table-container {
-    width: 100%;
-    height: 100%;
+    width: 900px;
+    height: 356px;
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 8px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
-    .table-wrapper {
+    .wd-table-wrapper {
       height: calc(100% - 32px);
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
       position: relative;
-      .table-content {
+      .wd-table-content {
         flex: 1;
         overflow: auto;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container .static-table-wrapper{
+          border: 0 none;
+          &::before, &::after {
+            height: 0;
+          }
+        }
       }
       .pagination {
         height: 41px;
         padding-top: 1px;
         padding: 0px 24px;
-        // border-top: 1px solid #3D4355;
         display: flex;
         align-items: center;
         justify-content: flex-end;
@@ -338,7 +427,7 @@
           bottom: 41px;
           left: 0px;
           right: 0px;
-          background: #3D4355;
+          background: var(--static-table-wrapper-border-color);
         }
       }
     }

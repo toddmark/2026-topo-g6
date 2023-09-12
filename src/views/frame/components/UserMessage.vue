@@ -201,7 +201,11 @@ export default {
 .user-message-container {
   .userbar-badge {
     .el-badge__content.is-fixed {
-      top: 6px;
+      border: 0 none;
+      top: 8px;
+      right: 13px;
+      height: 20px;
+      line-height: 19px;
     }
   }
   .msg-wrapper {
@@ -209,8 +213,6 @@ export default {
     height: 32px;
     line-height: 32px;
     text-align: center;
-    background: rgba(199,208,229,0.1);
-    border-radius: 4px 4px 4px 4px;
     .hite-msg {
       width: 16px;
       height: 20px;

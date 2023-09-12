@@ -59,7 +59,8 @@ export default {
       rowHeight: 50,
       widgets: [],
       boardName: this.dashboardName,
-      dashboardMetaId: randomName(12)
+      dashboardMetaId: randomName(12),
+      showWdList: true,
     }
   },
   created() {
@@ -76,6 +77,19 @@ export default {
       this.boardName = v
       this.init()
     }
+  },
+  activated() {
+    this.showWdList = true
+    this.$nextTick(() => {
+      const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
+      const scaleRatio = contextWidth / 1400
+      this.rowHeight = Math.floor(scaleRatio * 50)
+      window.addEventListener('resize', this.resize)
+    })
+  },
+  deactivated() {
+    this.showWdList = false
+    window.removeEventListener('resize', this.resize)
   },
   methods: {
     init() {

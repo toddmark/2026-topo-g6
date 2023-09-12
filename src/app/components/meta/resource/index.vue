@@ -5,7 +5,7 @@
       :disabled="disabled"
       :root="casroot"
       :placeholder="placeholder"
-      :clearable="clearable"
+      clearable
       :readonly="readonly"
       :props="{
         checkStrictly: true,

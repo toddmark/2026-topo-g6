@@ -49,7 +49,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="产生时间" prop="alarmTime">
+                    <hite-form-item label="告警时间" prop="alarmTime">
                       <hite-input :value="formatterTime(form.alarmTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -127,7 +127,7 @@
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 7">
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[6])">
-                            {{ formatterTime(form.historyAlarmList[6].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[6].alarmTime) }}
                           </div>
                         </div>
                       </div>
@@ -137,7 +137,7 @@
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 6">
       
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[5])">
-                            {{ formatterTime(form.historyAlarmList[5].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[5].alarmTime) }}
                           </div>
                         </div>
                       </div>
@@ -145,7 +145,7 @@
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 5">
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[4])">
-                            {{ formatterTime(form.historyAlarmList[4].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[4].alarmTime) }}
                           </div>
                         </div>
                       </div>
@@ -154,7 +154,7 @@
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 4">
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[3])">
-                            {{ formatterTime(form.historyAlarmList[3].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[3].alarmTime) }}
                           </div>
                         </div>
                       </div>
@@ -162,7 +162,7 @@
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 3">
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[2])">
-                            {{ formatterTime(form.historyAlarmList[2].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[2].alarmTime) }}
                           </div>
                         </div>
                       </div>
@@ -171,7 +171,7 @@
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 2">
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[1])">
-                            {{ formatterTime(form.historyAlarmList[1].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[1].alarmTime) }}
                           </div>
                         </div>
                       </div>
@@ -179,7 +179,7 @@
                         <svg-icon icon-class="fishbone-top-thorn-current" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
                           <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[0])">
-                            {{ formatterTime(form.historyAlarmList[0].recoverTime) }}
+                            {{ formatterTime(form.historyAlarmList[0].alarmTime) }}
                           </div>
                         </div>
                       </div>

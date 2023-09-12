@@ -39,7 +39,7 @@
         <hite-form v-model="act.params" label-width="120px" :disabled="act.started">
           <hite-row :span="24" :gutter="20"  style="margin-right: 25px" v-if="act.tool.name == 'ping'">
             <hite-col :span="12">
-              <hite-form-item label="IP">
+              <hite-form-item label="IP/域名">
                 <hite-input v-model="act.params.ipAddress" maxlength="20" placeholder="请输入" />
               </hite-form-item>
             </hite-col>

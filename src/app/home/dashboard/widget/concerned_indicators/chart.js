@@ -29,11 +29,23 @@ export default {
       if(this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = this.params.resourceId
       }
-      if(this.params.indicatorType != null && this.params.indicatorType != '') {
-        this.settingData.indicatorType = this.params.indicatorType
+      if(this.params.indicator != null) {
+        this.settingData.indicator = this.params.indicator
       }
-      if(this.params.indicators != null) {
-        this.settingData.indicators = this.params.indicators
+      if(this.params.indicatorItem != null) {
+        this.settingData.indicatorItem = this.params.indicatorItem
+      }
+      if(this.params.orderItem != null) {
+        this.settingData.orderItem = this.params.orderItem
+      }
+      if(this.params.orderType != null) {
+        this.settingData.orderType = this.params.orderType
+      }
+      if(this.params.isPage != null) {
+        this.settingData.isPage = this.params.isPage
+      }
+      if(this.params.defaultPageSize != null) {
+        this.settingData.defaultPageSize = this.params.defaultPageSize
       }
     }
   },

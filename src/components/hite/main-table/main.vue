@@ -13,7 +13,7 @@
             </div>
           </el-input>
         </div>
-        <div class="split-line"></div>
+        <div class="split-line" v-if="$slots.headers"></div>
         <div class="header-wrapper clearfix">
           <slot name="headers"></slot>
         </div>

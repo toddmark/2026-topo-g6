@@ -17,7 +17,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "title", label: "告警内容", type: "template", width: 300 },
         { name: "time", label: "时间", type: Date, width: 100 },
-        { name: "alarm_status", label: "类型", type: "template", width: 100 },
+        { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {

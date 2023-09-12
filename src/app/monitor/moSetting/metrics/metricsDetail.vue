@@ -82,6 +82,7 @@
                           v-model="scope.row.isCounter"
                           :options="is_counter_options"
                         ></hite-enum>
+                        <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict" disabled></enum-select>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey" disabled></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" disabled></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" disabled></hite-checkbox>

@@ -378,7 +378,7 @@ aside {
 
 .static-table-container {
   .static-table-wrapper {
-  
+    background: transparent;
     &::before,
     &::after {
       background: var(--static-table-wrapper-border-color);
@@ -431,6 +431,14 @@ aside {
         line-height: 40px;
         padding-left: 12px;
         padding-right: 12px;
+        text-align: left;
+        .caret-wrapper {
+          width: 10px;
+          margin-left: 4px;
+          .sort-caret {
+            left: 0px;
+          }
+        }
       }
     }
 
@@ -568,6 +576,7 @@ aside {
   .table-content {
     flex: 1;
     overflow: auto;
+    border-bottom: 1px solid var(--static-table-wrapper-border-color);
     .content {
       padding: 24px 79px 0px 20px;
     }

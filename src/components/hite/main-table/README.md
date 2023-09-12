@@ -14,7 +14,7 @@
                                             label: "标记",  -- 标题
                                             width:80,       -- 宽度 非必填，默认100
                                             widthFixed:true -- 固定宽度 非必填，默认false
-                                            sort: true,     -- 是否可排序，非必填，默认值 true
+                                            sortable: true,     -- 是否可排序，非必填，默认值 true
                                             search: true,   -- 是否可搜索(包括高级搜索和模糊匹配)，非必填，默认值 true
                                             type: String,   -- 类型，非必填, 默认String 
                                                                     目前可选项String, Date, "enum", "router", "template", "eval", "ip", "person"
@@ -38,6 +38,7 @@
 
         tableHeight: -- 表格高度，传入该值，则表头固定
         showEmptyImg: false -- 数据为空时，是否显示为空的图标。默认不显示，true则显示
+        showIndex: -- 是否显示索引。默认false（不显示），true显示
         operation:              --操作列信息，格式如下
                                     {
                                         label: "操作"   -- 操作列标题 非必填
