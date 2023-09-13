@@ -8,6 +8,7 @@ import Memory from './memory/widgetDetail.vue'
 import Basic_info from './basic_info/widgetDetail.vue'
 import Hardware from './hardware/widgetDetail.vue'
 import Vlan from './vlan/widgetDetail.vue'
+import Latest_sampling from './latest_sampling/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -20,7 +21,8 @@ export default {
     Memory,
     Basic_info,
     Hardware,
-    Vlan
+    Vlan,
+    Latest_sampling
   },
   computed: {
   },
@@ -91,6 +93,8 @@ export default {
           this.$refs.hardware.showChart()
         } else if(this.chartName === 'vlan') {
           this.$refs.vlan.showChart()
+        } else if(this.chartName === 'latest_sampling') {
+          this.$refs.latest_sampling.showChart()
         }
       } else {
         this.currStep = 'closeChart'

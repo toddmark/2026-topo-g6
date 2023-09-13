@@ -17,6 +17,8 @@ import HardwareDialog from '@/app/home/dashboard/widget/hardware/dialog.vue'
 import HardwareChart from '@/app/home/dashboard/widget/hardware/chart.vue'
 import VlanDialog from '@/app/home/dashboard/widget/vlan/dialog.vue'
 import VlanChart from '@/app/home/dashboard/widget/vlan/chart.vue'
+import Latest_samplingDialog from '@/app/home/dashboard/widget/latest_sampling/dialog.vue'
+import Latest_samplingChart from '@/app/home/dashboard/widget/latest_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -50,6 +52,8 @@ export default {
     HardwareChart,
     VlanDialog,
     VlanChart,
+    Latest_samplingDialog,
+    Latest_samplingChart,
   },
   computed: {
   },

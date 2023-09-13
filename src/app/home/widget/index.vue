@@ -17,6 +17,7 @@
         <basic_info v-if="chartName === 'basic_info'" ref="basic_info" :previewId="previewId"></basic_info>
         <hardware v-if="chartName === 'hardware'" ref="hardware" :previewId="previewId"></hardware>
         <vlan v-if="chartName === 'vlan'" ref="vlan" :previewId="previewId"></vlan>
+        <latest_sampling v-if="chartName === 'latest_sampling'" ref="latest_sampling" :previewId="previewId"></latest_sampling>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

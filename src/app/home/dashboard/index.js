@@ -18,6 +18,8 @@ import HardwareDialog from './widget/hardware/dialog.vue'
 import HardwareChart from './widget/hardware/chart.vue'
 import VlanDialog from './widget/vlan/dialog.vue'
 import VlanChart from './widget/vlan/chart.vue'
+import Latest_samplingDialog from './widget/latest_sampling/dialog.vue'
+import Latest_samplingChart from './widget/latest_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 import LeftRightTemplate from '@/components/template/left-right-template';
@@ -25,6 +27,7 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 export default {
   name: 'dashboard',
   components: {
+    LeftRightTemplate,
     GridLayout,
     GridItem,
     ResourceDialog,
@@ -45,7 +48,8 @@ export default {
     HardwareChart,
     VlanDialog,
     VlanChart,
-    LeftRightTemplate,
+    Latest_samplingDialog,
+    Latest_samplingChart,
   },
   props:{
     type: {}
@@ -481,6 +485,19 @@ export default {
         })
       } else if(this.currWidget.name === 'vlan') {
         this.$refs.vlanDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'latest_sampling') {
+        this.$refs.latest_samplingDialog.getForm(data => {
           if(!data) {
             return
           }

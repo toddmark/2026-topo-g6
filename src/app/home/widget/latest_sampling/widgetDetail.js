@@ -1,0 +1,141 @@
+import widgetService from '@/api/home/widget/widgetService.js';
+import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import ResourceSelect from "@/app/components/resource/select/index.vue";
+import TableChart from './table/index.vue'
+import metricsService from '@/api/monitor/metricsService.js';
+
+export default {
+  name: 'widgetDetail',
+  components: {
+    TableChart,
+    ResourceMeta,
+    ResourceSelect
+  },
+  props: {
+    previewId: {
+      type: Number
+    }
+  },
+  data() {
+    return {
+      id: null,
+      root: "",
+      form: {
+        id: 0,
+        name: 'latest_sampling',
+        label: "",
+        showLabel: '1',
+        frequency: 300,
+        resourceClass: '',
+        resourceId: null,
+        indicator: null,
+      },
+      rules: {
+        label: [
+          { required: true, message: '请输入面板名称', trigger: 'blur' }
+        ],
+        resourceClass: [
+          { required: true, message: '请选择资源类型', trigger: 'change' }
+        ],
+        resourceId: [
+          { required: true, message: '请选择资源', trigger: 'change' }
+        ],
+        indicator: [
+          { required: true, message: '请选择指标', trigger: 'change' }
+        ],
+      },
+      activeNames: ['1', '2'],
+      step: 1,
+      dialogIndicatorVisible: false,
+      tableConfig: {
+        selectMode: null,
+        refresh: {
+          topics: "monitor_indicator"
+        },
+        columns:[
+          { name: "name", label: "指标标识", width:100},
+          { name: "label", label: "指标名称", width:120, type:"template" }, 
+          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", search: false, width:80}, 
+          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
+          { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "updatedTime", label: "更新时间", type: Date, width:100}
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+        stripe: false
+      },
+      page: [],
+    }
+  },
+  created() {
+    this.form.id = this.previewId
+    this.getData()
+  },
+  watch: {
+  },
+  methods: {
+    getData() {
+      widgetService.queryWidgetById(this.form.id).then(res => {
+        if(res.status == 200) {
+          this.form.label = res.data? res.data.label: ''
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    resourceClassChange() {
+      this.form.resourceId = null
+      this.form.indicator = null
+    },
+    getMetricsList(config) {
+      let tempConfig = JSON.parse(JSON.stringify(config))
+      if(!tempConfig) {
+        tempConfig = {filters: []}
+      }
+      tempConfig['selectClass'] = this.form.resourceClass
+      metricsService.queryMetricsList(tempConfig).then(res => {
+        if(res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    closeIndicator(item) {
+      const index = this.form.indicator.findIndex(i => i.name === item.name)
+      index >= 0 && this.form.indicator.splice(index, 1)
+    },
+    openIndicatorDialog() {
+      this.dialogIndicatorVisible = true
+      this.$nextTick(() => {
+        this.$refs.indicatorTable.reloadData()
+      })
+    },
+    confirmIndicator() {
+      let selection = this.$refs.indicatorTable.getSelection();
+      if(!selection || selection.length == 0) {
+        this.$message({
+          message: '请选择指标',
+          type: 'warning'
+        });
+        return
+      }
+      this.form.indicator = selection
+      this.dialogIndicatorVisible = false
+    },
+    getForm(callback) {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          callback(this.form)
+        } else {
+          callback(null);
+        }
+      })
+    },
+    showChart() {
+      this.step = 2
+    },
+
+  },
+};
