@@ -10,7 +10,7 @@
         </hite-main-table>
       </div>
     </div>
-    <el-dialog :visible.sync="add.show" title="新增采集器" width="65%" top="9vh" :close-on-click-modal="false"
+    <hite-dialog :visible.sync="add.show" title="新增采集器" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false">
       <el-form label-width="150px">
       <el-row>
@@ -30,7 +30,7 @@
         <el-button type="primary" @click="closeAdd">取消</el-button>
         <el-button type="primary" @click="confirmAdd">确定</el-button>
       </span>
-    </el-dialog>
+    </hite-dialog>
   </div>
 </template>
 

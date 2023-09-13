@@ -14,8 +14,6 @@ import MemoryDialog from './widget/memory/dialog.vue'
 import MemoryChart from './widget/memory/chart.vue'
 import Basic_infoDialog from './widget/basic_info/dialog.vue'
 import Basic_infoChart from './widget/basic_info/chart.vue'
-import HardwareDialog from './widget/hardware/dialog.vue'
-import HardwareChart from './widget/hardware/chart.vue'
 import Host_hardwareDialog from './widget/host_hardware/dialog.vue'
 import Host_hardwareChart from './widget/host_hardware/chart.vue'
 import Network_hardwareDialog from './widget/network_hardware/dialog.vue'
@@ -48,8 +46,6 @@ export default {
     MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
-    HardwareDialog,
-    HardwareChart,
     Host_hardwareDialog,
     Host_hardwareChart,
     Network_hardwareDialog,
@@ -467,19 +463,6 @@ export default {
         })
       } else if(this.currWidget.name === 'basic_info') {
         this.$refs.basicInfoDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'hardware') {
-        this.$refs.hardwareDialog.getForm(data => {
           if(!data) {
             return
           }

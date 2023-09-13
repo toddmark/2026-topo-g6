@@ -185,7 +185,6 @@
       title="选择账户"
       :visible.sync="dialogAccountVisible"
       @close="dialogAccountVisible = false"
-      width="90%"
       height="80%"
     >
       <div class="dialog-wrapper">
@@ -221,7 +220,6 @@
       title="选择角色"
       :visible.sync="dialogRoleVisible"
       @close="dialogRoleVisible = false"
-      width="90%"
       height="80%"
     >
       <div class="dialog-wrapper">

@@ -186,7 +186,6 @@
       title="选择账户"
       :visible.sync="dialogTableVisible"
       @close="dialogTableVisible = false"
-      width="90%"
       height="80%"
     >
       <div class="dialog-wrapper">

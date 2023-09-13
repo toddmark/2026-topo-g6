@@ -16,7 +16,7 @@
         </hite-main-table>
       </div>
     </div>
-    <el-dialog title="导入" :visible.sync="importConfig.visible" :show-close="false"
+    <hite-dialog title="导入" :visible.sync="importConfig.visible" :show-close="false"
       :close-on-press-escape="false" :close-on-click-modal="false">
       <el-form v-if="importConfig.visible">
         <el-row>
@@ -40,7 +40,7 @@
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(true)">导入(删除已有)</hite-button>
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(false)">导 入</hite-button>
       </div>
-    </el-dialog>
+    </hite-dialog>
   </div>
 </template>
 
