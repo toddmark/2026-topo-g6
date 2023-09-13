@@ -1,4 +1,4 @@
-import discoveryScriptService from "@/api/monitor/discoveryScriptService.js";
+import scriptService from "@/api/discovery/scriptService.js";
 import editor from "vue2-ace-editor";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
@@ -18,7 +18,9 @@ export default {
     return {
       names: ['1', '2'],
       discovery: {
-        version: "0.0.1"
+        version: "0.0.1",
+        sort:0,
+        type:"inter"
       },
       rules: {
         name: [{ required: true, message: "标识不能为空", trigger: "blur" }],
@@ -33,7 +35,7 @@ export default {
       this.$toPage("devDiscovery", true);
     },
     save(){
-      discoveryScriptService.save(this.discovery).then(res => {
+      scriptService.save(this.discovery).then(res => {
         if(res.status == 200){
           this.$message.success("保存成功");
           this.$toPage({name: "devDiscoveryEdit", params:{ name: this.discovery.name} }, true)

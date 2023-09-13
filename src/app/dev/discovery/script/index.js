@@ -1,4 +1,4 @@
-import discoveryScriptService from "@/api/monitor/discoveryScriptService.js";
+import scriptService from "@/api/discovery/scriptService.js";
 
 export default {
   props: {
@@ -36,7 +36,7 @@ export default {
   },
   methods: {
     loadPage(config) {
-      discoveryScriptService.page(config).then(res => {
+      scriptService.page(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;

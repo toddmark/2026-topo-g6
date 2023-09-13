@@ -19,9 +19,9 @@ export default {
         if (res.data != null && res.data.length > 0) {
           let tree = res.data[0];
           this.metaTree = tree.children;
-          this.current = this.metaTree[0].name;
+          this.current = this.metaTree[0];
           this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.current);
+            this.$refs.tree.setCurrentKey(this.current.name);
           });
         }
       } else {
@@ -35,10 +35,14 @@ export default {
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       tableLoaded: false,
-      current: "",
+      current: null,
       formName: "",
       page: [],
-      tableConfig: {}
+      tableConfig: {},
+      add:{
+        visible: false,
+        meta: ""
+      }
     }
   },
   methods: {
@@ -55,10 +59,10 @@ export default {
       })
     },
     metaChange(data) {
-      this.current = data.name;
+      this.current = data;
     },
     loadPage(model) {
-      formDataService.page(this.formName, this.current, model).then(res => {
+      formDataService.page(this.formName, this.current.name, model).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
@@ -70,7 +74,7 @@ export default {
       });
     },
     addClick() {
-      this.$toPage({ name: "resourceAdd", params: { meta: this.current }, query: { form: this.formName } });
+      this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
     batchDelete() {
       

@@ -1,4 +1,4 @@
-import discoveryScriptService from "@/api/monitor/discoveryScriptService.js";
+import scriptService from "@/api/discovery/scriptService.js";
 import editor from "vue2-ace-editor";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
@@ -13,7 +13,7 @@ export default {
   computed: {
   },
   created() {
-    discoveryScriptService.get(this.$route.params.name).then(res => {
+    scriptService.get(this.$route.params.name).then(res => {
       if(res.status == 200){
         this.discovery = res.data;
       }else{
@@ -42,7 +42,7 @@ export default {
       this.$toPage("devDiscovery", true);
     },
     save(){
-      discoveryScriptService.save(this.discovery).then(res => {
+      scriptService.save(this.discovery).then(res => {
         if(res.status == 200){
           this.$message.success("保存成功");
           this.discovery = res.data;
