@@ -184,9 +184,9 @@ export default {
                     if(!obj[seriesName]) {
                       obj[seriesName] = []
                     }
-                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
+                    if(!seriesObj[seriesName][data[categoryExpression.express]]) { // 过滤横坐标重复的数据
                       seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift(data[valueExpression.express])
+                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
                     }
                   } else {
                     const seriesName = data[seriesExpression.finalStr]
@@ -198,7 +198,7 @@ export default {
                     }
                     if(!seriesObj[seriesName][data[categoryExpression.express]]) {
                       seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift(data[valueExpression.express])
+                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
                     }
                   }
                   
@@ -253,7 +253,7 @@ export default {
                     }
                     if(!seriesObj[seriesName][data[categoryExpression.express]]) {
                       seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift(data[valueExpression.express])
+                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
                     }
                   } else {
                     const seriesName = data[seriesExpression.finalStr]
@@ -265,7 +265,7 @@ export default {
                     }
                     if(!seriesObj[seriesName][data[categoryExpression.express]]) {
                       seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift(data[valueExpression.express])
+                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
                     }
                   }
                   if(!xAxis.includes(data[categoryExpression.express])) {
