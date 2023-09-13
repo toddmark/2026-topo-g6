@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37352282",
+      "name": "预览",
+      "font_class": "yulan",
+      "unicode": "e656",
+      "unicode_decimal": 58966
+    },
+    {
+      "icon_id": "37329446",
+      "name": "同步设置",
+      "font_class": "tongbushezhi",
+      "unicode": "e655",
+      "unicode_decimal": 58965
+    },
+    {
+      "icon_id": "37189894",
+      "name": "下载",
+      "font_class": "download",
+      "unicode": "e654",
+      "unicode_decimal": 58964
+    },
+    {
       "icon_id": "37105923",
       "name": "整图缩小",
       "font_class": "zhengtusuoxiao1",

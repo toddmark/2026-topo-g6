@@ -40,9 +40,9 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:100},
         ],
         operation:{
-          width: 80,
+          width: 60,
           actions: [
-            {name: "preview", label: "预览", icon: "preview",  permission: "index:widget:view", act: this.widgetPreview}
+            {name: "preview", label: "预览", icon: "&#xe656;",  permission: "index:widget:view", act: this.widgetPreview}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
