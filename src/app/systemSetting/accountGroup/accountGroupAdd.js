@@ -34,7 +34,7 @@ export default {
       //账户selected表      
       currentPageAccount: 1,
       totalCountAccount: 0,
-      pageSizesAccount: [10, 20, 30, 40],
+      pageSizesAccount: [15, 30, 50, 100],
       pageSizeAccount: 10,
       tableAccountSelected: [],
       multipleSelectionAccountSelected: [],
@@ -77,7 +77,7 @@ export default {
       tableRoleSelected: [],
       currentPageRole: 1,
       totalCountRole: 0,
-      pageSizesRole: [2, 4, 6, 10],
+      pageSizesRole: [15, 30, 50, 100],
       pageSizeRole: 10,
       tableRoleSelected: [],
       multipleSelectionRoleSelected: [],

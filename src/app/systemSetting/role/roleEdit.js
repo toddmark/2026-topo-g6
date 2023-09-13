@@ -33,7 +33,7 @@ export default {
 
       currentPageSelected: 1,
       totalCountSelected: 0,
-      pageSizesSelected: [10, 20, 30, 40],
+      pageSizesSelected: [15, 30, 50, 100],
       pageSizeSelected: 10,
 
       dialogTableVisible: false,

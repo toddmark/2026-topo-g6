@@ -91,7 +91,7 @@
           <div class="pagination" v-if="page && config.total > 10">
             <hite-pagination
               ref="pagination"
-              :page-sizes="[10, 20, 50, 100]"
+              :page-sizes="[15, 30, 50, 100]"
               layout="total, sizes, prev, pager, next, jumper"
               :current-page.sync="config.pageNum"
               :page-size="config.pageSize"
