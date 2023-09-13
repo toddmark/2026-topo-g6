@@ -81,7 +81,7 @@
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable" :config="mode == 'review'? indicatorTableConfig: indicatorTableConfigOp" v-model="indicatorPage" :disabled="mode === 'review'">
                       <template v-slot:row="scope">
-                        <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', query:{ selectClass: form.resourceClass } , params:{id: scope.row.indicatorId}})" style="color:#18AFFF">{{ scope.row.label }}</a>
+                        <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', params:{selectClass: form.resourceClass, id: scope.row.indicatorId}})" style="color:#18AFFF">{{ scope.row.label }}</a>
                       </template>
                       <template v-slot:expand="expand">
                         <div>
@@ -187,7 +187,7 @@
               <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
               <template v-if="data.column.name =='indicator'">
                 <a 
-                  @click="$router.push({name: 'metricsDetail', query:{ selectClass: form.resourceClass } , params:{id: data.row.indicator.id}})" 
+                  @click="$router.push({name: 'metricsDetail', params:{selectClass: form.resourceClass, id: data.row.indicator.id}})" 
                   style="color:#18AFFF" v-if="data.row.indicator">
                   {{ data.row.indicator.label}}
                 </a>
