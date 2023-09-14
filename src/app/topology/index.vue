@@ -1,7 +1,7 @@
 <template>
   <div class="topology-edit-container">
-    <LeftMenuTree @changeCurrentTopo="changeCurrentTopo" />
-    <MainTopo ref="mainTopo"/>
+    <LeftMenuTree @changeCurrentTopo="changeCurrentTopo" :isEdit="isEdit" />
+    <MainTopo ref="mainTopo" :changeEdit="changeEdit" />
   </div>
 </template>
 
@@ -17,12 +17,18 @@ export default {
   },
 
   data() {
-    return {};
+    return {
+      // 这个状态写的不好，在 src\app\topology\childComps\TopoTool.vue:167 有同样的状态做一样的事情
+      isEdit: false,
+    };
   },
 
   mounted() {},
 
   methods: {
+    changeEdit(val) {
+      this.isEdit = val;
+    },
     changeCurrentTopo(id) {
       this.$refs["mainTopo"].changeCurrentTopo(id);
     },

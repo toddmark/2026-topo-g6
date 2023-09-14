@@ -23,7 +23,6 @@ function canvasDrop(evt) {
         tipInfo: [],
         contextMenuInfo: [],
         "additionalProp3": {}
-
       },
       // "name": "string",
       // "parentId": 0,

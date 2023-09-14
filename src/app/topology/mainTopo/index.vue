@@ -1,6 +1,6 @@
 <template>
   <div class="main-topo-container" v-loading="loading">
-    <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" />
+    <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" />
     <div class="topo-graph">
       <div id="mountNode"></div>
     </div>
@@ -28,7 +28,7 @@ import {
 import { getTopology, topologySave } from "@/api/topology";
 
 export default {
-  name: "HportalMainTopo",
+  name: "MainTopoIndex",
   components: {
     TopoTool,
     RightAttrBox,
@@ -274,7 +274,7 @@ export default {
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
-      console.log("🚀 ~ save ~ topologySaveData:", topologySaveData)
+      console.log("🚀 ~ save ~ topologySaveData:", topologySaveData);
       topologySave(topologySaveData).then((res) => {
         this.$message.success("保存成功");
         this.getTopologyData(this.currentTopoId);

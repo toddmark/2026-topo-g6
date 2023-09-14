@@ -29,6 +29,9 @@ const nodesToG6 = (serverNodesData) => {
   return result;
 }
 
+
+const TYPES_LINE =["","quadratic","polyline"];
+
 const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
@@ -57,9 +60,9 @@ const edgesToServer = (g6EdgesData) => {
         id: parseInt(id),
       };
     } else {
-
       delete tempLine.id
     }
+    tempLine.type = type === "quadratic" ? "1" : "2";
     result.push(tempLine);
   })
   return result;
@@ -68,13 +71,13 @@ const edgesToServer = (g6EdgesData) => {
 const edgesToG6 = (serverEdgesData) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    const { id, fromId, toId, fromResourceId, toResourceId } = item;
+    const { id, fromId, toId, fromResourceId, toResourceId, type } = item;
     let edge = {
       ...item,
       id: `${id || resourceId}-edge`,
       source: fromId?.toString() || fromResourceId?.toString(),
       target: toId?.toString() || toResourceId?.toString(),
-      // type: "quadratic"
+      type: type === "1" ? "quadratic" : "",
     }
     result.push(edge);
   })

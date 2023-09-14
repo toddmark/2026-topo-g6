@@ -53,7 +53,7 @@
           </svg>
           <span>{{ node.label }}</span>
         </div>
-        <div class="node-operate">
+        <div class="node-operate" v-if="isEdit">
           <span @click.stop="operateClick('add', data)" class="item-ope">
             <svg class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>
@@ -103,6 +103,7 @@ export default {
   components: {
     AddTreeNodeVue,
   },
+  props: ["isEdit"],
   data() {
     return {
       filterText: "",

@@ -6,7 +6,11 @@
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </el-form-item>
         <el-form-item label="线条形状">
-          <el-select v-model="form.shape" placeholder="请选择">
+          <el-select
+            v-model="form.shape"
+            @change="updateNodeInfo"
+            placeholder="请选择"
+          >
             <el-option
               v-for="item in shapeOptions"
               :key="item.value"
@@ -17,7 +21,11 @@
           </el-select>
         </el-form-item>
         <el-form-item label="实/虚线">
-          <el-select v-model="form.type" placeholder="请选择">
+          <el-select
+            v-model="form.type"
+            @change="updateNodeInfo"
+            placeholder="请选择"
+          >
             <el-option
               v-for="item in typeOptions"
               :key="item.value"
@@ -56,7 +64,7 @@
 
 <script>
 export default {
-  name: "HportalEdgeEdit",
+  name: "EdgeEdit",
 
   data() {
     return {
@@ -65,10 +73,10 @@ export default {
         { value: "1", label: "直线" },
         { value: "2", label: "弧线" },
         { value: "3", label: "折线" },
-        { value: "4", label: "曲线" },
+        { value: "4", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
-        { value: "1", label: "实线" },
+        { value: "quadratic", label: "实线" },
         { value: "2", label: "虚线" },
       ],
       arrowOptions: [
@@ -93,8 +101,13 @@ export default {
   methods: {
     updateForm(item) {
       if (item) {
-        console.log("🚀 ~ updateForm ~ item:", item)
-        this.form ={...item};
+        console.log("🚀 ~ updateForm ~ item:", item);
+        this.form = { ...item };
+        if (!this.form.config) {
+          this.form.config = {
+            arrow: "",
+          };
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

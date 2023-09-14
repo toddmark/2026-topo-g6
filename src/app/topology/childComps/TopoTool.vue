@@ -157,19 +157,20 @@
 
 <script lang="ts">
 export default {
-  name: "HportalTopoTool",
-
+  name: "TopoTool",
   data() {
     return {
       activeType: false,
       showAddList: false,
       dragElementType: "",
-      isEdit: true || false,
+      isEdit: false,
     };
   },
 
   watch: {
-    isEdit(newVal) {},
+    isEdit(newVal) {
+      this.$attrs.changeEdit(newVal);
+    },
   },
 
   mounted() {},
