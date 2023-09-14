@@ -35,7 +35,7 @@ export default {
   },
   data() {
     return {
-      currentTopoId: window.localStorage.getItem("currentTopoId") || null,
+      currentTopoId: null,
       graph: null,
       topoData: { nodes: [], edges: [] },
       loading: false,
@@ -48,9 +48,14 @@ export default {
   },
 
   mounted() {
-    const node = window.localStorage.getItem("currentTopoNode");
-    if (node && node.isLeaf) {
-      this.getTopologyData(topologyId);
+    try {
+      const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
+      if (node && node.isLeaf) {
+        this.currentTopoId = node.id;
+        this.getTopologyData(node.id);
+      }
+    } catch (error) {
+      console.error("error", error);
     }
   },
 
@@ -94,19 +99,29 @@ export default {
               type: "brush-select",
             },
           ],
-          editEdge: ["drag-canvas", "zoom-canvas", "create-edge"],
+          editEdge: [
+            "drag-canvas",
+            "zoom-canvas",
+            { type: "create-edge", trigger: "drag" },
+          ],
         },
         defaultNode: {
           type: "topo-node",
         },
         defaultEdge: {
-          type: "line",
+          // type: "line",
           style: {
             stroke: "#52BC47",
             lineWidth: 2,
             endArrow: false,
             startArrow: false,
             lineAppendWidth: 20,
+          },
+          labelCfg: {
+            style: {
+              fill: "#fff",
+              fontSize: 14,
+            },
           },
         },
         nodeStateStyles: {
@@ -178,9 +193,18 @@ export default {
 
       graph.on("edge:click", (evt) => GraphEvent.edgeClick.call(this, evt));
 
-      graph.on("aftercreateedge", (evt) =>
-        GraphEvent.aftercreateEdge.call(this)
+      graph.on("edge:dblclick", (evt) =>
+        GraphEvent.edgeDoubleClick.call(
+          this,
+          evt,
+          this.$refs["topoTool"].isEdit
+        )
       );
+
+      graph.on("aftercreateedge", (evt) => {
+        // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
+        GraphEvent.aftercreateEdge.call(this);
+      });
 
       graph.off("viewportchange").on("viewportchange", (evt) => {
         let matrix = evt.matrix;
@@ -250,6 +274,7 @@ export default {
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
+      console.log("🚀 ~ save ~ topologySaveData:", topologySaveData)
       topologySave(topologySaveData).then((res) => {
         this.$message.success("保存成功");
         this.getTopologyData(this.currentTopoId);
@@ -262,10 +287,6 @@ export default {
         const findTempNode = this.graph
           .save()
           .nodes.some((item) => item.id.includes("temp"));
-        if (findTempNode) {
-          this.$message.warning("请先保存新建的节点，然后再添加链路");
-          return;
-        }
         this.graph.emit("canvas:click", {});
         this.graph.setMode("editEdge");
       } else {

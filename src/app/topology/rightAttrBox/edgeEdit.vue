@@ -1,29 +1,111 @@
 <template>
-  <div>
-edge edit
-  </div>
+  <el-form label-position="left" ref="form" :model="form" label-width="80px">
+    <el-collapse class="collapse" v-model="activeNames" @change="handleChange">
+      <el-collapse-item title="基本信息" name="1">
+        <el-form-item label="链路名称">
+          <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
+        </el-form-item>
+        <el-form-item label="线条形状">
+          <el-select v-model="form.shape" placeholder="请选择">
+            <el-option
+              v-for="item in shapeOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            >
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="实/虚线">
+          <el-select v-model="form.type" placeholder="请选择">
+            <el-option
+              v-for="item in typeOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            >
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="箭头">
+          <el-select v-model="form.config.arrow" placeholder="请选择">
+            <el-option
+              v-for="item in arrowOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            >
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="粗细">
+          <el-slider
+            v-model="form.config.lineWidth"
+            @change="updateNodeInfo"
+            :min="1"
+            :max="5"
+          ></el-slider>
+        </el-form-item>
+      </el-collapse-item>
+      <el-collapse-item title="资源信息" name="2">
+        <el-form-item label="关联资源"> </el-form-item>
+      </el-collapse-item>
+    </el-collapse>
+  </el-form>
 </template>
 
 <script>
 export default {
-  name: 'HportalEdgeEdit',
+  name: "HportalEdgeEdit",
 
   data() {
     return {
-
+      activeNames: ["1", "2", "3", "4"],
+      shapeOptions: [
+        { value: "1", label: "直线" },
+        { value: "2", label: "弧线" },
+        { value: "3", label: "折线" },
+        { value: "4", label: "曲线" },
+      ],
+      typeOptions: [
+        { value: "1", label: "实线" },
+        { value: "2", label: "虚线" },
+      ],
+      arrowOptions: [
+        { value: 1, label: "无" },
+        { value: 2, label: "双向箭头" },
+        { value: 3, label: "单向箭头-起点" },
+        { value: 4, label: "单向箭头-终点" },
+      ],
+      form: {
+        label: "",
+        shape: "",
+        type: "",
+        config: {
+          arrow: "",
+        },
+      },
     };
   },
 
-  mounted() {
-
-  },
+  mounted() {},
 
   methods: {
-
+    updateForm(item) {
+      if (item) {
+        console.log("🚀 ~ updateForm ~ item:", item)
+        this.form ={...item};
+      } else {
+        console.error(new Error("检测到 updateForm 方法 item 类型错误"));
+      }
+    },
+    handleChange(val) {},
+    updateNodeInfo() {
+      this.$emit("updateNodeInfo", this.form);
+    },
   },
 };
 </script>
 
 <style lang="scss" scoped>
-
 </style>

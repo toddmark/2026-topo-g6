@@ -6,7 +6,7 @@ function canvasDrop(evt) {
   if (["node", "edge", "cluster"].includes(type)) {
     const model = {
       id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-      label: `未保存_${new Date().toLocaleTimeString()}`,
+      label: `未命名_${new Date().toLocaleTimeString()}`,
       x: evt.x - 25,
       y: evt.y - 25,
       type: "topo-node",
@@ -30,8 +30,8 @@ function canvasDrop(evt) {
       // "resourceClass": "string",
       // "resourceId": 0,
       // "resourceType": "string",
-      "showHalo": "1",
-      "showLabel": "1",
+      "showHalo": false,
+      "showLabel": true,
       // "topologyId": 0,
     };
     graph.addItem("node", model);
@@ -86,6 +86,7 @@ function nodeDoubleClick(evt, isEdit) {
   }
 }
 
+
 function nodeDragend(evt) {
   const { item } = evt;
   const { id } = item.getModel();
@@ -97,6 +98,15 @@ function edgeClick(evt) {
   const graph = this.graph;
   const { item, target } = evt;
   graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+}
+
+function edgeDoubleClick(evt, isEdit) {
+  const { item } = evt;
+  const { id } = item.getModel();
+  if (isEdit) {
+    this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+    this.editId = id;
+  }
 }
 
 
@@ -115,5 +125,6 @@ function aftercreateEdge() {
 export {
   canvasDrop, canvasDragend, canvasClick,
   nodeMouseenter, nodeMouseleave, nodeClick, nodeDoubleClick, nodeDragend,
-  edgeClick, aftercreateEdge
+  edgeClick, edgeDoubleClick,
+  aftercreateEdge
 }

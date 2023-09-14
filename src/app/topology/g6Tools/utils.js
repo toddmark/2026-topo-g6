@@ -6,6 +6,7 @@ const nodesToServer = (g6NodesData) => {
       ...item.getModel()
     };
     if (id.includes("temp")) {
+      tempItem.tempId = tempItem.id;
       delete tempItem.id
     } else {
       tempItem = { ...tempItem, id };
@@ -34,10 +35,21 @@ const edgesToServer = (g6EdgesData) => {
     const { id, source, target, type } = item.getModel();
     let tempLine = {
       ...item.getModel(),
-      fromId: Number(source),
-      toId: Number(target),
-      // 官方文档说默认值是 line，但是我这里获取的却是 quadratic https://g6.antv.antgroup.com/api/items/edge-properties
+      // 官方文档说默认值是 line，但是我这里获取的却是 quadratic, 是因为 G6.Util.processParallelEdges(edges) 会将线统一处理
+      // https://g6.antv.antgroup.com/api/items/edge-properties
       type: type === 'quadratic' ? "1" : "2"
+    }
+    if (!isNaN(parseInt(source))) {
+      tempLine.fromId = Number(source);
+    } else if (source.includes('temp')) {
+      // 新建的节点还未入库
+      tempLine.tempFromId = source;
+    }
+    if (!isNaN(parseInt(target))) {
+      tempLine.toId = Number(target);
+    } else if (target.includes('temp')) {
+      // 新建的节点还未入库
+      tempLine.tempToId = target;
     }
     if (!isNaN(parseInt(id))) {
       tempLine = {
@@ -45,6 +57,7 @@ const edgesToServer = (g6EdgesData) => {
         id: parseInt(id),
       };
     } else {
+
       delete tempLine.id
     }
     result.push(tempLine);
@@ -55,11 +68,12 @@ const edgesToServer = (g6EdgesData) => {
 const edgesToG6 = (serverEdgesData) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    const { id, fromId, toId } = item;
+    const { id, fromId, toId, fromResourceId, toResourceId } = item;
     let edge = {
-      id: `${id}-edge`,
-      source: fromId?.toString(),
-      target: toId?.toString(),
+      ...item,
+      id: `${id || resourceId}-edge`,
+      source: fromId?.toString() || fromResourceId?.toString(),
+      target: toId?.toString() || toResourceId?.toString(),
       // type: "quadratic"
     }
     result.push(edge);

@@ -68,11 +68,13 @@
         </span>
       </el-tooltip>
       <!-- 整图缩小 -->
+      <el-tooltip content="缩小" placement="bottom">
         <span @click="clickToolItem('zoomIn')" class="tools-item">
-        <svg class="hite-iconfont">
-          <use xlink:href="#icon-zhengtusuoxiao1"></use>
-        </svg>
-      </span>
+          <svg class="hite-iconfont">
+            <use xlink:href="#icon-zhengtusuoxiao1"></use>
+          </svg>
+        </span>
+      </el-tooltip>
       <!-- 还原 -->
       <span class="tools-item">
         <svg class="hite-iconfont">

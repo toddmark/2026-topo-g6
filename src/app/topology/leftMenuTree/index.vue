@@ -31,7 +31,7 @@
       </el-popover>
     </div>
     <el-tree
-      class="filter-tree"
+      class="menu-tree"
       :data="treeData"
       default-expand-all
       :filter-node-method="filterNode"
@@ -43,15 +43,17 @@
       node-key="treeId"
       :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
     >
-      <span class="custom-tree-node" slot-scope="{ node, data }">
-        <svg v-if="!data.isLeaf" class="hite-iconfont">
-          <use xlink:href="#icon-wenjianjia"></use>
-        </svg>
-        <svg v-if="data.isLeaf" class="hite-iconfont">
-          <use xlink:href="#icon-tu"></use>
-        </svg>
-        <span>{{ node.label }}</span>
-        <span>
+      <div class="custom-tree-node" slot-scope="{ node, data }">
+        <div class="node-icon">
+          <svg v-if="!data.isLeaf" class="hite-iconfont">
+            <use xlink:href="#icon-wenjianjia"></use>
+          </svg>
+          <svg v-if="data.isLeaf" class="hite-iconfont">
+            <use xlink:href="#icon-tu"></use>
+          </svg>
+          <span>{{ node.label }}</span>
+        </div>
+        <div class="node-operate">
           <span @click.stop="operateClick('add', data)" class="item-ope">
             <svg class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>
@@ -75,8 +77,8 @@
               </li>
             </ul>
           </el-popover>
-        </span>
-      </span>
+        </div>
+      </div>
     </el-tree>
 
     <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" />
@@ -106,6 +108,7 @@ export default {
       filterText: "",
       treeData: [],
       title: "",
+      // 当前高亮只支持一级节点
       currentNode: JSON.parse(
         window.localStorage.getItem("currentTopoNode")
       ) || { id: null, isLeaf: null },
@@ -346,6 +349,22 @@ export default {
     display: inline-block;
     position: relative;
     top: 2px;
+  }
+  .menu-tree {
+    .custom-tree-node {
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      &:hover {
+        .node-operate {
+          display: block;
+        }
+      }
+    }
+    .node-operate {
+      display: none;
+    }
   }
 }
 .popover-menu {

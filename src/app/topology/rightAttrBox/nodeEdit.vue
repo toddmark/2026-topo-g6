@@ -1,5 +1,6 @@
 <template>
   <el-form label-position="left" ref="form" :model="form" label-width="80px">
+    <!-- <hite-beeper :topics="'alarm'" @beep=""></hite-beeper> -->
     <el-collapse class="collapse" v-model="activeNames" @change="handleChange">
       <el-collapse-item title="基本信息" name="1">
         <el-form-item label="节点名称">
@@ -10,8 +11,8 @@
             v-model="form.showLabel"
             active-color="#13ce66"
             inactive-color="#ff4949"
-            :active-value="'1'"
-            :inactive-value="'2'"
+            :active-value="true"
+            :inactive-value="false"
             @change="updateNodeInfo"
           >
           </el-switch>
@@ -157,16 +158,15 @@
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
-          <el-input v-model="form.resourceId" @change="updateNodeInfo" />
-          <!-- <resource-select v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-select> -->
+          <resource-select v-model="form.resourceId"></resource-select>
         </el-form-item>
         <el-form-item label="显示光圈">
           <el-switch
             v-model="form.showHalo"
             active-color="#13ce66"
             inactive-color="#ff4949"
-            :active-value="'1'"
-            :inactive-value="'2'"
+            :active-value="true"
+            :inactive-value="false"
             @change="showHaloChange"
           >
           </el-switch>
@@ -220,12 +220,17 @@
 </template>
 
 <script>
+import ResourceSelect from "@/app/components/resource/select/index.vue";
 export default {
   name: "HportalNodeEdit",
 
+  components: {
+    ResourceSelect,
+  },
+
   data() {
     return {
-      nodeInfo: null,
+      // nodeInfo: null,
       activeNames: ["1", "2", "3", "4"],
       form: {
         label: "",
@@ -236,10 +241,10 @@ export default {
         x: "",
         y: "",
         showHalo: "",
-        resourceId: "",
+        resourceId: null,
         resourceClass: "",
         config: {
-          valueRange: [],
+          valueRange: [3, 5],
           tipInfo: [],
           contextMenuInfo: [],
         },
@@ -252,14 +257,18 @@ export default {
   methods: {
     updateForm(item) {
       if (item) {
-        this.nodeInfo = item;
+        // this.nodeInfo = item;
         this.form = {
           ...item,
           x: parseInt(item.x),
           y: parseInt(item.y),
         };
-        if (!this.form.config.tipInfo) {
-          this.form.config.tipInfo = [];
+        if (!this.form.config) {
+          this.form.config = {
+            valueRange: [3, 5],
+            tipInfo: [],
+            contextMenuInfo: [],
+          };
         }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));

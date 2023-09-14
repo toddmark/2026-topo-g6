@@ -1,7 +1,16 @@
 <template>
   <transition name="panel-right">
     <div v-if="drawer" class="right-attr-box">
-      <NodeEditVue ref="nodeEdit" @updateNodeInfo="updateNodeInfo" />
+      <NodeEditVue
+        v-if="editType === 'node'"
+        ref="nodeEdit"
+        @updateNodeInfo="updateNodeInfo"
+      />
+      <EdgeEditVue
+        v-if="editType === 'edge'"
+        ref="edgeEdit"
+        @updateNodeInfo="updateNodeInfo"
+      />
     </div>
   </transition>
 </template>
@@ -9,16 +18,19 @@
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import NodeEditVue from "./nodeEdit.vue";
+import EdgeEditVue from "./edgeEdit.vue";
 
 export default {
   name: "RightAttrBoxIndex",
   components: {
     ResourceSelect,
     NodeEditVue,
+    EdgeEditVue,
   },
   data() {
     return {
       drawer: false,
+      editType: "node",
     };
   },
 
@@ -29,11 +41,14 @@ export default {
       if (typeof item === "boolean") {
         this.drawer = item;
       } else {
+        this.editType = item.type !== "topo-node" ? "edge" : "node";
         this.drawer = true;
         this.$nextTick(() => {
           if (item.type === "topo-node") {
             // 确保父组件渲染之后，存在ref再继续调用
             this.$refs["nodeEdit"].updateForm(item);
+          } else {
+            this.$refs["edgeEdit"].updateForm(item);
           }
         });
       }
