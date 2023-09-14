@@ -114,7 +114,18 @@ export default {
   data() {
     return {
       root: "",
-      form: null,
+      form: {
+        label: '',
+        ip: '',
+        manufacturer: '',
+        os: '',
+        model: '',
+        upTime: '',
+        serialNumber: '',
+        mac: '',
+        systemDesc: '',
+        alarmList: []
+      },
       isBeeper: false,
     };
   },

@@ -116,7 +116,17 @@ export default {
   data() {
     return {
       root: "",
-      form: null,
+      form: {
+        label: '',
+        ip: '',
+        manufacturer: '',
+        mac: '',
+        model: '',
+        upTime: '',
+        serialNumber: '',
+        systemDesc: '',
+        alarmList: []
+      },
       isBeeper: false,
       urgencyCount: 0,
       seniorCount: 0,
