@@ -62,7 +62,7 @@ export default {
       reportTemplateName: '',
       config: {
         pageNum: 1,
-        pageSize: 10
+        pageSize: 15
       },
       tableConfig: {
         selectMode: "single",

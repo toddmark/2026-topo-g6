@@ -52,7 +52,7 @@ export default {
       this.config.pageNum = 1;
     }
     if (this.config.pageSize == null) {
-      this.config.pageSize = 10;
+      this.config.pageSize = 15;
     }
     this.sort = this.config.sort;
     this.loadPage();
@@ -116,7 +116,7 @@ export default {
     loadPage() {
       let config = {
         pageNum: this.config.pageNum || 1,
-        pageSize: this.config.pageSize || 10,
+        pageSize: this.config.pageSize || 15,
         filters: [],
         order: "",
       }

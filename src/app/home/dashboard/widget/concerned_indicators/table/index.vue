@@ -165,23 +165,6 @@
           }
         }
       }
-      .pagination {
-        height: 41px;
-        padding-top: 1px;
-        padding: 0px 24px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        &::before {
-          content: '';
-          height: 1px;
-          position: absolute;
-          bottom: 41px;
-          left: 0px;
-          right: 0px;
-          background: var(--static-table-wrapper-border-color);
-        }
-      }
     }
   }
 </style>

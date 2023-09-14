@@ -171,11 +171,6 @@
           border: 1px solid var(--static-table-wrapper-border-color);
           overflow-x: hidden;
         }
-        .pagination {
-          justify-content: flex-start;
-          border: 1px solid var(--static-table-wrapper-border-color);
-          border-top: 0 none;
-        }
       }
     }
     ::v-deep .static-table-container {

@@ -32,21 +32,6 @@ export default {
       if(this.params.indicator != null) {
         this.settingData.indicator = this.params.indicator
       }
-      if(this.params.indicatorItem != null) {
-        this.settingData.indicatorItem = this.params.indicatorItem
-      }
-      if(this.params.orderItem != null) {
-        this.settingData.orderItem = this.params.orderItem
-      }
-      if(this.params.orderType != null) {
-        this.settingData.orderType = this.params.orderType
-      }
-      if(this.params.isPage != null) {
-        this.settingData.isPage = this.params.isPage
-      }
-      if(this.params.defaultPageSize != null) {
-        this.settingData.defaultPageSize = this.params.defaultPageSize
-      }
     }
   },
   computed: {

@@ -174,6 +174,7 @@
       .el-tabs__header {
         background: #2C303B;
         border-bottom: 1px solid #495778;
+        margin-bottom: 0;
         .el-tabs__item {
           background: transparent;
           margin-left: 0 !important;

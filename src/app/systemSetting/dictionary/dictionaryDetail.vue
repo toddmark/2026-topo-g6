@@ -96,17 +96,6 @@
 
 <style lang="scss" scoped>
 .dictionaryDetail-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
 
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
 }
 </style>

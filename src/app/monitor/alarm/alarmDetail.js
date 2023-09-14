@@ -82,7 +82,7 @@ export default {
         sort: { column: 'value', order: 'desc' },
         stripe: false,
         pageNum: 1,
-        pageSize: 10,
+        pageSize: 15,
       },
       indicatorItemPage: [],
       showfilterPanel: true,
