@@ -1,11 +1,11 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import iconService from "@/api/icon/iconService.js";
-import imgSeleUpload from '@/app/components/imgSeleUpload'
+import imgSetting from '@/app/components/imgSetting'
 
 export default {
   name: 'componentTypeDetail',
   components: {
-    imgSeleUpload
+    imgSetting
   },
   data() {
     return {

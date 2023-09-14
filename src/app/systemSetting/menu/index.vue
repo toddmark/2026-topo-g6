@@ -116,7 +116,7 @@
                         <hite-form-item label="菜单图标">
                           <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
                           <div class="avater">
-                            <img-sele-upload
+                            <img-setting
                               @finish="upfinish"
                               category="menu.icon"
                               :imgSize="24"
@@ -143,7 +143,7 @@
                                   />
                                 </div>
                               </div>
-                            </img-sele-upload>
+                            </img-setting>
                             <div class="avater-word" v-if="form.icon == ''  && !isReadonly">
                               <span>(请上传图片,尺寸16*16像素)</span>
                             </div>

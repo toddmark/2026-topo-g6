@@ -3,13 +3,13 @@ import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
 import iconService from "@/api/icon/iconService.js";
 import OrgTree from '@/app/components/orgTree'
-import imgSeleUpload from '@/app/components/imgSeleUpload'
+import imgSetting from '@/app/components/imgSetting'
 
 export default {
   name: 'personAdd',
   components: {
     OrgTree,
-    imgSeleUpload,
+    imgSetting,
   },
 
   data() {

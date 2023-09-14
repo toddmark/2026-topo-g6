@@ -38,7 +38,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="图标" prop="icon">
                       <div class="avater">
-                        <img-sele-upload @finish="upfinish" category="componenttype.icon" ref="imgupload">
+                        <img-setting @finish="upfinish" category="componenttype.icon" ref="imgupload">
                           <div class="avater-img" v-if="form.icon">
                             <img :src="'ops/api/v1/icon/download/' + form.icon" style="height: 100%; width: 100%; border-radius: 8px;" />
                             <div class="img-cover" @click.stop="deleteImg">
@@ -55,7 +55,7 @@
                               style="transform: rotate(45deg); width: 16px; height: 16px;"
                             ></svg-icon>
                           </div>
-                        </img-sele-upload>
+                        </img-setting>
                         <div class="avater-word" v-if="!form.icon">
                           <span>(请上传图片,尺寸24*24像素)</span>
                         </div>

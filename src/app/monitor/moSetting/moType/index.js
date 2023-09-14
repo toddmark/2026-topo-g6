@@ -1,5 +1,5 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
-import imgSeleUpload from '@/app/components/imgSeleUpload'
+import imgSetting from '@/app/components/imgSetting'
 import iconService from "@/api/icon/iconService.js";
 import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
@@ -11,7 +11,7 @@ export default {
   name: 'moType',
   components: {
     LeftRightTemplate,
-    imgSeleUpload,
+    imgSetting,
     metaSelect,
     formSelect,
     enumSelect,

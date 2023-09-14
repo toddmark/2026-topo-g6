@@ -1,6 +1,6 @@
 <template>
   <el-popover
-    popper-class="imgSeleUpload-container"
+    popper-class="imgSetting-container"
     placement="bottom-start"
     width="400"
     v-model="show"
@@ -114,7 +114,7 @@
  }
 </script>
 <style lang="scss">
-  .imgSeleUpload-container {
+  .imgSetting-container {
     padding: 8px;
     background: #21242C;
     border: 1px solid #495778;
