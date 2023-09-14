@@ -65,7 +65,16 @@
                 }
               },
               yAxis: {
-                type: 'value'
+                type: 'value',
+                axisLabel: {
+                  show: true,
+                  formatter: function (value) {
+                    if(parseFloat(value).toString() === "NaN") {
+                      return value
+                    }
+                    return Math.floor(100 * parseFloat(value)) / 100
+                  }
+                }
               },
               series: {
                 type: 'line',

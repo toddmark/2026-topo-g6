@@ -20,6 +20,8 @@
       </el-radio-group>
     </div>
     <div ref="chart" style="width: 100%; height: calc(100% - 48px);"></div>
+    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="60"
+      @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -62,6 +64,7 @@
         },
         chartData: [],
         options: null,
+        isBeeper: false,
       }
     },
     watch: {
@@ -132,6 +135,15 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLabel: {
+                show: true,
+                formatter: function (value) {
+                  if(parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  return Math.floor(100 * parseFloat(value)) / 100
+                }
               }
             })
             leftYAxisIndexs.forEach(i => {
@@ -160,6 +172,15 @@
                       type: 'dashed'
                     },
                     color: ['#DEDEDE'] ,
+                  },
+                  axisLabel: {
+                    show: true,
+                    formatter: function (value) {
+                      if(parseFloat(value).toString() === "NaN") {
+                        return value
+                      }
+                      return Math.floor(100 * parseFloat(value)) / 100
+                    }
                   }
                 })
                 seriesData.push({
@@ -235,6 +256,7 @@
               series: seriesData
             };
             this.myChart.setOption(this.options, true)
+            this.isBeeper = true
           } else {
             this.$message.error(res.message);
           }
@@ -298,6 +320,15 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLabel: {
+                show: true,
+                formatter: function (value) {
+                  if(parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  return Math.floor(100 * parseFloat(value)) / 100
+                }
               }
             })
             leftYAxisIndexs.forEach(i => {
@@ -326,6 +357,15 @@
                       type: 'dashed'
                     },
                     color: ['#DEDEDE'] ,
+                  },
+                  axisLabel: {
+                    show: true,
+                    formatter: function (value) {
+                      if(parseFloat(value).toString() === "NaN") {
+                        return value
+                      }
+                      return Math.floor(100 * parseFloat(value)) / 100
+                    }
                   }
                 })
                 seriesData.push({

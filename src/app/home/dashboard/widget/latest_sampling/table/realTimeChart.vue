@@ -112,6 +112,15 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLabel: {
+                show: true,
+                formatter: function (value) {
+                  if(parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  return Math.floor(100 * parseFloat(value)) / 100
+                }
               }
             })
             leftYAxisIndexs.forEach(i => {
@@ -140,6 +149,15 @@
                       type: 'dashed'
                     },
                     color: ['#DEDEDE'] ,
+                  },
+                  axisLabel: {
+                    show: true,
+                    formatter: function (value) {
+                      if(parseFloat(value).toString() === "NaN") {
+                        return value
+                      }
+                      return Math.floor(100 * parseFloat(value)) / 100
+                    }
                   }
                 })
                 seriesData.push({
@@ -222,7 +240,6 @@
         })
       },
       repaitChart() {
-        this.isBeeper = false
         const times = new Date()
         this.form.beginTime = times.getTime() - 3600000
         this.form.endTime = times.getTime()
@@ -283,6 +300,15 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLabel: {
+                show: true,
+                formatter: function (value) {
+                  if(parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  return Math.floor(100 * parseFloat(value)) / 100
+                }
               }
             })
             leftYAxisIndexs.forEach(i => {
@@ -311,6 +337,15 @@
                       type: 'dashed'
                     },
                     color: ['#DEDEDE'] ,
+                  },
+                  axisLabel: {
+                    show: true,
+                    formatter: function (value) {
+                      if(parseFloat(value).toString() === "NaN") {
+                        return value
+                      }
+                      return Math.floor(100 * parseFloat(value)) / 100
+                    }
                   }
                 })
                 seriesData.push({
@@ -332,7 +367,6 @@
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData
             this.myChart.setOption(this.options, true)
-            this.isBeeper = true
           } else {
             this.$message.error(res.message);
           }

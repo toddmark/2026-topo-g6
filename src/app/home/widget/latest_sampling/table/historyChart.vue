@@ -713,6 +713,15 @@
               type: 'dashed'
             },
             color: ['#DEDEDE'] ,
+          },
+          axisLabel: {
+            show: true,
+            formatter: function (value) {
+              if(parseFloat(value).toString() === "NaN") {
+                return value
+              }
+              return Math.floor(100 * parseFloat(value)) / 100
+            }
           }
         })
         leftYAxisIndexs.forEach(i => {
@@ -741,6 +750,15 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLabel: {
+                show: true,
+                formatter: function (value) {
+                  if(parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  return Math.floor(100 * parseFloat(value)) / 100
+                }
               }
             })
             seriesData.push({
