@@ -624,6 +624,33 @@
       .el-tab-pane {}
     }
   }
+  &.el-tabs--top {
+    .el-tabs__header {
+      border-bottom: 0 none !important;
+      margin-bottom: 8px;
+      .el-tabs__nav-wrap {
+        &::after {
+          height: 1px;
+          background-color: var(--el-collapse-item-border-color);
+        }
+      }
+      .el-tabs__item {
+        border: 0 none !important;
+        background: transparent !important;
+        font-size: 14px;
+        font-weight: 400;
+        height: 32px;
+        line-height: 32px;
+        color: var(--basic-font-color);
+        padding-left: 16px;
+        padding-right: 16px;
+        &.is-active {
+          color: #39ADFF;
+          font-weight: 600;
+        }
+      }
+    }
+  }
 }
 
 // ####### element tab组件样式结束 ##########
