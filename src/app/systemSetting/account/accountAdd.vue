@@ -205,7 +205,6 @@
       destroy-on-close
       title="选择角色"
       :visible.sync="dialogRoleVisible"
-      width="90%"
       height="80%"
       @close="dialogRoleVisible = false"
     >
@@ -230,7 +229,6 @@
       destroy-on-close
       title="选择人员"
       :visible.sync="dialogPersonVisible"
-      width="90%"
       height="80%"
       @close="dialogPersonVisible = false"
     >

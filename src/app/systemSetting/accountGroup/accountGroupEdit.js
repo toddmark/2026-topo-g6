@@ -35,21 +35,21 @@ export default {
       //账户selected表      
       currentPageAccount: 1,
       totalCountAccount: 0,
-      pageSizesAccount: [10, 20, 30, 40],
+      pageSizesAccount: [15, 30, 50, 100],
       pageSizeAccount: 10,
       tableAccountSelected: [],
       multipleSelectionAccountSelected: [],
       tableConfigAccountSelected: {
         selectMode: "multi",
-        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
-        { name: "status", label: "状态", width: 10, type: 'template', enum: "sso_account_status" },
-        { name: "mobile", label: "手机号", width: 20 },
-        { name: "userName", label: "人员", width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
+        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
+        { name: "mobile", label: "手机号", width: 110 },
+        { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
+        { name: "flag", label: "标记", width: 70, type: "enum", enum: "system_flag" },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 130 }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.accountDel }],
-          width: 100
+          width: 60
         },
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
@@ -62,12 +62,12 @@ export default {
         refresh: {
           topics: "account_change"
         },
-        columns: [{ name: "name", label: "账户", width: 20, type: "router", router: { name: "accountInfo", params: "id" } },
-        { name: "status", label: "状态", width: 10, type: 'template', enum: "sso_account_status" },
-        { name: "mobile", label: "手机号", width: 20 },
-        { name: "userName", label: "人员", search: false, width: 10, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 10 }],
+        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
+        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
+        { name: "mobile", label: "手机号", width: 110 },
+        { name: "userName", label: "人员", search: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
+        { name: "flag", label: "标记", width: 70, type: "enum", enum: "system_flag" },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 130 }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
       },
@@ -78,7 +78,7 @@ export default {
       tableRoleSelected: [],
       currentPageRole: 1,
       totalCountRole: 0,
-      pageSizesRole: [2, 4, 6, 10],
+      pageSizesRole: [15, 30, 50, 100],
       pageSizeRole: 10,
       tableRoleSelected: [],
       multipleSelectionRoleSelected: [],

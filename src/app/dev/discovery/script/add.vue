@@ -33,6 +33,16 @@
                       <hite-input v-model="discovery.version" maxlength="50" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="执行类型" prop="type">
+                      <hite-select v-model="discovery.type" :enum="'discovery_script_type'" placeholder="请输入"/>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="执行顺序" prop="sort">
+                      <el-input-number v-model="discovery.sort" :min="-1" :max="999" placeholder="请输入"/>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">

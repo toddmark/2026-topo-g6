@@ -1,12 +1,12 @@
 import ipManagementService from '@/api/ip/ipManagementService.js';
 import ipDesignService from '@/api/ip/ipDesignService.js';
-import imgSeleUpload from '@/app/components/imgSeleUpload'
+import imgSetting from '@/app/components/imgSetting'
 import ResourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'ipDesignDetail',
   components: {
-    imgSeleUpload,
+    imgSetting,
     ResourceMeta
   },
   data() {

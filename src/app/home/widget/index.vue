@@ -15,8 +15,10 @@
         <alarm v-if="chartName === 'alarm'" ref="alarm" :previewId="previewId"></alarm>
         <memory v-if="chartName === 'memory'" ref="memory" :previewId="previewId"></memory>
         <basic_info v-if="chartName === 'basic_info'" ref="basic_info" :previewId="previewId"></basic_info>
-        <hardware v-if="chartName === 'hardware'" ref="hardware" :previewId="previewId"></hardware>
+        <host_hardware v-if="chartName === 'host_hardware'" ref="host_hardware" :previewId="previewId"></host_hardware>
+        <network_hardware v-if="chartName === 'network_hardware'" ref="network_hardware" :previewId="previewId"></network_hardware>
         <vlan v-if="chartName === 'vlan'" ref="vlan" :previewId="previewId"></vlan>
+        <latest_sampling v-if="chartName === 'latest_sampling'" ref="latest_sampling" :previewId="previewId"></latest_sampling>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

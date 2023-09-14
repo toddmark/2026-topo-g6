@@ -6,7 +6,6 @@
     <disk :settingData="settingData" v-else-if="settingData.hardwareType === 'disk'"/>
     <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'"/>
     <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'"/>
-    
   </div>
 </template>
 <script>

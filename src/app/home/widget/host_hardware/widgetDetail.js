@@ -19,10 +19,10 @@ export default {
   data() {
     return {
       id: null,
-      root: "",
+      root: "Host",
       form: {
         id: 0,
-        name: 'alarm',
+        name: 'host_hardware',
         label: "",
         showLabel: '1',
         frequency: 300,

@@ -121,6 +121,9 @@ export default {
   },
   methods: {
     getResource(val) {
+      if(val == null || val == ""){
+        return;
+      }
       formDataService.get(this.formName, val).then(res => {
         this.status = res.status;
         if (res.status == 200) {

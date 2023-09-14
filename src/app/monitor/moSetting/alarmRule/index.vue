@@ -25,7 +25,7 @@
               <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
               <template v-if="data.column.name =='indicator'">
                 <a 
-                  @click="$router.push({name: 'metricsDetail', query:{ selectClass: config.resourceClass } , params:{id: data.row.indicator.id}})" 
+                  @click="$router.push({name: 'metricsDetail', params:{selectClass: config.resourceClass, id: data.row.indicator.id}})" 
                   style="color:#18AFFF" v-if="data.row.indicator">
                   {{ data.row.indicator.label}}
                 </a>

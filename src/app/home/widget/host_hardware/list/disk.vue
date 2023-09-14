@@ -1,15 +1,15 @@
 <template>
   <div class="hardware-list">
     <div class="hardware-row">
-      <div class="hardware-item" v-for="(item, index) in form" :key="index">
+      <div class="hardware-item">
         <div class="hardware-icon">
-          <svg-icon icon-class="cpu" style="width: 100%; height: 100%;" />
+          <svg-icon icon-class="disk" style="width: 100%; height: 100%;" />
         </div>
         <div class="hardware-info">
           <div class="hardware-info-item">
             <span class="info-title">名称：</span>
-            <el-tooltip effect="dark" :content="'CPU1'" placement="top-start">
-              <span class="info-text">CPU1</span>
+            <el-tooltip effect="dark" :content="'IC35L180AVV207-1'" placement="top-start">
+              <span class="info-text">IC35L180AVV207-1</span>
             </el-tooltip>
           </div>
           <div class="hardware-info-item">
@@ -20,12 +20,14 @@
       </div>
       <div class="hardware-item">
         <div class="hardware-icon">
-          <svg-icon icon-class="cpu" style="width: 100%; height: 100%;" />
+          <svg-icon icon-class="disk" style="width: 100%; height: 100%;" />
         </div>
         <div class="hardware-info">
           <div class="hardware-info-item">
             <span class="info-title">名称：</span>
-            <span class="info-text">CPU1</span>
+            <el-tooltip effect="dark" :content="'IC35L180AVV207-1'" placement="top-start">
+              <span class="info-text">IC35L180AVV207-1</span>
+            </el-tooltip>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">状态：</span>
@@ -40,7 +42,7 @@
 <script>
 
 export default {
-  name: "cpu",
+  name: "disk",
   components: {
   },
   props: {
@@ -49,8 +51,6 @@ export default {
     },
   },
   data() {
-    return {
-    };
   },
   mounted() {
   },

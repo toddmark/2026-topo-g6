@@ -13,10 +13,14 @@ import MemoryDialog from '@/app/home/dashboard/widget/memory/dialog.vue'
 import MemoryChart from '@/app/home/dashboard/widget/memory/chart.vue'
 import Basic_infoDialog from '@/app/home/dashboard/widget/basic_info/dialog.vue'
 import Basic_infoChart from '@/app/home/dashboard/widget/basic_info/chart.vue'
-import HardwareDialog from '@/app/home/dashboard/widget/hardware/dialog.vue'
-import HardwareChart from '@/app/home/dashboard/widget/hardware/chart.vue'
+import Host_hardwareDialog from '@/app/home/dashboard/widget/host_hardware/dialog.vue'
+import Host_hardwareChart from '@/app/home/dashboard/widget/host_hardware/chart.vue'
+import Network_hardwareDialog from '@/app/home/dashboard/widget/network_hardware/dialog.vue'
+import Network_hardwareChart from '@/app/home/dashboard/widget/network_hardware/chart.vue'
 import VlanDialog from '@/app/home/dashboard/widget/vlan/dialog.vue'
 import VlanChart from '@/app/home/dashboard/widget/vlan/chart.vue'
+import Latest_samplingDialog from '@/app/home/dashboard/widget/latest_sampling/dialog.vue'
+import Latest_samplingChart from '@/app/home/dashboard/widget/latest_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -46,10 +50,14 @@ export default {
     MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
-    HardwareDialog,
-    HardwareChart,
+    Host_hardwareDialog,
+    Host_hardwareChart,
+    Network_hardwareDialog,
+    Network_hardwareChart,
     VlanDialog,
     VlanChart,
+    Latest_samplingDialog,
+    Latest_samplingChart,
   },
   computed: {
   },

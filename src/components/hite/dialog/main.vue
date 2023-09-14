@@ -8,7 +8,7 @@
     :closeOnClickModal="closeOnClickModal"
     :closeOnPressEscape="closeOnPressEscape"
     :showClose="showClose"
-    :width="width"
+    :width="width != null && width != ''? width: (size === 's'? '420px': size === 'm'? '560px': '1000px')"
     :fullscreen="fullscreen"
     :customClass="customClass"
     :top="top"
@@ -90,7 +90,10 @@
         type: Boolean,
         default: false
       },
-      
+      size: {
+        type: String,
+        default: 'b'
+      }
     },
     methods: {
       close() {

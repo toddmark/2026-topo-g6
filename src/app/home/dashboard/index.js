@@ -14,10 +14,14 @@ import MemoryDialog from './widget/memory/dialog.vue'
 import MemoryChart from './widget/memory/chart.vue'
 import Basic_infoDialog from './widget/basic_info/dialog.vue'
 import Basic_infoChart from './widget/basic_info/chart.vue'
-import HardwareDialog from './widget/hardware/dialog.vue'
-import HardwareChart from './widget/hardware/chart.vue'
+import Host_hardwareDialog from './widget/host_hardware/dialog.vue'
+import Host_hardwareChart from './widget/host_hardware/chart.vue'
+import Network_hardwareDialog from './widget/network_hardware/dialog.vue'
+import Network_hardwareChart from './widget/network_hardware/chart.vue'
 import VlanDialog from './widget/vlan/dialog.vue'
 import VlanChart from './widget/vlan/chart.vue'
+import Latest_samplingDialog from './widget/latest_sampling/dialog.vue'
+import Latest_samplingChart from './widget/latest_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 import LeftRightTemplate from '@/components/template/left-right-template';
@@ -25,6 +29,7 @@ import LeftRightTemplate from '@/components/template/left-right-template';
 export default {
   name: 'dashboard',
   components: {
+    LeftRightTemplate,
     GridLayout,
     GridItem,
     ResourceDialog,
@@ -41,11 +46,14 @@ export default {
     MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
-    HardwareDialog,
-    HardwareChart,
+    Host_hardwareDialog,
+    Host_hardwareChart,
+    Network_hardwareDialog,
+    Network_hardwareChart,
     VlanDialog,
     VlanChart,
-    LeftRightTemplate,
+    Latest_samplingDialog,
+    Latest_samplingChart,
   },
   props:{
     type: {}
@@ -466,8 +474,21 @@ export default {
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
-      } else if(this.currWidget.name === 'hardware') {
-        this.$refs.hardwareDialog.getForm(data => {
+      } else if(this.currWidget.name === 'host_hardware') {
+        this.$refs.host_hardwareDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'network_hardware') {
+        this.$refs.network_hardwareDialog.getForm(data => {
           if(!data) {
             return
           }
@@ -481,6 +502,19 @@ export default {
         })
       } else if(this.currWidget.name === 'vlan') {
         this.$refs.vlanDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'latest_sampling') {
+        this.$refs.latest_samplingDialog.getForm(data => {
           if(!data) {
             return
           }

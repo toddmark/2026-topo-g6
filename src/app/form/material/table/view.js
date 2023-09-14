@@ -77,8 +77,9 @@ export default {
         this.formInstance = res.data;
         let operation = {
           actions: [
-            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
-            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
+            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction, validate:this.actionValidate, hide: true},
+            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction, validate:this.actionValidate, hide: true},
+            { name: "view", label: "查看", icon: "delete", isPermission: 'false', act: this.rowAction}]
         };
         this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
         this.tableHeight = "150px";
@@ -102,6 +103,9 @@ export default {
   methods: {
     setCurrentValue(val) {
       this.shell.currentValue = val;
+    },
+    actionValidate(){
+      return this.localReadonly != true;
     },
     rowAction(row, index, action) {
       if(action == 'edit'){

@@ -6,8 +6,10 @@ import Alarm from './alarm/widgetDetail.vue'
 import Concerned_indicators from './concerned_indicators/widgetDetail.vue'
 import Memory from './memory/widgetDetail.vue'
 import Basic_info from './basic_info/widgetDetail.vue'
-import Hardware from './hardware/widgetDetail.vue'
+import Host_hardware from './host_hardware/widgetDetail.vue'
+import Network_hardware from './network_hardware/widgetDetail.vue'
 import Vlan from './vlan/widgetDetail.vue'
+import Latest_sampling from './latest_sampling/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -19,8 +21,10 @@ export default {
     Concerned_indicators,
     Memory,
     Basic_info,
-    Hardware,
-    Vlan
+    Host_hardware,
+    Network_hardware,
+    Vlan,
+    Latest_sampling
   },
   computed: {
   },
@@ -36,9 +40,9 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:100},
         ],
         operation:{
-          width: 80,
+          width: 60,
           actions: [
-            {name: "preview", label: "预览", icon: "preview",  permission: "index:widget:view", act: this.widgetPreview}
+            {name: "preview", label: "预览", icon: "&#xe656;",  permission: "index:widget:view", act: this.widgetPreview}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
@@ -87,10 +91,14 @@ export default {
           this.$refs.memory.showChart()
         } else if(this.chartName === 'basic_info') {
           this.$refs.basic_info.showChart()
-        } else if(this.chartName === 'hardware') {
-          this.$refs.hardware.showChart()
+        } else if(this.chartName === 'host_hardware') {
+          this.$refs.host_hardware.showChart()
+        } else if(this.chartName === 'network_hardware') {
+          this.$refs.network_hardware.showChart()
         } else if(this.chartName === 'vlan') {
           this.$refs.vlan.showChart()
+        } else if(this.chartName === 'latest_sampling') {
+          this.$refs.latest_sampling.showChart()
         }
       } else {
         this.currStep = 'closeChart'
