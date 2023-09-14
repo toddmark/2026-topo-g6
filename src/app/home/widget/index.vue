@@ -19,6 +19,7 @@
         <network_hardware v-if="chartName === 'network_hardware'" ref="network_hardware" :previewId="previewId"></network_hardware>
         <vlan v-if="chartName === 'vlan'" ref="vlan" :previewId="previewId"></vlan>
         <latest_sampling v-if="chartName === 'latest_sampling'" ref="latest_sampling" :previewId="previewId"></latest_sampling>
+        <port_table v-if="chartName === 'port_table'" ref="port_table" :previewId="previewId"></port_table>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

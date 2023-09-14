@@ -21,6 +21,8 @@ import VlanDialog from '@/app/home/dashboard/widget/vlan/dialog.vue'
 import VlanChart from '@/app/home/dashboard/widget/vlan/chart.vue'
 import Latest_samplingDialog from '@/app/home/dashboard/widget/latest_sampling/dialog.vue'
 import Latest_samplingChart from '@/app/home/dashboard/widget/latest_sampling/chart.vue'
+import Port_tableDialog from '@/app/home/dashboard/widget/port_table/dialog.vue'
+import Port_tableChart from '@/app/home/dashboard/widget/port_table/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -58,6 +60,8 @@ export default {
     VlanChart,
     Latest_samplingDialog,
     Latest_samplingChart,
+    Port_tableDialog,
+    Port_tableChart,
   },
   computed: {
   },

@@ -10,6 +10,7 @@ import Host_hardware from './host_hardware/widgetDetail.vue'
 import Network_hardware from './network_hardware/widgetDetail.vue'
 import Vlan from './vlan/widgetDetail.vue'
 import Latest_sampling from './latest_sampling/widgetDetail.vue'
+import Port_table from './port_table/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -24,7 +25,8 @@ export default {
     Host_hardware,
     Network_hardware,
     Vlan,
-    Latest_sampling
+    Latest_sampling,
+    Port_table,
   },
   computed: {
   },
@@ -99,6 +101,8 @@ export default {
           this.$refs.vlan.showChart()
         } else if(this.chartName === 'latest_sampling') {
           this.$refs.latest_sampling.showChart()
+        } else if(this.chartName === 'port_table') {
+          this.$refs.port_table.showChart()
         }
       } else {
         this.currStep = 'closeChart'

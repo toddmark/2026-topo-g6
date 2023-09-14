@@ -182,6 +182,7 @@
         <network_hardware-dialog v-if="currWidget && currWidget.name === 'network_hardware'" ref="network_hardwareDialog" :key="currWidget.i" :data="currWidget"></network_hardware-dialog>
         <vlan-dialog v-if="currWidget && currWidget.name === 'vlan'" ref="vlanDialog" :key="currWidget.i" :data="currWidget"></vlan-dialog>
         <latest_sampling-dialog v-if="currWidget && currWidget.name === 'latest_sampling'" ref="latest_samplingDialog" :key="currWidget.i" :data="currWidget"></latest_sampling-dialog>
+        <port_table-dialog v-if="currWidget && currWidget.name === 'port_table'" ref="port_tableDialog" :key="currWidget.i" :data="currWidget"></port_table-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
