@@ -65,7 +65,7 @@ export default {
           if(column.column != null){
             value = column.column;
           }
-          this.search.columns.push({ value: value, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum, options: column.options, meta: column.type === 'meta'? true: false });
+          this.search.columns.push({ value: value, type:column.type, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum, options: column.options, meta: column.type === 'meta'? true: false });
         }
       }
     }
@@ -160,7 +160,7 @@ export default {
                     ks.push(enumValue)
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
+                ks && ks.length > 0 && config.filters.push({column: col.value, type:col.type, comparison: "IN", params: ks, condition: "or"})
               } else if(col.options != undefined && col.options.length > 0) {
                 const ks = []
                 for(let option of col.options) {
@@ -168,7 +168,7 @@ export default {
                     ks.push(option.value)
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
+                ks && ks.length > 0 && config.filters.push({column: col.value, type:col.type, comparison: "IN", params: ks, condition: "or"})
               } else if(col.meta) {
                 const ks = []
                 for(let entry of Object.entries(this.resourceNameLabelMap)) {
@@ -176,9 +176,9 @@ export default {
                     ks.push(entry[0])
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({column: col.value, comparison: "IN", params: ks, condition: "or"})
+                ks && ks.length > 0 && config.filters.push({column: col.value, type:col.type, comparison: "IN", params: ks, condition: "or"})
               } else {
-                config.filters.push({column: col.value, comparison: "like", params: this.search.keywords, condition: "or"});
+                config.filters.push({column: col.value, type:col.type, comparison: "like", params: this.search.keywords, condition: "or"});
               }
             }
           }
@@ -216,7 +216,7 @@ export default {
       }
       return enumValue
     },
-    changeHandle(index,val) {
+    changeHandle(index,val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
       this.search.filters[index].comparison = ""
@@ -230,11 +230,11 @@ export default {
             } else if(col.meta) {
               this.search.filters[index].meta = true
             }
+            filter.type = col.type;
             break
           }
         }
       }
-      
     },
     changeCom(index) {
       this.search.filters[index].params = ""

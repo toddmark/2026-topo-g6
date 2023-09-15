@@ -21,7 +21,7 @@
       <div class="filter-group" v-if="search.mode == 'advanced'">
         <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
           <el-col :span="6">
-            <hite-select v-model="filter.column" :options="search.columns" first @change="changeHandle(index, filter.column)">
+            <hite-select v-model="filter.column" :options="search.columns" first @change="(val) => changeHandle(index, val, filter)">
             </hite-select>
           </el-col>
   
