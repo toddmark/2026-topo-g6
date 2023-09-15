@@ -34,8 +34,8 @@ export default {
       if(this.params.chartType != null && this.params.chartType != '') {
         this.settingData.chartType = this.params.chartType
       }
-      if(this.params.showLegend != null) {
-        this.settingData.showLegend = this.params.showLegend
+      if(this.params.graphProps != null) {
+        this.settingData.graphProps = this.params.graphProps
       }
     }
   },

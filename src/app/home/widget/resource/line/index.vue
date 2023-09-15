@@ -47,6 +47,7 @@
         this.myChart = echarts.init(this.$refs.chart)
         this.options = {
           title: {
+            show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
             subtext: '单位：个',
             subtextStyle: {
             },
@@ -56,7 +57,7 @@
             show: false
           },
           legend: {
-            show: false
+            show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1
           },
           grid: {
             top: 60,
@@ -71,6 +72,9 @@
           xAxis: {
             type: 'category',
             data: this.form.map(item => item.label),
+            axisLabel: {
+              hideOverlap: true,
+            },
             axisLine: {
               show: false
             }
@@ -89,6 +93,9 @@
           },
           series: {
             type: 'line',
+            label: {
+              show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+            },
             data: this.form.map(item => item.count)
           }
         }

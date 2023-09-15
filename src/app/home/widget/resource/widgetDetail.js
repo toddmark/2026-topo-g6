@@ -25,19 +25,19 @@ export default {
         id: 0,
         name: 'resource',
         label: "",
-        type: "resource",
         showLabel: '1',
         frequency: 300,
         resource: "",
         chartType: "bar",
-        showLegend: true,
-        description: "",
-        version: 1,
-        flag: "1",
-        updatedBy: "",
-        updatedTime: ""
+        graphProps: ['showUnit'],
       },
       rules: {
+        label: [
+          { required: true, message: '请输入面板名称', trigger: 'blur' }
+        ],
+        resource: [
+          { required: true, message: '请选择资源类型', trigger: 'change' }
+        ]
       },
       activeNames: ['1', '2'],
       step: 1,

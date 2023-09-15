@@ -22,11 +22,20 @@
         form: null,
         options: null,
         isBeeper: false,
+        theme: 'dark'
       }
     },
     mounted() {
       this.init()
       window.addEventListener('resize', this.resize)
+      this.theme = window.localStorage.getItem('theme') || 'dark'
+      const _this = this
+      window.addEventListener("setItemEvent",function(e){
+        if(e.key === "theme"){
+          _this.theme = e.newValue
+          _this.init()
+        }
+      })
     },
     methods: {
       init() {
@@ -37,11 +46,19 @@
             this.form.forEach(item => sum += item.count)
             this.myChart = echarts.init(this.$refs.chart)
             this.options = {
+              title: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
+                subtext: '单位：个',
+                subtextStyle: {
+                },
+                top: 20
+              },
               toolbox: {
                 show: false
               },
               legend: {
-                show: false
+                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                top: 30
               },
               graphic: {
                   type:"group",
@@ -58,7 +75,7 @@
                         lineHeight: 40,
                         fontSize: 32,
                         fontWeight: 600,
-                        fill: 'rgba(255, 255, 255, 1)',
+                        fill: this.theme === 'dark'? 'rgba(255, 255, 255, 1)': 'rgba(38, 38, 38, 1)',
                       }
                     },
                     { // 图形中间文字
@@ -71,17 +88,22 @@
                         lineHeight: 26,
                         fontSize: 14,
                         fontWeight: 400,
-                        fill: 'rgba(255, 255, 255, 0.8)',
+                        fill: this.theme === 'dark'? 'rgba(255, 255, 255, 0.8)': 'rgba(38, 38, 38, 0.8)',
                       }
                     }
                   ]
-              },            
+              }, 
+              tooltip: {
+                formatter(params) {
+                  return params.name + '：' + params.value + '(' + (sum != 0? (100 * params.value / sum).toFixed(2): 0) + '%)'
+                },
+              },           
               series: [
               {
                   type: 'pie',
                   center: ['50%', '50%'],
                   radius: ['30%', '50%'],
-                  data: this.form.map(item => ({value: item.count, name: item.label + '：' + item.count + '(' + (sum != 0? (100 * item.count / sum).toFixed(2): 0) + '%)'})),
+                  data: this.form.map(item => ({value: item.count, name: item.label})),
                   emphasis: {
                     itemStyle: {
                       shadowBlur: 10,
@@ -90,7 +112,12 @@
                     }
                   },
                   label: {
-                    show: this.settingData.showLegend
+                    position: 'inside',
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                    formatter(params) {
+                      return params.value != 0? params.value: ''
+                    },
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   }
                 }
               ]
@@ -109,7 +136,7 @@
             let sum = 0
             this.form.forEach(item => sum += item.count)
             this.options.graphic.children[0].style.text = sum
-            this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label + '：' + item.count + '(' + (100 * item.count / sum).toFixed(2) + '%)'})))
+            this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label})))
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);

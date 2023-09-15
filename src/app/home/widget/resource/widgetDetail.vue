@@ -49,8 +49,12 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="显示标签" v-if="form.chartType !== 'line'">
-                      <hite-checkbox v-model="form.showLegend"></hite-checkbox>
+                    <hite-form-item label="图形属性">
+                      <hite-checkbox-group v-model="form.graphProps">
+                        <hite-checkbox label="showUnit">单位</hite-checkbox>
+                        <hite-checkbox label="showLegend" v-if="form.chartType != 'line'">图例</hite-checkbox>
+                        <hite-checkbox label="showTag">标签</hite-checkbox>
+                      </hite-checkbox-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

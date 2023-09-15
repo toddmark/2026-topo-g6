@@ -56,8 +56,27 @@
           if(res.status == 200) {
             this.form = res.data
             this.myChart = echarts.init(this.$refs.chart)
+            const series = []
+            this.form.forEach((item, index) => {
+              series.push({
+                type: 'bar',
+                name: item.label,
+                data: [{
+                  value: [item.label, item.count], 
+                  itemStyle: {
+                    color: this.colorArray[index % (this.colorArray.length - 1)]
+                  }
+                }],
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  align: 'center',
+                  position: 'top'
+                }
+              })
+            })
             this.options = {
               title: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: '单位：个',
                 subtextStyle: {
                 },
@@ -67,7 +86,7 @@
                 show: false
               },
               legend: {
-                show: true
+                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1
               },
               grid: {
                 top: 60,
@@ -82,6 +101,9 @@
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),
+                axisLabel: {
+                  hideOverlap: true,
+                },
                 axisLine: {
                   show: false
                 }
@@ -98,22 +120,7 @@
                   }
                 }
               },
-              series: {
-                type: 'bar',
-                data: this.form.map((item, index) => (
-                  {
-                    value: item.count, 
-                    itemStyle: {
-                      color: this.colorArray[index % (this.colorArray.length - 1)]
-                    }
-                  }
-                )),
-                label: {
-                  show: this.settingData.showLegend,
-                  align: 'center',
-                  position: 'top'
-                }
-              }
+              series: series
             }
             this.myChart.setOption(this.options, true)
             this.isBeeper = true
@@ -127,15 +134,26 @@
         widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            this.options.xAxis.data = this.form.map(item => item.label)
-            this.options.series.data = this.form.map((item, index) => (
-              {
-                value: item.count, 
-                itemStyle: {
-                  color: this.colorArray[index % (this.colorArray.length - 1)]
+            const series = []
+            this.form.forEach((item, index) => {
+              series.push({
+                type: 'bar',
+                name: item.label,
+                data: [{
+                  value: [item.label, item.count], 
+                  itemStyle: {
+                    color: this.colorArray[index % (this.colorArray.length - 1)]
+                  }
+                }],
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  align: 'center',
+                  position: 'top'
                 }
-              }
-            ))
+              })
+            })
+            this.options.xAxis.data = this.form.map(item => item.label)
+            this.options.series = series
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);

@@ -23,7 +23,7 @@ export default {
         frequency: 300,
         resource: [],
         chartType: "bar",
-        showLegend: true,
+        graphProps: ['showUnit'],
       },
       rules: {
         label: [
@@ -60,7 +60,7 @@ export default {
         this.form.frequency = this.data.frequency
         this.form.resource = this.data.config.resource
         this.form.chartType = this.data.config.chartType
-        this.form.showLegend = this.data.config.showLegend
+        this.form.graphProps = this.data.config.graphProps? this.data.config.graphProps: []
       } else {
         this.form.id = this.data.config.id
         widgetService.queryWidgetById(this.data.config.id).then(res => {

@@ -112,8 +112,27 @@ export default {
   methods: {
     init() {
       this.myChart = echarts.init(this.$refs.chart)
+      const series = []
+      this.form.forEach((item, index) => {
+        series.push({
+          type: 'bar',
+          name: item.label,
+          data: [{
+            value: [item.label, item.count], 
+            itemStyle: {
+              color: this.colorArray[index % (this.colorArray.length - 1)]
+            }
+          }],
+          label: {
+            show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+            align: 'center',
+            position: 'top'
+          }
+        })
+      })
       this.options = {
         title: {
+          show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
           subtext: '单位：个',
           subtextStyle: {
           },
@@ -123,7 +142,7 @@ export default {
           show: false
         },
         legend: {
-          show: true
+          show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1
         },
         grid: {
           top: 60,
@@ -138,6 +157,9 @@ export default {
         xAxis: {
           type: 'category',
           data: this.form.map(item => item.label),
+          axisLabel: {
+            hideOverlap: true,
+          },
           axisLine: {
             show: false
           }
@@ -154,22 +176,7 @@ export default {
             }
           }
         },
-        series: {
-          type: 'bar',
-          data: this.form.map((item, index) => (
-            {
-              value: item.count, 
-              itemStyle: {
-                color: this.colorArray[index % (this.colorArray.length - 1)]
-              }
-            }
-          )),
-          label: {
-            show: this.settingData.showLegend,
-            align: 'center',
-            position: 'top'
-          }
-        }
+        series: series
       }
       this.myChart.setOption(this.options, true)
     },
