@@ -376,6 +376,16 @@ aside {
   }
 }
 
+.native-input {
+  height: 32px;
+  background: var(--input-bg-color);
+  border: 1px solid var(--input-border-color);
+  color: var(--input__inner-color);
+  text-align: center;
+  outline-style: none;
+  border-radius: 4px;
+}
+
 .static-table-container {
   .static-table-wrapper {
     background: transparent;

@@ -93,15 +93,15 @@
           <hite-col :span="24">
             <hite-form-item label="IP范围" prop="ipRangeStart">
               <div class="ips-wrapper">
-                <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="ip-input" />
+                <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="native-input" />
                 <span class="dot">.</span>
-                <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="ip-input" />
+                <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="native-input" />
                 <span class="dot">.</span>
-                <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="ip-input" />
+                <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="native-input" />
                 <span class="dot">.</span>
-                <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="ip-input" />
+                <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="native-input" />
                 <span class="dot split">/</span>
-                <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="ip-input" />
+                <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="native-input" />
               </div>
             </hite-form-item>
           </hite-col>
@@ -166,16 +166,9 @@
       justify-content: flex-start;
       align-items: center;
       overflow: auto;
-      .ip-input {
+      .native-input {
         flex: 1;
         min-width: 30px;
-        height: 32px;
-        background: var(--input-bg-color);
-        border: 1px solid var(--input-border-color);
-        color: var(--input__inner-color);
-        text-align: center;
-        outline-style: none;
-        border-radius: 4px;
       }
       .dot {
         display: inline-block;
