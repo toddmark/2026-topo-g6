@@ -179,6 +179,7 @@
                   }
                 } else { // 单实例
                   if(pageItem.items && pageItem.items.length > 0) {
+                    this.$set(pageItem, 'intervalTime', pageItem.value?.[0].time)
                     this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
                       let preValue = pageItem.value?.[0].preData?.[i.name]
                       let lastValue = pageItem.value?.[0].data?.[i.name]
