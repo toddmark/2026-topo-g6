@@ -435,7 +435,7 @@ export default {
           this.currWidget.frequency = data.frequency
           this.currWidget.i = data.name + randomName(16),
           this.currWidget.config = data
-          this.timeRangeChange(data.timeRange)
+          this.timeRangeChange(data.timeRange, data)
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
@@ -545,7 +545,7 @@ export default {
         })
       }
     },
-    timeRangeChange(val) {
+    timeRangeChange(val, data) {
       if(val === '1') {
         const times = new Date()
         this.currWidget.config.beginTime = times.getTime() - 86400000
@@ -572,8 +572,8 @@ export default {
           this.currWidget.config.endTime = times.getTime()
         }
       } else if(val === 'custom') {
-        this.currWidget.config.beginTime = this.form.beginTime
-        this.currWidget.config.endTime = this.form.endTime
+        this.currWidget.config.beginTime = data.beginTime
+        this.currWidget.config.endTime = data.endTime
       }
     },
     delWidget(item) {

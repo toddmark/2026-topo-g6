@@ -15,6 +15,25 @@ export default {
     }
   },
   data() {
+    const checkTimeRange = (rule, value, callback) => {
+      if (value === null || value === '') {
+        callback(new Error('请选择时间范围'));
+      } else if (value === 'few') {
+        if(this.form.fewHours == null || this.form.fewHours == '' || this.form.fewHours <= 0) {
+          callback(new Error('请选择时间范围'));
+        } else {
+          callback();
+        }
+      } else if (value === 'custom') {
+        if(this.form.beginTime == null || this.form.endTime == null) {
+          callback(new Error('请选择时间范围'));
+        } else {
+          callback();
+        }
+      } else {
+        callback();
+      }
+    }
     return {
       id: null,
       root: "",
@@ -29,7 +48,7 @@ export default {
         timeRange: '1',
         beginTime: null,
         endTime: null,
-        fewHours: 0,
+        fewHours: 1,
         dateTimeRange: null,
         indicatorPageSelected: []
       },
@@ -46,6 +65,9 @@ export default {
         indicatorPageSelected: [
           { required: true, message: '请选择指标', trigger: 'change' }
         ],
+        timeRange: [
+          { required: true, validator: checkTimeRange, trigger: 'change' }
+        ]
       },
       activeNames: ['1', '2'],
       dialogIndicatorVisible: false,
@@ -146,7 +168,12 @@ export default {
           { required: true, message: '请输入别名', trigger: 'blur' }
         ]
       },
-      metricsItemsColumns: []
+      metricsItemsColumns: [],
+      pickerOptions: {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
     }
   },
   created() {
@@ -317,6 +344,7 @@ export default {
           this.timeSelectVisible = false
           this.form.beginTime = new Date(this.timeRangeForm.dateTimeRange[0]).getTime()
           this.form.endTime = new Date(this.timeRangeForm.dateTimeRange[1]).getTime()
+          this.$refs.form.validateField('timeRange');
           this.timeRangeForm.dateTimeRange = null
         } else {
           return false;
@@ -329,26 +357,25 @@ export default {
     },
     focusValid(e) {
       e.target.value = e.target.value.replace(/[^\d]/g,'')
+      if(e.target.value.startsWith('0')) {
+        e.target.value = e.target.value.substring(1)
+      }
       if(e.key == '.') {
         return
       }
       this.form.fewHours = e.target.value
+    },
+    fewHoursBlur() {
+      this.$refs.form.validateField('timeRange');
     },
     timeRangeChange(val) {
       if(val === 'custom') {
         this.timeSelectVisible = true
       }
     },
-    fewHoursChange(v) {
-      const times = new Date()
-      if(v.target.value != null && v.target.value != '') {
-        this.form.fewHours = parseInt(v.target.value)
-        this.form.beginTime = times.getTime() - 3600000 * this.fewHours
-        this.form.endTime = times.getTime()
-      } else {
-        this.form.fewHours = 0
-        this.form.beginTime = times.getTime()
-        this.form.endTime = times.getTime()
+    customClick() {
+      if(this.form.timeRange == 'custom') {
+        this.timeSelectVisible = true
       }
     },
     getIndicatorList(config) {

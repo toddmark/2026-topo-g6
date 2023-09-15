@@ -56,11 +56,11 @@
                         <el-radio label="30">近30天</el-radio>
                         <el-radio label="few">
                           <span>近</span>
-                          <input :value="form.fewHours" @keyup="e => focusValid(e)" class="ip-input" />
+                          <input :value="form.fewHours" @keyup="e => focusValid(e)" class="native-input"  @blur="fewHoursBlur"/>
                           <span>小时</span>
                         </el-radio>
                         <el-radio label="custom">
-                          <span>自定义</span>
+                          <span @click="customClick">自定义</span>
                         </el-radio>
                       </el-radio-group>
                     </hite-form-item>
@@ -124,7 +124,8 @@
             type="datetimerange"
             range-separator="至"
             start-placeholder="开始日期"
-            end-placeholder="结束日期">
+            end-placeholder="结束日期"
+            :picker-options="pickerOptions">
           </el-date-picker>
         </hite-form-item>
       </hite-form>
@@ -211,5 +212,8 @@
 
 <style lang="scss" scoped>
   .widgetDetail-container {
+    .native-input {
+      width: 46px;
+    }
   }
 </style>

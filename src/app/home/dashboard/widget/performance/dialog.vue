@@ -55,11 +55,11 @@
                         <el-radio label="30">近30天</el-radio>
                         <el-radio label="few">
                           <span>近</span>
-                          <input :value="form.fewHours" @keyup="e => focusValid(e)" class="ip-input" />
+                          <input :value="form.fewHours" @keyup="e => focusValid(e)" class="native-input" @blur="fewHoursBlur"/>
                           <span>小时</span>
                         </el-radio>
                         <el-radio label="custom">
-                          <span>自定义</span>
+                          <span @click="customClick">自定义</span>
                         </el-radio>
                       </el-radio-group>
                     </hite-form-item>
@@ -120,7 +120,8 @@
             type="datetimerange"
             range-separator="至"
             start-placeholder="开始日期"
-            end-placeholder="结束日期">
+            end-placeholder="结束日期"
+            :picker-options="pickerOptions">
           </el-date-picker>
         </hite-form-item>
       </hite-form>
@@ -204,13 +205,7 @@
 <script src="./dialog.js"></script>
 
 <style lang="scss" scoped>
-  .ip-input {
+  .native-input {
     width: 46px;
-    height: 32px;
-    background: #21242C;
-    border: 1px solid #495778;
-    color: #fff;
-    outline-style: none;
-    border-radius: 4px;
   }
 </style>
