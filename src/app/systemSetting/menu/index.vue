@@ -114,40 +114,14 @@
                     <hite-col :span="12" class="avater-col">
                       <hite-row>
                         <hite-form-item label="菜单图标">
-                          <!-- <hite-input v-if="form.icon == ''" v-model="form.icon"></hite-input> -->
-                          <div class="avater">
-                            <img-setting
-                              @finish="upfinish"
-                              category="menu.icon"
-                              :imgSize="24"
-                              :disabled="isReadonly"
-                              insetType="menu"
-                              ref="imgupload"
-                            >
-                              <div :class="['avater-img', {normal: !isReadonly}]">
-                                <img
-                                  :src="'ops/api/v1/icon/download/' + form.icon"
-                                  v-if="form.icon"
-                                  style="height: 100%; width: 100%; border-radius: 8px;"
-                                />
-                                <img
-                                  src="ops/api/v1/icon/download/sys_menu_default"
-                                  v-else
-                                  style="height: 100%; width: 100%; border-radius: 8px;"
-                                />
-                                <div class="img-cover" @click.stop="deleteImg" v-if="!isReadonly">
-                                  <svg-icon
-                                    class="icon-item white-close"
-                                    icon-class="white-close"
-                                    title="关闭"
-                                  />
-                                </div>
-                              </div>
-                            </img-setting>
-                            <div class="avater-word" v-if="form.icon == ''  && !isReadonly">
+                          <img-setting v-model="form.icon" category="menu.system" :imgSize="24" :disabled="isReadonly">
+                            <template #blank>
+                              <img src="ops/api/v1/icon/download/sys_menu_default" style="height: 100%; width: 100%; border-radius: 8px;"/>
+                            </template>
+                            <!-- <div class="avater-word" v-if="icon == '' && !disabled">
                               <span>(请上传图片,尺寸16*16像素)</span>
-                            </div>
-                          </div>
+                            </div> -->
+                          </img-setting>
                         </hite-form-item>
                       </hite-row>
                     </hite-col>
