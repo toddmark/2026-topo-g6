@@ -816,6 +816,7 @@
             boundaryGap: false,
             data: xAxisArr,
             axisLabel: {
+              hideOverlap: true,
               // formatter: '{MM}-{dd} {hh}:{mm}'
               formatter: function (value, index) {
                   return utils.timestampToString(value, 'MM-dd HH:mm')

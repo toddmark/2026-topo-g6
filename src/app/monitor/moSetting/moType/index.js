@@ -259,6 +259,7 @@ export default {
           }
           this.$nextTick(() => {
             this.originalData = JSON.stringify(this.meta)
+            console.log('this.meta.name:', this.meta.name);
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
         } else {
@@ -512,7 +513,7 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.refreshResourceTree()
+                this.refreshResourceTree(true)
                 this.tabName = 'overview'
               } else
                 this.$message.error(res.message)
@@ -524,7 +525,7 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.refreshResourceTree()
+                this.refreshResourceTree(true)
                 this.tabName = 'overview'
               } else
                 this.$message.error(res.message)

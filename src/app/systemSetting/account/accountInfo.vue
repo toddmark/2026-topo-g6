@@ -83,14 +83,6 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="微信">
-                      <div v-show="false === weiXin">未绑定</div>
-                      <div v-show="true === weiXin">已绑定</div>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
                       <hite-input
                         v-model="form.email"
@@ -99,12 +91,8 @@
                       />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="钉钉">
-                      <div v-show="false === dingDing">未绑定</div>
-                      <div v-show="true === dingDing">已绑定</div>
-                    </hite-form-item>
-                  </hite-col>
+                </hite-row>
+                <hite-row>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">

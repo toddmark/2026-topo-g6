@@ -61,7 +61,10 @@
           },
           xAxis: {
             type: 'category',
-            data: this.data.dataSource.xAxis
+            data: this.data.dataSource.xAxis,
+            axisLabel: {
+              hideOverlap: true,
+            },
           },
           yAxis: {
             type: 'value',

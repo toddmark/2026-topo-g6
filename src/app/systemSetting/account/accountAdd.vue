@@ -83,46 +83,12 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="微信">
-                      <a
-                        @click="(dialogQRCodeVisible = true), (weiXin = true)"
-                        style="color: #39adff"
-                        v-show="false === weiXin"
-                        >未绑定</a
-                      >
-                      <a
-                        @click="weiXin = false"
-                        style="color: #39adff"
-                        v-show="true === weiXin"
-                        >已绑定</a
-                      >
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
                     <hite-form-item label="邮箱" prop="email">
                       <hite-input
                         v-model="form.email"
                         maxlength="100"
                         placeholder="请输入"
                       />
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="钉钉">
-                      <a
-                        @click="(dialogQRCodeVisible = true), (dingDing = true)"
-                        style="color: #39adff"
-                        v-show="false === dingDing"
-                        >未绑定</a
-                      >
-                      <a
-                        @click="dingDing = false"
-                        style="color: #39adff"
-                        v-show="true === dingDing"
-                        >已绑定</a
-                      >
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

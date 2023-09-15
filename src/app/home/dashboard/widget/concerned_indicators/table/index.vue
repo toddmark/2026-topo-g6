@@ -100,7 +100,7 @@
                 const metricsItem = this.metricsItems.find(mi => mi.name === item[0])
                 return {
                   name: item[0], 
-                  label: item[1], 
+                  label: metricsItem && metricsItem.unit? item[1] + '('+ metricsItem.unit +')': item[1], 
                   width: 100,
                   type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
                   enum: metricsItem && metricsItem.dict? metricsItem.dict: ''

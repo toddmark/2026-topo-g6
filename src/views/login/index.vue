@@ -512,12 +512,12 @@ export default {
         color: #262626;
         line-height: 22px;
         text-align: center;
-        width: 210px;
+        width: 220px;
         margin: 0 auto;
       }
       .certificate-steps {
         margin: 25px auto 0;
-        width: 210px;
+        width: 220px;
         .step-item {
           display: flex;
           align-items: stretch;
