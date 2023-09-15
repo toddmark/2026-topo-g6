@@ -40,7 +40,7 @@
     },
     methods: {
       init() {
-        this.myChart = echarts.init(document.getElementById('main' + this.index))
+        this.myChart = echarts.init(document.getElementById('main' + this.index), 'hiteTheme')
         this.myChart.setOption({
           title: this.data.dataSource.title,
           toolbox: {

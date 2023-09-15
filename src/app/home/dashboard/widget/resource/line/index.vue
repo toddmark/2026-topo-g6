@@ -33,7 +33,7 @@
         widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            this.myChart = echarts.init(this.$refs.chart)
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             this.options = {
               title: {
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,

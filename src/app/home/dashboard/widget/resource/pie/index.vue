@@ -44,7 +44,7 @@
             this.form = res.data
             let sum = 0
             this.form.forEach(item => sum += item.count)
-            this.myChart = echarts.init(this.$refs.chart)
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             this.options = {
               title: {
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
