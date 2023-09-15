@@ -394,6 +394,9 @@ export default {
     },
     openMenu(tag, e) {
       this.activeMenu = tag;
+      if(!this.isActive(tag.path)){
+        return;
+      }
       // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
       // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
       let _menu = document.querySelector('#cm'+this.customMenuId);

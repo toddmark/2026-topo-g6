@@ -122,7 +122,7 @@ export default {
         dictionaryService.deleteDictionarys(row.name).then(res => {
           if (res.status === 200) {
             this.$message({
-              message: res.message,
+              message: "删除成功",
               type: 'success'
             });
           } else {
