@@ -4,6 +4,8 @@
 
 <script>
 import websocket from "@/utils/websocket.js";
+import { createUniqueString } from "@/utils/index.js";
+
 export default {
     name: 'HiteBeeper',
     model:{
@@ -31,7 +33,7 @@ export default {
         },
     },
     data() {
-        let identify = (this.id != null && this.id != "")? this.id:new Date().getTime();
+        let identify = (this.id != null && this.id != "")? this.id: createUniqueString();
         return {
             bType: this.type,
             identify: "'" + identify + "'",

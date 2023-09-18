@@ -129,6 +129,7 @@
           padding: 0 18px 0 20px;
           background: transparent;
           border: 1px solid var(--dashboard-widget-item-border);
+          border-top: 0 none;
           border-radius: 8px 8px 0 0;
           z-index: -1;
           opacity: 0;
@@ -136,6 +137,7 @@
         }
         .widget-item-body {
           border-radius: 8px;
+          border-top: 1px solid var(--dashboard-widget-item-border);
         }
         &:hover {
           border-radius: 0;
