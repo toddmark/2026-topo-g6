@@ -1,6 +1,5 @@
 import LeftRightTemplate from '@/components/template/left-right-template';
 import imgSetting from '@/app/components/imgSetting'
-import iconService from "@/api/icon/iconService.js";
 import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
@@ -166,15 +165,6 @@ export default {
       this.isPropEdit = false
       this.propForm.source = this.meta.name
       this.addPropertiesVisible = true
-    },
-    upfinish(code) {
-      this.meta.icon = code
-      this.code = code
-    },
-    deleteImg() {
-      this.code = ''
-      this.meta.icon = ''
-      this.$refs.imgupload.resetUpload()
     },
     getTreeData() {
       return metaService.getResourceTree().then(res => {
@@ -499,10 +489,6 @@ export default {
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {
         if (valid) {
-          if(this.code) {
-            await iconService.confirmUpload(this.code)
-            this.meta.icon = this.code
-          }
           if (this.meta.label == '')
             this.meta.label = this.meta.name
           

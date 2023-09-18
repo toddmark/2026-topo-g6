@@ -22,7 +22,7 @@
             <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px;" />
           </template>
           <template v-else>
-            <slot name="blank"></slot>
+            <div class="img-noImg"><slot name="blank"></slot></div>
           </template>
           <div class="img-cover" @click.stop="deleteImg" v-if="!disabled"><svg-icon class="icon-item white-close" icon-class="white-close" title="关闭" />
           </div>
@@ -160,6 +160,17 @@ export default {
           vertical-align: 0.105em;
         }
       }
+      
+    .img-noImg {
+      width: 80px;
+      height: 80px;
+      border: 1px dashed #55617D;
+      border-radius: 8px 8px 8px 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
 .imgSetting-container {
   padding: 8px;
   background: #21242C;
