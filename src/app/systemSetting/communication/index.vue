@@ -48,7 +48,7 @@
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="重试次数" prop="retries">
-                          <el-input-number v-model="form.retries" controls-position="right"></el-input-number>
+                          <el-input-number v-model="form.retries" :min="0" controls-position="right"></el-input-number>
                         </hite-form-item>
                       </el-row>
                     </el-col>

@@ -412,6 +412,9 @@
       confirmAlarm() {
         this.$refs.confirmForm.validate(async (valid) => {
           if (valid) {
+            if(this.confirmForm.fileCode) {
+              await fileService.confirmUpload(this.confirmForm.fileCode)
+            }
             alarmService.confirmAlarm(this.confirmForm).then(res => {
               if(res.status === 200) {
                 this.$message({

@@ -201,7 +201,7 @@
                 type: 'slider',
                 orient: 'horizontal',
                 bottom: 40,
-                yAxisIndex: [0, 1]
+                xAxisIndex: 0,
               }],
               grid: {
                 left: '3%',

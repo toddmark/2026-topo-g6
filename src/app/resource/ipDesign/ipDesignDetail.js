@@ -168,6 +168,15 @@ export default {
       }
     },
     confirmIpDesign() {
+      if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == '' 
+        || this.ip4 == null || this.ip4 == '' || this.ip5 == null || this.ip5 == ''
+      ) {
+        this.$message({
+          message: '请输入完整的IP规划！',
+          type: 'warning'
+        });
+        return
+      }
       this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
       this.ipDesignForm.ipRangeEnd = this.ip5
       ipDesignService.addIpDesign({
