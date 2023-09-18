@@ -35,18 +35,10 @@
                     <el-row>
                       <hite-form-item label="头像">
                         <div class="avater">
-                          <img-setting @finish="upfinish" category="avatar" insetType="avatar" ref="imgupload">
-                            <div class="avater-img">
-                              <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%; border-radius: 8px;" />
-                              <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />                         
-                              <div class="img-cover" @click.stop="deleteImg">
-                                <svg-icon
-                                  class="icon-item white-close"
-                                  icon-class="white-close"
-                                  title="关闭"
-                                />
-                              </div>
-                            </div>
+                          <img-setting ref="imgSetting" v-model="form.avatar" :category="'avatar.default'">
+                            <template #blank>
+                              <img src="@/icons/img/avatar.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
+                            </template>
                           </img-setting>
                           <div class="avater-sex">
                             <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': ''}" @click="form.gender = '1'">

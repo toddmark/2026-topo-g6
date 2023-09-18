@@ -222,15 +222,6 @@ export default {
         }
       })
     },
-    upfinish(code) {
-      this.asset.icon = code
-      this.code = code
-    },
-    deleteImg() {
-      this.code = ''
-      this.asset.icon = ''
-      this.$refs.imgupload.resetUpload()
-    },
     getTreeData() {
       return assetService.getAssetTree().then(res => {
         if (res.status == 200) {

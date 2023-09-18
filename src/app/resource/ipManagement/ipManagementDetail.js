@@ -1,5 +1,4 @@
 import ipManagementService from '@/api/ip/ipManagementService.js';
-import iconService from "@/api/icon/iconService.js";
 import imgSetting from '@/app/components/imgSetting'
 import ResourceMeta from '@/app/components/meta/resource/index.vue'
 

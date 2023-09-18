@@ -28,11 +28,12 @@ const batchConfirmUpload = (codeList) => {
   })
 }
 
-const queryIconList = (params) => {
+const queryIconList = (category) => {
+  const config = { category: category, filters: [] , pageNum:1, pageSize: 9999 }
   return opsRequest({
     url: '/api/v1/icon/list',
     method: 'post',
-    data: params
+    data: config
   })
 }
 

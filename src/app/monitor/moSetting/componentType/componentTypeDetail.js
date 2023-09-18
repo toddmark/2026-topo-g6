@@ -1,5 +1,4 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
-import iconService from "@/api/icon/iconService.js";
 import imgSetting from '@/app/components/imgSetting'
 
 export default {
@@ -93,10 +92,6 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(this.code) {
-            await iconService.confirmUpload(this.code)
-            this.form.icon = this.code
-          }
           if (this.form.label == '')
             this.form.label = this.form.name 
 
@@ -123,10 +118,6 @@ export default {
           return false;
         }
       });
-    },
-    upfinish(code) {
-      this.form.icon = code
-      this.code = code
     },
     openPropDialog(data) {
       this.propDetailData = data

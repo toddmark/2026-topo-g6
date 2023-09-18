@@ -1,5 +1,4 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
-import iconService from "@/api/icon/iconService.js";
 import imgSetting from '@/app/components/imgSetting'
 
 export default {
@@ -138,12 +137,6 @@ export default {
             });
             return false;
           }
-
-          if(this.code) {
-            await iconService.confirmUpload(this.code)
-            this.form.icon = this.code
-          }
-
           componentTypeService.editComponentType(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -160,15 +153,6 @@ export default {
           return false;
         }
       });
-    },
-    upfinish(code) {
-      this.form.icon = code
-      this.code = code
-    },
-    deleteImg() {
-      this.code = ''
-      this.form.icon = ''
-      this.$refs.imgupload.resetUpload()
     },
     createProperties() {
       this.isPropEdit = false

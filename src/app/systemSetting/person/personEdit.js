@@ -1,7 +1,6 @@
 
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
-import iconService from "@/api/icon/iconService.js";
 import OrgTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 
@@ -38,7 +37,6 @@ export default {
           { validator: validateIdCard, trigger: 'blur' }
         ],
       },
-      code: '',
       accountItems: null,
       activeNames: ['1'],
       dialogAccountVisible: false,
@@ -67,21 +65,8 @@ export default {
   created() {
     this.id = this.$route.params.id
     this.getData()
-    // this.getAccountData()
   },
   methods: {
-    upfinish(code) {
-      this.code = code
-      this.form.avatar =  this.code
-    },
-    uploadImg() {
-      this.$refs.fileInput.click()
-    },
-    deleteImg() {
-      this.code = ''
-      this.form.avatar = ''
-      this.$refs.imgupload.resetUpload()
-    },
     loadPage(config) {
       let filters = [];
       let staticFilter = {filters: [{column: "userId", comparison: "IS_N",condition: "OR"}, {
@@ -176,10 +161,7 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(this.code) {
-            await iconService.confirmUpload(this.code)
-            this.form.avatar = this.code
-          }
+          this.$refs.imgSetting.confirm();
           personService.editPerson(this.form).then(res => {
             if(res.status === 200) {
               this.$message({

@@ -3,7 +3,6 @@ import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSetting from '@/app/components/imgSetting'
 import formSelect from '@/app/components/form/select'
-import iconService from "@/api/icon/iconService.js";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 
 export default {
@@ -197,15 +196,9 @@ export default {
       this.toAdd = false
       this.isSelectNodeLeaf = false
     },
-    // upfinish(code) {
-    //   this.form.icon = code
-    //   this.iconList[this.form.name] = code
-    // },
-    // deleteImg() {
-    //   this.form.icon = ""
-    //   Reflect.deleteProperty(this.iconList, this.form.name)
-    //   this.$refs.imgupload.resetUpload()
-    // },
+    iconChange(){
+
+    },
     canEditor() {
       this.edite = true
     },
@@ -412,15 +405,10 @@ export default {
     saveMenu() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(Object.keys(this.iconList).length > 0) {
-            await iconService.batchConfirmUpload(Object.values(this.iconList))
-          }
+          this.$refs.imgSetting.confirm();
           menuService.saveMenu(this.treeData).then(res => {
             if (res.status === 200) {
-              this.$message({
-                message: res.message,
-                type: 'success'
-              })
+              this.$message.success("保存成功");
               location.reload()
             } else
               this.$message.error(res.message)

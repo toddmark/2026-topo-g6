@@ -42,31 +42,6 @@
                                 </hite-col>
                                 <hite-col :span="12" class="avater-col">
                                   <hite-row>
-                                    <hite-form-item label="类型图标">
-                                      <div class="avater">
-                                        <img-setting @finish="upfinish" category="motype.icon" ref="imgupload">
-                                          <div class="avater-img" v-if="asset.icon">
-                                            <img :src="'ops/api/v1/icon/download/' + asset.icon"
-                                              style="height: 100%; width: 100%; border-radius: 8px;" />
-                                            <div class="img-cover" @click.stop="deleteImg">
-                                              <svg-icon class="icon-item white-close" icon-class="white-close"
-                                                title="关闭" />
-                                            </div>
-                                          </div>
-                                          <div class="avater-noImg" v-else>
-                                            <svg-icon icon-class="close-white"
-                                              style="transform: rotate(45deg); width: 16px; height: 16px;"></svg-icon>
-                                          </div>
-                                        </img-setting>
-                                        <div class="avater-word" v-if="!asset.icon">
-                                          <span>(请上传图片,尺寸24*24像素)</span>
-                                        </div>
-                                      </div>
-                                    </hite-form-item>
-                                  </hite-row>
-                                </hite-col>
-                              </hite-row>
-                              <hite-row>                    
                                 <hite-col :span="12">
                                   <hite-form-item label="父类型" prop="parent">
                                     <hite-input :value="asset.parent ? assetList[asset.parent].label : ''"
@@ -78,6 +53,8 @@
                                     <form-select v-model="asset.settings.form.config" :category="'asset'"
                                       :meta="asset.name"></form-select>
                                   </hite-form-item>
+                                </hite-col>
+                                  </hite-row>
                                 </hite-col>
                               </hite-row>
                               <hite-row>

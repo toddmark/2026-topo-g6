@@ -1,17 +1,17 @@
 <template>
     <el-popover popper-class="imgSetting-container" placement="bottom-start" width="400" v-model="show" trigger="click" :disabled="disabled" @hide="hidePopover">
       <div class="title">
-        <a @click="uploadImg">上传</a>
-        <a @click="comfirmUpload" :class="[{ active: sysCode != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
+        <a @click="openUpload">上传</a>
+        <a @click="confirmSelect" :class="[{ active: temp != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
       </div>
       <form ref="fileform">
-        <input type="file" ref="fileInput" style="display: none;" @change="fileChange" />
+        <input type="file" ref="fileInput" style="display: none;" @change="uploaded" />
       </form>
       <div class="main">
         <div class="main-pic">
           <div v-for="item in codeList" :key="item" class="pic-frame"
             :style="'width:' + imgSize + 'px;height:' + imgSize + 'px; padding:' + Math.ceil(imgSize / 7) + 'px;'"
-            :class="{ active: sysCode == item }" @click="e => picClick(item, e)">
+            :class="{ active: select == item }" @click="e => onSelect(item, e)">
             <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
           </div>
         </div>
@@ -24,7 +24,7 @@
           <template v-else>
             <div class="img-noImg"><slot name="blank"></slot></div>
           </template>
-          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled"><svg-icon class="icon-item white-close" icon-class="white-close" title="关闭" />
+          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled"><svg-icon class="icon-item white-close" icon-class="white-close"/>
           </div>
         </div>
       </template>
@@ -65,15 +65,14 @@ export default {
   data() {
     return {
       icon:"",
-      select:"",
+      select: "",
       codeList: [],
-      cusCode: '',
-      sysCode: '',
-      show: false
+      show: false,
+      cache: {}
     }
   },
   watch: {
-    value:{
+    value: {
       handler(val){
         this.icon = val;
       }
@@ -86,56 +85,61 @@ export default {
   },
   created() {
     this.icon = this.value;
-    const config = { filters: [] }
-    config.category = this.category;
-    config.pageNum = 1
-    config.pageSize = 1000
-    iconService.queryIconList(config).then(res => {
+    iconService.queryIconList(this.category).then(res => {
       this.codeList = res.data.rows.map(row => row.code)
     })
   },
   mounted() {
   },
   methods: {
-    picClick(code, e) {
-      this.sysCode = code
-    },
-    uploadImg() {
+    openUpload() {
       this.$refs.fileInput.click()
     },
-    comfirmUpload() {
-      if (this.sysCode === null || this.sysCode === '') {
-        return
-      }
-      this.$emit('change', this.sysCode)
-      this.code = "";
-      this.show = false
-    },
-    fileChange(e) {
+    uploaded(e) {
       const file = e.target.files[0]
       if (file) {
         const formData = new FormData()
         formData.append('file', file)
         iconService.upload(formData, this.category).then(res => {
           if (res.status == 200) {
-            this.cusCode = res.data
-            this.$emit('finish', this.cusCode)
+            this.deleteCache(this.icon);
+            this.icon = res.data;
+            this.cache[this.icon] = "1";
+            this.hidePopover();
           } else {
             this.$message.error(res.message);
           }
         })
       }
     },
-    hidePopover() {
-      this.cusCode = ''
-      this.sysCode = ''
-      this.select = "";
+    onSelect(code, e) {
+      this.select = code
     },
-    resetUpload() {
-      this.$refs.fileform.reset()
+    confirmSelect() {
+      if (this.select === null || this.select === '') {
+        return
+      }
+      this.icon = this.select;
+      this.hidePopover();
+    },
+    hidePopover() {
+      this.select = "";
+      this.show = false;
     },
     deleteImg(){
+      this.deleteCache(this.icon);
       this.icon = "";
+      this.$refs.fileform.reset();
+    },
+    deleteCache(key){
+      if(key != null && key != ""){
+        Reflect.deleteProperty(this.cache, key);
+      }
+    },
+    confirm(){
+      if(Object.keys(this.cache).length > 0) {
+        iconService.batchConfirmUpload(Object.keys(this.cache));
+      }
     }
   }
 }
