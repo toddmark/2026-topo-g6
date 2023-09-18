@@ -217,7 +217,7 @@ export default {
           maxY = w.y
         }
       })
-      this.widgets.push({
+      const tempItem = {
         x: 0,
         y: maxY,
         width: 12,
@@ -232,6 +232,10 @@ export default {
         config: {
           ...item.config
         }
+      }
+      this.widgets.push(tempItem)
+      this.$nextTick(() => {
+        this.settingWidget(tempItem)
       })
     },
     confirmWidget() {
@@ -249,7 +253,7 @@ export default {
           maxY = w.y
         }
       })
-      this.widgets.push({
+      const tempItem = {
         x: 0,
         y: maxY,
         width: 12,
@@ -265,8 +269,12 @@ export default {
           ...selectedWidget,
           hasSetting: false
         }
-      })
+      }
+      this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
+      this.$nextTick(() => {
+        this.settingWidget(tempItem)
+      })
     },
     renameDashboard(item) {
       this.renameId = item.id

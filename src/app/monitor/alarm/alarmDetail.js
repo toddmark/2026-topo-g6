@@ -101,7 +101,7 @@ export default {
           this.form = res.data? res.data: {}
           if(res.data) {
             this.$set(this.form, 'duration', this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.alarmTime))
-            this.getMetrics()
+            this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
           }
           if(this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true

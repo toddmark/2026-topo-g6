@@ -91,7 +91,8 @@ export default {
       },
       filterExpressVisible: false,
       filterConditions: null,
-      queryResourceClass: ''
+      queryResourceClass: '',
+      columnOptions: []
     }
   },
   created() {
@@ -132,8 +133,18 @@ export default {
     showFilterExpressDialog(row, index) {
       if(row.condition) {
         this.filterConditions = JSON.parse(row.condition)
+        this.columnOptions = []
+        let res = this._getMetaClass(row.resourceClass)
+        if (JSON.stringify(res.properties) == "{}") {
+          this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
+        } else {
+          for (var key in res.properties) {
+            this.columnOptions.push({ label: res.properties[key].label, value: res.properties[key].name })
+          }
+        }
       } else {
         this.filterConditions = null
+        this.columnOptions = []
       }
       this.filterExpressVisible = true
     }

@@ -452,6 +452,12 @@ aside {
       }
     }
 
+    .headerCellClassNameDis {
+      .cell {
+        visibility: hidden;
+      }
+    }
+
     .rowClassName {
       background: var(--row-class-name-bg);
       color: var(--row-class-name-color);

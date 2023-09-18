@@ -321,6 +321,19 @@ export default {
     },
     setCurrentRow(row) {
       this.$refs.table.setCurrentRow(row)
+    },
+    headerCellClassNameFun({columnIndex}) {
+      let selectIndex = -1
+      if(this.config.selectMode == 'multi' && !this.readonly && this.disabled) {
+        selectIndex = 0
+        if(this.config.showIndex) {
+          selectIndex = 1
+        }
+      }
+      if(selectIndex > -1 && columnIndex === selectIndex) {
+        return 'headerCellClassNameDis'
+      }
+      return 'headerCellClassName'
     }
   },
   computed: {

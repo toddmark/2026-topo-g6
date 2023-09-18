@@ -12,7 +12,7 @@
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
-        @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" header-cell-class-name="headerCellClassName"
+        @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" :header-cell-class-name="headerCellClassNameFun"
         row-class-name="rowClassName" cell-class-name="cellClassName" class="static-table-wrapper"
         :span-method="config.spanMethod"
         v-if="config.columns && config.columns.length > 0">

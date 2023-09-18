@@ -157,11 +157,6 @@
       <div class="dialog-wrapper">
         <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form dialog-form">
             <hite-row>
-              <hite-form-item label="告警频率" prop="interval">
-                <hite-select v-model="tempAlarmRuleData.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
-              </hite-form-item>
-            </hite-row>
-            <hite-row>
               <hite-form-item label="状态频率" prop="catInterval">
                 <hite-select v-model="tempAlarmRuleData.catInterval" enum="monitor_detector_interval"></hite-select>
               </hite-form-item>
@@ -260,13 +255,7 @@
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
-                      <!-- <hite-row>
-                        <hite-col :span="12">
-                          <hite-form-item label="告警频率" prop="interval">
-                            <hite-select v-model="newAlarmRuleForm.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
-                          </hite-form-item>
-                        </hite-col>
-                        <hite-col :span="12">
+                      <!-- <hite-col :span="12">
                           <hite-form-item label="状态频率" prop="catInterval">
                             <hite-select v-model="newAlarmRuleForm.catInterval" enum="monitor_detector_interval"></hite-select>
                           </hite-form-item>

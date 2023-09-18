@@ -92,9 +92,6 @@ export default {
         ],
       },
       alarmRuleRules: {
-        interval: [
-          { required: true, message: '请选择告警频率', trigger: 'change' }
-        ],
         catInterval: [
           { required: true, message: '请选择状态频率', trigger: 'change' }
         ],
@@ -105,7 +102,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
-          { name: "interval", label: "告警频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
@@ -116,7 +113,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:80},
-          { name: "interval", label: "告警频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         operation:{
           width: 80,
@@ -163,7 +160,6 @@ export default {
         level: 3,
         alarmDelay: 0,
         recoverDelay: 0,
-        // interval: 300,
         // catInterval: 0,
         manualRecover: false,
         expressions: {},
@@ -296,7 +292,6 @@ export default {
             return this.tempAlarmRuleData.id === item.id
           })
           if(findIndex > -1) {
-            this.form.detectors[findIndex].interval = this.tempAlarmRuleData.interval
             this.form.detectors[findIndex].catInterval = this.tempAlarmRuleData.catInterval
           }
           if(this.alarmRulePage[this.tempAlarmRuleData.indicator.name] && this.alarmRulePage[this.tempAlarmRuleData.indicator.name].length > 0 ) {
@@ -306,7 +301,6 @@ export default {
             if(findIndex > -1) {
               const row = this.alarmRulePage[this.tempAlarmRuleData.indicator.name][findIndex]
               if(row) {
-                row.interval = this.tempAlarmRuleData.interval
                 row.catInterval = this.tempAlarmRuleData.catInterval
               }
             }
@@ -493,15 +487,6 @@ export default {
         this.indicatorPage.forEach(ip => {
           if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
             this.$refs.indicatorTable.toggleRowSelection(ip, true)
-            const minInterval = this.alarmRulePage[ip.indicator][0].interval
-            this.alarmRulePage[ip.indicator].forEach(item => {
-              if(item.interval < minInterval) {
-                minInterval = item.interval
-              }
-            })
-            if(ip.interval > minInterval) {
-              ip.interval = minInterval
-            }
           }
         })
       }
@@ -598,7 +583,6 @@ export default {
 
       }
       selection.forEach(item => {
-        item.interval = 300
         item.catInterval = 0
         this.alarmRulePage[this.activeIndicator].push(item)
       })
@@ -715,7 +699,6 @@ export default {
                 level: 3,
                 alarmDelay: 0,
                 recoverDelay: 0,
-                // interval: 300,
                 // catInterval: 0,
                 manualRecover: false,
                 expressions: {},
@@ -726,7 +709,6 @@ export default {
                 description: "",
               }
               // this.templateChange(this.form.id)
-              res.data.interval = 300
               res.data.catInterval = 0
               if(!this.alarmRulePage[this.activeIndicator]) {
                 this.$set(this.alarmRulePage, this.activeIndicator, [])
