@@ -87,7 +87,7 @@
               <div class="step-item-text">
                 <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传License证书</span>
                 <form ref="fileform" style="display: none;">
-                  <input type="file" ref="fileInput" @change="fileChange" />
+                  <input type="file" ref="fileInput" accept=".lic" @change="fileChange" />
                 </form>
                 <div class="file-list" v-if="certificateSuccess">
                   <i class="el-icon-document"></i>
