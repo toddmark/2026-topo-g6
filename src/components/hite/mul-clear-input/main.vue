@@ -169,10 +169,11 @@ export default {
       max-width: 100%;
       align-items: center;
       border-radius: 4px 4px 4px 4px;
+      cursor: pointer;
       .el-select__tags-text {
         font-size: 14px;
         font-weight: 400;
-        color: var(--input__inner-color);
+        color: #18AFFF;
         line-height: 24px;
       }
       .el-icon-close {

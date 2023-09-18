@@ -30,7 +30,7 @@
               {{ lurgencyCount }}
             </div>
             <div class="alarm-level-label">
-              较急
+              普通
             </div>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
@@ -41,7 +41,7 @@
               {{ generalCount }}
             </div>
             <div class="alarm-level-label">
-              一般
+              警告
             </div>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>

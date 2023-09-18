@@ -487,6 +487,12 @@ aside {
             border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
           }
         }
+        &.is-indeterminate {
+          .el-checkbox__inner { 
+            background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
+            border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
+          }
+        }
       } 
     }
 

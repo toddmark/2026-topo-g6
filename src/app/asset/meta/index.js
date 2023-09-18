@@ -22,7 +22,6 @@ export default {
     return {
       filterText: '',
       root: "",
-      assetList: null,
       treeData: [],
       treeDataCopy: [],
       defaultProps: {
@@ -175,8 +174,12 @@ export default {
     },
   },
   created() {
-    this.assetList = this.$store.getters.assetMeta
     this.getData()
+  },
+  computed: {
+    assetList() {
+      return this.$store.getters.assetMeta
+    }
   },
   methods: {
     openPropDialog(data) {
