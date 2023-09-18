@@ -85,18 +85,6 @@ export default {
         return this.$store.getters.accountMap[id]
       }
     },
-    getMeta(name, column, row) {
-      if(name == null || name == '') {
-        return ''
-      } else {
-        let type = this._getMetaClass(name, column.metaTemplate);
-        if(type != null){
-          return type.label;
-        }else{
-          return name;
-        }
-      }
-    },
     sortChange(params) {
       let sort = null;
       if (params.order != null) {

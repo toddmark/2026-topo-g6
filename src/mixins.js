@@ -249,6 +249,18 @@ Vue.mixin({
     _getMetaClass(name, template) {
       return meta.getMetaClass(name, template);
     },
+    _getMetaLabel(name, template) {
+      if(name == null || name == '') {
+        return ''
+      } else {
+        let type = this._getMetaClass(name, template);
+        if(type != null){
+          return type.label;
+        }else{
+          return name;
+        }
+      }
+    },
     _getMetaForm(name, template, type) {
       return formUtils.getMetaForm(name, template, type);
     },
