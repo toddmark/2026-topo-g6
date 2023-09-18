@@ -95,6 +95,8 @@
       :timeout="settingData.frequency"
       @beep="repaitTable"
     ></hite-beeper>
+    <hite-beeper v-show="false" type="websocket" topics="alarm_change"
+      @beep="repaitTable"></hite-beeper>
   </hite-form>
 </template>
 <script>

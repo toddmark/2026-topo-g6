@@ -3,6 +3,17 @@
     <div class="chart-wrapper">
       <div class="chart-head clearfix">
         <div class="alarm-level">
+          <div class="alarm-level-wrapper">
+            <div class="alarm-level-count">
+              {{ urgencyCount + seniorCount + lurgencyCount + generalCount + hintCount }}
+            </div>
+            <div class="alarm-level-label">
+              总数
+            </div>
+            <i class="level-check iconfont">&#xe63a;</i>
+          </div>
+        </div>
+        <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 5}" @click="filterAlarm(5)">
             <div class="alarm-level-count urgency">
               {{ urgencyCount }}
@@ -57,6 +68,17 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
+        <div class="alarm-level">
+          <div class="alarm-level-wrapper">  
+            <div class="alarm-level-count">
+              {{ normalCount }}
+            </div>
+            <div class="alarm-level-label">
+              正常
+            </div>
+            <i class="level-check iconfont">&#xe63a;</i>
+          </div>
+        </div>
       </div>
       <div class="chart-body">
         <template v-if="form && form.length > 0">
@@ -71,41 +93,108 @@
                 </div>
                 <div class="head-right">
                   <div class="head-right-item">
-                    <hite-enum
-                      :value="item.alarmType"
-                      enum="monitor_detector_type"
-                    ></hite-enum>
-                  </div>
-                  <div class="head-right-item">
-                    <hite-enum
-                      :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
-                      :value="item.confirmStatus"
-                      enum="alarm_confirm_status"
-                    ></hite-enum>
-                  </div>
-                  <div class="head-right-item">
                     <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
                     <i class="icon-item iconfont" @click="recoverAlarm(item)">&#xe630;</i>
                   </div>
                 </div>
               </div>
               <div class="alarm-item-body-content">
-                <div class="content-item">
-                  <span class="content-item-title">
-                    告警名称：
-                  </span>
-                  <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
-                    {{ item.alarmLabel }}
-                  </span>
-                </div>
-                <div class="content-item">
-                  <span class="content-item-title">
-                    持续时间：
-                  </span>
-                  <span class="content-item-text">
-                    {{ item.duration }}
-                  </span>
-                </div>
+                <el-row>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        告警名称：
+                      </span>
+                      <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
+                        {{ item.alarmLabel }}
+                      </span>
+                    </div>
+                  </el-col>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        持续时长：
+                      </span>
+                      <span class="content-item-text">
+                        {{ item.duration }}
+                      </span>
+                    </div>
+                  </el-col>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        确认状态：
+                      </span>
+                      <span class="content-item-text">
+                        <hite-enum
+                          :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
+                          :value="item.confirmStatus"
+                          enum="alarm_confirm_status"
+                        ></hite-enum>
+                      </span>
+                    </div>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        告警规则：
+                      </span>
+                      <span class="content-item-text content-item-label" @click="">
+                        {{ item.detectorLabel }}
+                      </span>
+                    </div>
+                  </el-col>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        监控模版：
+                      </span>
+                      <span class="content-item-text content-item-label" @click="">
+                        {{ item.templateLabel }}
+                      </span>
+                    </div>
+                  </el-col>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        告警类型：
+                      </span>
+                      <span class="content-item-text">
+                        <hite-enum
+                          :value="item.alarmType"
+                          enum="monitor_detector_type"
+                        ></hite-enum>
+                      </span>
+                    </div>
+                  </el-col>
+                </el-row>
+                <el-row v-if="item.alarmStatus === 'RECOVER'">
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        恢复时间：
+                      </span>
+                      <span class="content-item-text">
+                        {{ formatterTime(item.recoverTime) }}
+                      </span>
+                    </div>
+                  </el-col>
+                  <el-col :span="8">
+                    <div class="content-item">
+                      <span class="content-item-title">
+                        恢复原因：
+                      </span>
+                      <span class="content-item-text">
+                        <hite-enum
+                          :value="item.recoverReason"
+                          enum="alarm_recover_reason"
+                        ></hite-enum>
+                      </span>
+                    </div>
+                  </el-col>
+                </el-row>
               </div>
             </div>
           </div>
@@ -178,6 +267,7 @@
         lurgencyCount: 0,
         generalCount: 0,
         hintCount: 0,
+        normalCount: 0,
         currLevel: null,
         dialogConfirmVisible: false,
         confirmForm: {
@@ -212,18 +302,23 @@
               this.lurgencyCount = 0
               this.generalCount = 0
               this.hintCount = 0
+              this.normalCount = 0
               this.form.forEach(item => {
                 this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
-                if (item.alarmLevel == "1") {
-                  this.hintCount++
-                } else if (item.alarmLevel == "2") {
-                  this.generalCount++
-                } else if (item.alarmLevel == "3") {
-                  this.lurgencyCount++
-                } else if (item.alarmLevel == "4") {
-                  this.seniorCount++
-                } else if (item.alarmLevel == "5") {
-                  this.urgencyCount++
+                if(item.alarmStatus === 'ALARM') {
+                  if (item.alarmLevel == "1") {
+                    this.hintCount++
+                  } else if (item.alarmLevel == "2") {
+                    this.generalCount++
+                  } else if (item.alarmLevel == "3") {
+                    this.lurgencyCount++
+                  } else if (item.alarmLevel == "4") {
+                    this.seniorCount++
+                  } else if (item.alarmLevel == "5") {
+                    this.urgencyCount++
+                  }
+                } else {
+                  this.normalCount++
                 }
               })
               this.tempForm = this.form
@@ -247,18 +342,23 @@
             this.lurgencyCount = 0
             this.generalCount = 0
             this.hintCount = 0
+            this.normalCount = 0
             this.form.forEach(item => {
               this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
-              if (item.alarmLevel == "1") {
-                this.hintCount++
-              } else if (item.alarmLevel == "2") {
-                this.generalCount++
-              } else if (item.alarmLevel == "3") {
-                this.lurgencyCount++
-              } else if (item.alarmLevel == "4") {
-                this.seniorCount++
-              } else if (item.alarmLevel == "5") {
-                this.urgencyCount++
+              if(item.alarmStatus === 'ALARM') {
+                if (item.alarmLevel == "1") {
+                  this.hintCount++
+                } else if (item.alarmLevel == "2") {
+                  this.generalCount++
+                } else if (item.alarmLevel == "3") {
+                  this.lurgencyCount++
+                } else if (item.alarmLevel == "4") {
+                  this.seniorCount++
+                } else if (item.alarmLevel == "5") {
+                  this.urgencyCount++
+                }
+              } else {
+                this.normalCount++
               }
             })
             if(this.currLevel != null) {
@@ -453,7 +553,7 @@
         margin-bottom: 10px;
         .alarm-level {
           float: left;
-          width: 20%;
+          width: 14.28%;
           .alarm-level-wrapper {
             padding-top: 6px;
             padding-bottom: 6px;
