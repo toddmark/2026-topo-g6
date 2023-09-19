@@ -243,6 +243,12 @@ Vue.mixin({
         console.log(err);
       }
     },
+    $warn(msg){
+      if(msg == null || msg == ""){
+        msg = "警告";
+      }
+      this.$message.warn(msg);
+    },
     $deleteInfo(data){
       if(data == null){
         return;
@@ -256,7 +262,7 @@ Vue.mixin({
         if(data.fail == 0){
           this.$success("成功删除 " + data.success + " 条");
         }else{
-          this.$success("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
+          this.$warn("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
         }
       }
     },
