@@ -19,7 +19,7 @@ export default {
         { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100 },
         { name: "resourceClass", label: "资源类型", type: "meta", width: 120},
         { name: "description", label: "描述", width: 150, sortable: false },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
         operation: {
           width: 120,

@@ -142,7 +142,7 @@ export default {
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
           { name: "indicator", label: "指标", width:120, type: 'template', search: false}, 
           { name: "description", label: "描述", width:150, sortable:false }, 
-          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false

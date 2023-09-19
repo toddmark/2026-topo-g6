@@ -66,7 +66,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.roleDel }],
@@ -85,7 +85,7 @@ export default {
         },
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
@@ -103,7 +103,7 @@ export default {
           { name: "name", label: "姓名", width: 120, type: "router", router: { name: "personDetail", params: "id" } },
           { name: "gender", label: "性别", type: "enum", enum: "system_sex", width: 100 },
           { name: "departmentId", label: "部门", type: 'template', search: false, width: 100 },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false

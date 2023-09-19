@@ -11,7 +11,7 @@ export default {
         },
         columns: [{ name: "name", label: "账户组", width: 100, type: "router", router: { name: "accountGroupInfo", params: "id" } },
         { name: "description", label: "描述", width: 120, sortable: false },
-        { name: "flag", label: "标记", width: 60, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:group:edit", act: this.accountGroupEdit }

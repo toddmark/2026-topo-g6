@@ -56,7 +56,7 @@ export default {
             { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:100}, 
             { name: "departmentId", label: "部门", type: 'template', search: false, width:100}, 
             { name: "accountName", label: "账户", width:120}, 
-            { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+            { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
             { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
           ],
           sort: { column: 'updatedTime',order: 'desc'},

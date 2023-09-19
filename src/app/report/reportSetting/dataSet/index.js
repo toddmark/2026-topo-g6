@@ -17,7 +17,7 @@ export default {
           { name: "name", label: "数据集名称", width:120, type:"router", router: {name: "dataSetDetail", params: "id"}}, 
           { name: "reportDataSourceName", label: "数据源", width:100}, 
           { name: "description", label: "描述", width:150, sortable:false}, 
-          { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
         operation:{

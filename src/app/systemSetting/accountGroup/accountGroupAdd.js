@@ -44,7 +44,7 @@ export default {
         { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 110 },
         { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", width: 70, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.accountDel }],
@@ -65,7 +65,7 @@ export default {
         { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 110 },
         { name: "userName", label: "人员", search: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", width: 70, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false
@@ -85,7 +85,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.roleDel }],
@@ -104,7 +104,7 @@ export default {
         },
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", width: 5, type: "enum", enum: "system_flag" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false

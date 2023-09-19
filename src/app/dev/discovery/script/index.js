@@ -20,7 +20,7 @@ export default {
         { name: "version", label: "版本", width: 100, widthFixed: true },
         { name: "sort", label: "执行顺序", width: 100, widthFixed: true },
         { name: "description", label: "描述", width: 300 },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
           actions: [

@@ -14,7 +14,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "appId", label: "标识", width: 300 },
         { name: "ip", label: "IP地址", width: 150},
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "lastTime", label: "最近访问时间", type: Date, width: 150 },
         { name: "lastLogin", label: "最近登录时间", type: Date, width: 150 },
         { name: "description", label: "描述", width: 250 },
