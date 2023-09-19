@@ -150,6 +150,11 @@ export default {
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            this.urgencyCount = 0
+            this.seniorCount = 0
+            this.lurgencyCount = 0
+            this.generalCount = 0
+            this.hintCount = 0
             this.form.alarmList.forEach(item => {
               if (item.alarmLevel == "1") {
                 this.hintCount++
@@ -178,6 +183,11 @@ export default {
       }).then(res => {
         if(res.status == 200) {
           this.form = res.data[0]
+          this.urgencyCount = 0
+          this.seniorCount = 0
+          this.lurgencyCount = 0
+          this.generalCount = 0
+          this.hintCount = 0
           this.form.alarmList.forEach(item => {
             if (item.alarmLevel == "1") {
               this.hintCount++

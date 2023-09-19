@@ -600,6 +600,9 @@ export default {
         this.rowHeight = Math.floor(scaleRatio * 50)
       })
     },
+    chartResizedEvent(i) {
+      this.$refs[i][0] && this.$refs[i][0].refreshChart()
+    },
     closeLeft() {
       this.isUnfold = !this.isUnfold
       this.switchIcon = this.isUnfold? 'to-left': 'to-right'

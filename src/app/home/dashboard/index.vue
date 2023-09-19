@@ -62,6 +62,7 @@
               :h="item.h"
               :i="item.i"
               :key="item.i"
+              @resized="chartResizedEvent(item.i)"
               drag-allow-from=".widget-item-header"
               drag-ignore-from=".widget-item-body"
             >

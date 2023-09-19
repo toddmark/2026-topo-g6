@@ -57,9 +57,14 @@
             const legendData = []
             const seriesData = []
 
+            const unitIndxObj = {}
+            let unitIndx = 0
             this.form.forEach((item, index) => {
               if(item.unit === '%') {
                 leftYAxisIndexs.push(index)
+                if(unitIndxObj['%'] == null) {
+                  unitIndxObj['%'] = unitIndx
+                }
               }
               legendData.push({
                 name: JSON.parse(item.config).alias,
@@ -73,14 +78,43 @@
                 xAxisArr.push(im.time)
               })
             })
+            
             if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+              const unit = this.form[0].unit
               leftYAxisIndexs.push(0)
+              if(unit == null || unit == '') {
+                unitIndxObj['no-unit'] = 0
+                if(unitIndxObj['no-unit'] == null) {
+                  unitIndxObj['no-unit'] = unitIndx
+                }
+              } else {
+                unitIndxObj[unit] = 0
+                if(unitIndxObj[unit] == null) {
+                  unitIndxObj[unit] = unitIndx
+                }
+              }
+              
+              for(let i = 1; i < this.form.length; i++) {
+                if(unit == null || unit == '') {
+                  if(this.form[i].unit == null || this.form[i].unit == '') {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj['no-unit'] = i
+                  }
+                } else {
+                  if(this.form[i].unit == unit) {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj[unit] = i
+                  }
+                }
+              }
             }
+            unitIndx++
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
+              name: this.form[leftYAxisIndexs[0]].unit,
+              nameLocation: 'end',
               position: 'left',
               splitLine: {
                 show: true,
@@ -88,6 +122,9 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLine: {
+                show: true,
               },
               axisLabel: {
                 show: true,
@@ -112,35 +149,77 @@
                 data: this.form[i].data.map(item => [item.time, item.value, this.form[i].unit])
               })
             })
-            if(this.form.length > leftYAxisIndexs.length) {
+            if(this.form.length > leftYAxisIndexs.length) {      
               this.form.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
-                yAxisOptions.push({
-                  type: 'value',
-                  name: '单位：' + item.unit,
-                  position: 'right',
-                  offset : 40 * index,
-                  splitLine: {
-                    show: true,
-                    lineStyle: {
-                      type: 'dashed'
-                    },
-                    color: ['#DEDEDE'] ,
-                  },
-                  axisLabel: {
-                    show: true,
-                    formatter: function (value) {
-                      if(parseFloat(value).toString() === "NaN") {
-                        return value
+                if((item.unit == null || item.unit == '')) {
+                  if(unitIndxObj['no-unit'] == null) {
+                    unitIndxObj['no-unit'] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      name: item.unit,
+                      nameLocation: 'end',
+                      position: 'right',
+                      offset : 40 * (unitIndx - 1),
+                      splitLine: {
+                        show: true,
+                        lineStyle: {
+                          type: 'dashed'
+                        },
+                        color: ['#DEDEDE'] ,
+                      },
+                      axisLine: {
+                        show: true,
+                      },
+                      axisLabel: {
+                        show: true,
+                        formatter: function (value) {
+                          if(parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          return Math.floor(100 * parseFloat(value)) / 100
+                        }
                       }
-                      return Math.floor(100 * parseFloat(value)) / 100
-                    }
+                    })
+                    unitIndx++
                   }
-                })
+                } else {
+                  if(unitIndxObj[item.unit] == null) {
+                    unitIndxObj[item.unit] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      name: item.unit,
+                      nameLocation: 'end',
+                      position: 'right',
+                      offset : 40 * (unitIndx - 1),
+                      splitLine: {
+                        show: true,
+                        lineStyle: {
+                          type: 'dashed'
+                        },
+                        color: ['#DEDEDE'] ,
+                      },
+                      axisLine: {
+                        show: true,
+                      },
+                      axisLabel: {
+                        show: true,
+                        formatter: function (value) {
+                          if(parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          return Math.floor(100 * parseFloat(value)) / 100
+                        }
+                      }
+                    })
+                    unitIndx++
+                  }
+                }
+                
                 seriesData.push({
                   name: JSON.parse(item.config).alias,
                   type: 'line',
                   symbolSize:0,
-                  yAxisIndex: index + 1,
+                  yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                   areaStyle: {},
                   emphasis: {
                     focus: 'series'
@@ -149,7 +228,7 @@
                 })
               })
             }
-
+            console.log('unitIndx:', unitIndx);
             this.options = {
               tooltip: {
                 trigger: 'axis',
@@ -180,8 +259,8 @@
                 xAxisIndex: 0,
               }],
               grid: {
-                left: '3%',
-                right: '4%',
+                left: 40,
+                right: (unitIndx - 1) * 40,
                 top: '48',
                 bottom: '80',
                 containLabel: true
@@ -242,17 +321,19 @@
             const legendData = []
             const seriesData = []
 
+            const unitIndxObj = {}
+            let unitIndx = 0
             this.form.forEach((item, index) => {
               if(item.unit === '%') {
                 leftYAxisIndexs.push(index)
+                if(unitIndxObj['%'] == null) {
+                  unitIndxObj['%'] = unitIndx
+                }
               }
               legendData.push({
                 name: JSON.parse(item.config).alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
-                // itemStyle: {
-                //   color: 'green'
-                // },
                 textStyle: {
                   color: '#fff'
                 }
@@ -262,13 +343,41 @@
               })
             })
             if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+              const unit = this.form[0].unit
               leftYAxisIndexs.push(0)
+              if(unit == null || unit == '') {
+                unitIndxObj['no-unit'] = 0
+                if(unitIndxObj['no-unit'] == null) {
+                  unitIndxObj['no-unit'] = unitIndx
+                }
+              } else {
+                unitIndxObj[unit] = 0
+                if(unitIndxObj[unit] == null) {
+                  unitIndxObj[unit] = unitIndx
+                }
+              }
+              
+              for(let i = 1; i < this.form.length; i++) {
+                if(unit == null || unit == '') {
+                  if(this.form[i].unit == null || this.form[i].unit == '') {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj['no-unit'] = i
+                  }
+                } else {
+                  if(this.form[i].unit == unit) {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj[unit] = i
+                  }
+                }
+              }
             }
+            unitIndx++
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: '单位：' + this.form[leftYAxisIndexs[0]].unit,
+              name: this.form[leftYAxisIndexs[0]].unit,
+              nameLocation: 'end',
               position: 'left',
               splitLine: {
                 show: true,
@@ -276,6 +385,9 @@
                   type: 'dashed'
                 },
                 color: ['#DEDEDE'] ,
+              },
+              axisLine: {
+                show: true,
               },
               axisLabel: {
                 show: true,
@@ -302,33 +414,75 @@
             })
             if(this.form.length > leftYAxisIndexs.length) {
               this.form.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
-                yAxisOptions.push({
-                  type: 'value',
-                  name: '单位：' + item.unit,
-                  position: 'right',
-                  offset : 40 * index,
-                  splitLine: {
-                    show: true,
-                    lineStyle: {
-                      type: 'dashed'
-                    },
-                    color: ['#DEDEDE'] ,
-                  },
-                  axisLabel: {
-                    show: true,
-                    formatter: function (value) {
-                      if(parseFloat(value).toString() === "NaN") {
-                        return value
+                if((item.unit == null || item.unit == '')) {
+                  if(unitIndxObj['no-unit'] == null) {
+                    unitIndxObj['no-unit'] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      name: item.unit,
+                      nameLocation: 'end',
+                      position: 'right',
+                      offset : 40 * (unitIndx - 1),
+                      splitLine: {
+                        show: true,
+                        lineStyle: {
+                          type: 'dashed'
+                        },
+                        color: ['#DEDEDE'] ,
+                      },
+                      axisLine: {
+                        show: true,
+                      },
+                      axisLabel: {
+                        show: true,
+                        formatter: function (value) {
+                          if(parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          return Math.floor(100 * parseFloat(value)) / 100
+                        }
                       }
-                      return Math.floor(100 * parseFloat(value)) / 100
-                    }
+                    })
+                    unitIndx++
                   }
-                })
+                } else {
+                  if(unitIndxObj[item.unit] == null) {
+                    unitIndxObj[item.unit] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      name: item.unit,
+                      nameLocation: 'end',
+                      position: 'right',
+                      offset : 40 * (unitIndx - 1),
+                      splitLine: {
+                        show: true,
+                        lineStyle: {
+                          type: 'dashed'
+                        },
+                        color: ['#DEDEDE'] ,
+                      },
+                      axisLine: {
+                        show: true,
+                      },
+                      axisLabel: {
+                        show: true,
+                        formatter: function (value) {
+                          if(parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          return Math.floor(100 * parseFloat(value)) / 100
+                        }
+                      }
+                    })
+                    unitIndx++
+                  }
+                }
+
                 seriesData.push({
                   name: JSON.parse(item.config).alias,
                   type: 'line',
                   symbolSize:0,
-                  yAxisIndex: index + 1,
+                  yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                   areaStyle: {},
                   emphasis: {
                     focus: 'series'

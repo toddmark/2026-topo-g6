@@ -266,7 +266,8 @@ export default {
         itemLabel: '',
         unit: '',
         keyValue: '',
-        alias: '--'
+        alias: '--',
+        aliasNames: '--'
       }
     },
     openDialogIndicator() {
@@ -404,8 +405,6 @@ export default {
     confirmNewMetrics() {
       this.$refs.newMetricsForm.validate((valid) => {
         if (valid) {
-          console.log('this.newMetricsForm.aliasNames:', this.newMetricsForm.aliasNames);
-          console.log('this.form.indicatorPageSelected:', this.form.indicatorPageSelected);
           if(this.form.indicatorPageSelected.findIndex(item => item.aliasNames === this.newMetricsForm.aliasNames) >= 0) {
             this.$message({
               message: '指标项【' + this.newMetricsForm.itemLabel + '】已经存在，不能添加！',
