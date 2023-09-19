@@ -221,6 +221,45 @@ Vue.mixin({
     $getServer(){
       return server.getServer();
     },
+    $success(msg){
+      if(msg == null || msg == ""){
+        msg = "成功";
+      }
+      this.$message.success(msg);
+    },
+    $error(msg, err){
+      if(err == null || err == ""){
+        this.$message.error(msg);
+      }else{
+        if(typeof err === 'object'){
+          if(err.message != null && err.message != ""){
+            this.$message.error(msg + ":" + err.message);
+          }else{
+            this.$message.error(msg);
+          }
+        }else{
+          this.$message.error(msg + ":" + err.message);
+        }
+        console.log(err);
+      }
+    },
+    $deleteInfo(data){
+      if(data == null){
+        return;
+      }
+      console.log(data);
+      if(data.success == 0){
+        if(data.fail > 0){
+          this.$error("删除失败 " + data.success + " 条 。失败原因: [" + data.message + "]");
+        }
+      }else{
+        if(data.fail == 0){
+          this.$success("成功删除 " + data.success + " 条");
+        }else{
+          this.$success("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
+        }
+      }
+    },
     _andFilters(source, target){
       let result = [];
 
