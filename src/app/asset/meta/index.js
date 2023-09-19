@@ -99,7 +99,7 @@ export default {
           { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
           { name: "defaultValue", label: "默认值", width: 100, sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
         ],
         sort: {},
         stripe: false
@@ -114,7 +114,7 @@ export default {
           { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
           { name: "defaultValue", label: "默认值", width: 100, sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
         ],
         operation: {
           width: 80,
@@ -141,7 +141,7 @@ export default {
           { name: "label", label: "名称", width:120}, 
           { name: "description", label: "描述", width:150, sortable:false}, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false

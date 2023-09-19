@@ -51,7 +51,7 @@ export default {
           { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
           { name: "description", label: "描述", width:150, sortable:false }, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:100}
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false

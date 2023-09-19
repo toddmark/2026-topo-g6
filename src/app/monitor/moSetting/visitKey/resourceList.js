@@ -18,7 +18,7 @@ export default {
         columns: [{ name: "label", label: "资源名称", width: 200},
         { name: "metaClass", label: "资源类型", width: 100, type:"meta"},
         { name: "ip", label: "IP地址", width: 100, type: "IP"},
-        { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false,
         operation: {}

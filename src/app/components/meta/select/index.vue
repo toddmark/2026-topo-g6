@@ -49,7 +49,7 @@ export default {
           selectMode: "single",
           columns: [{ name: "name", label: "标识", width: 100 },
           { name: "label", label: "名称", width: 100 },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100 }]
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }]
         },
         page: [],
         item: null,

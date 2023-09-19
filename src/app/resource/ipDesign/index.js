@@ -30,7 +30,7 @@ export default {
           { name: "connectedTo.resourceId", label: "上联设备", width:160, type:"template", search: false},
           { name: "connectedTo.portName", label: "上联设备端口", width:120, search: false},
           { name: "connectedTo.portStatus", label: "上联设备端口状态", type:"template", width:130, search: false}, 
-          { name: "updatedTime", label: "最近更新时间", type: Date, width:120, search: false},
+          { name: "updatedTime", label: "最近更新时间", type: Date, width:180, widthFixed: true, search: false},
         ],
         operation:{
           width: 55,

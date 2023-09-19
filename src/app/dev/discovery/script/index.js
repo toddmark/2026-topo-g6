@@ -13,15 +13,15 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
-        columns: [{ name: "name", label: "标识", width: 100 },
-        { name: "label", label: "名称", width: 100},
-        { name: "type", label: "类型", width: 100},
-        { name: "metaClass", label: "类型", width: 100, type:"meta"},
-        { name: "version", label: "版本", width: 100},
-        { name: "oid", label: "设备oid", width: 100},
-        { name: "description", label: "描述", width: 100 },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
+        columns: [{ name: "name", label: "标识", width: 200 },
+        { name: "label", label: "名称", width: 200},
+        { name: "type", label: "执行类型", width: 100, widthFixed: true },
+        { name: "metaClass", label: "资源类型", width: 120, type:"meta"},
+        { name: "version", label: "版本", width: 100, widthFixed: true },
+        { name: "sort", label: "执行顺序", width: 100, widthFixed: true },
+        { name: "description", label: "描述", width: 300 },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
           actions: [
             { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 

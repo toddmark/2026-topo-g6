@@ -20,7 +20,7 @@ export default {
         { name: "dataType", label: "数据类型", type: "enum", options: [{value:"boolean", label:"布尔"}, {value:"string", label:"字符串"} , {value:"number", label:"数字"}] ,width: 100 },
         { name: "description", label: "描述", width: 100, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:dictionary:edit", actionName: "dictionary", act: this.goEdit }
             , {

@@ -92,7 +92,7 @@ export default {
           { name: "description", label: "描述", width:150, sortable:false}, 
           { name: "version", label: "版本", width:80}, 
           { name: "flag", label: "标记", type:"enum", enum: "system_flag", width:80}, 
-          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false

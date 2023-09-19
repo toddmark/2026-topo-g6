@@ -25,7 +25,7 @@ export default {
         { name: "dataSource.name", column:"dataSource", label: "数据来源", type:"meta", metaTemplate: this.category, width: 100 },
         { name: "description", label: "描述", width: 100 },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 100 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 100 }],
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [
             { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 

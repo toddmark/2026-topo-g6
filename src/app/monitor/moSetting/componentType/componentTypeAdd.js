@@ -45,7 +45,7 @@ export default {
           { name: "defaultValue", label: "默认值", width: 100, sortable: false },
           { name: "description", label: "描述", width: 100, sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, sortable: false },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 100, sortable: false }
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
         ],
         operation: {
           width: 80,

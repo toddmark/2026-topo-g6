@@ -20,7 +20,7 @@ export default {
         { name: "resourceClass", label: "资源类型", type: "meta", width: 120},
         { name: "description", label: "描述", width: 150, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 100 },],
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
         operation: {
           width: 120,
           actions: [
