@@ -109,9 +109,6 @@
                 name: JSON.parse(item.config).alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
-                textStyle: {
-                  color: '#fff'
-                }
               })
               item.data && item.data.length > 0 && item.data.forEach(im => {
                 xAxisArr.push(im.time)
@@ -215,6 +212,9 @@
               legend: {
                 type: 'scroll',
                 bottom : '8',
+                textStyle: {
+                  color: []
+                },
                 data: legendData
               },
               dataZoom: [{
@@ -291,12 +291,6 @@
                 name: JSON.parse(item.config).alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
-                // itemStyle: {
-                //   color: 'green'
-                // },
-                textStyle: {
-                  color: '#fff'
-                }
               })
               item.data && item.data.length > 0 && item.data.forEach(im => {
                 xAxisArr.push(im.time)

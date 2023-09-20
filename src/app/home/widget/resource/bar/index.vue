@@ -117,7 +117,10 @@ export default {
           show: false
         },
         legend: {
-          show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1
+          show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+          textStyle: {
+            color: []
+          }
         },
         grid: {
           top: 60,

@@ -41,13 +41,25 @@
     methods: {
       init() {
         this.myChart = echarts.init(document.getElementById('main' + this.index), 'hiteTheme')
+        const legendData = []
+        this.data.dataSource.series && this.data.dataSource.series.forEach(item => {
+          legendData.push({
+            name: item.name,
+            // 强制设置图形为圆。
+            icon: 'circle',
+          })
+        })
         this.myChart.setOption({
           title: this.data.dataSource.title,
           toolbox: {
             show: false
           },
           legend: {
-            show: true
+            show: true,
+            textStyle: {
+              color: []
+            },
+            data: legendData
           },
           grid: {
             top: 60,

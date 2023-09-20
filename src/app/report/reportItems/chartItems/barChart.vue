@@ -30,7 +30,10 @@
             show: false
           },
           legend: {
-            show: true
+            show: true,
+            textStyle: {
+              color: []
+            },
           },
           grid: {
             top: 60,

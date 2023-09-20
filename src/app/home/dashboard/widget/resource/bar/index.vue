@@ -22,11 +22,19 @@
         form: null,
         options: null,
         isBeeper: false,
+        theme: 'dark'
       }
     },
     mounted() {
       this.init()
       window.addEventListener('resize', this.resize)
+      this.theme = window.localStorage.getItem('theme') || 'dark'
+      const _this = this
+      window.addEventListener("setItemEvent",function(e){
+        if(e.key === "theme"){
+          _this.theme = e.newValue
+        }
+      })
     },
     methods: {
       init() {
@@ -61,7 +69,10 @@
                 show: false
               },
               legend: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1
+                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: []
+                }
               },
               grid: {
                 top: 60,

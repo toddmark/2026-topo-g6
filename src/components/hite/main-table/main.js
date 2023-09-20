@@ -87,6 +87,9 @@ export default {
   methods: {
     reloadData(){
       this.config.pageNum = 1
+      if (this.config.pageSize == null) {
+        this.config.pageSize = 15
+      }
       this.loadPage();
     },
     onKeywordSearch() {

@@ -58,6 +58,9 @@
               },
               legend: {
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: []
+                },
                 top: 30
               },
               graphic: {
