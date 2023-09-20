@@ -175,7 +175,9 @@ export default {
       this.currTreeId = data.id
       this.config.alarmStatus = this.currTreeId === -1? null: this.currTreeId === 1? 'ALARM': 'RECOVER'
       this.isBeeper = false
-      this.$refs.table.reloadData();
+      this.$nextTick(() => {
+        this.$refs.table.reloadData();
+      })
     },
     refreshDuration() {
       if(this.page && this.page.length > 0) {
@@ -303,6 +305,14 @@ export default {
     fileChange(e) {
       const file = e.target.files[0]
       if(file) {
+        const mb = file.size / (1024 * 1024)
+        if(mb > 5) {
+          this.$message({
+            message: '文件不能超过5M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
         const formData = new FormData()
         formData.append('file', file)
         fileService.upload(formData, this.fileCategory).then(res => {

@@ -401,6 +401,14 @@ export default {
       this.formData = new FormData()
       this.formData.append('file', file)
       if(file) {
+        const mb = file.size / (1024 * 1024)
+        if(mb > 5) {
+          this.$message({
+            message: '文件不能超过5M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
         const pos = this.$refs.fileInput.value.lastIndexOf("\\")
         this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
       } else {
