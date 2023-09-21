@@ -222,8 +222,8 @@
             xAxisIndex: 0,
           }],
           grid: {
-            left: '3%',
-            right: '4%',
+            left: 40,
+            right: 40,
             top: '48',
             bottom: '80',
             containLabel: true

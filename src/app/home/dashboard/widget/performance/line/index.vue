@@ -259,7 +259,7 @@
               }],
               grid: {
                 left: 40,
-                right: (unitIndx - 1) * 40,
+                right: unitIndx * 40,
                 top: '48',
                 bottom: '80',
                 containLabel: true
@@ -268,6 +268,8 @@
                 type: 'time',
                 boundaryGap: false,
                 data: xAxisArr,
+                min: this.settingData.beginTime,
+                max: this.settingData.endTime,
                 axisLabel: {
                   hideOverlap: true,
                   // formatter: '{MM}-{dd} {hh}:{mm}'
@@ -489,6 +491,8 @@
             }
 
             this.options.legend.data = legendData
+            this.options.xAxis.min = this.settingData.beginTime
+            this.options.xAxis.max = this.settingData.endTime
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData

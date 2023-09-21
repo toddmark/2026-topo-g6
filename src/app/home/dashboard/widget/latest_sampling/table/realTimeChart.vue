@@ -204,8 +204,8 @@
                 xAxisIndex: 0,
               }],
               grid: {
-                left: '3%',
-                right: '4%',
+                left: 40,
+                right: 40,
                 top: '48',
                 bottom: '80',
                 containLabel: true
@@ -214,6 +214,8 @@
                 type: 'time',
                 boundaryGap: false,
                 data: xAxisArr,
+                min: this.form.beginTime,
+                max: this.form.endTime,
                 axisLabel: {
                   hideOverlap: true,
                   // formatter: '{MM}-{dd} {hh}:{mm}'
@@ -358,6 +360,8 @@
             }
 
             this.options.legend.data = legendData
+            this.options.xAxis.min = this.form.beginTime
+            this.options.xAxis.max = this.form.endTime
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData

@@ -3,7 +3,7 @@
     <div class="chart-wrapper">
       <div class="chart-head clearfix">
         <div class="alarm-level">
-          <div class="alarm-level-wrapper">
+          <div class="alarm-level-wrapper"  :class="{active: currLevel == 'all' }" @click="filterAlarm('all')">
             <div class="alarm-level-count">
               {{ urgencyCount + seniorCount + lurgencyCount + generalCount + hintCount }}
             </div>
@@ -69,7 +69,7 @@
           </div>
         </div>
         <div class="alarm-level">
-          <div class="alarm-level-wrapper">  
+          <div class="alarm-level-wrapper" :class="{active: currLevel === -1}" @click="filterAlarm(-1)">  
             <div class="alarm-level-count">
               {{ normalCount }}
             </div>
@@ -141,7 +141,7 @@
                       <span class="content-item-title">
                         告警规则：
                       </span>
-                      <span class="content-item-text content-item-label" @click="">
+                      <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
                         {{ item.detectorLabel }}
                       </span>
                     </div>
@@ -151,7 +151,7 @@
                       <span class="content-item-title">
                         监控模版：
                       </span>
-                      <span class="content-item-text content-item-label" @click="">
+                      <span class="content-item-text">
                         {{ item.templateLabel }}
                       </span>
                     </div>
@@ -361,10 +361,26 @@
                 this.normalCount++
               }
             })
-            if(this.currLevel != null) {
+            if(this.currLevel != null && this.currLevel != 'all' && this.currLevel != -1) {
               const list = []
               this.form.forEach(item => {
-                if(item.alarmLevel === this.currLevel) {
+                if(item.alarmLevel === this.currLevel && item.alarmStatus === 'ALARM') {
+                  list.push(item)
+                }
+              })
+              this.tempForm = list
+            } else if(this.currLevel === -1) {
+              const list = []
+              this.form.forEach(item => {
+                if(item.alarmStatus === 'RECOVER') {
+                  list.push(item)
+                }
+              })
+              this.tempForm = list
+            } else if(this.currLevel === 'all') {
+              const list = []
+              this.form.forEach(item => {
+                if(item.alarmStatus === 'ALARM') {
                   list.push(item)
                 }
               })
@@ -378,15 +394,31 @@
         })
       },
       filterAlarm(level) {
-        if(this.currLevel === level) {
+        if(this.currLevel === level) { //取消选中
           this.currLevel = null
-        } else {
+        } else { // 选中
           this.currLevel = level
         }
-        if(this.currLevel != null) {
+        if(this.currLevel != null && this.currLevel != 'all' && this.currLevel != -1) {
           const list = []
           this.form.forEach(item => {
-            if(item.alarmLevel === this.currLevel) {
+            if(item.alarmLevel === this.currLevel && item.alarmStatus === 'ALARM') {
+              list.push(item)
+            }
+          })
+          this.tempForm = list
+        } else if(this.currLevel === -1) {
+          const list = []
+          this.form.forEach(item => {
+            if(item.alarmStatus === 'RECOVER') {
+              list.push(item)
+            }
+          })
+          this.tempForm = list
+        } else if(this.currLevel === 'all') {
+          const list = []
+          this.form.forEach(item => {
+            if(item.alarmStatus === 'ALARM') {
               list.push(item)
             }
           })
@@ -515,6 +547,14 @@
       fileChange(e) {
         const file = e.target.files[0]
         if(file) {
+          const mb = file.size / (1024 * 1024)
+          if(mb > 5) {
+            this.$message({
+              message: '文件不能超过5M，请重新上传！',
+              type: 'warning'
+            });
+            return
+          }
           const formData = new FormData()
           formData.append('file', file)
           fileService.upload(formData, this.fileCategory).then(res => {
@@ -534,6 +574,14 @@
       },
       goAlarmDetail(item) {
         this.$toPage({ name: 'alarmDetail', params: { id: item.id}} )
+      },
+      goAlarmRuleDetail(item) {
+        this.$toPage({ name: 'alarmRuleDetail',
+          query: {
+            resourceClass: item.resourceClass
+          }, 
+          params: { id: item.detectorId }} 
+        )
       }
     },
   }

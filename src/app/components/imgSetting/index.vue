@@ -98,6 +98,14 @@ export default {
     uploaded(e) {
       const file = e.target.files[0]
       if (file) {
+        const mb = file.size / (1024 * 1024)
+        if(mb > 10) {
+          this.$message({
+            message: '文件不能超过10M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
         const formData = new FormData()
         formData.append('file', file)
         iconService.upload(formData, this.category).then(res => {
