@@ -782,7 +782,7 @@
               }
             },
             formatter: function(params) {
-              let str = params[0].data[0] + "<br />";
+              let str = utils.timestampToString(params[0].data[0], 'MM-dd HH:mm') + "<br />";
               params.forEach((item) => {
                 str +=
                   '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+item.color+'"></span>' + item.seriesName + " : " + item.data[1] + (item.data[2] != null? item.data[2]: '') + "<br />";
