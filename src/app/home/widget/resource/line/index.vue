@@ -57,6 +57,8 @@
             show: false
           },
           legend: {
+            type: 'scroll',
+            padding: [5, 50],
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
             textStyle: {
               color: []

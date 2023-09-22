@@ -262,6 +262,7 @@
           },
           legend: {
             type: 'scroll',
+            padding: [5, 50],
             bottom : '8',
             textStyle: {
               color: []
