@@ -6,6 +6,41 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37486099",
+      "name": "表格",
+      "font_class": "biaoge",
+      "unicode": "e65b",
+      "unicode_decimal": 58971
+    },
+    {
+      "icon_id": "37485199",
+      "name": "折线图",
+      "font_class": "zhexiantu",
+      "unicode": "e65a",
+      "unicode_decimal": 58970
+    },
+    {
+      "icon_id": "37485150",
+      "name": "柱状图",
+      "font_class": "zhuzhuangtu",
+      "unicode": "e657",
+      "unicode_decimal": 58967
+    },
+    {
+      "icon_id": "37485151",
+      "name": "条形图",
+      "font_class": "tiaoxingtu",
+      "unicode": "e658",
+      "unicode_decimal": 58968
+    },
+    {
+      "icon_id": "37485154",
+      "name": "饼图",
+      "font_class": "bingtu",
+      "unicode": "e659",
+      "unicode_decimal": 58969
+    },
+    {
       "icon_id": "37352282",
       "name": "预览",
       "font_class": "yulan",

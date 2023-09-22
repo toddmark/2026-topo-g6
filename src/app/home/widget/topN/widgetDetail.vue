@@ -72,27 +72,27 @@
                       <el-radio-group v-model="form.showType">
                         <el-radio label="1">
                           <div class="show-type-icon">
-                            <svg-icon icon-class="form" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                            <svg-icon icon-class="topN-table" style="width: 20px; height: 20px; vertical-align: text-top;" />
                           </div>
                         </el-radio>
                         <el-radio label="2">
                           <div class="show-type-icon">
-                            <svg-icon icon-class="form" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                            <svg-icon icon-class="topN-bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
                           </div>
                         </el-radio>
                         <el-radio label="3">
                           <div class="show-type-icon">
-                            <svg-icon icon-class="form" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                            <svg-icon icon-class="topN-horizon_bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
                           </div>
                         </el-radio>
                         <el-radio label="4">
                           <div class="show-type-icon">
-                            <svg-icon icon-class="form" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                            <svg-icon icon-class="topN-pie" style="width: 20px; height: 20px; vertical-align: text-top;" />
                           </div>
                         </el-radio>
                         <el-radio label="5">
                           <div class="show-type-icon">
-                            <svg-icon icon-class="form" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                            <svg-icon icon-class="topN-line" style="width: 20px; height: 20px; vertical-align: text-top;" />
                           </div>
                         </el-radio>
                       </el-radio-group>
