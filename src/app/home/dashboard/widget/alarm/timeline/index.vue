@@ -2,7 +2,7 @@
   <div class="timelineChart-container">
     <div class="chart-wrapper">
       <div class="chart-head clearfix">
-        <div class="alarm-level">
+        <!-- <div class="alarm-level">
           <div class="alarm-level-wrapper"  :class="{active: currLevel == 'all' }" @click="filterAlarm('all')">
             <div class="alarm-level-count">
               {{ urgencyCount + seniorCount + lurgencyCount + generalCount + hintCount }}
@@ -12,11 +12,11 @@
             </div>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
-        </div>
+        </div> -->
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 5}" @click="filterAlarm(5)">
             <div class="alarm-level-count urgency">
-              {{ urgencyCount }}
+              {{ urgencyCount < 99? urgencyCount: 99 }}
             </div>
             <div class="alarm-level-label">
               紧急
@@ -27,7 +27,7 @@
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 4}" @click="filterAlarm(4)">
             <div class="alarm-level-count senior">
-              {{ seniorCount }}
+              {{ seniorCount < 99? seniorCount: 99 }}
             </div>
             <div class="alarm-level-label">
               高级
@@ -38,7 +38,7 @@
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 3}" @click="filterAlarm(3)">
             <div class="alarm-level-count lurgency">
-              {{ lurgencyCount }}
+              {{ lurgencyCount < 99? lurgencyCount: 99 }}
             </div>
             <div class="alarm-level-label">
               普通
@@ -49,7 +49,7 @@
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 2}" @click="filterAlarm(2)">
             <div class="alarm-level-count general">
-              {{ generalCount }}
+              {{ generalCount < 99? generalCount: 99 }}
             </div>
             <div class="alarm-level-label">
               警告
@@ -60,7 +60,7 @@
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 1}" @click="filterAlarm(1)">  
             <div class="alarm-level-count hint">
-              {{ hintCount }}
+              {{ hintCount < 99? hintCount: 99 }}
             </div>
             <div class="alarm-level-label">
               提示
@@ -70,11 +70,11 @@
         </div>
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === -1}" @click="filterAlarm(-1)">  
-            <div class="alarm-level-count">
-              {{ normalCount }}
+            <div class="alarm-level-count normal">
+              {{ normalCount < 99? normalCount: 99 }}
             </div>
             <div class="alarm-level-label">
-              正常
+              近2h恢复
             </div>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
@@ -84,12 +84,14 @@
         <template v-if="form && form.length > 0">
           <div class="alarm-item" v-for="item in tempForm" :key="item.id">
             <div class="alarm-item-line">
-              <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel)]"></div>
+              <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) } ]"></div>
             </div>
             <div class="alarm-item-body">
+              <span class="head-top" v-if="item.isFirstToday">今天</span>
+              <span class="head-top" v-else-if="item.isFirstYesterday">昨日</span>
               <div class="alarm-item-body-head">
                 <div class="head-left">
-                  {{ formatterTime(item.createdTime) }}
+                  {{ (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1)? formatterTime(item.createdTime, 'HH:mm:ss'): formatterTime(item.createdTime) }}
                 </div>
                 <div class="head-right">
                   <div class="head-right-item">
@@ -281,7 +283,7 @@
             { required: true, message: '请输入确认信息', trigger: 'blur' }
           ],
         },
-        fileCategory: 'alarm'
+        fileCategory: 'alarm',
       }
     },
     mounted() {
@@ -303,6 +305,7 @@
               this.generalCount = 0
               this.hintCount = 0
               this.normalCount = 0
+              
               this.form.forEach(item => {
                 this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
                 if(item.alarmStatus === 'ALARM') {
@@ -322,6 +325,7 @@
                 }
               })
               this.tempForm = this.form
+              this.checkFirstToday()
               this.isBeeper = true
             } else {
               this.$message.error(res.message);
@@ -388,6 +392,7 @@
             } else {
               this.tempForm = this.form
             }
+            this.checkFirstToday()
           } else {
             this.$message.error(res.message);
           }
@@ -426,6 +431,25 @@
         } else {
           this.tempForm = this.form
         }
+        this.checkFirstToday()
+      },
+      checkFirstToday() {
+        let today = false
+        let yesterday = false
+        this.tempForm && this.tempForm.forEach(tf => {
+          if(!today && this.isToday(tf.createdTime) === 0) {
+            this.$set(tf, 'isFirstToday', true)
+            this.$set(tf, 'isFirstYesterday', false)
+            today = true
+          } else if(!yesterday && this.isToday(tf.createdTime) === -1) {
+            this.$set(tf, 'isFirstYesterday', true)
+            this.$set(tf, 'isFirstToday', false)
+            yesterday = true
+          } else {
+            this.$set(tf, 'isFirstToday', false)
+            this.$set(tf, 'isFirstYesterday', false)
+          }
+        })
       },
       getConfirmStatusColor(status) {
         if (status == "2") {
@@ -502,9 +526,12 @@
           return "urgency"
         }
       },
-      formatterTime(time) {
+      formatterTime(time, formatter) {
         if(!time) {
           return ''
+        }
+        if(formatter != null && formatter != '') {
+          return utils.timestampToString(time, formatter)
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
       },
@@ -582,6 +609,27 @@
           }, 
           params: { id: item.detectorId }} 
         )
+      },
+      isToday(time) {
+        const currentDate = new Date();
+        const currentYear = currentDate.getFullYear();
+        const currentMonth = currentDate.getMonth() + 1;
+        const currentDay = currentDate.getDate();
+        const yesterdayDate = new Date(currentDate.getTime() - 86400000)
+        const yesterdayYear = yesterdayDate.getFullYear();
+        const yesterdayMonth = yesterdayDate.getMonth() + 1; // 注意月份是从 0 开始计算的，所以要加 1
+        const yesterdayDay = yesterdayDate.getDate();
+        const targetDate = new Date(time);
+        const targetYear = targetDate.getFullYear();
+        const targetMonth = targetDate.getMonth() + 1;
+        const targetDay = targetDate.getDate();
+        if (currentYear === targetYear && currentMonth === targetMonth && currentDay === targetDay) { // 今天
+          return 0
+        } else if(yesterdayYear === targetYear && yesterdayMonth === targetMonth && yesterdayDay === targetDay) {
+          return -1
+        } else {
+          return -2
+        }
       }
     },
   }
@@ -649,6 +697,9 @@
             &.hint {
               color: #44B2FF;
             }
+            &.normal {
+              color: #52BC47;
+            }
           }
           .alarm-level-label {
             height: 22px;
@@ -681,7 +732,7 @@
           .alarm-item-line {
             position: relative;
             width: 16px;
-            margin-right: 4px;
+            margin-right: 8px;
             .alarm-item-line-ball {
               width: 16px;
               height: 16px;
@@ -706,6 +757,9 @@
               &.hint {
                 background: #44B2FF;
               }
+              &.below-ball {
+                top: 25px;
+              }
             }
             &::after {
               position: absolute;
@@ -722,11 +776,20 @@
           .alarm-item-body {
             flex: 1;
             padding-bottom: 13px;
+            .head-top {
+              display: inline-block;
+              height: 22px;
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              line-height: 22px;
+            }
             .alarm-item-body-head {
               display: flex;
               justify-content: space-between;
               align-items: center;
               height: 22px;
+              margin-bottom: 8px;
               .head-left {
                 height: 100%;
                 font-size: 14px;
