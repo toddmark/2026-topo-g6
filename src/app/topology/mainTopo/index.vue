@@ -232,6 +232,9 @@ export default {
     },
 
     emitToolsClick(type, value) {
+      if(!this.graph) {
+        return;
+      }
       if (type !== "addEdge") {
         this.graph.setMode("default");
       }

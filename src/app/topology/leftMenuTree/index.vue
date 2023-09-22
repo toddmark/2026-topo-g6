@@ -158,6 +158,9 @@ export default {
     },
 
     createTreeNode(treeNode, type, isEdit) {
+      if (!treeNode.parentId) {
+        treeNode.parentId = 0;
+      }
       const paramsTreeNode = { ...treeNode };
       // 当前有选中，则以选中节点开始新建子节点
       if (this.currentNode.id) {

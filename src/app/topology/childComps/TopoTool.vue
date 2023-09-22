@@ -4,24 +4,18 @@
       <fragment v-if="isEdit">
         <el-tooltip content="退出编辑" placement="bottom">
           <span @click="clickToolItem('preview')" class="tools-item">
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-tuichubianji1"></use>
-            </svg>
+            <hite-svg-theme :icon="['#icon-tuichubianji1']" />
           </span>
         </el-tooltip>
         <el-tooltip content="保存" placement="bottom">
           <span @click="clickToolItem('save')" class="tools-item">
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-baocun1"></use>
-            </svg>
+            <hite-svg-theme :icon="['#icon-baocun1']" />
           </span>
         </el-tooltip>
       </fragment>
       <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
-          <svg class="hite-iconfont">
-            <use xlink:href="#icon-bianji1"></use>
-          </svg>
+          <hite-svg-theme :icon="['#icon-bianji1']" />
         </span>
       </el-tooltip>
 
@@ -31,9 +25,7 @@
       <fragment v-if="isEdit">
         <el-tooltip content="添加节点" placement="bottom">
           <span @click="clickToolItem('addNode')" class="tools-item">
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-tianjiajiedian1"></use>
-            </svg>
+            <hite-svg-theme :icon="['#icon-tianjiajiedian1']" />
           </span>
         </el-tooltip>
         <!-- 画线 -->
@@ -43,9 +35,7 @@
             class="tools-item"
             :class="activeType === 'addEdge' && 'active'"
           >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-huaxian1"></use>
-            </svg>
+            <hite-svg-theme :icon="['#icon-huaxian1']" />
           </span>
         </el-tooltip>
         <!-- 删除 -->
@@ -62,43 +52,40 @@
       <!-- 整图放大 -->
       <el-tooltip content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">
-          <svg class="hite-iconfont">
-            <use xlink:href="#icon-zhengtufangda1"></use>
-          </svg>
+          <hite-svg-theme :icon="['#icon-zhengtufangda1']" />
         </span>
       </el-tooltip>
       <!-- 整图缩小 -->
       <el-tooltip content="缩小" placement="bottom">
         <span @click="clickToolItem('zoomIn')" class="tools-item">
-          <svg class="hite-iconfont">
-            <use xlink:href="#icon-zhengtusuoxiao1"></use>
-          </svg>
+          <hite-svg-theme :icon="['#icon-zhengtusuoxiao1']" />
         </span>
       </el-tooltip>
       <!-- 还原 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont">
-          <use xlink:href="#icon-huanyuan1"></use>
-        </svg>
-      </span>
+      <el-tooltip content="还原" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme :icon="['#icon-huanyuan1']" />
+        </span>
+      </el-tooltip>
       <!-- 自适应 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont">
-          <use xlink:href="#icon-zishiying1"></use>
-        </svg>
-      </span>
+      <el-tooltip content="自适应" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme :icon="['#icon-zishiying1']" />
+        </span>
+      </el-tooltip>
       <!-- 鹰眼 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont">
-          <use xlink:href="#icon-yingyan1"></use>
-        </svg>
-      </span>
+      <el-tooltip content="鹰眼" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme :icon="['#icon-yingyan1']" />
+        </span>
+      </el-tooltip>
       <!-- 快照 -->
-      <span class="tools-item">
-        <svg class="hite-iconfont">
-          <use xlink:href="#icon-kuaizhao1"></use>
-        </svg>
-      </span>
+      <el-tooltip content="快照" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme :icon="['#icon-kuaizhao1']" />
+        </span>
+      </el-tooltip>
+
       <el-divider class="tools-divider" direction="vertical"></el-divider>
       <el-input class="tools-search" placeholder="关键词搜索" />
     </div>

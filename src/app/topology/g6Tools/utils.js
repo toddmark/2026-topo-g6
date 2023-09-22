@@ -11,6 +11,7 @@ const nodesToServer = (g6NodesData) => {
     } else {
       tempItem = { ...tempItem, id };
     }
+    tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
     result.push(tempItem);
   });
   return result;
@@ -24,6 +25,7 @@ const nodesToG6 = (serverNodesData) => {
       ...item,
       id: id.toString()
     };
+    node.type = item.type === 'node' ? "topo-node" : "";
     result.push(node);
   });
   return result;

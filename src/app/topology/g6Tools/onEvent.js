@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 
-function canvasDrop(evt) {
+function canvasDrop(evt, img) {
   const graph = this.graph;
   const type = this.$refs["topoTool"].dragElementType;
   if (["node", "edge", "cluster"].includes(type)) {
@@ -19,6 +19,7 @@ function canvasDrop(evt) {
       },
       labelCfg: {},
       img: "/static/images/topo/topo-editor/商业交换机.svg",
+      // img: "'ops/api/v1/icon/download/' + icon", img.src
       config: {
         tipInfo: [],
         contextMenuInfo: [],
