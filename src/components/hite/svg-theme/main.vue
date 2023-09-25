@@ -1,6 +1,13 @@
 <template>
   <svg class="hite-iconfont">
-    <use :xlink:href="icon[0]"></use>
+    <fragment v-if="typeof icon === 'object'">
+      <use v-if="theme === 'light'" :xlink:href="icon.light"></use>
+      <use v-if="theme === 'dark'" :xlink:href="icon.dark"></use>
+    </fragment>
+    <fragment v-else>
+      <use v-if="theme === 'light'" :xlink:href="icon"></use>
+      <use v-if="theme === 'dark'" :xlink:href="`${icon}1`"></use>
+    </fragment>
   </svg>
 </template>
 
@@ -8,13 +15,20 @@
 export default {
   name: "hite-svg-theme",
   props: {
-    icon: Array,
+    icon: String | Object,
   },
   data() {
-    return {};
+    return { theme: "dark" };
   },
 
-  mounted() {},
+  mounted() {
+    this.theme = window.localStorage.getItem("theme");
+    window.addEventListener("setItemEvent", (e) => {
+      if (e.key === "theme") {
+        this.theme = e.newValue;
+      }
+    });
+  },
 
   methods: {},
 };

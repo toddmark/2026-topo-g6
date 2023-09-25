@@ -4,18 +4,18 @@
       <fragment v-if="isEdit">
         <el-tooltip content="退出编辑" placement="bottom">
           <span @click="clickToolItem('preview')" class="tools-item">
-            <hite-svg-theme :icon="['#icon-tuichubianji1']" />
+            <hite-svg-theme icon="#icon-tuichubianji" />
           </span>
         </el-tooltip>
         <el-tooltip content="保存" placement="bottom">
           <span @click="clickToolItem('save')" class="tools-item">
-            <hite-svg-theme :icon="['#icon-baocun1']" />
+            <hite-svg-theme icon="#icon-baocun" />
           </span>
         </el-tooltip>
       </fragment>
       <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
-          <hite-svg-theme :icon="['#icon-bianji1']" />
+          <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
 
@@ -25,7 +25,7 @@
       <fragment v-if="isEdit">
         <el-tooltip content="添加节点" placement="bottom">
           <span @click="clickToolItem('addNode')" class="tools-item">
-            <hite-svg-theme :icon="['#icon-tianjiajiedian1']" />
+            <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
         </el-tooltip>
         <!-- 画线 -->
@@ -35,7 +35,7 @@
             class="tools-item"
             :class="activeType === 'addEdge' && 'active'"
           >
-            <hite-svg-theme :icon="['#icon-huaxian1']" />
+            <hite-svg-theme icon="#icon-huaxian" />
           </span>
         </el-tooltip>
         <!-- 删除 -->
@@ -52,37 +52,39 @@
       <!-- 整图放大 -->
       <el-tooltip content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">
-          <hite-svg-theme :icon="['#icon-zhengtufangda1']" />
+          <hite-svg-theme icon="#icon-zhengtufangda" />
         </span>
       </el-tooltip>
       <!-- 整图缩小 -->
       <el-tooltip content="缩小" placement="bottom">
         <span @click="clickToolItem('zoomIn')" class="tools-item">
-          <hite-svg-theme :icon="['#icon-zhengtusuoxiao1']" />
+          <hite-svg-theme icon="#icon-zhengtusuoxiao" />
         </span>
       </el-tooltip>
       <!-- 还原 -->
       <el-tooltip content="还原" placement="bottom">
         <span class="tools-item">
-          <hite-svg-theme :icon="['#icon-huanyuan1']" />
+          <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
       <!-- 自适应 -->
       <el-tooltip content="自适应" placement="bottom">
         <span class="tools-item">
-          <hite-svg-theme :icon="['#icon-zishiying1']" />
+          <hite-svg-theme icon="#icon-zishiying" />
         </span>
       </el-tooltip>
       <!-- 鹰眼 -->
       <el-tooltip content="鹰眼" placement="bottom">
         <span class="tools-item">
-          <hite-svg-theme :icon="['#icon-yingyan1']" />
+          <hite-svg-theme icon="#icon-yingyan" />
         </span>
       </el-tooltip>
       <!-- 快照 -->
       <el-tooltip content="快照" placement="bottom">
         <span class="tools-item">
-          <hite-svg-theme :icon="['#icon-kuaizhao1']" />
+          <hite-svg-theme
+            :icon="{ dark: '#icon-kuaizhao1', light: '#icon-kuaizhao' }"
+          />
         </span>
       </el-tooltip>
 
