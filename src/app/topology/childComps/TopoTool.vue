@@ -89,18 +89,25 @@
         </el-tooltip>
       </fragment>
       <!-- 排列方式 -->
-      <el-tooltip content="排列方式" placement="bottom">
-        <span class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan" />
-        </span>
-      </el-tooltip>
+      <span class="tools-item">
+        <el-popover placement="bottom-start" trigger="click">
+          <div class="topo-tools-align-type-style">
+            <p v-for="item in alignOptions">{{ item.label }}</p>
+          </div>
+          <hite-svg-theme slot="reference" icon="#icon-yingyan" />
+        </el-popover>
+      </span>
 
       <!-- 对齐方式 -->
-      <el-tooltip content="对齐方式" placement="bottom">
-        <span class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan" />
-        </span>
-      </el-tooltip>
+      <span class="tools-item">
+        <el-popover placement="bottom-start" trigger="click">
+          <div class="topo-tools-align-type-style">
+            <p v-for="item in layoutOptions">{{ item.label }}</p>
+          </div>
+          <hite-svg-theme slot="reference" icon="#icon-yingyan" />
+        </el-popover>
+      </span>
+
       <!-- 背景设置 -->
       <el-tooltip content="背景设置" placement="bottom">
         <span class="tools-item">
@@ -110,7 +117,10 @@
 
       <!-- 下标（文字）颜色 -->
       <el-tooltip content="下标颜色" placement="bottom">
-        <el-color-picker v-model="pickerColor" @active-change="activeChangeColor"></el-color-picker>
+        <el-color-picker
+          v-model="pickerColor"
+          @active-change="activeChangeColor"
+        ></el-color-picker>
       </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
@@ -179,6 +189,63 @@ export default {
       dragElementType: "",
       isEdit: false,
       pickerColor: "",
+      alignType: "",
+      alignOptions: [
+        {
+          value: "left",
+          label: "左对齐",
+        },
+        {
+          value: "right",
+          label: "右对齐",
+        },
+        {
+          value: "centerHorizontal",
+          label: "水平居中",
+        },
+        {
+          value: "top",
+          label: "顶部对齐",
+        },
+        {
+          value: "verticalCenter",
+          label: "垂直居中",
+        },
+        {
+          value: "bottom",
+          label: "底部对齐",
+        },
+        {
+          value: "horizontalAvg",
+          label: "水平平均分布",
+        },
+        {
+          value: "verticalAvg",
+          label: "垂直平均分布",
+        },
+      ],
+      layoutOptions: [
+        {
+          value: "tree",
+          label: "树形",
+        },
+        {
+          value: "radiation",
+          label: "辐射",
+        },
+        {
+          value: "netgrid",
+          label: "网格",
+        },
+        {
+          value: "circle",
+          label: "环形",
+        },
+        {
+          value: "concentricCircle",
+          label: "同心圆",
+        },
+      ],
     };
   },
 
@@ -336,6 +403,23 @@ export default {
       margin: 0;
       width: 60%;
       background-color: var(--leftside-body-border-color);
+    }
+  }
+}
+</style>
+<style lang="scss">
+.topo-tools-align-type-style {
+  margin: 2px;
+  p {
+    padding-left: 12px;
+    height: 34px;
+    line-height: 34px;
+    color: var(--basic-font-color);
+    font-size: 14px;
+    cursor: pointer;
+    &:hover {
+      color: var(--text-color-hover);
+      background: var(--text-color-hover20);
     }
   }
 }
