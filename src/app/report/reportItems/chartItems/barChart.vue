@@ -30,6 +30,8 @@
             show: false
           },
           legend: {
+            type: 'scroll',
+            padding: [5, 50],
             show: true,
             textStyle: {
               color: []

@@ -396,7 +396,7 @@ export default {
     getMetricsItems(indicatorId) {
       metricsService.getMetrics(indicatorId).then(res => {
         if(res.status == 200) {
-          this.metricsItemsColumns = res.data.items
+          this.metricsItemsColumns = res.data.items.filter(item => item.isPerformance)
         } else {
           this.$message.error(res.message);
         }

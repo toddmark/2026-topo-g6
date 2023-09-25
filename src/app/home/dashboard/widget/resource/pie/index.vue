@@ -57,6 +57,8 @@
                 show: false
               },
               legend: {
+                type: 'scroll',
+                padding: [5, 50],
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
                 textStyle: {
                   color: []
@@ -139,6 +141,11 @@
             let sum = 0
             this.form.forEach(item => sum += item.count)
             this.options.graphic.children[0].style.text = sum
+            this.options.tooltip = {
+              formatter(params) {
+                return params.name + '：' + params.value + '(' + (sum != 0? (100 * params.value / sum).toFixed(2): 0) + '%)'
+              }
+            }
             this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label})))
             this.myChart.setOption(this.options, true)
           } else {

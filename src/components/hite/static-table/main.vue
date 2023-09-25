@@ -112,9 +112,9 @@
       </el-table>
       <div v-else>
         <div class="no-column"></div>
-        <div class="no-data">
+        <!-- <div class="no-data">
           <p class="no-data-text">暂无数据</p>
-        </div>
+        </div> -->
       </div>
     </div>
     

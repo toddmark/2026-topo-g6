@@ -55,7 +55,8 @@
             show: false
           },
           legend: {
-            show: true,
+            type: 'scroll',
+            padding: [5, 50],
             textStyle: {
               color: []
             },

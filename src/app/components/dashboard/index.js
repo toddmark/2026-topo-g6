@@ -23,6 +23,8 @@ import Latest_samplingDialog from '@/app/home/dashboard/widget/latest_sampling/d
 import Latest_samplingChart from '@/app/home/dashboard/widget/latest_sampling/chart.vue'
 import Port_tableDialog from '@/app/home/dashboard/widget/port_table/dialog.vue'
 import Port_tableChart from '@/app/home/dashboard/widget/port_table/chart.vue'
+import TopNDialog from '@/app/home/dashboard/widget/topN/dialog.vue'
+import TopNChart from '@/app/home/dashboard/widget/topN/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -62,6 +64,8 @@ export default {
     Latest_samplingChart,
     Port_tableDialog,
     Port_tableChart,
+    TopNDialog,
+    TopNChart,
   },
   computed: {
   },

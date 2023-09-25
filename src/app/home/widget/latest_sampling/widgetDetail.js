@@ -107,6 +107,13 @@ export default {
       index >= 0 && this.form.indicator.splice(index, 1)
     },
     openIndicatorDialog() {
+      if(this.form.resourceClass == null || this.form.resourceClass == '') {
+        this.$message({
+          message: '请选择资源类型',
+          type: 'warning'
+        });
+        return
+      }
       this.dialogIndicatorVisible = true
       this.$nextTick(() => {
         this.$refs.indicatorTable.reloadData()

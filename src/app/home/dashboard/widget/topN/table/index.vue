@@ -1,0 +1,127 @@
+<template>
+  <div class="table-container">
+    <div class="wd-table-wrapper">
+      <div class="wd-table-content">
+        <hite-static-table
+          ref="multiTable"
+          :value="form"
+          :config="tableConfig"
+          v-if="showTable"
+        >
+          <template v-slot:row="data">
+            <el-progress v-if="unit === '%'" :text-inside="true" :stroke-width="14" :percentage="data.row.value" status="success"></el-progress>
+            <span v-else>{{ data.row.value }}</span>
+          </template>
+        </hite-static-table>
+      </div>
+    </div>
+    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="settingData.frequency"
+      @beep="repaitTable"></hite-beeper>
+  </div>
+</template>
+<script>
+   import widgetService from '@/api/home/widget/widgetService.js';
+   import metricsService from '@/api/monitor/metricsService.js';
+
+   export default {
+    name: 'tableChart',
+    components: {
+    },
+    props: {
+      settingData: {
+        type: Object
+      }
+    },
+    data() {
+      return {
+        form: null,
+        isBeeper: false,
+        tableConfig: {
+          selectMode: false,
+          columns:[
+            { name: "name", label: "名称", width:120 },
+            { name: "value", label: "值", type:"template", width:120 }
+          ],
+          tableHeight: undefined,
+          stripe: false,
+          showIndex: true,
+        },
+        showTable: true,
+        unit: '',
+      }
+    },
+    mounted() {
+      this.init()
+    },
+    methods: {
+      init() {
+        this.repaitTable().then(() => {
+          this.isBeeper = true
+          this.$nextTick(() => {
+            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            this.tableConfig.tableHeight = tableHeight
+          })
+        })
+      },
+      repaitTable() {
+        return widgetService.queryWidgetByName('topN', {
+          resourceClass: this.settingData.resourceClass,
+          resourceIds: this.settingData.resourceIds,
+          config: this.settingData,
+          indicator: this.settingData.indicator,
+          indicatorItem: this.settingData.indicatorItem,
+          topN: this.settingData.topN,
+          orderType: this.settingData.orderType,
+        }).then(res => {
+          if(res.status == 200) {
+            this.form = res.data[0].list != null? res.data[0].list: []
+            this.unit = res.data[0].unit
+            this.showTable = false
+            if(this.unit != null && this.unit != '' && this.unit != '%') {
+              this.tableConfig.columns[1].label = '值(' + this.unit + ')'
+            }
+            this.$nextTick(() => {
+              this.showTable = true
+            })
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
+    },
+  }
+</script>
+<style lang="scss" scoped>
+  .table-container {
+    width: 100%;
+    height: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background: var(--dashboard-chart-bg);
+    display: flex;
+    flex-direction: column;
+    .wd-table-wrapper {
+      height: 100%;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      .wd-table-content {
+        flex: 1;
+        overflow: auto;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container .static-table-wrapper{
+          border: 0 none;
+          &::before, &::after {
+            height: 0;
+          }
+          .el-progress-bar__innerText {
+            vertical-align: baseline;
+          }
+        }
+      }
+    }
+  }
+</style>

@@ -158,9 +158,6 @@
       .el-radio {
         margin-right: 0;
       }
-      .el-radio__label {
-        padding-left: 5px;
-      }
     }
   }
 

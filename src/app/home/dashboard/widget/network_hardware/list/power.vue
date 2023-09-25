@@ -7,7 +7,7 @@
         </div>
         <div class="hardware-info">
           <div class="hardware-info-item">
-            <span class="info-title">标识：</span>
+            <span class="info-title">名称：</span>
             <el-tooltip effect="dark" :content="item.name" placement="top-start">
               <span class="info-text">{{ item.name }}</span>
             </el-tooltip>
