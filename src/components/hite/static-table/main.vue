@@ -89,16 +89,16 @@
             <el-tooltip effect="dark" :hide-after="2000" placement="top"
               v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index" :content="action.label"
               :enterable="false">
-              <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
-                :disabled="action.disabled" :label="action.label"
-                v-if="action.isPermission == 'false' || action.isPermission == false"
-                :timeout="action.immediate ? 0 : 1000" @click="onRowAction(scope.row, scope.$index, action.act, action)">
-              </hite-button>
               <hite-permission-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text"
                 :icon="action.icon" :disabled="action.disabled" :label="action.label" :permission="action.permission"
-                v-else :timeout="action.immediate ? 0 : 1000"
+                v-if="action.permission != null" :timeout="action.immediate ? 0 : 1000"
                 @click="onRowAction(scope.row, scope.$index, action.act, action)">
               </hite-permission-button>
+              <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
+                v-else
+                :disabled="action.disabled" :label="action.label"
+                :timeout="action.immediate ? 0 : 1000" @click="onRowAction(scope.row, scope.$index, action.act, action)">
+              </hite-button>
             </el-tooltip>
           </template>
         </el-table-column>

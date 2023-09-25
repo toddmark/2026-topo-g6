@@ -336,11 +336,11 @@ Vue.mixin({
 
     },
 
-    formatDate(time, format) {
-      return this.formatTime(time, format);
+    _formatDate(time, format) {
+      return this._formatTime(time, format);
     },
 
-    formatTime(time, format) {
+    _formatTime(time, format) {
       if (time == null || time == "") {
         return "";
       }
@@ -352,7 +352,7 @@ Vue.mixin({
 
     formatNow(format) {
       let time = new Date();
-      return this.formatTime(time, format);
+      return this._formatTime(time, format);
     },
 
     string2date(dateString, addYear) {
@@ -402,6 +402,35 @@ Vue.mixin({
         let dt = new Date(v);
         return dt
       }
+    },
+    _formatDuration(val){
+      
+      let time = parseInt(new Date().getTime());
+      let now = Math.floor((time - val) / 1000);
+      let h = 0;
+      let m = 0;
+      let s = 0;
+      if (now < 60) {
+        s = now
+      } else if (3600 > now && now >= 60) {
+        m = Math.floor(now / 60)
+        s = (now - m * 60)
+      } else if (now >= 3600) {
+        h = Math.floor(now / 3600)
+        m = Math.floor((now - h * 3600) / 60)
+        s = now - h * 3600 - m * 60
+      }
+      let res = "";
+      if(h > 0){
+        res += (h + "时");
+      }
+      if(res == "" && m == 0){
+
+      }else{
+        res = res + m + "分";
+      }
+      res = res + s + "秒";
+      return res;      
     },
 
     randomName(length, chars) {

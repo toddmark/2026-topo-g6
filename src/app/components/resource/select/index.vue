@@ -82,6 +82,7 @@ export default {
       meta = "Resource";
     }
     let formName = this._getMetaForm(meta, "RESOURCE", "config");
+    debugger;
     if (formName == null || formName == "") {
       return;
     }

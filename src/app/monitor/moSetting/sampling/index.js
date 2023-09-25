@@ -22,11 +22,11 @@ export default {
         { name: "createdTime", label: "创建时间", type: Date, width: 150 },],
         operation: {
           actions: [
-            {
-              label: "删除", icon: "delete", act: this.deleteOne, validate: (row, index) => {
+            { label: "修改IP", icon: "edit", act: this.openEdit },
+            { label: "删除", icon: "delete", act: this.deleteOne, validate: (row, index) => {
                 return row.flag == "1";
               }
-          }]
+            }]
         },
         stripe: false
       },
@@ -63,7 +63,7 @@ export default {
       this.add.show = false;
       this.add.data = {type: "sampling", ip: ""};
     },
-    batchDelete() {
+    openEdit(){
     },
     deleteOne(row) {
     },

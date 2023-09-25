@@ -36,7 +36,7 @@ export default {
         operation:{
           width: 55,
           actions: [
-            {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", isPermission: false, act: this.popConfirmAlarm}
+            {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", act: this.popConfirmAlarm}
           ]
         },
         sort: { column: 'alarmTime',order: 'desc'},

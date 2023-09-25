@@ -32,13 +32,13 @@ export default {
   },
   methods: {
     goBack(){
-      this.$toPage("devDiscovery", true);
+      this.$toPage("discoveryPlan", true);
     },
     save(){
       scriptService.save(this.discovery).then(res => {
         if(res.status == 200){
           this.$message.success("保存成功");
-          this.$toPage({name: "devDiscoveryEdit", params:{ name: this.discovery.name} }, true)
+          this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
         }else{
           this.$message.error("保存失败:" + res.message);
         }

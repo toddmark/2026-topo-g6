@@ -159,7 +159,6 @@ export default {
               name: "delete",
               label: "删除",
               icon: "delete",
-              isPermission: "false",
               act: this.delParams,
             },
           ],

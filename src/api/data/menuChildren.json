@@ -379,18 +379,46 @@
       "title": "历史告警"
     }
   ],
-  "devDiscovery": [
+  "discoveryScript": [
     {
-      "name": "devDiscoveryAdd",
+      "name": "discoveryScriptAdd",
       "path": "add",
-      "url": "dev/discovery/script/add.vue",
+      "url": "discovery/script/add.vue",
       "title": "新增发现脚本"
     },
     {
-      "name": "devDiscoveryEdit",
+      "name": "discoveryScriptEdit",
       "path": "edit/:name",
-      "url": "dev/discovery/script/edit.vue",
+      "url": "discovery/script/edit.vue",
       "title": "编辑发现脚本"
+    }
+  ],
+  "discoveryPlan": [
+    {
+      "name": "discoveryPlanAdd",
+      "path": "add",
+      "url": "discovery/plan/add.vue",
+      "title": "新增发现规则"
+    },
+    {
+      "name": "discoveryPlanEdit",
+      "path": "edit/:id",
+      "url": "discovery/plan/edit.vue",
+      "title": "编辑发现规则"
+    },
+    {
+      "name": "discoveryPlanView",
+      "path": "view/:id",
+      "url": "discovery/plan/view.vue",
+      "title": "发现规则详情"
+    }
+  ],
+  "discoveryRecord": [
+    {
+      "name": "discoveryPlanDetail",
+      "path": "detail/:id",
+      "url": "discovery/record/detail.vue",
+      "title": "发现结果详情"
     }
   ]
 }

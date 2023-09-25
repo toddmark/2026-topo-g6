@@ -75,8 +75,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "历史数据", icon: "&#xe633;", permission: "monitor:program:edit", isPermission: false, act: this.showRecoverChart },
-            { label: "实时数据", icon: "&#xe632;", permission: "monitor:program:del", isPermission: false, act: this.showAlarmChart }
+            { label: "历史数据", icon: "&#xe633;", permission: "monitor:program:edit", act: this.showRecoverChart },
+            { label: "实时数据", icon: "&#xe632;", permission: "monitor:program:del", act: this.showAlarmChart }
           ]
         },
         sort: { column: 'value', order: 'desc' },

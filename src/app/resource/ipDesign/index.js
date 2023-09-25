@@ -35,7 +35,7 @@ export default {
         operation:{
           width: 55,
           actions: [
-            {name: "ip", label: "IP", icon: 'icon-ip', permission: "monitor:componentType:edit", isPermission: false, act: this.createIP, hide: true, validate:(row, index)=>{
+            {name: "ip", label: "IP", icon: 'icon-ip', permission: "monitor:componentType:edit", act: this.createIP, hide: true, validate:(row, index)=>{
               return this.activeId === -1;
             }},
           ]

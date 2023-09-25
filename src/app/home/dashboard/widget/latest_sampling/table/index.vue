@@ -92,8 +92,8 @@
           operation: {
             width: 80,
             actions: [
-              { label: "历史数据", icon: "&#xe633;", isPermission: false, act: this.showHistoryChart },
-              { label: "实时数据", icon: "&#xe632;", isPermission: false, act: this.showRealTimeChart }
+              { label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart },
+              { label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart }
             ]
           },
           sort: {},
