@@ -19,12 +19,13 @@ export default {
     };
   },
   async created() {
-    let name = this.$route.query.form;
+    // let name = this.$route.query.form;
+    this.meta = this.$route.params.meta
+    this.formName = this._getMetaForm(this.meta, "RESOURCE", "config");
     this.id = this.$route.params.id;
-    let res = await formService.get(name);
+    let res = await formService.get(this.formName);
     if (res.status == 200) {
       this.form = res.data;
-      this.formName = name;
       let objectRes = await formDataService.get(this.formName, this.id);
       if (objectRes.status == 200) {
         this.object = objectRes.data;

@@ -94,7 +94,7 @@ export default {
       }
     },
     editAction(row) {
-      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
+      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }});
     },
     deleteAction(row) {
       formDataService.deleteOne(this.formName, row.id).then(res => {

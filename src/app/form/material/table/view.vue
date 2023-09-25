@@ -22,14 +22,6 @@
         <el-button type="primary" @click="confirmAdd">确定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="edit.show" title="编辑" width="65%" top="9vh"
-      :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
-      <form-body v-model="edit.data" ref="edit_form" :form="formInstance" :mode="{ type: 'edit' }" style="height: 600px"></form-body>
-      <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeEdit">关闭</el-button>
-        <el-button type="primary" @click="confirmEdit">确定</el-button>
-      </span>
-    </el-dialog>
     <el-dialog :visible.sync="select.show" v-if="select.show" :title="'选择'+element.label" width="65%" top="9vh"
       :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
       <object-pick ref="pick" :meta="element.parameters.meta" :template="'COMPONENT'" :form-name="element.parameters.form" :title="'选择'+element.label" :limit="element.parameters.limit" :used="[]"
@@ -38,6 +30,21 @@
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeSelect">取消</el-button>
         <el-button type="primary" :disabled="select.selection.length == 0"  @click="confirmSelect">确定</el-button>
+      </span>
+    </el-dialog>
+    <el-dialog :visible.sync="edit.show" title="编辑" width="65%" top="9vh"
+      :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
+      <form-body v-model="edit.data" ref="edit_form" :form="formInstance" :mode="{ type: 'edit' }" style="height: 600px"></form-body>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="closeEdit">关闭</el-button>
+        <el-button type="primary" @click="confirmEdit">确定</el-button>
+      </span>
+    </el-dialog>
+    <el-dialog :visible.sync="view.show" title="编辑" width="65%" top="9vh"
+      :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
+      <form-body v-model="view.data" ref="edit_form" :form="formInstance" :mode="{ type: 'view' }" style="height: 600px" :readonly="true"></form-body>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="closeView">关闭</el-button>
       </span>
     </el-dialog>
   </el-form>

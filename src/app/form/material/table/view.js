@@ -79,7 +79,7 @@ export default {
           actions: [
             { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction, validate:this.actionValidate, hide: true},
             { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction, validate:this.actionValidate, hide: true},
-            { name: "view", label: "查看", icon: "delete", isPermission: 'false', act: this.rowAction}]
+            { name: "view", label: "查看", icon: "eye-open", isPermission: 'false', act: this.rowAction}]
         };
         this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
         this.tableHeight = "150px";
@@ -110,6 +110,8 @@ export default {
     rowAction(row, index, action) {
       if(action == 'edit'){
         this.onEditClick(row, index);
+      }else if(action == "view"){
+        this.onViewClick(row, index);
       }else if(action == "delete"){
         this.onDeleteClick(row, index);
       }else{
@@ -162,6 +164,14 @@ export default {
       this.edit.show = false;
       this.edit.data = {};
       this.edit.index = -1;
+    },
+    onViewClick(row, index) {
+      this.view.data = JSON.parse(JSON.stringify(row));
+      this.view.show = true;
+    },
+    closeView(){
+      this.view.show = false;
+      this.view.data = {};
     },
     onSelectClick() {
       this.select.show = true;

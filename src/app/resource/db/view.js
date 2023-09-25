@@ -49,7 +49,8 @@ export default {
     goback() {
       this.$toPage("resourceDB", true);
     },
-    toAdd(){
+    toEdit(){
+      this.$toPage({name: "resourceEdit", params: {meta: this.meta, id: this.id}}, true);
     },
   },
   watch: {
