@@ -159,7 +159,7 @@ export default {
     confirmImport(overwrite){
       visitKeyService.importData(this.importConfig.name, this.importConfig.text, overwrite).then(res => {
           if (res.status == 200) {
-              this.$message.success("导入成功");
+              this.$success("导入成功");
               this.closeImport();
           } else {
               this.$message({

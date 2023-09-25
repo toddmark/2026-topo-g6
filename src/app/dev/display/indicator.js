@@ -69,7 +69,7 @@ export default {
       }).then(() => {
         service.deleteConfig(row.id).then( res => {
           if(res.status == 200){
-            this.$message.success("删除成功");
+            this.$success("删除成功");
           }else{
             this.$message.error("删除失败:" + res.message);
           }

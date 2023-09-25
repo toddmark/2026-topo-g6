@@ -48,7 +48,7 @@ export default {
       this.$refs.form.$validate().then(res => {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
-            this.$message.success("保存成功");
+            this.$success("保存成功");
           } else {
             this.$message.error(res.message);
           }

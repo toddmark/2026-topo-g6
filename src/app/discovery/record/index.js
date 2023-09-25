@@ -53,7 +53,7 @@ export default {
           this.$refs.table.reloadData();
           this.$success("中止成功");
         }else{
-          this.$error("中止失败", res.data);
+          this.$error("中止失败", res);
         }
       }).catch( err => {
         this.$error("中止失败", err);

@@ -44,7 +44,7 @@ export default {
     save(){
       scriptService.save(this.discovery).then(res => {
         if(res.status == 200){
-          this.$message.success("保存成功");
+          this.$success("保存成功");
           this.discovery = res.data;
         }else{
           this.$message.error("保存失败:" + res.message);

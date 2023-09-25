@@ -26,9 +26,10 @@ export default {
           });
         }
       } else {
-        this.$message.error(res.message);
+        this.$error("加载失败", res);
       }
     }).catch(err => {
+      this.$error("加载失败", err);
     })
   },
   data() {
@@ -87,7 +88,7 @@ export default {
           }
           this.$refs.resourceTable.reloadData()
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败",res);
         }
       })
     },
@@ -187,12 +188,12 @@ export default {
     deleteAction(row) {
       formDataService.deleteOne(this.formName, row.id).then(res => {
         if (res.status == 200) {
-          this.$message.success("删除成功");
+          this.$success("删除成功");
         } else {
-          this.$message.error("删除失败:" + res.message);
+          this.$error("删除失败", res);
         }
       }).catch(err => {
-        this.$message.error("删除失败:" + err);
+        this.$error("删除失败", err);
       })
     },
     syncClick(){
@@ -209,7 +210,7 @@ export default {
     confirmAllSync() {
       assetService.syncAllSync(this.currentNode.name).then(res => {
         if (res.status == 200) {
-          this.$message.success("同步成功");
+          this.$success("同步成功");
           this.closeSync()
         } else {
           this.$message.error("同步失败:" + res.message);
@@ -229,7 +230,7 @@ export default {
       const idList = this.selResourcePage.map(item => item.id);
       assetService.syncSync(this.currentNode.name, idList).then(res => {
         if (res.status == 200) {
-          this.$message.success("同步成功");
+          this.$success("同步成功");
           this.closeSync()
         } else {
           this.$message.error("同步失败:" + res.message);

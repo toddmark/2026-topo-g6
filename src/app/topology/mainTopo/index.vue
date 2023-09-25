@@ -280,7 +280,7 @@ export default {
       this.loading = true;
       console.log("🚀 ~ save ~ topologySaveData:", topologySaveData);
       topologySave(topologySaveData).then((res) => {
-        this.$message.success("保存成功");
+        this.$success("保存成功");
         this.getTopologyData(this.currentTopoId);
       });
       // after save

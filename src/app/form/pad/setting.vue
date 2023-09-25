@@ -1,6 +1,6 @@
 <template>
   <el-tabs v-model="activeName" class="pad-setting">
-    <el-tab-pane label="基本" name="basic">
+    <el-tab-pane :label="metaClass" name="basic">
       <component :is="setting" :element="value" :meta-class="metaClass" :meta-template="metaTemplate"></component>
     </el-tab-pane>
     <el-tab-pane label="样式" name="style">
@@ -31,7 +31,7 @@ export default {
     },
     metaTemplate: {},
     metaClass: {
-      required: false,
+      required: true,
     },
   },
   data() {

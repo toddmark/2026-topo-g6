@@ -45,10 +45,10 @@ export default {
               this.$success("保存成功");
               this.$toPage({name: "discoveryPlanEdit", params:{ id: res.data.id} }, true)
             }else{
-              this.$error("保存失败:" + res.message);
+              this.$error("保存失败", res);
             }
           }).catch(err => {
-            this.$error("保存失败:" + err);
+            this.$error("保存失败", err);
             console.log(err);
           })
         } else {

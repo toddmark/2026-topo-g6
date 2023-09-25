@@ -63,7 +63,7 @@ export default {
           this.load();
           this.closeAdd();
         }else{
-          this.$error("新增失败", res.data);
+          this.$error("新增失败", res);
         }
       }).catch(err =>{
         this.$error("新增失败", err);

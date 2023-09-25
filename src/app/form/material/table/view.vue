@@ -40,7 +40,7 @@
         <el-button type="primary" @click="confirmEdit">确定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="view.show" title="编辑" width="65%" top="9vh"
+    <el-dialog :visible.sync="view.show" title="查看" width="65%" top="9vh"
       :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
       <form-body v-model="view.data" ref="edit_form" :form="formInstance" :mode="{ type: 'view' }" style="height: 600px" :readonly="true"></form-body>
       <span slot="footer" class="dialog-footer">
