@@ -165,22 +165,7 @@ export default {
     },
     //参数是登录时间，返回的是登录时长
     loginDuration(temp) {
-      let time = parseInt(new Date().getTime());
-      let now = Math.floor((time - temp) / 1000);
-      let h = 0;
-      let m = 0;
-      let s = 0;
-      if (now < 60) {
-        s = now
-      } else if (3600 > now && now >= 60) {
-        m = Math.floor(now / 60)
-        s = (now - m * 60)
-      } else if (now >= 3600) {
-        h = Math.floor(now / 3600)
-        m = Math.floor((now - h * 3600) / 60)
-        s = now - h * 3600 - m * 60
-      }
-      return (h + "时" + m + "分" + s + "秒")
+      return this._formatDuration(temp);
     },
 
     sessionExit(row) {

@@ -21,8 +21,8 @@
               @click="accountDelAll"
               >删除</hite-permission-button
             >
-            <hite-button type="primary">导入</hite-button>
-            <hite-button type="primary">导出</hite-button>
+            <!-- <hite-button type="primary">导入</hite-button>
+            <hite-button type="primary">导出</hite-button> -->
           </template>
           <template slot-scope="scope" slot="row">
             <div

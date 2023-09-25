@@ -2,7 +2,7 @@ import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import imgSetting from '@/app/components/imgSetting'
 
 export default {
-  name: 'componentTypeAdd',
+  name: 'componentTypeEdit',
   components: {
     imgSetting
   },
@@ -10,6 +10,7 @@ export default {
     return {
       root: "",
       form: {
+        id: null,
         name: "",
         label: "",
         icon: "",
@@ -38,7 +39,7 @@ export default {
         columns: [
           { name: "name", label: "标识", width: 100, isRequired: true, sortable: false },
           { name: "label", label: "名称", width: 120, type: 'template', sortable: false },
-          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type',  isRequired: true, sortable: false },
+          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', isRequired: true, sortable: false },
           { name: "length", label: "长度", width: 100, sortable: false },
           { name: "decimals", label: "小数位数", width: 100, sortable: false },
           { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
@@ -50,10 +51,10 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "修改", icon: "edit", permission: "monitor:program:edit", isPermission: false, act: this.editProp },
-            { label: "删除", icon: "delete", permission: "monitor:program:del", isPermission: false, act: this.delProp, validate: (row, index) => {
+            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp },
+            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp, validate: (row, index) => {
               return row.flag == "1";
-            }
+            } 
           }]
         },
         sort: {},
@@ -77,12 +78,23 @@ export default {
     }
   },
   created() {
-    this.form.resourceClass = this.$route.query.selectClass
-  },
-  mounted() {
-    this.initialData = JSON.stringify(this.form)
+    this.form.name = this.$route.params.name
+    this.getComponentType()
   },
   methods: {
+    getComponentType() {
+      componentTypeService.queryComponentTypeByName(this.form.name).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
+          this.propertiesArray = Object.values(this.form.properties)
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
     goback() {
       if(JSON.stringify(this.form) !== this.initialData) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
@@ -108,8 +120,6 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          var numReg = /^[a-zA-Z_0-9]+$/
-          var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
               message: '标识必须为英文、数字或下划线',
@@ -127,20 +137,14 @@ export default {
             });
             return false;
           }
-
-          componentTypeService.addComponentType(this.form).then(res => {
+          componentTypeService.editComponentType(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
                 type: 'success'                                
               });
-
-              this.$toPage({
-                name: 'componentTypeEdit',
-                params: {
-                  name: res.data.name
-                }
-              }, true)
+              // this.$toPage({ name: 'componentType' }, true)
+              this.getComponentType()
             } else {
               this.$message.error(res.message);
             }
@@ -175,6 +179,7 @@ export default {
         name: "",
         label: "",
         dataType: "STRING",
+        propForm: this.form.name,
         length: 255,
         decimals: 2,
         notNull: false,
@@ -209,19 +214,6 @@ export default {
     openPropDialog(data) {
       this.propDetailData = data
       this.propDetailVisible = true
-    },
-    dataTypeChange() {
-      if(this.propForm.dataType !== 'COMPONENT') {
-        if(!Reflect.has(this.propForm, 'length')) {
-          this.$set(this.propForm, 'length', 255)
-        }
-        if(!Reflect.has(this.propForm, 'decimals')) {
-          this.$set(this.propForm, 'decimals', 2)
-        }
-        if(!Reflect.has(this.propForm, 'defaultValue')) {
-          this.$set(this.propForm, 'defaultValue', "")
-        }
-      }
     },
   },
 };

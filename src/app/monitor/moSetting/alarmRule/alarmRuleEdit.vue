@@ -38,7 +38,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警类型" prop="type">
-                      <hite-select v-model="form.type" enum="monitor_detector_type" placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.type" enum="monitor_detector_type" placeholder="请选择" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

@@ -15,8 +15,8 @@ export default {
         selectMode: "multi",
         columns: [{ name: "name", label: "标识", width: 200 },
         { name: "label", label: "名称", width: 200},
-        { name: "type", label: "执行类型", width: 100, widthFixed: true },
-        { name: "metaClass", label: "资源类型", width: 120, type:"meta"},
+        { name: "type", label: "执行类型", width: 100, type:"enum", enum:"discovery_script_type", widthFixed: true },
+        { name: "metaClass", label: "资源类型", width: 150, type:"meta"},
         { name: "version", label: "版本", width: 100, widthFixed: true },
         { name: "sort", label: "执行顺序", width: 100, widthFixed: true },
         { name: "description", label: "描述", width: 300 },
@@ -46,17 +46,18 @@ export default {
       })
     },
     goAdd() {
-      this.$toPage("devDiscoveryAdd");
+      this.$toPage("discoveryScriptAdd");
     },
     goEdit(row, rowIndex) {
       this.$toPage({
-        name: "devDiscoveryEdit",
+        name: "discoveryScriptEdit",
         params: {
           name: row.name
         }
       })
     },
     download(row){
+      this.$download(this.$getServer().ops, "/api/v1/discovery/script/export/" + row.name);
     },
   },
 };

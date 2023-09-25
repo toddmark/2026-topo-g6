@@ -5,7 +5,6 @@
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
             <hite-button type="primary" @click="addClick">新增</hite-button>
-            <hite-button type="primary" @click="batchDelete">删除</hite-button>
           </template>
         </hite-main-table>
       </div>

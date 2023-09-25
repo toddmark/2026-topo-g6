@@ -116,8 +116,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "修改", icon: "edit", permission: "monitor:program:edit", isPermission: false, act: this.editProp },
-            { label: "删除", icon: "delete", permission: "monitor:program:del", isPermission: false, act: this.delProp }
+            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp },
+            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp }
           ]
         },
         sort: {},
