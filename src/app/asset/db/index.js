@@ -100,7 +100,7 @@ export default {
             this.metaTree = tree.children;
           }
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res);
         }
       })
     },
@@ -123,10 +123,10 @@ export default {
           this.resourcePage = res.data.rows;
           this.resourceTableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res);
         }
       }).catch(err => {
-        this.$message.error(err);
+        this.$error("读取失败", err);
       });
     },
     loadPage(model) {
@@ -135,10 +135,10 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error("数据读取失败:" + res.message);
+          this.$error("数据读取失败", res);
         }
       }).catch(err => {
-        this.$message.error("数据读取失败:" + err);
+        this.$error("数据读取失败", err);
       });
     },
     addClick() {
@@ -213,10 +213,10 @@ export default {
           this.$success("同步成功");
           this.closeSync()
         } else {
-          this.$message.error("同步失败:" + res.message);
+          this.$error("同步失败", res);
         }
       }).catch(err => {
-        this.$message.error("同步失败:" + err);
+        this.$error("同步失败", err);
       })
     },
     confirmSync(){
@@ -233,10 +233,10 @@ export default {
           this.$success("同步成功");
           this.closeSync()
         } else {
-          this.$message.error("同步失败:" + res.message);
+          this.$error("同步失败", res);
         }
       }).catch(err => {
-        this.$message.error("同步失败:" + err);
+        this.$error("同步失败", err);
       })
     }
   },

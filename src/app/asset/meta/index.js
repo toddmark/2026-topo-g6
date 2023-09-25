@@ -207,7 +207,7 @@ export default {
       if(resourceClass != null && resourceClass != '') {
         let res = this._getMetaClass(resourceClass);
         if (JSON.stringify(res.properties) == "{}") {
-          this.$message.error(val + "里没有field值")
+          this.$error(val + "里没有field值")
         }
         else {
           for (var key in res.properties) {
@@ -235,7 +235,7 @@ export default {
           obj[res.data.name] = res.data
           this.$store.dispatch('meta/cacheAsset', obj)
         } else {
-          this.$message.error(res.message);
+          this.$error("加载失败", res);
         }
       })
       
@@ -313,7 +313,7 @@ export default {
             this.$refs.tree.setCurrentKey(this.asset.name);
           })
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res);
         }
       })
       assetService.querySyncList(name).then(res => {
@@ -324,7 +324,7 @@ export default {
             if(item.resourceClass != null && item.resourceClass != '') {
               let res = this._getMetaClass(item.resourceClass);
               if (JSON.stringify(res.properties) == "{}") {
-                this.$message.error(val + "里没有field值")
+                this.$error(val + "里没有field值")
               }
               else {
                 for (var key in res.properties) {
@@ -334,7 +334,7 @@ export default {
             }
           })
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },
@@ -424,7 +424,7 @@ export default {
             });
             this.refreshAssetTree()
           } else {
-            this.$message.error(res.message);
+            this.$error("删除失败", res);
           } 
         })
       }).catch(() => {
@@ -509,7 +509,7 @@ export default {
             this.toAdd = false
               this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
           } else
-            this.$message.error(res.message)
+            this.$error("新增失败", res)
         })
       }
     },
@@ -605,7 +605,7 @@ export default {
                       this.tabName = 'overview'
                     })
                   } else
-                    this.$message.error(res.message)
+                    this.$error("创建失败", res)
                 })
               } else {
                 assetService.updateClass(this.asset.name, this.asset).then(res => {
@@ -619,7 +619,7 @@ export default {
                       this.tabName = 'overview'
                     })
                   } else
-                    this.$message.error(res.message)
+                    this.$error("更新失败", res)
                 })
               }
             } else {
@@ -663,7 +663,7 @@ export default {
           this.componentTypePage = res.data.rows
           this.componentTypeTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res);
         }
       })
     },

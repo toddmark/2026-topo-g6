@@ -41,7 +41,7 @@ export default {
           this.$error("读取失败", res);
         }
       }).catch(err => {
-        this.$message.error("读取失败:" + err);
+        this.$error("读取失败", err);
         console.log(err);
       })
     },
@@ -54,7 +54,7 @@ export default {
           this.$error("保存失败", res);
         }
       }).catch(err => {
-        this.$message.error("保存失败:" + err);
+        this.$error("保存失败", err);
         console.log(err);
       })
     },

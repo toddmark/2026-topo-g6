@@ -92,10 +92,10 @@ export default {
         this.select.config = this._parseTableConfig(this.form.tableConfig, {});
         this.select.config.selectMode = "single";
       } else {
-        this.$message.error("加载表单失败:" + res.message);
+        this.$error("加载表单失败", res);
       }
     }).catch(err => {
-      this.$message.error("加载表单失败:" + err);
+      this.$error("加载表单失败", err);
     });
     if (this.value != null) {
       this.getResource(this.value);
@@ -135,10 +135,10 @@ export default {
           this.data = {id: val, label: this.label};
         } else {
           this.data = {};
-          this.$message.error("读取资源失败:" + res.message);
+          this.$error("读取资源失败", res);
         }
       }).catch(err => {
-        this.$message.error("读取资源失败:" + err);
+        this.$error("读取资源失败", err);
       });
     },
     openDetail(item, event) {
@@ -161,7 +161,7 @@ export default {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },

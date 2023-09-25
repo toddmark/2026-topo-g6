@@ -106,7 +106,7 @@ export default {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },

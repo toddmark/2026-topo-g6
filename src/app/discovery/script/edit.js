@@ -17,7 +17,7 @@ export default {
       if(res.status == 200){
         this.discovery = res.data;
       }else{
-        this.$message.error("读取失败:" + res.message);
+        this.$error("读取失败", res);
       }
     }).catch(err => {
 
@@ -47,10 +47,10 @@ export default {
           this.$success("保存成功");
           this.discovery = res.data;
         }else{
-          this.$message.error("保存失败:" + res.message);
+          this.$error("保存失败", res);
         }
       }).catch(err => {
-        this.$message.error("保存失败:" + err);
+        this.$error("保存失败", err);
         console.log(err);
       })
     },

@@ -35,7 +35,7 @@ export default {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },
@@ -80,7 +80,7 @@ export default {
               });
               this.$toPage({ name: this.localName.replace('Edit','') }, true)
             } else
-              this.$message.error(res.message)
+              this.$error("更新失败", res.message)
           })
         } else {
           return false;
