@@ -40,7 +40,6 @@ export default {
       topoData: { nodes: [], edges: [] },
       loading: false,
       config: {
-        labelColor: "",
         canvasX: 0,
         canvasY: 0,
       },
@@ -92,14 +91,8 @@ export default {
         height: 820, // Number，必须，图的高度
         linkCenter: true,
         modes: {
-          default: [
-            "drag-canvas",
-            "zoom-canvas",
-            "drag-node",
-            {
-              type: "brush-select",
-            },
-          ],
+          default: ["drag-canvas", "zoom-canvas"],
+          editNode: ["drag-canvas", "zoom-canvas", "drag-node", "brush-select"],
           editEdge: [
             "drag-canvas",
             "zoom-canvas",
@@ -242,6 +235,10 @@ export default {
       switch (type) {
         case "preview":
           this.$refs["rightAttrBox"].toggleVisible(false);
+          this.graph.setMode("default");
+          break;
+        case "edit":
+          this.graph.setMode("editNode");
           break;
         case "save":
           this.save();
@@ -321,11 +318,14 @@ export default {
       const nodes = this.graph.getNodes();
       nodes.forEach((item) => {
         const model = item.getModel();
-        this.graph.updateItem(item, { ...model,style: {
-          text: {
-            color: val
-          }
-        }});
+        this.graph.updateItem(item, {
+          ...model,
+          style: {
+            text: {
+              color: val,
+            },
+          },
+        });
       });
     },
   },

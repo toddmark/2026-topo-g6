@@ -110,7 +110,7 @@
 
       <!-- 下标（文字）颜色 -->
       <el-tooltip content="下标颜色" placement="bottom">
-        <el-color-picker @active-change="activeChangeColor"></el-color-picker>
+        <el-color-picker v-model="pickerColor" @active-change="activeChangeColor"></el-color-picker>
       </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
@@ -178,6 +178,7 @@ export default {
       showAddList: false,
       dragElementType: "",
       isEdit: false,
+      pickerColor: "",
     };
   },
 
@@ -195,7 +196,7 @@ export default {
       switch (type) {
         case "preview":
           this.isEdit = false;
-          this.$emit("emitToolsClick", "preview");
+          this.$emit("emitToolsClick", "preview", false);
           break;
         case "addNode":
           this.showAddList = !this.showAddList;
@@ -213,6 +214,7 @@ export default {
           break;
         case "edit":
           this.isEdit = true;
+          this.$emit("emitToolsClick", "edit", true);
           break;
         case "zoomOut":
           this.$emit("emitToolsClick", "zoomOut");
@@ -226,6 +228,7 @@ export default {
       }
     },
     activeChangeColor(val) {
+      this.pickerColor = val;
       this.clickToolItem("labelColor", val);
     },
     dragStartElement(type) {
