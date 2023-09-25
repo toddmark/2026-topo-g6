@@ -56,7 +56,7 @@
               <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
             </hite-col>
             <hite-col :span="12" style="text-align: right;">
-              <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link>
+              <!-- <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link> -->
             </hite-col>
           </hite-row>
     

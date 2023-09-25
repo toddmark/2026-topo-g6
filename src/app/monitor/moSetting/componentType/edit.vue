@@ -1,10 +1,9 @@
 <template>
-  <div class="container componentTypeDetail-container">
+  <div class="container componentTypeEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:componentType:add" @click="goAdd">新增</hite-button>
-        <hite-button type="primary" permission="monitor:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
+        <hite-button type="primary" @click="save">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -21,7 +20,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="标识" prop="name">
-                      <hite-input v-model="form.name" readonly></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -33,14 +32,14 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="名称" prop="label">
-                      <hite-input v-model="form.label" readonly></hite-input>
+                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" type="textarea" readonly></hite-input>
+                      <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -49,7 +48,20 @@
             <hite-collapse-item title="属性" name="2">
               <main class="content">
                 <hite-form-item label="属性" prop="properties">
-                  <div style="border: 1px solid #20242f">
+                  <div>
+                    <div class="a-wrapper">
+                      <a
+                        @click="createProperties"
+                        style="margin-left: 12px; color: #39adff"
+                      >
+                        <svg-icon
+                          icon-class="add"
+                          style="width: 16px; height: 16px"
+                          class-name="add"
+                        /><span style="margin-left: 4px">新增</span></a
+                      >
+                    </div>
+
                     <hite-static-table
                       ref="table"
                       :value="propertiesArray"
@@ -69,6 +81,92 @@
         </hite-form>
       </section>
     </section>
+    <hite-dialog
+      :title="isPropEdit? '编辑属性': '新增属性'"
+      :visible.sync="addPropertiesVisible"
+      width="1000"
+      :close-on-click-modal="false"
+      @close="dialogPropertiesDel"
+      :close-on-press-escape="false"
+      destroy-on-close
+    >
+      <hite-form
+        :model="propForm"
+        :rules="propRules"
+        label-position="right"
+        label-width="120px"
+        ref="form2"
+        class="dialog-form"
+      >
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="标识" prop="name">
+              <hite-input v-model="propForm.name" placeholder="请输入" :readonly="isPropEdit"></hite-input>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="标记">
+              <hite-select v-model="propForm.flag" enum="system_flag" disabled></hite-select>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="名称" prop="label">
+              <hite-input v-model="propForm.label" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="非空">
+              <hite-checkbox v-model="propForm.notNull"></hite-checkbox>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="数据类型" prop="dataType">
+              <hite-select
+                v-model="propForm.dataType"
+                enum="meta_property_type"
+                @change="dataTypeChange"
+              ></hite-select>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
+            <hite-form-item label="字符长度" prop="length">
+              <el-input-number v-model="propForm.length" :min="0" controls-position="right"></el-input-number>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row v-if="propForm.dataType !== 'COMPONENT'">
+          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
+            <hite-form-item label="小数位数" prop="decimals">
+              <el-input-number v-model="propForm.decimals" :min="0" controls-position="right"></el-input-number>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="默认值" prop="defaultValue">
+              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-form-item label="描述" prop="description">
+            <hite-input 
+              v-model="propForm.description"
+              placeholder="请输入"
+              type="textarea"
+              maxlength="255"
+              :rows="3">
+            </hite-input>
+          </hite-form-item>
+        </hite-row>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogPropertiesDel()">取消</hite-button>
+        <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
+      </div>
+    </hite-dialog>
     <hite-dialog
       title="属性"
       :visible.sync="propDetailVisible"
@@ -120,7 +218,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
-            <hite-form-item label="数据长度" prop="length">
+            <hite-form-item label="字符长度" prop="length">
               <el-input-number v-model="propDetailData.length" controls-position="right" disabled></el-input-number>
             </hite-form-item>
           </hite-col>
@@ -157,12 +255,12 @@
   </div>
 </template>
 
-<script src="./componentTypeDetail.js">
+<script src="./edit.js">
 
 </script>
 
 <style lang="scss" scoped>
-  .componentTypeDetail-container {
+  .componentTypeEdit-container {
     .avater-col {
       // position: relative;
     }
@@ -180,6 +278,30 @@
       justify-content: center;
       align-items: center;
       position: relative;
+      cursor: pointer;
+      .img-cover {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 20px;
+        height: 20px;
+        display: none;
+        background: #495778;
+        border-radius: 50%;
+        cursor: pointer;
+        text-align: center;
+        .icon-item {
+          width: 14px;
+          height: 14px;
+          vertical-align: 0.105em;
+        }
+      }
+      &:hover {
+        border-color: #147BF4;
+        .img-cover {
+          display: block;
+        }
+      }
     }
     .avater-word {
       margin-left: 10px;

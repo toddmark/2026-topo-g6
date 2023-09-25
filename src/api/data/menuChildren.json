@@ -278,20 +278,20 @@
   "componentType": [
     {
       "name": "componentTypeAdd",
-      "path": "componentTypeAdd/",
-      "url": "monitor/moSetting/componentType/componentTypeAdd.vue",
+      "path": "add/",
+      "url": "monitor/moSetting/componentType/add.vue",
       "title": "新增部件类型"
     },
     {
       "name": "componentTypeEdit",
-      "path": "componentTypeEdit/:name",
-      "url": "monitor/moSetting/componentType/componentTypeEdit.vue",
+      "path": "edit/:name",
+      "url": "monitor/moSetting/componentType/edit.vue",
       "title": "编辑部件类型"
     },
     {
       "name": "componentTypeDetail",
-      "path": "componentTypeDetail/:name",
-      "url": "monitor/moSetting/componentType/componentTypeDetail.vue",
+      "path": "detail/:name",
+      "url": "monitor/moSetting/componentType/detail.vue",
       "title": "部件类型详情"
     }
   ],

@@ -1,5 +1,5 @@
 <template>
-  <div class="container componentTypeEdit-container">
+  <div class="container componentTypeAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
@@ -20,7 +20,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="标识" prop="name">
-                      <hite-input v-model="form.name" placeholder="请输入" readonly></hite-input>
+                      <hite-input v-model="form.name" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -34,6 +34,8 @@
                     <hite-form-item label="名称" prop="label">
                       <hite-input v-model="form.label" placeholder="请输入"></hite-input>
                     </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
                   </hite-col>
                 </hite-row>
                 <hite-row>
@@ -176,12 +178,12 @@
       destroy-on-close
     >
       <hite-form
-        :model="propDetailData"
-        :rules="propRules"
-        label-position="right"
-        label-width="120px"
-        ref="form2"
-        class="dialog-form"
+          :model="propDetailData"
+          :rules="propRules"
+          label-position="right"
+          label-width="120px"
+          ref="form2"
+          class="dialog-form"
         >
         <hite-row>
           <hite-col :span="12">
@@ -255,12 +257,12 @@
   </div>
 </template>
 
-<script src="./componentTypeEdit.js">
+<script src="./add.js">
 
 </script>
 
 <style lang="scss" scoped>
-  .componentTypeEdit-container {
+  .componentTypeAdd-container {
     .avater-col {
       // position: relative;
     }
