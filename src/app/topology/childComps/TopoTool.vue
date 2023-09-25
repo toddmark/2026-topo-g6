@@ -21,34 +21,6 @@
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
-      <!-- 添加节点 -->
-      <fragment v-if="isEdit">
-        <el-tooltip content="添加节点" placement="bottom">
-          <span @click="clickToolItem('addNode')" class="tools-item">
-            <hite-svg-theme icon="#icon-tianjiajiedian" />
-          </span>
-        </el-tooltip>
-        <!-- 画线 -->
-        <el-tooltip content="添加链路" placement="bottom">
-          <span
-            @click="clickToolItem('addEdge')"
-            class="tools-item"
-            :class="activeType === 'addEdge' && 'active'"
-          >
-            <hite-svg-theme icon="#icon-huaxian" />
-          </span>
-        </el-tooltip>
-        <!-- 删除 -->
-        <!-- <el-tooltip content="删除" placement="bottom">
-          <span class="tools-item">
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-shanchu1"></use>
-            </svg>
-          </span>
-        </el-tooltip> -->
-        <el-divider class="tools-divider" direction="vertical"></el-divider>
-      </fragment>
-
       <!-- 整图放大 -->
       <el-tooltip content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">
@@ -86,6 +58,59 @@
             :icon="{ dark: '#icon-kuaizhao1', light: '#icon-kuaizhao' }"
           />
         </span>
+      </el-tooltip>
+
+      <el-divider class="tools-divider" direction="vertical"></el-divider>
+
+      <!-- 添加节点 -->
+      <fragment v-if="isEdit">
+        <el-tooltip content="添加节点" placement="bottom">
+          <span @click="clickToolItem('addNode')" class="tools-item">
+            <hite-svg-theme icon="#icon-tianjiajiedian" />
+          </span>
+        </el-tooltip>
+        <!-- 画线 -->
+        <el-tooltip content="添加链路" placement="bottom">
+          <span
+            @click="clickToolItem('addEdge')"
+            class="tools-item"
+            :class="activeType === 'addEdge' && 'active'"
+          >
+            <hite-svg-theme icon="#icon-huaxian" />
+          </span>
+        </el-tooltip>
+        <!-- 删除 -->
+        <el-tooltip content="删除" placement="bottom">
+          <span class="tools-item">
+            <hite-svg-theme
+              :icon="{ dark: '#icon-shanchu2', light: '#icon-shanchu' }"
+            />
+          </span>
+        </el-tooltip>
+      </fragment>
+      <!-- 排列方式 -->
+      <el-tooltip content="排列方式" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme icon="#icon-yingyan" />
+        </span>
+      </el-tooltip>
+
+      <!-- 对齐方式 -->
+      <el-tooltip content="对齐方式" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme icon="#icon-yingyan" />
+        </span>
+      </el-tooltip>
+      <!-- 背景设置 -->
+      <el-tooltip content="背景设置" placement="bottom">
+        <span class="tools-item">
+          <hite-svg-theme icon="#icon-yingyan" />
+        </span>
+      </el-tooltip>
+
+      <!-- 下标（文字）颜色 -->
+      <el-tooltip content="下标颜色" placement="bottom">
+        <el-color-picker @active-change="activeChangeColor"></el-color-picker>
       </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
@@ -165,7 +190,7 @@ export default {
   mounted() {},
 
   methods: {
-    clickToolItem(type) {
+    clickToolItem(type, val) {
       this.activeType = this.activeType === type ? "" : type;
       switch (type) {
         case "preview":
@@ -174,7 +199,7 @@ export default {
           break;
         case "addNode":
           this.showAddList = !this.showAddList;
-          this.$emit("emitToolsClick", "addNode");
+          // this.$emit("emitToolsClick", "addNode");
           break;
         case "addEdge":
           this.$emit(
@@ -195,7 +220,13 @@ export default {
         case "zoomIn":
           this.$emit("emitToolsClick", "zoomIn");
           break;
+        case "labelColor":
+          this.$emit("emitToolsClick", "labelColor", val);
+          break;
       }
+    },
+    activeChangeColor(val) {
+      this.clickToolItem("labelColor", val);
     },
     dragStartElement(type) {
       this.dragElementType = type;

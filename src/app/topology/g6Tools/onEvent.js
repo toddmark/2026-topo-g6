@@ -15,7 +15,10 @@ function canvasDrop(evt, img) {
       style: {
         "additionalProp1": {},
         "additionalProp2": {},
-        "additionalProp3": {}
+        "additionalProp3": {},
+        "text": {
+          color: "#eee",
+        },
       },
       labelCfg: {},
       img: "/static/images/topo/topo-editor/商业交换机.svg",

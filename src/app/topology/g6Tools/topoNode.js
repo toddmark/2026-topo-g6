@@ -19,7 +19,7 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { width, height, img, label, showLabel } = cfg;
+        let { width, height, img, label, showLabel, style } = cfg;
         width = width || 50;
         height = height || 50;
         const keyShape = group.addShape('rect', {
@@ -47,6 +47,7 @@ const TopoNode = () => {
         });
 
         if (showLabel) {
+          const { text } = style;
           group.addShape('text', {
             position: "bottom",
             attrs: {
@@ -57,7 +58,7 @@ const TopoNode = () => {
               textBaseline: 'middle',
               text: label,
               fontSize: 14,
-              fill: '#eee',
+              fill: text?.color || '#eee',
             },
             name: 'node-text-shape',
           });

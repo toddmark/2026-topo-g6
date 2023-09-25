@@ -40,6 +40,7 @@ export default {
       topoData: { nodes: [], edges: [] },
       loading: false,
       config: {
+        labelColor: "",
         canvasX: 0,
         canvasY: 0,
       },
@@ -232,7 +233,7 @@ export default {
     },
 
     emitToolsClick(type, value) {
-      if(!this.graph) {
+      if (!this.graph) {
         return;
       }
       if (type !== "addEdge") {
@@ -255,6 +256,9 @@ export default {
           break;
         case "zoomIn":
           this.graph.zoom(0.9);
+          break;
+        case "labelColor":
+          this.changeLabelColor(value);
           break;
         default:
           break;
@@ -312,6 +316,17 @@ export default {
         ...nodeData,
       };
       this.graph.updateItem(item, newModel);
+    },
+    changeLabelColor(val) {
+      const nodes = this.graph.getNodes();
+      nodes.forEach((item) => {
+        const model = item.getModel();
+        this.graph.updateItem(item, { ...model,style: {
+          text: {
+            color: val
+          }
+        }});
+      });
     },
   },
 };
