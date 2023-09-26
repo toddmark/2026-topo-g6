@@ -38,10 +38,10 @@ export default {
             this.meta = "all";
           }
         }else{
-          this.$error("读取失败:" + res.message);
+          this.$error("读取失败", res);
         }
       }).catch(err => {
-        this.$message.error("读取失败:" + err);
+        this.$error("读取失败", err);
         console.log(err);
       })
     },
@@ -51,10 +51,10 @@ export default {
           this.$success("保存成功");
           this.plan = res.data;
         }else{
-          this.$error("保存失败:" + res.message);
+          this.$error("保存失败", res);
         }
       }).catch(err => {
-        this.$message.error("保存失败:" + err);
+        this.$error("保存失败", err);
         console.log(err);
       })
     },

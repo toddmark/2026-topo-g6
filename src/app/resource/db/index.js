@@ -94,12 +94,12 @@ export default {
       }
     },
     editAction(row) {
-      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
+      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }});
     },
     deleteAction(row) {
       formDataService.deleteOne(this.formName, row.id).then(res => {
         if (res.status == 200) {
-          this.$message.success("删除成功");
+          this.$success("删除成功");
         } else {
           this.$message.error("删除失败:" + res.message);
         }

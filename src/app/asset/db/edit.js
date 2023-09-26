@@ -30,10 +30,10 @@ export default {
         this.object = objectRes.data;
       }else{
         this.object = {};
-        this.$message.error("加载数据失败:" + objectRes.message);
+        this.$error("加载数据失败", objectRes);
       }
     } else {
-      this.$message.error("加载表单失败:" + res.message);
+      this.$error("加载表单失败", res);
     }
   },
   methods: {
@@ -47,17 +47,17 @@ export default {
       this.$refs.form.$validate().then(res => {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
-            this.$message.success("保存成功");
+            this.$success("保存成功");
           } else {
-            this.$message.error(res.message);
+            this.$error("保存失败", res);
           }
         }).catch(err => {
-          this.$message.error("保存失败");
+          this.$error("保存失败", err);
           console.log(err);
         })
-      }).catch(err => {
-        this.$message.error("保存失败");
-        console.log(err);
+      }).catch(ex => {
+        this.$error("保存失败", ex);
+        console.log(ex);
       })
     }
   },

@@ -37,10 +37,10 @@ export default {
         this.object = objectRes.data;
       }else{
         this.object = {};
-        this.$message.error("加载数据失败:" + objectRes.message);
+        this.$error("加载数据失败", objectRes);
       }
     } else {
-      this.$message.error("加载表单失败:" + res.message);
+      this.$error("加载表单失败", res);
     }
   },
   mounted(){

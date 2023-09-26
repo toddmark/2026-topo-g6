@@ -107,7 +107,7 @@ export default {
         if (res.status == 200) {
           this.form = res.data;
         } else {
-          this.$message.error("表单查询失败");
+          this.$error("表单查询失败", res);
         }
       })
     },
@@ -134,7 +134,7 @@ export default {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },

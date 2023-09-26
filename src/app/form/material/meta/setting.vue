@@ -48,6 +48,16 @@ export default {
   watch: {
   },
   methods: {
+    onPropertyChange(val, property){
+      if(this.element.id == null){
+        this.element.label = property.label
+      }
+      if(property.meta != null && property.meta.template != null && property.meta.template != ""){
+        this.element.parameters.template = property.meta.template;
+      }else{
+        this.element.parameters.template = this.metaTemplate;
+      }
+    }
   },
 };
 </script>

@@ -41,8 +41,23 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="图表类型">
-                      <hite-radio-group v-model="form.chartType" :options="chartTypeOptions">
-                      </hite-radio-group>
+                      <el-radio-group v-model="form.chartType">
+                        <el-radio label="bar">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                        <el-radio label="pie">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-pie" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                        <el-radio label="line">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-line" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                      </el-radio-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -69,4 +84,10 @@
 <script src="./dialog.js"></script>
 
 <style lang="scss" scoped>
+  .widgetDialog-container {
+    .show-type-icon {
+      height: 32px;
+      line-height: 32px;
+    }
+  }
 </style>

@@ -395,7 +395,7 @@ export default {
           this.$refs.imgSetting.confirm();
           menuService.saveMenu(this.treeData).then(res => {
             if (res.status === 200) {
-              this.$message.success("保存成功");
+              this.$success("保存成功");
               location.reload()
             } else
               this.$message.error(res.message)

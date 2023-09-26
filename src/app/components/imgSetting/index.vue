@@ -115,7 +115,7 @@ export default {
             this.cache[this.icon] = "1";
             this.hidePopover();
           } else {
-            this.$message.error(res.message);
+            this.$error("上传失败", res);
           }
         })
       }

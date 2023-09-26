@@ -25,6 +25,10 @@ import Port_tableDialog from '@/app/home/dashboard/widget/port_table/dialog.vue'
 import Port_tableChart from '@/app/home/dashboard/widget/port_table/chart.vue'
 import TopNDialog from '@/app/home/dashboard/widget/topN/dialog.vue'
 import TopNChart from '@/app/home/dashboard/widget/topN/chart.vue'
+import Alarm_statisticDialog from '@/app/home/dashboard/widget/alarm_statistic/dialog.vue'
+import Alarm_statisticChart from '@/app/home/dashboard/widget/alarm_statistic/chart.vue'
+import Alarm_trendDialog from '@/app/home/dashboard/widget/alarm_trend/dialog.vue'
+import Alarm_trendChart from '@/app/home/dashboard/widget/alarm_trend/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -66,6 +70,10 @@ export default {
     Port_tableChart,
     TopNDialog,
     TopNChart,
+    Alarm_statisticDialog,
+    Alarm_statisticChart,
+    Alarm_trendDialog,
+    Alarm_trendChart,
   },
   computed: {
   },

@@ -37,13 +37,13 @@ export default {
     save(){
       scriptService.save(this.discovery).then(res => {
         if(res.status == 200){
-          this.$message.success("保存成功");
+          this.$success("保存成功");
           this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
         }else{
-          this.$message.error("保存失败:" + res.message);
+          this.$error("保存失败", res.message);
         }
       }).catch(err => {
-        this.$message.error("保存失败:" + err);
+        this.$error("保存失败", err);
         console.log(err);
       })
     },

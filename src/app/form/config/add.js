@@ -40,7 +40,7 @@ export default {
     },
     save() {
       if(this.form.dataSource.name == null || this.form.dataSource.name == ""){
-        this.$message.error("类型不能为空");
+        this.$error("类型不能为空");
         return;
       }
       this.$refs.form.validate((valid) => {
@@ -59,7 +59,7 @@ export default {
               });
               this.$toPage({ name: this.localName.replace('Add','') }, true)
             } else
-              this.$message.error(res.message)
+              this.$error("新增失败", res.message)
           })
         } else {
           return false;

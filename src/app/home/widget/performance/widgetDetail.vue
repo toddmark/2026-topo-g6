@@ -47,22 +47,31 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="24">
+                  <hite-col :span="12">
                     <hite-form-item label="时间范围" prop="timeRange">
-                      <el-radio-group v-model="form.timeRange" @input="timeRangeChange">
-                        <el-radio label="1">近24小时</el-radio>
-                        <el-radio label="3">近3天</el-radio>
-                        <el-radio label="7">近7天</el-radio>
-                        <el-radio label="30">近30天</el-radio>
-                        <el-radio label="few">
-                          <span>近</span>
-                          <input :value="form.fewHours" @keyup="e => focusValid(e)" class="native-input"  @blur="fewHoursBlur"/>
-                          <span>小时</span>
-                        </el-radio>
-                        <el-radio label="custom">
-                          <span @click="customClick">自定义</span>
-                        </el-radio>
-                      </el-radio-group>
+                      <hite-select v-model="form.timeRange" :options="timeRangeOptions" @change="timeRangeChange"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.timeRange === 'custom'">
+                    <hite-form-item label="自定义时间段" prop="dateTimeRange">
+                      <el-date-picker
+                        v-model="form.dateTimeRange"
+                        type="datetimerange"
+                        range-separator="至"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期"
+                        :picker-options="pickerOptions"
+                        >
+                      </el-date-picker>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.timeRange === 'few'">
+                    <hite-form-item label="小时计算器" prop="few">
+                      <div class="input-number-item">
+                        <span>近</span>
+                        <el-input-number v-model="form.fewHours" :min="0" controls-position="right" :precision="2" class="input-number-input"></el-input-number>
+                        <span>小时</span>
+                      </div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -99,41 +108,6 @@
     <template v-if="step === 2">
       <line-chart :settingData="form"/>
     </template>
-    <hite-dialog
-      title="选择时间范围"
-      :visible.sync="timeSelectVisible"
-      width="850px"
-      :show-close="false"
-      :close-on-click-modal="false"
-      @close="timeRangeClose"
-      :close-on-press-escape="false"
-      destroy-on-close
-      append-to-body
-    >
-      <hite-form
-        :model="timeRangeForm"
-        :rules="timeRangeRules"
-        label-position="right"
-        label-width="120px"
-        ref="timeRangeForm"
-        class="dialog-form"
-      >
-        <hite-form-item label="时间范围" prop="dateTimeRange">
-          <el-date-picker
-            v-model="timeRangeForm.dateTimeRange"
-            type="datetimerange"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            :picker-options="pickerOptions">
-          </el-date-picker>
-        </hite-form-item>
-      </hite-form>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="timeSelectVisible=false">取消</hite-button>
-        <hite-button type="primary" @click="confirmTimeRange">保存</hite-button>
-      </div>
-    </hite-dialog>
     <hite-dialog 
       title="指标"
       :visible.sync="newMetricsVisible" 
@@ -212,8 +186,13 @@
 
 <style lang="scss" scoped>
   .widgetDetail-container {
-    .native-input {
-      width: 46px;
+    .input-number-item {
+      display: flex;
+      .input-number-input {
+        flex: 1;
+        margin-left: 4px;
+        margin-right: 4px;
+      }
     }
   }
 </style>

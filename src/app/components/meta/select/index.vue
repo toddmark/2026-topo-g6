@@ -67,9 +67,9 @@ export default {
     value: {
       handler(val) {
         if (val == null || val.name == null) {
-          this.getMeta(val);
-        } else {
           this.meta = {};
+        } else {
+          this.getMeta(val);
         }
       },
     },
@@ -90,7 +90,7 @@ export default {
         if (res.status == 200) {
           this.meta = res.data;
         } else {
-          this.$message.error("查询类型失败");
+          this.$error("查询类型失败", res);
         }
       })
     },
@@ -106,7 +106,7 @@ export default {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },

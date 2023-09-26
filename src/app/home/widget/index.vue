@@ -21,6 +21,8 @@
         <latest_sampling v-if="chartName === 'latest_sampling'" ref="latest_sampling" :previewId="previewId"></latest_sampling>
         <port_table v-if="chartName === 'port_table'" ref="port_table" :previewId="previewId"></port_table>
         <topN v-if="chartName === 'topN'" ref="topN" :previewId="previewId"></topN>
+        <alarm_statistic v-if="chartName === 'alarm_statistic'" ref="alarm_statistic" :previewId="previewId"></alarm_statistic>
+        <alarm_trend v-if="chartName === 'alarm_trend'" ref="alarm_trend" :previewId="previewId"></alarm_trend>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

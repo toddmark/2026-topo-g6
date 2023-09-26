@@ -27,7 +27,7 @@ export default {
           callback();
         }
       } else if (value === 'custom') {
-        if(this.form.beginTime == null || this.form.endTime == null) {
+        if(this.form.dateTimeRange == null || this.form.dateTimeRange == '') {
           callback(new Error('请选择时间范围'));
         } else {
           callback();
@@ -48,8 +48,6 @@ export default {
         resourceClass: '',
         resourceId: null,
         timeRange: '1',
-        beginTime: null,
-        endTime: null,
         fewHours: 1,
         dateTimeRange: null,
         indicatorPageSelected: []
@@ -73,39 +71,14 @@ export default {
       },
       activeNames: ['1', '2'],
       dialogIndicatorVisible: false,
-      tableConfig: {
-        selectMode: "multi",
-        refresh: {
-          topics: "monitor_indicator"
-        },
-        columns:[
-          { name: "name", label: "指标标识", width:100},
-          { name: "label", label: "指标名称", width:120, type:"template" }, 
-          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", search: false, width:80}, 
-          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false }, 
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
-        ],
-        sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
-      },
       timeRangeOptions: [
         { value: '1', label: '近24小时'},
         { value: '3', label: '近3天'},
         { value: '7', label: '近7天'},
         { value: '30', label: '近30天'},
-        { value: 'custom', label: '自定义'},
+        { value: 'custom', label: '自定义时间段'},
+        { value: 'few', label: '小时计算器'},
       ],
-      timeRangeForm: {
-        dateTimeRange: null
-      },
-      timeRangeRules: {
-        dateTimeRange: [
-          { required: true, message: '请选择时间范围', trigger: 'change' }
-        ],
-      },
-      timeSelectVisible: false,
       indicatorSelectedConfig: {
         selectMode: null,
         columns: [
@@ -183,11 +156,6 @@ export default {
     this.getData()
   },
   watch: {
-    'timeRangeForm.dateTimeRange': {
-      handler(val) {
-        this.form.dateTimeRange = val
-      }
-    },
     'newMetricsForm.indicatorId': {
       handler(val) {
         if(val == null || val == '') {
@@ -315,44 +283,11 @@ export default {
     showChart() {
       this.step = 2
     },
-    confirmTimeRange() {
-      this.$refs.timeRangeForm.validate((valid) => {
-        if (valid) {
-          this.timeSelectVisible = false
-          this.form.beginTime = new Date(this.timeRangeForm.dateTimeRange[0]).getTime()
-          this.form.endTime = new Date(this.timeRangeForm.dateTimeRange[1]).getTime()
-          this.$refs.form.validateField('timeRange');
-          this.timeRangeForm.dateTimeRange = null
-        } else {
-          return false;
-        }
-      })
-    },
-    timeRangeClose() {
-      this.timeRangeForm.dateTimeRange = null
-      this.timeSelectVisible = false
-    },
-    focusValid(e) {
-      e.target.value = e.target.value.replace(/[^\d]/g,'')
-      if(e.target.value.startsWith('0')) {
-        e.target.value = e.target.value.substring(1)
-      }
-      if(e.key == '.') {
-        return
-      }
-      this.form.fewHours = e.target.value
-    },
-    fewHoursBlur() {
-      this.$refs.form.validateField('timeRange');
-    },
     timeRangeChange(val) {
       if(val === 'custom') {
-        this.timeSelectVisible = true
-      }
-    },
-    customClick() {
-      if(this.form.timeRange == 'custom') {
-        this.timeSelectVisible = true
+        this.form.dateTimeRange = null
+      } else if(val === 'few') {
+        this.form.fewHours = 1
       }
     },
     getIndicatorList(config) {
@@ -381,8 +316,6 @@ export default {
     confirmNewMetrics() {
       this.$refs.newMetricsForm.validate((valid) => {
         if (valid) {
-          console.log('this.newMetricsForm.aliasNames:', this.newMetricsForm.aliasNames);
-          console.log('this.form.indicatorPageSelected:', this.form.indicatorPageSelected);
           if(this.form.indicatorPageSelected.findIndex(item => item.aliasNames === this.newMetricsForm.aliasNames) >= 0) {
             this.$message({
               message: '指标项【' + this.newMetricsForm.itemLabel + '】已经存在，不能添加！',

@@ -67,10 +67,10 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error("数据读取失败:" + res.message);
+          this.$error("数据读取失败", res);
         }
       }).catch(err => {
-        this.$message.error("数据读取失败:" + err);
+        this.$error("数据读取失败", err);
       });
     },
     selectChange(val){

@@ -48,7 +48,7 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res.message);
         }
       })
     },
@@ -58,7 +58,7 @@ export default {
           this.$refs.table.reloadData();
           this.$success("启动成功");
         }else{
-          this.$error("启动失败", res.data);
+          this.$error("启动失败", res);
         }
       }).catch( err => {
         this.$error("启动失败", err);
@@ -70,7 +70,7 @@ export default {
           this.$refs.table.reloadData();
           this.$success("中止成功");
         }else{
-          this.$error("中止失败", res.data);
+          this.$error("中止失败", res);
         }
       }).catch( err => {
         this.$error("中止失败", err);
@@ -92,10 +92,10 @@ export default {
         if(res.status == 200){
           this.$success("删除成功");
         }else{
-          this.$error("删除失败:" + res.message);
+          this.$error("删除失败", res);
         }
       }).catch(err => {
-        this.$error("删除失败");
+        this.$error("删除失败", err);
         console.log(err);
       })
     },

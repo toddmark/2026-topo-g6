@@ -38,7 +38,7 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res);
         }
       })
     },
@@ -50,11 +50,11 @@ export default {
         if(res.status == 200){
           this.closeAdd();
         }else{
-          this.$message.error("保存失败:" + res.message);
+          this.$error("保存失败", res.message);
         }
       }).catch(err =>{
         console.log(err);
-        this.$message.error("保存失败:" + err);
+        this.$error("保存失败", err);
       });
     },
     closeAdd(row){
@@ -69,12 +69,12 @@ export default {
       }).then(() => {
         service.deleteConfig(row.id).then( res => {
           if(res.status == 200){
-            this.$message.success("删除成功");
+            this.$success("删除成功");
           }else{
-            this.$message.error("删除失败:" + res.message);
+            this.$error("删除失败", res);
           }
         }).catch(err => {
-          this.$message.error("删除失败:" + err);
+          this.$error("删除失败", err);
         })
       }).catch(() => {
         this.$message({

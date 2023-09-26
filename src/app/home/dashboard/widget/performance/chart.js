@@ -31,12 +31,6 @@ export default {
       if(this.params.timeRange != null && this.params.timeRange != '') {
         this.settingData.timeRange = this.params.timeRange
       }
-      if(this.params.beginTime != null && this.params.beginTime != '') {
-        this.settingData.beginTime = this.params.beginTime
-      }
-      if(this.params.endTime != null && this.params.endTime != '') {
-        this.settingData.endTime = this.params.endTime
-      }
       if(this.params.fewHours != null && this.params.fewHours != '') {
         this.settingData.fewHours = this.params.fewHours
       }

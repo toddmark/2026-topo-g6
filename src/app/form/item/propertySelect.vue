@@ -24,7 +24,7 @@ export default {
     };
   },
   created() {
-    let metaClass = this._getMetaClass(this.metaClass);
+    let metaClass = this._getMetaClass(this.metaClass, this.metaTemplate);
     if (metaClass != null && metaClass.properties != null) {
       let ops = [];
       let type = null;

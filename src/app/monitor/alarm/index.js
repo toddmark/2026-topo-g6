@@ -46,7 +46,7 @@ export default {
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "resourceLabel", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "alarmTime", label: "告警时间", type: Date, width:100},
-          { name: "duration", label: "持续时间", width:100, search: false },
+          { name: "duration", label: "持续时间", width:100, search: false, sortable: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:100},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
           { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},

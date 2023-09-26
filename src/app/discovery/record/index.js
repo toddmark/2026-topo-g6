@@ -43,7 +43,7 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("读取失败", res);
         }
       })
     },
@@ -53,7 +53,7 @@ export default {
           this.$refs.table.reloadData();
           this.$success("中止成功");
         }else{
-          this.$error("中止失败", res.data);
+          this.$error("中止失败", res);
         }
       }).catch( err => {
         this.$error("中止失败", err);
