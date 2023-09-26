@@ -60,7 +60,6 @@ export default {
     } catch (error) {
       console.error("error", error);
     }
-    // emitToolsClick.call(this);
   },
 
   methods: {
@@ -253,7 +252,7 @@ export default {
       this.loading = true;
       console.log("🚀 ~ save ~ topologySaveData:", topologySaveData);
       topologySave(topologySaveData).then((res) => {
-        this.$success("保存成功");
+        this.$message.success("保存成功");
         this.getTopologyData(this.currentTopoId);
       });
       // after save

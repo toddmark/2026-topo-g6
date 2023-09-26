@@ -88,10 +88,15 @@
         </el-tooltip>
         <!-- 排列方式 -->
         <el-tooltip content="排列方式" placement="bottom">
-          <span @click="clickToolItem('layoutType')" class="tools-item">
+          <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
-                <p v-for="item in layoutOptions">{{ item.label }}</p>
+                <p
+                  @click="changeLayoutType(item)"
+                  v-for="item in layoutOptions"
+                >
+                  {{ item.label }}
+                </p>
               </div>
               <hite-svg-theme slot="reference" icon="#icon-yingyan" />
             </el-popover>
@@ -103,7 +108,9 @@
           <span @click="clickToolItem('alignType')" class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
-                <p v-for="item in alignOptions">{{ item.label }}</p>
+                <p @click="changeAlignType(item)" v-for="item in alignOptions">
+                  {{ item.label }}
+                </p>
               </div>
               <hite-svg-theme slot="reference" icon="#icon-yingyan" />
             </el-popover>
@@ -191,11 +198,12 @@ export default {
       showAddList: false,
       dragElementType: "",
       isEdit: false,
+      eagleEye: false,
       pickerColor: "",
       alignType: "",
       alignOptions,
+      layoutType: "",
       layoutOptions,
-      eagleEye: false,
     };
   },
 
@@ -215,6 +223,14 @@ export default {
     activeChangeColor(val) {
       this.pickerColor = val;
       this.clickToolItem("labelColor");
+    },
+    changeLayoutType(item) {
+      this.layoutType = item.value;
+      this.clickToolItem("layoutType");
+    },
+    changeAlignType(item) {
+      this.alignType = item.value;
+      this.clickToolItem("alignType");
     },
     dragStartElement(type) {
       this.dragElementType = type;

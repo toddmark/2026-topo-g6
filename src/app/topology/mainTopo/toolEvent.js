@@ -74,10 +74,23 @@ export default {
           });
           break;
         case "layoutType":
-          this.graph.updateLayout({ type: "circular" });
+          let layoutConfig = {
+            "concentric": {
+              type: "concentric",
+              preventOverlap: true,     // 可选，必须配合 nodeSize
+              nodeSize: 100,             // 可选
+            }
+          };
+          if (!layoutConfig[topoToolVue.layoutType]) {
+            layoutConfig = { type: topoToolVue.layoutType };
+            this.graph.updateLayout(layoutConfig);
+          } else {
+            this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
+          }
+          this.graph.setMode('editNode');
           break;
         case "alignType":
-          console.log("!!!", this, topoToolVue);
+          console.log("go go", this, topoToolVue);
           break;
         case "labelColor":
           this.changeLabelColor(topoToolVue.pickerColor);

@@ -34,19 +34,19 @@ export const alignOptions = [
 ];
 export const layoutOptions = [
   {
-    value: "tree",
+    value: "dagre",
     label: "树形",
   },
   {
-    value: "radiation",
+    value: "radial",
     label: "辐射",
   },
   {
-    value: "netgrid",
+    value: "grid",
     label: "网格",
   },
   {
-    value: "circle",
+    value: "circular",
     label: "环形",
   },
   {
