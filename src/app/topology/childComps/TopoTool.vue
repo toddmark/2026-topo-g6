@@ -35,35 +35,34 @@
       </el-tooltip>
       <!-- 还原 -->
       <el-tooltip content="还原" placement="bottom">
-        <span class="tools-item">
+        <span @click="clickToolItem('restore')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
       <!-- 自适应 -->
       <el-tooltip content="自适应" placement="bottom">
-        <span class="tools-item">
+        <span @click="clickToolItem('adjust')" class="tools-item">
           <hite-svg-theme icon="#icon-zishiying" />
         </span>
       </el-tooltip>
       <!-- 鹰眼 -->
       <el-tooltip content="鹰眼" placement="bottom">
-        <span class="tools-item">
+        <span @click="clickToolItem('eagleEye')" class="tools-item">
           <hite-svg-theme icon="#icon-yingyan" />
         </span>
       </el-tooltip>
       <!-- 快照 -->
       <el-tooltip content="快照" placement="bottom">
-        <span class="tools-item">
+        <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme
             :icon="{ dark: '#icon-kuaizhao1', light: '#icon-kuaizhao' }"
           />
         </span>
       </el-tooltip>
 
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
-
       <!-- 添加节点 -->
       <fragment v-if="isEdit">
+        <el-divider class="tools-divider" direction="vertical"></el-divider>
         <el-tooltip content="添加节点" placement="bottom">
           <span @click="clickToolItem('addNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -87,33 +86,46 @@
             />
           </span>
         </el-tooltip>
+        <!-- 排列方式 -->
+        <el-tooltip content="排列方式" placement="bottom">
+          <span @click="clickToolItem('layoutType')" class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <p v-for="item in layoutOptions">{{ item.label }}</p>
+              </div>
+              <hite-svg-theme slot="reference" icon="#icon-yingyan" />
+            </el-popover>
+          </span>
+        </el-tooltip>
+
+        <!-- 对齐方式 -->
+        <el-tooltip content="对齐方式" placement="bottom">
+          <span @click="clickToolItem('alignType')" class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <p v-for="item in alignOptions">{{ item.label }}</p>
+              </div>
+              <hite-svg-theme slot="reference" icon="#icon-yingyan" />
+            </el-popover>
+          </span>
+        </el-tooltip>
+
+        <!-- 背景设置 -->
+        <el-tooltip content="背景设置" placement="bottom">
+          <span class="tools-item">
+            <hite-svg-theme icon="#icon-yingyan" />
+          </span>
+        </el-tooltip>
+
+        <!-- 下标（文字）颜色 -->
+        <el-tooltip content="下标颜色" placement="bottom">
+          <el-color-picker
+            v-model="pickerColor"
+            @active-change="activeChangeColor"
+          ></el-color-picker>
+        </el-tooltip>
+        <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
-      <!-- 排列方式 -->
-      <el-tooltip content="排列方式" placement="bottom">
-        <span class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan" />
-        </span>
-      </el-tooltip>
-
-      <!-- 对齐方式 -->
-      <el-tooltip content="对齐方式" placement="bottom">
-        <span class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan" />
-        </span>
-      </el-tooltip>
-      <!-- 背景设置 -->
-      <el-tooltip content="背景设置" placement="bottom">
-        <span class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan" />
-        </span>
-      </el-tooltip>
-
-      <!-- 下标（文字）颜色 -->
-      <el-tooltip content="下标颜色" placement="bottom">
-        <el-color-picker v-model="pickerColor" @active-change="activeChangeColor"></el-color-picker>
-      </el-tooltip>
-
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
       <el-input class="tools-search" placeholder="关键词搜索" />
     </div>
 
@@ -170,6 +182,7 @@
 </template>
 
 <script lang="ts">
+import { alignOptions, layoutOptions } from "../constant";
 export default {
   name: "TopoTool",
   data() {
@@ -179,6 +192,10 @@ export default {
       dragElementType: "",
       isEdit: false,
       pickerColor: "",
+      alignType: "",
+      alignOptions,
+      layoutOptions,
+      eagleEye: false,
     };
   },
 
@@ -191,45 +208,13 @@ export default {
   mounted() {},
 
   methods: {
-    clickToolItem(type, val) {
+    clickToolItem(type) {
       this.activeType = this.activeType === type ? "" : type;
-      switch (type) {
-        case "preview":
-          this.isEdit = false;
-          this.$emit("emitToolsClick", "preview", false);
-          break;
-        case "addNode":
-          this.showAddList = !this.showAddList;
-          // this.$emit("emitToolsClick", "addNode");
-          break;
-        case "addEdge":
-          this.$emit(
-            "emitToolsClick",
-            "addEdge",
-            this.activeType === "addEdge"
-          );
-          break;
-        case "save":
-          this.$emit("emitToolsClick", "save");
-          break;
-        case "edit":
-          this.isEdit = true;
-          this.$emit("emitToolsClick", "edit", true);
-          break;
-        case "zoomOut":
-          this.$emit("emitToolsClick", "zoomOut");
-          break;
-        case "zoomIn":
-          this.$emit("emitToolsClick", "zoomIn");
-          break;
-        case "labelColor":
-          this.$emit("emitToolsClick", "labelColor", val);
-          break;
-      }
+      this.$emit("emitToolsClick", this, type);
     },
     activeChangeColor(val) {
       this.pickerColor = val;
-      this.clickToolItem("labelColor", val);
+      this.clickToolItem("labelColor");
     },
     dragStartElement(type) {
       this.dragElementType = type;
@@ -336,6 +321,23 @@ export default {
       margin: 0;
       width: 60%;
       background-color: var(--leftside-body-border-color);
+    }
+  }
+}
+</style>
+<style lang="scss">
+.topo-tools-align-type-style {
+  margin: 2px;
+  p {
+    padding-left: 12px;
+    height: 34px;
+    line-height: 34px;
+    color: var(--basic-font-color);
+    font-size: 14px;
+    cursor: pointer;
+    &:hover {
+      color: var(--text-color-hover);
+      background: var(--text-color-hover20);
     }
   }
 }

@@ -88,7 +88,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       });
     },
     clientLogLevel: 'warning',
-    hot: true,
+    hot: false,
     compress: true,
     host: HOST || config.dev.host,
     port: PORT,
@@ -110,7 +110,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       PRO_VERSION: JSON.stringify(version),
       PRO_RELEASE_TIME: JSON.stringify(releaseTime)
     }),
-    new webpack.HotModuleReplacementPlugin(),
+    // new webpack.HotModuleReplacementPlugin(),
     new webpack.optimize.AggressiveSplittingPlugin({
       minSize: 800000,
       maxSize: 1200000

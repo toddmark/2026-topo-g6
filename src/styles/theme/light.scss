@@ -5,6 +5,7 @@ body.light {
   --main-content-bg-color: #FFFFFF;
   --text-color: #2C3140;
   --text-color-hover: #147BF4;
+  --text-color-hover20: rgba(20,123,244,0.2);
   --test-image: url('https://gd-hbimg.huaban.com/c1ddc70937d885acfc22a1493ffb86ec6507e5829384c-DntanP_fw658webp');
   --basic-font-color: #262626;
 
@@ -115,7 +116,10 @@ body.light {
   --el-dialog__header-border-bottom: #D9D9D9;
   --el-dialog__body-bg: #FFFFFF;
   --el-dialog__footer-bg: #FFFFFF;
-  --el-dialog__footer-border-top: #D9D9D9; 
+  --el-dialog__footer-border-top: #D9D9D9;
+
+  //* popover
+  --popover-bg-color: #fff;
 
   //* 滚动条
   --scrollbar-track-bg: #F2F2F2;

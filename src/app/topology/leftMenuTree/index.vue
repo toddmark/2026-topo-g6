@@ -146,10 +146,14 @@ export default {
 
     getCategoryTree() {
       getCategoryTree().then((res) => {
-        this.treeData = res.data.map((item) => ({
-          ...item,
-          treeId: `${item.id}-${item.isLeaf}`,
-        }));
+        if (res.data.length > 0) {
+          this.treeData = res.data.map((item) => ({
+            ...item,
+            treeId: `${item.id}-${item.isLeaf}`,
+          }));
+        } else {
+          window.localStorage.removeItem("currentTopoNode");
+        }
       });
     },
 
@@ -381,7 +385,9 @@ export default {
     height: 34px;
     line-height: 34px;
     &:hover {
-      background: #cde2f8;
+      // background: #cde2f8;
+      background: rgba(20, 123, 244, 0.2);
+      color: #46a0fc;
     }
     .hite-iconfont {
       width: 18px;
