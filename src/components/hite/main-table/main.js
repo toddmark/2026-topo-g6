@@ -106,8 +106,13 @@ export default {
     delFilter(index) {
       this.search.filters.splice(index, 1);
     },
-    onSortChange(sort) {
+    onSortChange(sort, type) {
       this.sort = sort;
+      if(type == "IP" || type == "ip"){
+        this.sort.type = "IP";
+      }else{
+        this.sort.type = "";
+      }
       this.loadPage();
     },
     onCurrent(val) {
@@ -206,6 +211,10 @@ export default {
       }
       if(this.sort != null){
         config.sort = this.sort;
+      }
+
+      if(config.sort != null){
+
       }
       this.$emit("load", config);
     },
