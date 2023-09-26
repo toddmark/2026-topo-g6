@@ -328,7 +328,7 @@ export default {
               }
               else {
                 for (var key in res.properties) {
-                  item.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+                  item.properties.push({ label: res.properties[key].label, value: res.properties[key].name, type: res.properties[key].dataType });
                 }
               }
             }

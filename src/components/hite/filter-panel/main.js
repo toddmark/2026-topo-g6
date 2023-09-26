@@ -80,6 +80,10 @@ export default {
             this.$set(data, 'type', 'meta')
             this.$delete(data, 'enum')
             break
+          } else if(col.type && col.type === 'IP') {
+            this.$set(data, 'type', 'IP')
+            this.$delete(data, 'IP')
+            break
           } else if(typeof col.isBoolean !== 'undefined' && col.isBoolean) {
             this.$set(data, 'type', 'boolean')
             this.$delete(data, 'type')
