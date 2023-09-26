@@ -41,11 +41,11 @@ export default {
       },
       activeNames: ['1', '2'],
       step: 1,
-      chartTypeOptions: [
-        { value: 'bar', label: '柱状图'},
-        { value: 'pie', label: '饼状图'},
-        { value: 'line', label: '折线图'},
-      ]
+      // chartTypeOptions: [
+      //   { value: 'bar', label: '柱状图'},
+      //   { value: 'pie', label: '饼状图'},
+      //   { value: 'line', label: '折线图'},
+      // ]
     }
   },
   created() {
