@@ -88,14 +88,24 @@ export default {
     sortChange(params) {
       let sort = null;
       if (params.order != null) {
-        sort = {column: params.prop}
+        sort = {column: params.prop};
         if (params.order === "ascending") {
           sort.order = "asc";
         } else if (params.order === "descending") {
           sort.order = "desc";
         }
       }
-      this.$emit('sortChange', sort);
+      let type = null;
+      for(let col of this.config.columns){
+        if(col.name == sort.column){
+          type = col.dataType;
+          if(type == null){
+            type = col.type;
+          }
+          break;
+        }
+      }
+      this.$emit('sortChange', sort, type);
     },
     handleCurrentChange(val) {
       this.$emit('current', val);
