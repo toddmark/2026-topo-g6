@@ -1,0 +1,90 @@
+
+export default {
+
+  data() {
+    return {};
+  },
+
+  mounted() { },
+
+  methods: {
+    emitToolsClick(topoToolVue, type) {
+      if (!this.graph) {
+        return;
+      }
+      if (type !== "addEdge") {
+        this.graph.setMode("default");
+      }
+      switch (type) {
+        case "preview":
+          topoToolVue.isEdit = false;
+          this.$refs["rightAttrBox"].toggleVisible(false);
+          this.graph.setMode("default");
+          break;
+        case "edit":
+          topoToolVue.isEdit = true;
+          this.graph.setMode("editNode");
+          break;
+        case "save":
+          this.save();
+          break;
+
+        case "addNode":
+          topoToolVue.showAddList = !topoToolVue.showAddList;
+          // this.$emit("emitToolsClick", "addNode");
+          break;
+        case "addEdge":
+          topoToolVue.activeType === "addEdge";
+          this.addEdge(value);
+          break;
+
+        case "zoomOut":
+          this.graph.zoom(1.1);
+          break;
+        case "zoomIn":
+          this.graph.zoom(0.9);
+          break;
+        case "restore":
+          this.graph.zoomTo(1);
+          this.graph.moveTo(0, 0);
+          break;
+        case "adjust":
+          this.graph.fitView(20);
+          break;
+        case "eagleEye":
+          const domEagleEye =
+            document.getElementsByClassName("topo-tools-minimap")[0];
+          if (!domEagleEye) {
+            return;
+          }
+          if (this.eagleEye) {
+            domEagleEye.style.display = "none";
+            this.eagleEye = false;
+          } else {
+            domEagleEye.style.display = "block";
+            this.eagleEye = true;
+          }
+          break;
+        case "snapshot":
+          const appDom = document.getElementsByClassName("app-main")[0];
+          const bgColor = window.getComputedStyle(appDom).backgroundColor;
+          this.graph.downloadFullImage(this.graphTitle, "image/png", {
+            backgroundColor: bgColor,
+            padding: [15, 15, 15, 15],
+          });
+          break;
+        case "layoutType":
+          this.graph.updateLayout({ type: "circular" });
+          break;
+        case "alignType":
+          console.log("!!!", this, topoToolVue);
+          break;
+        case "labelColor":
+          this.changeLabelColor(topoToolVue.pickerColor);
+          break;
+        default:
+          break;
+      }
+    },
+  },
+};

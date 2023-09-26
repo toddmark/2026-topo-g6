@@ -1079,15 +1079,16 @@
 
 // ####### el-popover组件样式开始 ##########
 .el-popover {
+  color: var(--basic-font-color);
   padding: 10px 0;
-  background: var(--input-border-color);
-  border: 1px solid var(--input-border-color);
+  background: var(--popover-bg-color);
+  border: 1px solid var(--popover-bg-color);
 }
 
 .el-popper[x-placement^=bottom] .popper__arrow {
-  border-bottom-color: var(--input-border-color);
+  border-bottom-color: var(--popover-bg-color);
   &::after {
-    border-bottom-color: var(--input-border-color);
+    border-bottom-color: var(--popover-bg-color);
   }
 
 }

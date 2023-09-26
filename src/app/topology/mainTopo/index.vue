@@ -16,7 +16,7 @@ import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 
 // 工具
-import RegistryTopoNode from "../g6Tools/topoNode";
+import registryTopoNode from "../g6Tools/topoNode";
 import * as GraphEvent from "../g6Tools/onEvent";
 import {
   nodesToG6,
@@ -25,10 +25,12 @@ import {
   edgesToServer,
 } from "../g6Tools/utils";
 
+import emitToolsClick from "./toolEvent";
 import { getTopology, topologySave } from "@/api/topology";
 
 export default {
   name: "MainTopoIndex",
+  mixins: [emitToolsClick],
   components: {
     TopoTool,
     RightAttrBox,
@@ -43,6 +45,7 @@ export default {
         canvasX: 0,
         canvasY: 0,
       },
+      graphTitle: " 拓扑图",
       editId: null,
     };
   },
@@ -57,6 +60,7 @@ export default {
     } catch (error) {
       console.error("error", error);
     }
+    // emitToolsClick.call(this);
   },
 
   methods: {
@@ -70,14 +74,20 @@ export default {
       }
 
       this.config = data.config;
+      this.graphTitle = data.label + this.graphTitle;
 
       this.topoData.nodes = nodesToG6(data.elements);
       this.topoData.edges = edgesToG6(data.lines);
       this.initG6();
     },
+
     initG6() {
-      RegistryTopoNode();
+      registryTopoNode();
       const grid = new G6.Grid();
+      const minimap = new G6.Minimap({
+        size: [200, 150],
+        className: "topo-tools-minimap",
+      });
 
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
@@ -147,7 +157,7 @@ export default {
           },
         },
 
-        plugins: [grid],
+        plugins: [grid, minimap],
       });
 
       const graph = this.graph;
@@ -225,43 +235,6 @@ export default {
       }
     },
 
-    emitToolsClick(type, value) {
-      if (!this.graph) {
-        return;
-      }
-      if (type !== "addEdge") {
-        this.graph.setMode("default");
-      }
-      switch (type) {
-        case "preview":
-          this.$refs["rightAttrBox"].toggleVisible(false);
-          this.graph.setMode("default");
-          break;
-        case "edit":
-          this.graph.setMode("editNode");
-          break;
-        case "save":
-          this.save();
-          break;
-
-        case "addEdge":
-          this.addEdge(value);
-          break;
-
-        case "zoomOut":
-          this.graph.zoom(1.1);
-          break;
-        case "zoomIn":
-          this.graph.zoom(0.9);
-          break;
-        case "labelColor":
-          this.changeLabelColor(value);
-          break;
-        default:
-          break;
-      }
-    },
-
     save() {
       const topologySaveData = {
         id: this.currentTopoId,
@@ -297,6 +270,7 @@ export default {
         this.graph.setMode("default");
       }
     },
+
     changeCurrentTopo(id) {
       this.currentTopoId = id;
       if (this.graph) {
@@ -304,6 +278,7 @@ export default {
       }
       this.getTopologyData(id);
     },
+
     updateNodeInfo(nodeData) {
       const item = this.graph.findById(this.editId);
       const model = item.getModel();
@@ -314,6 +289,7 @@ export default {
       };
       this.graph.updateItem(item, newModel);
     },
+
     changeLabelColor(val) {
       const nodes = this.graph.getNodes();
       nodes.forEach((item) => {
@@ -341,5 +317,14 @@ export default {
     width: 100%;
     height: calc(100vh - 180px);
   }
+}
+</style>
+<style lang="scss">
+.topo-tools-minimap {
+  display: none;
+  position: absolute;
+  right: 10px;
+  bottom: 140px;
+  border: 1px solid #e2e2e2;
 }
 </style>
