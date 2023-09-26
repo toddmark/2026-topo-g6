@@ -330,20 +330,8 @@
   }
 }
 
-// .el-checkbox__label,
-// .el-radio__label {
-// color: #fff;
-// padding-left: 4px;
-// }
-
 .el-button {
   font-size: 14px;
-}
-
-.el-button,
-.el-button:hover,
-.el-button:focus {
-  // border: 0 none !important;
 }
 
 .el-button--default {
@@ -389,53 +377,59 @@
 }
 
 // 常态checkbox
-.el-checkbox__inner {
-  background: $checkbox-color;
-  border-radius: 2px 2px 2px 2px;
-  border: 1px solid $main-border-color;
-
-  &::after {
-    border-color: $checkbox-before-after-color;
+.el-checkbox {
+  .el-checkbox__inner {
+    background: $checkbox-color;
+    border-radius: 2px 2px 2px 2px;
+    border: 1px solid $main-border-color;
+  
+    &::after {
+      border-color: $checkbox-before-after-color;
+    }
   }
-}
-
-.el-checkbox__input.is-checked .el-checkbox__inner {
-  background-color: $input-active-color;
-  border-color: $input-active-color;
-}
-
-.el-checkbox__input.is-indeterminate .el-checkbox__inner {
-  background-color: $input-active-color;
-  border-color: $input-active-color;
-
-  &::before {
-    background-color: $checkbox-before-after-color;
-    border-color: $checkbox-before-after-color;
+  
+  .el-checkbox__input.is-checked .el-checkbox__inner {
+    background-color: $input-active-color;
+    border-color: $input-active-color;
   }
-}
-
-// 禁止态checkbox
-.el-checkbox__input.is-disabled .el-checkbox__inner {
-  background-color: #C3C3C3;
-  border-color: #7B7B7B;
-}
-
-.el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
-  background-color: $checkbox-disabled-color;
-  border-color: $checkbox-disabled-color;
-
-  &::after {
-    border-color: $checkbox-disabled-before-after-color;
+  
+  .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+    background-color: $input-active-color;
+    border-color: $input-active-color;
+  
+    &::before {
+      background-color: $checkbox-before-after-color;
+      border-color: $checkbox-before-after-color;
+    }
   }
-}
-
-.el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
-  background-color: $checkbox-disabled-color;
-  border-color: $checkbox-disabled-color;
-
-  &::before {
-    background-color: $checkbox-disabled-before-after-color;
-    border-color: $checkbox-disabled-before-after-color;
+  
+  // 禁止态checkbox
+  .el-checkbox__input.is-disabled .el-checkbox__inner {
+    background-color: #C3C3C3;
+    border-color: #7B7B7B;
+  }
+  
+  .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
+    background-color: $checkbox-disabled-color;
+    border-color: $checkbox-disabled-color;
+  
+    &::after {
+      border-color: $checkbox-disabled-before-after-color;
+    }
+  }
+  
+  .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
+    background-color: $checkbox-disabled-color;
+    border-color: $checkbox-disabled-color;
+  
+    &::before {
+      background-color: $checkbox-disabled-before-after-color;
+      border-color: $checkbox-disabled-before-after-color;
+    }
+  }
+  
+  .el-checkbox__label {
+    padding-left: 4px;
   }
 }
 
@@ -551,7 +545,6 @@
       }
     }
   }
-
 }
 
 // ####### element 输入框，下拉框等基本组件样式结束 ##########

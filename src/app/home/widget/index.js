@@ -12,6 +12,7 @@ import Vlan from './vlan/widgetDetail.vue'
 import Latest_sampling from './latest_sampling/widgetDetail.vue'
 import Port_table from './port_table/widgetDetail.vue'
 import TopN from './topN/widgetDetail.vue'
+import Alarm_statistic from './alarm_statistic/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -29,6 +30,7 @@ export default {
     Latest_sampling,
     Port_table,
     TopN,
+    Alarm_statistic
   },
   computed: {
   },
@@ -107,6 +109,8 @@ export default {
           this.$refs.port_table.showChart()
         } else if(this.chartName === 'topN') {
           this.$refs.topN.showChart()
+        } else if(this.chartName === 'alarm_statistic') {
+          this.$refs.alarm_statistic.showChart()
         }
       } else {
         this.currStep = 'closeChart'

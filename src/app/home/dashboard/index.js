@@ -26,6 +26,8 @@ import Port_tableDialog from './widget/port_table/dialog.vue'
 import Port_tableChart from './widget/port_table/chart.vue'
 import TopNDialog from './widget/topN/dialog.vue'
 import TopNChart from './widget/topN/chart.vue'
+import Alarm_statisticDialog from './widget/alarm_statistic/dialog.vue'
+import Alarm_statisticChart from './widget/alarm_statistic/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 import LeftRightTemplate from '@/components/template/left-right-template';
@@ -62,6 +64,8 @@ export default {
     Port_tableChart,
     TopNDialog,
     TopNChart,
+    Alarm_statisticDialog,
+    Alarm_statisticChart,
   },
   props:{
     type: {}
@@ -557,6 +561,19 @@ export default {
         })
       } else if(this.currWidget.name === 'topN') {
         this.$refs.topNDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'alarm_statistic') {
+        this.$refs.alarm_statisticDialog.getForm(data => {
           if(!data) {
             return
           }
