@@ -38,6 +38,7 @@
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
           _this.theme = e.newValue
+          _this.init()
         }
       })
     },
