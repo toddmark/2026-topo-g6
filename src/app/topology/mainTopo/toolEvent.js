@@ -12,9 +12,6 @@ export default {
       if (!this.graph) {
         return;
       }
-      if (type !== "addEdge") {
-        this.graph.setMode("default");
-      }
       switch (type) {
         case "preview":
           topoToolVue.isEdit = false;
@@ -34,8 +31,7 @@ export default {
           // this.$emit("emitToolsClick", "addNode");
           break;
         case "addEdge":
-          topoToolVue.activeType === "addEdge";
-          this.addEdge(value);
+          this.addEdge(topoToolVue.activeType === "addEdge");
           break;
 
         case "zoomOut":
@@ -90,7 +86,12 @@ export default {
           this.graph.setMode('editNode');
           break;
         case "alignType":
-          console.log("go go", this, topoToolVue);
+          const nodes = this.graph.findAllByState('node', 'selected');
+          if (nodes.length === 0) {
+            this.$message.warning('请选中至少两个节点');
+            return;
+          }
+          // this.graph.setMode('editNode');
           break;
         case "labelColor":
           this.changeLabelColor(topoToolVue.pickerColor);

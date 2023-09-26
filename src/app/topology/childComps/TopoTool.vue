@@ -105,7 +105,7 @@
 
         <!-- 对齐方式 -->
         <el-tooltip content="对齐方式" placement="bottom">
-          <span @click="clickToolItem('alignType')" class="tools-item">
+          <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
                 <p @click="changeAlignType(item)" v-for="item in alignOptions">

@@ -73,6 +73,7 @@ export default {
       }
 
       this.config = data.config;
+
       this.graphTitle = data.label + this.graphTitle;
 
       this.topoData.nodes = nodesToG6(data.elements);
@@ -158,8 +159,17 @@ export default {
 
         plugins: [grid, minimap],
       });
-
       const graph = this.graph;
+
+      graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
+      graph.render(); // 渲染图
+      if (this.config) {
+        graph.zoom(this.config.zoom);
+        graph.translate(this.config.canvasX, this.config.canvasY);
+      }
+
+      GraphEvent.aftercreateEdge.call(this);
+
       graph.on("canvas:drop", (evt) => GraphEvent.canvasDrop.call(this, evt));
 
       graph
@@ -211,27 +221,10 @@ export default {
 
       graph.off("viewportchange").on("viewportchange", (evt) => {
         let matrix = evt.matrix;
-        if (matrix) {
-          this.config = {
-            canvasX: parseInt(matrix[6]),
-            canvasY: parseInt(matrix[7]),
-            zoom: matrix[0],
-          };
-        }
+        this.config.zoom = matrix[0];
+        this.config.canvasX = matrix[6];
+        this.config.canvasY = matrix[7];
       });
-
-      graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
-      graph.render(); // 渲染图
-
-      GraphEvent.aftercreateEdge.call(this);
-
-      // graph.zoom(this.config.zoom);
-      if (this.config) {
-        graph.translate(
-          parseInt(this.config.canvasX),
-          parseInt(this.config.canvasY)
-        );
-      }
     },
 
     save() {
@@ -266,7 +259,7 @@ export default {
         this.graph.emit("canvas:click", {});
         this.graph.setMode("editEdge");
       } else {
-        this.graph.setMode("default");
+        this.graph.setMode("editNode");
       }
     },
 
