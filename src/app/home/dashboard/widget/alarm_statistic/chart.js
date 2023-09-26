@@ -28,8 +28,8 @@ export default {
   },
   created() {
     if(this.params != null && this.params != '') {
-      if(this.params.resource != null && this.params.resource != '') {
-        this.settingData.resource = this.params.resource
+      if(this.params.alarmLevel != null && this.params.alarmLevel != '') {
+        this.settingData.alarmLevel = this.params.alarmLevel
       }
       if(this.params.chartType != null && this.params.chartType != '') {
         this.settingData.chartType = this.params.chartType

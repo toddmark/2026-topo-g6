@@ -53,7 +53,7 @@ export default {
         this.form.label = this.data.label
         this.form.showLabel = this.data.showLabel
         this.form.frequency = this.data.frequency
-        this.form.resource = this.data.config.resource
+        this.form.alarmLevel = this.data.config.alarmLevel
         this.form.chartType = this.data.config.chartType
         this.form.graphProps = this.data.config.graphProps? this.data.config.graphProps: []
       } else {
