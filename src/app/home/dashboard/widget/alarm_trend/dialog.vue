@@ -31,7 +31,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="告警等级">
+                    <hite-form-item label="告警等级" prop="alarmLevel">
                       <hite-checkbox-group v-model="form.alarmLevel">
                         <hite-checkbox label="5"><span class="urgency">紧急</span></hite-checkbox>
                         <hite-checkbox label="4"><span class="senior">高级</span></hite-checkbox>

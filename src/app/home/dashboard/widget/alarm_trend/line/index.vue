@@ -194,6 +194,8 @@
               })
 
             })
+            this.options.xAxis.min = this.beginTime
+            this.options.xAxis.max = this.endTime
             this.options.series = series
             this.myChart.setOption(this.options, true)
           } else {
@@ -219,11 +221,11 @@
           this.beginTime = times.getTime() - 86400000*30
           this.endTime = times.getTime()
         } else if(settingData.timeRange === 'custom') {
-          this.beginTime = new Date(settingData.timeRange.dateTimeRange[0]).getTime()
-          this.endTime = new Date(settingData.timeRange.dateTimeRange[1]).getTime()
+          this.beginTime = new Date(settingData.dateTimeRange[0]).getTime()
+          this.endTime = new Date(settingData.dateTimeRange[1]).getTime()
         } else if(settingData.timeRange === 'few') {
           const times = new Date()
-          this.beginTime = times.getTime() - 3600000 * few
+          this.beginTime = times.getTime() - 3600000 * settingData.fewHours
           this.endTime = times.getTime()
         }
       },

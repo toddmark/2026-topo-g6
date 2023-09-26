@@ -22,6 +22,8 @@
         myChart: null,
         form: null,
         options: null,
+        beginTime: null,
+        endTime: null,
         isBeeper: false,
       }
     },
@@ -31,9 +33,10 @@
     },
     methods: {
       init() {
+        this.getTimeRangeTime(this.settingData)
         widgetService.queryWidgetByName('performance', {
-          "beginTime": this.settingData.beginTime,
-          "endTime": this.settingData.endTime,
+          "beginTime": this.beginTime,
+          "endTime": this.endTime,
           "config": this.settingData,
           "resourceId": this.settingData.resourceId,
           "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
@@ -269,8 +272,8 @@
                 type: 'time',
                 boundaryGap: false,
                 data: xAxisArr,
-                min: this.settingData.beginTime,
-                max: this.settingData.endTime,
+                min: this.beginTime,
+                max: this.endTime,
                 axisLabel: {
                   hideOverlap: true,
                   // formatter: '{MM}-{dd} {hh}:{mm}'
@@ -298,9 +301,10 @@
         })
       },
       repaitChart() {
+        this.getTimeRangeTime(this.settingData)
         widgetService.queryWidgetByName('performance', {
-          "beginTime": this.settingData.beginTime,
-          "endTime": this.settingData.endTime,
+          "beginTime": this.beginTime,
+          "endTime": this.endTime,
           "config": this.settingData,
           "resourceId": this.settingData.resourceId,
           "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
@@ -492,8 +496,8 @@
             }
 
             this.options.legend.data = legendData
-            this.options.xAxis.min = this.settingData.beginTime
-            this.options.xAxis.max = this.settingData.endTime
+            this.options.xAxis.min = this.beginTime
+            this.options.xAxis.max = this.endTime
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData
@@ -502,6 +506,32 @@
             this.$message.error(res.message);
           }
         })
+      },
+      getTimeRangeTime(settingData) {
+        if(settingData.timeRange === '1') {
+          const times = new Date()
+          this.beginTime = times.getTime() - 86400000
+          this.endTime = times.getTime()
+        } else if(settingData.timeRange === '3') {
+          const times = new Date()
+          this.beginTime = times.getTime() - 86400000*3
+          this.endTime = times.getTime()
+        } else if(settingData.timeRange === '7') {
+          const times = new Date()
+          this.beginTime = times.getTime() - 86400000*7
+          this.endTime = times.getTime()
+        } else if(settingData.timeRange === '30') {
+          const times = new Date()
+          this.beginTime = times.getTime() - 86400000*30
+          this.endTime = times.getTime()
+        } else if(settingData.timeRange === 'custom') {
+          this.beginTime = new Date(settingData.dateTimeRange[0]).getTime()
+          this.endTime = new Date(settingData.dateTimeRange[1]).getTime()
+        } else if(settingData.timeRange === 'few') {
+          const times = new Date()
+          this.beginTime = times.getTime() - 3600000 * settingData.fewHours
+          this.endTime = times.getTime()
+        }
       },
       resize() {
         this.$nextTick(() => {
