@@ -98,7 +98,10 @@ export default {
       let type = null;
       for(let col of this.config.columns){
         if(col.name == sort.column){
-          type = col.type;
+          type = col.dataType;
+          if(type == null){
+            type = col.type;
+          }
           break;
         }
       }
