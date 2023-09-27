@@ -31,7 +31,7 @@
         </template>
         <template v-for="(column, index) in config.columns">
           <el-table-column show-overflow-tooltip v-if="column.hidden != true" :key="index"
-            :sortable="column.sortable? 'custom': column.sortable != false" :prop="column.name" :fixed="column.fixed"
+            :sortable="column.sortable == 'auto'? true : ( column.sortable == true ? 'custom': column.sortable != false)" :prop="column.name" :fixed="column.fixed"
             :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
             :type="column.type == 'expand' ? 'expand' : null">
             <template slot="header">
