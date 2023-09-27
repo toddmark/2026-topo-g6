@@ -7,9 +7,9 @@ export default {
       authorizedTableConfig: {
         selectMode: "null",
         columns: [
-          { name: "total", label: "总节点", search: false },
-          { name: "used", label: "已用节点", search: false },
-          { name: "remain", label: "剩余节点", search: false }
+          { name: "total", label: "总节点", search: false, sortable: false },
+          { name: "used", label: "已用节点", search: false, sortable: false },
+          { name: "remain", label: "剩余节点", search: false, sortable: false }
         ],
         stripe: false,
       },
@@ -19,13 +19,12 @@ export default {
       usedTable: [],
       usedTableConfig: {
         selectMode: "null",
-        tableHeight: undefined,
         spanMethod: undefined,
         columns: [
-          { name: "resourceClass", label: "类型", type: 'meta', search: false },
-          { name: "subResourceClass", label: "子类型", type: 'meta', search: false },
-          { name: "used", label: "已用节点", search: false },
-          { name: 'sumTotal', label: "合计", search: false }
+          { name: "resourceClass", label: "类型", type: 'meta', search: false, sortable: false },
+          { name: "subResourceClass", label: "子类型", type: 'meta', search: false, sortable: false },
+          { name: "used", label: "已用节点", search: false, sortable: false },
+          { name: 'sumTotal', label: "合计", search: false, sortable: false }
         ],
         stripe: false,
       },
@@ -38,17 +37,7 @@ export default {
   created() {
     this.getData();
   },
-  mounted() {
-    window.addEventListener('resize', this.resizeTableHeight)
-  },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resizeTableHeight)
-  },
   methods: {
-    resizeTableHeight() {
-      const tableHeight = document.querySelector('.resize-table').offsetHeight
-      this.usedTableConfig.tableHeight = tableHeight
-    },
     getData() {
       aboutService.queryLicense().then(res => {
         if(res.status == 200){
@@ -111,9 +100,6 @@ export default {
         }else{
           this.$message.error(res.message);
         }
-      })
-      this.$nextTick(() => {
-        this.resizeTableHeight()
       })
     }
   },

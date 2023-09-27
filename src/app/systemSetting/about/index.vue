@@ -72,9 +72,9 @@
           </hite-col>
         </hite-row>
       </div>
-    </div>
-    <div class="about-footer">
-      <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
+      <div class="about-footer">
+        <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
+      </div>
     </div>
   </div>
 </template>
@@ -87,14 +87,15 @@
     height: 100%;
     padding-top: 16px;
     padding-bottom: 60px;
-    position: relative;
+    // position: relative;
+    overflow: auto;
     .about-content {
       width: 70%;
       min-width: 100px;
       height: 100%;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
+      // display: flex;
+      // flex-direction: column;
       .content {
         background: var(--about-content-bg);
         border-radius: 8px 8px 8px 8px;
@@ -131,39 +132,32 @@
         }
       }
       .content-main {
-        flex: 1;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
         .table-row {
           margin-top: 4px;
           margin-bottom: 4px;
           display: flex;
         }
         .used-row {
-          flex: 1;
-          overflow: hidden;
+          width: 100%;
         }
         .content-table {
-          flex: 1;
-          overflow: hidden;
+          width: 100%;
         }
       }
-
-    }
-  }
-  .about-footer {
-    height: 60px;
-    line-height: 60px;
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    > p {
-      height: 100%;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--about-footer-p-color);
-      text-align: center;
+      .about-footer {
+        height: 60px;
+        line-height: 60px;
+        // position: absolute;
+        // bottom: 0;
+        width: 100%;
+        > p {
+          height: 100%;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--about-footer-p-color);
+          text-align: center;
+        }
+      }
     }
   }
 
