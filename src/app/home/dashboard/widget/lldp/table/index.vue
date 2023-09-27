@@ -1,0 +1,208 @@
+<template>
+  <div class="table-container">
+    <div class="wd-table-wrapper">
+      <div class="tabs-frame">
+        <el-tabs v-model="activeName">
+          <el-tab-pane label="链路数据" name="link">
+            <hite-static-table
+              ref="linkTable"
+              :value="linkPage.slice((linkTableConfig.pageNum - 1) * linkTableConfig.pageSize, linkTableConfig.pageNum * linkTableConfig.pageSize)"
+              :config="linkTableConfig"
+            >
+            </hite-static-table>
+          </el-tab-pane>
+          <el-tab-pane label="原始数据" name="source">
+            <hite-static-table
+              ref="sourceTable"
+              :value="sourcePage.slice((sourceTableConfig.pageNum - 1) * sourceTableConfig.pageSize, sourceTableConfig.pageNum * sourceTableConfig.pageSize)"
+              :config="sourceTableConfig"
+            >
+            </hite-static-table>
+          </el-tab-pane>
+        </el-tabs>
+      </div>
+      <div class="pagination">
+        <el-pagination
+          @size-change="linkHandleSizeChange"
+          @current-change="linkHandleCurrentChange"
+          :current-page.sync="linkTableConfig.pageNum"
+          :page-sizes="[15, 30, 50, 100]"
+          :page-size="linkTableConfig.pageSize"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="linkTableConfig.total"
+          popper-class="select_bottom"
+          v-if="activeName === 'link'"
+        >
+        </el-pagination>
+        <el-pagination
+          @size-change="sourceHandleSizeChange"
+          @current-change="sourceHandleCurrentChange"
+          :current-page.sync="sourceTableConfig.pageNum"
+          :page-sizes="[15, 30, 50, 100]"
+          :page-size="sourceTableConfig.pageSize"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="sourceTableConfig.total"
+          popper-class="select_bottom"
+          v-else-if="activeName === 'source'"
+        >
+        </el-pagination>
+      </div>
+    </div>
+    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="settingData.frequency"
+      @beep="repaitTable"></hite-beeper>
+  </div>
+</template>
+<script>
+   import widgetService from '@/api/home/widget/widgetService.js';
+   import metricsService from '@/api/monitor/metricsService.js';
+
+   export default {
+    name: 'tableChart',
+    components: {
+    },
+    props: {
+      settingData: {
+        type: Object
+      }
+    },
+    data() {
+      return {
+        form: null,
+        isBeeper: false,
+        activeName: 'link',
+        linkTableConfig: {
+          selectMode: false,
+          columns: [],
+          tableHeight: undefined,
+          sort: { column: 'leftPortName', order: 'asc' },
+          stripe: false,
+          showIndex: true,
+          pageNum: 1,
+          pageSize: 15,
+        },
+        linkColumns: [
+          { name: "leftPortName", label: "本机端口", width: 100 },
+          { name: "rightResourceName", label: "对端设备名称", width: 100 },
+          { name: "", label: "对端设备IP", width: 100},
+          { name: "rightPortName", label: "对端设备端口", width: 100 },
+        ],
+        linkPage: [],
+        sourceTableConfig: {
+          selectMode: false,
+          columns: [],
+          tableHeight: undefined,
+          sort: { column: 'id', order: 'asc' },
+          stripe: false,
+          showIndex: true,
+          pageNum: 1,
+          pageSize: 15,
+        },
+        sourceColumns: [
+          { name: "ifIndex", label: "本端ifIndex", width: 100 },
+          { name: "", label: "本端IP", width: 100 },
+          { name: "", label: "对端IP", width: 100 },
+          { name: "portDesc", label: "对端 ifIndex", width: 100 },
+          { name: "sysDesc", label: "对端系统描述", width: 130 },
+        ],
+        sourcePage: [],
+      }
+    },
+    mounted() {
+      this.init()
+    },
+    methods: {
+      init() {
+        this.repaitTable().then(() => {
+          this.isBeeper = true
+          this.$nextTick(() => {
+            const tableHeight = document.querySelector('.tabs-frame')? (document.querySelector('.tabs-frame').clientHeight - 40): 0
+            this.linkTableConfig.tableHeight = tableHeight
+            this.sourceTableConfig.tableHeight = tableHeight
+          })
+        })
+      },
+      repaitTable() {
+        return widgetService.queryWidgetByName('lldp', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          config: this.settingData,
+        }).then(res => {
+          if(res.status == 200) {
+            if(res.data && res.data[0] != null) {
+              this.linkPage = res.data[0].linkData? res.data[0].linkData: []
+              this.linkTableConfig.total = this.linkPage.length
+              this.linkTableConfig.columns = JSON.parse(JSON.stringify(this.linkColumns))
+              this.sourcePage = res.data[0].sourceData? res.data[0].sourceData: []
+              this.sourceTableConfig.total = this.sourcePage.length
+              this.sourceTableConfig.columns = JSON.parse(JSON.stringify(this.sourceColumns))
+              if(res.data[0].unit) {
+                if(res.data[0].unit.physical) {
+                  for (let [k, v] of Object.entries(res.data[0].unit.physical)) {
+                    const col = this.physicalTableConfig.columns.find(c=> c.name === k)
+                    if(col && v != null && v != '') {
+                      col.label = col.label + '('+ v +')'
+                      col.width += 50
+                    }
+                  }
+                }
+                if(res.data[0].unit.sfp) {
+                  for (let [k, v] of Object.entries(res.data[0].unit.sfp)) {
+                    const col = this.sourceTableConfig.columns.find(c=> c.name === k)
+                    if(col && v != null && v != '') {
+                      col.label = col.label + '('+ v +')'
+                      col.width += 50
+                    }
+                  }
+                }
+              }
+            } else {
+              this.linkPage = []
+              this.linkTableConfig.total = 0
+              this.sourcePage = []
+              this.sourceTableConfig.total = 0
+            }
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
+      linkHandleSizeChange(val) {
+        this.linkTableConfig.pageSize = val;
+        this.linkTableConfig.pageNum = 1;
+      },
+      linkHandleCurrentChange(val) {
+        this.linkTableConfig.pageNum = val
+      },
+      sourceHandleSizeChange(val) {
+        this.sourceTableConfig.pageSize = val;
+        this.sourceTableConfig.pageNum = 1;
+      },
+      sourceHandleCurrentChange(val) {
+        this.sourceTableConfig.pageNum = val
+      },
+    },
+  }
+</script>
+<style lang="scss" scoped>
+  .table-container {
+    width: 100%;
+    height: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 2px;
+    background: var(--dashboard-chart-bg);
+    display: flex;
+    flex-direction: column;
+    .wd-table-wrapper {
+      height: 100%;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      .tabs-frame {
+        flex: 1;
+        overflow: hidden;
+      }
+    }
+  }
+</style>
