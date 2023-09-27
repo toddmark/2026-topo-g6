@@ -22,6 +22,7 @@
         form: null,
         options: null,
         levelEnumOptions: {},
+        leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
         isBeeper: false,
         theme: 'dark'
       }
@@ -63,9 +64,11 @@
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   align: 'center',
                   position: 'top'
+                },
+                itemStyle: {
+                  color: this.leverColor[l]
                 }
               })
-
             })
             this.options = {
               title: {

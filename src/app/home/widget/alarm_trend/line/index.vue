@@ -23,6 +23,7 @@
         beginTime: null,
         endTime: null,
         levelEnumOptions: {},
+        leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
         theme: 'dark'
       }
     },
@@ -177,6 +178,9 @@
             data: this.form[l].map(d => [d.time, d.value]),
             label: {
               show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+            },
+            itemStyle: {
+              color: this.leverColor[l]
             }
           })
           legendData.push({

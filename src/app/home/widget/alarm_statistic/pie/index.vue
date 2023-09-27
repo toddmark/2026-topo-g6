@@ -19,6 +19,7 @@
         form: null,
         options: null,
         levelEnumOptions: {},
+        leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
         theme: 'dark'
       }
     },
@@ -116,7 +117,13 @@
               center: ['50%', '50%'],
               radius: ['30%', '50%'],
               // data: this.form.map(item => ({value: item.count, name: item.label})),
-              data: levelArr.map(l => ({value: this.form[l], name: this.levelEnumOptions[l]})),
+              data: levelArr.map(l => ({
+                value: this.form[l], 
+                name: this.levelEnumOptions[l],
+                itemStyle: {
+                  color: this.leverColor[l]
+                }
+              })),
               emphasis: {
                 itemStyle: {
                   shadowBlur: 10,
