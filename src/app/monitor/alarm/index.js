@@ -54,8 +54,8 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", act: this.popConfirmAlarm},
-            {label: "恢复", icon: "&#xe630;", permission: "monitor:alarmRule:del", act: this.recoverAlarm, validate:(row, index)=>{
+            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
           ]
@@ -80,8 +80,8 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", act: this.popConfirmAlarm},
-            {label: "恢复", icon: "&#xe630;", permission: "monitor:alarmRule:del", act: this.recoverAlarm}
+            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm}
           ]
         },
         sort: { column: 'alarmTime',order: 'desc'},
@@ -106,7 +106,7 @@ export default {
         operation:{
           width: 55,
           actions: [
-            {label: "确认", icon: "&#xe631;", permission: "monitor:alarmRule:edit", act: this.popConfirmAlarm}
+            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
