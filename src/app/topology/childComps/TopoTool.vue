@@ -119,7 +119,7 @@
 
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
-          <span class="tools-item">
+          <span @click="clickToolItem('bgSet')" class="tools-item">
             <hite-svg-theme icon="#icon-yingyan" />
           </span>
         </el-tooltip>
@@ -131,6 +131,18 @@
             v-model="pickerColor"
             @active-change="activeChangeColor"
           ></el-color-picker>
+        </el-tooltip>
+
+        <!-- 同步设置 -->
+        <el-tooltip content="同步设置" placement="bottom">
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <hite-svg-theme
+              :icon="{
+                dark: '#icon-tongbushezhi',
+                light: '#icon-tongbushezhi',
+              }"
+            />
+          </span>
         </el-tooltip>
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
@@ -217,8 +229,8 @@ export default {
   mounted() {
     // test code
     setTimeout(() => {
-      this.clickToolItem('edit');
-    },500);
+      this.clickToolItem("edit");
+    }, 500);
   },
 
   methods: {
@@ -365,7 +377,7 @@ export default {
 }
 .color-picker {
   position: relative;
-  top:2px;
-  transform:scale(0.7);
+  top: 2px;
+  transform: scale(0.7);
 }
 </style>
