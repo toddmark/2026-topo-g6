@@ -22,7 +22,7 @@ export default {
   },
 
   mounted() {
-    this.theme = window.localStorage.getItem("theme");
+    this.theme = window.localStorage.getItem("theme")|| "dark";
     window.addEventListener("setItemEvent", (e) => {
       if (e.key === "theme") {
         this.theme = e.newValue;

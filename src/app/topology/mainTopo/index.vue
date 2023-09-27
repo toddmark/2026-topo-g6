@@ -45,6 +45,7 @@ export default {
       config: {
         canvasX: 0,
         canvasY: 0,
+        zoom: 1,
       },
       graphTitle: " 拓扑图",
       editId: null,
@@ -73,7 +74,9 @@ export default {
         return;
       }
 
-      this.config = data.config;
+      if (data.config) {
+        this.config = data.config;
+      }
 
       this.graphTitle = data.label + this.graphTitle;
 
@@ -165,9 +168,15 @@ export default {
 
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
       graph.render(); // 渲染图
+
       if (this.config) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
+      }
+
+      // 保存之后会重新走 initG6 逻辑需要处理编辑态
+      if (this.$refs["topoTool"].isEdit) {
+        this.graph.setMode("editNode");
       }
 
       this.initTopoEvent();

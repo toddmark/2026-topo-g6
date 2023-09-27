@@ -81,12 +81,13 @@ export default {
             "concentric": {
               type: "concentric",
               preventOverlap: true,     // 可选，必须配合 nodeSize
-              nodeSize:100,             // 可选
+              nodeSize: 100,             // 可选
             },
             "radial": {
               type: "radial",
               preventOverlap: true,     // 可选，必须配合 nodeSize
               nodeSize: 50,
+              linkDistance: 100, // 可选，边长
             }
           };
           if (!layoutConfig[topoToolVue.layoutType]) {
@@ -103,10 +104,20 @@ export default {
             this.$message.warning('请选中至少两个节点');
             return;
           }
+          const nodePos = nodes.map(item => {
+            return item.getModel()
+          })
+          console.log('', topoToolVue.alignType, nodePos);
           // this.graph.setMode('editNode');
           break;
         case "labelColor":
           this.changeLabelColor(topoToolVue.pickerColor);
+          break;
+        case "bgSet":
+          console.log('bgset click',);
+          break;
+        case "syncSet":
+          console.log('syncSet click',);
           break;
         default:
           break;

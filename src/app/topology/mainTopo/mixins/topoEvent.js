@@ -131,9 +131,11 @@ export default {
 
       graph.off("viewportchange").on("viewportchange", (evt) => {
         let matrix = evt.matrix;
-        this.config.zoom = matrix[0];
-        this.config.canvasX = matrix[6];
-        this.config.canvasY = matrix[7];
+        if (this.config) {
+          this.config.zoom = matrix[0];
+          this.config.canvasX = matrix[6];
+          this.config.canvasY = matrix[7];
+        }
       });
     }
   },
