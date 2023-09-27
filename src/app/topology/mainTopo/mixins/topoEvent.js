@@ -19,7 +19,6 @@ export default {
       this.aftercreateedge();
 
       graph.on("canvas:drop", (evt) => {
-        const graph = this.graph;
         const type = this.$refs["topoTool"].dragElementType;
         if (["node", "edge", "cluster"].includes(type)) {
           const model = {
@@ -61,11 +60,9 @@ export default {
 
       graph
         .off("canvas:dragend")
-        .on("canvas:dragend", (evt) =>
-        );
+        .on("canvas:dragend", (evt) => { });
 
       graph.on("canvas:click", (evt) => {
-        const graph = this.graph;
         const nodes = graph.findAllByState("node", "selected");
         nodes.forEach((item) => {
           item.clearStates("selected");
@@ -78,13 +75,11 @@ export default {
       });
 
       graph.on("node:mouseenter", (evt) => {
-        const graph = this.graph;
         const { item } = evt;
         graph.setItemState(item, "hover", true);
       });
 
       graph.on("node:mouseleave", (evt) => {
-        const graph = this.graph;
         const { item } = evt;
         graph.setItemState(item, "hover", false);
       });
@@ -99,7 +94,6 @@ export default {
       graph
         .off("node:click")
         .on("node:click", (evt) => {
-          const graph = this.graph;
           const currentMode = graph.getCurrentMode();
           const node = evt.item;
           if (currentMode === "default") {
@@ -117,7 +111,6 @@ export default {
       });
 
       graph.on("edge:click", (evt) => {
-        const graph = this.graph;
         const { item, target } = evt;
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
       });
