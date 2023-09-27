@@ -8,6 +8,13 @@ export default {
   mounted() { },
 
   methods: {
+    /**
+     *
+     * @param {*} this 拓扑图 Vue 实例
+     * @param {*} topoToolVue 工具栏 Vue 实例
+     * @param {*} type 按钮类型
+     * @returns
+     */
     emitToolsClick(topoToolVue, type) {
       if (!this.graph) {
         return;
@@ -74,7 +81,12 @@ export default {
             "concentric": {
               type: "concentric",
               preventOverlap: true,     // 可选，必须配合 nodeSize
-              nodeSize: 100,             // 可选
+              nodeSize:100,             // 可选
+            },
+            "radial": {
+              type: "radial",
+              preventOverlap: true,     // 可选，必须配合 nodeSize
+              nodeSize: 50,
             }
           };
           if (!layoutConfig[topoToolVue.layoutType]) {

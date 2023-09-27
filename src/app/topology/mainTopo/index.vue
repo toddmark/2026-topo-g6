@@ -16,21 +16,22 @@ import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 
 // 工具
-import registryTopoNode from "../g6Tools/topoNode";
-import * as GraphEvent from "../g6Tools/onEvent";
+import registryTopoNode from "../g6Assets/topoNode";
 import {
   nodesToG6,
   nodesToServer,
   edgesToG6,
   edgesToServer,
-} from "../g6Tools/utils";
+} from "../g6Assets/utils";
 
-import emitToolsClick from "./toolEvent";
+// mixins
+import emitToolsClick from "./mixins/toolEvent";
+import topoEvent from "./mixins/topoEvent";
 import { getTopology, topologySave } from "@/api/topology";
 
 export default {
   name: "MainTopoIndex",
-  mixins: [emitToolsClick],
+  mixins: [emitToolsClick, topoEvent],
   components: {
     TopoTool,
     RightAttrBox,
@@ -159,6 +160,7 @@ export default {
 
         plugins: [grid, minimap],
       });
+
       const graph = this.graph;
 
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
@@ -168,63 +170,7 @@ export default {
         graph.translate(this.config.canvasX, this.config.canvasY);
       }
 
-      GraphEvent.aftercreateEdge.call(this);
-
-      graph.on("canvas:drop", (evt) => GraphEvent.canvasDrop.call(this, evt));
-
-      graph
-        .off("canvas:dragend")
-        .on("canvas:dragend", (evt) =>
-          GraphEvent.canvasDragend.call(this, evt)
-        );
-
-      graph.on("canvas:click", (evt) => GraphEvent.canvasClick.call(this, evt));
-
-      graph.on("node:mouseenter", (evt) =>
-        GraphEvent.nodeMouseenter.call(this, evt)
-      );
-
-      graph.on("node:mouseleave", (evt) =>
-        GraphEvent.nodeMouseleave.call(this, evt)
-      );
-
-      graph.on("node:dragend", (evt) => {
-        GraphEvent.nodeDragend.call(this, evt);
-      });
-
-      graph
-        .off("node:click")
-        .on("node:click", (evt) => GraphEvent.nodeClick.call(this, evt));
-
-      graph.off("node:dblclick").on("node:dblclick", (evt) => {
-        GraphEvent.nodeDoubleClick.call(
-          this,
-          evt,
-          this.$refs["topoTool"].isEdit
-        );
-      });
-
-      graph.on("edge:click", (evt) => GraphEvent.edgeClick.call(this, evt));
-
-      graph.on("edge:dblclick", (evt) =>
-        GraphEvent.edgeDoubleClick.call(
-          this,
-          evt,
-          this.$refs["topoTool"].isEdit
-        )
-      );
-
-      graph.on("aftercreateedge", (evt) => {
-        // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
-        GraphEvent.aftercreateEdge.call(this);
-      });
-
-      graph.off("viewportchange").on("viewportchange", (evt) => {
-        let matrix = evt.matrix;
-        this.config.zoom = matrix[0];
-        this.config.canvasX = matrix[6];
-        this.config.canvasY = matrix[7];
-      });
+      this.initTopoEvent();
     },
 
     save() {
