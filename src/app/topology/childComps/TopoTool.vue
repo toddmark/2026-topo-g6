@@ -127,6 +127,7 @@
         <!-- 下标（文字）颜色 -->
         <el-tooltip content="下标颜色" placement="bottom">
           <el-color-picker
+            class="color-picker"
             v-model="pickerColor"
             @active-change="activeChangeColor"
           ></el-color-picker>
@@ -213,7 +214,12 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+    // test code
+    setTimeout(() => {
+      this.clickToolItem('edit');
+    },500);
+  },
 
   methods: {
     clickToolItem(type) {
@@ -356,5 +362,10 @@ export default {
       background: var(--text-color-hover20);
     }
   }
+}
+.color-picker {
+  position: relative;
+  top:2px;
+  transform:scale(0.7);
 }
 </style>
