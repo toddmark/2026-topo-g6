@@ -52,31 +52,8 @@ export default {
     }
   },
   created() {
-    if (this.config.columns != null && this.config.columns.length > 0) {
-      for (let column of this.config.columns) {
-        if(column.enum != undefined && column.enum != ""){
-          this.enumMap[column.name] = column.enum;
-        } else if(column.type === 'enum' && column.options != undefined && column.options.length > 0) {
-          this.optionMap[column.name] = column.options
-        }
-        if (column.search === false || column.search === "false") {
-        } else {
-          let value = column.name;
-          if(column.column != null){
-            value = column.column;
-          }
-          this.search.columns.push({ value: value, type:column.type, label: column.label, isBoolean: column.isBoolean? true: false, enumName: column.enum, options: column.options, meta: column.type === 'meta'? true: false });
-        }
-      }
-    }
-    if (this.config.pageNum == null) {
-      this.config.pageNum = 1;
-    }
-    if (this.config.pageSize == null) {
-      this.config.pageSize = 15;
-    }
-    this.sort = this.config.sort;
-    if(this.immediate) {
+    this.init();
+    if (this.immediate) {
       this.loadPage();
     }
   },
@@ -85,7 +62,37 @@ export default {
     resourceData && resourceData.length > 0 && this.resourceInfo(resourceData)
   },
   methods: {
-    reloadData(){
+    init() {
+      this.initSearch(this.config.columns);
+      if (this.config.pageNum == null) {
+        this.config.pageNum = 1;
+      }
+      if (this.config.pageSize == null) {
+        this.config.pageSize = 15;
+      }
+      this.sort = this.config.sort;
+    },
+    initSearch(columns) {
+      this.search.columns.splice(0, this.search.columns.length);
+      if (columns != null && columns.length > 0) {
+        for (let column of columns) {
+          if (column.enum != undefined && column.enum != "") {
+            this.enumMap[column.name] = column.enum;
+          } else if (column.type === 'enum' && column.options != undefined && column.options.length > 0) {
+            this.optionMap[column.name] = column.options
+          }
+          if (column.search === false || column.search === "false") {
+          } else {
+            let value = column.name;
+            if (column.column != null) {
+              value = column.column;
+            }
+            this.search.columns.push({ value: value, type: column.type, label: column.label, isBoolean: column.isBoolean ? true : false, enumName: column.enum, options: column.options, meta: column.type === 'meta' ? true : false });
+          }
+        }
+      }
+    },
+    reloadData() {
       this.config.pageNum = 1
       if (this.config.pageSize == null) {
         this.config.pageSize = 15
@@ -101,22 +108,22 @@ export default {
       this.loadPage();
     },
     addFilter() {
-      this.search.filters.push({ column: "", comparison: "EQ", params: "",paramsFR: "",paramsBC: "",paramsArr: [], condition: "AND" });
+      this.search.filters.push({ column: "", comparison: "EQ", params: "", paramsFR: "", paramsBC: "", paramsArr: [], condition: "AND" });
     },
     delFilter(index) {
       this.search.filters.splice(index, 1);
     },
     onSortChange(sort, type) {
       this.sort = sort;
-      if(type == "IP" || type == "ip"){
+      if (type == "IP" || type == "ip") {
         this.sort.type = "IP";
-      }else{
+      } else {
         this.sort.type = "";
       }
       this.loadPage();
     },
     onCurrent(val) {
-      this.$emit('current',val);
+      this.$emit('current', val);
     },
     onRowClick(val) {
       this.$emit('rowClick', val);
@@ -132,10 +139,10 @@ export default {
       this.config.pageSize = pageSize;
       this.loadPage();
     },
-    getSelection(){
+    getSelection() {
       return this.$refs.table.getSelection();
     },
-    onSelectionChange(selection){
+    onSelectionChange(selection) {
       this.$emit("selectionChange", selection);
     },
     toggleRowSelection(row, selected) {
@@ -154,49 +161,49 @@ export default {
         filters: [],
         order: "",
       }
-      if(this.search.columns != null && this.search.columns.length > 0){
-        if(this.search.mode == "keywords"){
-          if(!this._isNullOrBlank(this.search.keywords)){
-            for(let col of this.search.columns){
-              if(col.enumName != null && col.enumName != '') {
+      if (this.search.columns != null && this.search.columns.length > 0) {
+        if (this.search.mode == "keywords") {
+          if (!this._isNullOrBlank(this.search.keywords)) {
+            for (let col of this.search.columns) {
+              if (col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
                 const options = dictionaryCache[col.enumName].options;
                 const ks = []
-                for(let option of options) {
-                  if(option.label.includes(this.search.keywords)) {
+                for (let option of options) {
+                  if (option.label.includes(this.search.keywords)) {
                     const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
                     ks.push(enumValue)
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({column: col.value, type:col.type, comparison: "IN", params: ks, condition: "or"})
-              } else if(col.options != undefined && col.options.length > 0) {
+                ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
+              } else if (col.options != undefined && col.options.length > 0) {
                 const ks = []
-                for(let option of col.options) {
-                  if(option.label.includes(this.search.keywords)) {
+                for (let option of col.options) {
+                  if (option.label.includes(this.search.keywords)) {
                     ks.push(option.value)
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({column: col.value, type:col.type, comparison: "IN", params: ks, condition: "or"})
-              } else if(col.meta) {
+                ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
+              } else if (col.meta) {
                 const ks = []
-                for(let entry of Object.entries(this.resourceNameLabelMap)) {
-                  if(entry[1].includes(this.search.keywords)) {
+                for (let entry of Object.entries(this.resourceNameLabelMap)) {
+                  if (entry[1].includes(this.search.keywords)) {
                     ks.push(entry[0])
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({column: col.value, type:col.type, comparison: "IN", params: ks, condition: "or"})
+                ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
               } else {
-                config.filters.push({column: col.value, type:col.type, comparison: "like", params: this.search.keywords, condition: "or"});
+                config.filters.push({ column: col.value, type: col.type, comparison: "like", params: this.search.keywords, condition: "or" });
               }
             }
           }
-        }else{
-          for(let ft of this.search.filters){
-            if(!this._isNullOrBlank(ft.column) && !this._isNullOrBlank(ft.comparison)){
-              if(ft.paramsFR != undefined && ft.paramsBC != undefined && (ft.paramsFR != "" || ft.paramsBC != "") && ft.comparison == "BT"){
-                ft.params = ft.paramsFR+','+ ft.paramsBC            
+        } else {
+          for (let ft of this.search.filters) {
+            if (!this._isNullOrBlank(ft.column) && !this._isNullOrBlank(ft.comparison)) {
+              if (ft.paramsFR != undefined && ft.paramsBC != undefined && (ft.paramsFR != "" || ft.paramsBC != "") && ft.comparison == "BT") {
+                ft.params = ft.paramsFR + ',' + ft.paramsBC
               }
-              if(ft.paramsArr !== undefined && ft.paramsArr.length != 0 && (ft.comparison == "IN" || ft.comparison == "N_I")){
+              if (ft.paramsArr !== undefined && ft.paramsArr.length != 0 && (ft.comparison == "IN" || ft.comparison == "N_I")) {
                 ft.params = JSON.stringify(ft.paramsArr)
               }
               let newobj = { ...ft }
@@ -209,37 +216,37 @@ export default {
           }
         }
       }
-      if(this.sort != null){
+      if (this.sort != null) {
         config.sort = this.sort;
       }
 
-      if(config.sort != null){
+      if (config.sort != null) {
 
       }
       this.$emit("load", config);
     },
     changeType(val, enumValue) {
-      if (val.dataType === "number"){
+      if (val.dataType === "number") {
         enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true"){
+      } else if (val.dataType === "boolean" && enumValue === "true") {
         enumValue = true;
-      }else if (val.dataType === "boolean" && enumValue === "false"){
+      } else if (val.dataType === "boolean" && enumValue === "false") {
         enumValue = false;
       }
       return enumValue
     },
-    changeHandle(index,val, filter) {
+    changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
       this.search.filters[index].comparison = ""
-      if(this.search.columns && this.search.columns.length > 0) {
-        for(let col of this.search.columns){
-          if(col.value == val) {
+      if (this.search.columns && this.search.columns.length > 0) {
+        for (let col of this.search.columns) {
+          if (col.value == val) {
             this.search.filters[index].isBoolean = false
             this.search.filters[index].meta = false
-            if(col.isBoolean) {
+            if (col.isBoolean) {
               this.search.filters[index].isBoolean = true
-            } else if(col.meta) {
+            } else if (col.meta) {
               this.search.filters[index].meta = true
             }
             filter.type = col.type;
@@ -270,6 +277,12 @@ export default {
           this.search.keywords = "";
         }
       }
+    },
+    "config.columns": {
+      handler(val) {
+        this.initSearch(val);
+      },
+      deep: true
     }
   },
   computed: {

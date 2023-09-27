@@ -54,11 +54,11 @@ export default {
       if (this.config.selectMode == null) {
         this.config.selectMode = "multi";
       }
-      if(this.config.selectMode == "multi"){
+      if (this.config.selectMode == "multi") {
         this.selection = [];
-      }else if(this.config.selectMode == "single"){
+      } else if (this.config.selectMode == "single") {
         this.selection = {};
-      }else{
+      } else {
         this.selection = null;
       }
       if (this.config.columns == null) {
@@ -71,7 +71,7 @@ export default {
       if (this.config.operation == null) {
         this.config.operation = {}
       }
-      if(this.config.selection != null){
+      if (this.config.selection != null) {
         this.defaultSelection = this.config.selection;
       }
     }
@@ -79,7 +79,7 @@ export default {
 
   methods: {
     getPersonName(id) {
-      if(id == null || id == '') {
+      if (id == null || id == '') {
         return ''
       } else {
         return this.$store.getters.accountMap[id]
@@ -87,22 +87,22 @@ export default {
     },
     sortChange(params) {
       let sort = null;
+      let type = null;
       if (params.order != null) {
-        sort = {column: params.prop};
+        sort = { column: params.prop };
         if (params.order === "ascending") {
           sort.order = "asc";
         } else if (params.order === "descending") {
           sort.order = "desc";
         }
-      }
-      let type = null;
-      for(let col of this.config.columns){
-        if(col.name == sort.column){
-          type = col.dataType;
-          if(type == null){
-            type = col.type;
+        for (let col of this.config.columns) {
+          if (col.name == sort.column) {
+            type = col.dataType;
+            if (type == null) {
+              type = col.type;
+            }
+            break;
           }
-          break;
         }
       }
       this.$emit('sortChange', sort, type);
@@ -116,8 +116,8 @@ export default {
     rowDBClick(row, column, event) {
       this.$emit("rowDBClick", row, column, event);
     },
-    onSingleSelect(row){
-      if(this.config.selectMode == "single"){
+    onSingleSelect(row) {
+      if (this.config.selectMode == "single") {
         this.selection = row;
         this.$forceUpdate();
         this.$emit('selectionChange', this.selection);
@@ -127,7 +127,7 @@ export default {
       this.selection = val;
       this.$emit('selectionChange', this.selection);
     },
-    getSelection(){
+    getSelection() {
       return this.selection;
     },
     showDate(v, column) {
@@ -149,7 +149,7 @@ export default {
       let res = [];
       for (let raw of this.config.operation.actions) {
         let action = JSON.parse(JSON.stringify(raw));
-        action.act = ()=>{
+        action.act = () => {
           raw.act(row, index, action.name);
         }
         let v = true;
@@ -205,9 +205,9 @@ export default {
           paramKey = param.paramKey;
         }
       }
-      if(key != null){
+      if (key != null) {
         params[paramKey] = row[key];
-      }else{
+      } else {
         params = Object.assign(params, param)
       }
       return params;
@@ -232,14 +232,14 @@ export default {
       try {
         // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
         const ns = name.split('.')
-        if(ns.length > 1) {
+        if (ns.length > 1) {
           let nsJoint = ns[0]
-          if(eval("row." + nsJoint) == null) {
+          if (eval("row." + nsJoint) == null) {
             return
           }
-          for(let i = 1; i < ns.length -1; i++) {
+          for (let i = 1; i < ns.length - 1; i++) {
             nsJoint += '.' + ns[i]
-            if(eval("row." + nsJoint) == null) {
+            if (eval("row." + nsJoint) == null) {
               return
             }
           }
@@ -258,7 +258,7 @@ export default {
         if (html != null) {
           const reg = /\${([a-zA-Z_0-9\.]+)}/
           let execObj
-          while(execObj = reg.exec(html)){
+          while (execObj = reg.exec(html)) {
             const replacedExpression = eval(execObj[1])
             html = html.replace(execObj[0], replacedExpression)
           }
@@ -276,21 +276,21 @@ export default {
           if (column.vue != null) {
             let vue = column.vue
             const node = document.getElementById(column.name + index)
-            if(!node) {
+            if (!node) {
               return
             }
-            vue = "<span>"+vue+"</span>"
+            vue = "<span>" + vue + "</span>"
             const reg = /\${([a-zA-Z_0-9\.]+)}/
             let execObj
-            while(execObj = reg.exec(vue)){
+            while (execObj = reg.exec(vue)) {
               const replacedExpression = eval(execObj[1])
               vue = vue.replace(execObj[0], replacedExpression)
             }
             new Vue({
-              el:'#' + column.name + index,
-              template:vue, //#app将会被替换为<app/>标签
+              el: '#' + column.name + index,
+              template: vue, //#app将会被替换为<app/>标签
             })
-  
+
           }
         } catch (ex) {
           console.log(ex);
@@ -320,15 +320,15 @@ export default {
     setCurrentRow(row) {
       this.$refs.table.setCurrentRow(row)
     },
-    headerCellClassNameFun({columnIndex}) {
+    headerCellClassNameFun({ columnIndex }) {
       let selectIndex = -1
-      if(this.config.selectMode == 'multi' && !this.readonly && this.disabled) {
+      if (this.config.selectMode == 'multi' && !this.readonly && this.disabled) {
         selectIndex = 0
-        if(this.config.showIndex) {
+        if (this.config.showIndex) {
           selectIndex = 1
         }
       }
-      if(selectIndex > -1 && columnIndex === selectIndex) {
+      if (selectIndex > -1 && columnIndex === selectIndex) {
         return 'headerCellClassNameDis'
       }
       return 'headerCellClassName'
@@ -343,41 +343,41 @@ export default {
     //   });
     //   return v ? ipAdress.join('.') : ''
     // },
-    actionWidth(){
+    actionWidth() {
       let res = 80;
-      if(this.config.operation != null){
+      if (this.config.operation != null) {
         let operation = this.config.operation;
-        if(operation.actions != null && operation.actions.length > 2){
+        if (operation.actions != null && operation.actions.length > 2) {
           res = (35 * operation.actions.length);
         }
 
-        if(operation.width != null){
+        if (operation.width != null) {
           res = operation.width
         }
       }
       return res;
     },
-    actionWidth(){
+    actionWidth() {
       let res = 80;
-      if(this.config.operation != null){
+      if (this.config.operation != null) {
         let operation = this.config.operation;
-        if(operation.actions != null && operation.actions.length > 2){
+        if (operation.actions != null && operation.actions.length > 2) {
           res = (35 * operation.actions.length);
         }
 
-        if(operation.width != null){
+        if (operation.width != null) {
           res = operation.width
         }
       }
       return res;
     },
-    limit(){
-      if(this.config.selectMode == "single"){
+    limit() {
+      if (this.config.selectMode == "single") {
         return 1;
       }
-      if(this.config.limit == null){
+      if (this.config.limit == null) {
         return -1;
-      }else{
+      } else {
         return this.config.limit;
       }
     },
@@ -387,11 +387,11 @@ export default {
   watch: {
     value: {
       handler(v) {
-        if(this.config.selectMode == "multi"){
+        if (this.config.selectMode == "multi") {
           this.selection = [];
-        }else if(this.config.selectMode == "single"){
+        } else if (this.config.selectMode == "single") {
           this.selection = null;
-          if(this.config.selection != null){
+          if (this.config.selection != null) {
             this.$refs.table.setCurrentRow(this.config.selection);
           }
         }
@@ -399,7 +399,7 @@ export default {
       immediate: true,
     },
     "config.selection": {
-      handler(v){
+      handler(v) {
         this.defaultSelection = v;
       }
     }
