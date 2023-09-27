@@ -84,8 +84,12 @@
                     ></hite-enum>
                   </div>
                   <div class="head-right-item">
-                    <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
-                    <i class="icon-item iconfont" @click="recoverAlarm(item)">&#xe630;</i>
+                    <el-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
+                      <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
+                    </el-tooltip>
+                    <el-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
+                      <i class="icon-item iconfont" @click="recoverAlarm(item)">&#xe630;</i>
+                    </el-tooltip>
                   </div>
                 </div>
               </div>
