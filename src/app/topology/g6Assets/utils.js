@@ -32,7 +32,7 @@ const nodesToG6 = (serverNodesData) => {
 }
 
 
-const TYPES_LINE =["","quadratic","polyline"];
+const TYPES_LINE = ["", "quadratic", "polyline"];
 
 const edgesToServer = (g6EdgesData) => {
   const result = [];
@@ -86,9 +86,79 @@ const edgesToG6 = (serverEdgesData) => {
   return result;
 }
 
+const getAlignType = (type, nodeItems) => {
+  const sortableX = nodeItems.sort((a, b) => {
+    console.log('',a.getModel().x, b.getModel().x);
+    return a.getModel().x - b.getModel().x;
+  });
+  const sortableY = nodeItems.sort((a, b) => {
+    return a.getModel().y - b.getModel().y;
+  });
+
+  console.log("🚀 ~ sortableX ~ sortableX:", nodeItems.map(item => item.getModel().label))
+  return [];
+  let nodes = nodeItems.map(item => item.getModel());
+  const allX = nodes.map(item => item.x);
+  const allY = nodes.map(item => item.y);
+  const minX = Math.min(...allX);
+  const maxX = Math.max(...allX);
+  const minY = Math.min(...allY);
+  const maxY = Math.max(...allY);
+  const result = [];
+  switch (type) {
+    case "left":
+      sortableX.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: minX } })
+      })
+      break;
+    case "right":
+      sortableX.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: maxX } })
+      })
+      break;
+    case "centerHorizontal":
+      const targetX = (maxX + minX) / 2;
+      sortableX.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: targetX } })
+      })
+      break;
+    case "verticalCenter":
+      const targetY = (maxY + minY) / 2;
+      sortableY.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: targetY } })
+      })
+      break;
+    case "top":
+      sortableY.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: minY } })
+      })
+      break;
+    case "bottom":
+      sortableY.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: maxY } })
+      })
+      break;
+    case "horizontalAvg":
+      const avgX = (maxX - minX) / (nodes.length - 1);
+      console.log("🚀 ~ getAlignType ~ avgX:", avgX)
+      sortableX.forEach((item, index) => {
+        result.push({ node: item, model: { ...item.getModel(), x: item.getModel().x + index * avgX } })
+      })
+      break;
+    case "verticalAvg":
+      break;
+
+    default:
+      break;
+  }
+  console.log("🚀 ~ getAlignType ~ result:", result.map(item => item.model))
+  return result;
+}
+
 export {
   nodesToServer,
   nodesToG6,
   edgesToServer,
   edgesToG6,
+  getAlignType,
 }

@@ -1,3 +1,4 @@
+import { getAlignType } from "../../g6Assets/utils";
 
 export default {
 
@@ -100,15 +101,15 @@ export default {
           break;
         case "alignType":
           const nodes = this.graph.findAllByState('node', 'selected');
-          if (nodes.length === 0) {
+          if (nodes.length < 2) {
             this.$message.warning('请选中至少两个节点');
             return;
           }
-          const nodePos = nodes.map(item => {
-            return item.getModel()
-          })
-          console.log('', topoToolVue.alignType, nodePos);
-          // this.graph.setMode('editNode');
+          const updateNodes = getAlignType(topoToolVue.alignType, nodes);
+
+          updateNodes.map(item => {
+            this.graph.updateItem(item.node, item.model);
+          });
           break;
         case "labelColor":
           this.changeLabelColor(topoToolVue.pickerColor);

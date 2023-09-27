@@ -12,12 +12,12 @@ export const alignOptions = [
     label: "水平居中",
   },
   {
-    value: "top",
-    label: "顶部对齐",
-  },
-  {
     value: "verticalCenter",
     label: "垂直居中",
+  },
+  {
+    value: "top",
+    label: "顶部对齐",
   },
   {
     value: "bottom",

@@ -106,7 +106,18 @@ export default {
         linkCenter: true,
         modes: {
           default: ["drag-canvas", "zoom-canvas"],
-          editNode: ["drag-canvas", "zoom-canvas", "drag-node", "brush-select"],
+          editNode: [
+            "drag-canvas",
+            "zoom-canvas",
+            "drag-node",
+            "brush-select",
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+              // selectNode: false
+            },
+          ],
           editEdge: [
             "drag-canvas",
             "zoom-canvas",
