@@ -32,7 +32,8 @@
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="状态" prop="status">
-                          <hite-enum :value="form.status" enum="system_channel_status"></hite-enum>
+                          <!-- <hite-enum :value="form.status" enum="system_channel_status"></hite-enum> -->
+                          <hite-select v-model="form.status" enum="system_channel_status" disabled></hite-select>
                         </hite-form-item>
                       </el-row>
                     </el-col>

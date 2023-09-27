@@ -306,6 +306,8 @@
       position: relative;
       .wd-table-content {
         flex: 1;
+        overflow: hidden;
+        border: 1px solid var(--static-table-wrapper-border-color);
         ::v-deep .static-table-wrapper .el-table__expanded-cell[class*=cell] {
           padding: 8px 8px 8px 47px;
         }
