@@ -17,7 +17,7 @@ export default {
           topics: "ip_data_change"
         },
         columns:[
-          { name: "ip", label: "IP", width:120, type:"router", router: {name: "ipManagementDetail", params: "ip", query: 'linkId'}}, 
+          { name: "ip", label: "IP", width:120, type:"router", dataType:"IP", router: {name: "ipManagementDetail", params: "ip", query: 'linkId'}}, 
           { name: "mac", label: "MAC地址", width:120},
           { name: "resourceName", label: "所属资源", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},

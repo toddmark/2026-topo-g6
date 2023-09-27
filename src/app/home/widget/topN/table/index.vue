@@ -142,6 +142,7 @@
           }
           .el-progress-bar__innerText {
             vertical-align: baseline;
+            color: #262626;
           }
         }
       }

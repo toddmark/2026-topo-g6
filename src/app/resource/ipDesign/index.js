@@ -67,7 +67,7 @@ export default {
           topics: ""
         },
         columns:[
-          { name: "ip", label: "IP", width:120 }, 
+          { name: "ip", label: "IP", type: 'ip', width:120 }, 
         ],
         sort: { column: 'updatedTime',order: 'desc'},
         stripe: false
