@@ -455,7 +455,6 @@ export default {
           this.currWidget.frequency = data.frequency
           this.currWidget.i = data.name + randomName(16),
           this.currWidget.config = data
-          this.timeRangeChange(data.timeRange, data)
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
@@ -602,37 +601,6 @@ export default {
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
-      }
-    },
-    timeRangeChange(val, data) {
-      if(val === '1') {
-        const times = new Date()
-        this.currWidget.config.beginTime = times.getTime() - 86400000
-        this.currWidget.config.endTime = times.getTime()
-      } else if(val === '3') {
-        const times = new Date()
-        this.currWidget.config.beginTime = times.getTime() - 86400000*3
-        this.currWidget.config.endTime = times.getTime()
-      } else if(val === '7') {
-        const times = new Date()
-        this.currWidget.config.beginTime = times.getTime() - 86400000*7
-        this.currWidget.config.endTime = times.getTime()
-      } else if(val === '30') {
-        const times = new Date()
-        this.currWidget.config.beginTime = times.getTime() - 86400000*30
-        this.currWidget.config.endTime = times.getTime()
-      } else if(val === 'few') {
-        const times = new Date()
-        if(this.currWidget.config.fewHours > 0) {
-          this.currWidget.config.beginTime = times.getTime() - 3600000 * this.currWidget.config.fewHours
-          this.currWidget.config.endTime = times.getTime()
-        } else {
-          this.currWidget.config.beginTime = times.getTime()
-          this.currWidget.config.endTime = times.getTime()
-        }
-      } else if(val === 'custom') {
-        this.currWidget.config.beginTime = data.beginTime
-        this.currWidget.config.endTime = data.endTime
       }
     },
     delWidget(item) {
