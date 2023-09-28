@@ -20,15 +20,17 @@
         <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh" :close-on-click-modal="false"
+    <hite-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false" append-to-body>
-      <span>
-        <form-body v-model="data" :form="form" :mode="mode" :readonly="true" style="height: 600px"></form-body>
-      </span>
-      <span slot="footer" class="dialog-footer">
+      <div class="dialog-wrapper">
+        <div class="dialog-body-wrapper">
+          <form-body v-model="data" :form="form" :mode="mode" :readonly="true" style="height: 600px"></form-body>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeDetail">确定</el-button>
-      </span>
-    </el-dialog>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 <script>
@@ -185,5 +187,10 @@ export default {
 .resource-select {
   height: 32px;
   background: var(--main-wrapper-bg);
+}
+.dialog-body-wrapper {
+  padding: 8px;
+  height: 100%;
+  overflow: auto;
 }
 </style>

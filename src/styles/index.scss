@@ -472,6 +472,9 @@ aside {
       .cell {
         padding-left: 12px;
         padding-right: 12px;
+        &.el-tooltip {
+          width: 100% !important;
+        }
       }
     }
 
