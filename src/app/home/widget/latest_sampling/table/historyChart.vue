@@ -702,7 +702,7 @@
         xAxisArr.sort()
         yAxisOptions.push({
           type: 'value',
-          name: '单位：' + this.chartData[leftYAxisIndexs[0]].unit,
+          name: this.chartData[leftYAxisIndexs[0]].unit,
           position: 'left',
           splitLine: {
             show: true,
@@ -738,7 +738,7 @@
           this.chartData.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
             yAxisOptions.push({
               type: 'value',
-              name: '单位：' + item.unit,
+              name: item.unit,
               position: 'right',
               offset : 40 * index,
               splitLine: {

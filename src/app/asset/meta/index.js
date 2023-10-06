@@ -348,7 +348,7 @@ export default {
           { required: true, message: '请选择资源类型', trigger: 'change' }
         ]
         this.syncRules['syncList.'+index+'.conditions'] = [
-          { required: true, validator: this.validateConditions, trigger: 'change' }
+          { validator: this.validateConditions, trigger: 'change' }
         ]
       })
     },
@@ -601,7 +601,7 @@ export default {
                         message: '成功',
                         type: 'success'
                       })
-                      this.refreshAssetTree()
+                      this.refreshAssetTree(true)
                       this.tabName = 'overview'
                     })
                   } else
@@ -615,7 +615,7 @@ export default {
                         message: '成功',
                         type: 'success'
                       })
-                      this.refreshAssetTree()
+                      this.refreshAssetTree(true)
                       this.tabName = 'overview'
                     })
                   } else
@@ -684,14 +684,14 @@ export default {
       this.syncForm.syncList.splice(index, 1)
     },
     validateConditions(rule, value, callback) {
-      if(!value || !value.filters || value.filters.length === 0) {
-        return callback(new Error('请完善资源条件'));
-      } else {
+      if(value && value.filters && value.filters.length != 0) {
         for(const f of value.filters) {
           if(f.column == null || f.column == '' || f.params == null || f.params == '') {
             return callback(new Error('请完善资源条件'));
           }
         }
+        return callback();
+      } else {
         return callback();
       }
     }

@@ -122,7 +122,6 @@ export default {
         let input = [].filter.call(inputChildNodes, item => item.tagName === 'INPUT')[0];
         const tags = this.$refs.tags;
         const tagsHeight = tags ? Math.round(tags.getBoundingClientRect().height) : 0;
-        console.log('resetInputHeight tagsHeight:', tagsHeight);
         const sizeInMap = this.initialInputHeight || 32;
         input.style.height = (this.items == null || this.items.length === 0)
           ? sizeInMap + 'px'

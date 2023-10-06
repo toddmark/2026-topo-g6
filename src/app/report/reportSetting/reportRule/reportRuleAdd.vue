@@ -89,7 +89,11 @@
                     <hite-form-item label="定时设置">
                       <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
                         <div class="append-icon" slot="append" @click="cronPopover=true">
-                          <i slot="suffix" class="el-input__icon el-icon-date"></i>
+                          <svg-icon
+                            icon-class="select"
+                            style="width: 16px; height: 16px"
+                            class-name="icon-search"
+                          />
                         </div>
                       </hite-input>
                     </hite-form-item>
@@ -156,16 +160,17 @@
     flex-direction: column;
   }
   .cron-tab {
-    color: #fff;
+    color: var(--basic-font-color);
     ::v-deep {
       .el-tabs--border-card {
         border: 0 none;
       }
       .el-radio__label {
-        color: #FFFFFF;
+        color: var(--basic-font-color);
+        padding-left: 4px;
       }
       .el-radio__input.is-checked + .el-radio__label {
-        color: #FFFFFF;
+        color: var(--basic-font-color);
       }
       .el-input__inner {
         background-color: transparent;

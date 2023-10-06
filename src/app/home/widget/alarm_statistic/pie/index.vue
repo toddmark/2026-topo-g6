@@ -59,7 +59,7 @@
             subtext: '个',
             subtextStyle: {
             },
-            top: 20
+            padding: [5, 15],
           },
           toolbox: {
             show: false
