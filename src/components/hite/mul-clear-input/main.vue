@@ -1,18 +1,14 @@
 <template>
   <div class="el-select clear-input">
-    <div class="el-select__tags" ref="tags" :style="{ 'max-width': inputWidth - 32 + 'px', width: '100%' }">
+    <div class="el-select__tags" ref="tags" :style="{ 'max-width': inputWidth - 36 + 'px', width: '100%' }">
       <span>
         <template v-if="getItems.length > 0">
-          <el-tag
-            v-for="item in getItems" 
-            :key="item[paramKey]"
-            :closable="!readonly"
-            type="info"
-            @close="deleteTag($event, item)"
-            @click="clickItem($event, item)"
-            disable-transitions>
-            <span class="el-select__tags-text">{{ item[paramLabel] }}</span>
-          </el-tag>
+          <div class="tag-item" v-for="item in getItems" :key="item[paramKey]">
+            <span class="tag-item-text" @click="clickItem($event, item)">{{ item[paramLabel] }}</span>
+            <span class="close-tag" v-if="!readonly" @click="deleteTag($event, item)">
+              <i class="el-input__icon el-icon-circle-close"></i>
+            </span>
+          </div>
         </template>
       </span>
     </div>
@@ -112,6 +108,7 @@ export default {
     this.initialInputHeight = input.getBoundingClientRect().height
     this.$nextTick(() => {
       this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
+      this.resetInputHeight()
     })
     window.addEventListener('resize', () => {
       this.resetInputHeight()
@@ -125,6 +122,7 @@ export default {
         let input = [].filter.call(inputChildNodes, item => item.tagName === 'INPUT')[0];
         const tags = this.$refs.tags;
         const tagsHeight = tags ? Math.round(tags.getBoundingClientRect().height) : 0;
+        console.log('resetInputHeight tagsHeight:', tagsHeight);
         const sizeInMap = this.initialInputHeight || 32;
         input.style.height = (this.items == null || this.items.length === 0)
           ? sizeInMap + 'px'
@@ -154,32 +152,33 @@ export default {
 </script>
 <style lang="scss" scoped>
 .clear-input {
-  ::v-deep {
-    .el-tag.el-tag--info {
-      box-sizing: border-box;
-      border-color: transparent;
-      margin: 0;
-      margin-left: 6px;
-      padding-left: 8px;
-      padding-right: 8px;
-      height: 24px;
-      line-height: 24px;
-      background-color: var(--input-bg-color);
-      display: flex;
-      max-width: 100%;
-      align-items: center;
-      border-radius: 4px 4px 4px 4px;
+  .tag-item {
+    display: inline-block;
+    padding-left: 8px;
+    padding-right: 8px;
+    margin-left: 6px;
+    height: 30px;
+    line-height: 30px;
+    .tag-item-text {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 400;
+      color: #18AFFF;
+      height: 100%;
+      vertical-align: middle;
       cursor: pointer;
-      .el-select__tags-text {
-        font-size: 14px;
-        font-weight: 400;
-        color: #18AFFF;
-        line-height: 24px;
-      }
-      .el-icon-close {
-        right: 0;
-        top: 1px;
-        margin-left: 6px;
+    }
+    .close-tag {
+      display: inline-block;
+      height: 100%;
+      border-radius: 4px;
+      text-align: center;
+      vertical-align: middle;
+      cursor: pointer;
+      ::v-deep .el-input__icon {
+        line-height: 30px;
+        font-size: 12px;
+        color: #909399;
       }
     }
   }

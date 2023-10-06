@@ -33,7 +33,7 @@
           <el-table-column show-overflow-tooltip v-if="column.hidden != true" :key="index"
             :sortable="column.sortable == 'auto'? true : ( column.sortable == false ? false: 'custom')" :prop="column.name" :fixed="column.fixed"
             :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
-            :type="column.type == 'expand' ? 'expand' : null">
+            :type="column.type == 'expand' ? 'expand' : null" :class-name="column.type === 'router'? 'router-tool-tip-color': ''">
             <template slot="header">
               {{ column.label }}<i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
@@ -124,3 +124,9 @@
 </template>
 
 <script src="./main.js"></script>
+
+<style lang="scss">
+.router-tool-tip-color {
+  color: #18AFFF;
+}
+</style>

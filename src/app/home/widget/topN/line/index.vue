@@ -89,6 +89,22 @@
             },
             padding: [5, 15],
           },
+          tooltip: {
+            show: true,
+            trigger: 'item',
+            formatter(params) {
+              if(params && params.length > 0) {
+                const p = params[0]
+                if(p.value != null) {
+                  return p.marker + p.name + ':' + p.value[1]
+                } else {
+                  return p.marker + p.name
+                }
+              } else {
+                return ''
+              }
+            }
+          },
           toolbox: {
             show: false
           },
