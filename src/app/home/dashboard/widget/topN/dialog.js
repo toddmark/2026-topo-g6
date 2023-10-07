@@ -143,6 +143,7 @@ export default {
           if(this.indicatorOptions != null && this.indicatorOptions.length > 0) {
             this.newMetricsForm.indicator = this.indicatorOptions[0].value
             this.newMetricsForm.indicatorId = this.indicatorOptions[0].id
+            this.indicatorChange(this.newMetricsForm.indicator)
           }
         } else {
           this.$message.error(res.message);

@@ -108,7 +108,7 @@ export default {
       this.options = {
         title: {
           show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-          subtext: '单位：个',
+          subtext: '个',
           subtextStyle: {
           },
           padding: [5, 15],

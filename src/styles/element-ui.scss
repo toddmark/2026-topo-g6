@@ -435,10 +435,9 @@
 }
 
 .el-input-number {
-  width: 100%;
-
+  
   &.is-controls-right[class*=mini] {
-
+    width: 100%;
     .el-input-number__decrease,
     .el-input-number__increase {
       width: 40px;
@@ -498,6 +497,18 @@
   // 影响全局不能用
   .el-input__inner {
     // text-align: start;
+  }
+  &.el-input-number--small {
+    .el-input-number__decrease {
+      background: var(--input-bg-color);
+      border-color: var(--input-border-color);
+      color: var(--input__inner-color);
+    }
+    .el-input-number__increase {
+      background: var(--input-bg-color);
+      border-color: var(--input-border-color);
+      color: var(--input__inner-color);
+    }
   }
 }
 
