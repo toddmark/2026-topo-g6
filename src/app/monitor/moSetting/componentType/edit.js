@@ -120,6 +120,8 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
+          var numReg = /^[a-zA-Z0-9_]+$/
+          var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
               message: '标识必须为英文、数字或下划线',
@@ -214,6 +216,19 @@ export default {
     openPropDialog(data) {
       this.propDetailData = data
       this.propDetailVisible = true
+    },
+    dataTypeChange() {
+      if(this.propForm.dataType !== 'COMPONENT') {
+        if(!Reflect.has(this.propForm, 'length')) {
+          this.$set(this.propForm, 'length', 255)
+        }
+        if(!Reflect.has(this.propForm, 'decimals')) {
+          this.$set(this.propForm, 'decimals', 2)
+        }
+        if(!Reflect.has(this.propForm, 'defaultValue')) {
+          this.$set(this.propForm, 'defaultValue', "")
+        }
+      }
     },
   },
 };

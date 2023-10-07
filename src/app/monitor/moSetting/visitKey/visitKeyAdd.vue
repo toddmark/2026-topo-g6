@@ -52,6 +52,7 @@
                       <hite-select
                         v-model="form.protocol"
                         enum="monitor_credential_protocol"
+                        @change="protocolChange"
                         first
                       ></hite-select>
                     </hite-form-item>
@@ -73,6 +74,17 @@
                         v-model="form.parameters.password"
                         placeholder="请输入"
                         maxlength="255"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.protocol === 'ssh' || form.protocol === 'snmp'">
+                  <hite-col :span="12">
+                    <hite-form-item label="端口" prop="parameters.port">
+                      <hite-input
+                        v-model="form.parameters.port"
+                        placeholder="请输入"
+                        maxlength="20"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>

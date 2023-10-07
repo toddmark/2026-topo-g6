@@ -9,6 +9,17 @@ export default {
     resourceList
   },
   data() {
+    const checkParamsPort = (rule, value, callback) => {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp') {
+        if (value == null || value == '') {
+          callback(new Error('请输入端口'));
+        } else {
+          callback();
+        }
+      } else {
+        callback();
+      }
+    }
     return {
       root: "",
       properties: [],
@@ -34,6 +45,9 @@ export default {
         ],
         'parameters.username': [
           { required: true, message: '请输入用户名', trigger: 'blur' }
+        ],
+        'parameters.port': [
+          { required: true, validator: checkParamsPort, trigger: 'blur' }
         ]
       },
       activeNames: ['1', '2', '3'],
@@ -107,6 +121,15 @@ export default {
           return false;
         }
       });
+    },
+    protocolChange(val) {
+      if(val === 'ssh') {
+        this.form.parameters.port = '22'
+      } else if(val === 'snmp') {
+        this.form.parameters.port = '161'
+      } else {
+        this.form.parameters.port = null
+      }
     }
   },
 };
