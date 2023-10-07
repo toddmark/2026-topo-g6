@@ -10,9 +10,31 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'snmpv3') {
         if (value == null || value == '') {
           callback(new Error('请输入端口'));
+        } else {
+          callback();
+        }
+      } else {
+        callback();
+      }
+    }
+    const checkParamsUsername = (rule, value, callback) => {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc') {
+        if (value == null || value == '') {
+          callback(new Error('请输入用户名'));
+        } else {
+          callback();
+        }
+      } else {
+        callback();
+      }
+    }
+    const checkParamsCommunity = (rule, value, callback) => {
+      if(this.form.protocol === 'snmp') {
+        if (value == null || value == '') {
+          callback(new Error('请输入共同体名'));
         } else {
           callback();
         }
@@ -46,11 +68,14 @@ export default {
           { required: true, message: '请选择资源类型', trigger: 'blur' }
         ],
         'parameters.username': [
-          { required: true, message: '请输入用户名', trigger: 'blur' }
+          { required: true, validator: checkParamsUsername,trigger: 'blur' }
         ],
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
-        ]
+        ],
+        'parameters.community': [
+          { required: true, validator: checkParamsCommunity, trigger: 'blur' }
+        ],
       },
       activeNames: ['1', '2', '3'],
       initialData: null
@@ -144,7 +169,7 @@ export default {
     protocolChange(val) {
       if(val === 'ssh') {
         this.form.parameters.port = '22'
-      } else if(val === 'snmp') {
+      } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
       } else {
         this.form.parameters.port = null

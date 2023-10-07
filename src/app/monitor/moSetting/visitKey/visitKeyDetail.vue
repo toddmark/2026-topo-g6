@@ -57,7 +57,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.protocol != 'snmp'">
                   <hite-col :span="12">
                     <hite-form-item label="用户名" prop="parameters.username">
                       <hite-input
@@ -77,7 +77,16 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.protocol === 'ssh' || form.protocol === 'snmp'">
+                <hite-row v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3'">
+                  <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                    <hite-form-item label="共同体名" prop="parameters.community">
+                      <hite-input
+                        v-model="form.parameters.community"
+                        placeholder="请输入"
+                        maxlength="50"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口" prop="parameters.port">
                       <hite-input
