@@ -87,16 +87,20 @@ const edgesToG6 = (serverEdgesData) => {
 }
 
 const getAlignType = (type, nodeItems) => {
-  const sortableX = nodeItems.sort((a, b) => {
-    console.log('',a.getModel().x, b.getModel().x);
-    return a.getModel().x - b.getModel().x;
-  });
-  const sortableY = nodeItems.sort((a, b) => {
-    return a.getModel().y - b.getModel().y;
-  });
+  const yAxis = ['verticalCenter', 'top', 'bottom', 'verticalAvg'];
+  let sortableX = []
+  let sortableY = []
+  if (yAxis.includes(type)) {
+    sortableY = nodeItems.sort((a, b) => {
+      return a.getModel().y - b.getModel().y;
+    });
+  } else {
+    sortableX = nodeItems.sort((a, b) => {
+      return a.getModel().x - b.getModel().x;
+    });
+  }
 
   console.log("🚀 ~ sortableX ~ sortableX:", nodeItems.map(item => item.getModel().label))
-  return [];
   let nodes = nodeItems.map(item => item.getModel());
   const allX = nodes.map(item => item.x);
   const allY = nodes.map(item => item.y);
@@ -140,18 +144,22 @@ const getAlignType = (type, nodeItems) => {
       break;
     case "horizontalAvg":
       const avgX = (maxX - minX) / (nodes.length - 1);
-      console.log("🚀 ~ getAlignType ~ avgX:", avgX)
       sortableX.forEach((item, index) => {
-        result.push({ node: item, model: { ...item.getModel(), x: item.getModel().x + index * avgX } })
+        const offX = sortableX[0].getModel().x + index * avgX;
+        result.push({ node: item, model: { ...item.getModel(), x: offX } })
       })
       break;
     case "verticalAvg":
+      const avgY = (maxY - minY) / (nodes.length - 1);
+      sortableY.forEach((item, index) => {
+        const offY = sortableY[0].getModel().y + index * avgY;
+        result.push({ node: item, model: { ...item.getModel(), y: offY } })
+      })
       break;
 
     default:
       break;
   }
-  console.log("🚀 ~ getAlignType ~ result:", result.map(item => item.model))
   return result;
 }
 
