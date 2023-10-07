@@ -60,6 +60,7 @@
             subtextStyle: {
             },
             padding: [5, 15],
+            top: 23
           },
           toolbox: {
             show: false

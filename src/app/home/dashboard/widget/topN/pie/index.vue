@@ -60,6 +60,7 @@
                 subtextStyle: {
                 },
                 padding: [5, 15],
+                top: 23
               },
               toolbox: {
                 show: false
@@ -83,7 +84,7 @@
                   type: 'pie',
                   center: ['50%', '50%'],
                   radius: ['30%', '50%'],
-                  data: this.form.map(item => ({value: item.value, name: item.name})),
+                  data: this.form.map(item => ({value: item.value, name: item.label})),
                   emphasis: {
                     itemStyle: {
                       shadowBlur: 10,
@@ -123,7 +124,7 @@
             this.form = res.data[0].list != null? res.data[0].list: []
             this.unit = res.data[0].unit
             this.options.title.subtext = this.unit
-            this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.value, name: item.name})))
+            this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.value, name: item.label})))
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);

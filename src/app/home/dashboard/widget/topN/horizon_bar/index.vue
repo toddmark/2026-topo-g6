@@ -56,9 +56,9 @@
             this.form.forEach((item, index) => {
               series.push({
                 type: 'bar',
-                name: item.name,
+                name: item.label,
                 data: [{
-                  value: [item.name, item.value],
+                  value: [item.label, item.value],
                   label: {
                     show: item.value != 0
                   }
@@ -87,6 +87,9 @@
                 trigger: 'item',
                 formatter(params) {
                   const p = params[params.length -1]
+                  if(p == null) {
+                    return ''
+                  }
                   if(p.value != null) {
                     return p.marker + p.name + ':' + p.value[1]
                   } else {
@@ -130,7 +133,7 @@
               yAxis: {
                 type: 'category',
                 // data: this.form.map(item => item.name),
-                data: this.form.map(item => item.name).reverse(),
+                data: this.form.map(item => item.label).reverse(),
                 axisLabel: {
                   hideOverlap: true,
                 },
@@ -165,9 +168,9 @@
             this.form.forEach((item, index) => {
               series.push({
                 type: 'bar',
-                name: item.name,
+                name: item.label,
                 data: [{
-                  value: [item.name, item.value], 
+                  value: [item.label, item.value], 
                 }],
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -177,7 +180,7 @@
               })
             })
             this.options.title.subtext = this.unit
-            this.options.yAxis.data = this.form.map(item => item.name)
+            this.options.yAxis.data = this.form.map(item => item.label)
             this.options.series = series
             this.myChart.setOption(this.options, true)
           } else {

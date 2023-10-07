@@ -67,6 +67,9 @@
                 formatter(params) {
                   if(params && params.length > 0) {
                     const p = params[0]
+                    if(p == null) {
+                      return ''
+                    }
                     if(p.value != null) {
                       return p.marker + p.name + ':' + p.value[1]
                     } else {
@@ -107,7 +110,7 @@
               },
               xAxis: {
                 type: 'category',
-                data: this.form.map(item => item.name),
+                data: this.form.map(item => item.label),
                 axisLabel: {
                   hideOverlap: true,
                 },
@@ -147,7 +150,7 @@
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 },
-                data: this.form.map(im => [im.name, im.value])
+                data: this.form.map(im => [im.label, im.value])
               }
             }
             this.myChart.setOption(this.options, true)
@@ -172,8 +175,8 @@
             this.form = res.data[0].list != null? res.data[0].list: []
             this.unit = res.data[0].unit
             this.options.title.subtext = this.unit
-            this.options.xAxis.data = this.form.map(item => item.name)
-            this.options.series.data = this.form.map(im => [im.name, im.value])
+            this.options.xAxis.data = this.form.map(item => item.label)
+            this.options.series.data = this.form.map(im => [im.label, im.value])
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);
