@@ -52,6 +52,10 @@ export default {
       type: String,
       default: "",
     },
+    showRoot: {
+      type: Boolean,
+      default: false,
+    },
     multiple: {
       type: Boolean,
       default: false,

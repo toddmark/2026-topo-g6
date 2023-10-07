@@ -106,13 +106,13 @@
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceSelect from "@/app/components/resource/select/index.vue";
-import ResourceMeta from "@/app/components/meta/resource/index.vue";
+import resourceMeta from "@/app/components/meta/resource/index.vue";
 
 export default {
   name: "serverForm",
   components: {
     ResourceSelect,
-    ResourceMeta,
+    resourceMeta,
   },
   props: {
     settingData: {

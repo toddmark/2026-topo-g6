@@ -3,14 +3,14 @@ import metricsService from '@/api/monitor/metricsService'
 import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 export default {
   name: 'programDetail',
   components: {
     Snmp,
     Shell,
     Sql,
-    ResourceMeta
+    resourceMeta
   },
   data() {
     return {

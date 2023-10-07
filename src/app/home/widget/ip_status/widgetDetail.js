@@ -1,12 +1,12 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import ScatterChart from './scatter/index.vue'
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'widgetDetail',
   components: {
     ScatterChart,
-    ResourceMeta,
+    resourceMeta,
   },
   props: {
     previewId: {

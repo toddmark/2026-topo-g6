@@ -1,9 +1,9 @@
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
-    ResourceMeta
+    resourceMeta
   },
   model: {
     prop: 'value',

@@ -1,9 +1,9 @@
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: "HiteMainTable",
   components: {
-    ResourceMeta
+    resourceMeta
   },
   model: {
     prop: 'config'

@@ -1,13 +1,13 @@
 import widgetService from '@/api/home/widget/widgetService.js';
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 import metricsService from '@/api/monitor/metricsService.js';
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourceSelect from "@/app/components/resource/select/index.vue";
 
 export default {
   name: 'widgetDialog',
   components: {
-    ResourceMeta,
-    ResourceSelect
+    resourceMeta,
+    resourceSelect
   },
   props: {
     data: {

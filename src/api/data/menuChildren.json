@@ -415,7 +415,7 @@
   ],
   "discoveryRecord": [
     {
-      "name": "discoveryPlanDetail",
+      "name": "discoveryRecordDetail",
       "path": "detail/:id",
       "url": "discovery/record/detail.vue",
       "title": "发现结果详情"

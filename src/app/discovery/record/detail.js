@@ -1,5 +1,4 @@
 import scriptService from "@/api/discovery/scriptService.js";
-import editor from "vue2-ace-editor";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
 export default {
@@ -7,8 +6,6 @@ export default {
     name: ""
   },
   components: {
-    metaResource,
-    editor
   },
   computed: {
   },
@@ -16,42 +13,9 @@ export default {
   },
   data() {
     return {
-      names: ['1', '2'],
-      discovery: {
-        version: "0.0.1",
-        sort:0,
-        type:"inter"
-      },
-      rules: {
-        name: [{ required: true, message: "标识不能为空", trigger: "blur" }],
-        label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        metaClass: [{ required: true, message: "资源类型不能为空", trigger: "blur" }],
-        script: [{ required: true, message: "脚本不能为空", trigger: "blur" }]
-      }
-    }
+      record: {}
+    };
   },
   methods: {
-    goBack(){
-      this.$toPage("discoveryPlan", true);
-    },
-    save(){
-      scriptService.save(this.discovery).then(res => {
-        if(res.status == 200){
-          this.$success("保存成功");
-          this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
-        }else{
-          this.$error("保存失败", res.message);
-        }
-      }).catch(err => {
-        this.$error("保存失败", err);
-        console.log(err);
-      })
-    },
-    editorInit: function () {
-      require("brace/ext/language_tools");
-      require("brace/mode/java");
-      require("brace/theme/eclipse");
-      require("brace/snippets/java");
-    },
   },
 };
