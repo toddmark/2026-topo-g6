@@ -65,6 +65,7 @@
                 type: 'line',
                 name: this.levelEnumOptions[l],
                 symbolSize:0,
+                smooth: true,
                 data: this.form[l].map(d => [d.time, d.value]),
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -190,6 +191,7 @@
                 type: 'line',
                 name: this.levelEnumOptions[l],
                 symbolSize:0,
+                smooth: true,
                 data: this.form[l].map(d => [d.time, d.value]),
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,

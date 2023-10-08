@@ -66,7 +66,20 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        console.log('重置密码！')
+        accountService.resetPassword(row.id).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '重置密码成功',
+              type: 'success'
+            });
+            this.$refs.table.reloadData();
+          } else {
+            this.$message({
+              message: '重置密码失败:' + res.message,
+              type: 'error'
+            });
+          }
+        })
       }).catch(() => {
         this.$message({
           type: 'info',

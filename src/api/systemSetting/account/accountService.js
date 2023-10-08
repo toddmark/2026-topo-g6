@@ -82,6 +82,13 @@ const cacheAccountMap = async () => {
     Message.error(res.message);
   }
 }
+
+const resetPassword = (id) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/resetPassword/' + id,
+    method: 'put',
+  })
+}
 export default {
   queryAccount,
   deleteAccount,
@@ -92,4 +99,5 @@ export default {
   getAccountInfo,
   accountStatus,
   cacheAccountMap,
+  resetPassword,
 }

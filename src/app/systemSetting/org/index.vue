@@ -67,18 +67,26 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                  <hite-form-item label="组织分类" prop="category">
-                    <hite-select v-model="form.category" enum="sso_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
-                  </hite-form-item>
-                  <hite-form-item label="描述">
-                    <hite-input
-                      type="textarea"
-                      :rows="2"
-                      :placeholder="edite? '请输入':''"
-                      v-model="form.description"
-                      :readonly="!edite">
-                    </hite-input>
-                  </hite-form-item>
+                  <el-row>
+                    <el-col :span="12">
+                      <hite-form-item label="组织分类" prop="category">
+                        <hite-select v-model="form.category" enum="sso_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="24">
+                      <hite-form-item label="描述">
+                        <hite-input
+                          type="textarea"
+                          :rows="2"
+                          :placeholder="edite? '请输入':''"
+                          v-model="form.description"
+                          :readonly="!edite">
+                        </hite-input>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
                 </main> 
               </hite-collapse-item>
             </hite-collapse>

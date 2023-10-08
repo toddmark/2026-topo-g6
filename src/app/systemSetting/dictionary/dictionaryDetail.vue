@@ -9,7 +9,6 @@
       <section class="main-content">
         <hite-form
           :model="form"
-          :rules="rules"
           label-position="right"
           label-width="120px"
           ref="form"
