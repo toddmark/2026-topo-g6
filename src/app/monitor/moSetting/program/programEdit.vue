@@ -82,7 +82,7 @@
             <hite-collapse-item title="程序信息" name="2">
               <main class="content">
                 <snmp
-                  v-if="form.type == 'oid'"
+                  v-if="form.type == 'snmp'"
                   :params="form.parameters.params"
                   :script="form.script"
                   @childFn="receive"

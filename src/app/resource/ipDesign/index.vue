@@ -131,8 +131,7 @@
         <hite-button type="primary" @click="unusedIpsVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-show="false" type="websocket" topics="ip_partition_change"
-      @beep="refreshIpDesignList"></hite-beeper>
+    <hite-beeper type="websocket" topics="ip_partition_change" @beep="refreshIpDesignList"></hite-beeper>
   </div>
 </template>
 

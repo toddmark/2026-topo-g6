@@ -1,11 +1,13 @@
-import service from "@/api/display/indicatorConfigService.js";
+import service from "@/api/display/indicator.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
+import LeftRightTemplate from '@/components/template/left-right-template';
 
 export default {
   props: {
   },
   components: {
-    resourceMeta
+    resourceMeta,
+    LeftRightTemplate
   },
   computed: {
   },
@@ -13,6 +15,8 @@ export default {
   },
   data() {
     return {
+      types: [{value:0, label:'TIP'},{value:1, label:'性能'}],
+      type: 0,
       tableConfig: {
         columns: [{ name: "name", label: "标识", width: 100 },
         { name: "label", label: "名称", width: 100},
@@ -27,12 +31,16 @@ export default {
       page: [],
       add: {
         visible: false,
-        data:{}
-      }
+        data:{type:0, min:0, max: 0}
+      },
     }
   },
   methods: {
+    typeClick(v){
+      this.type = v;
+    },
     loadPage(config) {
+      config.type = this.type;
       service.page(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
@@ -44,6 +52,7 @@ export default {
     },
     openAdd() {
       this.add.visible = true;
+      this.add.data.type = this.type;
     },
     confirmAdd(){
       service.create(this.add.data).then(res =>{
@@ -59,7 +68,7 @@ export default {
     },
     closeAdd(row){
       this.add.visible = false;
-      this.add.data = {};
+      this.add.data = {type:0, min:0, max: 0};
     },
     del(row){
       this.$confirm('确认删除吗?', '提示', {
@@ -84,4 +93,11 @@ export default {
       })
     }
   },
+  watch: {
+    type: {
+      handler(v){
+        this.$refs.table.reloadData();
+      },
+    }
+  }
 };

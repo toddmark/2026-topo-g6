@@ -11,7 +11,7 @@ const start = (id) => {
 
 const stop = (id) => {
   return monitorRequest({
-    url: '/api/v1/discovery/stop/' + id,
+    url: '/api/v1/discovery/stopPlan/' + id,
     method: 'post',
     data: {}
   })

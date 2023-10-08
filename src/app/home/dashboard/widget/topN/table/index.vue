@@ -15,8 +15,7 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="settingData.frequency"
-      @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
   </div>
 </template>
 <script>
@@ -39,7 +38,7 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "name", label: "名称", width:120 },
+            { name: "label", label: "名称", width:120 },
             { name: "value", label: "值", type:"template", width:120 }
           ],
           tableHeight: undefined,

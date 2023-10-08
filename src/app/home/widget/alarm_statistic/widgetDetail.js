@@ -2,7 +2,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import BarChart from './bar/index.vue'
 import LineChart from './line/index.vue'
 import PieChart from './pie/index.vue'
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'widgetDetail',
@@ -10,7 +10,7 @@ export default {
     BarChart,
     LineChart,
     PieChart,
-    ResourceMeta,
+    resourceMeta,
   },
   props: {
     previewId: {

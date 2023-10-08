@@ -242,12 +242,9 @@
         <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="this.settingData.frequency"
-      @beep="repaitChart"></hite-beeper>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="1"
-      @beep="refreshDuration"></hite-beeper>
-    <hite-beeper v-show="false" type="websocket" topics="alarm_change"
-      @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>1
+    <hite-beeper type="websocket" topics="alarm_change" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>

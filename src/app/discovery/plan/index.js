@@ -29,7 +29,6 @@ export default {
             {name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true, validate:(row, index)=>{
               return row.status == "running";
             }},
-            { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download },
             { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit },
             { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.deleteRow }
           ]
@@ -57,6 +56,7 @@ export default {
         if(res.status == 200){
           this.$refs.table.reloadData();
           this.$success("启动成功");
+          this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});
         }else{
           this.$error("启动失败", res);
         }
@@ -98,9 +98,6 @@ export default {
         this.$error("删除失败", err);
         console.log(err);
       })
-    },
-    download(row){
-      this.$download(this.$getServer().ops, "/api/v1/discovery/plan/export/" + row.name);
     },
   },
 };

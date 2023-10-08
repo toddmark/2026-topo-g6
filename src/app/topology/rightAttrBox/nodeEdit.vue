@@ -1,6 +1,5 @@
 <template>
   <el-form label-position="left" ref="form" :model="form" label-width="80px">
-    <!-- <hite-beeper :topics="'alarm'" @beep=""></hite-beeper> -->
     <el-collapse class="collapse" v-model="activeNames" @change="handleChange">
       <el-collapse-item title="基本信息" name="1">
         <el-form-item label="节点名称">

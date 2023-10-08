@@ -1,12 +1,12 @@
 import programService from "@/api/monitor/programService";
 import metricsService from '@/api/monitor/metricsService.js';
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 import enumSelect from '@/app/components/enum/select';
 
 export default {
   name: 'metricsDetail',
   components: {
-    ResourceMeta,
+    resourceMeta,
     enumSelect
   },
   data() {

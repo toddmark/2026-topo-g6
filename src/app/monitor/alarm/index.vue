@@ -18,7 +18,7 @@
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
-            <template #headers>
+            <template #headers v-if="this.currTreeId != 2">
               <hite-button type="primary" permission="monitor:alarmRule:del" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
@@ -64,10 +64,8 @@
         <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-show="false" type="websocket" topics="alarm_change"
-      @beep="initAlarmCount"></hite-beeper>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="1"
-      @beep="refreshDuration"></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
   </div>
 </template>
 

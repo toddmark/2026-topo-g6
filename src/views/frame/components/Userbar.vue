@@ -91,8 +91,8 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row>
-            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
+          <hite-row v-if="userInfo.userId != null && userInfo.userId != ''">
+            <hite-col :span="12">
               <hite-form-item label="户籍地址">
                 <hite-input
                 v-model="personForm.residence"
@@ -100,14 +100,7 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
-              <hite-form-item label="微信">
-                <span style="font-size: 14px;font-weight: 400;color: rgba(255, 255, 255, 0.6);">{{ accountForm.wechat?'已绑定': '未绑定' }}</span>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row>
-            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
+            <hite-col :span="12">
               <hite-form-item label="身份证号">
                 <hite-input
                 v-model="personForm.idCard"
@@ -115,12 +108,6 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
-              <hite-form-item label="钉钉">
-                <span style="font-size: 14px;font-weight: 400;color: rgba(255, 255, 255, 0.6);">{{ accountForm.ding?'已绑定': '未绑定' }}</span>
-              </hite-form-item>
-            </hite-col>
-
           </hite-row>
         </hite-form>
       </div>

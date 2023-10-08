@@ -23,6 +23,7 @@
         <topN v-if="chartName === 'topN'" ref="topN" :previewId="previewId"></topN>
         <alarm_statistic v-if="chartName === 'alarm_statistic'" ref="alarm_statistic" :previewId="previewId"></alarm_statistic>
         <alarm_trend v-if="chartName === 'alarm_trend'" ref="alarm_trend" :previewId="previewId"></alarm_trend>
+        <lldp v-if="chartName === 'lldp'" ref="lldp" :previewId="previewId"></lldp>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

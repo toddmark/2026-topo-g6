@@ -2,7 +2,7 @@
     <el-popover popper-class="imgSetting-container" placement="bottom-start" width="400" v-model="show" trigger="click" :disabled="disabled" @hide="hidePopover">
       <div class="title">
         <a @click="openUpload">上传</a>
-        <a @click="confirmSelect" :class="[{ active: temp != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
+        <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
       </div>
       <form ref="fileform">
         <input type="file" ref="fileInput" style="display: none;" @change="uploaded" />

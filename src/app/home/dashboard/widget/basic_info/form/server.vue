@@ -92,27 +92,20 @@
         </hite-col>
       </hite-row>
     </main>
-    <hite-beeper
-      v-if="isBeeper"
-      v-show="false"
-      type="timer"
-      :timeout="settingData.frequency"
-      @beep="repaitTable"
-    ></hite-beeper>
-    <hite-beeper v-show="false" type="websocket" topics="alarm_change"
-      @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="repaitTable"></hite-beeper>
   </hite-form>
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceSelect from "@/app/components/resource/select/index.vue";
-import ResourceMeta from "@/app/components/meta/resource/index.vue";
+import resourceMeta from "@/app/components/meta/resource/index.vue";
 
 export default {
   name: "serverForm",
   components: {
     ResourceSelect,
-    ResourceMeta,
+    resourceMeta,
   },
   props: {
     settingData: {

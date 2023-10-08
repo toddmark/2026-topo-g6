@@ -1,13 +1,13 @@
 import ipManagementService from '@/api/ip/ipManagementService.js';
 import ipDesignService from '@/api/ip/ipDesignService.js';
 import imgSetting from '@/app/components/imgSetting'
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'ipDesignDetail',
   components: {
     imgSetting,
-    ResourceMeta
+    resourceMeta
   },
   data() {
     return {

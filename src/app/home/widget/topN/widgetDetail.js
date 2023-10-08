@@ -4,7 +4,7 @@ import BarChart from './bar/index.vue'
 import Horizon_barChart from './horizon_bar/index.vue'
 import PieChart from './pie/index.vue'
 import TableChart from './table/index.vue'
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 
 export default {
@@ -15,7 +15,7 @@ export default {
     PieChart,
     Horizon_barChart,
     TableChart,
-    ResourceMeta,
+    resourceMeta,
     ResourceSelect
   },
   props: {

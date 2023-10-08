@@ -1,8 +1,7 @@
 <template>
   <div class="barChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="this.settingData.frequency"
-      @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -84,7 +83,7 @@
                 containLabel: true
               },
               axisPointer: {
-                show: true
+                show: false
               },
               xAxis: {
                 type: 'category',

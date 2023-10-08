@@ -6,7 +6,7 @@ import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
-import ResourceMeta from '@/app/components/meta/resource/index.vue'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   name: 'moType',
@@ -16,7 +16,7 @@ export default {
     metaSelect,
     formSelect,
     enumSelect,
-    ResourceMeta
+    resourceMeta
   },
   data() {
     return {

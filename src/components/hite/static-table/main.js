@@ -1,4 +1,4 @@
-import moment from 'moment'
+
 import Vue from "vue";
 
 export default {
@@ -131,12 +131,7 @@ export default {
       return this.selection;
     },
     showDate(v, column) {
-      if (!v) return '';
-      if (typeof v == 'string') {
-        return v;
-      } else {
-        return moment(v).format("YYYY-MM-DD HH:mm:ss");
-      }
+      return this._formatTime(v, "YYYY-MM-DD HH:mm:ss");
     },
     onRowAction(row, index, act, action) {
       if (act != null && typeof (act) === 'function') {

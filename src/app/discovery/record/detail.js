@@ -1,57 +1,107 @@
-import scriptService from "@/api/discovery/scriptService.js";
-import editor from "vue2-ace-editor";
-import metaResource from "@/app/components/meta/resource/index.vue";
+import recordService from "@/api/discovery/recordService.js";
+import resourceMeta from '@/app/components/meta/resource/index.vue';
+import LeftRightTemplate from '@/components/template/left-right-template';
 
 export default {
   props: {
-    name: ""
   },
   components: {
-    metaResource,
-    editor
+    resourceMeta,
+    LeftRightTemplate
   },
   computed: {
   },
   created() {
+    this.load();
   },
   data() {
     return {
-      names: ['1', '2'],
-      discovery: {
-        version: "0.0.1",
-        sort:0,
-        type:"inter"
-      },
-      rules: {
-        name: [{ required: true, message: "标识不能为空", trigger: "blur" }],
-        label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        metaClass: [{ required: true, message: "资源类型不能为空", trigger: "blur" }],
-        script: [{ required: true, message: "脚本不能为空", trigger: "blur" }]
-      }
-    }
+      record: {},
+      cost: "",
+      treeProps: { children: 'children', label: (data) => { return data.metaClass + " (" + data.count + ")" } },
+      metaTree: null,
+      current: null,
+      tableConfig: {},
+      page: [],
+      messages: []
+    };
   },
   methods: {
-    goBack(){
-      this.$toPage("discoveryPlan", true);
+    load() {
+      this.getRecord();
+      this.getTree();
+      this.getMessages()
     },
-    save(){
-      scriptService.save(this.discovery).then(res => {
-        if(res.status == 200){
-          this.$success("保存成功");
-          this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
-        }else{
-          this.$error("保存失败", res.message);
+    getRecord() {
+      recordService.get(this.$route.params.id).then(res => {
+        if (res.status == 200) {
+          this.record = res.data;
+          if (this.record.status != "processing") {
+            this.cost = this._formatDuration(this.record.startTime, this.record.endTime);
+          }
+        } else {
+          this.$error("读取失败", res);
         }
       }).catch(err => {
-        this.$error("保存失败", err);
-        console.log(err);
+        this.$error("读取失败", err);
       })
     },
-    editorInit: function () {
-      require("brace/ext/language_tools");
-      require("brace/mode/java");
-      require("brace/theme/eclipse");
-      require("brace/snippets/java");
+    getTree() {
+      recordService.tree(this.$route.params.id).then(res => {
+        if (res.status == 200) {
+          debugger;
+          let tree = [res.data];
+          this.metaTree = tree;
+          this.current = this.metaTree[0];
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.current.name);
+          });
+        } else {
+          this.$error("查询失败", res);
+        }
+      }).catch(err => {
+      })
     },
+    getMessages() {
+      recordService.getMessages(this.$route.params.id).then(res => {
+        if (res.status == 200) {
+          this.messages = res.data;
+        } else {
+          this.$error("查询失败", res);
+        }
+      }).catch(err => {
+      })
+    },
+    goBack() {
+      this.$toPage("discoveryRecord", true);
+    },
+    stop() {
+    },
+    format(v) {
+      if (this.record.status == "processing") {
+        return "进行中";
+      } else if (this.record.status == "interrupted") {
+        return "中断";
+      } else if (this.record.status == "failed") {
+        return "失败";
+      } else if (this.record.status == "succeed") {
+        return "成功";
+      }
+      return this.record.status;
+    },
+    refreshCost() {
+      if (this.record.status == "processing") {
+        this.cost = this._formatDuration(this.record.startTime);
+      }
+    },
+    metaChange() {
+
+    },
+    loadPage() {
+
+    }
   },
+  computed: {
+
+  }
 };

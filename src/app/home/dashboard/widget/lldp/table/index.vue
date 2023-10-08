@@ -48,8 +48,7 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="settingData.frequency"
-      @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
   </div>
 </template>
 <script>
@@ -83,7 +82,7 @@
         linkColumns: [
           { name: "leftPortName", label: "本机端口", width: 100 },
           { name: "rightResourceName", label: "对端设备名称", width: 100 },
-          { name: "", label: "对端设备IP", width: 100},
+          { name: "rightIp", label: "对端设备IP", width: 100},
           { name: "rightPortName", label: "对端设备端口", width: 100 },
         ],
         linkPage: [],
@@ -98,11 +97,16 @@
           pageSize: 15,
         },
         sourceColumns: [
-          { name: "ifIndex", label: "本端ifIndex", width: 100 },
-          { name: "", label: "本端IP", width: 100 },
-          { name: "", label: "对端IP", width: 100 },
-          { name: "portDesc", label: "对端 ifIndex", width: 100 },
-          { name: "sysDesc", label: "对端系统描述", width: 130 },
+          { name: "ifIndex", label: "本地端口", width: 100 },
+          { name: "chassisIdSubtype", label: "设备标识类型", type: "enum", enum: "lldp_chassis_subtype", width: 130 },
+          { name: "chassisId", label: "设备标识", width: 100 },
+          { name: "portIdSubtype", label: "端口标识类型", type: "enum", enum: "lldp_port_subtype", width: 130 },
+          { name: "portId", label: "端口标识", width: 100 },
+          { name: "portDesc", label: "端口描述", width: 100 },
+          { name: "sysName", label: "系统名", width: 100 },
+          { name: "sysDesc", label: "系统描述", width: 100 },
+          { name: "sysCapSupported", label: "系统能力支持", width: 130 },
+          { name: "sysCapEnabled", label: "系统能力使能", width: 130 },
         ],
         sourcePage: [],
       }

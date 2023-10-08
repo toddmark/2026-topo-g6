@@ -57,7 +57,7 @@
         <hite-button type="primary" @click="confirmSync">同步已选</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-show="false" type="websocket" topics="meta_object_asset_change" @beep="refreshTree"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_object_asset_change" @beep="refreshTree"></hite-beeper>
   </div>
 </template>
 
