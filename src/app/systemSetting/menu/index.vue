@@ -61,7 +61,7 @@
                                 <img src="ops/api/v1/icon/download/sys_menu_default" style="height: 100%; width: 100%; border-radius: 8px;" />
                               </template>
                             </img-setting>
-                            <div class="avater-word" v-if="form.icon == '' && !disabled">
+                            <div class="avater-word" v-if="form.icon == '' && !isReadonly">
                               <span>(请上传图片,尺寸16*16像素)</span>
                             </div>
                           </div>

@@ -13,42 +13,6 @@ export default {
     formSelect
   },
   data() {
-    //wait，没有保存按钮了，不好判断
-    // const validateType = (rule, value, callback) => {
-    //   if (!this.isSelectNodeLeaf) {
-    //     callback()
-    //     return
-    //   } 
-    //   if (value === '') {
-    //     callback(new Error('请选择界面类型'))
-    //   } else {
-    //     callback();
-    //   }
-    // }
-    //可以允许不填仪表盘内容
-    // const validateDashBoardId = (rule, value, callback) => {
-    //   if (!this.isSelectNodeLeaf || this.form.type !== '仪表盘') {
-    //     callback()
-    //     return
-    //   } 
-    //   if (value === '') {
-    //     callback(new Error('请选择仪表盘'))
-    //   } else {
-    //     callback();
-    //   }
-    // }
-    //可以允许不填外部页面url
-    // const validatePATH = (rule, value, callback) => {
-    //   if (!this.isSelectNodeLeaf || this.form.type !== '外部页面') {
-    //     callback()
-    //     return
-    //   } 
-    //   if (value === '') {
-    //     callback(new Error('请输入PATH'))
-    //   } else {
-    //     callback();
-    //   }
-    // }
     return {
       filterText: '',
       treeData: [],
@@ -124,10 +88,6 @@ export default {
         path: [
           { required: true, message: '请输入PATH', trigger: 'blur' }
         ],
-        //wait待开发
-        //type:  [{ validator: validateType, trigger: 'change' }],
-        //dashBoardId: [{ validator: validateDashBoardId, trigger: 'change' }],
-        //path: [{ validator: validatePATH, trigger: 'blur' }],
       },
       activeNames: ['1', '2', '3'],
       newAuthData: {
@@ -163,10 +123,7 @@ export default {
   },
   created() {
     this.iconList = {}
-    //暂时不考虑权限和仪表盘
-    //this.rolesPrivilsSeq = this.form.rolesPrivilsList.length
     this.init()
-    //this.getRoles()
   },
   methods: {
     init() {
@@ -392,13 +349,24 @@ export default {
     saveMenu() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          this.$refs.imgSetting.confirm();
-          menuService.saveMenu(this.treeData).then(res => {
-            if (res.status === 200) {
-              this.$success("保存成功");
-              location.reload()
-            } else
-              this.$message.error(res.message)
+          this.$confirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
+            confirmButtonText: '确认',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.$refs.imgSetting.confirm();
+            menuService.saveMenu(this.treeData).then(res => {
+              if (res.status === 200) {
+                this.$success("保存成功");
+                location.reload()
+              } else
+                this.$message.error(res.message)
+            })
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
           })
         } else {
           return false;

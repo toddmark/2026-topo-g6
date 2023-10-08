@@ -72,7 +72,7 @@
             containLabel: true
           },
           axisPointer: {
-            show: true
+            show: false
           },
           xAxis: {
             type: 'category',

@@ -86,9 +86,9 @@ Vue.mixin({
       }
       return fd;
     },
-    _deleteCache(){
-      this.$deleteStore(this.$route);
-      let rt = this.$route;
+    _deleteCache(rt){
+      rt = rt || this.$route
+      this.$deleteStore(rt);
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(rt.path, appMain);
@@ -120,12 +120,12 @@ Vue.mixin({
           confirmButtonText: "确定",
           type: "warning"
         }).then(() => {
-          this._deleteCache();
+          this._deleteCache(routeInfo);
           callback && callback()
         }).catch(err => {
         });
       } else {
-        this._deleteCache();
+        this._deleteCache(routeInfo);
         callback && callback()
       }
     },
