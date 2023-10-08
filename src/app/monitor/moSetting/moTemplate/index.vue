@@ -330,8 +330,7 @@
         <hite-button type="primary" @click="confirmCopy">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-show="false" type="websocket" topics="meta_class_resource"
-      @beep="getResourceTreeData"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>
   </div>
 </template>
 

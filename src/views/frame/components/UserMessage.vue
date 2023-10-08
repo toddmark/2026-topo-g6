@@ -57,7 +57,7 @@
         </div>
       </div>
     </el-card>
-    <hite-beeper v-show="false" type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
+    <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
 

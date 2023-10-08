@@ -49,8 +49,7 @@
         </span>
       </p>
     </div>
-    <hite-beeper v-show="false" type="websocket" topics="dashboard_change"
-      @beep="init"></hite-beeper>
+    <hite-beeper type="websocket" topics="dashboard_change" @beep="init"></hite-beeper>
   </div>
 </template>
 

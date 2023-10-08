@@ -105,8 +105,7 @@
         <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-show="false" type="websocket" topics="department_change"
-      @beep="getData"></hite-beeper>
+    <hite-beeper type="websocket" topics="department_change" @beep="getData"></hite-beeper>
   </div>
 </template>
 

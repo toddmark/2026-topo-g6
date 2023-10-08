@@ -31,7 +31,7 @@
         </div>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" v-show="false" type="timer" :timeout="this.settingData.frequency"
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency"
       @beep="repaitChart"></hite-beeper>
   </div>
 </template>

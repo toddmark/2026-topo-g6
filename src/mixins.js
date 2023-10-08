@@ -5,6 +5,7 @@ import server from '@/api/server.js';
 import meta from "@/utils/meta.js";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
+import moment from 'moment';
 
 
 // 全局混入，关闭tab时清除组件缓存
@@ -89,7 +90,7 @@ Vue.mixin({
     _deleteCache(rt){
       rt = rt || this.$route
       this.$deleteStore(rt);
-      let root = this.$root;
+            let root = this.$root;
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(rt.path, appMain);
     },
@@ -335,19 +336,18 @@ Vue.mixin({
       }
 
     },
-
-    _formatDate(time, format) {
-      return this._formatTime(time, format);
-    },
-
     _formatTime(time, format) {
       if (time == null || time == "") {
         return "";
       }
       if (format == null) {
-        format = "yyyy-MM-dd hh:mm:ss";
+        format = "yyyy-MM-DD hh:mm:ss";
       }
-      return time.format(format);
+      if(typeof time == "bigint" || typeof time == "number"){
+        return moment(time).format(format);
+      }else{
+        return time.format(format);
+      }
     },
 
     formatNow(format) {
@@ -403,10 +403,11 @@ Vue.mixin({
         return dt
       }
     },
-    _formatDuration(val){
-      
-      let time = parseInt(new Date().getTime());
-      let now = Math.floor((time - val) / 1000);
+    _formatDuration(time1, time2){
+      if(time2 == null){
+        time2 = parseInt(new Date().getTime());
+      }
+      let now = Math.floor((time2 - time1) / 1000);
       let h = 0;
       let m = 0;
       let s = 0;

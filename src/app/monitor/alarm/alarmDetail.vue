@@ -287,8 +287,7 @@
         <hite-button type="primary" @click="showAlarmChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-if="isBeeper && this.form.alarmStatus === 'ALARM'"  v-show="false" type="timer" :timeout="1"
-      @beep="refreshDuration"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.form.alarmStatus === 'ALARM'" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
   </div>
 </template>
 
