@@ -41,10 +41,35 @@ const deleteConfig = (id) => {
   })
 }
 
+const getData = (id, params) => {
+  let data = [];
+  if(typeof params == "string"){
+    data = [{name: params}]
+  }else{
+    if(Array.isArray(params)){
+      for(let param of params){
+        if(typeof param == "string"){
+          data.push({name: param});
+        }else{
+          data.push({name: param.name});
+        }
+      }
+    }else{
+      data = [{name: params.name}];
+    }
+  }
+  return opsRequest({
+    url: '/api/v1/display/resource/' + id,
+    method: 'post',
+    data: data
+  })
+}
+
 export default {
   list,
   page,
   get,
   create,
   deleteConfig,
+  getData,
 }
