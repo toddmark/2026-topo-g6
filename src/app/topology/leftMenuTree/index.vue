@@ -69,7 +69,11 @@
               <li @click="operateClick('rename', data)" class="pop-item">
                 重命名
               </li>
-              <li @click="operateClick('copy', data)" class="pop-item">
+              <li
+                v-if="data.isLeaf"
+                @click="operateClick('copy', data)"
+                class="pop-item"
+              >
                 复制拓扑图
               </li>
               <li @click="operateClick('delete', data)" class="pop-item">
@@ -95,6 +99,7 @@ import {
   addTopology,
   deleteTopology,
   editTopology,
+  copyTopology,
 } from "@/api/topology";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import { Dropdown } from "element-ui";
@@ -263,10 +268,16 @@ export default {
       }
     },
     clickCopy(data) {
-      console.log("copy", data);
-      if (data.isLeaf) {
-      } else {
-      }
+      const params = {
+        categoryId: data.parentId,
+        id: data.id,
+        label: data.label,
+        sort: data.sort,
+      };
+      copyTopology(params).then((res) => {
+        this.$message.success("复制成功");
+        this.getCategoryTree();
+      });
     },
     clickDelete(data) {
       this.$confirm("此操作将永久删除, 是否继续?", "提示", {

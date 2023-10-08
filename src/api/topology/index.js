@@ -27,6 +27,15 @@ export const addTopology = (params) => {
 }
 
 // 监控中心--拓扑图 保存
+export const copyTopology = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/copy',
+    method: 'POST',
+    data: params
+  })
+}
+
+// 监控中心--拓扑图 保存
 export const topologySave = (params) => {
   return monitorRequest({
     url: '/api/v1/monitor/topology/save',

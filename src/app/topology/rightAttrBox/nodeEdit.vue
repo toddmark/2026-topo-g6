@@ -18,7 +18,15 @@
           </el-switch>
         </el-form-item>
         <el-form-item label="节点图片">
-          <el-popover
+          <img-setting
+            @change="updateNodeInfo"
+            ref="imgSetting"
+            v-model="form.img"
+            :wh="50"
+            :category="form.resourceClass"
+          >
+          </img-setting>
+          <!-- <el-popover
             placement="right-start"
             trigger="click"
             width="500"
@@ -123,7 +131,7 @@
               </el-radio-group>
             </template>
             <el-button slot="reference">选择图片</el-button>
-          </el-popover>
+          </el-popover> -->
         </el-form-item>
         <el-form-item label="图片大小">
           <el-slider
@@ -158,7 +166,7 @@
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
-          <resource-select v-model="form.resourceId"></resource-select>
+          <resource-select v-model="form.resourceId" @change="resourceChange"></resource-select>
         </el-form-item>
         <el-form-item label="显示光圈">
           <el-switch
@@ -172,7 +180,7 @@
           </el-switch>
         </el-form-item>
         <el-form-item label="性能指标">
-          <el-input v-model="form.resourceClass" @change="updateNodeInfo" />
+          <el-input v-model="form.performance" @change="updateNodeInfo" />
         </el-form-item>
         <el-form-item label="阈值范围">
           <el-slider
@@ -221,11 +229,13 @@
 
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
+import imgSetting from "@/app/components/imgSetting";
 export default {
   name: "HportalNodeEdit",
 
   components: {
     ResourceSelect,
+    imgSetting,
   },
 
   data() {
@@ -242,7 +252,8 @@ export default {
         y: "",
         showHalo: "",
         resourceId: null,
-        resourceClass: "",
+        resourceClass: "topology.default",
+        performance: "",
         config: {
           valueRange: [3, 5],
           tipInfo: [],
@@ -284,6 +295,9 @@ export default {
     showHaloChange(val) {
       this.updateNodeInfo();
     },
+    resourceChange(id, val) {
+      this.form.resourceClass = val.metaClass;
+    }
   },
 };
 </script>

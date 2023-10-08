@@ -19,9 +19,33 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { width, height, img, label, showLabel, style } = cfg;
+        let { width, height, img, label, showLabel, showHalo, style } = cfg;
         width = width || 50;
         height = height || 50;
+
+        if (showHalo) {
+          group.addShape('circle', {
+            attrs: {
+              x: width / 2,
+              y: width / 2,
+              r: width / 2 + width * 0.4,
+              fill: '#52BC47',
+            },
+            name: 'circle-shape',
+          });
+        }
+
+        group.addShape('image', {
+          attrs: {
+            x: 0.5,
+            y: 0.5,
+            width: width - 1,
+            height: height - 1,
+            img: 'ops/api/v1/icon/download/' + img,
+          },
+          name: 'node-image-shape',
+          draggable: true,
+        });
         const keyShape = group.addShape('rect', {
           attrs: {
             // x,
@@ -34,17 +58,7 @@ const TopoNode = () => {
           draggable: true,
         });
 
-        group.addShape('image', {
-          attrs: {
-            // x,
-            // y,
-            width,
-            height,
-            img: img || '/static/images/topo/topo-editor/商业交换机.svg',
-          },
-          name: 'node-image-shape',
-          draggable: true,
-        });
+
 
         if (showLabel) {
           const { text } = style;

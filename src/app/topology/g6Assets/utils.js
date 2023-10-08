@@ -100,7 +100,6 @@ const getAlignType = (type, nodeItems) => {
     });
   }
 
-  console.log("🚀 ~ sortableX ~ sortableX:", nodeItems.map(item => item.getModel().label))
   let nodes = nodeItems.map(item => item.getModel());
   const allX = nodes.map(item => item.x);
   const allY = nodes.map(item => item.y);

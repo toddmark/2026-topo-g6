@@ -80,7 +80,7 @@
         </el-tooltip>
         <!-- 删除 -->
         <el-tooltip content="删除" placement="bottom">
-          <span class="tools-item">
+          <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme
               :icon="{ dark: '#icon-shanchu2', light: '#icon-shanchu' }"
             />
@@ -146,7 +146,17 @@
         </el-tooltip>
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
-      <el-input class="tools-search" placeholder="关键词搜索" />
+      <el-input
+        class="tools-search"
+        placeholder="关键词搜索"
+        v-model="searchLabel"
+      >
+        <el-button
+          @click="clickToolItem('search')"
+          slot="append"
+          icon="el-icon-search"
+        ></el-button>
+      </el-input>
     </div>
 
     <!-- left -->
@@ -217,6 +227,7 @@ export default {
       alignOptions,
       layoutType: "",
       layoutOptions,
+      searchLabel: "",
     };
   },
 
@@ -228,9 +239,12 @@ export default {
 
   mounted() {
     // test code
-    setTimeout(() => {
-      this.clickToolItem("edit");
-    }, 500);
+    if (this.$route.query.debug) {
+      setTimeout(() => {
+        this.clickToolItem("edit");
+      }, 1000);
+    }
+    // test code end
   },
 
   methods: {

@@ -86,11 +86,11 @@
                     </hite-form-item>
                   </el-col>
                 </el-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
-      </section>  
+      </section>
     </section>
 
     <hite-dialog title="账户表" :visible.sync="dialogAccountVisible" width="90%" height="80%" destroy-on-close>
@@ -145,7 +145,7 @@
     </hite-dialog>
     <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" destroy-on-close>
       <div class="dialog-wrapper dialog-form">
-        <org-tree 
+        <org-tree
           :nodeClick="getOrgS"
           :nodeId="form.departmentId"
         />
@@ -219,8 +219,8 @@
           cursor: pointer;
           display: flex;
           .sex-div {
-            width: 20px; 
-            height: 20px; 
+            width: 20px;
+            height: 20px;
             vertical-align: middle;
             text-align: center;
             border-radius: 2px 2px 2px 2px;

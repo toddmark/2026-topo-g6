@@ -30,16 +30,12 @@ export default {
             width: 50,
             height: 50,
             style: {
-              "additionalProp1": {},
-              "additionalProp2": {},
-              "additionalProp3": {},
               "text": {
                 color: "#eee",
               },
             },
             labelCfg: {},
             img: "/static/images/topo/topo-editor/商业交换机.svg",
-            // img: "'ops/api/v1/icon/download/' + icon", img.src
             config: {
               tipInfo: [],
               contextMenuInfo: [],

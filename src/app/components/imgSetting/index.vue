@@ -60,6 +60,10 @@ export default {
     insetType: {
       type: String,
       default: ''
+    },
+    temp: {
+      type: String,
+      default: ''
     }
   },
   data() {
@@ -172,7 +176,7 @@ export default {
           vertical-align: 0.105em;
         }
       }
-      
+
     .img-noImg {
       width: 80px;
       height: 80px;

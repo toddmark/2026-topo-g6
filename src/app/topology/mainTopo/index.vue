@@ -229,6 +229,24 @@ export default {
       }
     },
 
+    delete() {
+      // 查询所有选中的元素
+      const nodes = this.graph.findAllByState("node", "selected");
+      const edges = this.graph.findAllByState("edge", "selected");
+      let isDelete = false;
+      nodes.forEach((item) => {
+        isDelete = true;
+        this.graph.removeItem(item);
+      });
+      edges.forEach((item) => {
+        isDelete = true;
+        this.graph.removeItem(item);
+      });
+      if (isDelete) {
+        this.$message.success("删除成功,请点击【保存】!");
+      }
+    },
+
     changeCurrentTopo(id) {
       this.currentTopoId = id;
       if (this.graph) {
@@ -240,7 +258,7 @@ export default {
     updateNodeInfo(nodeData) {
       const item = this.graph.findById(this.editId);
       const model = item.getModel();
-      const { x, y } = nodeData;
+      const { x, y, img } = nodeData;
       const newModel = {
         ...model,
         ...nodeData,
