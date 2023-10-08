@@ -23,13 +23,7 @@
           </div>
         </div>
       </div>
-      <hite-beeper
-        v-if="isBeeper"
-        v-show="false"
-        type="timer"
-        :timeout="settingData.frequency"
-        @beep="repaitTable"
-      ></hite-beeper>
+      <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     </div>
     
 </template>
