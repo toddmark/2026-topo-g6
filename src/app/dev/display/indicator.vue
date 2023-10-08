@@ -59,7 +59,7 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="test">
-                <one v-model="test" :meta="'Switch'"></one>
+                <indicator-config v-model="test" :meta="'Switch'"></indicator-config>
               </hite-form-item>
             </hite-col>
           </hite-row>

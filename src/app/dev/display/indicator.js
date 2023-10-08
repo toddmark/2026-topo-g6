@@ -1,7 +1,7 @@
 import service from "@/api/display/indicator.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import LeftRightTemplate from '@/components/template/left-right-template';
-import one from "@/app/topology/childComps/indicator.vue";
+import indicatorConfig from "@/app/topology/childComps/indicatorConfig.vue";
 
 export default {
   props: {
@@ -9,7 +9,7 @@ export default {
   components: {
     resourceMeta,
     LeftRightTemplate,
-    one
+    indicatorConfig
   },
   computed: {
   },
