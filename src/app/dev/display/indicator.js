@@ -1,27 +1,30 @@
 import service from "@/api/display/indicator.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import LeftRightTemplate from '@/components/template/left-right-template';
+import one from "@/app/topology/childComps/indicator.vue";
 
 export default {
   props: {
   },
   components: {
     resourceMeta,
-    LeftRightTemplate
+    LeftRightTemplate,
+    one
   },
   computed: {
   },
   created() {
   },
   data() {
+    let types = [{value: "0", label:'TIP'},{value: "1", label:'性能'}];
     return {
-      types: [{value:0, label:'TIP'},{value:1, label:'性能'}],
-      type: 0,
+      types: types,
+      type: "0",
       tableConfig: {
         columns: [{ name: "name", label: "标识", width: 100 },
         { name: "label", label: "名称", width: 100},
-        { name: "metaClass", label: "资源类型", width: 100, type:"meta"},
-        { name: "description", label: "描述", width: 100 },
+        { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
+        { name: "type", label: "类型", width: 80, type:"enum", options: types, widthFixed: true},
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: { actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.del }]},
@@ -31,8 +34,9 @@ export default {
       page: [],
       add: {
         visible: false,
-        data:{type:0, min:0, max: 0}
+        data:{type: "0", rangeMin:0, rangeMax: 0}
       },
+      test:{}
     }
   },
   methods: {
@@ -68,7 +72,7 @@ export default {
     },
     closeAdd(row){
       this.add.visible = false;
-      this.add.data = {type:0, min:0, max: 0};
+      this.add.data = {type:"0", rangeMin:0, rangeMax: 0};
     },
     del(row){
       this.$confirm('确认删除吗?', '提示', {
@@ -79,6 +83,7 @@ export default {
         service.deleteConfig(row.id).then( res => {
           if(res.status == 200){
             this.$success("删除成功");
+            this.$refs.table.reloadData();
           }else{
             this.$error("删除失败", res);
           }

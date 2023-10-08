@@ -49,7 +49,6 @@ export default {
     getTree() {
       recordService.tree(this.$route.params.id).then(res => {
         if (res.status == 200) {
-          debugger;
           let tree = [res.data];
           this.metaTree = tree;
           this.current = this.metaTree[0];

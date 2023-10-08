@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <left-right-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="160" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
           <ul class="hite-ul">
@@ -49,12 +49,17 @@
             </hite-col>
             <hite-col :span="12" v-if="add.data.type == 1">
               <hite-form-item label="最小值">
-                <el-input-number v-model="add.data.min"></el-input-number>
+                <el-input-number v-model="add.data.rangeMin"></el-input-number>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12" v-if="add.data.type == 1">
               <hite-form-item label="最大值">
-                <el-input-number v-model="add.data.max"></el-input-number>
+                <el-input-number v-model="add.data.rangeMax"></el-input-number>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="test">
+                <one v-model="test" :meta="'Switch'"></one>
               </hite-form-item>
             </hite-col>
           </hite-row>

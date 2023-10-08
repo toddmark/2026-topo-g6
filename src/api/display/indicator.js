@@ -3,7 +3,7 @@ import { opsRequest } from '@/api/restful-api'
 
 const list = (meta, type) => {
   if(type == null){
-    type = 0;
+    type = "0";
   }
   return opsRequest({
     url: '/api/v1/display/indicator/list/' + meta + "?type=" + type,
