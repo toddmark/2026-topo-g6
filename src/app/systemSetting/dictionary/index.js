@@ -80,10 +80,11 @@ export default {
       }).then(() => {
         dictionaryService.deleteDictionarys(names).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: res.message,
-              type: 'success'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
           } else {
             this.$message({
               message: res.message,

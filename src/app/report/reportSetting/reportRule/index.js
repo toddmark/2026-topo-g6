@@ -20,8 +20,8 @@ export default {
           { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80}, 
           { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80}, 
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:80}, 
-          { name: "nextTime", label: "下次执行时间", type: Date, width:100}, 
-          { name: "lastTime", label: "最近执行时间", type: Date, width:100}, 
+          { name: "nextTime", label: "下次执行时间", width:100}, 
+          { name: "lastTime", label: "最近执行时间", width:100}, 
           { name: "status", label: "最近执行状态", type:"template", enum: "report_exec_status", width:100}, 
           { name: "updatedBy", label: "执行人", width:100}
         ],
@@ -127,10 +127,11 @@ export default {
         this.multipleSelection = selection.map(item => item.id);
         reportRuleService.delReportRule(this.multipleSelection).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
             this.$message({

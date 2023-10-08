@@ -198,12 +198,12 @@ export default {
       let selection = this.$refs.table.getSelection();
       if (selection.length == 0) {
         this.$message({
-          message: '请至少选择一条记录，再批量删除',
+          message: '请至少选择一条记录，再批量退出',
           type: 'warning'
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$confirm('确认退出吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -212,12 +212,12 @@ export default {
         sessionService.deleteSession(this.multipleSelection).then(res => {
           if (res.status === 200) {
             this.$message({
-              message: '删除成功',
+              message: '退出成功',
               type: 'success'
             });
           } else {
             this.$message({
-              message: '删除失败:' + res.message,
+              message: '退出失败:' + res.message,
               type: 'error'
             });
           }

@@ -248,7 +248,10 @@ Vue.mixin({
       if(msg == null || msg == ""){
         msg = "警告";
       }
-      this.$message.warn(msg);
+      this.$message({
+        message: msg,
+        type: 'warning'
+      });
     },
     $deleteInfo(data){
       if(data == null){
@@ -346,7 +349,7 @@ Vue.mixin({
       if(typeof time == "bigint" || typeof time == "number"){
         return moment(time).format(format);
       }else{
-        return time.format(format);
+        return moment(time).format(format);
       }
     },
 
