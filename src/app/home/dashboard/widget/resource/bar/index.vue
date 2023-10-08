@@ -46,6 +46,7 @@
               series.push({
                 type: 'bar',
                 name: item.label,
+                barMaxWidth: 100,
                 data: [{
                   value: [item.label, item.count], 
                 }],
@@ -126,6 +127,7 @@
               series.push({
                 type: 'bar',
                 name: item.label,
+                barMaxWidth: 100,
                 data: [{
                   value: [item.label, item.count], 
                 }],

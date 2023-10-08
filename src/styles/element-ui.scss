@@ -311,6 +311,7 @@
   background: transparent;
   border: 1px solid var(--select-el-input__inner-border);
   border-left: 0 none;
+  padding: 0;
 
   &[readonly] {
     border: 1px solid var(--select-el-input__inner-readonly-border);

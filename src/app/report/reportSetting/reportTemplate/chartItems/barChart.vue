@@ -20,10 +20,12 @@
             series: [{
               type: 'bar',
               name: '192.168.1.1',
+              barMaxWidth: 100,
               data: [32.0, 38.0, 40.0]
             }, {
               type: 'bar',
               name: '192.168.1.2',
+              barMaxWidth: 100,
               data: [50.0, 55.0, 60.0]
             }]
           }

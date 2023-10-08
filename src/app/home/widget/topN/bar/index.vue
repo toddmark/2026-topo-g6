@@ -85,6 +85,7 @@
           series.push({
             type: 'bar',
             name: item.name,
+            barMaxWidth: 100,
             data: [{
               value: [item.name, item.value],
               label: {

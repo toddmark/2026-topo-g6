@@ -55,6 +55,7 @@
           series.push({
             type: 'bar',
             name: this.levelEnumOptions[l],
+            barMaxWidth: 100,
             data: [{
               value: [this.levelEnumOptions[l], this.form[l]], 
             }],

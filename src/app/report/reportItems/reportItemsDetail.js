@@ -210,6 +210,7 @@ export default {
                   series.push({
                     name: key,
                     type: 'bar',
+                    barMaxWidth: 100,
                     data: obj[key]
                   })
                 }
