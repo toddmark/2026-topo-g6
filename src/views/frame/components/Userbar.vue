@@ -362,12 +362,13 @@ export default {
           userService.editPassword(this.form).then(res => {
             if(res.status === 200) {
               this.$message({
-                message: '重置密码成功',
+                message: '更改密码成功',
                 type: 'success'
               });
               this.dialogResetPasswordVisible = false
-              console.log('userbar.vue confirmPassword:');
-              this.logout()
+              this.$store.dispatch('user/resetToken').then(res => {
+                this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+              })
             } else {
               this.$message.error(res.message);
             }
