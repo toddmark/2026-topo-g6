@@ -165,7 +165,13 @@
                 return params.name + '：' + params.value + '(' + (sum != 0? (100 * params.value / sum).toFixed(2): 0) + '%)'
               }
             }
-            this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label})))
+            this.options.series[0] && (this.options.series[0].data = levelArr.map(l => ({
+              value: this.form[l], 
+              name: this.levelEnumOptions[l],
+              itemStyle: {
+                color: this.leverColor[l]
+              }
+            })))
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);
