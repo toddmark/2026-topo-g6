@@ -39,7 +39,7 @@ export default {
             config: {
               tipInfo: [],
               contextMenuInfo: [],
-              "additionalProp3": {}
+              performance:{},
             },
             // "name": "string",
             // "parentId": 0,

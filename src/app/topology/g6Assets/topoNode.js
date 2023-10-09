@@ -19,11 +19,11 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { width, height, img, label, showLabel, showHalo, style } = cfg;
+        let { width, height, img, label, showLabel, showHalo, style, resourceId } = cfg;
         width = width || 50;
         height = height || 50;
 
-        if (showHalo) {
+        if (showHalo && resourceId) {
           group.addShape('circle', {
             attrs: {
               x: width / 2,
@@ -46,6 +46,7 @@ const TopoNode = () => {
           name: 'node-image-shape',
           draggable: true,
         });
+
         const keyShape = group.addShape('rect', {
           attrs: {
             // x,

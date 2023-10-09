@@ -234,6 +234,10 @@ export default {
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
       let isDelete = false;
+      if (nodes.length === 0 && edges.length === 0) {
+        this.$message.error("请先选择节点或链路");
+        return;
+      }
       nodes.forEach((item) => {
         isDelete = true;
         this.graph.removeItem(item);

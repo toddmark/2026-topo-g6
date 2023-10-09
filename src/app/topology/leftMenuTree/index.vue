@@ -127,9 +127,6 @@ export default {
   },
   mounted() {
     this.getCategoryTree();
-
-    // *test code, simulate other component lint to, such as $route.query
-    // this.currentTreeId = 1;
   },
   methods: {
     allowDrop(draggingNode, dropNode, type) {
