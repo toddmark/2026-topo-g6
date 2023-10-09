@@ -107,7 +107,7 @@ export default {
         height: 820, // Number，必须，图的高度
         linkCenter: true,
         modes: {
-          default: ["drag-canvas", "zoom-canvas"],
+          default: ["drag-canvas", "zoom-canvas", "drag-node"],
           editNode: [
             "drag-canvas",
             "zoom-canvas",

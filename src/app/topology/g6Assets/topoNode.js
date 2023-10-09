@@ -28,7 +28,7 @@ const TopoNode = () => {
             attrs: {
               x: width / 2,
               y: width / 2,
-              r: width / 2 + width * 0.4,
+              r: width / 4 + width * 0.4,
               fill: '#52BC47',
             },
             name: 'circle-shape',
@@ -53,7 +53,6 @@ const TopoNode = () => {
             // y,
             width,
             height,
-            radius: 0,
           },
           name: 'node-rect-shape',
           draggable: true,
@@ -68,7 +67,7 @@ const TopoNode = () => {
             attrs: {
               // ...style,
               x: width / 2,
-              y: height + 12,
+              y: height + 16,
               textAlign: 'center',
               textBaseline: 'middle',
               text: label,

@@ -82,6 +82,7 @@ export default {
             });
             service.getData(resourceId, params).then(res => {
               const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+              tooltipDom.setAttribute('data-server', 'done');
               const liItems = tooltipDom.children[0].children;
               liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
@@ -98,6 +99,8 @@ export default {
       graph.on("node:mouseleave", (evt) => {
         const { item } = evt;
         graph.setItemState(item, "hover", false);
+        const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+        tooltipDom.removeAttribute('data-server');
       });
 
       graph.on("node:dragend", (evt) => {
