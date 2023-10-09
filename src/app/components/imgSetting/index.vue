@@ -53,6 +53,10 @@ export default {
       type: String,
       default: ''
     },
+    autoCommit: {
+      type: Boolean,
+      default: false
+    },
     disabled: {
       type: Boolean,
       default: false
