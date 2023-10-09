@@ -67,11 +67,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-            textStyle: {
-              color: []
-            },
             top: 30
           },
           graphic: {
@@ -125,15 +121,7 @@
                   color: this.leverColor[l]
                 }
               })),
-              emphasis: {
-                itemStyle: {
-                  shadowBlur: 10,
-                  shadowOffsetX: 0,
-                  shadowColor: 'rgba(0, 0, 0, 0.5)'
-                }
-              },
               label: {
-                position: 'inside',
                 show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 formatter(params) {
                   return params.value != 0? params.value: ''

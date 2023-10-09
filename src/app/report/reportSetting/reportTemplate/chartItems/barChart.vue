@@ -20,12 +20,10 @@
             series: [{
               type: 'bar',
               name: '192.168.1.1',
-              barMaxWidth: 100,
               data: [32.0, 38.0, 40.0]
             }, {
               type: 'bar',
               name: '192.168.1.2',
-              barMaxWidth: 100,
               data: [50.0, 55.0, 60.0]
             }]
           }
@@ -50,10 +48,6 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
-            textStyle: {
-              color: []
-            },
           },
           grid: {
             top: 60,
@@ -62,20 +56,14 @@
             bottom: 20,
             containLabel: true
           },
-          axisPointer: {
-            show: true
-          },
+          tooltip: {},
           xAxis: {
             type: 'category',
             data: this.data.dataSource.xAxis,
-            axisLabel: {
-              hideOverlap: true,
-            },
           },
           yAxis: {
             type: 'value',
             axisLabel: {
-              show: true,
               formatter: function (value) {
                 if(parseFloat(value).toString() === "NaN") {
                   return value

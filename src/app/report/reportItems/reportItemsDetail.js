@@ -143,8 +143,6 @@ export default {
                 })
                 item.dataSource = {
                   tooltip: {
-                    trigger: 'item',
-                    // formatter: '{b} : {c} ({d}%)'
                     formatter: params => {
                       return params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
                     }
@@ -210,7 +208,6 @@ export default {
                   series.push({
                     name: key,
                     type: 'bar',
-                    barMaxWidth: 100,
                     data: obj[key]
                   })
                 }

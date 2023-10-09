@@ -67,8 +67,8 @@ export default {
         { value: '3', label: '近3天'},
         { value: '7', label: '近7天'},
         { value: '30', label: '近30天'},
-        { value: 'custom', label: '自定义时间段'},
-        { value: 'few', label: '小时计算器'},
+        { value: 'custom', label: '自定义'},
+        { value: 'few', label: '最近'},
       ],
       pickerOptions: {
         disabledDate(time) {

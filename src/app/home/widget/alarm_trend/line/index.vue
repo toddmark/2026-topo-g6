@@ -174,7 +174,6 @@
           series.push({
             type: 'line',
             name: this.levelEnumOptions[l],
-            symbolSize:0,
             smooth: true,
             data: this.form[l].map(d => [d.time, d.value]),
             label: {
@@ -199,13 +198,6 @@
             padding: [5, 15],
           },
           tooltip: {
-            trigger: 'axis',
-            axisPointer: {
-              type: 'cross',
-              label: {
-                backgroundColor: '#6a7985'
-              }
-            },
             formatter: function(params) {
               let str = utils.timestampToString(params[0].data[0], 'MM-dd HH:mm') + "<br />";
               params.forEach((item) => {
@@ -220,11 +212,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-            textStyle: {
-              color: []
-            },
             data: legendData
           },
           dataZoom: [{
@@ -246,7 +234,6 @@
             min: 1695625802215,
             max: 1695712202215,
             axisLabel: {
-              hideOverlap: true,
               // formatter: '{MM}-{dd} {hh}:{mm}'
               formatter: function (value, index) {
                   return utils.timestampToString(value, 'MM-dd HH:mm')
@@ -263,8 +250,8 @@
           },
           yAxis: {
             type: 'value',
+            minInterval: 1,
             axisLabel: {
-              show: true,
               formatter: function (value) {
                 if(parseFloat(value).toString() === "NaN") {
                   return value

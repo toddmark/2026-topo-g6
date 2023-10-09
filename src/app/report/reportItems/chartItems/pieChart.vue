@@ -31,10 +31,6 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
-            textStyle: {
-              color: []
-            },
           },
           grid: {
             top: 60,
@@ -49,13 +45,6 @@
               type: 'pie',
               radius: '50%',
               data: this.data.dataSource.series,
-              emphasis: {
-                itemStyle: {
-                  shadowBlur: 10,
-                  shadowOffsetX: 0,
-                  shadowColor: 'rgba(0, 0, 0, 0.5)'
-                }
-              }
             }
           ]
         })

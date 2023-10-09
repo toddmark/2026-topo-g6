@@ -59,7 +59,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.timeRange === 'custom'">
-                    <hite-form-item label="自定义时间段" prop="dateTimeRange">
+                    <hite-form-item label="自定义" prop="dateTimeRange">
                       <el-date-picker
                         v-model="form.dateTimeRange"
                         type="datetimerange"
@@ -67,15 +67,17 @@
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         :picker-options="pickerOptions"
+                        :default-time="['00:00:00', '23:59:59']"
+                        popper-class="hidden-minus-date-picker"
+                        format="yyyy-MM-dd HH"
                         >
                       </el-date-picker>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.timeRange === 'few'">
-                    <hite-form-item label="小时计算器" prop="few">
+                    <hite-form-item label="最近" prop="few">
                       <div class="input-number-item">
-                        <span>近</span>
-                        <el-input-number v-model="form.fewHours" :min="0" controls-position="right" :precision="2" class="input-number-input"></el-input-number>
+                        <el-input-number v-model="form.fewHours" :min="1" :max="24" controls-position="right" class="input-number-input"></el-input-number>
                         <span>小时</span>
                       </div>
                     </hite-form-item>
@@ -105,6 +107,28 @@
         flex: 1;
         margin-left: 4px;
         margin-right: 4px;
+      }
+    }
+  }
+</style>
+<style lang="scss">
+  .hidden-minus-date-picker {
+    .el-date-range-picker__time-header {
+      .el-date-range-picker__editors-wrap {
+        .el-date-range-picker__time-picker-wrap:nth-child(n + 2) {
+          .el-time-panel {
+            .el-time-panel__content {
+              .el-time-spinner {
+                .el-time-spinner__wrapper {
+                  width: 100%;
+                  &:nth-child(n + 2) {
+                    display: none;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -46,14 +46,11 @@
               series.push({
                 type: 'bar',
                 name: item.label,
-                barMaxWidth: 100,
                 data: [{
                   value: [item.label, item.count], 
                 }],
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  align: 'center',
-                  position: 'top'
                 }
               })
             })
@@ -70,11 +67,7 @@
               },
               legend: {
                 type: 'scroll',
-                padding: [5, 50],
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-                textStyle: {
-                  color: []
-                }
               },
               grid: {
                 top: 60,
@@ -83,23 +76,18 @@
                 bottom: 20,
                 containLabel: true
               },
-              axisPointer: {
-                show: false
-              },
+              tooltip: {},
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),
-                axisLabel: {
-                  hideOverlap: true,
-                },
                 axisLine: {
                   show: false
                 }
               },
               yAxis: {
                 type: 'value',
+                minInterval: 1,
                 axisLabel: {
-                  show: true,
                   formatter: function (value) {
                     if(parseFloat(value).toString() === "NaN") {
                       return value
@@ -127,14 +115,11 @@
               series.push({
                 type: 'bar',
                 name: item.label,
-                barMaxWidth: 100,
                 data: [{
                   value: [item.label, item.count], 
                 }],
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  align: 'center',
-                  position: 'top'
                 }
               })
             })

@@ -85,7 +85,6 @@
           series.push({
             type: 'bar',
             name: item.name,
-            barMaxWidth: 100,
             data: [{
               value: [item.name, item.value],
               label: {
@@ -98,8 +97,6 @@
             },
             label: {
               show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-              align: 'center',
-              position: 'top'
             }
           })
         })
@@ -112,8 +109,6 @@
             padding: [5, 15],
           },
           tooltip: {
-            show: true,
-            trigger: 'item',
             formatter(params) {
               const p = params[params.length -1]
               if(p.value != null) {
@@ -128,11 +123,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-            textStyle: {
-              color: []
-            }
           },
           grid: {
             top: 60,
@@ -141,13 +132,9 @@
             bottom: 20,
             containLabel: true
           },
-          axisPointer: {
-            show: true
-          },
           xAxis: {
             type: 'value',
             axisLabel: {
-              show: true,
               // formatter: function (value) {
               //   if(parseFloat(value).toString() === "NaN") {
               //     return value
@@ -160,9 +147,6 @@
             type: 'category',
             // data: this.form.map(item => item.name),
             data: this.form.map(item => item.name).reverse(),
-            axisLabel: {
-              hideOverlap: true,
-            },
             axisLine: {
               show: false
             }

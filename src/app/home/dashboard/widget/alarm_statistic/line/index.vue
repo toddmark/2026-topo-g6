@@ -63,12 +63,9 @@
               },
               legend: {
                 type: 'scroll',
-                padding: [5, 50],
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-                textStyle: {
-                  color: []
-                },
               },
+              tooltip: {},
               grid: {
                 top: 60,
                 left: 20,
@@ -76,23 +73,17 @@
                 bottom: 20,
                 containLabel: true
               },
-              axisPointer: {
-                show: true
-              },
               xAxis: {
                 type: 'category',
                 data: levelArr.map(l => this.levelEnumOptions[l]),
-                axisLabel: {
-                  hideOverlap: true,
-                },
                 axisLine: {
                   show: false
                 }
               },
               yAxis: {
                 type: 'value',
+                minInterval: 1,
                 axisLabel: {
-                  show: true,
                   formatter: function (value) {
                     if(parseFloat(value).toString() === "NaN") {
                       return value

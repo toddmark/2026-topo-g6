@@ -55,14 +55,11 @@
           series.push({
             type: 'bar',
             name: this.levelEnumOptions[l],
-            barMaxWidth: 100,
             data: [{
               value: [this.levelEnumOptions[l], this.form[l]], 
             }],
             label: {
               show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-              align: 'center',
-              position: 'top'
             },
             itemStyle: {
               color: this.leverColor[l]
@@ -83,11 +80,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-            textStyle: {
-              color: []
-            }
           },
           grid: {
             top: 60,
@@ -96,23 +89,18 @@
             bottom: 20,
             containLabel: true
           },
-          axisPointer: {
-            show: true
-          },
+          tooltip: {},
           xAxis: {
             type: 'category',
             data: levelArr.map(l => this.levelEnumOptions[l]),
-            axisLabel: {
-              hideOverlap: true,
-            },
             axisLine: {
               show: false
             }
           },
           yAxis: {
             type: 'value',
+            minInterval: 1,
             axisLabel: {
-              show: true,
               formatter: function (value) {
                 if(parseFloat(value).toString() === "NaN") {
                   return value

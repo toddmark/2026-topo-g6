@@ -31,11 +31,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             show: true,
-            textStyle: {
-              color: []
-            },
           },
           grid: {
             top: 60,
@@ -44,20 +40,14 @@
             bottom: 20,
             containLabel: true
           },
-          axisPointer: {
-            show: true
-          },
+          tooltip: {},
           xAxis: {
             type: 'category',
             data: this.data.dataSource.xAxis,
-            axisLabel: {
-              hideOverlap: true,
-            },
           },
           yAxis: {
             type: 'value',
             axisLabel: {
-              show: true,
               formatter: function (value) {
                 if(parseFloat(value).toString() === "NaN") {
                   return value

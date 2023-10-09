@@ -129,18 +129,10 @@
           name: this.form[leftYAxisIndexs[0]].unit,
           nameLocation: 'end',
           position: 'left',
-          splitLine: {
-            show: true,
-            lineStyle: {
-              type: 'dashed'
-            },
-            color: ['#DEDEDE'] ,
-          },
           axisLine: {
             show: true,
           },
           axisLabel: {
-            show: true,
             formatter: function (value) {
               if(parseFloat(value).toString() === "NaN") {
                 return value
@@ -153,12 +145,8 @@
           seriesData.push({
             name: JSON.parse(this.form[i].config).alias,
             type: 'line',
-            symbolSize:0,
             yAxisIndex: 0,
             areaStyle: {},
-            emphasis: {
-              focus: 'series'
-            },
             data: this.form[i].data.map(item => [item.time, item.value, this.form[i].unit])
           })
         })
@@ -173,18 +161,10 @@
                   nameLocation: 'end',
                   position: 'right',
                   offset : 40 * (unitIndx - 1),
-                  splitLine: {
-                    show: true,
-                    lineStyle: {
-                      type: 'dashed'
-                    },
-                    color: ['#DEDEDE'] ,
-                  },
                   axisLine: {
                     show: true,
                   },
                   axisLabel: {
-                    show: true,
                     formatter: function (value) {
                       if(parseFloat(value).toString() === "NaN") {
                         return value
@@ -204,18 +184,10 @@
                   nameLocation: 'end',
                   position: 'right',
                   offset : 40 * (unitIndx - 1),
-                  splitLine: {
-                    show: true,
-                    lineStyle: {
-                      type: 'dashed'
-                    },
-                    color: ['#DEDEDE'] ,
-                  },
                   axisLine: {
                     show: true,
                   },
                   axisLabel: {
-                    show: true,
                     formatter: function (value) {
                       if(parseFloat(value).toString() === "NaN") {
                         return value
@@ -231,12 +203,8 @@
             seriesData.push({
               name: JSON.parse(item.config).alias,
               type: 'line',
-              symbolSize:0,
               yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
               areaStyle: {},
-              emphasis: {
-                focus: 'series'
-              },
               data: item.data.map(im => [im.time, im.value, item.unit])
             })
           })
@@ -244,13 +212,6 @@
 
         this.options = {
           tooltip: {
-            trigger: 'axis',
-            axisPointer: {
-              type: 'cross',
-              label: {
-                backgroundColor: '#6a7985'
-              }
-            },
             formatter: function(params) {
               let str = utils.timestampToString(params[0].data[0], 'MM-dd HH:mm') + "<br />";
               params.forEach((item) => {
@@ -262,11 +223,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             bottom : '8',
-            textStyle: {
-              color: []
-            },
             data: legendData
           },
           dataZoom: [{
@@ -287,7 +244,6 @@
             boundaryGap: false,
             data: xAxisArr,
             axisLabel: {
-              hideOverlap: true,
               // formatter: '{MM}-{dd} {hh}:{mm}'
               formatter: function (value, index) {
                   return utils.timestampToString(value, 'MM-dd HH:mm')

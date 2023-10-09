@@ -95,11 +95,7 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-            textStyle: {
-              color: []
-            },
             top: 30
           },
           tooltip: {
@@ -113,15 +109,7 @@
               center: ['50%', '50%'],
               radius: ['30%', '50%'],
               data: this.form.map(item => ({value: item.value, name: item.name})),
-              emphasis: {
-                itemStyle: {
-                  shadowBlur: 10,
-                  shadowOffsetX: 0,
-                  shadowColor: 'rgba(0, 0, 0, 0.5)'
-                }
-              },
               label: {
-                position: 'inside',
                 show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 formatter(params) {
                   return params.value != 0? params.value: ''

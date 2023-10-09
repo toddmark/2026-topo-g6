@@ -90,8 +90,6 @@
             padding: [5, 15],
           },
           tooltip: {
-            show: true,
-            trigger: 'item',
             formatter(params) {
               if(params && params.length > 0) {
                 const p = params[0]
@@ -110,12 +108,8 @@
           },
           legend: {
             type: 'scroll',
-            padding: [5, 50],
             bottom : '8',
             show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-            textStyle: {
-              color: []
-            },
           },
           dataZoom: [{
             type: 'slider',
@@ -130,33 +124,19 @@
             bottom: '80',
             containLabel: true
           },
-          axisPointer: {
-            show: true
-          },
           xAxis: {
             type: 'category',
             data: this.form.map(item => item.name),
-            axisLabel: {
-              hideOverlap: true,
-            },
             axisLine: {
               show: false
             }
           },
           yAxis: {
             type: 'value',
-            splitLine: {
-              show: true,
-              lineStyle: {
-                type: 'dashed'
-              },
-              color: ['#DEDEDE'] ,
-            },
             axisLine: {
               show: true,
             },
             axisLabel: {
-              show: true,
               // formatter: function (value) {
               //   if(parseFloat(value).toString() === "NaN") {
               //     return value
@@ -167,11 +147,7 @@
           },
           series: {
             type: 'line',
-            symbolSize:0,
             areaStyle: {},
-            emphasis: {
-              focus: 'series'
-            },
             label: {
               show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
             },
