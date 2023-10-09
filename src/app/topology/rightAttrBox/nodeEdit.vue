@@ -18,6 +18,7 @@
         </el-form-item>
         <el-form-item label="节点图片">
           <img-setting
+            :auto-commit="true"
             @change="updateNodeInfo"
             ref="imgSetting"
             v-model="form.img"
@@ -100,11 +101,10 @@
         >
           <el-checkbox
             v-for="item in resourcePanel"
-            :label="item.label"
-            :value="{ id: item.id }"
+            :label="JSON.stringify({ name: item.name, label: item.label })"
             :key="item.id.toString()"
           >
-            <!-- {{ item }} -->
+            {{ item.label }}
           </el-checkbox>
         </el-checkbox-group>
       </el-collapse-item>
@@ -169,7 +169,7 @@ export default {
       handler(val) {
         if (val) {
           service.list(val).then((res) => {
-            if (res.data.length > 0) {
+            if (res.data) {
               this.resourcePanel = res.data;
             }
           });

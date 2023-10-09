@@ -9,13 +9,6 @@ export default {
   mounted() { },
 
   methods: {
-    /**
-     *
-     * @param {*} this 拓扑图 Vue 实例
-     * @param {*} topoToolVue 工具栏 Vue 实例
-     * @param {*} type 按钮类型
-     * @returns
-     */
     executeAnimation(node) {
       this.graph.stopAnimate();
       let targetImg = node.get('group').findAll(() => true);
@@ -44,6 +37,14 @@ export default {
         duration: 400,
       });
     },
+
+    /**
+     *
+     * @param {*} this 拓扑图 Vue 实例
+     * @param {*} topoToolVue 工具栏 Vue 实例
+     * @param {*} type 按钮类型
+     * @returns
+     */
     emitToolsClick(topoToolVue, type) {
       if (!this.graph) {
         return;

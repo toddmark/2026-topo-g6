@@ -17,6 +17,8 @@ import RightAttrBox from "../rightAttrBox/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
+import tooltip from "../g6Assets/tooltip";
+
 import {
   nodesToG6,
   nodesToServer,
@@ -172,7 +174,7 @@ export default {
           },
         },
 
-        plugins: [grid, minimap],
+        plugins: [grid, minimap, tooltip()],
       });
 
       const graph = this.graph;
@@ -238,13 +240,17 @@ export default {
         this.$message.error("请先选择节点或链路");
         return;
       }
-      nodes.forEach((item) => {
-        isDelete = true;
-        this.graph.removeItem(item);
-      });
       edges.forEach((item) => {
-        isDelete = true;
-        this.graph.removeItem(item);
+        if (item) {
+          isDelete = true;
+          this.graph.removeItem(item);
+        }
+      });
+      nodes.forEach((item) => {
+        if (item) {
+          isDelete = true;
+          this.graph.removeItem(item);
+        }
       });
       if (isDelete) {
         this.$message.success("删除成功,请点击【保存】!");
@@ -306,5 +312,27 @@ export default {
   right: 10px;
   bottom: 140px;
   border: 1px solid #e2e2e2;
+}
+.g6-component-tooltip {
+  padding: 10px;
+  width: 280px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 4px 4px 4px 4px;
+  opacity: 1;
+  border: 1px solid #cdcdcd;
+  ul {
+    margin: 0;
+    padding: 0;
+    .tip-item {
+      margin: 0;
+      margin-bottom: 10px;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #262626;
+    }
+  }
 }
 </style>

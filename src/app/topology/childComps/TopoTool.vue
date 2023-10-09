@@ -1,6 +1,10 @@
 <template>
   <div class="header-tools">
-    <div class="tools-panel" :class="showAddList && 'active'">
+    <div
+      class="tools-panel"
+      :class="showAddList && 'active'"
+      :data-isedit="isEdit.toString()"
+    >
       <fragment v-if="isEdit">
         <el-tooltip content="退出编辑" placement="bottom">
           <span @click="clickToolItem('preview')" class="tools-item">

@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import service from "@/api/display/indicator.js";
 
 export default {
   methods: {
@@ -39,7 +40,7 @@ export default {
             config: {
               tipInfo: [],
               contextMenuInfo: [],
-              performance:{},
+              performance: {},
             },
             // "name": "string",
             // "parentId": 0,
@@ -54,9 +55,7 @@ export default {
         }
       });
 
-      graph
-        .off("canvas:dragend")
-        .on("canvas:dragend", (evt) => { });
+      graph.on("canvas:dragend", (evt) => { });
 
       graph.on("canvas:click", (evt) => {
         const nodes = graph.findAllByState("node", "selected");
@@ -73,6 +72,27 @@ export default {
       graph.on("node:mouseenter", (evt) => {
         const { item } = evt;
         graph.setItemState(item, "hover", true);
+
+        // 处理 tooltip 中的数据展示
+        const { config, resourceId } = item.getModel();
+        if (resourceId) {
+          try {
+            const params = config.tipInfo.map(item => {
+              return JSON.parse(item).name
+            });
+            service.getData(resourceId, params).then(res => {
+              const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+              const liItems = tooltipDom.children[0].children;
+              liItems.forEach(item => {
+                const name = item.getAttribute('data-attr');
+                const valueDom = item.getElementsByClassName('value')[0];
+                valueDom.innerHTML = res.data[name];
+              })
+            })
+          } catch (error) {
+            console.error("node:mouseenter ~ error:", error)
+          }
+        }
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -87,17 +107,15 @@ export default {
         this.editId = id;
       });
 
-      graph
-        .off("node:click")
-        .on("node:click", (evt) => {
-          const currentMode = graph.getCurrentMode();
-          const node = evt.item;
-          if (currentMode === "default") {
-            graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
-          }
-        });
+      graph.on("node:click", (evt) => {
+        const currentMode = graph.getCurrentMode();
+        const node = evt.item;
+        if (currentMode === "default") {
+          graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
+        }
+      });
 
-      graph.off("node:dblclick").on("node:dblclick", (evt) => {
+      graph.on("node:dblclick", (evt) => {
         const { item } = evt;
         const { id } = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
@@ -125,7 +143,7 @@ export default {
         this.aftercreateedge();
       });
 
-      graph.off("viewportchange").on("viewportchange", (evt) => {
+      graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
         if (this.config) {
           this.config.zoom = matrix[0];
