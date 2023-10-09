@@ -21,8 +21,8 @@ export default {
       types: types,
       type: "0",
       tableConfig: {
-        columns: [{ name: "name", label: "标识", width: 100 },
-        { name: "label", label: "名称", width: 100},
+        columns: [{ name: "name", label: "标识", width: 100, type:"template"},
+        { name: "label", label: "名称", width: 100, type:"template"},
         { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
         { name: "type", label: "类型", width: 80, type:"enum", options: types, widthFixed: true},
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -35,6 +35,10 @@ export default {
       add: {
         visible: false,
         data:{type: "0", rangeMin:0, rangeMax: 0}
+      },
+      view: {
+        visible: false,
+        data:{}
       },
       test:{}
     }
@@ -61,6 +65,8 @@ export default {
     confirmAdd(){
       service.create(this.add.data).then(res =>{
         if(res.status == 200){
+          this.$refs.table.reloadData();
+          this.$success("保存成功");
           this.closeAdd();
         }else{
           this.$error("保存失败", res.message);
@@ -70,9 +76,25 @@ export default {
         this.$error("保存失败", err);
       });
     },
-    closeAdd(row){
+    closeAdd(){
       this.add.visible = false;
       this.add.data = {type:"0", rangeMin:0, rangeMax: 0};
+    },
+    openView(id) {
+      service.get(id).then( res =>{
+        if(res.status == 200){
+          this.view.data = res.data;
+          this.view.visible = true;
+        }else{
+          this.$error("读取失败", res);
+        }
+      }).catch(err =>{
+        this.$error("读取失败", err);
+      })
+    },
+    closeView(){
+      this.view.visible = false;
+      this.view.data = {};
     },
     del(row){
       this.$confirm('确认删除吗?', '提示', {
