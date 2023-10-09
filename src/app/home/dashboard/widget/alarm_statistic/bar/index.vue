@@ -151,6 +151,9 @@
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   align: 'center',
                   position: 'top'
+                },
+                itemStyle: {
+                  color: this.leverColor[l]
                 }
               })
 

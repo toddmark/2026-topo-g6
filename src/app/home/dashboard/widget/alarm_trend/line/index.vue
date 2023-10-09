@@ -195,6 +195,9 @@
                 data: this.form[l].map(d => [d.time, d.value]),
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                },
+                itemStyle: {
+                  color: this.leverColor[l]
                 }
               })
 
