@@ -3,10 +3,31 @@
     <hite-col :span="24">
       <hite-select v-model="currentValue.name" :options="options"></hite-select>
     </hite-col>
-    <hite-col :span="24" v-if="config != null">
-      <el-slider v-model="currentValue.range" range :min="config.rangeMin" :max="config.rangeMax">
-    </el-slider>
-    </hite-col>
+    <fragment v-if="config != null">
+      <hite-col :span="19" class="slider">
+        <span class="label">阈值范围</span>
+        <el-slider
+          ref="topo-edit-slider"
+          v-model="currentValue.range"
+          range
+          :min="config.rangeMin"
+          :max="config.rangeMax"
+        >
+        </el-slider>
+      </hite-col>
+      <hite-col :push="1" :span="2">
+        <el-button
+          class="reverse-btn"
+          icon="el-icon-refresh"
+          circle
+          @click="reverseClick"
+        ></el-button>
+      </hite-col>
+      <div class="scale">
+        <span class="start">{{ config.rangeMin }}</span>
+        <span class="end">{{ config.rangeMax }}</span>
+      </div>
+    </fragment>
   </hite-row>
 </template>
 
@@ -14,8 +35,7 @@
 import service from "@/api/display/indicator.js";
 export default {
   name: "TopoIndicatorConfig",
-  components: {
-  },
+  components: {},
   model: {
     prop: "value",
     event: "change",
@@ -23,9 +43,9 @@ export default {
   props: {
     value: {},
     meta: {
-      type:String,
-      required: true
-    }
+      type: String,
+      required: true,
+    },
   },
   data() {
     return {
@@ -34,58 +54,134 @@ export default {
     };
   },
   watch: {
-    meta:{
-      handler(v){
+    meta: {
+      handler(v) {
         this.data.splice(0, this.data.length);
-        if(v != ""){
-          service.list(v, "1").then( res => {
-            if(res.status == 200){
-              this.data = res.data;
-            }else{
-              this.$error("读取失败", res);
-            }
-          }).catch( err => {
-            this.$error("读取失败", err);
-          })
+        if (v != "") {
+          service
+            .list(v, "1")
+            .then((res) => {
+              if (res.status == 200) {
+                this.data = res.data;
+              } else {
+                this.$error("读取失败", res);
+              }
+            })
+            .catch((err) => {
+              this.$error("读取失败", err);
+            });
         }
       },
-      immediate: true
+      immediate: true,
     },
     value: {
       handler(val) {
         this.currentValue = val;
       },
-      deep: true
+      deep: true,
     },
     currentValue: {
       handler(val) {
         this.$emit("change", val);
       },
-      deep: true
+      deep: true,
     },
   },
   computed: {
-    options(){
+    options() {
       let res = [];
-      for(let item of this.data){
-        res.push({value: item.name, label: item.label})
+      for (let item of this.data) {
+        res.push({ value: item.name, label: item.label });
       }
       return res;
     },
-    config(){
-      if(this.currentValue != null && this.currentValue.name != null && this.currentValue.name != ""){
-        if(this.data != null){
-          for(let item of this.data){
-            if(item.name == this.currentValue.name){
+    config() {
+      if (
+        this.currentValue != null &&
+        this.currentValue.name != null &&
+        this.currentValue.name != ""
+      ) {
+        if (this.data != null) {
+          for (let item of this.data) {
+            if (item.name == this.currentValue.name) {
               return item;
             }
           }
         }
       }
       return null;
-    }
+    },
+  },
+  updated() {
+    this.modiyfSlider();
   },
   methods: {
+    modiyfSlider() {
+      // 这个方法hack处理slider上三种颜色
+      if (this.$refs["topo-edit-slider"]) {
+        const sliderDom = this.$refs["topo-edit-slider"].$el;
+        const container =
+          sliderDom.getElementsByClassName("el-slider__runway")[0];
+        const middleDom = container.getElementsByClassName("el-slider__bar")[0];
+        const left = parseInt(middleDom.style.left);
+        const width = parseInt(middleDom.style.width);
+        middleDom.style.background = "#f3ce2c";
+        if (sliderDom.getAttribute("data-modify")) {
+          const leftDom =
+            container.getElementsByClassName("left-slider-bar")[0];
+          const rightDom =
+            container.getElementsByClassName("right-slider-bar")[0];
+          leftDom.style = `width: ${left}%; left: 0%;background: #5dbc50;`;
+          rightDom.style = `width: ${
+            100 - left - width
+          }%; right: 0%;background: #f23a3f;`;
+        } else {
+          const leftDom = document.createElement("div");
+          leftDom.className = "el-slider__bar left-slider-bar";
+          leftDom.style = `width: ${left}%; left: 0%;background: #5dbc50;`;
+          const rightDom = document.createElement("div");
+          rightDom.className = "el-slider__bar right-slider-bar";
+          rightDom.style = `width: ${
+            100 - left - width
+          }%; right: 0%;background: #f23a3f;`;
+          container.appendChild(leftDom);
+          container.appendChild(rightDom);
+          sliderDom.setAttribute("data-modify", true);
+        }
+      }
+    },
+    reverseClick() {
+      console.log('1!',);
+    },
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.slider {
+  margin-top: 10px;
+}
+.label {
+  position: absolute;
+  left: -80px;
+  color: var(--el-form-item__label-color);
+  font-size: 14px;
+}
+.reverse-btn {
+  position: relative;
+  top: 12px;
+  z-index: 1;
+}
+.scale {
+  width: 100%;
+  clear: both;
+  font-size: 12px;
+  position: absolute;
+  bottom: -10px;
+  color: var(--el-form-item__label-color);
+  .end {
+    position: absolute;
+    right: 42px;
+  }
+}
+</style>
