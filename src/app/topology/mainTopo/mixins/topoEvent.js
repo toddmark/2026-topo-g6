@@ -87,7 +87,26 @@ export default {
               liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
-                valueDom.innerHTML = res.data[name];
+                if (name.includes('Usage')) {
+                  // render progressbar
+                  const numValue = parseInt(res.data[name]) || 0;
+                  const progressHTML = `<div style="width: 170px;"
+                    class="el-progress el-progress--line is-success el-progress--text-inside"
+                  >
+                    <div class="el-progress-bar">
+                      <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
+                        <div class="el-progress-bar__inner" style="width: ${numValue}%;">
+                          <div class="el-progress-bar__innerText" style="color: #fff;">
+                            ${numValue}%
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>`;
+                  valueDom.innerHTML = progressHTML;
+                } else {
+                  valueDom.innerHTML = res.data[name];
+                }
               })
             })
           } catch (error) {
