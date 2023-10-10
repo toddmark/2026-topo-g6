@@ -7,6 +7,11 @@ const tooltip = () => {
     // the types of items that allow the tooltip show up
     // 允许出现 tooltip 的 item 类型
     shouldBegin: (evt) => {
+      const toolPanel = document.getElementById('topo-header-tools-panel');
+      const isEdit = toolPanel.getAttribute('data-isedit');
+      if (isEdit === 'true') {
+        return false;
+      }
       const model = evt.item.getModel();
       if (evt.target.cfg.name === 'node-image-shape' && model.resourceId) {
         if (model.config.tipInfo.length) {
@@ -72,9 +77,7 @@ const tooltip = () => {
 
       // 当mouseenter 触发后，会从服务端获取数据写入tooltip，由于tooltip会继续触发，所以需要判断data-server是否已被写入标记
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-      const get = tooltipDom.getAttribute('data-server');
-      if (get) {
-        // console.info('server data has rendered, return existed html content directly.');
+      if (tooltipDom.innerHTML.length) {
         return tooltipDom.innerHTML;
       }
       return ` <ul> ${liHtml} </ul>`;

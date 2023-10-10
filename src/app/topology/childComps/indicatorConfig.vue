@@ -148,10 +148,26 @@ export default {
           container.appendChild(rightDom);
           sliderDom.setAttribute("data-modify", true);
         }
+
+        if (this.currentValue.reverse) {
+          this.reverseSliderColor();
+        }
       }
     },
     reverseClick() {
-      console.log('1!',);
+      this.currentValue.reverse = !this.currentValue.reverse;
+      this.reverseSliderColor();
+      this.$emit("change", this.currentValue);
+    },
+    reverseSliderColor() {
+      const sliderDom = this.$refs["topo-edit-slider"].$el;
+      const container =
+        sliderDom.getElementsByClassName("el-slider__runway")[0];
+      const leftDom = container.getElementsByClassName("left-slider-bar")[0];
+      const rightDom = container.getElementsByClassName("right-slider-bar")[0];
+      const tempBg = leftDom.style.background;
+      leftDom.style.background = rightDom.style.background;
+      rightDom.style.background = tempBg;
     },
   },
 };

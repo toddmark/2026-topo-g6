@@ -1,6 +1,7 @@
 <template>
   <div class="header-tools">
     <div
+      id="topo-header-tools-panel"
       class="tools-panel"
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"

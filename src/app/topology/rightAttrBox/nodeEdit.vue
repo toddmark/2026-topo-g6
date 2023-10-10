@@ -80,6 +80,7 @@
             v-if="form.resourceId"
             :value="form.config.performance"
             :meta="form.resourceClass"
+            @change="performanceSet"
           ></indicator-config>
           <!-- <el-input v-model="form.performance" @change="updateNodeInfo" /> -->
         </el-form-item>
@@ -188,12 +189,12 @@ export default {
           x: parseInt(item.x),
           y: parseInt(item.y),
         };
-        this.form.config = {
-          performance: {},
-          tipInfo: [],
-          contextMenuInfo: [],
-          ...this.form.config,
-        };
+        // this.form.config = {
+        //   performance: {},
+        //   tipInfo: [],
+        //   contextMenuInfo: [],
+        //   ...this.form.config,
+        // };
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
@@ -211,6 +212,12 @@ export default {
     resourceChange(id, val) {
       this.form.resourceClass = val.metaClass;
       this.updateNodeInfo();
+    },
+    performanceSet(val) {
+      if (val) {
+        this.form.config.performance.reverse = val.reverse;
+        this.updateNodeInfo();
+      }
     },
   },
 };
