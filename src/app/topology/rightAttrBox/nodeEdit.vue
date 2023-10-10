@@ -130,7 +130,7 @@ import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/topology/childComps/indicatorConfig.vue";
 
 export default {
-  name: "HportalNodeEdit",
+  name: "TopoNodeEdit",
 
   components: {
     ResourceSelect,

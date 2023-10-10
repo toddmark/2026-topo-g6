@@ -77,9 +77,10 @@ export default {
   position: absolute;
   top: 0;
   right: 0;
-  height: 100vh;
+  height: calc(100vh - 125px);
   background: var(--main-content-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);
+  overflow: hidden;
   .el-drawer__header {
     display: none;
   }
