@@ -106,11 +106,13 @@
           },
           tooltip: {
             formatter(params) {
-              const p = params[0]
-              if(p.value != null) {
-                return p.marker + p.name + ':' + p.value[1]
+              if(params == null) {
+                return ''
+              }
+              if(params.value != null) {
+                return params.marker + params.name + ':' + params.value[1]
               } else {
-                return p.marker + p.name
+                return params.marker + params.name
               }
             }
           },
@@ -128,7 +130,6 @@
             bottom: 20,
             containLabel: true
           },
-          tooltip: {},
           xAxis: {
             type: 'category',
             data: this.form.map(item => item.name),

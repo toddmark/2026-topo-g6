@@ -110,11 +110,13 @@
           },
           tooltip: {
             formatter(params) {
-              const p = params[params.length -1]
-              if(p.value != null) {
-                return p.marker + p.name + ':' + p.value[1]
+              if(params == null) {
+                return ''
+              }
+              if(params.value != null) {
+                return params.marker + params.name + ':' + params.value[1]
               } else {
-                return p.marker + p.name
+                return params.marker + params.name
               }
             }
           },

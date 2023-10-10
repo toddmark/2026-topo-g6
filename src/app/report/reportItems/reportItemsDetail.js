@@ -144,6 +144,9 @@ export default {
                 item.dataSource = {
                   tooltip: {
                     formatter: params => {
+                      if(params == null) {
+                        return ''
+                      }
                       return params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
                     }
                   },

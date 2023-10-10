@@ -199,11 +199,11 @@
           },
           tooltip: {
             formatter: function(params) {
-              let str = utils.timestampToString(params[0].data[0], 'MM-dd HH:mm') + "<br />";
-              params.forEach((item) => {
-                str +=
-                  '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+item.color+'"></span>' + item.seriesName + " : " + item.data[1] + (item.data[2] != null? item.data[2]: '') + "<br />";
-              });
+              if(params == null) {
+                return ''
+              }
+              let str = utils.timestampToString(params.data[0], 'MM-dd HH:mm') + "<br />";
+              str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.data[1] + (params.data[2] != null? params.data[2]: '') + "<br />";
               return str;
             }
           },

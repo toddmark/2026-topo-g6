@@ -135,6 +135,9 @@ export default {
         ],
         tooltip: {
           formatter(params) {
+            if(params == null) {
+              return ''
+            }
             return params.name + '：' + params.value + '(' + (sum != 0? (100 * params.value / sum).toFixed(2): 0) + '%)'
           },
         },  

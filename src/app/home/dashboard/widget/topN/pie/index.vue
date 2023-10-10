@@ -71,6 +71,9 @@
               },
               tooltip: {
                 formatter(params) {
+                  if(params == null) {
+                    return ''
+                  }
                   return params.name + '：' + params.value
                 },
               },           

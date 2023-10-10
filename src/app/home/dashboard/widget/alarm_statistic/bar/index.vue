@@ -89,8 +89,7 @@
                 bottom: 20,
                 containLabel: true
               },
-              tooltip: {
-              },
+              tooltip: {},
               xAxis: {
                 type: 'category',
                 data: levelArr.map(l => this.levelEnumOptions[l]),

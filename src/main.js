@@ -158,7 +158,7 @@ echarts.registerTheme('hiteTheme', {
     }
   },
   "tooltip": {
-    trigger: 'axis',
+    trigger: 'item',
     axisPointer: {
       show: false,
       snap: true
