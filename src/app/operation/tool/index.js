@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import toolService from '@/api/operation/toolervice.js';
 import websocket from "@/utils/websocket.js";
 const parmsMap = {
@@ -12,7 +11,6 @@ const parmsMap = {
 
 export default {
   components: {
-    LeftRightTemplate,
   },
   data() {
     return {

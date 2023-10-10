@@ -1,11 +1,8 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
-
 
 export default {
   name: 'reportItems',
   components: {
-    LeftRightTemplate
   },
   data(){
     return {

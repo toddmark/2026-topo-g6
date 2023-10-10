@@ -1,9 +1,7 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import paramService from "@/api/monitor/paramService.js";
 
 export default {
   components: {
-    LeftRightTemplate
   },
   computed: {
   },

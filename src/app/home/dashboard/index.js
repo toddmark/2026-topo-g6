@@ -34,12 +34,10 @@ import LldpDialog from './widget/lldp/dialog.vue'
 import LldpChart from './widget/lldp/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
-import LeftRightTemplate from '@/components/template/left-right-template';
 
 export default {
   name: 'dashboard',
   components: {
-    LeftRightTemplate,
     GridLayout,
     GridItem,
     ResourceDialog,

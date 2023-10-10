@@ -3,9 +3,11 @@ import Vue from "vue";
 import "normalize.css/normalize.css";
 
 import Hite from "@/components/hite";
+import Template from "@/components/template";
 import warehouseLoader from "@/app/form/material/loader.js";
 Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
+Vue.use(Template);
 
 import "@/styles/index.scss"; // global css
 
@@ -136,8 +138,8 @@ echarts.registerTheme('hiteTheme', {
       }
     },
     "axisLabel": {
-        "show": true,
-        "hideOverlap": true,
+      "show": true,
+      "hideOverlap": true,
     },
     "splitLine": {
       "show": true,
@@ -158,7 +160,8 @@ echarts.registerTheme('hiteTheme', {
   "tooltip": {
     trigger: 'axis',
     axisPointer: {
-      show: false
+      show: false,
+      snap: true
     },
   },
 });

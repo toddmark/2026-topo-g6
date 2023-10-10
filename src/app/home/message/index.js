@@ -1,9 +1,7 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import userService from "@/api/userService";
 
 export default {
   components: {
-    LeftRightTemplate
   },
   computed: {
   },

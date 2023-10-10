@@ -1,11 +1,9 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import orgService from '@/api/systemSetting/org/orgService';
 import personService from '@/api/systemSetting/person/personService.js';
 
 export default {
     name: "org",
     components: {
-      LeftRightTemplate
     },
     watch: {
       filterText(val) {

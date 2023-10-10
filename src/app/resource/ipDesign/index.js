@@ -1,11 +1,9 @@
 import ipManagementService from '@/api/ip/ipManagementService.js';
 import ipDesignService from '@/api/ip/ipDesignService.js';
-import LeftRightTemplate from '@/components/template/left-right-template';
 
 export default {
   name: 'ipDesign',
   components: {
-    LeftRightTemplate
   },
   computed: {
   },

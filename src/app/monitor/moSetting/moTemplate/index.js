@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
@@ -8,7 +7,6 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 export default {
   name: 'moTemplate',
   components: {
-    LeftRightTemplate,
     ResourceTree,
     resourceMeta,
   },

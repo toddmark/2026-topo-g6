@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import imgSetting from '@/app/components/imgSetting'
 import iconService from "@/api/icon/iconService.js";
 import assetService from "@/api/cmdb/assetService";
@@ -11,7 +10,6 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 export default {
   name: 'moType',
   components: {
-    LeftRightTemplate,
     imgSetting,
     metaSelect,
     formSelect,

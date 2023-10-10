@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import orgService from '@/api/systemSetting/org/orgService.js';
 import personService from '@/api/systemSetting/person/personService.js';
 import OrgTree from '@/app/components/orgTree'
@@ -6,7 +5,6 @@ import OrgTree from '@/app/components/orgTree'
 export default {
   name: 'person',
     components: {
-      LeftRightTemplate,
       OrgTree
     },
     computed: {

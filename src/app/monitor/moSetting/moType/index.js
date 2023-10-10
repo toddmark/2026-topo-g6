@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import imgSetting from '@/app/components/imgSetting'
 import metaService from "@/api/cmdb/metaService";
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
@@ -9,7 +8,6 @@ import enumSelect from '@/app/components/enum/select';
 export default {
   name: 'moType',
   components: {
-    LeftRightTemplate,
     imgSetting,
     metaSelect,
     formSelect,

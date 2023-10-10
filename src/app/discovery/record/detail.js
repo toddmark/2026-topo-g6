@@ -1,13 +1,11 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
-import LeftRightTemplate from '@/components/template/left-right-template';
 
 export default {
   props: {
   },
   components: {
     resourceMeta,
-    LeftRightTemplate
   },
   computed: {
   },

@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import assetService from '@/api/cmdb/assetService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
@@ -7,7 +6,6 @@ export default {
   props: {
   },
   components: {
-    LeftRightTemplate
   },
   computed: {
   },

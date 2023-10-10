@@ -1,10 +1,8 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import communicationService from '@/api/systemSetting/communication/communicationService.js';
 
 export default {
     name: "communication",
     components: {
-      LeftRightTemplate
     },
     data(){
       return {

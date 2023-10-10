@@ -1,4 +1,3 @@
-import LeftRightTemplate from '@/components/template/left-right-template';
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSetting from '@/app/components/imgSetting'
@@ -8,7 +7,6 @@ import dashboardService from '@/api/home/dashboard/dashboardService.js';
 export default {
   name: 'menu',
   components: {
-    LeftRightTemplate,
     imgSetting,
     formSelect
   },
@@ -356,6 +354,7 @@ export default {
           }).then(() => {
             this.$refs.imgSetting.confirm();
             menuService.saveMenu(this.treeData).then(res => {
+              debugger
               if (res.status === 200) {
                 this.$success("保存成功");
                 location.reload()
