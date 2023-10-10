@@ -74,6 +74,7 @@ const tooltip = () => {
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       const get = tooltipDom.getAttribute('data-server');
       if (get) {
+        // console.info('server data has rendered, return existed html content directly.');
         return tooltipDom.innerHTML;
       }
       return ` <ul> ${liHtml} </ul>`;

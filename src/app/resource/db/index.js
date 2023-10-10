@@ -119,8 +119,8 @@ export default {
 
               let operation = {
                 actions: [
-                  { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.rowAction },
-                  { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.rowAction }]
+                  { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
+                  { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };
               let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
               tableConfig.refresh = { topics: "meta_object_resource_change" };

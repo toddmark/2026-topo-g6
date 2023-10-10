@@ -64,7 +64,7 @@
                     <div class="leftsideBody" slot="leftside">
                       <div class="left-flexible-wrapper">
                         <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
-                          :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange"
+                          :expand-on-click-node="false" node-key="metaClass" default-expand-all @current-change="metaChange"
                           ref="tree">
                         </hite-tree>
                       </div>
@@ -72,8 +72,10 @@
                     <div class="rightsideBody" slot="rightside">
                       <section class="right-flexible-wrapper">
                         <div class="form-wrapper" v-if="current != null">
-                          <hite-main-table ref="table" v-model="tableConfig" :page="page"
-                            @load="loadPage">
+                          <hite-main-table ref="table"  v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
+                            <template #headers>
+                              <hite-button type="primary" @click="batchImport">入库</hite-button>
+                            </template>
                           </hite-main-table>
                         </div>
                       </section>

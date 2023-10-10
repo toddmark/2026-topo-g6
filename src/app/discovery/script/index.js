@@ -24,8 +24,8 @@ export default {
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
           actions: [
-            { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 
-            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit }
+            { name: "download", label: "导出", icon: "download", act: this.download }, 
+            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },

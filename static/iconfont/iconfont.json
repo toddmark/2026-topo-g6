@@ -6,6 +6,223 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37608881",
+      "name": "对齐方式-左对齐1",
+      "font_class": "duiqifangshi-zuoduiqi1",
+      "unicode": "e676",
+      "unicode_decimal": 58998
+    },
+    {
+      "icon_id": "37608879",
+      "name": "对齐方式-水平居中1",
+      "font_class": "duiqifangshi-shuipingjuzhong1",
+      "unicode": "e677",
+      "unicode_decimal": 58999
+    },
+    {
+      "icon_id": "37608880",
+      "name": "对齐方式-右对齐1",
+      "font_class": "duiqifangshi-youduiqi1",
+      "unicode": "e678",
+      "unicode_decimal": 59000
+    },
+    {
+      "icon_id": "37607975",
+      "name": "布局方式-环形2",
+      "font_class": "bujufangshi-huanxing2",
+      "unicode": "e670",
+      "unicode_decimal": 58992
+    },
+    {
+      "icon_id": "37607974",
+      "name": "布局方式-环形1",
+      "font_class": "bujufangshi-huanxing1",
+      "unicode": "e671",
+      "unicode_decimal": 58993
+    },
+    {
+      "icon_id": "37607972",
+      "name": "布局方式-同心圆2",
+      "font_class": "bujufangshi-tongxinyuan2",
+      "unicode": "e672",
+      "unicode_decimal": 58994
+    },
+    {
+      "icon_id": "37607973",
+      "name": "布局方式-辐射2",
+      "font_class": "bujufangshi-fushe2",
+      "unicode": "e673",
+      "unicode_decimal": 58995
+    },
+    {
+      "icon_id": "37607971",
+      "name": "布局方式-网格2",
+      "font_class": "bujufangshi-wangge2",
+      "unicode": "e674",
+      "unicode_decimal": 58996
+    },
+    {
+      "icon_id": "37607970",
+      "name": "布局方式-网格1",
+      "font_class": "bujufangshi-wangge1",
+      "unicode": "e675",
+      "unicode_decimal": 58997
+    },
+    {
+      "icon_id": "37607999",
+      "name": "对齐方式-底部对齐1",
+      "font_class": "duiqifangshi-dibuduiqi1",
+      "unicode": "e662",
+      "unicode_decimal": 58978
+    },
+    {
+      "icon_id": "37608000",
+      "name": "对齐方式-水平平均分布1",
+      "font_class": "duiqifangshi-shuipingpingjunfenbu1",
+      "unicode": "e663",
+      "unicode_decimal": 58979
+    },
+    {
+      "icon_id": "37607998",
+      "name": "对齐方式-垂直居中1",
+      "font_class": "duiqifangshi-chuizhijuzhong1",
+      "unicode": "e664",
+      "unicode_decimal": 58980
+    },
+    {
+      "icon_id": "37607996",
+      "name": "对齐方式-垂直平均分布1",
+      "font_class": "duiqifangshi-chuizhipingjunfenbu1",
+      "unicode": "e665",
+      "unicode_decimal": 58981
+    },
+    {
+      "icon_id": "37607997",
+      "name": "对齐方式-顶部对齐1",
+      "font_class": "duiqifangshi-dingbuduiqi1",
+      "unicode": "e666",
+      "unicode_decimal": 58982
+    },
+    {
+      "icon_id": "37607989",
+      "name": "对齐方式-垂直居中2",
+      "font_class": "duiqifangshi-chuizhijuzhong2",
+      "unicode": "e667",
+      "unicode_decimal": 58983
+    },
+    {
+      "icon_id": "37607992",
+      "name": "对齐方式-水平平均分布2",
+      "font_class": "duiqifangshi-shuipingpingjunfenbu2",
+      "unicode": "e668",
+      "unicode_decimal": 58984
+    },
+    {
+      "icon_id": "37607990",
+      "name": "对齐方式-顶部对齐2",
+      "font_class": "duiqifangshi-dingbuduiqi2",
+      "unicode": "e669",
+      "unicode_decimal": 58985
+    },
+    {
+      "icon_id": "37607993",
+      "name": "对齐方式-右对齐2",
+      "font_class": "duiqifangshi-youduiqi2",
+      "unicode": "e66a",
+      "unicode_decimal": 58986
+    },
+    {
+      "icon_id": "37607991",
+      "name": "对齐方式-底部对齐2",
+      "font_class": "duiqifangshi-dibuduiqi2",
+      "unicode": "e66b",
+      "unicode_decimal": 58987
+    },
+    {
+      "icon_id": "37607988",
+      "name": "对齐方式-水平居中2",
+      "font_class": "duiqifangshi-shuipingjuzhong2",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "37607987",
+      "name": "对齐方式-左对齐2",
+      "font_class": "duiqifangshi-zuoduiqi2",
+      "unicode": "e66d",
+      "unicode_decimal": 58989
+    },
+    {
+      "icon_id": "37607986",
+      "name": "对齐方式-垂直平均分布2",
+      "font_class": "duiqifangshi-chuizhipingjunfenbu2",
+      "unicode": "e66e",
+      "unicode_decimal": 58990
+    },
+    {
+      "icon_id": "37607976",
+      "name": "布局方式-同心圆1",
+      "font_class": "bujufangshi-tongxinyuan1",
+      "unicode": "e66f",
+      "unicode_decimal": 58991
+    },
+    {
+      "icon_id": "37603382",
+      "name": "布局方式-辐射1",
+      "font_class": "fushe1",
+      "unicode": "e661",
+      "unicode_decimal": 58977
+    },
+    {
+      "icon_id": "37603374",
+      "name": "同步设置2",
+      "font_class": "tongbushezhi2",
+      "unicode": "e660",
+      "unicode_decimal": 58976
+    },
+    {
+      "icon_id": "37603373",
+      "name": "布局方式2",
+      "font_class": "bujufangshi2",
+      "unicode": "e65e",
+      "unicode_decimal": 58974
+    },
+    {
+      "icon_id": "37603372",
+      "name": "对齐方式2",
+      "font_class": "duiqifangshi2",
+      "unicode": "e65f",
+      "unicode_decimal": 58975
+    },
+    {
+      "icon_id": "37603365",
+      "name": "背景设置-2",
+      "font_class": "beijingshezhi-2",
+      "unicode": "e65d",
+      "unicode_decimal": 58973
+    },
+    {
+      "icon_id": "37603363",
+      "name": "背景设置",
+      "font_class": "beijingshezhi",
+      "unicode": "e642",
+      "unicode_decimal": 58946
+    },
+    {
+      "icon_id": "37603291",
+      "name": "布局方式",
+      "font_class": "a-ziyuan2",
+      "unicode": "e63f",
+      "unicode_decimal": 58943
+    },
+    {
+      "icon_id": "37602764",
+      "name": "入库",
+      "font_class": "ruku",
+      "unicode": "e65c",
+      "unicode_decimal": 58972
+    },
+    {
       "icon_id": "37486099",
       "name": "表格",
       "font_class": "biaoge",
@@ -125,13 +342,6 @@
       "unicode_decimal": 58961
     },
     {
-      "icon_id": "37105926",
-      "name": "对其方式",
-      "font_class": "duiqifangshi",
-      "unicode": "e63f",
-      "unicode_decimal": 58943
-    },
-    {
       "icon_id": "37105938",
       "name": "编辑",
       "font_class": "bianji1",
@@ -144,13 +354,6 @@
       "font_class": "tuyuan1",
       "unicode": "e641",
       "unicode_decimal": 58945
-    },
-    {
-      "icon_id": "37105935",
-      "name": "布局方式",
-      "font_class": "bujufangshi",
-      "unicode": "e642",
-      "unicode_decimal": 58946
     },
     {
       "icon_id": "37105936",

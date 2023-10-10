@@ -76,7 +76,7 @@ export default {
             if (res.status == 200) {
               let operation = {
                 actions: [
-                  { name: "config", label: "查看资源", icon: "setting", isPermission: 'false', act: this.rowAction }]
+                  { name: "config", label: "查看资源", icon: "setting", act: this.rowAction }]
               };
               this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
               this.tableLoaded = true;

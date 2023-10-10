@@ -29,8 +29,8 @@ export default {
             {name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true, validate:(row, index)=>{
               return row.status == "running";
             }},
-            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit },
-            { name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.deleteRow }
+            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit },
+            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
