@@ -46,7 +46,7 @@ export default {
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
         ],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
         stripe: false
@@ -65,7 +65,7 @@ export default {
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
         ],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
         stripe: false
@@ -89,7 +89,7 @@ export default {
         ],
         operation: {
           width: 60,
-          actions: [{ name: "eye-open", label: "查看", icon: "eye-open", isPermission: 'false', act: this.showFilterExpressDialog }]
+          actions: [{ name: "eye-open", label: "查看", icon: "eye-open", act: this.showFilterExpressDialog }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false

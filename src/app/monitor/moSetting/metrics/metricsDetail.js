@@ -84,7 +84,7 @@ export default {
         ],
         operation: {
           width: 60,
-          actions: [{ name: "eye-open", label: "查看", icon: "eye-open", isPermission: 'false', act: this.showFilterExpressDialog }]
+          actions: [{ name: "eye-open", label: "查看", icon: "eye-open", act: this.showFilterExpressDialog }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
         stripe: false

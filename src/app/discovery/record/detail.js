@@ -1,6 +1,7 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import LeftRightTemplate from '@/components/template/left-right-template';
+import formService from '@/api/form/formService.js';
 
 export default {
   props: {
@@ -18,10 +19,30 @@ export default {
     return {
       record: {},
       cost: "",
-      treeProps: { children: 'children', label: (data) => { return data.metaClass + " (" + data.count + ")" } },
+      treeProps: { children: 'children', label: (data) => {
+        let label = "";
+        if(data.metaClass == "Resource"){
+          label = "所有";
+        }else{
+          label = this._getMetaLabel(data.metaClass);
+        }
+        return label + " (" + data.count + ")" 
+      } },
       metaTree: null,
       current: null,
-      tableConfig: {},
+      formName:"",
+      tableLoaded:false,
+      tableConfig: {
+        columns: [
+        { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
+        { name: "label", label: "名称", type:"template"},
+        { name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
+        { name: "name", label: "标识", type:"template"},
+        { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
+        operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
+        sort: { column: 'updatedTime', order: 'desc' },
+        stripe: false
+      },
       page: [],
       messages: []
     };
@@ -53,7 +74,7 @@ export default {
           this.metaTree = tree;
           this.current = this.metaTree[0];
           this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.current.name);
+            this.$refs.tree.setCurrentKey("Resource");
           });
         } else {
           this.$error("查询失败", res);
@@ -93,14 +114,50 @@ export default {
         this.cost = this._formatDuration(this.record.startTime);
       }
     },
-    metaChange() {
-
+    metaChange(data,node,c) {
+      this.current = data;
     },
-    loadPage() {
-
-    }
+    loadPage(config) {
+      recordService.pageRecord(this.$route.params.id, this.current.metaClass, config).then(res => {
+        if (res.status == 200) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        } else {
+          this.$message.error("数据读取失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$message.error("数据读取失败:" + err);
+      });
+    },
+    importResult(){
+    },
+    batchImport(){
+    },
   },
-  computed: {
-
-  }
+  watch: {
+    current(val) {
+      this.tableLoaded = false;
+      this.$nextTick(() => {
+        let data = this.$refs.tree.getCurrentNode();
+        let node = this.$refs.tree.getNode(data);
+        if (node != null) {
+          this.tableLoaded = true;
+          this.formName = this._getMetaForm(node.data.metaClass, "RESOURCE", "config");
+          // formService.get(this.formName).then(res => {
+          //   if (res.status == 200) {
+          //     let operation = {
+          //       actions: [
+          //         { name: "delete", label: "删除", icon: "&#xe65c;", act: this.rowAction }]
+          //     };
+          //     let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+          //     this.tableConfig = tableConfig;
+          //     this.tableLoaded = true;
+          //   }
+          // }).catch(err => {
+          //   console.log(err);
+          // })
+        }
+      });
+    },
+  },
 };

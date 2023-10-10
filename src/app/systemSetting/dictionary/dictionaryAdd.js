@@ -43,27 +43,27 @@ export default {
         { name: "description", label: "描述", width: 100, type: 'input', sortable: false }],
         operation: {
           width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption },
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption },
           {
-            name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, isPermission: 'false', act: this.moveUp, validate: (row, index) => {
+            name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate: true, isPermission: 'false', act: this.toTop, validate: (row, index) => {
+            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate: true, act: this.toTop, validate: (row, index) => {
               if (index == 0) return false
               else return true
             }
           },
           {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate: true, isPermission: 'false', act: this.moveDown, validate: (row, index) => {
+            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate: true, act: this.moveDown, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }
           },
           {
-            name: "toBottom", label: "置底", icon: "dictionary-download", immediate: true, isPermission: 'false', act: this.toBottom, validate: (row, index) => {
+            name: "toBottom", label: "置底", icon: "dictionary-download", immediate: true, act: this.toBottom, validate: (row, index) => {
               if (index == this.form.options.length - 1) return false
               else return true
             }

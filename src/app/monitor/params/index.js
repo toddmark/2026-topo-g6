@@ -19,7 +19,7 @@ export default {
         columns: [{ name: "name", label: "值", width: 100},
         { name: "value", label: "内容", width: 100}],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.deleteRow }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
         },
         // stripe: false
       },

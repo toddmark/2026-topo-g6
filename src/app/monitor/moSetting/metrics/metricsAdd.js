@@ -43,7 +43,7 @@ export default {
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
         ],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
         stripe: false
@@ -62,7 +62,7 @@ export default {
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
         ],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", isPermission: 'false', act: this.delOption }]
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
         stripe: false

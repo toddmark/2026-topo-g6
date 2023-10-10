@@ -21,7 +21,7 @@ export default {
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
-          actions: [{ name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del }]
+          actions: [{ name: "del", label: "删除", icon: "delete", act: this.del }]
         },
         sort: { column: 'time', order: 'desc' },
         stripe: false

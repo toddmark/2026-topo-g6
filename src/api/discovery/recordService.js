@@ -22,17 +22,25 @@ const tree = (id) => {
   })
 }
 
-const pageRecord = (id, meta) => {
-  return monitorRequest({
-    url: 'api/v1/discovery/record/result/'+id + "?metaClass=" + meta,
-    method: 'get',
-  })
-}
+// const pageRecord = (id, meta) => {
+//   return monitorRequest({
+//     url: 'api/v1/discovery/record/result/'+id + "?metaClass=" + meta,
+//     method: 'get',
+//   })
+// }
 
 const getMessages = (id) => {
   return monitorRequest({
     url: 'api/v1/discovery/record/message/'+id,
     method: 'get',
+  })
+}
+
+const pageRecord = (recordId, meta, params) => {
+  return monitorRequest({
+    url: '/api/v1/discovery/record/result/' + recordId + "/" + meta,
+    method: 'post',
+    data: params
   })
 }
 

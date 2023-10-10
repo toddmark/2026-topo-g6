@@ -24,7 +24,7 @@ export default {
         operation: {
           width: 120,
           actions: [
-            { name: "download", label: "导出", icon: "download", isPermission: 'false', act: this.download }, 
+            { name: "download", label: "导出", icon: "download", act: this.download }, 
             { label: "编辑", icon: "edit", permission: "monitor:credential:edit", act: this.goEdit },
             {
               label: "删除", icon: "delete", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
