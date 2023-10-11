@@ -36,7 +36,7 @@ export default {
               },
             },
             labelCfg: {},
-            img: "/static/images/topo/topo-editor/商业交换机.svg",
+            img: "topology_node_default",
             config: {
               tipInfo: [],
               contextMenuInfo: [],
