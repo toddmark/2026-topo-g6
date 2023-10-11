@@ -1,11 +1,13 @@
 import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
+import discoveryDialog from "@/app/discovery/quick/dialog.vue";
 
 export default {
   props: {
   },
   components: {
+    discoveryDialog
   },
   computed: {
   },
@@ -40,7 +42,8 @@ export default {
       add:{
         visible: false,
         meta: ""
-      }
+      },
+      discovery: false
     }
   },
   methods: {
@@ -55,6 +58,23 @@ export default {
           this.$message.error(res.message);
         }
       })
+    },
+    renderNode(h, { node, data, store }) {
+      return (
+        <span class="custom-tree-node">
+          <span>{data.label} ({data.count})</span>
+          <span class="node-btns">
+            <svg-icon icon-class="add" title="发现" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add"
+            on-click={(e) => this.openDiscovery(e, data)} />
+          </span>
+        </span>
+      );
+    },
+    openDiscovery(e, data){
+      this.discovery = true;
+    },
+    closeDiscovery(){
+      this.discovery = false;
     },
     metaChange(data) {
       this.current = data;
@@ -119,6 +139,7 @@ export default {
 
               let operation = {
                 actions: [
+                  { name: "add", label: "发现", icon: "add", act: this.rowAction },
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
                   { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };

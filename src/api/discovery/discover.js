@@ -1,7 +1,12 @@
 import {monitorRequest} from '@/api/restful-api'
 
-const start = (id) => {
-  let data = {id: id};
+const start = (params) => {
+  let data = {};
+  if(typeof params == "number"){
+    data.id = params;
+  }else{
+    data = params;
+  }
   return monitorRequest({
     url: '/api/v1/discovery/start',
     method: 'post',

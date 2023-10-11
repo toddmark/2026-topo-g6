@@ -1,4 +1,4 @@
-import discoveryService from "@/api/discovery/discoveryService.js";
+import discoveryService from "@/api/discovery/discover.js";
 import planService from "@/api/discovery/planService.js";
 
 export default {

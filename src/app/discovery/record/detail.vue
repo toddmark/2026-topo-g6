@@ -13,42 +13,40 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="结果名称">
-                      <hite-input v-model="record.name" maxlength="50" placeholder="请输入" disabled />
+                      <el-input v-model="record.name" disabled />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则名称">
+                      <el-input v-model="record.planName" disabled />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="开始时间">
-                      <hite-show-time v-model="record.startTime">
-                      </hite-show-time>
+                    <hite-form-item label="时间">
+                      <hite-row>
+                        <hite-col :span="11">
+                          <hite-show-time v-model="record.startTime"></hite-show-time>
+                        </hite-col>
+                        <hite-col :span="2" style="text-align:center"><span> 至</span></hite-col>
+                        <hite-col :span="11">
+                          <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
+                        </hite-col>
+                      </hite-row>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="结束时间">
-                      <hite-show-time v-model="record.endTime">
-                      </hite-show-time>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
+                  <hite-col :span="6">
                     <hite-form-item label="耗时">
                       <el-input v-model="cost" disabled></el-input>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="6">
                     <hite-form-item label="执行人">
                       <el-input v-model="record.operator" disabled></el-input>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="20">
+                  <hite-col :span="22">
                     <hite-form-item label="发现进度">
                       <el-progress :text-inside="true" :stroke-width="18" :percentage="record.progress" :format="format"
                         status="success" style="margin-top: 7px;"></el-progress>
@@ -58,40 +56,49 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="发现信息" name="2">
-              <el-tabs type="card" style="height: 320px;">
+              <el-tabs type="card" style="height: calc(100vh - 490px);">
                 <el-tab-pane label="执行结果">
-                  <left-right-template :leftWidth="230" height="100%">
+                  <left-right-template :leftWidth="280" height="100%">
                     <div class="leftsideBody" slot="leftside">
-                      <div class="left-flexible-wrapper">
+                      <div class="left-flexible-wrapper" style="max-height: calc(100vh - 540px);">
                         <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
-                          :expand-on-click-node="false" node-key="metaClass" default-expand-all @current-change="metaChange"
-                          ref="tree">
+                          :expand-on-click-node="false" node-key="metaClass" default-expand-all
+                          @current-change="metaChange" ref="tree">
                         </hite-tree>
                       </div>
                     </div>
                     <div class="rightsideBody" slot="rightside">
                       <section class="right-flexible-wrapper">
                         <div class="form-wrapper" v-if="current != null">
-                          <hite-main-table ref="table"  v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
-                            <template #headers>
-                              <hite-button type="primary" @click="batchImport">入库</hite-button>
-                            </template>
-                          </hite-main-table>
+                          <el-scrollbar>
+                            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
+                              @load="loadPage" style="height: calc(100vh - 530px);">
+                              <template #headers>
+                                <hite-button type="primary" @click="batchImport">入库</hite-button>
+                              </template>
+                              <template v-slot:row="scope">
+                                <el-link type="primary" v-if="scope.column.name == 'name'" style="color:#18AFFF">{{scope.row.name}}</el-link>
+                                <el-link type="primary" v-if="scope.column.name == 'label'" style="color:#18AFFF">{{scope.row.label}}</el-link>
+                              </template>
+                            </hite-main-table>
+                          </el-scrollbar>
                         </div>
                       </section>
                     </div>
                   </left-right-template>
                 </el-tab-pane>
                 <el-tab-pane label="执行日志">
-                  <div style="background-color: rgba(23, 23, 23, 1); height: 290px; width: 100%; overflow:auto;">
-                    <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
+                  <div style="margin-left:10px;margin-right:10px;">
+                    <div style="background-color: rgba(23, 23, 23, 1); height:  calc(100vh - 530px); width: 100%; overflow:auto;">
+                      <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
                         font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                         text-align: left; line-height: 22px;">
                         <template v-for="(message, index) in messages">
-                          <span :key="index">{{ _formatTime(message.time) }}: {{ message.message }}<br/></span>
+                          <span :key="index">{{ _formatTime(message.time) }}: {{ message.message }}<br /></span>
                         </template>
-                    </span>
-                    <div id="message_end" style="height: 1px;"></div>
+                      </span>
+                      <div id="message_end" style="height: 1px;"></div>
+                    </div>
                   </div>
                 </el-tab-pane>
               </el-tabs>

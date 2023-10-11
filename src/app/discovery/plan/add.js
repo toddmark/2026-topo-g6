@@ -14,7 +14,6 @@ export default {
   },
   data() {
     return {
-      names: ['1', '2'],
       plan: {
         label: "",
         mode: "res_comp",

@@ -1,19 +1,21 @@
 // import Cookies from 'js-cookie'
 
-const TokenKey = 'Admin-Token'
+const TokenKey = 'Hite-Token'
 
 export function getToken() {
-  // return Cookies.get(TokenKey)
-  return localStorage.getItem(TokenKey)
+  let tk = localStorage.getItem(TokenKey);
+  return tk;
 }
 
 export function setToken(token) {
-  // return Cookies.set(TokenKey, token)
+  if(token == null || token == ""){
+    console.log("set token null");
+  }
   localStorage.setItem(TokenKey, token)
 }
 
 export function removeToken() {
-  // return Cookies.remove(TokenKey)
+  console.log("remove token");
   localStorage.removeItem(TokenKey)
 }
 

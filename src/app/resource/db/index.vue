@@ -3,9 +3,10 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
-              :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange" ref="tree">
-          </hite-tree>
+          <el-tree ref="tree" class="filter-tree" :data="metaTree" :props="treeProps" 
+            :render-content="renderNode" :highlight-current="true"
+            :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange">
+          </el-tree>
         </div>
       </div>
       <div class="rightsideBody" slot="rightside">
@@ -21,6 +22,7 @@
         </section>
       </div>
     </left-right-template>
+    <discovery-dialog v-if="discovery" @close="closeDiscovery"></discovery-dialog>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshTree"></hite-beeper>
   </div>
 </template>
@@ -40,5 +42,23 @@
       height: 100%;
     }
   }
+
+.custom-tree-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  .node-btns {
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+  }
+  &:hover {
+    .node-btns {
+      visibility: visible;
+    }
+  }
+}
 }
 </style>
