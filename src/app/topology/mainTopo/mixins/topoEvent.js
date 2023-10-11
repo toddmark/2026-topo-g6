@@ -24,7 +24,7 @@ export default {
         if (["node", "edge", "cluster"].includes(type)) {
           const model = {
             id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-            label: `未命名_${new Date().toLocaleTimeString()}`,
+            label: `未命名_${new Date().toLocaleTimeString().substring(3)}`,
             x: evt.x - 25,
             y: evt.y - 25,
             type: "topo-node",
