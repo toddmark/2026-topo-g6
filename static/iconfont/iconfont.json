@@ -6,6 +6,41 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37635645",
+      "name": "对齐方式1",
+      "font_class": "duiqifangshi1",
+      "unicode": "e67d",
+      "unicode_decimal": 59005
+    },
+    {
+      "icon_id": "37627299",
+      "name": "设备面板-新增端口",
+      "font_class": "a-ziyuan21",
+      "unicode": "e67c",
+      "unicode_decimal": 59004
+    },
+    {
+      "icon_id": "37627273",
+      "name": "发现",
+      "font_class": "faxian",
+      "unicode": "e67b",
+      "unicode_decimal": 59003
+    },
+    {
+      "icon_id": "37621299",
+      "name": "切换",
+      "font_class": "qiehuan",
+      "unicode": "e67a",
+      "unicode_decimal": 59002
+    },
+    {
+      "icon_id": "37621129",
+      "name": "设备面板-端口配置",
+      "font_class": "duankoupeizhi",
+      "unicode": "e679",
+      "unicode_decimal": 59001
+    },
+    {
       "icon_id": "37608881",
       "name": "对齐方式-左对齐1",
       "font_class": "duiqifangshi-zuoduiqi1",
