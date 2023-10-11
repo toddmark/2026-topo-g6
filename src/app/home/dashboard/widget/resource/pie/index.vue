@@ -50,8 +50,6 @@
                 subtext: '个',
                 subtextStyle: {
                 },
-                padding: [5, 15],
-                top: 23
               },
               toolbox: {
                 show: false
@@ -59,7 +57,6 @@
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-                top: 30
               },
               graphic: {
                   type:"group",

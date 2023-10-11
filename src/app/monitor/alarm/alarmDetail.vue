@@ -59,7 +59,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.alarmStatus == 'RECOVER'">
                   <hite-col :span="12">
                     <hite-form-item label="恢复时间" prop="recoverTime">
                       <hite-input :value="formatterTime(form.recoverTime)" readonly="readonly"></hite-input>

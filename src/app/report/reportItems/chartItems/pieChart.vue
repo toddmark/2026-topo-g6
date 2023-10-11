@@ -37,7 +37,6 @@
             left: 20,
             right: 20,
             bottom: 20,
-            containLabel: true
           },
           tooltip: this.data.dataSource.tooltip,
           series: [

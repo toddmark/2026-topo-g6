@@ -73,7 +73,6 @@
             subtext: '个',
             subtextStyle: {
             },
-            padding: [5, 15],
           },
           toolbox: {
             show: false

@@ -208,21 +208,19 @@
               },
               legend: {
                 type: 'scroll',
-                bottom : '8',
                 data: legendData
               },
               dataZoom: [{
                 type: 'slider',
                 orient: 'horizontal',
-                bottom: 40,
+                bottom: 20,
                 xAxisIndex: 0,
               }],
               grid: {
-                left: 40,
+                left: 20,
                 right: unitIndx * 40,
-                top: '48',
-                bottom: '80',
-                containLabel: true
+                top: 55,
+                bottom: 60,
               },
               xAxis: {
                 type: 'time',

@@ -73,7 +73,6 @@
                 subtext: this.unit,
                 subtextStyle: {
                 },
-                padding: [5, 15],
               },
               tooltip: {
                 formatter(params) {
@@ -99,7 +98,6 @@
                 left: 20,
                 right: 20,
                 bottom: 20,
-                containLabel: true
               },
               xAxis: {
                 type: 'category',

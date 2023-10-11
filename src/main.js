@@ -153,9 +153,15 @@ echarts.registerTheme('hiteTheme', {
       }
     },
   },
+  "title": {
+    padding: [2, 15],
+    left: 8,
+    top: 2
+  },
   "legend": {
     type: 'scroll',
-    padding: [5, 50],
+    padding: [2, 50],
+    top: 9,
     "textStyle": {
       color: []
     }
@@ -166,6 +172,13 @@ echarts.registerTheme('hiteTheme', {
       show: false,
       snap: true
     },
+  },
+  "grid": {
+    top: 55,
+    left: 20,
+    right: 20,
+    bottom: 60,
+    containLabel: true
   },
 });
 

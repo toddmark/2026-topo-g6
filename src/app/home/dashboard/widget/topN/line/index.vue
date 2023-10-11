@@ -58,7 +58,6 @@
                 subtext: this.unit,
                 subtextStyle: {
                 },
-                padding: [5, 15],
               },
               tooltip: {
                 formatter(params) {
@@ -77,22 +76,14 @@
               },
               legend: {
                 type: 'scroll',
-                bottom : '8',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
               },
               dataZoom: [{
                 type: 'slider',
                 orient: 'horizontal',
-                bottom: 40,
+                bottom: 20,
                 xAxisIndex: 0,
               }],
-              grid: {
-                top: 48,
-                left: 20,
-                right: 20,
-                bottom: '80',
-                containLabel: true
-              },
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),

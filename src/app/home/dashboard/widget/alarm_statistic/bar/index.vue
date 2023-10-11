@@ -73,7 +73,6 @@
                 subtext: '个',
                 subtextStyle: {
                 },
-                padding: [5, 15],
               },
               toolbox: {
                 show: false
@@ -87,7 +86,6 @@
                 left: 20,
                 right: 20,
                 bottom: 20,
-                containLabel: true
               },
               tooltip: {},
               xAxis: {

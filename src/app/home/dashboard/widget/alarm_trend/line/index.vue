@@ -85,7 +85,6 @@
                 subtext: '个',
                 subtextStyle: {
                 },
-                padding: [5, 15],
               },
               tooltip: {
                 formatter: function(params) {
@@ -102,23 +101,15 @@
               },
               legend: {
                 type: 'scroll',
-                bottom : '8',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
                 data: legendData
               },
               dataZoom: [{
                 type: 'slider',
                 orient: 'horizontal',
-                bottom: 40,
+                bottom: 20,
                 xAxisIndex: 0,
               }],
-              grid: {
-                top: 48,
-                left: 20,
-                right: 20,
-                bottom: 80,
-                containLabel: true
-              },
               xAxis: {
                 type: 'time',
                 boundaryGap: false,

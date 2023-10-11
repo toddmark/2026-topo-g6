@@ -159,22 +159,14 @@
               },
               legend: {
                 type: 'scroll',
-                bottom : '8',
                 data: legendData
               },
               dataZoom: [{
                 type: 'slider',
                 orient: 'horizontal',
-                bottom: 40,
+                bottom: 20,
                 xAxisIndex: 0,
               }],
-              grid: {
-                left: '3%',
-                right: '4%',
-                top: '48',
-                bottom: '80',
-                containLabel: true
-              },
               xAxis: {
                 type: 'time',
                 boundaryGap: false,
