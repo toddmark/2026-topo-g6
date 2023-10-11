@@ -81,10 +81,8 @@
                                 <hite-button type="primary" @click="batchImport">入库</hite-button>
                               </template>
                               <template v-slot:row="scope">
-                                <el-link type="primary" v-if="scope.column.name == 'name'"
-                                  style="color:#18AFFF">{{ scope.row.name }}</el-link>
-                                <el-link type="primary" v-if="scope.column.name == 'label'"
-                                  style="color:#18AFFF">{{ scope.row.label }}</el-link>
+                                <el-link :underline="false" type="primary" v-if="scope.column.name == 'name'">{{ scope.row.name }}</el-link>
+                                <el-link :underline="false" type="primary" v-if="scope.column.name == 'label'">{{ scope.row.label }}</el-link>
                               </template>
                             </hite-main-table>
                           </el-scrollbar>

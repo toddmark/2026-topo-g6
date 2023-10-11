@@ -7,7 +7,7 @@
           <hite-collapse-item title="基本信息" name="1">
             <main class="content" style="padding:12px 1px 1px 1px;">
               <hite-row>
-                <hite-col :span="11">
+                <hite-col :span="12">
                   <hite-form-item label="发现名称">
                     <hite-input v-model="params.label" disabled/>
                   </hite-form-item>
@@ -17,6 +17,8 @@
                   <hite-form-item label="入库方式">
                     <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'"/>
                   </hite-form-item>
+                </hite-col>
+                <hite-col :span="12">
                 </hite-col>
               </hite-row>
             </main>

@@ -67,8 +67,7 @@ export default {
         <span class="custom-tree-node">
           <span>{data.label} ({data.count})</span>
           <span class="node-btns">
-            <svg-icon icon-class="add" title="发现" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add"
-            on-click={(e) => this.openMetaDiscovery(e, data)} />
+            <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现" on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
           </span>
         </span>
       );
@@ -156,7 +155,7 @@ export default {
 
               let operation = {
                 actions: [
-                  { name: "dicovery", label: "发现", icon: "add", act: this.rowAction },
+                  { name: "dicovery", label: "发现", icon: "&#xe67b;", act: this.rowAction },
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
                   { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };
