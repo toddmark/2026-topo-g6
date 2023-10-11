@@ -90,7 +90,7 @@
                   left:"center",
                   top:"top",
                   style:{
-                    text: '全部告警总数',
+                    text: '告警总数',
                     height: 26,
                     lineHeight: 26,
                     fontSize: 14,

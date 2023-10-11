@@ -6,6 +6,7 @@ import PieChart from './pie/index.vue'
 import TableChart from './table/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import ResourceSelect from "@/app/components/resource/select/index.vue";
+import metricsService from '@/api/monitor/metricsService.js';
 
 export default {
   name: 'widgetDetail',

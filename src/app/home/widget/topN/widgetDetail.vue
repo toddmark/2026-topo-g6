@@ -2,7 +2,7 @@
   <div class="container widgetDetail-container">
     <section class="main-collapse-wrapper" v-if="step === 1">
       <section class="main-content">
-        <hite-form :model="form" :rules="rules" label-position="right" label-width="88px" ref="form" class="content-form">
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="content-form">
           <hite-collapse>
             <hite-collapse-item title="基本配置" name="1">
               <main class="content">
@@ -122,6 +122,34 @@
         </hite-form>
       </section>
     </section>
+    <hite-dialog 
+      title="性能指标项"
+      :visible.sync="newMetricsVisible" 
+      width="560px"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      @close="newMetricsVisible = false"
+      destroy-on-close
+      append-to-body>
+      <div class="dialog-wrapper">
+        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="newMetricsForm" class="dialog-form">
+          <hite-row>
+            <hite-form-item label="指标" prop="indicator">  
+              <hite-select v-model="newMetricsForm.indicator" :options="indicatorOptions" @change="indicatorChange"></hite-select>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="指标项" prop="indicatorItem">
+              <hite-select v-model="newMetricsForm.indicatorItem" :options="metricsItemsColumns"  @change="indicatorItemChange"></hite-select>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="newMetricsVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
+      </div>
+    </hite-dialog>
     <template v-if="step === 2">
       <table-chart v-if="form.showType === '1'" :settingData="form"/>
       <bar-chart v-else-if="form.showType === '2'" :settingData="form"/>
