@@ -84,7 +84,8 @@ export default {
     changeHandle(val) {
       if(!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
-      this.$emit("change", val);
+      let meta = this._getMetaClass(val);
+      this.$emit("change", val, );
     },
     getData() {
       let rt = this.root==""?"Resource": this.root;

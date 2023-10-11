@@ -48,10 +48,8 @@
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
                   <hite-form-item label="发现类型">
-                    <el-radio-group v-model="meta">
-                      <el-radio label="all">所有</el-radio>
-                      <el-radio label="custom">自定义</el-radio>
-                    </el-radio-group>
+                  <hite-radio-group v-model="meta" :options="[{value:'all', label:'所有'},{value:'custom', label:'自定义'}]">
+                  </hite-radio-group>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">

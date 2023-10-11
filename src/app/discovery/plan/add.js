@@ -28,7 +28,7 @@ export default {
       meta: "custom",
       rules: {
         label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        ipRanges: [{ required: true, message: "名称不能为空", trigger: "blur" }]
+        ipRanges: [{ required: true, message: "IP", trigger: "blur" }]
       }
     }
   },
