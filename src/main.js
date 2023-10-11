@@ -34,7 +34,10 @@ import moment from "moment";
 import * as echarts from 'echarts';
 import tools from '@/utils/tools'
 import Fragment from 'vue-fragment'
+import Contextmenu from "vue-contextmenujs"
+
 Vue.use(Fragment.Plugin)
+Vue.use(Contextmenu);
 
 echarts.registerTheme('hiteTheme', {
   color: [

@@ -213,7 +213,6 @@
     <user-prefer
       :visible="dialogUserPreferVisible"
       @update:visible="newVal => dialogUserPreferVisible = newVal"
-      @confirm="newVal => dialogUserPreferVisible = newVal"
       @close="newVal => dialogUserPreferVisible = newVal"
     />
   </div>
@@ -591,7 +590,7 @@ export default {
       margin-right: 5px;
       opacity: 0;
       animation: fadeInAnimation ease .3s;
-      animation-iteration-count: 1; 
+      animation-iteration-count: 1;
       animation-fill-mode: forwards;
       .file-success, .file-remove {
         font-size: 12px;
@@ -602,8 +601,8 @@ export default {
       }
     }
     @keyframes fadeInAnimation {
-        0% { opacity: 0; } 
-        100% { opacity: 1; } 
+        0% { opacity: 0; }
+        100% { opacity: 1; }
     }
   }
 }

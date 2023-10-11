@@ -38,8 +38,7 @@
       />
     </div>
     <div slot="footer" class="dialog-footer">
-      <hite-button @click="close">取消</hite-button>
-      <hite-button type="primary" @click="confirm">确定</hite-button>
+      <hite-button @click="close">关闭</hite-button>
     </div>
   </hite-dialog>
 </template>
@@ -67,9 +66,6 @@ export default {
     document.body.classList.add(this.themeType);
   },
   methods: {
-    confirm(val) {
-      this.$emit("confirm");
-    },
     close() {
       this.$emit("close");
     },
