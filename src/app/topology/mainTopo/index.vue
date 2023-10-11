@@ -7,7 +7,7 @@
     <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
 
     <!-- 弹窗组件 -->
-    <SyncSetVue ref="syncSetDialog" :value="syncSet"/>
+    <SyncSetVue ref="syncSetDialog" :value="syncSet" />
   </div>
 </template>
 
@@ -91,6 +91,13 @@ export default {
       if (data.config) {
         this.config = data.config;
       }
+      const { syncAll, syncElement, syncLine, syncRule } = data;
+      this.syncSet = {
+        syncAll,
+        syncElement,
+        syncLine,
+        syncRule,
+      };
 
       this.graphTitle = data.label + this.graphTitle;
 
@@ -213,9 +220,8 @@ export default {
         config: this.config,
         elements: [],
         lines: [],
+        ...this.syncSet,
       };
-
-      topologySaveData.config = this.config;
 
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
