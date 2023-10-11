@@ -68,13 +68,23 @@ export default {
           <span>{data.label} ({data.count})</span>
           <span class="node-btns">
             <svg-icon icon-class="add" title="发现" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add"
-            on-click={(e) => this.openDiscovery(e, data)} />
+            on-click={(e) => this.openMetaDiscovery(e, data)} />
           </span>
         </span>
       );
     },
-    openDiscovery(e, data){
+    openMetaDiscovery(e, data){
       this.discovery.plan.label = data.label;
+      this.discovery.plan.metaClasses = [data.name];
+      this.discovery.plan.ipRanges = [];
+      this.discovery.mode = "meta";
+      this.discovery.visible = true;
+    },
+    openResourceDiscovery(row){
+      this.discovery.plan.label = row.label;
+      this.discovery.plan.metaClasses = [row.metaClass];
+      this.discovery.plan.ipRanges= [row.ip];
+      this.discovery.mode = "resource";
       this.discovery.visible = true;
     },
     closeDiscovery(){
@@ -103,7 +113,9 @@ export default {
       
     },
     rowAction(row, index, action) {
-      if (action == "edit") {
+      if(action == "dicovery"){
+        this.openResourceDiscovery(row);
+      } else if (action == "edit") {
         this.editAction(row);
       } else if (action == "delete") {
         this.$confirm('确认删除吗?', '提示', {
@@ -144,7 +156,7 @@ export default {
 
               let operation = {
                 actions: [
-                  { name: "add", label: "发现", icon: "add", act: this.rowAction },
+                  { name: "dicovery", label: "发现", icon: "add", act: this.rowAction },
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
                   { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };

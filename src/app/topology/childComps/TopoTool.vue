@@ -100,10 +100,19 @@
                   @click="changeLayoutType(item)"
                   v-for="item in layoutOptions"
                 >
-                  {{ item.label }}
+                  <span class="icon">
+                    <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                  </span>
+                  <span class="label"> {{ item.label }} </span>
                 </p>
               </div>
-              <hite-svg-theme slot="reference" icon="#icon-yingyan" />
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-bujufangshi-fushe2',
+                  light: '#icon-fushe1',
+                }"
+              />
             </el-popover>
           </span>
         </el-tooltip>
@@ -114,7 +123,10 @@
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
                 <p @click="changeAlignType(item)" v-for="item in alignOptions">
-                  {{ item.label }}
+                  <span class="icon">
+                    <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                  </span>
+                  <span class="label"> {{ item.label }} </span>
                 </p>
               </div>
               <hite-svg-theme slot="reference" icon="#icon-yingyan" />
@@ -125,7 +137,12 @@
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
-            <hite-svg-theme icon="#icon-yingyan" />
+            <hite-svg-theme
+              :icon="{
+                dark: '#icon-beijingshezhi-2',
+                light: '#icon-beijingshezhi',
+              }"
+            />
           </span>
         </el-tooltip>
 
@@ -383,6 +400,7 @@ export default {
   margin: 2px;
   p {
     padding-left: 12px;
+    width: 140px;
     height: 34px;
     line-height: 34px;
     color: var(--basic-font-color);
@@ -391,6 +409,14 @@ export default {
     &:hover {
       color: var(--text-color-hover);
       background: var(--text-color-hover20);
+    }
+    .icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+    }
+    .label {
+      vertical-align: super;
     }
   }
 }

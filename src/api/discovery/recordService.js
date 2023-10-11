@@ -44,10 +44,25 @@ const pageRecord = (recordId, meta, params) => {
   })
 }
 
+const imports = (ids) => {
+  let params = ids;
+  if(!Array.isArray(params)){
+    params = [params];
+  }
+  return monitorRequest({
+    url: '/api/v1/discovery/record/import',
+    method: 'post',
+    data: params
+  })
+}
+
+
+
 export default {
   page,
   get,
   tree,
   pageRecord,
   getMessages,
+  imports
 }

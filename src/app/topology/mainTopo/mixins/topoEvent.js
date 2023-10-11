@@ -24,7 +24,7 @@ export default {
         if (["node", "edge", "cluster"].includes(type)) {
           const model = {
             id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-            label: `未命名_${new Date().toLocaleTimeString()}`,
+            label: `未命名_${new Date().toLocaleTimeString().substring(3)}`,
             x: evt.x - 25,
             y: evt.y - 25,
             type: "topo-node",
@@ -118,6 +118,8 @@ export default {
       graph.on("node:mouseleave", (evt) => {
         const { item } = evt;
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+        // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点
+        tooltipDom.innerHTML = '';
         graph.setItemState(item, "hover", false);
       });
 
@@ -158,6 +160,10 @@ export default {
           this.editId = id;
         }
       });
+
+      graph.on("contextmenu", (evt) => {
+        this.onContextmenu(evt);
+      })
 
       graph.on("aftercreateedge", (evt) => {
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性

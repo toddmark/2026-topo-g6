@@ -19,11 +19,11 @@ export default {
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
             return {
-              x: diff + x,
-              y: diff + y,
+              // x: diff + x,
+              // y: diff + y,
               width: diff + width,
               height: diff + height,
-              r: diff + r,
+              // r: diff + r,
             };
           },
           {
@@ -52,6 +52,7 @@ export default {
       switch (type) {
         case "preview":
           topoToolVue.isEdit = false;
+          topoToolVue.showAddList = false;
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
           break;
