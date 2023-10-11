@@ -150,7 +150,7 @@ export default {
           console.log('bgset click',);
           break;
         case "syncSet":
-          console.log('syncSet click',);
+          this.$refs["syncSetDialog"].dialogVisible = true;
           break;
         case "search":
           const item = this.graph.find('node', (node) => {

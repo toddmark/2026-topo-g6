@@ -5,6 +5,9 @@
       <div id="mountNode"></div>
     </div>
     <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
+
+    <!-- 弹窗组件 -->
+    <SyncSetVue ref="syncSetDialog" :value="syncSet"/>
   </div>
 </template>
 
@@ -14,6 +17,7 @@ import G6 from "@antv/g6";
 //组件
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
+import SyncSetVue from "../childComps/sync/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -37,20 +41,28 @@ export default {
   components: {
     TopoTool,
     RightAttrBox,
+    SyncSetVue,
   },
   data() {
     return {
       currentTopoId: null,
       graph: null,
-      topoData: { nodes: [], edges: [] },
       loading: false,
+      graphTitle: " 拓扑图",
+      editId: null,
+      // topo接口数据，没有放在一个对象里，按功能拆分
       config: {
         canvasX: 0,
         canvasY: 0,
         zoom: 1,
       },
-      graphTitle: " 拓扑图",
-      editId: null,
+      topoData: { nodes: [], edges: [] },
+      syncSet: {
+        syncAll: false,
+        syncElement: false,
+        syncLine: false,
+        syncRule: [],
+      },
     };
   },
 

@@ -73,6 +73,7 @@ export default {
   watch: {
     value: {
       handler(val) {
+        console.log("🚀 ~ handler ~ val:", val)
         this.currentValue = val;
       },
       deep: true
