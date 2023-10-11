@@ -18,13 +18,14 @@ export default {
   computed: {
   },
   created() {
-    this.plan.mode = "res_comp";
-    this.plan.importMode = "auto";
-    this.plan.method = "direct";
   },
   data() {
+    let params = JSON.parse(JSON.stringify(this.plan));
+    params.mode = "res_comp";
+    params.importMode = "auto";
+    params.method = "direct";
     return {
-      ipRanges:[],
+      params: params,
       rules:{
         ipRanges: [{ required: true, message: "IP不能为空", trigger: "blur" }]
       }
@@ -34,8 +35,7 @@ export default {
     start(){
       this.$refs.form.validate((v) => {
         if(v){
-          let params = this.plan;
-          discoveryService.start(params).then(res => {
+          discoveryService.start(this.params).then(res => {
             if(res.status == 200){
               this.close();
               this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});

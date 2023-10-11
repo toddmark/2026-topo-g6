@@ -3,19 +3,19 @@
     :close-on-press-escape="false" :close-on-click-modal="false" destroy-on-close>
     <div style="padding:2px 12px 2px 12px;">
       <hite-collapse> 
-        <hite-form ref="form" :model="plan" label-width="120px" :rules="rules">
+        <hite-form ref="form" :model="params" label-width="120px" :rules="rules">
           <hite-collapse-item title="基本信息" name="1">
             <main class="content" style="padding:12px 1px 1px 1px;">
               <hite-row>
                 <hite-col :span="11">
                   <hite-form-item label="发现名称">
-                    <hite-input v-model="plan.label" disabled/>
+                    <hite-input v-model="params.label" disabled/>
                   </hite-form-item>
                   <hite-form-item label="发现模式">
-                    <hite-radio-group v-model="plan.mode" :enum="'discovery_mode'" disabled/>
+                    <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" disabled/>
                   </hite-form-item>
                   <hite-form-item label="入库方式">
-                    <hite-radio-group v-model="plan.importMode" :enum="'discovery_import_mode'"/>
+                    <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'"/>
                   </hite-form-item>
                 </hite-col>
               </hite-row>
@@ -26,18 +26,17 @@
             <main class="content" style="padding:12px 1px 1px 1px;">
               <hite-col :span="11">
                 <hite-form-item label="发现范围">
-                  <hite-radio-group v-model="plan.method" :enum="'discovery_method'" disabled/>
+                  <hite-radio-group v-model="params.method" :enum="'discovery_method'" disabled/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="11">
-                <hite-form-item v-if="plan.method == 'recursion'" label="发现深度">
-                  <el-input-number v-model="plan.depthLimit" :min="2" :max="5" controls-position="right" />
+                <hite-form-item v-if="params.method == 'recursion'" label="发现深度">
+                  <el-input-number v-model="params.depthLimit" :min="2" :max="5" controls-position="right" />
                 </hite-form-item>
               </hite-col>
               <hite-col :span="22" :gutter="20">
-                <hite-form-item v-if="plan.method == 'direct'" label="生效IP网段" prop="ipRanges">
-                  <el-select v-model="plan.ipRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select>
-                  <!-- <el-select v-model="plan.ipRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段" :disabled="mode !='meta'"></el-select> -->
+                <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
+                  <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段" :disabled="mode !='meta'"></el-select>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="22" :gutter="20">
@@ -48,7 +47,7 @@
               </hite-col>
               <hite-col :span="22" :gutter="20">
                 <hite-form-item label="资源类型">
-                  <meta-resource v-model="plan.metaClasses" :multiple="true" disabled></meta-resource>
+                  <meta-resource v-model="params.metaClasses" :multiple="true" disabled></meta-resource>
                 </hite-form-item>
               </hite-col>
             </main>

@@ -96,16 +96,20 @@ export default {
     stop() {
     },
     format(v) {
+      let res = this.record.status;
       if (this.record.status == "processing") {
-        return "进行中";
+        res = "进行中";
       } else if (this.record.status == "interrupted") {
-        return "中断";
+        res = "中断";
       } else if (this.record.status == "failed") {
-        return "失败";
+        res = "失败";
       } else if (this.record.status == "succeed") {
-        return "成功";
+        res = "成功";
       }
-      return this.record.status;
+      this.refreshCost();
+      res = res + " 耗时:" + this.cost;
+      return res;
+      // return this.record.status;
     },
     refreshCost() {
       if (this.record.status == "processing") {
@@ -127,7 +131,16 @@ export default {
         this.$message.error("数据读取失败:" + err);
       });
     },
-    importResult(){
+    importResult(row, index){
+      recordService.imports(row.id).then(res => {
+        if(res.status == 200){
+          this.$success("导入成功");
+        }else{
+          this.$error("导入失败", res);
+        }
+      }).catch(err => {
+        this.$error("导入失败", err);
+      })
     },
     batchImport(){
     },

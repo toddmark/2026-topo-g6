@@ -36,31 +36,35 @@
                       </hite-row>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="6">
+                  <hite-col :span="12">
+                    <hite-row>
+                      <hite-col :span="12">
+                        <hite-form-item label="执行人">
+                          <el-input v-model="record.operator" disabled></el-input>
+                        </hite-form-item>
+                      </hite-col>
+                      <hite-col :span="12">
+                        <hite-form-item label="发现进度">
+                          <el-progress :text-inside="true" :stroke-width="18" :percentage="record.progress"
+                            :format="format" status="success" style="margin-top: 7px;"></el-progress>
+                        </hite-form-item>
+                      </hite-col>
+                    </hite-row>
+                  </hite-col>
+                  <!-- <hite-col :span="12">
                     <hite-form-item label="耗时">
                       <el-input v-model="cost" disabled></el-input>
                     </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="6">
-                    <hite-form-item label="执行人">
-                      <el-input v-model="record.operator" disabled></el-input>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="22">
-                    <hite-form-item label="发现进度">
-                      <el-progress :text-inside="true" :stroke-width="18" :percentage="record.progress" :format="format"
-                        status="success" style="margin-top: 7px;"></el-progress>
-                    </hite-form-item>
-                  </hite-col>
+                  </hite-col> -->
                 </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="发现信息" name="2">
-              <el-tabs type="card" style="height: calc(100vh - 490px);">
+              <el-tabs type="card" style="height: calc(100vh - 440px);">
                 <el-tab-pane label="执行结果">
                   <left-right-template :leftWidth="280" height="100%">
                     <div class="leftsideBody" slot="leftside">
-                      <div class="left-flexible-wrapper" style="max-height: calc(100vh - 540px);">
+                      <div class="left-flexible-wrapper" style="max-height: calc(100vh - 490px);">
                         <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
                           :expand-on-click-node="false" node-key="metaClass" default-expand-all
                           @current-change="metaChange" ref="tree">
@@ -72,13 +76,15 @@
                         <div class="form-wrapper" v-if="current != null">
                           <el-scrollbar>
                             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
-                              @load="loadPage" style="height: calc(100vh - 530px);">
+                              @load="loadPage" style="height: calc(100vh - 480px);">
                               <template #headers>
                                 <hite-button type="primary" @click="batchImport">入库</hite-button>
                               </template>
                               <template v-slot:row="scope">
-                                <el-link type="primary" v-if="scope.column.name == 'name'" style="color:#18AFFF">{{scope.row.name}}</el-link>
-                                <el-link type="primary" v-if="scope.column.name == 'label'" style="color:#18AFFF">{{scope.row.label}}</el-link>
+                                <el-link type="primary" v-if="scope.column.name == 'name'"
+                                  style="color:#18AFFF">{{ scope.row.name }}</el-link>
+                                <el-link type="primary" v-if="scope.column.name == 'label'"
+                                  style="color:#18AFFF">{{ scope.row.label }}</el-link>
                               </template>
                             </hite-main-table>
                           </el-scrollbar>
@@ -89,7 +95,8 @@
                 </el-tab-pane>
                 <el-tab-pane label="执行日志">
                   <div style="margin-left:10px;margin-right:10px;">
-                    <div style="background-color: rgba(23, 23, 23, 1); height:  calc(100vh - 530px); width: 100%; overflow:auto;">
+                    <div
+                      style="background-color: rgba(23, 23, 23, 1); height:  calc(100vh - 480px); width: 100%; overflow:auto;">
                       <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
                         font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                         text-align: left; line-height: 22px;">
