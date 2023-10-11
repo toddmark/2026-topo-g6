@@ -1,7 +1,6 @@
 import discoveryService from "@/api/discovery/discover.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
-
 export default {
   props: {
     plan: {

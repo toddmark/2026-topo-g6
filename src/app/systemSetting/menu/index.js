@@ -87,7 +87,6 @@ export default {
           { required: true, message: '请输入PATH', trigger: 'blur' }
         ],
       },
-      activeNames: ['1', '2', '3'],
       newAuthData: {
         rolesPrivilsSeq: 0,
         roles: [],

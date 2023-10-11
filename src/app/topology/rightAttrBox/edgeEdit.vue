@@ -1,7 +1,7 @@
 <template>
   <el-form label-position="left" ref="form" :model="form" label-width="80px">
-    <el-collapse class="collapse" v-model="activeNames" @change="handleChange">
-      <el-collapse-item title="基本信息" name="1">
+    <hite-collapse class="collapse" @change="handleChange">
+      <hite-collapse-item title="基本信息" name="1">
         <el-form-item label="链路名称">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </el-form-item>
@@ -54,11 +54,11 @@
             :max="5"
           ></el-slider>
         </el-form-item>
-      </el-collapse-item>
-      <el-collapse-item title="资源信息" name="2">
+      </hite-collapse-item>
+      <hite-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源"> </el-form-item>
-      </el-collapse-item>
-    </el-collapse>
+      </hite-collapse-item>
+    </hite-collapse>
   </el-form>
 </template>
 
@@ -68,7 +68,6 @@ export default {
 
   data() {
     return {
-      activeNames: ["1", "2", "3", "4"],
       shapeOptions: [
         { value: "1", label: "直线" },
         { value: "2", label: "弧线" },

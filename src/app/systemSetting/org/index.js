@@ -34,7 +34,6 @@ export default {
         },
         seq: 1,
         edite: false,
-        activeNames: ['1'],
         visible: false,
         toAdd: false,
         currId: null,

@@ -25,7 +25,6 @@ export default {
   },
   data() {
     return {
-      names: ['1', '2'],
       discovery: {
         version: "0.0.1"
       },

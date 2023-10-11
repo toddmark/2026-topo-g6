@@ -22,7 +22,7 @@
         </section>
       </div>
     </left-right-template>
-    <discovery-dialog v-if="discovery" @close="closeDiscovery"></discovery-dialog>
+    <discovery-dialog v-if="discovery.visible" :plan="discovery.plan" @close="closeDiscovery"></discovery-dialog>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshTree"></hite-beeper>
   </div>
 </template>

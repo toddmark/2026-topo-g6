@@ -6,7 +6,7 @@
         <hite-button type="primary" @click="save">保存</hite-button>
       </div>
       <div class="main-content">
-        <hite-collapse v-model="names">
+        <hite-collapse>
           <hite-form ref="form" :model="discovery" label-width="100px" :rules="rules">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">

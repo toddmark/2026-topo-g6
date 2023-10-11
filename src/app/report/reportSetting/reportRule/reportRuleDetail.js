@@ -51,7 +51,6 @@ export default {
           { validator: checkReportType, required: true, trigger: 'change' }
         ]
       },
-      activeNames: ['1', '2', '3'],
       reportTemplateName: '',
       selectedTemplate: null,
     }

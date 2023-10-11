@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="content-form">
-          <hite-collapse v-model="activeNames">
+          <hite-collapse>
             <hite-collapse-item title="基本配置" name="1">
               <main class="content">
                 <hite-row>

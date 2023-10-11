@@ -56,7 +56,6 @@ export default {
         ]
       },
       cronPopover: false,
-      activeNames: ['1', '2', '3'],
       dialogReportTemplateVisible: false,
       reportTemplateName: '',
       tableConfig: {

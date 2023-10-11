@@ -31,7 +31,6 @@ export default {
           { required: true, message: '请输入SQL', trigger: 'blur' }
         ],
       },
-      activeNames: ['1'],
       dialogTestVisible: false,
       testTableData: [],
       testTableDataCols: [],

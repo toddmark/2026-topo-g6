@@ -35,7 +35,6 @@ export default {
         rules: {
             
         },
-        activeNames: ['1', '2', '3', '4', '5'],
         testRules: {
           receiver: [
             { required: true, message: '请输入测试账号', trigger: 'blur' }

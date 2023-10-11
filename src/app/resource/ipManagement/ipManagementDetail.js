@@ -31,7 +31,6 @@ export default {
         },
         updatedTime: null
       },
-      activeNames: ['1', '2'],
     }
   },
   created() {

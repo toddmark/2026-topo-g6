@@ -58,7 +58,6 @@ export default {
           { required: true, validator: validateRecoverExpressions, trigger: 'change'  }
         ],
       },
-      activeNames: ['1', '2', '3'],
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       dialogIndicatorVisible: false,
       showfilterPanel: true,

@@ -39,7 +39,6 @@ export default {
           { required: true, message: '请选择告警等级', trigger: 'change' }
         ]
       },
-      activeNames: ['1', '2'],
       step: 1,
     }
   },

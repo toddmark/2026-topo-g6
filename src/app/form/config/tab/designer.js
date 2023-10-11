@@ -22,7 +22,6 @@ export default {
   },
   data() {
     return {
-      activeNames: ["layout", "basic", "advanced"],
       selectElement: null,
       buttonRules: {},
       data: {}

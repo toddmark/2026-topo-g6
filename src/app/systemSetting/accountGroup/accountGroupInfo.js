@@ -14,8 +14,6 @@ export default {
         updatedTime: ""
       },
 
-      activeName1: ['1', '2'],
-
       //账户selected表      
       currentPageAccount: 1,
       totalCountAccount: 0,

@@ -59,7 +59,6 @@ export default {
           { required: true, validator: checkIncludeList }
         ]
       },
-      activeNames: ['1', '2'],
       step: 1,
     }
   },

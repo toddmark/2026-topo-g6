@@ -1,8 +1,8 @@
 <template>
   <div class="form-designer">
     <div class="left-side">
-      <el-collapse v-model="activeNames">
-        <el-collapse-item name="layout">
+      <hite-collapse :value="['layout', 'basic', 'advanced']">
+        <hite-collapse-item name="layout">
           <template slot="title">
             <svg-icon
               icon-class="designer-layout"
@@ -29,8 +29,8 @@
               </transition-group>
             </draggable>
           </div>
-        </el-collapse-item>
-        <el-collapse-item name="basic">
+        </hite-collapse-item>
+        <hite-collapse-item name="basic">
           <template slot="title">
             <svg-icon
               icon-class="designer-basic"
@@ -57,8 +57,8 @@
               </transition-group>
             </draggable>
           </div>
-        </el-collapse-item>
-        <el-collapse-item name="advanced">
+        </hite-collapse-item>
+        <hite-collapse-item name="advanced">
           <template slot="title">
             <svg-icon
               icon-class="designer-advanced"
@@ -85,8 +85,8 @@
               </transition-group>
             </draggable>
           </div>
-        </el-collapse-item>
-      </el-collapse>
+        </hite-collapse-item>
+      </hite-collapse>
     </div>
     <el-container class="main-context">
       <el-main style="overflow-x: hidden;">
@@ -126,13 +126,13 @@
     grid-template-columns: 240px auto 350px;
     .left-side {
       border-right: 1px solid #3D4355;
-      .el-collapse {
-        .el-collapse-item {
+      .hite-collapse {
+        .hite-collapse-item {
           border-radius: 0;
           border: 0 none;
           margin-top: 0;
           border-bottom: 1px solid #3C4253;
-          .el-collapse-item__header {
+          .hite-collapse-item__header {
             padding-left: 0;
             height: 40px;
             border-radius: 0;
@@ -144,13 +144,13 @@
               display: none;
             }
           }
-          .el-collapse-item__arrow {
+          .hite-collapse-item__arrow {
             margin: 0;
           }
-          .el-collapse-item__wrap {
+          .hite-collapse-item__wrap {
             background: #313541;
             border-radius: 0;
-            .el-collapse-item__content {
+            .hite-collapse-item__content {
               padding: 0;
             }
           }

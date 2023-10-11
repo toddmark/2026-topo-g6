@@ -129,7 +129,6 @@ export default {
         sort: {},
         stripe: false
       },
-      //allEnum: ['1'],
       allEnum: [],
       enumOptions: [],
       dictionaryCache: {},

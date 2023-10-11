@@ -60,7 +60,6 @@ export default {
           { required: true, validator: checkTimeRange, trigger: 'change' }
         ]
       },
-      activeNames: ['1', '2'],
       step: 1,
       timeRangeOptions: [
         { value: '1', label: '近24小时'},

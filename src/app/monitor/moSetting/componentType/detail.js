@@ -31,9 +31,7 @@ export default {
         dataType: [
           { required: true, message: '请选择数据类型', trigger: 'change' }
         ],
-      },
-      activeNames: ['1', '2'],
-      
+      },      
       tableConfig: {
         selectMode: false,
         columns: [

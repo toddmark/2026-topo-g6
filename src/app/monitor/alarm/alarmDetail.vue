@@ -15,7 +15,7 @@
           ref="form"
           class="content-form"
         >
-          <hite-collapse v-model="activeNames">
+          <hite-collapse>
             <hite-collapse-item title="告警信息" name="1">
               <main class="content">
                 <hite-row>

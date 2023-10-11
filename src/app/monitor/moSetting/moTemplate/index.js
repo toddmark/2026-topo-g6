@@ -125,8 +125,6 @@ export default {
       },
       alarmRulePage: {},
       detectorsPageObj: {},
-      activeNames: ['1', '2'],
-      newAlarmRuleActiveNames: ['1', '2', '3'],
       dialogSetIndicatorVisible: false,
       dialogSetAlarmRuleVisible: false,
       dialogRulesVisible: false,
@@ -188,7 +186,6 @@ export default {
           { required: true, validator: validateRecoverExpressions, trigger: 'change'  }
         ],
       },
-      newAlarmRuleActiveNames: ['1', '2', '3'],
       copyForm: {
         sourceId: null,
         label: ""

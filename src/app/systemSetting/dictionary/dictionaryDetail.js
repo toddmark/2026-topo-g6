@@ -13,7 +13,6 @@ export default {
         description: '',
         options: [],
       },
-      activeNames: ['1', '2'],
       dictionaryTotalCount: 0,
       dictionaryCurrentPage: 1,
       dictionaryPageSizes: [10, 20, 30, 40],

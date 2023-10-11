@@ -67,7 +67,6 @@ export default {
           { required: true, validator: checkTimeRange, trigger: 'change' }
         ]
       },
-      activeNames: ['1', '2'],
       dialogIndicatorVisible: false,
       timeRangeOptions: [
         { value: '1', label: '近24小时'},

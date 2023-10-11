@@ -41,7 +41,6 @@ export default {
           { required: true, message: '请选择硬件类型', trigger: 'change' }
         ],
       },
-      activeNames: ['1', '2'],
     }
   },
   created() {

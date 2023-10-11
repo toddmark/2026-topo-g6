@@ -44,7 +44,6 @@ export default {
       dialogQRCodeVisible: false,
       weiXin: false,
       dingDing: false,
-      activeName1: ['1', '2'],
       rules: {
         name: [{ required: true, message: "账户名不能为空", trigger: "blur" },
         ],

@@ -55,7 +55,6 @@ export default {
           { required: true, message: '请选择性能指标项', trigger: 'change' }
         ],
       },
-      activeNames: ['1', '2'],
       step: 1,
       newMetricsVisible: false,
       newMetricsForm: {

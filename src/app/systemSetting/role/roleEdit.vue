@@ -7,7 +7,7 @@
         <hite-permission-button type="primary" permission="sso:role:add" @click="roleAdd">新增</hite-permission-button>
       </div>
       <div class="main-content">
-        <hite-collapse v-model="activeName1">
+        <hite-collapse>
           <hite-form
             ref="form"
             :model="form"

@@ -8,7 +8,6 @@ export default {
       id: null,
       form: {
       },
-      activeNames: ['1'],
     }
   },
   created() {

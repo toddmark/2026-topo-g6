@@ -27,7 +27,6 @@ export default {
           { required: true, message: '请新增选项', trigger: 'blur' }
         ]
       },
-      activeNames: ['1', '2'],
       dictionaryTotalCount: 0,
       dictionaryCurrentPage: 1,
       dictionaryPageSizes: [10, 20, 30, 40],

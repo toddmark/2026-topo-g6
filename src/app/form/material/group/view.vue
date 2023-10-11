@@ -1,6 +1,6 @@
 <template>
-  <hite-collapse v-model="defaultExpand" :style="localStyle">
-    <hite-collapse-item :title="element.label" :name="'expand'">
+  <hite-collapse :style="localStyle">
+    <hite-collapse-item :title="element.label" :name="'1'">
       <div style="margin-right: 120px">
         <div style="height: 25px"></div>
         <view-pad v-model="value" v-for="(child, index) in element.children" :key="'group_ele' + index" :mode="mode"
@@ -54,7 +54,6 @@ export default {
   },
   data() {
     return {
-      defaultExpand: ["expand"],
       shell: {
         currentValue: null,
       },

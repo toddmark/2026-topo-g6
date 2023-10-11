@@ -28,8 +28,6 @@ export default {
           { required: true, message: '请输入指标项', trigger: 'blur'  }
         ]
       },
-      activeNames: ['1', '2'],
-
       tableConfig: {
         selectMode: false,
         columns: [

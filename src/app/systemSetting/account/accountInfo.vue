@@ -17,7 +17,7 @@
         >
       </div>
       <div class="main-content">
-        <hite-collapse v-model="activeName1">
+        <hite-collapse>
           <hite-form ref="form" :model="form" label-width="100px">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">

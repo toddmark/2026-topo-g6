@@ -38,7 +38,6 @@ export default {
         ],
       },
       accountItems: null,
-      activeNames: ['1'],
       dialogAccountVisible: false,
       dialogDepartmentVisible: false,
       tempDepartmentId: null,

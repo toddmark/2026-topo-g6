@@ -19,7 +19,6 @@ export default {
   },
   data() {
     return {
-      activeNames: ["overview", "setting"],
       allTypes: [
         { value: 'text', label: '显示' },
         { value: 'enum', label: '字典' },

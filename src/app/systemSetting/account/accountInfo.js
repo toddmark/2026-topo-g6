@@ -26,7 +26,6 @@ export default {
 
       weiXin: false,
       dingDing: false,
-      activeName1: ['1', '2'],
 
       currentPageSelected: 1,
       totalCountSelected: 0,

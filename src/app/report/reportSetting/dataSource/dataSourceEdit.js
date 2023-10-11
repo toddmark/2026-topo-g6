@@ -27,7 +27,6 @@ export default {
         ],
       },
       dsForm: null,
-      activeNames: ['1'],
       initialData: null
     }
   },

@@ -15,7 +15,6 @@ export default {
   },
   data() {
     return {
-      names: ['1', '2'],
       id: this.$route.params.id,
       plan: {
       },

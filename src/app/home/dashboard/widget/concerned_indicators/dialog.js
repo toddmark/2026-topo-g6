@@ -50,7 +50,6 @@ export default {
           { required: true, message: '请选择指标项', trigger: 'change' }
         ],
       },
-      activeNames: ['1', '2'],
       dialogIndicatorVisible: false,
       tableConfig: {
         selectMode: 'single',

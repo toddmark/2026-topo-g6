@@ -23,8 +23,6 @@ export default {
         flag: null,
         roleIdList: null
       },
-
-      activeName1: ['1', '2'],
       rules: {
         name: [{ required: true, message: '请输入账户组名称', trigger: 'blur'  }],
         role: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }],

@@ -36,7 +36,6 @@ export default {
           { required: true, message: '请输入模板内容', trigger: 'blur' }
         ],
       },
-      activeNames: ['1', '2'],
       editorOption: {
         enableBasicAutocompletion: true,
         enableSnippets: true,

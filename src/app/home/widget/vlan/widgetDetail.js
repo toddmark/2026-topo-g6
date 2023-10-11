@@ -39,7 +39,6 @@ export default {
           { required: true, message: '请选择资源', trigger: 'change' }
         ],
       },
-      activeNames: ['1', '2'],
       step: 1,
     }
   },

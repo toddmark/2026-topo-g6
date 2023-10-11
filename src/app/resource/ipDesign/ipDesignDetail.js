@@ -37,10 +37,7 @@ export default {
         name: [
           { required: true, message: '请输入标识', trigger: 'blur' }
         ],
-      },
-      
-      activeNames: ['1', '2'],
-      
+      },      
       tableConfig: {
         selectMode: false,
         columns: [

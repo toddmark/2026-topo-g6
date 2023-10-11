@@ -43,7 +43,10 @@ export default {
         visible: false,
         meta: ""
       },
-      discovery: false
+      discovery: {
+        visible:false,
+        plan: {}
+      }
     }
   },
   methods: {
@@ -71,10 +74,12 @@ export default {
       );
     },
     openDiscovery(e, data){
-      this.discovery = true;
+      this.discovery.plan.label = data.label;
+      this.discovery.visible = true;
     },
     closeDiscovery(){
-      this.discovery = false;
+      this.discovery.visible = false;
+      this.discovery.plan = {};
     },
     metaChange(data) {
       this.current = data;

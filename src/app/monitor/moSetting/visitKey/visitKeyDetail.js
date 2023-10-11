@@ -23,7 +23,6 @@ export default {
         protocol: "",
         resourceClass: ""
       },
-      activeNames: ['1', '2', '3'],
     }
   },
   created() {

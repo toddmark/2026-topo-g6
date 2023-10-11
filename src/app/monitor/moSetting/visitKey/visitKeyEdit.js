@@ -77,7 +77,6 @@ export default {
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
       },
-      activeNames: ['1', '2', '3'],
       initialData: null
     }
   },

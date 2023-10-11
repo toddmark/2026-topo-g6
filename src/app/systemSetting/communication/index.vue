@@ -18,7 +18,7 @@
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
             <input type="hidden" v-model="form.id"/>
-            <hite-collapse v-model="activeNames">
+            <hite-collapse>
               <hite-collapse-item title="基本信息" name="1">
                 <main class="content">
                   <el-row>

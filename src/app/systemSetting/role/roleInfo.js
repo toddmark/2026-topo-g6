@@ -25,8 +25,6 @@ export default {
       pageSizesSelected: [15, 30, 50, 100],
       pageSizeSelected: 10,
 
-      activeName1: ['1', '2', '3'],
-
       tableConfigSelected: {
         selectMode: "null",
         columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },

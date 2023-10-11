@@ -33,7 +33,6 @@ export default {
           { required: true, message: '请选择资源类型', trigger: 'change' }
         ]
       },
-      activeNames: ['1', '2'],
       // chartTypeOptions: [
       //   { value: 'bar', label: '柱状图'},
       //   { value: 'pie', label: '饼状图'},

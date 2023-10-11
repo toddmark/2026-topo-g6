@@ -12,7 +12,7 @@
         >
       </div>
       <div class="main-content">
-        <hite-collapse v-model="activeName1">
+        <hite-collapse>
           <hite-form
             ref="form"
             :model="form"

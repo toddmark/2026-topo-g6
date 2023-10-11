@@ -6,7 +6,7 @@
         <hite-button type="primary" @click="save">保存</hite-button>
       </div>
       <div class="main-content">
-        <hite-collapse :value="['1','2']">
+        <hite-collapse>
           <hite-form ref="form" :model="plan" label-width="150px" :rules="rules">
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">

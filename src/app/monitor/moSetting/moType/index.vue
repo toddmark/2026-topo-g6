@@ -27,7 +27,7 @@
                   <el-tabs v-model="tabName" tab-position="left" class="left-tab">
                     <el-tab-pane label="概况" name="overview" class="left-tab-pane">
                       <div class="right-tab-content">
-                        <hite-collapse v-model="activeNames">
+                        <hite-collapse>
                           <hite-collapse-item :title="'基本信息'" name="1">
                             <main class="content">
                               <hite-row>
@@ -88,7 +88,7 @@
                     </el-tab-pane>
                     <el-tab-pane label="属性" name="properties" class="left-tab-pane">
                       <div class="right-tab-content">
-                        <hite-collapse v-model="activeNames">
+                        <hite-collapse>
                           <hite-collapse-item :title="meta.label" name="2">
                             <main class="content">
                               <hite-form-item label="属性">

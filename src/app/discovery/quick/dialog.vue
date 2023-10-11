@@ -1,8 +1,8 @@
 <template>
   <hite-dialog :title="'自动发现'" :visible="true" width="1000px" height="80%" :show-close="false"
     :close-on-press-escape="false" :close-on-click-modal="false" destroy-on-close>
-    <main class="content">
-      <hite-collapse :value="['1', '2']">
+    <div style="padding:2px 12px 2px 12px;">
+      <hite-collapse> 
         <hite-form ref="form" :model="plan" label-width="120px" :rules="rules">
           <hite-collapse-item title="基本信息" name="1">
             <main class="content">
@@ -57,7 +57,7 @@
           </hite-collapse-item>
         </hite-form>
       </hite-collapse>
-    </main>
+    </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="close">取消</hite-button>
       <hite-button type="primary" @click="start">开始发现</hite-button>

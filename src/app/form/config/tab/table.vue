@@ -1,6 +1,6 @@
 <template>
-  <el-collapse v-model="activeNames" class="form-table">
-    <el-collapse-item title="预览" name="overview">
+  <hite-collapse :value="['overview', 'setting']" class="form-table">
+    <hite-collapse-item title="预览" name="overview">
       <hite-static-table
           ref="table"
           :config="tableConfig"
@@ -8,8 +8,8 @@
           v-if="showTable"
         >
       </hite-static-table>
-    </el-collapse-item>
-    <el-collapse-item title="设置" name="setting">
+    </hite-collapse-item>
+    <hite-collapse-item title="设置" name="setting">
       <div class="setting-wrapper">
         <div class="column-main">
           <el-form label-width="70px" :model="form" :rules="rules" style="display: flex; justify-content: left;">
@@ -125,8 +125,8 @@
           <hite-button type="primary" @click="confirmText">确定</hite-button>
         </div>
       </hite-dialog>
-    </el-collapse-item>
-  </el-collapse>
+    </hite-collapse-item>
+  </hite-collapse>
 </template>
 
 <script src="./table.js"></script>

@@ -54,7 +54,6 @@ export default {
           { required: true, message: '请输入类型', trigger: 'blur' }
         ],
       },
-      activeNames: ['1', '2', '3'],
       initialData: null,
       newMetricsVisible: false,
       dialogIndicatorVisible: false,

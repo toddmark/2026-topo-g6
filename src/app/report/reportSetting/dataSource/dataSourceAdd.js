@@ -26,7 +26,6 @@ export default {
           { required: true, message: '请输入数据源名称', trigger: 'blur' }
         ],
       },
-      activeNames: ['1'],
       initialData: null
     }
   },

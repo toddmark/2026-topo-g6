@@ -69,7 +69,6 @@ export default {
           { required: true, validator: checkIncludeList }
         ]
       },
-      activeNames: ['1', '2'],
     }
   },
   created() {

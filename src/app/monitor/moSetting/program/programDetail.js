@@ -31,7 +31,6 @@ export default {
         description: "",
         programIndicatorDataList: []
       },
-      activeNames: ['1', '2', '3'],
       switchStatus: {}
     }
   },

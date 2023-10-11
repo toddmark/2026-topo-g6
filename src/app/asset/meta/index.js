@@ -85,7 +85,6 @@ export default {
           { required: true, message: '请选择数据类型', trigger: 'change' }
         ],
       },
-      activeNames: ['1', '2', '3', '4'],
       code: '',
       tableConfigBase: {
         selectMode: false,
@@ -302,10 +301,6 @@ export default {
               this.propertiesValues[item.source].push(item)
             }
           })
-          this.activeNames = ['1', '2', '3', '4']
-          for(let i = 5; i < Object.keys(this.propertiesValues).length + 5; i++) {
-            this.activeNames.push(i + '')
-          }
           this.$nextTick(() => {
             this.originalData = JSON.stringify(this.asset)
             this.$refs.tree.setCurrentKey(this.asset.name);
