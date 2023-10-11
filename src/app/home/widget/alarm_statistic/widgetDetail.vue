@@ -99,5 +99,20 @@
       height: 32px;
       line-height: 32px;
     }
+    .urgency {
+      color: #F84040;
+    }
+    .senior {
+      color: #AC2DE9;
+    }
+    .lurgency {
+      color: #F88240;
+    }
+    .general {
+      color: #F2EB40;
+    }
+    .hint {
+      color: #44B2FF;
+    }
   }
 </style>

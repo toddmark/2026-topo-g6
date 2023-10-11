@@ -73,6 +73,8 @@ export default {
       this.sort = this.config.sort;
     },
     initSearch(columns) {
+      this.search.filters = []
+      this.search.mode = "keywords"
       this.search.columns.splice(0, this.search.columns.length);
       if (columns != null && columns.length > 0) {
         for (let column of columns) {

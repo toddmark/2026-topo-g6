@@ -94,12 +94,29 @@
 <script src="./dialog.js"></script>
 
 <style lang="scss" scoped>
-  .input-number-item {
-    display: flex;
-    .input-number-input {
-      flex: 1;
-      margin-left: 4px;
-      margin-right: 4px;
+  .widgetDialog-container {
+    .input-number-item {
+      display: flex;
+      .input-number-input {
+        flex: 1;
+        margin-left: 4px;
+        margin-right: 4px;
+      }
+    }
+    .urgency {
+      color: #F84040;
+    }
+    .senior {
+      color: #AC2DE9;
+    }
+    .lurgency {
+      color: #F88240;
+    }
+    .general {
+      color: #F2EB40;
+    }
+    .hint {
+      color: #44B2FF;
     }
   }
 </style>

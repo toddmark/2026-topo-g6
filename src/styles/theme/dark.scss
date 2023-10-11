@@ -55,10 +55,10 @@ body.dark {
   --el-tree-node__content-hover-bg: #3B404D;
 
   //* radio
+  --el-radio-button__inner-border: none;
+  --el-radio-button__inner-active-border: none;
   --el-radio-button__inner-bg: #5F6B7A;
   --el-radio-button__inner-active-bg:#147BF4;
-  --el-radio-button__inner-border-color: #5F6B7A;
-  --el-radio-button__inner-border-active-color: #147BF4;
   --el-radio-button__inner-color: #FFFFFF;
   --el-radio-button__inner-active-color: #FFFFFF;
 

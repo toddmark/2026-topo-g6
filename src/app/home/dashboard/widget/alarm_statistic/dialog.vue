@@ -87,6 +87,10 @@
 
 <style lang="scss" scoped>
   .widgetDialog-container {
+    .show-type-icon {
+      height: 32px;
+      line-height: 32px;
+    }
     .urgency {
       color: #F84040;
     }

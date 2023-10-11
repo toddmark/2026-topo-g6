@@ -109,6 +109,21 @@
         margin-right: 4px;
       }
     }
+    .urgency {
+      color: #F84040;
+    }
+    .senior {
+      color: #AC2DE9;
+    }
+    .lurgency {
+      color: #F88240;
+    }
+    .general {
+      color: #F2EB40;
+    }
+    .hint {
+      color: #44B2FF;
+    }
   }
 </style>
 <style lang="scss">
