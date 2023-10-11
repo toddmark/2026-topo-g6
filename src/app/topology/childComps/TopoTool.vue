@@ -137,7 +137,12 @@
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
-            <hite-svg-theme icon="#icon-yingyan" />
+            <hite-svg-theme
+              :icon="{
+                dark: '#icon-beijingshezhi-2',
+                light: '#icon-beijingshezhi',
+              }"
+            />
           </span>
         </el-tooltip>
 

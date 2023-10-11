@@ -33,11 +33,12 @@ import {
 // mixins
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
+import contextmenu from "./mixins/contextmenu/index";
 import { getTopology, topologySave } from "@/api/topology";
 
 export default {
   name: "MainTopoIndex",
-  mixins: [emitToolsClick, topoEvent],
+  mixins: [emitToolsClick, topoEvent, contextmenu],
   components: {
     TopoTool,
     RightAttrBox,
@@ -280,6 +281,7 @@ export default {
       if (this.graph) {
         this.graph.destroy();
       }
+      this.$refs["topoTool"].isEdit = false;
       this.getTopologyData(id);
     },
 
