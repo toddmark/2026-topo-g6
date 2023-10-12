@@ -109,8 +109,8 @@
               <hite-svg-theme
                 slot="reference"
                 :icon="{
-                  dark: '#icon-bujufangshi-fushe2',
-                  light: '#icon-fushe1',
+                  dark: '#icon-bujufangshi2',
+                  light: '#icon-a-ziyuan2',
                 }"
               />
             </el-popover>
@@ -129,7 +129,7 @@
                   <span class="label"> {{ item.label }} </span>
                 </p>
               </div>
-              <hite-svg-theme slot="reference" icon="#icon-yingyan" />
+              <hite-svg-theme slot="reference" :icon="{dark: '#icon-duiqifangshi2', light: '#icon-duiqifangshi1'}" />
             </el-popover>
           </span>
         </el-tooltip>

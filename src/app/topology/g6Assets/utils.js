@@ -1,3 +1,6 @@
+import { topoNodeData } from "../constant";
+
+
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
@@ -20,12 +23,17 @@ const nodesToServer = (g6NodesData) => {
 const nodesToG6 = (serverNodesData) => {
   const result = [];
   serverNodesData.forEach((item) => {
-    const { x, y, width, height, img, label, id } = item;
+    const { x, y, width, height, img, label, id, config } = item;
+    if (!config) {
+      item.config = topoNodeData.config;
+    }
     let node = {
+      ...topoNodeData,
       ...item,
       id: id.toString()
     };
     node.type = item.type === 'node' ? "topo-node" : "";
+    console.log("🚀 ~ serverNodesData.forEach ~ node:", node)
     result.push(node);
   });
   return result;

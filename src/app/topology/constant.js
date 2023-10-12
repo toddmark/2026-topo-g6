@@ -66,3 +66,32 @@ export const layoutOptions = [
     icon: { dark: '#icon-bujufangshi-tongxinyuan2', light: '#icon-bujufangshi-tongxinyuan1' },
   },
 ];
+
+export const topoNodeData = {
+  id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+  label: `未命名_${new Date().toLocaleTimeString().substring(3)}`,
+  type: "topo-node",
+  width: 50,
+  height: 50,
+  style: {
+    "text": {
+      color: "#eee",
+    },
+  },
+  labelCfg: {},
+  img: "topology_node_default",
+  config: {
+    tipInfo: [],
+    contextMenuInfo: [],
+    performance: {},
+  },
+  // "name": "string",
+  // "parentId": 0,
+  // "resourceClass": "string",
+  // "resourceId": 0,
+  // "resourceType": "string",
+  "showHalo": false,
+  "showLabel": true,
+  // "topologyId": 0,
+
+}

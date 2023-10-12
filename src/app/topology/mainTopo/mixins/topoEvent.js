@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
+import { topoNodeData } from "../../constant";
 
 export default {
   methods: {
@@ -23,33 +24,9 @@ export default {
         const type = this.$refs["topoTool"].dragElementType;
         if (["node", "edge", "cluster"].includes(type)) {
           const model = {
-            id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-            label: `未命名_${new Date().toLocaleTimeString().substring(3)}`,
+            ...topoNodeData,
             x: evt.x - 25,
             y: evt.y - 25,
-            type: "topo-node",
-            width: 50,
-            height: 50,
-            style: {
-              "text": {
-                color: "#eee",
-              },
-            },
-            labelCfg: {},
-            img: "topology_node_default",
-            config: {
-              tipInfo: [],
-              contextMenuInfo: [],
-              performance: {},
-            },
-            // "name": "string",
-            // "parentId": 0,
-            // "resourceClass": "string",
-            // "resourceId": 0,
-            // "resourceType": "string",
-            "showHalo": false,
-            "showLabel": true,
-            // "topologyId": 0,
           };
           graph.addItem("node", model);
         }

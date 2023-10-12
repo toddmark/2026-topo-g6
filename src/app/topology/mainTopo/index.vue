@@ -8,6 +8,7 @@
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" :value="syncSet" />
+    <BackgroundSetVue />
   </div>
 </template>
 
@@ -18,6 +19,7 @@ import G6 from "@antv/g6";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import SyncSetVue from "../childComps/sync/index.vue";
+import BackgroundSetVue from "../childComps/backgroundSet.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -43,6 +45,7 @@ export default {
     TopoTool,
     RightAttrBox,
     SyncSetVue,
+    BackgroundSetVue,
   },
   data() {
     return {
