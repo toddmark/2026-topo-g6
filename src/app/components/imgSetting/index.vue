@@ -116,7 +116,7 @@ export default {
         }
         const formData = new FormData()
         formData.append('file', file)
-        iconService.upload(formData, this.category).then(res => {
+        iconService.upload(formData, this.category, this.autoCommit).then(res => {
           if (res.status == 200) {
             this.deleteCache(this.icon);
             this.icon = res.data;

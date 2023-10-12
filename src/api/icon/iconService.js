@@ -2,14 +2,15 @@
 import {opsRequest} from '@/api/restful-api'
 import server from '@/api/server.js'
 
-const upload = (data, category) => {
+const upload = (data, category, autoCommit) => {
+  let url = '/api/v1/icon/upload?category='+category;
+  if(autoCommit == true){
+    url = url + "&autoCommit=true";
+  }
   return opsRequest({
-    url: '/api/v1/icon/upload',
+    url: url,
     method: 'post',
-    data: data,
-    params: {
-      category
-    }
+    data: data
   })
 }
 

@@ -448,7 +448,18 @@ Vue.mixin({
         return res;
       }
     },
-
+    _getEnum(name){
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      return dictionaryCache[name];
+    },
+    _getOptions(name){
+      let em = this._getEnum(name);
+      if(em == null){
+        return [];
+      }else{
+        return em.options;
+      }
+    },
     randomName(length, chars) {
       if (!length) {
         length = 8;

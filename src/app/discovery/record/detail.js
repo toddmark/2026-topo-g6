@@ -1,6 +1,5 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
-import formService from '@/api/form/formService.js';
 
 export default {
   props: {
@@ -17,6 +16,7 @@ export default {
     return {
       record: {},
       cost: "",
+      topic: "monitor_discovery_result_" + this.$route.params.id,
       treeProps: { children: 'children', label: (data) => {
         let label = "";
         if(data.metaClass == "Resource"){
@@ -110,6 +110,12 @@ export default {
       res = res + " 耗时:" + this.cost;
       return res;
       // return this.record.status;
+    },
+    refresh(){
+      this.load();
+      if (this.record.status == "processing") {
+        this.cost = this._formatDuration(this.record.startTime);
+      }
     },
     refreshCost() {
       if (this.record.status == "processing") {
