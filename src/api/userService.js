@@ -78,6 +78,13 @@ const delMessage = (idList) => {
 }  
 
 
+const queryAllUserInfo = (type) => {
+  return opsRequest({
+    url: '/api/v1/sso/user/queryAllUserInfo',
+    method: 'get'
+  })
+}
+
 export default {
   login,
   getInfo,
@@ -89,4 +96,5 @@ export default {
   readMessage,
   readAllMessage,
   delMessage,
+  queryAllUserInfo,
 }

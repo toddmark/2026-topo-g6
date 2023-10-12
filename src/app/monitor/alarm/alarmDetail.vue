@@ -210,8 +210,8 @@
                     </div>
                     <div class="msg-body">
                       <div class="confirm-avatar">
-                        <img :src="'ops/api/v1/icon/download/' + item.avatar" v-if="item.avatar" style="height: 100%; width: 100%;" />
-                        <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" />
+                        <img v-if="_getAvatar(item.account) != ''" :src="'ops/api/v1/icon/download/' + _getAvatar(item.account)" style="height: 100%; width: 100%;" />
+                        <!-- <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" /> -->
                       </div>
                       <div class="confirm-msg">
                         {{ item.confirmInfo }}

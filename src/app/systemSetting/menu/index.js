@@ -353,7 +353,6 @@ export default {
           }).then(() => {
             this.$refs.imgSetting.confirm();
             menuService.saveMenu(this.treeData).then(res => {
-              debugger
               if (res.status === 200) {
                 this.$success("保存成功");
                 location.reload()

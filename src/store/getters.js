@@ -8,6 +8,7 @@ const getters = {
   avatar: state => state.user.avatar,
   name: state => state.user.name,
   userInfo: state => state.user.userInfo,
+  accountsCache: state => state.user.accountsCache,
   introduction: state => state.user.introduction,
   roles: state => state.user.roles,
   accountMap: state => state.user.accountMap,

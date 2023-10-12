@@ -94,7 +94,6 @@ export default {
       this.currentValue.syncRule.splice(index, 1);
     },
     setCache(a,b,c){
-      debugger;
     }
   },
 };

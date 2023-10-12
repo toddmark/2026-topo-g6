@@ -436,6 +436,18 @@ Vue.mixin({
       res = res + s + "秒";
       return res;      
     },
+    _getAvatar(account){
+      let info = this.$store.getters.accountsCache[account];
+      if(info == null){
+        return ""
+      }else{
+        let res = info.avatar;
+        if(res == null){
+          res = "";
+        }
+        return res;
+      }
+    },
 
     randomName(length, chars) {
       if (!length) {

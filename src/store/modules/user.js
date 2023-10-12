@@ -9,7 +9,8 @@ const state = {
   permissions: '',
   roles: [],
   userInfo: '',
-  accountMap: ''
+  accountMap: '',
+  accountsCache: {}
 }
 
 const mutations = {
@@ -33,6 +34,9 @@ const mutations = {
   },
   SET_ACCOUNT_MAP: (state, accountMap) => {
     state.accountMap = accountMap
+  },
+  SET_ACCOUNTS_CACHE: (state, accountsCache) => {
+    state.accountsCache = accountsCache
   },
 }
 
@@ -123,6 +127,13 @@ const actions = {
   setAccountMap({ commit }, accountMap) {
     return new Promise(resolve => {
       commit('SET_ACCOUNT_MAP', accountMap)
+      resolve()
+    })
+  },
+
+  setAccountsCache({ commit }, accountsCache) {
+    return new Promise(resolve => {
+      commit('SET_ACCOUNTS_CACHE', accountsCache)
       resolve()
     })
   }

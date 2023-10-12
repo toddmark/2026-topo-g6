@@ -1,11 +1,12 @@
 import dictionaryService from './systemSetting/dictionary/dictionaryService.js';
 import metaService from './cmdb/metaService.js';
 import assetService from "@/api/cmdb/assetService";
+import userService from "@/api/userService.js";
 import store from "@/store/index.js";
 
 const init = () => {
   return new Promise((resolve, reject) => {
-    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()]).then(res => {
+    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()], loadAllUserInfo()).then(res => {
       resolve(res)
     }).catch(err => {
       reject(err);
@@ -101,10 +102,31 @@ const loadComponentMeta = () => {
   });
 }
 
+const loadAllUserInfo = () => {
+  return new Promise((resolve, reject) => {
+    userService.queryAllUserInfo().then(res => {
+      if (res.status == 200) {
+        let rows = res.data;
+        let map = {};
+        for (let row of rows) {
+          map[row.accountName] = row;
+        }
+        store.dispatch('user/setAccountsCache', map);
+        resolve(true);
+      } else {
+        reject(res.message);
+      }
+    }).catch(err => {
+      reject(err);
+    });
+  });
+}
+
 export default {
   init,
   loadDictionary,
   loadResourceMeta,
   loadComponentMeta,
   loadAssetMeta,
+  loadAllUserInfo,
 }
