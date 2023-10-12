@@ -35,7 +35,7 @@ const TopoNode = () => {
             name: 'circle-shape',
           });
         }
-        console.log('width', width, label, img, x, y);
+
         group.addShape('image', {
           attrs: {
             x: 0.5,

@@ -33,7 +33,7 @@ const nodesToG6 = (serverNodesData) => {
       id: id.toString()
     };
     node.type = item.type === 'node' ? "topo-node" : "";
-    console.log("🚀 ~ serverNodesData.forEach ~ node:", node)
+
     result.push(node);
   });
   return result;

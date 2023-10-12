@@ -203,7 +203,7 @@
           </span>
         </el-tooltip>
 
-        <el-divider class="add-item-divider"></el-divider>
+        <!-- <el-divider class="add-item-divider"></el-divider>
 
         <el-tooltip content="集群" placement="right">
           <span
@@ -233,7 +233,7 @@
           </span>
         </el-tooltip>
 
-        <el-divider class="add-item-divider"></el-divider>
+        <el-divider class="add-item-divider"></el-divider> -->
       </div>
     </transition>
   </div>

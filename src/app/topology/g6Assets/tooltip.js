@@ -29,50 +29,26 @@ const tooltip = () => {
       if (!config) {
         return '';
       }
-      let resourcePanel = {};
+
+      let liHtml = '';
+
       if (config.tipInfo) {
+        const renderLiItem = (item) => {
+          return `<li class="tip-item" data-attr="${item.name}">
+          <span class="label">${item.label}：</span><span class="value">
+            <i class="el-icon-loading"></i>
+          </span>
+        </li>`;
+        }
+
         try {
           config.tipInfo.forEach(item => {
             const itemPanel = JSON.parse(item);
-            resourcePanel[itemPanel.name] = itemPanel.label;
+            liHtml += renderLiItem(itemPanel);
           })
         } catch (error) {
 
         }
-      }
-
-      const renderLiItem = (name) => {
-        return `<li class="tip-item" data-attr="${name}">
-          <span class="label">${resourcePanel[name]}：</span><span class="value">
-            <i class="el-icon-loading"></i>
-          </span>
-        </li>`;
-      }
-
-      let liHtml = '';
-      if (resourcePanel['resource.label']) {
-        liHtml += renderLiItem('resource.label');
-      }
-      if (resourcePanel['resource.ip']) {
-        liHtml += renderLiItem('resource.ip');
-      }
-      if (resourcePanel['resource.metaClass']) {
-        liHtml += renderLiItem('resource.metaClass');
-      }
-      if (resourcePanel['resource.model']) {
-        liHtml += renderLiItem('resource.model');
-      }
-      if (resourcePanel['switch_devperf.cpuUsage']) {
-        liHtml += renderLiItem('switch_devperf.cpuUsage');
-      }
-      if (resourcePanel['switch_devperf.memUsage']) {
-        liHtml += renderLiItem('switch_devperf.memUsage');
-      }
-      if (resourcePanel['resource.workingState']) {
-        liHtml += renderLiItem('resource.workingState');
-      }
-      if (resourcePanel['system.upTime']) {
-        liHtml += renderLiItem('system.upTime');
       }
 
       // 当mouseenter 触发后，会从服务端获取数据写入tooltip，由于tooltip会继续触发，所以需要判断data-server是否已被写入标记
