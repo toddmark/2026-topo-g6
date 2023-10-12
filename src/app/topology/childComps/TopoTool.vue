@@ -187,9 +187,6 @@
       </el-input>
     </div>
 
-    <div style="width: 300px; height: 100px">
-      <hite-lottie :options="lottieOptions" />
-    </div>
     <!-- left -->
     <transition name="panel-left">
       <div class="add-list" v-show="showAddList">
@@ -244,14 +241,10 @@
 
 <script lang="ts">
 import { alignOptions, layoutOptions } from "../constant";
-import jsonData from "./test.json";
 export default {
   name: "TopoTool",
   data() {
     return {
-      lottieOptions: {
-        jsonData,
-      },
       activeType: false,
       showAddList: false,
       dragElementType: "",
