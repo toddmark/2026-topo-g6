@@ -22,8 +22,12 @@ const nodesToServer = (g6NodesData) => {
 
 const nodesToG6 = (serverNodesData) => {
   const result = [];
+  const allX = [];
+  const allY = [];
   serverNodesData.forEach((item) => {
     const { x, y, width, height, img, label, id, config } = item;
+    allX.push(x);
+    allY.push(y);
     if (!config) {
       item.config = topoNodeData.config;
     }
@@ -33,9 +37,23 @@ const nodesToG6 = (serverNodesData) => {
       id: id.toString()
     };
     node.type = item.type === 'node' ? "topo-node" : "";
-
     result.push(node);
   });
+
+  // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
+  const nodesWithoutPos = result.filter(item => item.x === null || item.y === null);
+  if (nodesWithoutPos.length > 0) {
+    const minX = Math.min(...allX);
+    const maxY = Math.max(...allY);
+
+    result.forEach((item, index) => {
+      if (item.x === null || item.y === null) {
+        item.x = index * 100 + minX;
+        item.y = maxY + 200;
+      }
+    })
+  }
+
   return result;
 }
 
