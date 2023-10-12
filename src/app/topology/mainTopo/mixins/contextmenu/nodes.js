@@ -8,7 +8,7 @@ export const getNodes = (mainTopo, item) => {
     result.push({
       label: item,
       onClick: () => {
-        mainTopo.$message.info('click');
+        mainTopo.$message.info('click '+ item);
       },
     })
   })

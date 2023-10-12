@@ -7,6 +7,10 @@ export default {
       event.preventDefault();
       event.stopPropagation();
 
+      // 编辑态没有右键
+      if (this.$refs["topoTool"].isEdit) {
+        return;
+      }
 
       let items = [];
       if (event.item) {
