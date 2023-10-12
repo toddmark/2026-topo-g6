@@ -18,6 +18,7 @@
         </el-form-item>
         <el-form-item label="节点图片">
           <img-setting
+            :auto-commit="true"
             @change="updateNodeInfo"
             ref="imgSetting"
             v-model="form.img"

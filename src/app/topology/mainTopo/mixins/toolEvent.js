@@ -148,7 +148,7 @@ export default {
           this.changeLabelColor(topoToolVue.pickerColor);
           break;
         case "bgSet":
-          console.log('bgset click',);
+          this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
         case "syncSet":
           this.$refs["syncSetDialog"].dialogVisible = true;

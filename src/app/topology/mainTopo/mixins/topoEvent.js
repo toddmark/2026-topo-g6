@@ -27,6 +27,7 @@ export default {
             ...topoNodeData,
             x: evt.x - 25,
             y: evt.y - 25,
+            id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
           };
           graph.addItem("node", model);
         }
@@ -52,7 +53,8 @@ export default {
 
         // 处理 tooltip 中的数据展示
         const { config, resourceId } = item.getModel();
-        if (resourceId) {
+        const mode = graph.getCurrentMode();
+        if (resourceId && mode === 'default') {
           try {
             const params = config.tipInfo.map(item => {
               return JSON.parse(item).name

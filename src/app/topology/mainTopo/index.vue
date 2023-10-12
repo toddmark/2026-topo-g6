@@ -2,13 +2,19 @@
   <div class="main-topo-container" v-loading="loading">
     <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" />
     <div class="topo-graph">
-      <div id="mountNode"></div>
+      <div
+        id="mountNode"
+        :style="
+          config.backgroundSet.switch &&
+          `background: ${config.backgroundSet.color};`
+        "
+      ></div>
     </div>
     <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" :value="syncSet" />
-    <BackgroundSetVue />
+    <BackgroundSetVue ref="backgroundSetDialog" :value="config.backgroundSet" />
   </div>
 </template>
 
@@ -59,6 +65,12 @@ export default {
         canvasX: 0,
         canvasY: 0,
         zoom: 1,
+        backgroundSet: {
+          switch: false,
+          color: "#eee",
+          bgImg: "",
+          floatImg: "",
+        },
       },
       topoData: { nodes: [], edges: [] },
       syncSet: {
@@ -93,7 +105,7 @@ export default {
       }
 
       if (data.config) {
-        this.config = data.config;
+        this.config = Object.assign(this.config, data.config);
       }
       const { syncAll, syncElement, syncLine, syncRule } = data;
       this.syncSet = {

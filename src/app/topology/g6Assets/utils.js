@@ -37,6 +37,7 @@ const nodesToG6 = (serverNodesData) => {
       id: id.toString()
     };
     node.type = item.type === 'node' ? "topo-node" : "";
+    node.img = img || topoNodeData.img;
     result.push(node);
   });
 

@@ -68,7 +68,6 @@ export const layoutOptions = [
 ];
 
 export const topoNodeData = {
-  id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
   label: `未命名_${new Date().toLocaleTimeString().substring(3)}`,
   type: "topo-node",
   width: 50,

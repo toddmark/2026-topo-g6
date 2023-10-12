@@ -582,17 +582,18 @@
 .el-tabs {
   &.el-tabs--left {
     .el-tabs__header {
-      background: #414654;
+      background: var(--main-content-bg-color);
       margin-right: 0;
       padding-top: 16px;
       padding-bottom: 16px;
 
       .el-tabs__nav-wrap.is-left::after {
-        display: none;
+        // display: none;
+        background: var(--main-content-bg-color);
       }
 
       .el-tabs__active-bar.is-left {
-        display: none;
+        // display: none;
       }
 
       .el-tabs__item {
@@ -600,11 +601,11 @@
         height: 36px;
         font-size: 14px;
         font-weight: 400;
-        color: #FFFFFF;
+        color: var(--text-color);
         line-height: 36px;
 
         &.is-active {
-          background: $collapse-item-tabs-background;
+          background: rgba(20,123,244,0.2);
           color: #39ADFF;
         }
       }
@@ -612,7 +613,7 @@
 
     .el-tabs__content {
       padding: 8px;
-      background: $collapse-item-tabs-background;
+      background: var(--main-content-bg-color);
     }
   }
 
