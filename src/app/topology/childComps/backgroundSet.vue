@@ -18,7 +18,7 @@
           <div class="img-list">
             <el-radio
               v-for="item in bgImgList"
-              v-model="radio"
+              v-model="backgroundSet.bgImg"
               :label="item.code"
             >
               <div
@@ -109,7 +109,7 @@ export default {
         }
         const formData = new FormData();
         formData.append("file", file);
-        iconService.upload(formData, this.uploadCategory).then((res) => {
+        iconService.upload(formData, this.uploadCategory, true).then((res) => {
           if (res.status == 200) {
             this.$success("上传成功", res);
           } else {
