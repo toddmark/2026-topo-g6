@@ -5,7 +5,7 @@
         <div class="tab-content">
           <el-form :inline="true">
             <el-form-item label="纯色背景">
-              <el-switch v-model="backgroundSet.switch"> </el-switch>
+              <el-switch v-model="backgroundSet.usePureColor"> </el-switch>
             </el-form-item>
             <el-form-item label="选择颜色">
               <el-color-picker
@@ -15,22 +15,36 @@
               ></el-color-picker>
             </el-form-item>
           </el-form>
-          <div class="img-list">
+          <div class="imglist-container">
             <el-radio
               v-for="item in bgImgList"
               v-model="backgroundSet.bgImg"
               :label="item.code"
+              :disabled="backgroundSet.usePureColor"
             >
               <div
-                class="img-container"
+                class="img-item"
                 :style="`background-image: url(/ops/api/v1/icon/download/${item.code});`"
-              ></div>
+              >
+                <p class="img-filename" :title="item.fileName">
+                  {{
+                    item.fileName.length > 20
+                      ? `${item.fileName.substring(
+                          0,
+                          8
+                        )}...${item.fileName.substring(
+                          item.fileName.length - 8
+                        )}`
+                      : item.fileName
+                  }}
+                </p>
+              </div>
             </el-radio>
           </div>
         </div>
       </el-tab-pane>
       <el-tab-pane label="地图">
-        <div class="tab-content"></div>
+        <div class="tab-content">开发中。。。</div>
       </el-tab-pane>
       <el-tab-pane label="上传">
         <div class="tab-content">
@@ -92,7 +106,11 @@ export default {
     getTopologyBg() {
       iconService.queryIconList(this.uploadCategory).then((res) => {
         if (res.data) {
-          this.bgImgList = res.data.rows;
+          if (this.uploadCategory === "topology.bg") {
+            this.bgImgList = res.data.rows;
+          } else {
+            this.floatImgList = res.data.rows;
+          }
         }
       });
     },
@@ -112,6 +130,7 @@ export default {
         iconService.upload(formData, this.uploadCategory, true).then((res) => {
           if (res.status == 200) {
             this.$success("上传成功", res);
+            this.getTopologyBg();
           } else {
             this.$error("上传失败", res);
           }
@@ -140,17 +159,37 @@ export default {
   padding-top: 20px;
   padding-left: 16px;
   height: 500px;
+  overflow: auto;
 }
 .upload-form {
   width: 400px;
 }
-.img-list {
-  .img-container {
+.imglist-container {
+  display: flex;
+  flex-wrap: wrap;
+  .img-item {
+    margin-bottom: 20px;
     width: 200px;
     height: 120px;
+    border: 1px solid #eff1f4;
+    border-radius: 4px;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+  }
+  .img-filename {
+    width: 167px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    top: 127px;
+    left: 15px;
+    color: var(--text-color);
+    height: 15px;
+  }
+  ::v-deep .el-radio__input {
+    position: relative;
+    top: 144px;
   }
 }
 </style>

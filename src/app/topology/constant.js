@@ -44,6 +44,7 @@ export const layoutOptions = [
   {
     value: "dagre",
     label: "树形",
+    icon: { dark: '#icon-bujufangshi2', light: '#icon-a-ziyuan2'},
   },
   {
     value: "radial",

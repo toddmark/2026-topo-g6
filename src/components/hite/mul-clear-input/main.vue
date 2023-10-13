@@ -196,6 +196,7 @@ export default {
     padding-left: 8px;
     padding-right: 8px;
     margin-left: 6px;
+    width: 95%;
     height: 30px;
     line-height: 30px;
     .tag-item-text {

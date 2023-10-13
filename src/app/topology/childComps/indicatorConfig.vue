@@ -16,12 +16,11 @@
         </el-slider>
       </hite-col>
       <hite-col :push="1" :span="2">
-        <el-button
-          class="reverse-btn"
-          icon="el-icon-refresh"
-          circle
-          @click="reverseClick"
-        ></el-button>
+        <div class="reverse-btn" @click="reverseClick">
+          <svg class="hite-iconfont">
+            <use xlink:href="#icon-qiehuan"></use>
+          </svg>
+        </div>
       </hite-col>
       <div class="scale">
         <span class="start">{{ config.rangeMin }}</span>
@@ -184,9 +183,17 @@ export default {
   font-size: 14px;
 }
 .reverse-btn {
+  display: inline-block;
+  padding: 2px;
+  width: 28px;
+  height: 28px;
   position: relative;
-  top: 12px;
+  top: 14px;
   z-index: 1;
+  border-radius: 2px;
+  border: 1px solid #D9D9D9;
+  transform: scale(0.7);
+  cursor: pointer;
 }
 .scale {
   width: 100%;

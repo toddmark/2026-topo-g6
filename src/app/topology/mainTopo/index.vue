@@ -3,10 +3,12 @@
     <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" />
     <div class="topo-graph">
       <div
+        class="mount-node"
         id="mountNode"
         :style="
-          config.backgroundSet.switch &&
-          `background: ${config.backgroundSet.color};`
+          config.backgroundSet.usePureColor
+            ? `background-color: ${config.backgroundSet.color};`
+            : `background-image: url(/ops/api/v1/icon/download/${config.backgroundSet.bgImg})`
         "
       ></div>
     </div>
@@ -44,6 +46,18 @@ import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
 import { getTopology, topologySave } from "@/api/topology";
 
+const originConfigInit = {
+  canvasX: 0,
+  canvasY: 0,
+  zoom: 1,
+  backgroundSet: {
+    usePureColor: false,
+    color: "#eee",
+    bgImg: "",
+    floatImg: "",
+  },
+};
+
 export default {
   name: "MainTopoIndex",
   mixins: [emitToolsClick, topoEvent, contextmenu],
@@ -61,17 +75,7 @@ export default {
       graphTitle: " 拓扑图",
       editId: null,
       // topo接口数据，没有放在一个对象里，按功能拆分
-      config: {
-        canvasX: 0,
-        canvasY: 0,
-        zoom: 1,
-        backgroundSet: {
-          switch: false,
-          color: "#eee",
-          bgImg: "",
-          floatImg: "",
-        },
-      },
+      config: { ...originConfigInit },
       topoData: { nodes: [], edges: [] },
       syncSet: {
         syncAll: false,
@@ -105,6 +109,9 @@ export default {
       }
 
       if (data.config) {
+        // !这两步不能合并，注意语法逻辑, 先还原初始化数据
+        this.config = { ...originConfigInit };
+        // 再赋值接口数据
         this.config = Object.assign(this.config, data.config);
       }
       const { syncAll, syncElement, syncLine, syncRule } = data;
@@ -140,6 +147,7 @@ export default {
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: 1420, // Number，必须，图的宽度
         height: 820, // Number，必须，图的高度
+
         linkCenter: true,
         modes: {
           default: ["drag-canvas", "zoom-canvas", "drag-node"],
@@ -337,6 +345,11 @@ export default {
   .topo-graph {
     width: 100%;
     height: calc(100vh - 180px);
+  }
+  .mount-node {
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 }
 </style>

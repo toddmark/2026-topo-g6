@@ -10,6 +10,7 @@
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
+            :disabled="true"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -25,6 +26,7 @@
             v-model="form.type"
             @change="updateNodeInfo"
             placeholder="请选择"
+            :disabled="true"
           >
             <el-option
               v-for="item in typeOptions"
@@ -36,7 +38,11 @@
           </el-select>
         </el-form-item>
         <el-form-item label="箭头">
-          <el-select v-model="form.config.arrow" placeholder="请选择">
+          <el-select
+            v-model="form.config.arrow"
+            placeholder="请选择"
+            :disabled="true"
+          >
             <el-option
               v-for="item in arrowOptions"
               :key="item.value"
@@ -48,6 +54,7 @@
         </el-form-item>
         <el-form-item label="粗细">
           <el-slider
+            :disabled="true"
             v-model="form.config.lineWidth"
             @change="updateNodeInfo"
             :min="1"
@@ -56,15 +63,25 @@
         </el-form-item>
       </hite-collapse-item>
       <hite-collapse-item title="资源信息" name="2">
-        <el-form-item label="关联资源"> </el-form-item>
+        <el-form-item label="关联资源">
+          <resource-select
+            v-model="form.resourceId"
+            @change="resourceChange"
+          ></resource-select>
+        </el-form-item>
       </hite-collapse-item>
     </hite-collapse>
   </el-form>
 </template>
 
 <script>
+import ResourceSelect from "@/app/components/resource/select/index.vue";
+
 export default {
   name: "TopoEdgeEdit",
+  components: {
+    ResourceSelect,
+  },
 
   data() {
     return {
@@ -114,6 +131,10 @@ export default {
     handleChange(val) {},
     updateNodeInfo() {
       this.$emit("updateNodeInfo", this.form);
+    },
+    resourceChange(id, val) {
+      this.form.resourceClass = val.metaClass;
+      this.updateNodeInfo();
     },
   },
 };

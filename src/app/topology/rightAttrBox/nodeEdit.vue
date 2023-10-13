@@ -223,4 +223,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.pos-input {
+  ::v-deep .el-input-number--mini {
+    width: 85px;
+  }
+}
 </style>
