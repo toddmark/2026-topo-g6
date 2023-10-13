@@ -1,4 +1,5 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import { dataTool } from 'echarts';
 
 export default {
   name: "HiteFilterPanel",
@@ -49,7 +50,7 @@ export default {
   created() {
     if (this.value == null || !this.value.filters) {
       this.currentValue = { filters: [] };
-    }else{
+    } else {
       this.currentValue = this.walk(this.value, 1);
       this.computeLevelObj(this.currentValue.filters)
     }
@@ -57,11 +58,11 @@ export default {
   mounted() {
   },
   methods: {
-    walk(data, level){
+    walk(data, level) {
       data.index = this.cIndex;
-      this.cIndex ++;
-      if(data.filters != null && data.filters.length > 0){
-        for(let f of data.filters){
+      this.cIndex++;
+      if (data.filters != null && data.filters.length > 0) {
+        for (let f of data.filters) {
           f.level = level
           this.walk(f, level + 1);
         }
@@ -70,30 +71,45 @@ export default {
     },
     columnChange(val, data) {
       data.params = null
-      for(let col of this.columns) {
-        if(col.value === val) {
-          if(col.type && col.type === 'enum') {
-            this.$set(data, 'type', 'enum')
-            this.$set(data, 'enum', col.enum)
-            break
-          } else if(col.type && col.type === 'meta') {
-            this.$set(data, 'type', 'meta')
-            this.$delete(data, 'enum')
-            break
-          } else if(col.type && col.type === 'IP') {
-            this.$set(data, 'type', 'IP')
-            this.$delete(data, 'IP')
-            break
-          } else if(typeof col.isBoolean !== 'undefined' && col.isBoolean) {
-            this.$set(data, 'type', 'boolean')
-            this.$delete(data, 'type')
-            this.$delete(data, 'enum')
-            break
+      for (let col of this.columns) {
+        let v = col.value;
+        if(col.name != null){
+          v = col.name;
+        }
+        if (v === val) {
+            let type = col.type;
+            if(col.dataType != null){
+              type = col.dataType;
+            }
+          if (type) {
+            type = type + "";
+            debugger;
+            if (type === 'enum') {
+              this.$set(data, 'type', 'enum')
+              this.$set(data, 'enum', col.enum)
+              break
+            } else if (type === 'meta') {
+              this.$set(data, 'type', 'meta')
+              this.$delete(data, 'enum')
+              break
+            } else if (type === 'IP') {
+              this.$set(data, 'type', 'IP')
+              this.$delete(data, 'IP')
+              break
+            } else if (type === 'Boolean') {
+              this.$set(data, 'type', 'boolean')
+              this.$delete(data, 'type')
+              this.$delete(data, 'enum')
+              break
+            } else {
+              this.$delete(data, 'type')
+              this.$delete(data, 'enum')
+            }
           } else {
             this.$delete(data, 'type')
             this.$delete(data, 'enum')
-            break
           }
+          break
         }
       }
     },
@@ -106,30 +122,30 @@ export default {
       data.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND", index: index, level: level + 1, filters: [] });
     },
     deleteFilter(node, data) {
-      if(this.levelData[data.level].includes(data.index)) {
-        this.levelData[data.level].splice(this.levelData[data.level].findIndex(item=>item === data.index), 1)
+      if (this.levelData[data.level].includes(data.index)) {
+        this.levelData[data.level].splice(this.levelData[data.level].findIndex(item => item === data.index), 1)
         this.$set(this.levelData, data.level, this.levelData[data.level])
       }
       this.$refs.tree.remove(node)
     },
     calExpression(filters, level) {
       let res = "";
-      if(filters != null && filters.length > 0){
-        if(this.level < level) {
+      if (filters != null && filters.length > 0) {
+        if (this.level < level) {
           this.level = level
         }
         let lastCondition = "AND";
-        for(let filter of filters){
+        for (let filter of filters) {
           let section = this.aliasMap[filter.index];
-          if(section != ""){
-            if(res == ""){
+          if (section != "") {
+            if (res == "") {
               res = section;
-            }else{
+            } else {
               res = res + " " + lastCondition + " " + section;
             }
             lastCondition = filter.condition;
-            let childExpression = this.calExpression(filter.filters, level+1);
-            if(childExpression != ""){
+            let childExpression = this.calExpression(filter.filters, level + 1);
+            if (childExpression != "") {
               res = res + " " + lastCondition + " (" + childExpression + ")";
             }
           }
@@ -138,16 +154,16 @@ export default {
       return res;
     },
     computeLevelObj(datas) {
-      if(datas && datas.length > 0) {
-        for(let data of datas) {
-          if(!this.levelData[data.level]) {
+      if (datas && datas.length > 0) {
+        for (let data of datas) {
+          if (!this.levelData[data.level]) {
             this.$set(this.levelData, data.level, [])
           }
-          if(!this.levelData[data.level].includes(data.index)) {
+          if (!this.levelData[data.level].includes(data.index)) {
             this.levelData[data.level].push(data.index)
             this.$set(this.levelData, data.level, this.levelData[data.level])
           }
-          if(data.filters && data.filters.length > 0) {
+          if (data.filters && data.filters.length > 0) {
             this.computeLevelObj(data.filters)
           }
         }
@@ -179,11 +195,11 @@ export default {
     },
     showRelation() {
       const levelKeys = Object.keys(this.levelData)
-      if(!levelKeys || levelKeys.length === 0) {
+      if (!levelKeys || levelKeys.length === 0) {
         return false
       }
-      for(const k of levelKeys) {
-        if(this.levelData[k] && this.levelData[k].length > 1) {
+      for (const k of levelKeys) {
+        if (this.levelData[k] && this.levelData[k].length > 1) {
           return true
         }
       }

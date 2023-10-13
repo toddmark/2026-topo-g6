@@ -1,8 +1,7 @@
 <template>
   <el-tabs>
     <el-tab-pane label="网络设备">
-
-      <left-right-template :leftWidth="260">
+      <left-right-template :leftWidth="220">
         <div slot="leftside" class="leftsideBody">
           <div class="left-flexible-wrapper">
             <ul class="hite-ul">
