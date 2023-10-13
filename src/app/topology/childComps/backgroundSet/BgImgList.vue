@@ -1,0 +1,110 @@
+<template>
+  <div class="imglist-container">
+    <el-radio
+      v-for="item in imgList"
+      v-model="value"
+      :label="item.code"
+      :disabled="backgroundSet.usePureColor"
+      @change="change"
+    >
+      <div
+        class="img-item"
+        :style="`background-image: url(/ops/api/v1/icon/download/${item.code});`"
+      >
+        <i
+          class="el-icon-circle-close img-close"
+          @click="deleteImg(item.code)"
+        />
+        <p class="img-filename" :title="item.fileName">
+          {{
+            item.fileName.length > 20
+              ? `${item.fileName.substring(0, 8)}...${item.fileName.substring(
+                  item.fileName.length - 8
+                )}`
+              : item.fileName
+          }}
+        </p>
+      </div>
+    </el-radio>
+  </div>
+</template>
+
+<script>
+import iconService from "@/api/icon/iconService";
+export default {
+  name: "BgImgList",
+  props: ["imgList"],
+  data() {
+    return {
+      backgroundSet: {},
+      value: "",
+    };
+  },
+
+  mounted() {},
+
+  methods: {
+    change(val) {
+      this.$emit("change", val);
+    },
+    deleteImg(code) {
+      this.$confirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then((res) => {
+        iconService.deleteIcon(code).then((res) => {
+          this.$message.success(res.message);
+          this.$emit("refresh");
+        });
+      });
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.imglist-container {
+  display: flex;
+  flex-wrap: wrap;
+  .img-item {
+    position: relative;
+    margin-bottom: 20px;
+    width: 200px;
+    height: 120px;
+    border: 1px solid #eff1f4;
+    border-radius: 4px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    &:hover {
+      border: 1px solid #409eff;
+      .img-close {
+        display: block;
+      }
+    }
+    .img-close {
+      display: none;
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      font-size: 30px;
+      color: #ef696c;
+    }
+  }
+  .img-filename {
+    width: 167px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    top: 127px;
+    left: 15px;
+    color: var(--text-color);
+    height: 15px;
+  }
+  ::v-deep .el-radio__input {
+    position: relative;
+    top: 144px;
+  }
+}
+</style>

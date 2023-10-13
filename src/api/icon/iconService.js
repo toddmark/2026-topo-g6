@@ -1,10 +1,10 @@
 'use strict';
-import {opsRequest} from '@/api/restful-api'
+import { opsRequest } from '@/api/restful-api'
 import server from '@/api/server.js'
 
 const upload = (data, category, autoCommit) => {
-  let url = '/api/v1/icon/upload?category='+category;
-  if(autoCommit == true){
+  let url = '/api/v1/icon/upload?category=' + category;
+  if (autoCommit == true) {
     url = url + "&autoCommit=true";
   }
   return opsRequest({
@@ -30,11 +30,19 @@ const batchConfirmUpload = (codeList) => {
 }
 
 const queryIconList = (category) => {
-  const config = { category: category, filters: [] , pageNum:1, pageSize: 9999 }
+  const config = { category: category, filters: [], pageNum: 1, pageSize: 9999 }
   return opsRequest({
     url: '/api/v1/icon/list',
     method: 'post',
     data: config
+  })
+}
+
+// 删除
+const deleteIcon = (code) => {
+  return opsRequest({
+    url: '/api/v1/icon/' + code,
+    method: 'delete',
   })
 }
 
@@ -43,4 +51,5 @@ export default {
   confirmUpload,
   batchConfirmUpload,
   queryIconList,
+  deleteIcon,
 }

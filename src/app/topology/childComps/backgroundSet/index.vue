@@ -1,7 +1,12 @@
 <template>
-  <el-dialog title="背景设置" :visible.sync="dialogVisible" width="60%">
-    <el-tabs class="background-set" tab-position="left">
-      <el-tab-pane label="背景">
+  <el-dialog title="背景设置" :visible.sync="dialogVisible" width="55%">
+    <el-tabs
+      v-model="currentTab"
+      class="background-set"
+      tab-position="left"
+      @tab-click="tabClick"
+    >
+      <el-tab-pane label="背景" name="bg">
         <div class="tab-content">
           <el-form :inline="true">
             <el-form-item label="纯色背景">
@@ -15,36 +20,21 @@
               ></el-color-picker>
             </el-form-item>
           </el-form>
-          <div class="imglist-container">
-            <el-radio
-              v-for="item in bgImgList"
-              v-model="backgroundSet.bgImg"
-              :label="item.code"
-              :disabled="backgroundSet.usePureColor"
-            >
-              <div
-                class="img-item"
-                :style="`background-image: url(/ops/api/v1/icon/download/${item.code});`"
-              >
-                <p class="img-filename" :title="item.fileName">
-                  {{
-                    item.fileName.length > 20
-                      ? `${item.fileName.substring(
-                          0,
-                          8
-                        )}...${item.fileName.substring(
-                          item.fileName.length - 8
-                        )}`
-                      : item.fileName
-                  }}
-                </p>
-              </div>
-            </el-radio>
-          </div>
+          <BgImgListVue
+            :imgList="bgImgList"
+            @change="changeImg"
+            @refresh="getTopologyBg"
+          />
         </div>
       </el-tab-pane>
-      <el-tab-pane label="地图">
-        <div class="tab-content">开发中。。。</div>
+      <el-tab-pane label="地图" name="float">
+        <div class="tab-content">
+          <BgImgListVue
+            :imgList="floatImgList"
+            @change="changeImg"
+            @refresh="getTopologyBg('topology.floatBg')"
+          />
+        </div>
       </el-tab-pane>
       <el-tab-pane label="上传">
         <div class="tab-content">
@@ -76,17 +66,22 @@
 
 <script>
 import iconService from "@/api/icon/iconService.js";
+import BgImgListVue from "./BgImgList.vue";
 
 export default {
   name: "BackgroundSet",
   props: ["value"],
+  components: {
+    BgImgListVue,
+  },
   data() {
     return {
       dialogVisible: false,
-      backgroundSet: {},
       uploadCategory: "topology.bg",
       bgImgList: [],
       floatImgList: [],
+      backgroundSet: {},
+      currentTab: "bg",
     };
   },
   watch: {
@@ -103,10 +98,11 @@ export default {
   mounted() {},
 
   methods: {
-    getTopologyBg() {
-      iconService.queryIconList(this.uploadCategory).then((res) => {
+    getTopologyBg(type) {
+      const whichType = type || this.uploadCategory;
+      iconService.queryIconList(whichType).then((res) => {
         if (res.data) {
-          if (this.uploadCategory === "topology.bg") {
+          if (whichType === "topology.bg") {
             this.bgImgList = res.data.rows;
           } else {
             this.floatImgList = res.data.rows;
@@ -143,6 +139,18 @@ export default {
     openUpload() {
       this.$refs.fileInput.click();
     },
+    changeImg(val) {
+      if (this.currentTab === "bg") {
+        this.backgroundSet.bgImg = val;
+      } else {
+        this.backgroundSet.floatImg = val;
+      }
+    },
+    tabClick(val) {
+      if (this.currentTab === "float") {
+        this.getTopologyBg("topology.floatBg");
+      }
+    },
   },
 };
 </script>
@@ -163,33 +171,5 @@ export default {
 }
 .upload-form {
   width: 400px;
-}
-.imglist-container {
-  display: flex;
-  flex-wrap: wrap;
-  .img-item {
-    margin-bottom: 20px;
-    width: 200px;
-    height: 120px;
-    border: 1px solid #eff1f4;
-    border-radius: 4px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  .img-filename {
-    width: 167px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    position: relative;
-    top: 127px;
-    left: 15px;
-    color: var(--text-color);
-    height: 15px;
-  }
-  ::v-deep .el-radio__input {
-    position: relative;
-    top: 144px;
-  }
 }
 </style>

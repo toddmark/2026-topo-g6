@@ -43,7 +43,6 @@ const nodesToG6 = (serverNodesData) => {
 
   // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
   const nodesWithoutPos = result.filter(item => item.x === null || item.y === null);
-  console.log("🚀 ~ nodesToG6 ~ nodesWithoutPos:", nodesWithoutPos)
   if (nodesWithoutPos.length > 0) {
     const minX = Math.min(...allX);
     const maxY = Math.max(...allY);

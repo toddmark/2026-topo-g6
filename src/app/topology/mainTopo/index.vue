@@ -27,7 +27,7 @@ import G6 from "@antv/g6";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import SyncSetVue from "../childComps/sync/index.vue";
-import BackgroundSetVue from "../childComps/backgroundSet.vue";
+import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -109,10 +109,7 @@ export default {
       }
 
       if (data.config) {
-        // !这两步不能合并，注意语法逻辑, 先还原初始化数据
-        this.config = { ...originConfigInit };
-        // 再赋值接口数据
-        this.config = Object.assign(this.config, data.config);
+        this.config = Object.assign({ ...originConfigInit }, this.config, data.config);
       }
       const { syncAll, syncElement, syncLine, syncRule } = data;
       this.syncSet = {
@@ -253,10 +250,14 @@ export default {
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
-      console.log("🚀 ~ save ~ topologySaveData:", topologySaveData);
       topologySave(topologySaveData).then((res) => {
-        this.$message.success("保存成功");
-        this.getTopologyData(this.currentTopoId);
+        if(res.status === 200) {
+          this.$message.success("保存成功");
+          this.getTopologyData(this.currentTopoId);
+        } else {
+          this.$message.error(res.message);
+          this.loading = false;
+        }
       });
       // after save
     },
