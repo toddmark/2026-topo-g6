@@ -61,7 +61,7 @@ export default {
       })
     },
     loadPage(config){
-      formDataService.page(this.name, this.meta, config).then(res => {
+      formDataService.page(this.name, config, this.meta).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;

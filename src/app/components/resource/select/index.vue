@@ -1,7 +1,7 @@
 <template>
   <div class="resource-select">
-    <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData"
-      @clickItem="openDetail" placeholder="请选择" :readonly="readonly" :multiple="multiple">
+    <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
+      placeholder="请选择" :readonly="readonly" :multiple="multiple">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
@@ -65,10 +65,14 @@ export default {
     }
   },
   data() {
+    let data = {};
+    if (this.multiple) {
+      data = [];
+    }
     return {
       mode: { type: "view" },
-      data: {},
-      status:0,
+      data: data,
+      status: 0,
       formName: "",
       form: null,
       select: {
@@ -111,45 +115,95 @@ export default {
   watch: {
     value: {
       handler(val) {
-        if (this.value != null) {
+        if (val != null) {
           this.getResource(val);
         } else {
-          this.data = {};
+          if (this.multiple) {
+            this.data = [];
+          } else {
+            this.data = {};
+          }
         }
       },
       deep: true
     },
     data: {
       handler(val) {
-        this.$emit("change", val.id, val);
+        if (this.multiple) {
+          let res = [];
+          if (val != null) {
+            for (let item of val) {
+              res.push(item.id);
+            }
+          }
+          this.$emit("change", res, val);
+        } else {
+          this.$emit("change", val.id, val);
+        }
       },
       deep: true
     },
   },
   methods: {
     getResource(val) {
-      if(val == null || val == ""){
+      if (val == null) {
         return;
       }
-      formDataService.get(this.formName, val).then(res => {
-        this.status = res.status;
-        if (res.status == 200) {
-          this.data = res.data;
-        } else if (res.status == 404) {
-          if (this.defaultLabel == null || this.defaultLabel == "") {
-            this.label = "已删除";
-          }
-          this.data = {id: val, label: this.label};
-        } else {
-          this.data = {};
-          this.$error("读取资源失败", res);
+      if (this.isSame(val)) {
+        return;
+      }
+      if (this.multiple) {
+        if (val != null && val.length > 0) {
+          let config = { "pageNum": 1, "pageSize": val.length, "filters": [{ column: "id", comparison: "IN", params: val }] };
+          formDataService.page(this.formName, config).then(res => {
+            this.status = res.status;
+            if (res.status == 200) {
+              this.data = res.data.rows;
+            } else {
+              this.data = [];
+              this.$error("读取资源失败", res);
+            }
+          }).catch(err => {
+            this.$error("读取资源失败", err);
+          });
         }
-      }).catch(err => {
-        this.$error("读取资源失败", err);
-      });
+      } else {
+        formDataService.get(this.formName, val).then(res => {
+          this.status = res.status;
+          if (res.status == 200) {
+            this.data = res.data;
+          } else if (res.status == 404) {
+            if (this.defaultLabel == null || this.defaultLabel == "") {
+              this.label = "已删除";
+            }
+            this.data = { id: val, label: this.label };
+          } else {
+            this.data = {};
+            this.$error("读取资源失败", res);
+          }
+        }).catch(err => {
+          this.$error("读取资源失败", err);
+        });
+      }
+    },
+    isSame(val) {
+      if (this.multiple) {
+        if (val.length > 0 && this.data != null) {
+          let temp = [];
+          for (let item of this.data) {
+            temp.push(item.id);
+          }
+          if (JSON.stringify(val) == JSON.stringify(temp)) {
+            return true;
+          }
+        }
+      } else {
+        return val == this.data.id
+      }
+      return false;
     },
     openDetail(item, event) {
-      if(this.status == 200){
+      if (this.status == 200) {
         this.detail.visible = true;
       }
     },
@@ -157,13 +211,16 @@ export default {
       this.detail.visible = false;
     },
     deleteData() {
-      this.data = {};
+      if (this.multiple) {
+      } else {
+        this.data = {};
+      }
     },
     openSelect() {
       this.select.visible = true;
     },
     loadPage(config) {
-      formDataService.page(this.formName, this.meta, config).then(res => {
+      formDataService.page(this.formName, config, this.meta).then(res => {
         if (res.status == 200) {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
@@ -176,7 +233,11 @@ export default {
       this.select.item = val;
     },
     confirmSelect() {
-      this.data = this.select.item;
+      if (this.multiple) {
+        this.data.push(this.select.item);
+      } else {
+        this.data = this.select.item;
+      }
       this.closeSelect();
     },
     closeSelect() {
@@ -193,6 +254,7 @@ export default {
   height: 32px;
   background: var(--main-wrapper-bg);
 }
+
 .dialog-body-wrapper {
   padding: 8px;
   height: 100%;

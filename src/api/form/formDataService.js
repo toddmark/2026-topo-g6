@@ -2,7 +2,7 @@
 import { opsRequest } from '@/api/restful-api'
 
 //分页
-const page = (form, meta, model) => {
+const page = (form, model, meta) => {
   let url = 'api/v1/form_data/' + form + '/page';
   if(meta != null && meta != ""){
     url = url + "?meta="+meta;

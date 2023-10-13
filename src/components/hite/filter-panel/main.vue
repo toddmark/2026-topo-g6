@@ -38,9 +38,7 @@
                 <hite-enum v-model="data.params" :enum="data.enum" v-else > </hite-enum>
               </template>
               <template v-else-if="data.type === 'meta'">
-                <resource-meta
-                  v-model="data.params" :disabled="readonly"
-                ></resource-meta>
+                <resource-meta v-model="data.params" :disabled="readonly"></resource-meta>
               </template>
               <template v-else-if="data.type === 'boolean'">
                 <hite-select v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]"  v-if="!readonly">

@@ -94,7 +94,7 @@ export default {
       this.current = data;
     },
     loadPage(model) {
-      formDataService.page(this.formName, this.current.name, model).then(res => {
+      formDataService.page(this.formName, model, this.current.name).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;

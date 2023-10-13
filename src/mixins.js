@@ -460,6 +460,24 @@ Vue.mixin({
         return em.options;
       }
     },
+    _parseColumnType(column){
+      let type = column.type;
+      if(column.dataType != null){
+        type = column.dataType;
+      }
+      if(type == null){
+        return null;
+      }
+      type = (type + "").toUpperCase();
+      switch(type) {
+        case 'IP':
+          return 'IP';
+        case 'META':
+          return 'META';
+        default:
+          return null;
+      }
+    },
     randomName(length, chars) {
       if (!length) {
         length = 8;

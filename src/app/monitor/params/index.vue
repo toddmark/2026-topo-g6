@@ -15,6 +15,7 @@
           <hite-static-table ref="table" :config="config" v-model="data">
             <template #headers>
               <hite-button type="primary" @click="openAdd()">新增</hite-button>
+              <resource-select v-model="xx" :meta="'Resource'" :multiple="true"></resource-select>
             </template>
           </hite-static-table>
         </section>

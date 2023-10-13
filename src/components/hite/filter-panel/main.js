@@ -70,44 +70,39 @@ export default {
       return data;
     },
     columnChange(val, data) {
-      data.params = null
+      data.params = null;
       for (let col of this.columns) {
         let v = col.value;
         if(col.name != null){
           v = col.name;
         }
         if (v === val) {
-            let type = col.type;
-            if(col.dataType != null){
-              type = col.dataType;
-            }
+          let type = this._parseColumnType(col);
           if (type) {
-            type = type + "";
-            debugger;
-            if (type === 'enum') {
-              this.$set(data, 'type', 'enum')
-              this.$set(data, 'enum', col.enum)
-              break
-            } else if (type === 'meta') {
-              this.$set(data, 'type', 'meta')
-              this.$delete(data, 'enum')
-              break
-            } else if (type === 'IP') {
-              this.$set(data, 'type', 'IP')
-              this.$delete(data, 'IP')
-              break
-            } else if (type === 'Boolean') {
-              this.$set(data, 'type', 'boolean')
-              this.$delete(data, 'type')
-              this.$delete(data, 'enum')
-              break
-            } else {
-              this.$delete(data, 'type')
-              this.$delete(data, 'enum')
-            }
+            this.$set(data, 'type', type)
+            // if (type === 'enum') {
+            //   this.$set(data, 'enum', col.enum)
+            //   break
+            // } else if (type === 'meta') {
+            //   this.$set(data, 'type', 'meta')
+            //   this.$delete(data, 'enum')
+            //   break
+            // } else if (type === 'IP') {
+            //   this.$set(data, 'type', 'IP')
+            //   this.$delete(data, 'IP')
+            //   break
+            // } else if (type === 'Boolean') {
+            //   this.$set(data, 'type', 'boolean')
+            //   this.$delete(data, 'type')
+            //   this.$delete(data, 'enum')
+            //   break
+            // } else {
+            //   this.$delete(data, 'type')
+            //   this.$delete(data, 'enum')
+            // }
           } else {
-            this.$delete(data, 'type')
-            this.$delete(data, 'enum')
+            // this.$delete(data, 'type')
+            // this.$delete(data, 'enum')
           }
           break
         }
