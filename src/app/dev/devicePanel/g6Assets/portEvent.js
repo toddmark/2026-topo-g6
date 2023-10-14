@@ -127,7 +127,7 @@ export default {
         if ([1, 2, 3].includes(type)) {
           const config = {
             id: `temp_${createUniqueString()}`,
-            label: this.form.detailModelList.length + 1,
+            label: this.graphData.nodes.length + 1,
             type: "port-node",
             direction: 1,
             x: evt.x,
