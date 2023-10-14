@@ -101,7 +101,11 @@ export default {
       if (res.status == 200) {
         this.form = res.data;
         this.select.config = this._parseTableConfig(this.form.tableConfig, {});
-        this.select.config.selectMode = "single";
+        if (this.multiple) {
+          this.select.config.selectMode = "multi";
+        } else {
+          this.select.config.selectMode = "single";
+        }
       } else {
         this.$error("加载表单失败", res);
       }
@@ -210,8 +214,12 @@ export default {
     closeDetail() {
       this.detail.visible = false;
     },
-    deleteData() {
+    deleteData(data) {
       if (this.multiple) {
+        const index = this.data.findIndex(d => d.id === data.id)
+        if(index >= 0) {
+          this.data.splice(index, 1)
+        }
       } else {
         this.data = {};
       }
@@ -234,9 +242,14 @@ export default {
     },
     confirmSelect() {
       if (this.multiple) {
-        this.data.push(this.select.item);
+        this.select.item.forEach(im => {
+          const index = this.data.findIndex(d => d.id === im.id)
+          if(index < 0) {
+            this.data.push(JSON.parse(JSON.stringify(im)));
+          }
+        })
       } else {
-        this.data = this.select.item;
+        this.data = JSON.parse(JSON.stringify(this.select.item));
       }
       this.closeSelect();
     },
@@ -251,7 +264,7 @@ export default {
 
 <style lang="scss" scoped>
 .resource-select {
-  height: 32px;
+  min-height: 32px;
   background: var(--main-wrapper-bg);
 }
 
