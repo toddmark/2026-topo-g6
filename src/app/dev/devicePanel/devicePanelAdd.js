@@ -1,0 +1,98 @@
+import devicePanelService from "@/api/dev/devicePanelService.js";
+import metaResource from "@/app/components/meta/resource/index.vue";
+import metaSelect from "@/app/components/meta/select/index.vue";
+import resourceSelect from "@/app/components/resource/select/index.vue";
+
+export default {
+  components: {metaResource, metaSelect, resourceSelect},
+  name: 'devicePanelAdd',
+  data() {
+    return {
+      form: {
+        name: '',
+        flag: '1',
+        label: '',
+        panelType: 1,
+        manufacturer: '',
+        model: '',
+        resourceIds: '',
+        remark: '',
+      },
+      models: [],
+      resourceIdArr: [],
+      // resourceClass: 'Network',
+      resourceClass: 'network',
+      rules: {
+        name: [
+          { required: true, message: '请输入面板标识', trigger: 'blur' }
+        ],
+      },
+      panelTypeOptions: [{label: '网络设备', value: 1}],
+      initialData: null
+    }
+  },
+  created() {
+  },
+  watch: {
+    models(val) {
+      this.form.model = val.join(',')
+    }
+  },
+  mounted() {
+    this.initialData = JSON.stringify(this.form)
+  },
+  methods: {
+    goback() {
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'devicePanel'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'devicePanel'
+        }, true)
+      }
+    },
+    save() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          if (this.form.label == ''){
+            this.form.label = this.form.name
+          }
+          devicePanelService.createPanel(this.form).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "新增成功",
+                type: 'success'
+              });
+              this.$toPage({
+                name: 'devicePanelEdit',
+                params: {
+                  id: res.data.id
+                }
+              }, true)
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    resourceIdArrChange(arr) {
+      this.form.resourceIds = arr.join(',')
+    }
+  },
+};

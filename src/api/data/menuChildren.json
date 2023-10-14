@@ -420,5 +420,25 @@
       "url": "discovery/record/detail.vue",
       "title": "发现结果详情"
     }
+  ],
+  "devicePanel": [
+    {
+      "name": "devicePanelAdd",
+      "path": "devicePanelAdd",
+      "url": "dev/devicePanel/devicePanelAdd.vue",
+      "title": "新增设备面板"
+    },
+    {
+      "name": "devicePanelEdit",
+      "path": "devicePanelEdit/:id",
+      "url": "dev/devicePanel/devicePanelEdit.vue",
+      "title": "编辑设备面板"
+    },
+    {
+      "name": "devicePanelDetail",
+      "path": "devicePanelDetail/:id",
+      "url": "dev/devicePanel/devicePanelDetail.vue",
+      "title": "设备面板详情"
+    }
   ]
 }

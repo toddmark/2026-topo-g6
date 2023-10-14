@@ -4,8 +4,8 @@
         <a @click="openUpload">上传</a>
         <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
       </div>
-      <form ref="fileform">
-        <input type="file" ref="fileInput" style="display: none;" @change="uploaded" />
+      <form ref="fileform" style="display: none;">
+        <input type="file" ref="fileInput" @change="uploaded" />
       </form>
       <div class="main">
         <div class="main-pic">

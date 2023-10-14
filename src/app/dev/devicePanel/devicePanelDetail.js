@@ -1,0 +1,407 @@
+import devicePanelService from "@/api/dev/devicePanelService.js";
+import iconService from "@/api/icon/iconService.js";
+import metaResource from "@/app/components/meta/resource/index.vue";
+import metaSelect from "@/app/components/meta/select/index.vue";
+import resourceSelect from "@/app/components/resource/select/index.vue";
+import ImgSetting from "@/app/components/imgSetting";
+import G6 from "@antv/g6";
+import tooltip from "@/app/dev/devicePanel/g6Assets/tooltip";
+import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
+
+export default {
+  name: "devicePanelDetail",
+  mixins: [portEvent],
+  components: {metaResource, metaSelect, resourceSelect, ImgSetting},
+  data() {
+    return {
+      formName: null,
+      currentTab: "basic",
+      form: {
+        name: '',
+        flag: '1',
+        label: '',
+        panelType: 1,
+        manufacturer: '',
+        model: '',
+        resourceIds: '',
+        remark: '',
+        showType: 3,
+        width: 400,
+        height: 400,
+        shardPercent: 50,
+        shardType: 1,
+        background: '',
+        portIcon: {},
+        detailModelList: []
+      },
+      portSettingForm: {
+        electric: {
+          height: 40,
+          id: null,
+          notWorking: "electricWarn",
+          panelId: null,
+          shutDown: "electricException",
+          type: 2,
+          width: 40,
+          working: "electricNormal"
+        },
+        hybrid: {
+          height: 40,
+          id: null,
+          notWorking: "hybridWarn",
+          panelId: null,
+          shutDown: "hybridException",
+          type: 3,
+          width: 80,
+          working: "hybridNormal"
+        },
+        optical: {
+          height: 40,
+          id: null,
+          notWorking: "opticalWarn",
+          panelId: null,
+          shutDown: "opticalException",
+          type: 1,
+          width: 40,
+          working: "opticalNormal"
+        }
+      },
+      models: [],
+      resourceIdArr: [],
+      // resourceClass: 'Network',
+      resourceClass: 'network',
+      rules: {
+        name: [
+          { required: true, message: '请输入面板标识', trigger: 'blur' }
+        ]
+      },
+      graph: null,
+      graphData: { nodes: [] },
+      dragElementType: "",
+      portSettingVisible: false,
+      panelTypeOptions: [{label: '网络设备', value: 1}],
+      shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {label: '左', value: 4}],
+      // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
+      showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      theme: 'dark',
+      initialData: null
+    }
+  },
+  created() {
+    this.form.id = this.$route.params.id
+    this.theme = window.localStorage.getItem('theme') || 'dark'
+    const _this = this
+    window.addEventListener("setItemEvent",function(e){
+      if(e.key === "theme"){
+        _this.theme = e.newValue
+        if(_this.graph) {
+          _this.graph.render()
+        }
+      }
+    })
+    this.init()
+  },
+  mounted() {
+  },
+  watch: {
+    models(val) {
+      this.form.model = val.join(',')
+    },
+    // 'graphData.nodes': {
+    //   handler() {
+    //     if(this.graph) {
+    //       this.graph.data(this.graphData)
+    //       this.graph.render()
+    //     }
+    //   },
+    //   deep: true
+    // }
+  },
+  computed: {
+    panelWidth() {
+      if(this.form.shardType == 1 || this.form.shardType == 3) {
+        return this.form.width
+      } else {
+        return this.form.width * this.form.shardPercent / 100
+      }
+    },
+    panelHeight() {
+      if(this.form.shardType == 1 || this.form.shardType == 3) {
+        return this.form.height * this.form.shardPercent / 100
+      } else {
+        return this.form.height
+      }
+    }
+  },
+  methods: {
+    init() {
+      this.getData().then(() => {
+        this.$nextTick(() => {
+          this.initialData = JSON.stringify(this.form)
+          this.initG6()
+        })
+      })
+    },
+    getData() {
+      return devicePanelService.getPanel(this.form.id).then(res => {
+        if (res.status === 200) {
+          this.form = res.data ? res.data : {}
+          this.resourceIdArr = this.form.resourceIds != null? this.form.resourceIds.split(','): []
+          this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
+            id: dm.id + '',
+            label: index + 1, 
+            type: "port-node",
+            direction: dm.direction,
+            x: dm.x,
+            y: dm.y,
+            portType: dm.type,
+            
+          }))
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    initG6() {
+      const grid = new G6.Grid();
+      if (this.graph) {
+        this.graph.destroy();
+      }
+      const _this = this
+      const menu = new G6.Menu({
+        className: 'port-context-menu',
+        offsetX: 6,
+        offsetY: 6,
+        itemTypes: ['node'],
+        getContent(e) {
+          return `<ul class="port-context-menu-ul">
+            <li data-op-type="del">删除</li>
+            <li data-op-type="rotate">旋转</li>
+          </ul>`
+        },
+        handleMenuClick(target, item) {
+          const opType = target.dataset['opType']
+          if(opType != null && opType == 'del') {
+            const model = item.getModel()
+            const index = _this.graphData.nodes.findIndex(node => node.id === model.id)
+            if(index >= 0) {
+              _this.graphData.nodes.splice(index, 1)
+            }
+            _this.repaitG6WidthData()
+          } else if(opType != null && opType == 'rotate') {
+            const model = item.getModel()
+            const node = _this.graphData.nodes.find(node => node.id === model.id)
+            if(node) {
+              node.direction++
+              if(node.direction >= 5) {
+                node.direction = 1
+              }
+              item.update(node)
+            }
+          }
+        },
+      });
+      this.graph = new G6.Graph({
+        container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+        width: this.panelWidth - 5,
+        height: this.panelHeight - 5,
+        linkCenter: true,
+        modes: {
+          default: ["drag-node"],
+        },
+        nodeStateStyles: {
+          hover: {
+            // fill: "rgba(0,179,254,0.6)",
+            lineWidth: 1,
+            radius: 3,
+            stroke: "#00B5FF",
+          },
+          selected: {
+            fill: "rgba(0,179,254,0.6)",
+            lineWidth: 1,
+            radius: 3,
+            stroke: "#00B5FF",
+          },
+        },
+        plugins: [grid, menu],
+      });
+      // const data = {
+      //   nodes: [...this.graphData.nodes]
+      // }
+      this.graph.data(this.graphData)
+      this.graph.render()
+      // const node = this.graph.findById('-1');
+      // node.lock();
+      // this.graph.on('node:dblclick', (evt) => {
+      //   const { item } = evt;
+      //   const model = item.getModel()
+      //   const node = this.graphData.nodes.find(node => node.id === model.id)
+      //   if(node) {
+      //     node.direction++
+      //     if(node.direction >= 5) {
+      //       node.direction = 1
+      //     }
+      //     item.update(node)
+      //   }
+      // })
+      this.initPortEvent();
+    },
+    repaitG6WidthData() {
+      this.graph.data(this.graphData)
+      this.graph.render()
+    },
+    repaitG6() {
+      this.graph.render()
+    },
+    resizeG6() {
+      this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
+    },
+    goback() {
+      if(JSON.stringify(this.form) !== this.initialData) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'devicePanel'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'devicePanel'
+        }, true)
+      }
+    },
+    goAdd() {
+      this.$toPage({
+        name: 'devicePanelAdd'
+      });
+    },
+    goEdit() {
+      this.$toPage({
+        name: 'devicePanelEdit',
+        params: {
+          id: this.form.id
+        }
+      }, true)
+    },
+    save() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          if (this.form.label == ''){
+            this.form.label = this.form.name
+          }
+          const codes = []
+          if(this.form.background != null && this.form.background != '') {
+            codes.push(this.form.background)
+          }
+          if(this.form.portIcon != null) {
+            if(this.form.portIcon.electric.working != null || this.form.portIcon.electric.working != '') {
+              codes.push(this.form.portIcon.electric.working)
+            }
+            if(this.form.portIcon.electric.notWorking != null || this.form.portIcon.electric.notWorking != '') {
+              codes.push(this.form.portIcon.electric.notWorking)
+            }
+            if(this.form.portIcon.electric.shutDown != null || this.form.portIcon.electric.shutDown != '') {
+              codes.push(this.form.portIcon.electric.shutDown)
+            }
+
+            if(this.form.portIcon.optical.working != null || this.form.portIcon.optical.working != '') {
+              codes.push(this.form.portIcon.optical.working)
+            }
+            if(this.form.portIcon.optical.notWorking != null || this.form.portIcon.optical.notWorking != '') {
+              codes.push(this.form.portIcon.optical.notWorking)
+            }
+            if(this.form.portIcon.optical.shutDown != null || this.form.portIcon.optical.shutDown != '') {
+              codes.push(this.form.portIcon.optical.shutDown)
+            }
+
+            if(this.form.portIcon.hybrid.working != null || this.form.portIcon.hybrid.working != '') {
+              codes.push(this.form.portIcon.hybrid.working)
+            }
+            if(this.form.portIcon.hybrid.notWorking != null || this.form.portIcon.hybrid.notWorking != '') {
+              codes.push(this.form.portIcon.hybrid.notWorking)
+            }
+            if(this.form.portIcon.hybrid.shutDown != null || this.form.portIcon.hybrid.shutDown != '') {
+              codes.push(this.form.portIcon.hybrid.shutDown)
+            }
+          }
+          if(codes.length > 0) {
+            await iconService.batchConfirmUpload(codes)
+          }
+
+          this.form.detailModelList = this.graphData.nodes.map((node) => ({
+            id: node.id.startsWith('temp_')? undefined: JSON.parse(node.id),
+            direction: node.direction,
+            type: node.portType,
+            x: node.x,
+            y: node.y
+          }))
+          devicePanelService.updatePanel(this.form).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: 'success'     
+              });
+              this.getData()
+            } else
+              this.$error("更新失败", res.message)
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    popPortSetting() {
+      this.portSettingForm = JSON.parse(JSON.stringify(this.form.portIcon))
+      this.$nextTick(() => {
+        this.portSettingVisible = true
+      })
+    },
+    confirmPortSetting() {
+      this.form.portIcon = JSON.parse(JSON.stringify(this.portSettingForm))
+      this.repaitG6()
+      this.portSettingVisible = false
+    },
+    uploadFile() {
+      this.$refs.fileInput.click()
+    },
+    uploaded(e) {
+      const file = e.target.files[0]
+      if (file) {
+        const mb = file.size / (1024 * 1024)
+        if(mb > 10) {
+          this.$message({
+            message: '文件不能超过10M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
+        const formData = new FormData()
+        formData.append('file', file)
+        iconService.upload(formData, this.category).then(res => {
+          if (res.status == 200) {
+            this.form.background = res.data;
+          } else {
+            this.$error("上传失败", res);
+          }
+        })
+      }
+    },
+    dragStartElement(type) {
+      this.dragElementType = type;
+    },
+    dragEndElement() {
+      this.dragElementType = "";
+    },
+    resourceIdArrChange(arr) {
+      this.form.resourceIds = arr.join(',')
+    }
+  },
+};

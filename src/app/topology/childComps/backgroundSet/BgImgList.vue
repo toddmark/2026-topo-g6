@@ -2,6 +2,7 @@
   <div class="imglist-container">
     <el-radio
       v-for="item in imgList"
+      :key="item.code"
       v-model="value"
       :label="item.code"
       :disabled="backgroundSet.usePureColor"
