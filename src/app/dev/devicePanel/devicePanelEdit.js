@@ -175,8 +175,8 @@ export default {
         itemTypes: ['node'],
         getContent(e) {
           return `<ul class="port-context-menu-ul">
-            <li data-op-type="del">删除</li>
             <li data-op-type="rotate">旋转</li>
+            <li data-op-type="del">删除</li>
           </ul>`
         },
         handleMenuClick(target, item) {
