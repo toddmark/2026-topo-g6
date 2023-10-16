@@ -221,7 +221,7 @@ export default {
           </li>
           <li>
             <span class="label">运行状态：</span>
-            <span class="text" style="${data.operStatus == 1? 'color: #52BC47;': data.operStatus == 2? 'color: #EC3F3F;': ''}">${data.operStatus == 1? '已连接': data.operStatus == 2? '未连接': ''}</span>
+            <span class="text" style="${data.ifOperStatus == 1? 'color: #52BC47;': data.ifOperStatus == 2? 'color: #EC3F3F;': ''}">${data.ifOperStatus == 1? '已连接': data.ifOperStatus == 2? '未连接': ''}</span>
           </li>
           <li>
             <span class="label">带宽：</span>
@@ -270,7 +270,7 @@ export default {
           </li>
           <li>
             <span class="label">运行状态：</span>
-            <span class="text" style="${data.operStatus == 1? 'color: #52BC47;': data.operStatus == 2? 'color: #EC3F3F;': ''}">${data.operStatus == 1? '已连接': data.operStatus == 2? '未连接': ''}</span>
+            <span class="text" style="${data.ifOperStatus == 1? 'color: #52BC47;': data.ifOperStatus == 2? 'color: #EC3F3F;': ''}">${data.ifOperStatus == 1? '已连接': data.ifOperStatus == 2? '未连接': ''}</span>
           </li>
           <li>
             <span class="label">名义速率：</span>

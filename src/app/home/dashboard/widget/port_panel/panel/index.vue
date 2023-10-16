@@ -466,9 +466,9 @@
                     this.ifAdminStatusOff++
                   }
 
-                  if(e.operStatus == 1) { // 连接
+                  if(e.ifOperStatus == 1) { // 连接
                     this.operStatusOn++
-                  } else if(e.operStatus == 2) { // 未连接
+                  } else if(e.ifOperStatus == 2) { // 未连接
                     this.operStatusOff++
                   }
                 })
@@ -481,9 +481,9 @@
                     this.ifAdminStatusOff++
                   }
 
-                  if(e.operStatus == 1) { // 连接
+                  if(e.ifOperStatus == 1) { // 连接
                     this.operStatusOn++
-                  } else if(e.operStatus == 2) { // 未连接
+                  } else if(e.ifOperStatus == 2) { // 未连接
                     this.operStatusOff++
                   }
                 })
@@ -496,9 +496,9 @@
                     this.ifAdminStatusOff++
                   }
 
-                  if(e.operStatus == 1) { // 连接
+                  if(e.ifOperStatus == 1) { // 连接
                     this.operStatusOn++
-                  } else if(e.operStatus == 2) { // 未连接
+                  } else if(e.ifOperStatus == 2) { // 未连接
                     this.operStatusOff++
                   }
                 })
@@ -575,9 +575,9 @@
                   this.ifAdminStatusOff++
                 }
 
-                if(e.operStatus == 1) { // 连接
+                if(e.ifOperStatus == 1) { // 连接
                   this.operStatusOn++
-                } else if(e.operStatus == 2) { // 未连接
+                } else if(e.ifOperStatus == 2) { // 未连接
                   this.operStatusOff++
                 }
               })
@@ -590,9 +590,9 @@
                   this.ifAdminStatusOff++
                 }
 
-                if(e.operStatus == 1) { // 连接
+                if(e.ifOperStatus == 1) { // 连接
                   this.operStatusOn++
-                } else if(e.operStatus == 2) { // 未连接
+                } else if(e.ifOperStatus == 2) { // 未连接
                   this.operStatusOff++
                 }
               })
@@ -605,9 +605,9 @@
                   this.ifAdminStatusOff++
                 }
 
-                if(e.operStatus == 1) { // 连接
+                if(e.ifOperStatus == 1) { // 连接
                   this.operStatusOn++
-                } else if(e.operStatus == 2) { // 未连接
+                } else if(e.ifOperStatus == 2) { // 未连接
                   this.operStatusOff++
                 }
               })
@@ -741,7 +741,6 @@
 <style lang="scss">
 /* 端口面板tooltip菜单 */
 .port-detail-tooltip {
-  width: 250px;
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 18px;
