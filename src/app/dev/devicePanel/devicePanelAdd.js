@@ -64,6 +64,13 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
+          if(this.form.manufacturer == '' && this.form.model == '' &&  this.form.resourceIds == '') {
+            this.$message({
+              message: '厂商型号或者资源至少要选一项',
+              type: 'warning'
+            });
+            return
+          }
           if (this.form.label == ''){
             this.form.label = this.form.name
           }

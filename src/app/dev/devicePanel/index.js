@@ -1,8 +1,12 @@
 import devicePanelService from "@/api/dev/devicePanelService.js";
+import resourceSelect from "@/app/components/resource/select/index.vue";
+import ResourceModel from "@/app/components/resource-model/index.vue";
 
 export default {
   name: 'devicePanel',
   components: {
+    resourceSelect,
+    ResourceModel
   },
   computed: {
   },
@@ -27,6 +31,7 @@ export default {
         operation: {
           actions: [
             { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit }, 
+            { name: "copy", label: "复制", icon: "&#xe67e;", isPermission: 'false', act: this.popCopy },
             { name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del, 
               validate: (row, index) => { return row.flag == "1"; }
             }
@@ -36,6 +41,20 @@ export default {
         stripe: false
       },
       page: [],
+      tempForm: {
+        id: null,
+        name: '',
+        label: '',
+        manufacturer: '',
+        model: '',
+        resourceIds: '',
+      },
+      dialogCopyVisible: false,
+      tempCopyRules: {
+        name: [
+          { required: true, message: '请输入面板标识', trigger: 'blur' }
+        ],
+      }
     }
   },
   methods: {
@@ -61,6 +80,60 @@ export default {
           id: row.id
         }
       })
+    },
+    popCopy(row) {
+      this.tempForm = {
+        id: row.id,
+        name: '',
+        label: '',
+        manufacturer: '',
+        model: '',
+        resourceIds: '',
+      }
+      this.dialogCopyVisible = true
+    },
+    confirmCopy() {
+      this.$refs.tempForm.validate((valid) => {
+        if (valid) {
+          if(this.tempForm.manufacturer == '' && this.tempForm.model == '' &&  this.tempForm.resourceIds == '') {
+            this.$message({
+              message: '厂商型号或者资源至少要选一项',
+              type: 'warning'
+            });
+            return
+          }
+          if (this.tempForm.label == ''){
+            this.tempForm.label = this.tempForm.name
+          }
+          devicePanelService.copyPanel(this.tempForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: res.message,
+                type: 'success'
+              });
+              this.dialogCopyVisible = false
+            } else {
+              this.$message({
+                message: res.message,
+                type: 'error'
+              });
+            }
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    confirmCancel() {
+      this.tempForm = {
+        id: null,
+        name: '',
+        label: '',
+        manufacturer: '',
+        model: '',
+        resourceIds: '',
+      }
+      this.dialogCopyVisible = false
     },
     batchDel() {
       let selection = this.$refs.table.getSelection();
@@ -138,5 +211,11 @@ export default {
         })
       })
     },
+    resourceIdArrChange(arr) {
+      this.tempForm.resourceIds = arr.join(',')
+    },
+    manufacturerChange() {
+      this.tempForm.model = ''
+    }
   },
 };

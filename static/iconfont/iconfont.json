@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37696188",
+      "name": "复制",
+      "font_class": "fuzhi",
+      "unicode": "e67e",
+      "unicode_decimal": 59006
+    },
+    {
       "icon_id": "37635645",
       "name": "对齐方式1",
       "font_class": "duiqifangshi1",

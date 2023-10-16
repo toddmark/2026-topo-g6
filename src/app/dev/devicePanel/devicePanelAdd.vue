@@ -13,7 +13,7 @@
                   <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="面板标识" prop="name">
-                        <hite-input v-model="form.name" maxlength="20"></hite-input>
+                        <hite-input v-model="form.name" placeholder="请输入" maxlength="20"></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
