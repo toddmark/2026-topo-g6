@@ -160,6 +160,23 @@ export default {
       })
     },
     batchImport(){
+      let selection = this.$refs.table.getSelection();
+      let arr = [];
+      if(selection.length == 0) {
+        return;
+      }
+      for(let s of selection){
+        arr.push(s.id);
+      }
+      recordService.imports(arr).then(res => {
+        if(res.status == 200){
+          this.$success("导入成功");
+        }else{
+          this.$error("导入失败", res);
+        }
+      }).catch(err => {
+        this.$error("导入失败", err);
+      })
     },
   },
   watch: {
