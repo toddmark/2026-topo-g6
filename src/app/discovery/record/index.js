@@ -13,6 +13,9 @@ export default {
   data() {
     return {
       tableConfig: {
+        refresh: {
+          topics: "monitor_discovery_record"
+        },
         selectMode: "multi",
         columns: [
           { name: "name", label: "结果名称", width: 200, type: "router", router: { name: "discoveryRecordDetail", params: "id" } },
@@ -31,7 +34,7 @@ export default {
           ]
         },
         sort: { column: 'startTime', order: 'desc' },
-        stripe: false
+        stripe: false,
       },
       page: []
     }
