@@ -22,6 +22,11 @@
                       <hite-radio-group v-model="plan.importMode" :enum="'discovery_import_mode'" />
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12">
+                    <div style="width: 300px; height: 100px">
+                      <hite-lottie :options="radar" />
+                    </div>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>

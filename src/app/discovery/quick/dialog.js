@@ -1,5 +1,7 @@
 import discoveryService from "@/api/discovery/discover.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import radarDark from "../plan/radar-dark.json"
+import radarLight from "../plan/radar-light.json"
 
 export default {
   props: {
@@ -16,6 +18,13 @@ export default {
     metaResource
   },
   computed: {
+    radar(){
+      if(window.localStorage.getItem('theme') == 'dark'){
+        return {jsonData: radarDark};
+      }else{
+        return {jsonData: radarLight};
+      }
+    }
   },
   created() {
   },
