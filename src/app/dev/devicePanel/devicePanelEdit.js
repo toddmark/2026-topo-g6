@@ -244,7 +244,7 @@ export default {
           // },
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 5,
+            lineWidth: 1,
             radius: 3,
             stroke: "#00B5FF",
           },

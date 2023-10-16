@@ -166,10 +166,6 @@ export default {
       });
 
       graph.on("node:click", (evt) => {
-        const { item } = evt;
-        const selected = item.hasState("selected")
-        console.log('item.hasState("selected"):', item.hasState("selected"));
-        graph.setItemState(item, "selected", !selected); // 切换选中
       });
 
     },
