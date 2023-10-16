@@ -438,6 +438,11 @@ export default {
       }
       const updateNodes = this.getAlignType(this.alignType, nodes);
 
+      const selectNodes = this.graph.findAllByState("node", "selected");
+      selectNodes.forEach((item) => {
+        item.clearStates("selected");
+      });
+      
       updateNodes.map(item => {
         this.graph.updateItem(item.node, item.model);
       });
