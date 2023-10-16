@@ -16,6 +16,8 @@
             <template #headers>
               <hite-button type="primary" @click="openAdd()">新增</hite-button>
               <resource-select v-model="xx" :meta="'Resource'" :multiple="true"></resource-select>
+              <span>{{ yy }}</span>
+              <resource-model v-model="yy" :meta="'Resource'" :multiple="true" :manufacturer="mm"></resource-model>
             </template>
           </hite-static-table>
         </section>

@@ -1,15 +1,19 @@
 import paramService from "@/api/monitor/paramService.js";
 import ResourceSelect from "@/app/components/resource/select/index.vue";
+import ResourceModel from "@/app/components/resource-model/index.vue";
 
 export default {
   components: {
-    ResourceSelect
+    ResourceSelect,
+    ResourceModel
   },
   computed: {
   },
   data() {
     return {
       xx: [1],
+      yy:"",
+      mm: "Hirschmann",
       type: "meta_oid",
       list: [{
         type:"meta_oid",
