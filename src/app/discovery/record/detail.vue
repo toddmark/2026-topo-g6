@@ -113,6 +113,7 @@
       </div>
     </div>
     <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic" @beep="refresh"></hite-beeper>
+    <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'" :timeout="1" @beep="refreshCost"></hite-beeper>
   </div>
 </template>
 
