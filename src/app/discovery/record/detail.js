@@ -1,5 +1,6 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
+import discoveryService from "@/api/discovery/discover.js";
 
 export default {
   props: {
@@ -94,6 +95,16 @@ export default {
       this.$toPage("discoveryRecord", true);
     },
     stop() {
+      discoveryService.stop(this.$route.params.id).then(res => {
+        if(res.status == 200){
+          this.load();
+          this.$success("中止成功");
+        }else{
+          this.$error("中止失败", res);
+        }
+      }).catch( err => {
+        this.$error("中止失败", err);
+      });
     },
     format(v) {
       let res = this.record.status;

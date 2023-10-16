@@ -94,7 +94,7 @@ export default {
             for (let item of res.data) {
               if (item.children != null && item.children.length > 0) {
                 for (let child of item.children) {
-                  this.options.push({ value: child.name, label: child.label });
+                  this.options.push({ value: item.name + "/" + child.name, label: child.label });
                 }
               } else {
                 this.options.push({ value: item.name, label: item.label });

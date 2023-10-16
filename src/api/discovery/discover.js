@@ -16,6 +16,14 @@ const start = (params) => {
 
 const stop = (id) => {
   return monitorRequest({
+    url: '/api/v1/discovery/stop/' + id,
+    method: 'post',
+    data: {}
+  })
+}
+
+const stopPlan = (id) => {
+  return monitorRequest({
     url: '/api/v1/discovery/stopPlan/' + id,
     method: 'post',
     data: {}
@@ -24,5 +32,6 @@ const stop = (id) => {
 
 export default {
   start,
-  stop
+  stop,
+  stopPlan
 }

@@ -22,6 +22,15 @@ const tree = (id) => {
   })
 }
 
+const deletes = (id) => {
+  let data = [id];
+  return monitorRequest({
+    url: '/api/v1/discovery/record',
+    method: 'delete',
+    data: data
+  })
+}
+
 // const pageRecord = (id, meta) => {
 //   return monitorRequest({
 //     url: 'api/v1/discovery/record/result/'+id + "?metaClass=" + meta,
@@ -62,6 +71,7 @@ export default {
   page,
   get,
   tree,
+  deletes,
   pageRecord,
   getMessages,
   imports

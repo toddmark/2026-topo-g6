@@ -1,4 +1,4 @@
-import discoveryService from "@/api/discovery/scriptService.js";
+import discoveryService from "@/api/discovery/discover.js";
 import recordService from "@/api/discovery/recordService.js";
 
 export default {
@@ -60,6 +60,14 @@ export default {
       });
     },
     deleteRow(row, index){
+      recordService.deletes(row.id).then(res => {
+        if(res.status == 200){
+          this.$refs.table.reloadData();
+          this.$success("删除成功");
+        }else{
+          this.$error("删除失败",res);
+        }
+      })
     },
   },
 };

@@ -14,8 +14,7 @@ export default {
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "name", label: "标识", width: 200 },
         { name: "label", label: "名称", width: 200 },
-        { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+        { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 }],
         operation: {
           actions: [
             { name: "add", label: "新增", icon: "add", act: this.addRow },
@@ -24,10 +23,11 @@ export default {
         },
       },
       cConfig: {
+        tableHeight:200,
         columns: [{ name: "name", label: "标识", width: 200 },
         { name: "label", label: "名称", width: 200 },
         // { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+      ],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
           { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]

@@ -65,7 +65,7 @@ export default {
       });
     },
     stop(row, index){
-      discoveryService.stop(row.id).then(res => {
+      discoveryService.stopPlan(row.id).then(res => {
         if(res.status == 200){
           this.$refs.table.reloadData();
           this.$success("中止成功");
