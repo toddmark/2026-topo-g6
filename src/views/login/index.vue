@@ -13,7 +13,7 @@
         <p class="login-title">
           登录
         </p>
-        <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-position="left">
+        <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-width="1px" label-position="left">
           <hite-form-item prop="name" style="margin-bottom: 32px; position: relative;">
             <hite-input
               ref="name"

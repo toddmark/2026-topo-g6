@@ -14,7 +14,7 @@ export default {
     model: Object,
     rules: Object,
     labelPosition: String,
-    labelWidth: { type: String, default: "150px" },
+    labelWidth: { type: String},
     labelSuffix: {
       type: String,
       default: ''
