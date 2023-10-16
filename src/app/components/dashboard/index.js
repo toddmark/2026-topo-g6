@@ -31,6 +31,8 @@ import Alarm_trendDialog from '@/app/home/dashboard/widget/alarm_trend/dialog.vu
 import Alarm_trendChart from '@/app/home/dashboard/widget/alarm_trend/chart.vue'
 import LldpDialog from '@/app/home/dashboard/widget/lldp/dialog.vue'
 import LldpChart from '@/app/home/dashboard/widget/lldp/chart.vue'
+import Port_panelDialog from '@/app/home/dashboard/widget/port_panel/dialog.vue'
+import Port_panelChart from '@/app/home/dashboard/widget/port_panel/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -78,6 +80,8 @@ export default {
     Alarm_trendChart,
     LldpDialog,
     LldpChart,
+    Port_panelDialog,
+    Port_panelChart,
   },
   computed: {
   },
