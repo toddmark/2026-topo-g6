@@ -1899,20 +1899,12 @@
               let electricIndex = 0
               let opticalIndex = 0
               let hybridIndex = 0
-              this.graphData.nodes = this.form.panel.detailModelList.map((dm, index) => {
+              this.graphData.nodes = []
+              this.form.panel.detailModelList.forEach((dm, index) => {
                 let portData = null
                 if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
                   portData = this.electricData[electricIndex]
-                  electricIndex++
-                } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
-                  portData = this.opticalData[opticalIndex]
-                  opticalIndex++
-                } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
-                  portData = this.hybridData[hybridIndex]
-                  hybridIndex++
-                }
-
-                return {
+                  this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
                     type: "port-node",
@@ -1921,7 +1913,46 @@
                     y: dm.y,
                     portType: dm.type,
                     portData: portData
-                  }
+                  })
+                  electricIndex++
+                } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
+                  portData = this.opticalData[opticalIndex]
+                  this.graphData.nodes.push({
+                    id: dm.id + '',
+                    label: index + 1, 
+                    type: "port-node",
+                    direction: dm.direction,
+                    x: dm.x,
+                    y: dm.y,
+                    portType: dm.type,
+                    portData: portData
+                  })
+                  opticalIndex++
+                } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
+                  portData = this.hybridData[hybridIndex]
+                  this.graphData.nodes.push({
+                    id: dm.id + '',
+                    label: index + 1, 
+                    type: "port-node",
+                    direction: dm.direction,
+                    x: dm.x,
+                    y: dm.y,
+                    portType: dm.type,
+                    portData: portData
+                  })
+                  hybridIndex++
+                }
+
+                // return {
+                //     id: dm.id + '',
+                //     label: index + 1, 
+                //     type: "port-node",
+                //     direction: dm.direction,
+                //     x: dm.x,
+                //     y: dm.y,
+                //     portType: dm.type,
+                //     portData: portData
+                //   }
                 }
               )
               this.ifAdminStatusOn = 0

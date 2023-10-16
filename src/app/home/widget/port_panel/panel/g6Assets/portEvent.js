@@ -28,15 +28,9 @@ export default {
           const width = portType == 1? _this.form.panel.portIcon['electric'].width: portType == 2? _this.form.panel.portIcon['optical'].width: _this.form.panel.portIcon['hybrid'].width
           const height = portType == 1? _this.form.panel.portIcon['electric'].height: portType == 2? _this.form.panel.portIcon['optical'].height: _this.form.panel.portIcon['hybrid'].height
 
-          let img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
+          let img = 'device-panel-electric-rotate.svg'
           if(portData != null) {
-            if(portData.ifAdminStatus == 2) { // 关闭
-              img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
-            } else if(portData.ifOperStatus == 1) { // 工作
-              img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
-            } else if(portData.ifOperStatus == 2) { // 非工作
-              img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
-            }
+            const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
           }
 
           const keyShape = group.addShape('image', {
@@ -46,7 +40,7 @@ export default {
               width,
               height,
               portType: portType,
-              img: 'ops/api/v1/icon/download/' + img,
+              img: '/static/images/devicePanel/' + img,
             },
             name: 'port-image-shape',
             draggable: false,
