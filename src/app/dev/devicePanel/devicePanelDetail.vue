@@ -502,11 +502,13 @@
     .designer-content {
       padding-top: 10px;
       padding-bottom: 10px;
+      background: var(--tags-view-bg);
       .canvas {
         box-sizing: content-box;
         margin: 0 auto;
         overflow: auto;
-        border: 1px solid red;
+        border: 1px solid var(--right-main-section-border-left);
+        background: var(--popover-bg-color);
         .panel-canvas {
           overflow: auto;
         }
