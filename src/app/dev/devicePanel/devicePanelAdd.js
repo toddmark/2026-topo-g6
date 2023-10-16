@@ -2,9 +2,10 @@ import devicePanelService from "@/api/dev/devicePanelService.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
 import resourceSelect from "@/app/components/resource/select/index.vue";
+import ResourceModel from "@/app/components/resource-model/index.vue";
 
 export default {
-  components: {metaResource, metaSelect, resourceSelect},
+  components: {metaResource, metaSelect, resourceSelect, ResourceModel},
   name: 'devicePanelAdd',
   data() {
     return {
@@ -18,7 +19,6 @@ export default {
         resourceIds: '',
         remark: '',
       },
-      models: [],
       resourceIdArr: [],
       // resourceClass: 'Network',
       resourceClass: 'network',
@@ -34,9 +34,6 @@ export default {
   created() {
   },
   watch: {
-    models(val) {
-      this.form.model = val.join(',')
-    }
   },
   mounted() {
     this.initialData = JSON.stringify(this.form)

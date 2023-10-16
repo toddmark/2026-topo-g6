@@ -46,12 +46,12 @@
                 <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" enum="monitor_detector_type" disabled></hite-select>
+                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" disabled></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="型号" prop="model">
-                        <hite-select v-model="models" enum="system_flag" multiple disabled></hite-select>
+                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>

@@ -45,12 +45,12 @@
                   <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" placeholder="请选择"></hite-select>
+                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择"></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="型号" prop="model">
-                        <hite-select v-model="models" multiple placeholder="请选择"></hite-select>
+                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>

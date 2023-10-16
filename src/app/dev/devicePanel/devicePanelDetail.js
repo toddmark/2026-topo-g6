@@ -7,11 +7,12 @@ import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import tooltip from "@/app/dev/devicePanel/g6Assets/tooltip";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
+import ResourceModel from "@/app/components/resource-model/index.vue";
 
 export default {
   name: "devicePanelDetail",
   mixins: [portEvent],
-  components: {metaResource, metaSelect, resourceSelect, ImgSetting},
+  components: {metaResource, metaSelect, resourceSelect, ImgSetting, ResourceModel},
   data() {
     return {
       formName: null,
@@ -66,7 +67,6 @@ export default {
           working: "opticalNormal"
         }
       },
-      models: [],
       resourceIdArr: [],
       // resourceClass: 'Network',
       resourceClass: 'network',
@@ -104,9 +104,6 @@ export default {
   mounted() {
   },
   watch: {
-    models(val) {
-      this.form.model = val.join(',')
-    },
     // 'graphData.nodes': {
     //   handler() {
     //     if(this.graph) {
@@ -193,7 +190,7 @@ export default {
       // }
       this.graph.data(this.graphData)
       this.graph.render()
-      this.graph.get('canvas').set('localRefresh', false);
+      // this.graph.get('canvas').set('localRefresh', false);
       // const node = this.graph.findById('-1');
       // node.lock();
       // this.graph.on('node:dblclick', (evt) => {

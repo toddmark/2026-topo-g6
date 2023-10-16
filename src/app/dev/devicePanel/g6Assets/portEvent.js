@@ -163,14 +163,14 @@ export default {
       });
 
       graph.on("node:dragend", (evt) => {
-        const { item } = evt;
-        const { id } = item.getModel();
       });
 
-      // graph.on("node:click", (evt) => {
-      //   const { item } = evt;
-      //   graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
-      // });
+      graph.on("node:click", (evt) => {
+        const { item } = evt;
+        const selected = item.hasState("selected")
+        console.log('item.hasState("selected"):', item.hasState("selected"));
+        graph.setItemState(item, "selected", !selected); // 切换选中
+      });
 
     },
     onContextmenu(event) {
@@ -212,6 +212,81 @@ export default {
         })
       })
     
+      return result;
+    },
+    getAlignType(type, nodeItems){
+      const yAxis = ['verticalCenter', 'top', 'bottom', 'verticalAvg'];
+      let sortableX = []
+      let sortableY = []
+      if (yAxis.includes(type)) {
+        sortableY = nodeItems.sort((a, b) => {
+          return a.getModel().y - b.getModel().y;
+        });
+      } else {
+        sortableX = nodeItems.sort((a, b) => {
+          return a.getModel().x - b.getModel().x;
+        });
+      }
+    
+      let nodes = nodeItems.map(item => item.getModel());
+      const allX = nodes.map(item => item.x);
+      const allY = nodes.map(item => item.y);
+      const minX = Math.min(...allX);
+      const maxX = Math.max(...allX);
+      const minY = Math.min(...allY);
+      const maxY = Math.max(...allY);
+      const result = [];
+      switch (type) {
+        case "left":
+          sortableX.forEach(item => {
+            result.push({ node: item, model: { ...item.getModel(), x: minX } })
+          })
+          break;
+        case "right":
+          sortableX.forEach(item => {
+            result.push({ node: item, model: { ...item.getModel(), x: maxX } })
+          })
+          break;
+        case "centerHorizontal":
+          const targetX = (maxX + minX) / 2;
+          sortableX.forEach(item => {
+            result.push({ node: item, model: { ...item.getModel(), x: targetX } })
+          })
+          break;
+        case "verticalCenter":
+          const targetY = (maxY + minY) / 2;
+          sortableY.forEach(item => {
+            result.push({ node: item, model: { ...item.getModel(), y: targetY } })
+          })
+          break;
+        case "top":
+          sortableY.forEach(item => {
+            result.push({ node: item, model: { ...item.getModel(), y: minY } })
+          })
+          break;
+        case "bottom":
+          sortableY.forEach(item => {
+            result.push({ node: item, model: { ...item.getModel(), y: maxY } })
+          })
+          break;
+        case "horizontalAvg":
+          const avgX = (maxX - minX) / (nodes.length - 1);
+          sortableX.forEach((item, index) => {
+            const offX = sortableX[0].getModel().x + index * avgX;
+            result.push({ node: item, model: { ...item.getModel(), x: offX } })
+          })
+          break;
+        case "verticalAvg":
+          const avgY = (maxY - minY) / (nodes.length - 1);
+          sortableY.forEach((item, index) => {
+            const offY = sortableY[0].getModel().y + index * avgY;
+            result.push({ node: item, model: { ...item.getModel(), y: offY } })
+          })
+          break;
+    
+        default:
+          break;
+      }
       return result;
     }
   },

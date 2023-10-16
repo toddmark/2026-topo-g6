@@ -7,11 +7,12 @@ import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import tooltip from "@/app/dev/devicePanel/g6Assets/tooltip";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
+import ResourceModel from "@/app/components/resource-model/index.vue";
 
 export default {
   name: "devicePanelEdit",
   mixins: [portEvent],
-  components: {metaResource, metaSelect, resourceSelect, ImgSetting},
+  components: {metaResource, metaSelect, resourceSelect, ImgSetting, ResourceModel},
   data() {
     return {
       formName: null,
@@ -66,7 +67,6 @@ export default {
           working: "opticalNormal"
         }
       },
-      models: [],
       resourceIdArr: [],
       // resourceClass: 'Network',
       resourceClass: 'network',
@@ -83,6 +83,29 @@ export default {
       shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {label: '左', value: 4}],
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      alignOptions: [
+        {
+          value: "left",
+          label: "左对齐",
+          icon: { dark: '#icon-duiqifangshi-zuoduiqi2', light: '#icon-duiqifangshi-zuoduiqi1' },
+        },
+        {
+          value: "right",
+          label: "右对齐",
+          icon: { dark: '#icon-duiqifangshi-youduiqi2', light: '#icon-duiqifangshi-youduiqi1' },
+        },
+        {
+          value: "top",
+          label: "顶部对齐",
+          icon: { dark: '#icon-duiqifangshi-dingbuduiqi2', light: '#icon-duiqifangshi-dingbuduiqi1' },
+        },
+        {
+          value: "bottom",
+          label: "底部对齐",
+          icon: { dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1' },
+        },
+      ],
+      alignType: "",
       theme: 'dark',
       initialData: null
     }
@@ -104,9 +127,6 @@ export default {
   mounted() {
   },
   watch: {
-    models(val) {
-      this.form.model = val.join(',')
-    },
     // 'graphData.nodes': {
     //   handler() {
     //     if(this.graph) {
@@ -207,18 +227,25 @@ export default {
         height: this.panelHeight - 5,
         linkCenter: true,
         modes: {
-          default: ["drag-node"],
+          default: [
+            "drag-node",
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+            },
+          ],
         },
         nodeStateStyles: {
-          hover: {
-            // fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
-            radius: 3,
-            stroke: "#00B5FF",
-          },
+          // hover: {
+          //   fill: "rgba(0,179,254,0.6)",
+          //   lineWidth: 1,
+          //   radius: 3,
+          //   stroke: "#00B5FF",
+          // },
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
+            lineWidth: 5,
             radius: 3,
             stroke: "#00B5FF",
           },
@@ -230,7 +257,7 @@ export default {
       // }
       this.graph.data(this.graphData)
       this.graph.render()
-      this.graph.get('canvas').set('localRefresh', false);
+      // this.graph.get('canvas').set('localRefresh', false);
       // const node = this.graph.findById('-1');
       // node.lock();
       // this.graph.on('node:dblclick', (evt) => {
@@ -395,6 +422,19 @@ export default {
     },
     resourceIdArrChange(arr) {
       this.form.resourceIds = arr.join(',')
-    }
+    },
+    changeAlignType(item) {
+      this.alignType = item.value;
+      const nodes = this.graph.findAllByState('node', 'selected');
+      if (nodes.length < 2) {
+        this.$message.warning('请选中至少两个节点');
+        return;
+      }
+      const updateNodes = this.getAlignType(this.alignType, nodes);
+
+      updateNodes.map(item => {
+        this.graph.updateItem(item.node, item.model);
+      });
+    },
   },
 };

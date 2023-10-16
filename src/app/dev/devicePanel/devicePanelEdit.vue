@@ -46,12 +46,13 @@
                 <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" enum="monitor_detector_type" placeholder="请选择"></hite-select>
+                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择"></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="型号" prop="model">
-                        <hite-select v-model="models" enum="system_flag" multiple placeholder="请选择"></hite-select>
+                        <!-- <hite-select v-model="models" enum="system_flag" multiple placeholder="请选择"></hite-select> -->
+                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -135,6 +136,30 @@
                   <div class="item-content">
                     <hite-select v-model="form.showType" :options="showTypeOptions" placeholder="请选择" @change="repaitG6"></hite-select>
                   </div>
+                </div>
+                <div class="bar-item">
+                  <!-- <span class="item-label">对齐方式</span>
+                  <div class="item-content">
+                    <hite-select v-model="alignType" :options="alignOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                  </div> -->
+                  <el-popover placement="bottom-start" trigger="hover">
+                    <div class="topo-tools-align-type-style">
+                      <p @click="changeAlignType(item)" v-for="item in alignOptions" :key="item.value">
+                        <span class="icon">
+                          <hite-svg-theme :icon="item.icon" />
+                        </span>
+                        <span class="label"> {{ item.label }} </span>
+                      </p>
+                    </div>
+                    <hite-svg-theme
+                      slot="reference"
+                      :icon="{
+                        dark: '#icon-duiqifangshi2',
+                        light: '#icon-duiqifangshi1',
+                      }"
+                      style="width: 24px; height: 24px;"
+                    />
+                  </el-popover>
                 </div>
                 <div class="bar-item">
                   <div class="split-line"></div>
@@ -599,7 +624,7 @@
                   </img-setting>
                 </span>
               </div>
-              <div class="tr">
+              <!-- <div class="tr">
                 <span>光电混合</span>
                 <span>
                   <el-input-number v-model="portSettingForm['hybrid'].width" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
@@ -634,7 +659,7 @@
                   >
                   </img-setting>
                 </span>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
@@ -856,6 +881,31 @@
 .port-sel-dropdown-menu {
   .el-dropdown-menu__item {
     border-bottom: 1px dashed var(--input-border-color);
+  }
+}
+
+.topo-tools-align-type-style {
+  margin: 2px;
+  p {
+    padding-left: 12px;
+    width: 140px;
+    height: 34px;
+    line-height: 34px;
+    color: var(--basic-font-color);
+    font-size: 14px;
+    cursor: pointer;
+    &:hover {
+      color: var(--text-color-hover);
+      background: var(--text-color-hover20);
+    }
+    .icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+    }
+    .label {
+      vertical-align: super;
+    }
   }
 }
 
