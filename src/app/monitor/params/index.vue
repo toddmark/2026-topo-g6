@@ -18,7 +18,7 @@
               <resource-select v-model="xx" :meta="'Resource'" :multiple="true"></resource-select>
               <span>{{ yy }}</span>
               <resource-model v-model="yy" :meta="'Resource'" :multiple="true" :manufacturer="mm"></resource-model>
-              <hite-ip-ranges v-model="zz"></hite-ip-ranges>
+              <hite-ip-range v-model="zz" :multiple="true"></hite-ip-range>
             </template>
           </hite-static-table>
         </section>
