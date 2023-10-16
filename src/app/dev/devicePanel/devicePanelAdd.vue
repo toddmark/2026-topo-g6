@@ -45,7 +45,7 @@
                   <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择"></hite-select>
+                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择" @change="manufacturerChange"></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">

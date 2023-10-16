@@ -173,47 +173,6 @@ export default {
       });
 
     },
-    onContextmenu(event) {
-      event.preventDefault();
-      event.stopPropagation();
-
-
-      let items = [];
-      if (event.item) {
-        const type = event.item.getType();
-        if (type === 'node') {
-          const nodes = getNodes(event.item);
-          items = items.concat(nodes)
-        }
-        if (items.length === 0) {
-          return false;
-        }
-        this.$contextmenu({
-          items,
-          event,
-          customClass: "custom-class",
-          zIndex: 3,
-          minWidth: 230,
-        });
-      }
-
-    },
-    getNodes(item) {
-      const model = item.getModel();
-      const { config } = model;
-    
-      let result = [];
-      config.contextMenuInfo.forEach(item => {
-        result.push({
-          label: item,
-          onClick: () => {
-            this.$message.info('click');
-          },
-        })
-      })
-    
-      return result;
-    },
     getAlignType(type, nodeItems){
       const yAxis = ['verticalCenter', 'top', 'bottom', 'verticalAvg'];
       let sortableX = []

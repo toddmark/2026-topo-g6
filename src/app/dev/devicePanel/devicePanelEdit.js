@@ -436,5 +436,8 @@ export default {
         this.graph.updateItem(item.node, item.model);
       });
     },
+    manufacturerChange() {
+      this.form.model = ''
+    }
   },
 };

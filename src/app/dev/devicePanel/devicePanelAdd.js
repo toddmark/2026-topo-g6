@@ -90,6 +90,9 @@ export default {
     },
     resourceIdArrChange(arr) {
       this.form.resourceIds = arr.join(',')
+    },
+    manufacturerChange() {
+      this.form.model = ''
     }
   },
 };
