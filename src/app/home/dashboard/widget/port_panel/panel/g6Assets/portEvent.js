@@ -228,19 +228,19 @@ export default {
         <ul>
           <li>
             <span class="label">端口名称：</span>
-            <span class="text">${data.name}</span>
+            <span class="text">${data.name != null? data.name: ''}</span>
           </li>
           <li>
             <span class="label">端口类型：</span>
-            <span class="text">${data.type}</span>
+            <span class="text">${data.type != null? data.type: ''}</span>
           </li>
           <li>
             <span class="label">Vlans：</span>
-            <span class="text">${data.vlan}</span>
+            <span class="text">${data.vlan != null? data.vlan: ''}</span>
           </li>
           <li>
             <span class="label">汇聚口：</span>
-            <span class="text">${data.lagId}</span>
+            <span class="text">${data.lagId != null? data.lagId: ''}</span>
           </li>
           <li>
             <span class="label">管理状态：</span>
@@ -252,23 +252,23 @@ export default {
           </li>
           <li>
             <span class="label">带宽：</span>
-            <span class="text">${data.ifSpeed}</span>
+            <span class="text">${data.ifSpeed != null? data.ifSpeed: ''}</span>
           </li>
           <li>
             <span class="label">负载：</span>
-            <span class="text">${data.bwUsage}</span>
+            <span class="text">${data.bwUsage != null? data.bwUsage: ''}</span>
           </li>
           <li>
             <span class="label">流量速率：</span>
-            <span class="text">${data.flowRate}</span>
+            <span class="text">${data.flowRate != null? data.flowRate: ''}</span>
           </li>
           <li>
             <span class="label">丢包率：</span>
-            <span class="text">${data.per}</span>
+            <span class="text">${data.per != null? data.per: ''}</span>
           </li>
           <li>
             <span class="label">误码率：</span>
-            <span class="text">${data.ber}</span>
+            <span class="text">${data.ber != null? data.ber: ''}</span>
           </li>
         </ul>
       `
@@ -277,19 +277,19 @@ export default {
         <ul>
           <li>
             <span class="label">端口名称：</span>
-            <span class="text">${data.name}</span>
+            <span class="text">${data.name != null? data.name: ''}</span>
           </li>
           <li>
             <span class="label">端口类型：</span>
-            <span class="text">${data.type}</span>
+            <span class="text">${data.type != null? data.type: ''}</span>
           </li>
           <li>
             <span class="label">Vlans：</span>
-            <span class="text">${data.vlan}</span>
+            <span class="text">${data.vlan != null? data.vlan: ''}</span>
           </li>
           <li>
             <span class="label">汇聚口：</span>
-            <span class="text">${data.lagId}</span>
+            <span class="text">${data.lagId != null? data.lagId: ''}</span>
           </li>
           <li>
             <span class="label">管理状态：</span>
@@ -301,19 +301,19 @@ export default {
           </li>
           <li>
             <span class="label">名义速率：</span>
-            <span class="text">${data.bitRate}</span>
+            <span class="text">${data.bitRate != null? data.bitRate: ''}</span>
           </li>
           <li>
             <span class="label">发送功率：</span>
-            <span class="text">${data.txPowerBm}</span>
+            <span class="text">${data.txPowerBm != null? data.txPowerBm: ''}</span>
           </li>
           <li>
             <span class="label">接收功率：</span>
-            <span class="text">${data.rxPowerBm}</span>
+            <span class="text">${data.rxPowerBm != null? data.rxPowerBm: ''}</span>
           </li>
           <li>
             <span class="label">温度：</span>
-            <span class="text">${data.temperature}</span>
+            <span class="text">${data.temperature != null? data.temperature: ''}</span>
           </li>
         </ul>
       `
