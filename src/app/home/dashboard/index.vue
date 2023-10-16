@@ -188,6 +188,7 @@
         <alarm_statistic-dialog v-if="currWidget && currWidget.name === 'alarm_statistic'" ref="alarm_statisticDialog" :key="currWidget.i" :data="currWidget"></alarm_statistic-dialog>
         <alarm_trend-dialog v-if="currWidget && currWidget.name === 'alarm_trend'" ref="alarm_trendDialog" :key="currWidget.i" :data="currWidget"></alarm_trend-dialog>
         <lldp-dialog v-if="currWidget && currWidget.name === 'lldp'" ref="lldpDialog" :key="currWidget.i" :data="currWidget"></lldp-dialog>
+        <port_panel-dialog v-if="currWidget && currWidget.name === 'port_panel'" ref="port_panelDialog" :key="currWidget.i" :data="currWidget"></port_panel-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>

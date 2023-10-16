@@ -1,0 +1,298 @@
+import G6 from "@antv/g6";
+import { createUniqueString } from "@/utils/index.js";
+import { ext } from '@antv/matrix-util';
+import devicePanelService from "@/api/dev/devicePanelService.js";
+
+export default {
+  data() {
+    return {
+      timer: null,
+      tooltipClientX: 10,
+      tooltipClientY: 10,
+    }
+  },
+  mounted() {
+    const _this = this
+    G6.registerNode(
+      'port-node',
+      {
+        /**
+         * 绘制节点，包含文本
+         * @param  {Object} cfg 节点的配置项
+         * @param  {G.Group} group 图形分组，节点中图形对象的容器
+         * @return {G.Shape} 返回一个绘制的图形作为 keyShape，通过 node.get('keyShape') 可以获取。
+         * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
+         */
+        draw(cfg, group) {
+          let { label, portType, direction, portData } = cfg;
+          const width = portType == 1? _this.form.panel.portIcon['electric'].width: portType == 2? _this.form.panel.portIcon['optical'].width: _this.form.panel.portIcon['hybrid'].width
+          const height = portType == 1? _this.form.panel.portIcon['electric'].height: portType == 2? _this.form.panel.portIcon['optical'].height: _this.form.panel.portIcon['hybrid'].height
+
+          let img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
+          if(portData != null) {
+            if(portData.ifAdminStatus == 2) { // 关闭
+              img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
+            } else if(portData.ifOperStatus == 1) { // 工作
+              img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
+            } else if(portData.ifOperStatus == 2) { // 非工作
+              img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
+            }
+          }
+
+          const keyShape = group.addShape('image', {
+            attrs: {
+              x: -width / 2,
+              y: -height / 2,
+              width,
+              height,
+              portType: portType,
+              img: 'ops/api/v1/icon/download/' + img,
+            },
+            name: 'port-image-shape',
+            draggable: false,
+          });
+          
+  
+          const transform = ext.transform;
+          let keyShapeMatrix = keyShape.getMatrix();
+          if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+          const newKeyShapeMatrix = transform(keyShapeMatrix, [
+            ['r', Math.PI / 2 * (direction - 1) ]
+          ])
+          keyShape.setMatrix(newKeyShapeMatrix)
+  
+          if(_this.form.panel.showType != 3) {
+            const textShape = group.addShape('text', {
+              attrs: {
+                x: 0,
+                y: 0,
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: label,
+                fontSize: 14,
+                fill: _this.theme === 'dark'? '#FFFFFF': '#262626'
+              },
+              name: 'port-text-shape',
+            });
+            let textShapeMatrix = textShape.getMatrix();
+            if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  
+            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
+            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 6)
+  
+            const newTextShapeMatrix = transform(textShapeMatrix, [
+              ['r', Math.PI / 2 * (direction - 1) ],
+              ['t', offsetX, offsetY]
+            ])
+            textShape.setMatrix(newTextShapeMatrix)
+          }
+          return keyShape;
+        },
+        /**
+         * 绘制后的附加操作，默认没有任何操作
+         * @param  {Object} cfg 节点的配置项
+         * @param  {G.Group} group 图形分组，节点中图形对象的容器
+         */
+        // afterDraw(cfg, group) { },
+        /**
+         * 更新节点，包含文本
+         * @override
+         * @param  {Object} cfg 节点的配置项
+         * @param  {Node} node 节点
+         */
+        // https://github.com/antvis/G6/issues/2082 百度搜索少见的有用
+        update: undefined,
+        /**
+         * 更新节点后的操作，一般同 afterDraw 配合使用
+         * @override
+         * @param  {Object} cfg 节点的配置项
+         * @param  {Node} node 节点
+         */
+        // afterUpdate(cfg, node) { },
+        /**
+         * 响应节点的状态变化。
+         * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
+         * @param  {String} name 状态名称
+         * @param  {Object} value 状态值
+         * @param  {Node} node 节点
+         */
+        // setState(name, value, node) {
+        // },
+        /**
+         * 获取锚点（相关边的连入点）
+         * @param  {Object} cfg 节点的配置项
+         * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
+         */
+        // getAnchorPoints(cfg) { },
+      },
+      // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
+      // 当不指定该参数则代表不继承任何内置节点类型
+      'image',
+    );
+  
+  },
+  methods: {
+    initPortEvent() {
+      const graph = this.graph;
+
+      graph.on("canvas:dragend", (evt) => { });
+
+      graph.on("canvas:click", (evt) => {
+      });
+
+      graph.on("node:mouseenter", (evt) => {
+        const { item } = evt;
+        graph.setItemState(item, "hover", true);
+      });
+      graph.on("node:mousemove", (evt) => {
+        const tooltipDom = document.getElementsByClassName('port-detail-tooltip')[0];
+        if(tooltipDom) {
+          console.log('tooltipDomtooltipDom');
+          tooltipDom.style.left = this.tooltipClientX + 10 + 'px'
+          tooltipDom.style.top = this.tooltipClientY + 10 + 'px'
+        }
+      })
+
+      graph.on("node:mouseleave", (evt) => {
+      });
+
+      graph.on("node:dragend", (evt) => {
+      });
+
+      graph.on("contextmenu", (evt) => {
+        
+      })
+
+    },
+    tooltip() {
+      const container = document.querySelector('body')
+      return new G6.Tooltip({
+        className: 'port-detail-tooltip',
+        container: container,
+        offsetX: 10,
+        offsetY: 10,
+        // the types of items that allow the tooltip show up
+        // 允许出现 tooltip 的 item 类型
+        shouldBegin: (evt) => {
+          const model = evt.item.getModel();
+          this.tooltipClientX = evt.clientX
+          this.tooltipClientY = evt.clientY
+          if(model.portData == null) {
+            return false
+          }
+          return true;
+        },
+        // itemTypes: ['node'],
+        // custom the tooltip's content
+        // 自定义 tooltip 内容
+        getContent: (evt) => {
+          const { item } = evt;
+          const model = item.getModel()
+          if(model.portData == null) {
+            return ''
+          }
+          return this.fetchTooltipMenu(model.portType, model.portData);
+        },
+      });
+    },
+    fetchTooltipMenu(portType, data) {
+      if(portType == 1) { // 电口
+        return `
+        <ul>
+          <li>
+            <span class="label">端口名称：</span>
+            <span class="text">${data.name}</span>
+          </li>
+          <li>
+            <span class="label">端口类型：</span>
+            <span class="text">${data.type}</span>
+          </li>
+          <li>
+            <span class="label">Vlans：</span>
+            <span class="text">${data.vlan}</span>
+          </li>
+          <li>
+            <span class="label">汇聚口：</span>
+            <span class="text">${data.lagId}</span>
+          </li>
+          <li>
+            <span class="label">管理状态：</span>
+            <span class="text" style="${data.ifAdminStatus == 1? 'color: #52BC47;': data.ifAdminStatus == 2? 'color: #EC3F3F;': ''}">${data.ifAdminStatus == 1? '启用': data.ifAdminStatus == 2? '禁用': ''}</span>
+          </li>
+          <li>
+            <span class="label">运行状态：</span>
+            <span class="text" style="${data.operStatus == 1? 'color: #52BC47;': data.operStatus == 2? 'color: #EC3F3F;': ''}">${data.operStatus == 1? '已连接': data.operStatus == 2? '未连接': ''}</span>
+          </li>
+          <li>
+            <span class="label">带宽：</span>
+            <span class="text">${data.ifSpeed}</span>
+          </li>
+          <li>
+            <span class="label">负载：</span>
+            <span class="text">${data.bwUsage}</span>
+          </li>
+          <li>
+            <span class="label">流量速率：</span>
+            <span class="text">${data.flowRate}</span>
+          </li>
+          <li>
+            <span class="label">丢包率：</span>
+            <span class="text">${data.per}</span>
+          </li>
+          <li>
+            <span class="label">误码率：</span>
+            <span class="text">${data.ber}</span>
+          </li>
+        </ul>
+      `
+      } else if(portType == 2) { // 光口
+        return `
+        <ul>
+          <li>
+            <span class="label">端口名称：</span>
+            <span class="text">${data.name}</span>
+          </li>
+          <li>
+            <span class="label">端口类型：</span>
+            <span class="text">${data.type}</span>
+          </li>
+          <li>
+            <span class="label">Vlans：</span>
+            <span class="text">${data.vlan}</span>
+          </li>
+          <li>
+            <span class="label">汇聚口：</span>
+            <span class="text">${data.lagId}</span>
+          </li>
+          <li>
+            <span class="label">管理状态：</span>
+            <span class="text" style="${data.ifAdminStatus == 1? 'color: #52BC47;': data.ifAdminStatus == 2? 'color: #EC3F3F;': ''}">${data.ifAdminStatus == 1? '启用': data.ifAdminStatus == 2? '禁用': ''}</span>
+          </li>
+          <li>
+            <span class="label">运行状态：</span>
+            <span class="text" style="${data.operStatus == 1? 'color: #52BC47;': data.operStatus == 2? 'color: #EC3F3F;': ''}">${data.operStatus == 1? '已连接': data.operStatus == 2? '未连接': ''}</span>
+          </li>
+          <li>
+            <span class="label">名义速率：</span>
+            <span class="text">${data.bitRate}</span>
+          </li>
+          <li>
+            <span class="label">发送功率：</span>
+            <span class="text">${data.txPowerBm}</span>
+          </li>
+          <li>
+            <span class="label">接收功率：</span>
+            <span class="text">${data.rxPowerBm}</span>
+          </li>
+          <li>
+            <span class="label">温度：</span>
+            <span class="text">${data.temperature}</span>
+          </li>
+        </ul>
+      `
+      } else if(portType == 3) { // 光电混合
+        return ``
+      }
+    },
+  },
+}

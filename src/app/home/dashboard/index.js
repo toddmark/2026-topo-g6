@@ -32,6 +32,8 @@ import Alarm_trendDialog from './widget/alarm_trend/dialog.vue'
 import Alarm_trendChart from './widget/alarm_trend/chart.vue'
 import LldpDialog from './widget/lldp/dialog.vue'
 import LldpChart from './widget/lldp/chart.vue'
+import Port_panelDialog from './widget/port_panel/dialog.vue'
+import Port_panelChart from './widget/port_panel/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -71,7 +73,9 @@ export default {
     Alarm_trendDialog,
     Alarm_trendChart,
     LldpDialog,
-    LldpChart
+    LldpChart,
+    Port_panelDialog,
+    Port_panelChart,
   },
   props:{
     type: {}
@@ -605,6 +609,19 @@ export default {
         })
       } else if(this.currWidget.name === 'lldp') {
         this.$refs.lldpDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'port_panel') {
+        this.$refs.port_panelDialog.getForm(data => {
           if(!data) {
             return
           }
