@@ -7,12 +7,12 @@
     :disabled="disabled"
     @change="changeHandle"
   >
-    <el-radio
-      :label="item.value"
-      v-for="item in finalOptions"
-      :key="item.value"
-      >{{ item.label }}</el-radio
-    >
+  <template v-if="type=='button'">
+    <el-radio-button :label="item.value" v-for="item in finalOptions" :key="item.value">{{ item.label }}</el-radio-button>
+  </template>
+  <template v-else>
+    <el-radio :label="item.value" v-for="item in finalOptions" :key="item.value">{{ item.label }}</el-radio>
+  </template>
     <!-- <el-radio
       v-for="item in finalOptions"
       :key="item.value"
@@ -57,6 +57,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    type: {
+      type: String,
+      default: "radio"
+    }
   },
 
   data() {

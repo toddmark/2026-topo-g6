@@ -13,6 +13,7 @@ export default {
     return {
       xx: [1],
       yy:"",
+      zz:[],
       mm: "Hirschmann",
       type: "meta_oid",
       list: [{
