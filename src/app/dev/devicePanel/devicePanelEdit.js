@@ -95,7 +95,7 @@ export default {
       if(e.key === "theme"){
         _this.theme = e.newValue
         if(_this.graph) {
-          _this.graph.render()
+          _this.repaitG6()
         }
       }
     })
@@ -230,6 +230,7 @@ export default {
       // }
       this.graph.data(this.graphData)
       this.graph.render()
+      this.graph.get('canvas').set('localRefresh', false);
       // const node = this.graph.findById('-1');
       // node.lock();
       // this.graph.on('node:dblclick', (evt) => {

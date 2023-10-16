@@ -165,10 +165,14 @@
                             管理状态：
                           </label>
                           <el-tooltip effect="dark" placement="top-start">
-                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span></div>
+                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
                             <span class="text-ellipsis">
-                              <span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span>
-                              <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span>
+                              <span class="text-state-info">
+                                <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
+                              </span>
+                              <span class="text-state-info">
+                                <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
+                              </span>
                             </span>
                           </el-tooltip>
                         </div>                                        
@@ -179,9 +183,13 @@
                           <el-tooltip effect="dark" placement="top-start">
                             <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
                             <span class="text-ellipsis">
-                              <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
-                              <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
-                            </span>
+                              <span class="text-state-info">
+                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                              </span>
+                              <span class="text-state-info">
+                                <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                              </span>
+                            </span>                   
                           </el-tooltip>
                         </div>
                       </div>
@@ -214,10 +222,14 @@
                               管理状态：
                             </label>
                             <el-tooltip effect="dark" placement="top-start">
-                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span></div>
+                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
                               <span class="text-ellipsis">
-                                <span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span>
-                                <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span>
+                                <span class="text-state-info">
+                                  <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
+                                </span>
                               </span>
                             </el-tooltip>
                           </div>                       
@@ -250,8 +262,12 @@
                             <el-tooltip effect="dark" placement="top-start">
                               <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
                               <span class="text-ellipsis">
-                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
-                                <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                <span class="text-state-info">
+                                  <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                </span>
                               </span>
                             </el-tooltip>
                           </div>
@@ -291,10 +307,14 @@
                               管理状态：
                             </label>
                             <el-tooltip effect="dark" placement="top-start">
-                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span></div>
+                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
                               <span class="text-ellipsis">
-                                <span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span>
-                                <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span>
+                                <span class="text-state-info">
+                                  <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
+                                </span>
                               </span>
                             </el-tooltip>
                           </div>                       
@@ -327,8 +347,12 @@
                             <el-tooltip effect="dark" placement="top-start">
                               <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
                               <span class="text-ellipsis">
-                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
-                                <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                <span class="text-state-info">
+                                  <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                </span>
                               </span>
                             </el-tooltip>
                           </div>
@@ -383,10 +407,14 @@
                             管理状态：
                           </label>
                           <el-tooltip effect="dark" placement="top-start">
-                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span></div>
+                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
                             <span class="text-ellipsis">
-                              <span style="color: #52BC47; margin-right: 4px;">启用</span><span>430001</span>
-                              <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>100002</span>
+                              <span class="text-state-info">
+                                <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
+                              </span>
+                              <span class="text-state-info">
+                                <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
+                              </span>
                             </span>
                           </el-tooltip>
                         </div>                                        
@@ -397,8 +425,12 @@
                           <el-tooltip effect="dark" placement="top-start">
                             <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
                             <span class="text-ellipsis">
-                              <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
-                              <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                              <span class="text-state-info">
+                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                              </span>
+                              <span class="text-state-info">
+                                <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                              </span>
                             </span>
                           </el-tooltip>
                         </div>
@@ -506,6 +538,10 @@
               color: var(--basic-font-color);
               white-space: nowrap;
               text-overflow: ellipsis;
+              .text-state-info {
+                display: inline-block;
+                min-width: 65px;
+              }
             }
 
           }
@@ -543,6 +579,10 @@
                 color: var(--basic-font-color);
                 white-space: nowrap;
                 text-overflow: ellipsis;
+                .text-state-info {
+                  display: inline-block;
+                  min-width: 65px;
+                }
               }
   
             }

@@ -50,7 +50,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="型号" prop="model">
-                        <hite-select v-model="models" multiple></hite-select>
+                        <hite-select v-model="models" multiple placeholder="请选择"></hite-select>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>

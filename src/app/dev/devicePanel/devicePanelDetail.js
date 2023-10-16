@@ -95,7 +95,7 @@ export default {
       if(e.key === "theme"){
         _this.theme = e.newValue
         if(_this.graph) {
-          _this.graph.render()
+          _this.repaitG6()
         }
       }
     })
@@ -167,48 +167,11 @@ export default {
       if (this.graph) {
         this.graph.destroy();
       }
-      const _this = this
-      const menu = new G6.Menu({
-        className: 'port-context-menu',
-        offsetX: 6,
-        offsetY: 6,
-        itemTypes: ['node'],
-        getContent(e) {
-          return `<ul class="port-context-menu-ul">
-            <li data-op-type="rotate">旋转</li>
-            <li data-op-type="del">删除</li>
-          </ul>`
-        },
-        handleMenuClick(target, item) {
-          const opType = target.dataset['opType']
-          if(opType != null && opType == 'del') {
-            const model = item.getModel()
-            const index = _this.graphData.nodes.findIndex(node => node.id === model.id)
-            if(index >= 0) {
-              _this.graphData.nodes.splice(index, 1)
-            }
-            _this.repaitG6WidthData()
-          } else if(opType != null && opType == 'rotate') {
-            const model = item.getModel()
-            const node = _this.graphData.nodes.find(node => node.id === model.id)
-            if(node) {
-              node.direction++
-              if(node.direction >= 5) {
-                node.direction = 1
-              }
-              item.update(node)
-            }
-          }
-        },
-      });
       this.graph = new G6.Graph({
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: this.panelWidth - 5,
         height: this.panelHeight - 5,
         linkCenter: true,
-        modes: {
-          default: ["drag-node"],
-        },
         nodeStateStyles: {
           hover: {
             // fill: "rgba(0,179,254,0.6)",
@@ -223,13 +186,14 @@ export default {
             stroke: "#00B5FF",
           },
         },
-        plugins: [grid, menu],
+        plugins: [grid],
       });
       // const data = {
       //   nodes: [...this.graphData.nodes]
       // }
       this.graph.data(this.graphData)
       this.graph.render()
+      this.graph.get('canvas').set('localRefresh', false);
       // const node = this.graph.findById('-1');
       // node.lock();
       // this.graph.on('node:dblclick', (evt) => {

@@ -17,6 +17,14 @@ const deletePanel = (ids) => {
     method: 'delete'
   })
 }
+//复制
+const copyPanel = (params) => {
+  return opsRequest({
+    url: 'api/v1/panel/info/copy',
+    method: 'post',
+    data: params
+  })
+}
 //新增
 const createPanel = (params) => {
   return opsRequest({
@@ -41,11 +49,19 @@ const getPanel = (id) => {
   })
 }
 
+const getPortData = (resourceId, ifIndex) => {
+  return opsRequest({
+    url: 'api/v1/panel/info/port/data/' + resourceId + '/' + ifIndex,
+    method: 'get'
+  })
+}
 
 export default {
   page,
   deletePanel,
+  copyPanel,
   createPanel,
   updatePanel,
   getPanel,
+  getPortData,
 }
