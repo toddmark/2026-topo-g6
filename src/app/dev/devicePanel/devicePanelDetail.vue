@@ -192,6 +192,9 @@
                             </span>                   
                           </el-tooltip>
                         </div>
+                        <div class="sum-remark">
+                          <p>(示例文案)</p>
+                        </div>
                       </div>
                     </div>
                     <div class="canvas-segment sum-canvas" key="2" v-if="form.shardType == 3" :style="'width: ' + panelWidth + 'px; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-bottom: 1px dashed var(--input-border-color);'">
@@ -271,12 +274,15 @@
                               </span>
                             </el-tooltip>
                           </div>
-                        </div> 
+                        </div>
+                        <div class="sum-remark">
+                          <p>(示例文案)</p>
+                        </div>
                       </div>
                     </div>
                   </template> 
                   <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-                    <div id="mountNode" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  0 0 no-repeat'"></div>
+                    <div id="mountNode" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat'"></div>
                   </div>
                   <template v-if="form.shardType == 1 || form.shardType == 4">
                     <div class="canvas-segment sum-canvas" key="4" v-if="form.shardType == 1" :style="'width: 100%; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-top: 1px dashed var(--input-border-color);'">
@@ -356,7 +362,10 @@
                               </span>
                             </el-tooltip>
                           </div>
-                        </div> 
+                        </div>
+                        <div class="sum-remark">
+                          <p>(示例文案)</p>
+                        </div>
                       </div>
                     </div>
                     <div class="canvas-segment sum-canvas" key="5" v-if="form.shardType == 4" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-left: 1px dashed var(--input-border-color);'">
@@ -433,6 +442,9 @@
                               </span>
                             </span>
                           </el-tooltip>
+                        </div>
+                        <div class="sum-remark">
+                          <p>(示例文案)</p>
                         </div>
                       </div>
                     </div>
@@ -590,6 +602,16 @@
             }
           }
 
+        }
+        .sum-remark {
+          p {
+            text-align: center;
+            height: 30px;
+            line-height: 30px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--basic-font-color);
+          }
         }
       }
     }

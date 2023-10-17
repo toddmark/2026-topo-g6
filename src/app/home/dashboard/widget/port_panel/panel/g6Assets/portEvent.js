@@ -7,8 +7,6 @@ export default {
   data() {
     return {
       timer: null,
-      tooltipClientX: 10,
-      tooltipClientY: 10,
     }
   },
   mounted() {
@@ -165,17 +163,23 @@ export default {
                 portData = {...model.portData, ...{bitRate: data.bitRate}, ...{txPowerBm: data.txPowerBm}, ...{rxPowerBm: data.rxPowerBm}, ...{temperature: data.temperature}}
               }
               const liHtml = this.fetchTooltipMenu(model.portType, portData);
-              const tooltipDom = document.getElementsByClassName('port-detail-tooltip')[0];
-              tooltipDom.innerHTML = liHtml
+              const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
+              if(tooltipDoms && tooltipDoms.length > 0) {
+                const tooltipDom = tooltipDoms[tooltipDoms.length -1]
+                tooltipDom.innerHTML = liHtml
+              }
             }
           })
         }, 5000)
       });
       graph.on("node:mousemove", (evt) => {
-        const tooltipDom = document.getElementsByClassName('port-detail-tooltip')[0];
-        if(tooltipDom) {
-          tooltipDom.style.left = this.tooltipClientX + 10 + 'px'
-          tooltipDom.style.top = this.tooltipClientY + 10 + 'px'
+        const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
+        if(tooltipDoms && tooltipDoms.length > 0) {
+          const tooltipDom = tooltipDoms[tooltipDoms.length -1]
+          const tooltipClientX = evt.clientX
+          const tooltipClientY = evt.clientY
+          tooltipDom.style.left = tooltipClientX + 10 + 'px'
+          tooltipDom.style.top = tooltipClientY + 10 + 'px'
         }
       })
 
@@ -202,8 +206,7 @@ export default {
         // 允许出现 tooltip 的 item 类型
         shouldBegin: (evt) => {
           const model = evt.item.getModel();
-          this.tooltipClientX = evt.clientX
-          this.tooltipClientY = evt.clientY
+          
           if(model.portData == null) {
             return false
           }
