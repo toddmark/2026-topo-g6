@@ -435,6 +435,7 @@
                 let portData = null
                 if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
                   portData = this.electricData[electricIndex]
+                  portData.key = portData.id + randomName(6)
                   this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
@@ -448,6 +449,7 @@
                   electricIndex++
                 } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
                   portData = this.opticalData[opticalIndex]
+                  portData.key = portData.id + randomName(6)
                   this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
@@ -461,6 +463,7 @@
                   opticalIndex++
                 } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
                   portData = this.hybridData[hybridIndex]
+                  portData.key = portData.id + randomName(6)
                   this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
@@ -564,6 +567,7 @@
               let portData = null
               if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
                 portData = this.electricData[electricIndex]
+                portData.key = portData.id + randomName(6)
                 this.graphData.nodes.push({
                   id: dm.id + '',
                   label: index + 1, 
@@ -577,6 +581,7 @@
                 electricIndex++
               } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
                 portData = this.opticalData[opticalIndex]
+                portData.key = portData.id + randomName(6)
                 this.graphData.nodes.push({
                   id: dm.id + '',
                   label: index + 1, 
@@ -590,6 +595,7 @@
                 opticalIndex++
               } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
                 portData = this.hybridData[hybridIndex]
+                portData.key = portData.id + randomName(6)
                 this.graphData.nodes.push({
                   id: dm.id + '',
                   label: index + 1, 

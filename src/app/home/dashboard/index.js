@@ -171,6 +171,14 @@ export default {
       })
     },
     handleItem(id) {
+      // 每次实例初始化时，都清除上一次的tooltip
+      const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
+      if(tooltipDoms && tooltipDoms.length > 0) {
+        const tooltipDomsLen = tooltipDoms.length
+        for(let i = tooltipDomsLen-1; i >= 0; i--) {
+          tooltipDoms[i].parentNode.removeChild(tooltipDoms[i])
+        }
+      }
       this.activeId = id
       dashboardService.queryDashboardById(this.activeId).then(res => {
         if(res.status == 200) {
