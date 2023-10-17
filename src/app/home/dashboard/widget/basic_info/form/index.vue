@@ -1,7 +1,7 @@
 <template>
   <div class="basic_info-container">
-    <server :settingData="settingData" v-if="settingData.resouceGenera === 'Host'"/>
-    <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'Network'"/>
+    <server :settingData="settingData" v-if="settingData.resouceGenera === 'host'"/>
+    <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'network'"/>
   </div>
 </template>
 <script>

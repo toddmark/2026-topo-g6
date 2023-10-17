@@ -36,6 +36,7 @@ export default {
           { required: true, message: '请选择资源', trigger: 'change' }
         ],
       },
+      resourceClass: 'network',
       step: 1,
     }
   },

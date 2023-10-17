@@ -16,7 +16,7 @@ export default {
   data() {
     return {
       id: null,
-      root: "Host",
+      root: "host",
       form: {
         id: 0,
         name: 'host_hardware',

@@ -20,19 +20,19 @@
             "children": [],
             "count": 0,
             "label": "路由器",
-            "name": "Router"
+            "name": "router"
           },
           {
             "children": [],
             "count": 3,
             "label": "三层交换机",
-            "name": "Switch3"
+            "name": "switch3"
           },
           {
             "children": [],
             "count": 2,
             "label": "二层交换机",
-            "name": "Switch2"
+            "name": "switch2"
           }
         ],
         options: null,
