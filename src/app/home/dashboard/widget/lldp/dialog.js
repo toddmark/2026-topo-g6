@@ -16,7 +16,7 @@ export default {
   data() {
     return {
       id: null,
-      root: "Network",
+      root: "network",
       form: {
         id: 0,
         name: 'lldp',
