@@ -13,17 +13,13 @@ export default {
       this.graph.stopAnimate();
       let targetImg = node.get('group').findAll(() => true);
       targetImg.forEach(item => {
-        // 此处动画有缺陷，位置计算不是一个整体，放大的时候存在图元之间比例不协调的效果，后续考虑优化
         const { width, height, r, x, y } = item.attrs;
         item.animate(
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
             return {
-              // x: diff + x,
-              // y: diff + y,
               width: diff + width,
               height: diff + height,
-              // r: diff + r,
             };
           },
           {

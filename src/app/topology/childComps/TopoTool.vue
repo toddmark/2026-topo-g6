@@ -158,6 +158,7 @@
             class="color-picker"
             v-model="pickerColor"
             @active-change="activeChangeColor"
+            show-alpha
           ></el-color-picker>
         </el-tooltip>
 
@@ -243,6 +244,7 @@
 import { alignOptions, layoutOptions } from "../constant";
 export default {
   name: "TopoTool",
+  props: ["labelColor"],
   data() {
     return {
       activeType: false,
@@ -262,6 +264,9 @@ export default {
   watch: {
     isEdit(newVal) {
       this.$attrs.changeEdit(newVal);
+    },
+    labelColor(newVale) {
+      this.pickerColor = newVale;
     },
   },
 

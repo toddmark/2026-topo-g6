@@ -1,6 +1,6 @@
 <template>
   <div class="main-topo-container">
-    <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" />
+    <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" :labelColor="config.labelColor"/>
     <div class="topo-graph">
       <div
         class="mount-node"
@@ -346,6 +346,7 @@ export default {
 
     changeLabelColor(val) {
       const nodes = this.graph.getNodes();
+      this.config.labelColor = val;
       nodes.forEach((item) => {
         const model = item.getModel();
         this.graph.updateItem(item, {

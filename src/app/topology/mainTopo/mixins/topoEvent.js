@@ -29,6 +29,13 @@ export default {
             y: evt.y - 25,
             id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
           };
+          if (this.config.labelColor) {
+            model.style = {
+              text: {
+                color: this.config.labelColor
+              }
+            }
+          }
           graph.addItem("node", model);
         }
       });
