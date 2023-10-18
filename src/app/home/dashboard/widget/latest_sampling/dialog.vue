@@ -48,7 +48,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="性能指标" prop="indicator">
-                      <hite-mul-clear-input :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" multiple placeholder="请选择">
+                      <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" multiple placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
                           <svg-icon
                             icon-class="select"
@@ -56,7 +56,7 @@
                             class-name="icon-search"
                           />
                         </div>
-                      </hite-mul-clear-input>
+                      </hite-reference>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

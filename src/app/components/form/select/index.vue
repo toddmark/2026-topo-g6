@@ -1,11 +1,11 @@
 <template>
   <el-col :span="24">
-    <hite-mul-clear-input :items="form" paramKey="name" paramLabel="label"
+    <hite-reference :items="form" paramKey="name" paramLabel="label"
       @closeItem="deleteForm" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
-    </hite-mul-clear-input>
+    </hite-reference>
     <hite-input v-model="this.form.label" readonly v-else/>
     <el-dialog :visible.sync="select.show" title="选择表单" width="65%" top="9vh" :close-on-click-modal="false" :close-on-press-escape="false" append-to-body>
       <div class="dialog-wrapper">

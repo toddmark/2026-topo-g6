@@ -20,7 +20,7 @@
                     </el-row>
                     <el-row>
                       <hite-form-item label="账户" prop="accountName">
-                        <hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
+                        <hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
                           <div class="append-icon" @click="dialogAccountVisible=true">
                             <svg-icon
                               icon-class="select"
@@ -28,7 +28,7 @@
                               class-name="icon-search"
                             />
                           </div>
-                        </hite-mul-clear-input>
+                        </hite-reference>
                       </hite-form-item>
                     </el-row>
                   </el-col>

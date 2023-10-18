@@ -38,7 +38,7 @@
 
 <script>
 export default {
-  name: "HiteMulClearInput",
+  name: "HiteReference",
   inheritAttrs: false,
   props: {
     items: {

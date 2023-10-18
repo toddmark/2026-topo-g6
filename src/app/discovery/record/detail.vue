@@ -6,7 +6,7 @@
         <hite-button type="primary" @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
       </div>
       <div class="main-content">
-        <hite-collapse :value="['1', '2']">
+        <hite-collapse>
           <hite-form ref="form" label-width="120px">
             <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
               <main class="content">

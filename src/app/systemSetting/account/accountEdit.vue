@@ -69,7 +69,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="人员" prop="userName">
-                      <hite-mul-clear-input
+                      <hite-reference
                         :items="userItems"
                         paramKey="userId"
                         paramLabel="userName"
@@ -86,7 +86,7 @@
                             class-name="icon-search"
                           />
                         </div>
-                      </hite-mul-clear-input>
+                      </hite-reference>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

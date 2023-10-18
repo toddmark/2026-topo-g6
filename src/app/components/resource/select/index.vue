@@ -1,11 +1,11 @@
 <template>
   <div class="resource-select">
-    <hite-mul-clear-input :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
+    <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
       placeholder="请选择" :readonly="readonly" :multiple="multiple">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
-    </hite-mul-clear-input>
+    </hite-reference>
     <el-dialog :visible.sync="select.visible" title="选择资源" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false" append-to-body>
       <div class="dialog-wrapper">
