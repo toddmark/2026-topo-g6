@@ -15,7 +15,12 @@ const nodesToServer = (g6NodesData) => {
       tempItem = { ...tempItem, id };
     }
     tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
-    result.push(tempItem);
+
+    // 过滤悬浮背景节点
+    const notTrueNodeIds = ["floatImgNode"];
+    if (!notTrueNodeIds.includes(id)) {
+      result.push(tempItem);
+    }
   });
   return result;
 }

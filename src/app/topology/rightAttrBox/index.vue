@@ -11,6 +11,12 @@
         ref="edgeEdit"
         @updateNodeInfo="updateNodeInfo"
       />
+      <FloatImgVue
+        v-if="editType === 'floatImg'"
+        ref="floatImgNode"
+        @updateNodeInfo="updateNodeInfo"
+        :scale="scale"
+      />
     </div>
   </transition>
 </template>
@@ -19,6 +25,7 @@
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
+import FloatImgVue from "./floatImg.vue";
 
 export default {
   name: "RightAttrBoxIndex",
@@ -26,11 +33,13 @@ export default {
     ResourceSelect,
     NodeEditVue,
     EdgeEditVue,
+    FloatImgVue,
   },
   data() {
     return {
       drawer: false,
       editType: "node",
+      scale: 1,
     };
   },
 
@@ -41,10 +50,18 @@ export default {
       if (typeof item === "boolean") {
         this.drawer = item;
       } else {
-        this.editType = item.type !== "topo-node" ? "edge" : "node";
+        // 节点和链路的判断
+        this.editType = item.type === "topo-node" ? "node" : "edge";
+        // 浮动背景（地图）判断
+        if (item.id === "floatImgNode") {
+          this.editType = "floatImg";
+          this.scale = item.width / item.height;
+        }
         this.drawer = true;
         this.$nextTick(() => {
-          if (item.type === "topo-node") {
+          if (item.id === "floatImgNode") {
+            this.$refs["floatImgNode"].updateForm(item);
+          } else if (item.type === "topo-node") {
             // 确保父组件渲染之后，存在ref再继续调用
             this.$refs["nodeEdit"].updateForm(item);
           } else {

@@ -104,8 +104,16 @@ export default {
 
       graph.on("node:dragend", (evt) => {
         const { item } = evt;
-        const { id } = item.getModel();
-        this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
+        const { id, x, y } = item.getModel();
+
+        // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
+        if (id === "floatImgNode") {
+          this.config.backgroundSet.floatImg.x = x;
+          this.config.backgroundSet.floatImg.y = y;
+          this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
+        } else {
+          this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
+        }
         this.editId = id;
       });
 

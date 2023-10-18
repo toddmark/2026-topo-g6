@@ -85,6 +85,7 @@ export default {
 
   data() {
     return {
+      name: ["1","2","3","4"],
       shapeOptions: [
         { value: "1", label: "直线" },
         { value: "2", label: "弧线" },
@@ -117,7 +118,6 @@ export default {
   methods: {
     updateForm(item) {
       if (item) {
-        console.log("🚀 ~ updateForm ~ item:", item);
         this.form = { ...item };
         if (!this.form.config) {
           this.form.config = {

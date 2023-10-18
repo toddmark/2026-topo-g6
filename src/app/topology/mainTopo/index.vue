@@ -1,22 +1,22 @@
 <template>
-  <div class="main-topo-container" v-loading="loading">
+  <div class="main-topo-container">
     <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" />
     <div class="topo-graph">
       <div
         class="mount-node"
         id="mountNode"
-        :style="
-          config.backgroundSet.usePureColor
-            ? `background-color: ${config.backgroundSet.color};`
-            : `background-image: url(/ops/api/v1/icon/download/${config.backgroundSet.bgImg})`
-        "
+        :style="renderBackgroundImg()"
       ></div>
     </div>
     <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" :value="syncSet" />
-    <BackgroundSetVue ref="backgroundSetDialog" :value="config.backgroundSet" />
+    <BackgroundSetVue
+      ref="backgroundSetDialog"
+      :value="config.backgroundSet"
+      @renderFloatImg="renderFloatImg"
+    />
   </div>
 </template>
 
@@ -83,6 +83,7 @@ export default {
         syncLine: false,
         syncRule: [],
       },
+      unSaveChange: false,
     };
   },
 
@@ -109,7 +110,11 @@ export default {
       }
 
       if (data.config) {
-        this.config = Object.assign({ ...originConfigInit }, this.config, data.config);
+        this.config = Object.assign(
+          { ...originConfigInit },
+          this.config,
+          data.config
+        );
       }
       const { syncAll, syncElement, syncLine, syncRule } = data;
       this.syncSet = {
@@ -232,7 +237,12 @@ export default {
         this.graph.setMode("editNode");
       }
 
+      // mixins
       this.initTopoEvent();
+      // floatimg
+      if (this.config.backgroundSet.floatImg) {
+        this.renderFloatImg(this.config.backgroundSet.floatImg);
+      }
     },
 
     save() {
@@ -250,8 +260,10 @@ export default {
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
+
       topologySave(topologySaveData).then((res) => {
-        if(res.status === 200) {
+        if (res.status === 200) {
+          this.unSaveChange = false;
           this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId);
         } else {
@@ -310,6 +322,7 @@ export default {
     },
 
     updateNodeInfo(nodeData) {
+      this.unSaveChange = true;
       const item = this.graph.findById(this.editId);
       const model = item.getModel();
       const { x, y, img } = nodeData;
@@ -317,6 +330,17 @@ export default {
         ...model,
         ...nodeData,
       };
+
+      // 悬浮背景的特殊处理
+      if (nodeData.id === "floatImgNode") {
+        if (nodeData.isLock) {
+          item.lock();
+        } else {
+          item.unlock();
+        }
+        this.config.backgroundSet.floatImg = nodeData;
+      }
+
       this.graph.updateItem(item, newModel);
     },
 
@@ -333,6 +357,63 @@ export default {
           },
         });
       });
+    },
+
+    renderFloatImg(item) {
+      const attrbox = this.$refs["rightAttrBox"].$refs;
+      if (attrbox["floatImgNode"]) {
+        this.$refs["rightAttrBox"].toggleVisible(false);
+      }
+
+      const { img, label, width, height, x, y, isLock } = item;
+      const id = "floatImgNode";
+      let node = this.graph.findById(id);
+
+      if (!img) {
+        if (node) {
+          this.graph.removeItem(node);
+        }
+        return;
+      }
+      const imgDom = document.createElement("img");
+      const src = "ops/api/v1/icon/download/" + img;
+      imgDom.src = src;
+      imgDom.onload = () => {
+        const model = {
+          id,
+          type: "topo-node",
+          x: x || 0,
+          y: y || 0,
+          width: width || imgDom.width,
+          height: height || imgDom.height,
+          img,
+          label,
+          isLock: isLock || false,
+        };
+
+        if (node) {
+          this.graph.updateItem(node, model);
+        } else {
+          node = this.graph.addItem("node", model);
+        }
+
+        if (item.isLock) {
+          node.lock();
+        } else {
+          node.unlock();
+        }
+        node.toBack();
+
+        // 更新需要提交的数据
+        this.config.backgroundSet.floatImg = model;
+      };
+    },
+    renderBackgroundImg() {
+      if (this.config.backgroundSet.usePureColor) {
+        return `background-color: ${this.config.backgroundSet.color};`;
+      } else if (this.config.backgroundSet.bgImg) {
+        return `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg})`;
+      }
     },
   },
 };

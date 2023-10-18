@@ -55,6 +55,17 @@ export default {
           topoToolVue.showAddList = false;
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
+          if (this.unSaveChange) {
+            this.$confirm('是否保存对当前拓扑图所做的更改？', '提示', {
+              confirmButtonText: '保存',
+              cancelButtonText: '不保存',
+              type: 'info'
+            }).then(() => {
+              this.save();
+            }).catch(res => {
+            })
+            this.unSaveChange = false;
+          }
           break;
         case "edit":
           topoToolVue.isEdit = true;
