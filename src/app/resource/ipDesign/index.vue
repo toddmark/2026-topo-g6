@@ -91,8 +91,8 @@
         >
         <hite-row>
           <hite-col :span="24">
-            <hite-form-item label="IP范围" prop="ipRangeStart">
-              <div class="ips-wrapper">
+            <hite-form-item label="IP范围" prop="range">
+              <!-- <div class="ips-wrapper">
                 <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="native-input" />
                 <span class="dot">.</span>
                 <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="native-input" />
@@ -102,7 +102,9 @@
                 <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="native-input" />
                 <span class="dot split">/</span>
                 <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="native-input" />
-              </div>
+              </div> -->
+              
+              <hite-ip-range ref="range" v-model="ipDesignForm.range" modes="subnet,range" default-mode="subnet" icon="icon-ip"></hite-ip-range>
             </hite-form-item>
           </hite-col>
         </hite-row>

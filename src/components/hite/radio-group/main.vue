@@ -1,7 +1,7 @@
 <template>
   <el-radio-group
     v-model="selValue"
-    :size="size"
+    size="mini"
     :fill="fill"
     :textColor="textColor"
     :disabled="disabled"

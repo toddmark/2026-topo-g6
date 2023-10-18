@@ -104,19 +104,38 @@
           this.ip4 = e.target.value
         }
         this.$emit('change', this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4)
-      }
+      },
+      validate(){
+        if(this.ip1 == null || this.ip1 == ""){
+          return false;
+        }
+        if(this.ip2 == null || this.ip2 == ""){
+          return false;
+        }
+        if(this.ip3 == null || this.ip3 == ""){
+          return false;
+        }
+        if(this.ip4 == null || this.ip4 == ""){
+          return false;
+        }
+        return true;
+      },
     }
   };
 </script>
 <style lang="scss" scoped>
   .ips-wrapper {
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    overflow: auto;
+    // justify-content: flex-start;
+    // align-items: center;
+    // overflow: auto;
+    background-color: rgb(33, 36, 44);
+    border-color: #556487;
+    box-sizing: border-box;
     .native-input {
       flex: 1;
       min-width: 30px;
+      border: none;
     }
     .dot {
       display: inline-block;

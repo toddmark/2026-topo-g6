@@ -53,8 +53,9 @@ export default {
       ip5: '',
       ipDesignVisible: false,
       ipDesignForm: {
-        ipRangeStart: '',
-        ipRangeEnd: ''
+        // ipRangeStart: '',
+        // ipRangeEnd: ''
+        range: ""
       },
       ipDesignRules: {
       },
@@ -224,18 +225,20 @@ export default {
     },
     createIP(params) {
       if(!params) {
-        this.ipDesignForm.ipRangeStart = ''
-        this.ipDesignForm.ipRangeEnd = ''
+        // this.ipDesignForm.ipRangeStart = ''
+        // this.ipDesignForm.ipRangeEnd = ''
+        this.ipDesignForm.range = ''
       } else {
-        this.ipDesignForm.ipRangeStart = params.ip
-        this.ipDesignForm.ipRangeEnd = ''
+        // this.ipDesignForm.ipRangeStart = params.ip
+        // this.ipDesignForm.ipRangeEnd = ''
+        this.ipDesignForm.range = params.ip + "/24";
       }
-      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): []
-      this.ip1 = ipRanges[0]||''
-      this.ip2 = ipRanges[1]||''
-      this.ip3 = ipRanges[2]||''
-      this.ip4 = ipRanges[3]||''
-      this.ip5 = this.ipDesignForm.ipRangeEnd
+      // const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): []
+      // this.ip1 = ipRanges[0]||''
+      // this.ip2 = ipRanges[1]||''
+      // this.ip3 = ipRanges[2]||''
+      // this.ip4 = ipRanges[3]||''
+      // this.ip5 = this.ipDesignForm.ipRangeEnd
       this.ipDesignVisible = true
     },
     focusValid(e, num) {
@@ -310,10 +313,10 @@ export default {
         });
         return
       }
-      this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
-      this.ipDesignForm.ipRangeEnd = this.ip5
+      // this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
+      // this.ipDesignForm.ipRangeEnd = this.ip5
       ipDesignService.addIpDesign({
-        ipRange: this.ipDesignForm.ipRangeStart + '/' + this.ipDesignForm.ipRangeEnd
+        ipRange: this.ipDesignForm.range
       }).then(res => {
         if(res.status === 200) {
           this.$message({
