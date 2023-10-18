@@ -65,6 +65,7 @@
       <hite-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
           <resource-select
+            meta="Link"
             v-model="form.resourceId"
             @change="resourceChange"
           ></resource-select>

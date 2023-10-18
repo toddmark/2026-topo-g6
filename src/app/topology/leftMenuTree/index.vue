@@ -329,6 +329,8 @@ export default {
 .tree-menu-container {
   padding-left: 16px;
   padding-top: 8px;
+  padding-bottom: 120px;
+  overflow: hidden;
   width: 280px;
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
