@@ -50,6 +50,10 @@ export default {
       type: String,
       require: true
     },
+    meta: {
+      type: String,
+      require: true
+    },
     defaultLabel: {
       type: String,
       require: false

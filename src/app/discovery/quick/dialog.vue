@@ -41,8 +41,10 @@
               </hite-col>
               <hite-col :span="22" :gutter="20">
                 <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
-                  <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option
-                    placeholder="请输入IP网段" :disabled="mode != 'meta'"></el-select>
+                  <!-- <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option
+                    placeholder="请输入IP网段" :disabled="mode != 'meta'"></el-select> -->
+                    
+                    <hite-ip-range v-model="plan.ipRanges" :multiple="true" :disabled="mode != 'meta'"></hite-ip-range>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="22" :gutter="20">

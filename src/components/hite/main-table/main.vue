@@ -2,7 +2,7 @@
   <div class="main-table-container">
     <template v-if="searchBar">
       <div class="btn-group">
-        <el-radio-group v-model="search.mode">
+        <el-radio-group v-model="search.mode" size="small">
           <el-radio-button :label="'keywords'" :border="false">模糊搜索</el-radio-button>
           <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
         </el-radio-group>

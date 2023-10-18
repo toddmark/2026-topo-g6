@@ -14,8 +14,8 @@
     </div>
     <el-input ref="reference" type="text" class="input-box" readonly>
       <template v-slot:append>
-        <div class="append-icon" v-if="!disabled">
-          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-start" @visible-change="addChange">
+        <!-- <div class="append-icon" v-if="!disabled"> -->
+          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-start">
             <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
             <el-dropdown-menu slot="dropdown" :split-button="true"
               style="background-color: #2C303B;width: 380px; padding: 8px;">
@@ -44,7 +44,7 @@
               </el-row>
             </el-dropdown-menu>
           </el-dropdown>
-        </div>
+        <!-- </div> -->
       </template>
     </el-input>
   </div>
@@ -99,9 +99,17 @@ export default {
     for (let mode of modes) {
       options.push(ops[mode]);
     }
-    let end = this.defaultMode == "subnet"? "24":"";
+    let end = this.defaultMode == "subnet" ? "24" : "";
+    let data = [];
+    if(this.value != null && this.value != ""){
+      if(this.multiple){
+        data = this.value;
+      }else{
+        data = [this.value];
+      }
+    }
     return {
-      data: [],
+      data: data,
       add: {
         begin: "",
         end: end,
@@ -115,19 +123,7 @@ export default {
   watch: {
     value: {
       handler(val) {
-        if (val == null || val == "") {
-          this.data.splice(0, this.data.length);
-        } else {
-          if (this.multiple) {
-            this.data = val;
-          } else {
-            if (this.data.length == 0) {
-              this.data.push(val);
-            } else {
-              this.$set(this.data, 0, val);
-            }
-          }
-        }
+        this.setData(val);
       }
     },
     data: {
@@ -137,7 +133,7 @@ export default {
         } else {
           if (val.length == 0) {
             this.$emit("change", "");
-          }else{
+          } else {
             this.$emit("change", val[0]);
           }
         }
@@ -163,6 +159,23 @@ export default {
     }
   },
   methods: {
+    setData(val) {
+      if (val == null || val == "") {
+        if(this.data.length > 0){
+          this.data.splice(0, this.data.length);
+        }
+      } else {
+        if (this.multiple) {
+          this.data = val;
+        } else {
+          if (this.data.length == 0) {
+            this.data.push(val);
+          } else {
+            this.$set(this.data, 0, val);
+          }
+        }
+      }
+    },
     remove(index) {
       this.data.splice(index, 1);
     },
@@ -181,9 +194,9 @@ export default {
       } else if (this.add.mode == "subnet") {
         r = r + "/" + this.add.end;
       }
-      if(this.multiple || this.data.length == 0){
+      if (this.multiple || this.data.length == 0) {
         this.data.push(r);
-      }else{
+      } else {
         this.$set(this.data, 0, r);
       }
       this.closeAdd();
