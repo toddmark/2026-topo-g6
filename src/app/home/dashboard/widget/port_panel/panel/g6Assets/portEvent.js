@@ -76,10 +76,10 @@ export default {
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
             const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
-            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 6)
+            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
-              ['r', Math.PI / 2 * (direction - 1) ],
+              // ['r', Math.PI / 2 * (direction - 1) ],
               ['t', offsetX, offsetY]
             ])
             textShape.setMatrix(newTextShapeMatrix)
