@@ -376,8 +376,9 @@ export default {
                 type: 'success'     
               });
               this.getData()
-            } else
-              this.$error("更新失败", res.message)
+            } else {
+              this.$message.error(res.message)
+            }
           })
         } else {
           return false;
@@ -415,7 +416,7 @@ export default {
           if (res.status == 200) {
             this.form.background = res.data;
           } else {
-            this.$error("上传失败", res);
+            this.$message.error(res.message);
           }
         })
       }
