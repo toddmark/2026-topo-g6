@@ -1,6 +1,11 @@
 <template>
   <div class="main-topo-container">
-    <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" :labelColor="config.labelColor"/>
+    <TopoTool
+      ref="topoTool"
+      @emitToolsClick="emitToolsClick"
+      v-bind="$attrs"
+      :labelColor="config.labelColor"
+    />
     <div class="topo-graph">
       <div
         class="mount-node"
@@ -56,6 +61,7 @@ const originConfigInit = {
     bgImg: "",
     floatImg: "",
   },
+  labelColor: 'rgba(204, 204, 204, 1)',
 };
 
 export default {
@@ -116,6 +122,7 @@ export default {
           data.config
         );
       }
+
       const { syncAll, syncElement, syncLine, syncRule } = data;
       this.syncSet = {
         syncAll,

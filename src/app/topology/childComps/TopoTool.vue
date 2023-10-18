@@ -157,7 +157,7 @@
           <el-color-picker
             class="color-picker"
             v-model="pickerColor"
-            @active-change="activeChangeColor"
+            @change="activeChangeColor"
             show-alpha
           ></el-color-picker>
         </el-tooltip>
@@ -252,7 +252,7 @@ export default {
       dragElementType: "",
       isEdit: false,
       eagleEye: false,
-      pickerColor: "",
+      pickerColor: this.labelColor,
       alignType: "",
       alignOptions,
       layoutType: "",
@@ -265,8 +265,8 @@ export default {
     isEdit(newVal) {
       this.$attrs.changeEdit(newVal);
     },
-    labelColor(newVale) {
-      this.pickerColor = newVale;
+    labelColor(newVal) {
+      this.pickerColor = newVal;
     },
   },
 
