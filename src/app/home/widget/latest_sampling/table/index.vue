@@ -6,6 +6,7 @@
           ref="indicatorTable"
           :value="indicatorPage"
           :config="indicatorTableConfig"
+          @sortChange="sortChange"
         >
           <template v-slot:row="scope">
             <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', params:{selectClass: settingData.resourceClass, id: scope.row.id}})" style="color:#18AFFF">{{ scope.row.label }}</a>
@@ -105,6 +106,8 @@
         },
         showHistoryChartVisible: false,
         showRealTimeChartVisible: false,
+        orderColName: null,
+        orderRank: null
       }
     },
     mounted() {
@@ -191,10 +194,38 @@
               ]
           }
         ]
+        this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
         this.$nextTick(() => {
           const tableHeight = document.querySelector('.wd-table-content').clientHeight
           this.indicatorTableConfig.tableHeight = tableHeight
         })
+      },
+      sortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.orderColName = sort.column
+        this.orderRank = sort.order
+        this.orderPage(this.orderColName, this.orderRank)
+      },
+      orderPage(orderColName, orderRank) {
+        if(this.indicatorPage.length > 0) {
+          this.indicatorPage.sort((a, b) => {
+            if(orderRank === 'desc') {
+              if(Number.isNaN(b[orderColName])) {
+                return b[orderColName] - a[orderColName]
+              } else {
+                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+              }
+            } else {
+              if(Number.isNaN(a[orderColName])) {
+                return a[orderColName] - b[orderColName]
+              } else {
+                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              }
+            }
+          })
+        } 
       },
       showHistoryChart(row) {
         this.indicatorItemsChartForm.indicatorName = row.indicatorName

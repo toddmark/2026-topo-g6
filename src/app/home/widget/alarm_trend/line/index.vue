@@ -175,10 +175,12 @@
             type: 'line',
             name: this.levelEnumOptions[l],
             smooth: true,
-            data: this.form[l].map(d => [d.time, d.value]),
-            label: {
-              show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-            },
+            data: this.form[l].map(d => ({
+              value: [d.time, d.value],
+              label: {
+                show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              },
+            })),
             itemStyle: {
               color: this.leverColor[l]
             }

@@ -5,8 +5,9 @@
       <div class="wd-table-content">
         <hite-static-table
           ref="multiTable"
-          :value="settingData.isPage? multiPage.slice((multiTableConfig.pageNum - 1) * multiTableConfig.pageSize, multiTableConfig.pageNum * multiTableConfig.pageSize): multiPage"
-          :config="multiTableConfig"
+          :value="settingData.isPage? pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize): pageCopy"
+          :config="tableConfig"
+          @sortChange="sortChange"
         >
         </hite-static-table>
       </div>
@@ -14,11 +15,11 @@
         <el-pagination
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
-          :current-page.sync="multiTableConfig.pageNum"
+          :current-page.sync="tableConfig.pageNum"
           :page-sizes="[15, 30, 50, 100]"
-          :page-size="multiTableConfig.pageSize"
+          :page-size="tableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
-          :total="multiTableConfig.total"
+          :total="tableConfig.total"
           popper-class="select_bottom"
         >
         </el-pagination>
@@ -44,7 +45,7 @@
       return {
         form: null,
         isBeeper: false,
-        multiTableConfig: {
+        tableConfig: {
           selectMode: false,
           columns:[],
           tableHeight: undefined,
@@ -54,8 +55,11 @@
           pageNum: 1,
           pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,
         },
-        multiPage: [],
+        page: [],
+        pageCopy: [],
         metricsItems: [],
+        orderColName: null,
+        orderRank: null
       }
     },
     mounted() {
@@ -66,11 +70,11 @@
         this.repaitTable()
         this.$nextTick(() => {
           const tableHeight = document.querySelector('.wd-table-content').clientHeight
-          this.multiTableConfig.tableHeight = tableHeight
+          this.tableConfig.tableHeight = tableHeight
         })
       },
       repaitTable() {
-        this.multiTableConfig.columns = [
+        this.tableConfig.columns = [
           {
             name: 'ifAdminStatus',
             label: '管理状态',
@@ -92,7 +96,7 @@
             enum: 'port_status'
           },
         ]
-        this.multiPage = [
+        this.page = [
             {
                 "ifAdminStatus": 1,
                 "ifIndex": 21,
@@ -372,15 +376,46 @@
                 "ifDescr": "ge1/22"
             }
         ]
-        this.multiTableConfig.total = this.multiPage.length
-        this.multiTableConfig.sort = { column: 'ifAdminStatus', order: 'desc' }
+        this.pageCopy = JSON.parse(JSON.stringify(this.page))
+        this.tableConfig.total = this.page.length
+        this.tableConfig.sort = { column: 'ifAdminStatus', order: 'desc' }
+        this.orderColName = 'ifAdminStatus'
+        this.orderRank = 'desc'
+        this.orderPage(this.orderColName, this.orderRank)
+      },
+      sortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.orderColName = sort.column
+        this.orderRank = sort.order
+        this.orderPage(this.orderColName, this.orderRank)
+      },
+      orderPage(orderColName, orderRank) {
+        if(this.pageCopy.length > 0) {
+          this.pageCopy.sort((a, b) => {
+            if(orderRank === 'desc') {
+              if(Number.isNaN(b[orderColName])) {
+                return b[orderColName] - a[orderColName]
+              } else {
+                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+              }
+            } else {
+              if(Number.isNaN(a[orderColName])) {
+                return a[orderColName] - b[orderColName]
+              } else {
+                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              }
+            }
+          })
+        } 
       },
       multiHandleSizeChange(val) {
-        this.multiTableConfig.pageSize = val;
-        this.multiTableConfig.pageNum = 1;
+        this.tableConfig.pageSize = val;
+        this.tableConfig.pageNum = 1;
       },
       multiHandleCurrentChange(val) {
-        this.multiTableConfig.pageNum = val
+        this.tableConfig.pageNum = val
       }
     },
   }

@@ -88,12 +88,9 @@
             data: [{
               value: [item.name, item.value],
               label: {
-                show: item.value != 0
+                show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
               }
             }],
-            label: {
-              show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-            }
           })
         })
         this.options = {

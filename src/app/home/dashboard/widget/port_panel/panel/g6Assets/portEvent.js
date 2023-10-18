@@ -168,6 +168,9 @@ export default {
                 let tooltipDom = null
                 for(let i = tooltipDomsLen-1; i >= 0; i--) {
                   const ul = tooltipDoms[i].getElementsByTagName("ul")[0]
+                  if(ul == null) {
+                    continue
+                  }
                   const key = ul.getAttribute("key")
                   if(key == model.portData.key) {
                     tooltipDom = tooltipDoms[i]
@@ -190,6 +193,9 @@ export default {
           let tooltipDom = null
           for(let i = tooltipDomsLen-1; i >= 0; i--) {
             const ul = tooltipDoms[i].getElementsByTagName("ul")[0]
+            if(ul == null) {
+              continue
+            }
             const key = ul.getAttribute("key")
             if(key == model.portData.key) {
               tooltipDom = tooltipDoms[i]

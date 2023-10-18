@@ -50,6 +50,8 @@ export default {
         resourceIds: '',
       },
       dialogCopyVisible: false,
+      resourceClass: 'network',
+      resourceIdArr: [],
       tempCopyRules: {
         name: [
           { required: true, message: '请输入面板标识', trigger: 'blur' }
@@ -213,6 +215,7 @@ export default {
     },
     resourceIdArrChange(arr) {
       this.tempForm.resourceIds = arr.join(',')
+      this.resourceIdArr = []
     },
     manufacturerChange() {
       this.tempForm.model = ''

@@ -47,6 +47,8 @@ export default {
       selection: null,
       sort: { prop: '', order: '' },
       defaultSelection: null,
+      showEmpty: false,
+      showNoColumnEmpty: false
     };
   },
   created() {
@@ -75,6 +77,12 @@ export default {
         this.defaultSelection = this.config.selection;
       }
     }
+    window.setTimeout(() => {
+      this.showEmpty = true
+    }, 500)
+    window.setTimeout(() => {
+      this.showNoColumnEmpty = true
+    }, 1000)
   },
 
   methods: {

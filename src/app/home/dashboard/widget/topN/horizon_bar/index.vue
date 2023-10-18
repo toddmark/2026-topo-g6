@@ -59,16 +59,13 @@
                 data: [{
                   value: [item.label, item.value],
                   label: {
-                    show: item.value != 0
+                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   }
                 }],
                 encode: {
                     x: 1,
                     y: 0,
                 },
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                }
               })
             })
             this.options = {
@@ -151,11 +148,11 @@
                 type: 'bar',
                 name: item.label,
                 data: [{
-                  value: [item.label, item.value], 
+                  value: [item.label, item.value],
+                  label: {
+                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  }
                 }],
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                }
               })
             })
             this.options.title.subtext = this.unit

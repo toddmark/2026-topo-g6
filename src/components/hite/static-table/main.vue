@@ -102,7 +102,7 @@
           </template>
         </el-table-column>
         <template v-slot:empty>
-          <div class="no-data">
+          <div class="no-data" v-show="showEmpty">
             <svg-icon icon-class="noData" class-name="noData" style="width: 120px; height: 120px;"
               v-if="config.showEmptyImg" />
             <p class="no-data-text">暂无数据</p>
@@ -111,9 +111,9 @@
       </el-table>
       <div v-else>
         <div class="no-column"></div>
-        <!-- <div class="no-data">
+        <div class="no-data" v-show="showNoColumnEmpty">
           <p class="no-data-text">暂无数据</p>
-        </div> -->
+        </div>
       </div>
     </div>
     
@@ -125,6 +125,11 @@
 <script src="./main.js"></script>
 
 <style lang="scss">
+.static-table-container {
+  .no-data-text {
+    color: var(--basic-font-color);
+  }
+}
 .router-tool-tip-color {
   color: #18AFFF;
 }

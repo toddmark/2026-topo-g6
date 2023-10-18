@@ -8,6 +8,7 @@
               ref="linkTable"
               :value="linkPage.slice((linkTableConfig.pageNum - 1) * linkTableConfig.pageSize, linkTableConfig.pageNum * linkTableConfig.pageSize)"
               :config="linkTableConfig"
+              @sortChange="linkSortChange"
             >
             </hite-static-table>
           </el-tab-pane>
@@ -16,6 +17,7 @@
               ref="sourceTable"
               :value="sourcePage.slice((sourceTableConfig.pageNum - 1) * sourceTableConfig.pageSize, sourceTableConfig.pageNum * sourceTableConfig.pageSize)"
               :config="sourceTableConfig"
+              @sortChange="sourceSortChange"
             >
             </hite-static-table>
           </el-tab-pane>
@@ -109,6 +111,10 @@
           { name: "sysCapEnabled", label: "系统能力使能", width: 130 },
         ],
         sourcePage: [],
+        linkOrderColName: null,
+        linkOrderRank: null,
+        sourceOrderColName: null,
+        sourceOrderRank: null,
       }
     },
     mounted() {
@@ -136,9 +142,11 @@
               this.linkPage = res.data[0].linkData? res.data[0].linkData: []
               this.linkTableConfig.total = this.linkPage.length
               this.linkTableConfig.columns = JSON.parse(JSON.stringify(this.linkColumns))
+              this.linkOrderColName != null && this.orderPage(this.linkPage, this.linkOrderColName, this.linkOrderRank)
               this.sourcePage = res.data[0].sourceData? res.data[0].sourceData: []
               this.sourceTableConfig.total = this.sourcePage.length
               this.sourceTableConfig.columns = JSON.parse(JSON.stringify(this.sourceColumns))
+              this.sourceOrderColName != null && this.orderPage(this.sourcePage, this.sourceOrderColName, this.sourceOrderRank)
               if(res.data[0].unit) {
                 if(res.data[0].unit.physical) {
                   for (let [k, v] of Object.entries(res.data[0].unit.physical)) {
@@ -159,6 +167,7 @@
                   }
                 }
               }
+              
             } else {
               this.linkPage = []
               this.linkTableConfig.total = 0
@@ -169,6 +178,41 @@
             this.$message.error(res.message);
           }
         })
+      },
+      linkSortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.linkOrderColName = sort.column
+        this.linkOrderRank = sort.order
+        this.orderPage(this.linkPage, this.linkOrderColName, this.linkOrderRank)
+      },
+      sourceSortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.sourceOrderColName = sort.column
+        this.sourceOrderRank = sort.order
+        this.orderPage(this.sourcePage, this.sourceOrderColName, this.sourceOrderRank)
+      },
+      orderPage(page, orderColName, orderRank) {
+        if(page.length > 0) {
+          page.sort((a, b) => {
+            if(orderRank === 'desc') {
+              if(Number.isNaN(b[orderColName])) {
+                return b[orderColName] - a[orderColName]
+              } else {
+                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+              }
+            } else {
+              if(Number.isNaN(a[orderColName])) {
+                return a[orderColName] - b[orderColName]
+              } else {
+                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              }
+            }
+          })
+        } 
       },
       linkHandleSizeChange(val) {
         this.linkTableConfig.pageSize = val;

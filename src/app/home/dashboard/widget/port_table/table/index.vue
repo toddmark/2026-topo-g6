@@ -6,24 +6,27 @@
           <el-tab-pane label="电口" name="physical" v-if="physicalPage && physicalPage.length > 0">
             <hite-static-table
               ref="physicalTable"
-              :value="physicalPage.slice((physicalTableConfig.pageNum - 1) * physicalTableConfig.pageSize, physicalTableConfig.pageNum * physicalTableConfig.pageSize)"
+              :value="physicalPageCopy.slice((physicalTableConfig.pageNum - 1) * physicalTableConfig.pageSize, physicalTableConfig.pageNum * physicalTableConfig.pageSize)"
               :config="physicalTableConfig"
+              @sortChange="physicalSortChange"
             >
             </hite-static-table>
           </el-tab-pane>
           <el-tab-pane label="光口" name="sfp" v-if="sfpPage && sfpPage.length > 0">
             <hite-static-table
               ref="sfpTable"
-              :value="sfpPage.slice((sfpTableConfig.pageNum - 1) * sfpTableConfig.pageSize, sfpTableConfig.pageNum * sfpTableConfig.pageSize)"
+              :value="sfpPageCopy.slice((sfpTableConfig.pageNum - 1) * sfpTableConfig.pageSize, sfpTableConfig.pageNum * sfpTableConfig.pageSize)"
               :config="sfpTableConfig"
+              @sortChange="sftSortChange"
             >
             </hite-static-table>
           </el-tab-pane>
           <el-tab-pane label="逻辑口" name="logic" v-if="logicPage && logicPage.length > 0">
             <hite-static-table
               ref="logicTable"
-              :value="logicPage.slice((logicTableConfig.pageNum - 1) * logicTableConfig.pageSize, logicTableConfig.pageNum * logicTableConfig.pageSize)"
+              :value="logicPageCopy.slice((logicTableConfig.pageNum - 1) * logicTableConfig.pageSize, logicTableConfig.pageNum * logicTableConfig.pageSize)"
               :config="logicTableConfig"
+              @sortChange="logicSortChange"
             >
             </hite-static-table>
           </el-tab-pane>
@@ -114,6 +117,7 @@
           { name: "ber", label: "误码率", width: 100 },
         ],
         physicalPage: [],
+        physicalPageCopy: [],
         sfpTableConfig: {
           selectMode: false,
           columns: [],
@@ -139,6 +143,7 @@
           { name: "infoPartId", label: "部件标识", width: 100 },
         ],
         sfpPage: [],
+        sfpPageCopy: [],
         logicTableConfig: {
           selectMode: false,
           columns: [],
@@ -156,6 +161,13 @@
           { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
         ],
         logicPage: [],
+        logicPageCopy: [],
+        physicalOrderColName: null,
+        physicalOrderRank: null,
+        sfpOrderColName: null,
+        sfpOrderRank: null,
+        logicOrderColName: null,
+        logicOrderRank: null,
       }
     },
     mounted() {
@@ -182,12 +194,18 @@
           if(res.status == 200) {
             if(res.data && res.data[0] != null) {
               this.physicalPage = res.data[0].physical? res.data[0].physical: []
+              this.physicalPageCopy = JSON.parse(JSON.stringify(this.physicalPage))
+              this.physicalOrderColName != null && this.orderPage(this.physicalPageCopy, this.physicalOrderColName, this.physicalOrderRank)
               this.physicalTableConfig.total = this.physicalPage.length
               this.physicalTableConfig.columns = JSON.parse(JSON.stringify(this.physicalColumns))
               this.sfpPage = res.data[0].sfp? res.data[0].sfp: []
+              this.sfpPageCopy = JSON.parse(JSON.stringify(this.sfpPage))
+              this.sfpOrderColName != null && this.orderPage(this.sfpPageCopy, this.sfpOrderColName, this.sfpOrderRank)
               this.sfpTableConfig.total = this.sfpPage.length
               this.sfpTableConfig.columns = JSON.parse(JSON.stringify(this.sfpColumns))
               this.logicPage = res.data[0].logic? res.data[0].logic: []
+              this.logicPageCopy = JSON.parse(JSON.stringify(this.logicPage))
+              this.logicOrderColName != null && this.orderPage(this.logicPageCopy, this.logicOrderColName, this.logicOrderRank)
               this.logicTableConfig.total = this.logicPage.length
               this.logicTableConfig.columns = JSON.parse(JSON.stringify(this.logicColumns))
               if(res.data[0].unit) {
@@ -223,10 +241,13 @@
               this.activeName = this.physicalTableConfig.total > 0? 'physical': this.sfpTableConfig.total > 0? 'sfp': this.logicTableConfig.total > 0? 'logic': ''
             } else {
               this.physicalPage = []
+              this.physicalPageCopy = []
               this.physicalTableConfig.total = 0
               this.sfpPage = []
+              this.sfpPageCopy = []
               this.sfpTableConfig.total = 0
               this.logicPage = []
+              this.logicPageCopy = []
               this.logicTableConfig.total = 0
               this.activeName = ''
             }
@@ -234,6 +255,49 @@
             this.$message.error(res.message);
           }
         })
+      },
+      physicalSortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.physicalOrderColName = sort.column
+        this.physicalOrderRank = sort.order
+        this.orderPage(this.physicalPageCopy, this.physicalOrderColName, this.physicalOrderRank)
+      },
+      sftSortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.sfpOrderColName = sort.column
+        this.sfpOrderRank = sort.order
+        this.orderPage(this.sfpPageCopy, this.sfpOrderColName, this.sfpOrderRank)
+      },
+      logicSortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.logicOrderColName = sort.column
+        this.logicOrderRank = sort.order
+        this.orderPage(this.logicPageCopy, this.logicOrderColName, this.logicOrderRank)
+      },
+      orderPage(page, orderColName, orderRank) {
+        if(page.length > 0) {
+          page.sort((a, b) => {
+            if(orderRank === 'desc') {
+              if(Number.isNaN(b[orderColName])) {
+                return b[orderColName] - a[orderColName]
+              } else {
+                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+              }
+            } else {
+              if(Number.isNaN(a[orderColName])) {
+                return a[orderColName] - b[orderColName]
+              } else {
+                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              }
+            }
+          })
+        } 
       },
       physicalHandleSizeChange(val) {
         this.physicalTableConfig.pageSize = val;
