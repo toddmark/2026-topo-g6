@@ -143,7 +143,7 @@ export default {
 
   data() {
     return {
-      name: ["1","2","3","4"],
+      name: ["1", "2", "3", "4"],
       form: {
         label: "",
         img: "",
@@ -211,7 +211,13 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
-      this.form.resourceClass = val.metaClass;
+      if (id === undefined) {
+        this.form.resourceId = null;
+        this.form.resourceClass = "";
+      console.log("🚀 ~ resourceChange ~ id, val:", id, val);
+      } else {
+        this.form.resourceClass = val.metaClass;
+      }
       this.updateNodeInfo();
     },
     performanceSet(val) {

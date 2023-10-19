@@ -24,9 +24,9 @@
           </li>
         </ul>
         <span class="add-operate-icon" slot="reference">
-          <svg class="hite-iconfont" aria-hidden="true">
-            <use xlink:href="#icon-tuoputu1"></use>
-          </svg>
+          <hite-svg-theme
+            :icon="{ dark: '#icon-tuoputu1', light: '#icon-tuoputu' }"
+          />
         </span>
       </el-popover>
     </div>
@@ -330,7 +330,7 @@ export default {
   padding-left: 16px;
   padding-top: 8px;
   padding-bottom: 120px;
-  overflow: hidden;
+  overflow: auto;
   width: 280px;
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;

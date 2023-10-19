@@ -61,7 +61,7 @@ const originConfigInit = {
     bgImg: "",
     floatImg: "",
   },
-  labelColor: 'rgba(204, 204, 204, 1)',
+  labelColor: "rgba(204, 204, 204, 1)",
 };
 
 export default {
@@ -157,6 +157,7 @@ export default {
         width: 1420, // Number，必须，图的宽度
         height: 820, // Number，必须，图的高度
 
+        groupByTypes: false,
         linkCenter: true,
         modes: {
           default: ["drag-canvas", "zoom-canvas", "drag-node"],
@@ -325,6 +326,7 @@ export default {
         this.graph.destroy();
       }
       this.$refs["topoTool"].isEdit = false;
+      this.$refs["rightAttrBox"].drawer = false;
       this.getTopologyData(id);
     },
 
@@ -338,6 +340,7 @@ export default {
         ...nodeData,
       };
 
+        console.log("🚀 ~ updateNodeInfo ~ newModel:", newModel)
       // 悬浮背景的特殊处理
       if (nodeData.id === "floatImgNode") {
         if (nodeData.isLock) {
