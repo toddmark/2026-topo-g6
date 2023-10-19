@@ -126,12 +126,24 @@
 <style lang="scss" scoped>
   .ips-wrapper {
     display: flex;
-    // justify-content: flex-start;
-    // align-items: center;
-    // overflow: auto;
-    background-color: rgb(33, 36, 44);
-    border-color: #556487;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: auto;
+    background: var(--input-bg-color);
+    border: 1px solid var(--input-border-color);
+    border-radius: 4px;
     box-sizing: border-box;
+    &:hover {
+      border-color: var(--input__inner-hover-border);
+    }
+
+    &[disabled],
+    &[readonly] {
+      color: var(--input__inner-disabled-color);
+      background: var(--input__inner-disabled-bg);
+      border-color: var(--input__inner-disabled-border);
+      cursor: default;
+    }
     .native-input {
       flex: 1;
       min-width: 30px;

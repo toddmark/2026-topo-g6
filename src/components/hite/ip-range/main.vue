@@ -15,36 +15,27 @@
     <el-input ref="reference" type="text" class="input-box" readonly>
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
-          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-start">
+          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end">
             <div class="append-icon">
               <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
             </div>
 
-            <el-dropdown-menu slot="dropdown" :split-button="true"
-              style="background-color: #2C303B;width: 380px; padding: 8px;">
-              <el-row>
-                <hite-col :span="20">
-                  <hite-radio-group v-model="add.mode" :type="'button'" :size="'mini'"
+            <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
+              <div class="dropdown-menu-main">
+                <div class="dropdown-menu-main-header">
+                  <hite-radio-group v-model="add.mode" :type="'button'"
                     :options="options"></hite-radio-group>
-                </hite-col>
-                <hite-col :span="4">
                   <hite-button @click="confirmAdd" type="primary" size="mini">确定</hite-button>
-                </hite-col>
-              </el-row>
-              <el-row style="padding-top: 5px;">
-                <hite-col :span="11">
+                </div>
+                <div class="dropdown-menu-main-body">
                   <hite-ip ref="begin" v-model="add.begin"></hite-ip>
-                </hite-col>
-                <hite-col v-if="add.mode == 'subnet'" :span="2" style="text-align:center"><span> / </span></hite-col>
-                <hite-col v-if="add.mode == 'subnet'" :span="11">
-                  <hite-radio-group v-model="add.end" size="mini" type="button"
-                    :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
-                </hite-col>
-                <hite-col v-if="add.mode == 'range'" :span="2" style="text-align:center"><span> - </span></hite-col>
-                <hite-col v-if="add.mode == 'range'" :span="11">
-                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"></hite-ip>
-                </hite-col>
-              </el-row>
+                  <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
+                  <hite-radio-group v-model="add.end" type="button" v-if="add.mode == 'subnet'"
+                      :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
+                  <span class="ip-split" v-if="add.mode == 'range'">-</span>
+                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+                </div>
+              </div>
             </el-dropdown-menu>
           </el-dropdown>
         <!-- </div> -->
@@ -299,5 +290,32 @@ export default {
   .input-box {
     display: inline-table;
   }
+}
+
+.ip-range-dropdown-menu {
+  .dropdown-menu-main {
+    padding: 8px 20px;
+    min-width: 300px;
+    .dropdown-menu-main-header {
+      display: flex;
+      justify-content: space-between;
+    }
+    .dropdown-menu-main-body {
+      display: flex;
+      width: 100%;
+      margin-top: 8px;
+      .ips-wrapper {
+        width: 180px;
+      }
+      .ip-split {
+        font-size: 8px;
+        height: 32px;
+        line-height: 32px;
+        margin-left: 4px;
+        margin-right: 4px;
+      }
+    }
+  }
+
 }
 </style>

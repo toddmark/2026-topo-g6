@@ -524,6 +524,20 @@
   padding: 8px;
 }
 
+.el-radio-group {
+  .el-radio-button {
+    .el-radio-button__inner {
+      color: var(--select-el-input__inner-color);
+      font-size: 14px;
+      // background: var(--select-el-input__inner-bg);
+      // border: 1px solid var(--select-el-input__inner-border);
+      padding-top: 0;
+      padding-bottom: 0;
+      height: 32px;
+      line-height: 32px;
+    }
+  }
+}
 
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
