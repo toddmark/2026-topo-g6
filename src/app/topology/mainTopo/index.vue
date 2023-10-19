@@ -140,7 +140,7 @@ export default {
 
     initG6() {
       registryTopoNode();
-      const grid = new G6.Grid();
+      // const grid = new G6.Grid();
       const minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",
@@ -227,7 +227,9 @@ export default {
           },
         },
 
-        plugins: [grid, minimap, tooltip()],
+        plugins: [
+          // grid,
+          minimap, tooltip()],
       });
 
       const graph = this.graph;
