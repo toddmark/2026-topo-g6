@@ -1,18 +1,16 @@
 <template>
-  <div class="el-select input-box">
-    <div class="el-select__tags" ref="tags" :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }">
-      <span>
-        <template v-if="data.length > 0">
-          <div class="tag-item" v-for="(range, index) in data" :key="index">
-            <span :title="range" class="tag-item-text">{{ range }}</span>
-            <span class="close-tag" v-if="!disabled" @click="remove(index)">
-              <i class="el-input__icon el-icon-circle-close"></i>
-            </span>
-          </div>
-        </template>
-      </span>
+  <div class="ip-range">
+    <div class="el-select__tags" ref="tags" v-if="showText" :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }">
+      <template v-if="data.length > 0">
+        <div class="tag-item" v-for="(range, index) in data" :key="index">
+          <span :title="range" class="tag-item-text">{{ range }}</span>
+          <span class="close-tag" v-if="!disabled" @click="remove(index)">
+            <i class="el-input__icon el-icon-circle-close"></i>
+          </span>
+        </div>
+      </template>
     </div>
-    <el-input ref="reference" type="text" class="input-box" readonly>
+    <el-input ref="reference" type="text" class="input-box" readonly v-if="showText">
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
           <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end">
@@ -41,6 +39,29 @@
         <!-- </div> -->
       </template>
     </el-input>
+    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end">
+      <div class="dropdown-icon">
+        <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
+      </div>
+
+      <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
+        <div class="dropdown-menu-main">
+          <div class="dropdown-menu-main-header">
+            <hite-radio-group v-model="add.mode" :type="'button'"
+              :options="options"></hite-radio-group>
+            <hite-button @click="confirmAdd" type="primary" size="mini">确定</hite-button>
+          </div>
+          <div class="dropdown-menu-main-body">
+            <hite-ip ref="begin" v-model="add.begin"></hite-ip>
+            <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
+            <hite-radio-group v-model="add.end" type="button" v-if="add.mode == 'subnet'"
+                :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
+            <span class="ip-split" v-if="add.mode == 'range'">-</span>
+            <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+          </div>
+        </div>
+      </el-dropdown-menu>
+    </el-dropdown>
   </div>
 </template>
 
@@ -77,6 +98,10 @@ export default {
     disabled: {
       type: Boolean,
       default: false
+    },
+    showText: { // 是否显示左侧选择项输入框
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -117,15 +142,17 @@ export default {
   created() {
   },
   mounted() {
-    const input = this.$refs.reference.$el.querySelector("input");
-    this.initialInputHeight = input.getBoundingClientRect().height;
-    this.$nextTick(() => {
-      this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
-      this.resetInputHeight();
-    });
-    window.addEventListener("resize", () => {
-      this.resetInputHeight();
-    });
+    if(this.showText) {
+      const input = this.$refs.reference.$el.querySelector("input");
+      this.initialInputHeight = input.getBoundingClientRect().height;
+      this.$nextTick(() => {
+        this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
+        this.resetInputHeight();
+      });
+      window.addEventListener("resize", () => {
+        this.resetInputHeight();
+      });
+    }
   },
   watch: {
     value: {
@@ -207,6 +234,9 @@ export default {
         this.$set(this.data, 0, r);
       }
       this.closeAdd();
+      this.$nextTick(() => {
+        this.$emit('confirm')
+      })
     },
     addChange(val) {
       if (val) {
@@ -228,18 +258,8 @@ export default {
           inputChildNodes,
           (item) => item.tagName === "INPUT"
         )[0];
-        const tags = this.$refs.tags;
-        const tagsHeight = tags
-          ? Math.round(tags.getBoundingClientRect().height)
-          : 0;
         const sizeInMap = this.initialInputHeight || 32;
-        input.style.height =
-          this.items == null || this.items.length === 0
-            ? sizeInMap + "px"
-            : Math.max(
-                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0,
-                sizeInMap
-              ) + "px";
+        input.style.height = sizeInMap + "px"
       });
     },
   }
@@ -247,17 +267,22 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.input-box {
+.ip-range {
+  display: inline-block;
+  position: relative;
   .tag-item {
-    display: inline-block;
+    // display: inline-block;
+    flex: 1;
+    display: flex;
     padding-left: 8px;
     padding-right: 8px;
     margin-left: 6px;
-    width: 95%;
+    // width: 95%;
     height: 30px;
     line-height: 30px;
 
     .tag-item-text {
+      flex: 1;
       display: inline-block;
       font-size: 14px;
       font-weight: 400;
@@ -266,7 +291,6 @@ export default {
       vertical-align: middle;
       cursor: pointer;
       white-space: pre;
-      max-width: 60%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -289,6 +313,13 @@ export default {
 
   .input-box {
     display: inline-table;
+  }
+  .dropdown-icon {
+    padding-left: 8px;
+    padding-right: 8px;
+    height: 30px;
+    line-height: 30px;
+    cursor: pointer;
   }
 }
 

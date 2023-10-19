@@ -33,7 +33,7 @@ export default {
         operation:{
           width: 55,
           actions: [
-            {name: "ip", label: "IP", icon: 'icon-ip', permission: "monitor:componentType:edit", act: this.createIP, hide: true, validate:(row, index)=>{
+            {name: "ip", label: "IP", icon: 'icon-ip', act: this.createIP, hide: true, validate:(row, index)=>{
               return this.activeId === -1;
             }},
           ]
@@ -303,16 +303,16 @@ export default {
         this.ip5 = e.target.value
       }
     },
-    confirmIpDesign() {
-      if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == '' 
-        || this.ip4 == null || this.ip4 == '' || this.ip5 == null || this.ip5 == ''
-      ) {
-        this.$message({
-          message: '请输入完整的IP规划！',
-          type: 'warning'
-        });
-        return
-      }
+    confirmIpDesign(close) {
+      // if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == '' 
+      //   || this.ip4 == null || this.ip4 == '' || this.ip5 == null || this.ip5 == ''
+      // ) {
+      //   this.$message({
+      //     message: '请输入完整的IP规划！',
+      //     type: 'warning'
+      //   });
+      //   return
+      // }
       // this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
       // this.ipDesignForm.ipRangeEnd = this.ip5
       ipDesignService.addIpDesign({
@@ -323,7 +323,8 @@ export default {
             message: '保存成功',
             type: 'success'
           });
-          this.ipDesignVisible = false
+          close && (this.ipDesignVisible = false)
+          this.ipDesignForm.range = ''
           this.getIpDesignList()
         } else {
           this.$message.error(res.message);

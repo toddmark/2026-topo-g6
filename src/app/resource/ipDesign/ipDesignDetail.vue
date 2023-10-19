@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" permission="monitor:componentType:edit" @click="createIP" v-if="form.name!== 'Component'">IP规划</hite-button>
+        <!-- <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet" :showText="false" @confirm="confirmIpDesign"></hite-ip-range> -->
       </div>
       <section class="main-content">
         <hite-form
@@ -110,7 +111,7 @@
         <hite-row>
           <hite-col :span="24">
             <hite-form-item label="IP范围" prop="ipRangeStart">
-              <div class="ips-wrapper">
+              <!-- <div class="ips-wrapper">
                 <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="native-input" />
                 <span class="dot">.</span>
                 <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="native-input" />
@@ -120,7 +121,8 @@
                 <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="native-input" />
                 <span class="dot split">/</span>
                 <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="native-input" />
-              </div>
+              </div> -->
+              <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet"></hite-ip-range>
             </hite-form-item>
           </hite-col>
         </hite-row>

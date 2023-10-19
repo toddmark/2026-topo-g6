@@ -10,9 +10,9 @@
           >
             <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
           </hite-input>
-          <div class="btn-wrapper" title="IP" @click="createIP(null)">
-            <svg-icon icon-class="icon-ip" slot="suffix" class-name="icon-ip" style="width: 18px; height: 18px; vertical-align: middle;" />
-          </div>
+          <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet" :showText="false" @confirm="confirmIpDesign"></hite-ip-range>
+          <!-- <div class="btn-wrapper" title="IP">
+          </div> -->
         </div>
         <ul class="hite-ul">
           <li :class="['tooltip-li', {active: (item.id === activeId)}]" v-for="item in ipDesignCopy" :key="item.id">
@@ -103,15 +103,14 @@
                 <span class="dot split">/</span>
                 <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="native-input" />
               </div> -->
-              
-              <hite-ip-range ref="range" v-model="ipDesignForm.range" modes="subnet,range" default-mode="subnet" icon="icon-ip"></hite-ip-range>
+              <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet"></hite-ip-range>
             </hite-form-item>
           </hite-col>
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="ipDesignVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIpDesign">确定</hite-button>
+        <hite-button type="primary" @click="confirmIpDesign(true)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog
