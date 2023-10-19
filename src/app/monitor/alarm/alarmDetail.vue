@@ -178,7 +178,7 @@
                       <div class="fishbone-thorn top-thorn top-thorn4">
                         <svg-icon icon-class="fishbone-top-thorn-current" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[0])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[0].id == form.id}]" @click="alarmClick(form.historyAlarmList[0])">
                             {{ formatterTime(form.historyAlarmList[0].alarmTime) }}
                           </div>
                         </div>
@@ -341,6 +341,10 @@
             line-height: 22px;
             color: #39ADFF;
             cursor: pointer;
+            &.current-msg-text-date {
+              color: var(--basic-font-color);
+              cursor: default;
+            }
           }
         }
         .top-thorn {

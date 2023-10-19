@@ -3,7 +3,7 @@
     <div
       class="el-select__tags"
       ref="tags"
-      :style="{ 'max-width': inputWidth - 36 + 'px', width: '100%' }"
+      :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }"
     >
       <span>
         <template v-if="getItems.length > 0">
