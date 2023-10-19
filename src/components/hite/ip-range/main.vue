@@ -1,6 +1,6 @@
 <template>
   <div class="el-select input-box">
-    <div class="el-select__tags" ref="tags" style="width: 100%;">
+    <div class="el-select__tags" ref="tags" :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }">
       <span>
         <template v-if="data.length > 0">
           <div class="tag-item" v-for="(range, index) in data" :key="index">
@@ -16,7 +16,10 @@
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
           <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-start">
-            <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
+            <div class="append-icon">
+              <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
+            </div>
+
             <el-dropdown-menu slot="dropdown" :split-button="true"
               style="background-color: #2C303B;width: 380px; padding: 8px;">
               <el-row>
@@ -116,9 +119,22 @@ export default {
         mode: this.defaultMode
       },
       options: options,
+      inputWidth: 0,
+      initialInputHeight: 0,
     }
   },
   created() {
+  },
+  mounted() {
+    const input = this.$refs.reference.$el.querySelector("input");
+    this.initialInputHeight = input.getBoundingClientRect().height;
+    this.$nextTick(() => {
+      this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
+      this.resetInputHeight();
+    });
+    window.addEventListener("resize", () => {
+      this.resetInputHeight();
+    });
   },
   watch: {
     value: {
@@ -212,6 +228,28 @@ export default {
       this.add.mode = this.defaultMode;
       this.add.begin = "";
       this.add.end = "";
+    },
+    resetInputHeight() {
+      this.$nextTick(() => {
+        if (!this.$refs.reference) return;
+        let inputChildNodes = this.$refs.reference.$el.childNodes;
+        let input = [].filter.call(
+          inputChildNodes,
+          (item) => item.tagName === "INPUT"
+        )[0];
+        const tags = this.$refs.tags;
+        const tagsHeight = tags
+          ? Math.round(tags.getBoundingClientRect().height)
+          : 0;
+        const sizeInMap = this.initialInputHeight || 32;
+        input.style.height =
+          this.items == null || this.items.length === 0
+            ? sizeInMap + "px"
+            : Math.max(
+                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0,
+                sizeInMap
+              ) + "px";
+      });
     },
   }
 };
