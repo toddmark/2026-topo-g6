@@ -229,10 +229,24 @@ export default {
 
         plugins: [
           // grid,
-          minimap, tooltip()],
+          minimap,
+          tooltip(),
+        ],
       });
 
       const graph = this.graph;
+
+      if (typeof window !== "undefined") {
+        const container = document.getElementById("mountNode");
+        window.onresize = () => {
+          if (!graph || graph.get("destroyed")) return;
+          if (!container || !container.scrollWidth || !container.scrollHeight)
+            return;
+
+          graph.changeSize(container.scrollWidth, container.scrollHeight);
+          console.log("🚀 ~ initG6 ~ container.scrollWidth, container.scrollHeight:", container.scrollWidth, container.scrollHeight)
+        };
+      }
 
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
       graph.render(); // 渲染图
@@ -440,9 +454,10 @@ export default {
   overflow: hidden;
   .topo-graph {
     width: 100%;
-    height: calc(100vh - 180px);
+    height: 100vh;
   }
   .mount-node {
+    height: 100%;
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
