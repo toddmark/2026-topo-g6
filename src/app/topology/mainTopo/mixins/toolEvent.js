@@ -121,15 +121,22 @@ export default {
           let layoutConfig = {
             "concentric": {
               type: "concentric",
-              preventOverlap: true,     // 可选，必须配合 nodeSize
               nodeSize: 100,             // 可选
+              preventOverlap: true,     // 可选，必须配合 nodeSize
+              strictRadial: false,       // 可选
+              workerEnabled: true
             },
             "radial": {
               type: "radial",
+              nodeSize: 100,
               preventOverlap: true,     // 可选，必须配合 nodeSize
-              nodeSize: 50,
-              linkDistance: 100, // 可选，边长
-            }
+              strictRadial: false,       // 可选
+              workerEnabled: true
+            },
+            "circular": {
+              type: 'circular',
+              radius: this.topoData.nodes.length * 10 + 100,
+            },
           };
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };
