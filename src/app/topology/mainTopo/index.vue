@@ -326,6 +326,7 @@ export default {
         this.graph.destroy();
       }
       this.$refs["topoTool"].isEdit = false;
+      this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
       this.getTopologyData(id);
     },
@@ -340,7 +341,7 @@ export default {
         ...nodeData,
       };
 
-        console.log("🚀 ~ updateNodeInfo ~ newModel:", newModel)
+      console.log("🚀 ~ updateNodeInfo ~ newModel:", newModel);
       // 悬浮背景的特殊处理
       if (nodeData.id === "floatImgNode") {
         if (nodeData.isLock) {
