@@ -99,6 +99,90 @@
 
 // ####### element collapse组件样式结束 ##########
 
+// ####### element card组件样式开始 ##########
+.hite-card {
+  border-radius: 8px;
+  border: 0 none;
+  background-color: transparent;
+  .el-card__header {
+    background: var(--el-collapse-item__header-bg);
+    border: 0 none;
+    border-radius: 8px 8px 0 0;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--el-collapse-item__header-color);
+    position: relative;
+  }
+
+  .el-card__body {
+    border-bottom: 0 none;
+    background: var(--el-collapse-item__wrap-bg);
+    border-radius: 8px;
+  }
+  &.hasHeader {
+    .el-card__body {
+      border-bottom: 0 none;
+      background: var(--el-collapse-item__wrap-bg);
+      border-radius: 0 0 8px 8px;
+    }
+  }
+  .el-collapse-item {
+    border: 1px solid var(--el-collapse-item-border-color);
+    border-radius: 8px;
+
+    &:not(:first-child) {
+      margin-top: 16px;
+    }
+  }
+
+  .el-collapse-item__header {
+    height: 48px;
+    background: var(--el-collapse-item__header-bg);
+    border: 0 none;
+    border-radius: 8px 8px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--el-collapse-item__header-color);
+    padding-left: 20px;
+    position: relative;
+
+    &.is-active {
+      border-bottom: 1px solid var(--el-collapse-item__header-border-color);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 15px;
+      background: #1890FF;
+    }
+
+    .el-collapse-item__arrow {
+      color: #D9D9D9;
+    }
+  }
+
+  .el-collapse-item__wrap {
+    border-bottom: 0 none;
+    background: var(--el-collapse-item__wrap-bg);
+    border-radius: 0 0 8px 8px;
+
+    .el-collapse-item__content {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      padding-bottom: 8px;
+    }
+  }
+}
+
+// ####### element card组件样式结束 ##########
+
 // ####### element tree组件样式开始 ##########
 .el-tree {
   background: transparent;
