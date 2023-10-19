@@ -244,7 +244,6 @@ export default {
             return;
 
           graph.changeSize(container.scrollWidth, container.scrollHeight);
-          console.log("🚀 ~ initG6 ~ container.scrollWidth, container.scrollHeight:", container.scrollWidth, container.scrollHeight)
         };
       }
 
@@ -357,7 +356,6 @@ export default {
         ...nodeData,
       };
 
-      console.log("🚀 ~ updateNodeInfo ~ newModel:", newModel);
       // 悬浮背景的特殊处理
       if (nodeData.id === "floatImgNode") {
         if (nodeData.isLock) {

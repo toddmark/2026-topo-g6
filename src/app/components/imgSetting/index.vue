@@ -1,5 +1,5 @@
 <template>
-    <el-popover popper-class="imgSetting-container" placement="bottom-start" width="400" v-model="show" trigger="click" :disabled="disabled" @hide="hidePopover">
+    <el-popover popper-class="imgSetting-container" placement="bottom-start" :width="popoverWidth" v-model="show" trigger="click" :disabled="disabled" @hide="hidePopover">
       <div class="title">
         <a @click="openUpload">上传</a>
         <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
@@ -68,6 +68,10 @@ export default {
     temp: {
       type: String,
       default: ''
+    },
+    popoverWidth: {
+      type: Number,
+      default: 400,
     }
   },
   data() {
