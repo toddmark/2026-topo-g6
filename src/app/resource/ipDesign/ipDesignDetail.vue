@@ -4,7 +4,6 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" permission="monitor:componentType:edit" @click="createIP" v-if="form.name!== 'Component'">IP规划</hite-button>
-        <!-- <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet" :showText="false" @confirm="confirmIpDesign"></hite-ip-range> -->
       </div>
       <section class="main-content">
         <hite-form
