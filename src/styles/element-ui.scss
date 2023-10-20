@@ -102,8 +102,11 @@
 // ####### element card组件样式开始 ##########
 .hite-card {
   border-radius: 8px;
-  border: 0 none;
+  border: 1px solid var(--el-collapse-item-border-color);
   background-color: transparent;
+  &.is-always-shadow {
+    box-shadow: none;
+  }
   .el-card__header {
     background: var(--el-collapse-item__header-bg);
     border: 0 none;
