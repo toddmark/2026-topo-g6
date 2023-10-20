@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:alarmRule:del" @click="popConfirmAlarm">确认告警</hite-button>
-        <hite-button type="primary" permission="monitor:alarmRule:del" @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'">人工恢复</hite-button>
+        <hite-button type="primary" @click="popConfirmAlarm">确认告警</hite-button>
+        <hite-button type="primary" @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'">人工恢复</hite-button>
       </div>
       <section class="main-content">
         <hite-form
