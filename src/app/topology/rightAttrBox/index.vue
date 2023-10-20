@@ -95,7 +95,7 @@ export default {
   top: 0;
   right: 0;
   height: calc(100vh - 125px);
-  background: var(--main-content-bg-color);
+  background: var(--basic-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);
   overflow: hidden;
   .el-drawer__header {
@@ -111,7 +111,7 @@ export default {
     }
     .el-collapse-item__header,
     .el-collapse-item__wrap {
-      background: var(--main-content-bg-color);
+      background: var(--basic-bg-color);
       color: var(--text-color);
     }
 

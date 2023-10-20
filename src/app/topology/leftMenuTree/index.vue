@@ -400,7 +400,7 @@ export default {
   // border-right: 1px solid #d9d9d9;
   border-right: 1px solid var(--leftside-body-border-color);
   height: 100vh;
-  background-color: var(--main-content-bg-color);
+  background-color: var(--basic-bg-color);
   .search-panel {
     width: 100%;
   }

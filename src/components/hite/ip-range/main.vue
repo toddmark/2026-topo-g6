@@ -355,8 +355,8 @@ export default {
 .ip-range-dropdown-menu {
   &.el-popper[x-placement^=bottom], &.el-popper[x-placement^=top] {
     .popper__arrow {
-      border-bottom-color: var(--select-el-input__inner-border);
-      border-top-color: var(--select-el-input__inner-border);
+      border-bottom-color: var(--basic-border-color);
+      border-top-color: var(--basic-border-color);
   
       &::after {
         border-bottom-color: var(--el-dialog__body-bg);

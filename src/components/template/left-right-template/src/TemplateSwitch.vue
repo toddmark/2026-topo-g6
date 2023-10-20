@@ -57,7 +57,7 @@ export default {
 .template_switch_container {
   display: flex;
   height: 100%;
-  background: var(--main-wrapper-bg);
+  background: var(--basic-bg-color);
   .left {
     background: var(--leftside-body-bg);
     position: relative;

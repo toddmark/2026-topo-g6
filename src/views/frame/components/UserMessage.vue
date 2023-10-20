@@ -227,7 +227,7 @@ export default {
     right: 2px; 
     z-index: 99;
     padding: 8px 16px 16px 16px;
-    background: var(--main-wrapper-bg);
+    background: var(--basic-bg-color);
     box-shadow: var(--msg-card-box-shadow);
     border: 1px solid var(--msg-card-border-color);
 

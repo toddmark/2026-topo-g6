@@ -101,14 +101,14 @@
         display: flex;
         align-items: center;
         background: var(--header-row-class-name-bg);
-        color: var(--header-row-class-name-color);
+        color: var(--basic-font-color);
         border-bottom: 1px solid var(--header-row-class-name-border-color);
         .col {
           height: 100%;
           line-height: 38px;
           padding-left: 12px;
           padding-right: 12px;
-          color: var(--header-row-class-name-color);
+          color: var(--basic-font-color);
           &:nth-child(n+2) {
             border-left: 1px solid var(--header-row-class-name-border-color);
           }
