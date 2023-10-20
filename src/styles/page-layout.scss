@@ -30,7 +30,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    background: var(--rightside-body-bg);
+    background: var(--basic-bg-color);
     border-radius: 8px 8px 8px 8px;
     .right-flexible-wrapper {
       flex: 1;
@@ -65,7 +65,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    background: var(--main-wrapper-bg);
+    background: var(--basic-bg-color);
     border-radius: 8px 8px 8px 8px;
     .main-content {
       flex: 1;

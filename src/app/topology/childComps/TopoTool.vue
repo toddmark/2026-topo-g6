@@ -318,7 +318,7 @@ export default {
       padding-top: 4px;
       padding-bottom: 2px;
       width: 100%;
-      background: var(--main-content-bg-color);
+      background: var(--basic-bg-color);
       // background: #fafafa;
       border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;
@@ -381,8 +381,8 @@ export default {
     height: 100vh;
     // border-right: 1px solid #d9d9d9;
     border-right: 1px solid var(--leftside-body-border-color);
-    // background: var(--main-content-bg-color);
-    background: var(--main-content-bg-color);
+    // background: var(--basic-bg-color);
+    background: var(--basic-bg-color);
     display: flex;
     flex-direction: column;
     align-items: center;

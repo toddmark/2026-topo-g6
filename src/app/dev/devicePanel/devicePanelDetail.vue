@@ -117,7 +117,7 @@
               <section class="designer-content">
                 <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px', display: (form.shardType == 2 || form.shardType == 4)? 'flex': 'block'}">
                   <template v-if="form.shardType == 2 || form.shardType == 3">
-                    <div class="canvas-segment sum-canvas" key="1" v-if="form.shardType == 2" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-right: 1px dashed var(--input-border-color);'">
+                    <div class="canvas-segment sum-canvas" key="1" v-if="form.shardType == 2" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-right: 1px dashed var(--basic-border-color);'">
                       <div class="sum-wrapper">
                         <div class="sum-item">
                           <label>
@@ -197,7 +197,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="canvas-segment sum-canvas" key="2" v-if="form.shardType == 3" :style="'width: ' + panelWidth + 'px; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-bottom: 1px dashed var(--input-border-color);'">
+                    <div class="canvas-segment sum-canvas" key="2" v-if="form.shardType == 3" :style="'width: ' + panelWidth + 'px; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-bottom: 1px dashed var(--basic-border-color);'">
                       <div class="sum-wrapper-flex-wrapper">
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -285,7 +285,7 @@
                     <div id="mountNode" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat'"></div>
                   </div>
                   <template v-if="form.shardType == 1 || form.shardType == 4">
-                    <div class="canvas-segment sum-canvas" key="4" v-if="form.shardType == 1" :style="'width: 100%; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-top: 1px dashed var(--input-border-color);'">
+                    <div class="canvas-segment sum-canvas" key="4" v-if="form.shardType == 1" :style="'width: 100%; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-top: 1px dashed var(--basic-border-color);'">
                       <div class="sum-wrapper-flex-wrapper">
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -368,7 +368,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="canvas-segment sum-canvas" key="5" v-if="form.shardType == 4" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-left: 1px dashed var(--input-border-color);'">
+                    <div class="canvas-segment sum-canvas" key="5" v-if="form.shardType == 4" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-left: 1px dashed var(--basic-border-color);'">
                       <div class="sum-wrapper">
                         <div class="sum-item">
                           <label>
@@ -520,7 +520,7 @@
         margin: 0 auto;
         overflow: auto;
         border: 1px solid var(--right-main-section-border-left);
-        background: var(--popover-bg-color);
+        background: var(--basic-bg-color);
         .panel-canvas {
           overflow: auto;
         }
@@ -678,7 +678,7 @@
 
 .port-sel-dropdown-menu {
   .el-dropdown-menu__item {
-    border-bottom: 1px dashed var(--input-border-color);
+    border-bottom: 1px dashed var(--basic-border-color);
   }
 }
 
@@ -693,11 +693,11 @@
 <style lang="scss">
   .port-context-menu {
     width: 140px;
-    background: var(--main-content-bg-color);
+    background: var(--basic-bg-color);
     box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
     border-radius: 4px 4px 4px 4px;
     opacity: 1;
-    border: 1px solid var(--input-border-color);
+    border: 1px solid var(--basic-border-color);
     .port-context-menu-ul {
       padding: 0;
       margin-top: 7px;

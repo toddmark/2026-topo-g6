@@ -1,24 +1,24 @@
 <template>
   <hite-form label-width="120px">
     <main class="form-content">
-      <hite-row :span="24">
-        <hite-col :span="24">
+      <hite-row>
+        <hite-col :span="8">
           <hite-form-item label="同步">
             <hite-switch v-model="currentValue.syncElement"></hite-switch>
           </hite-form-item>
         </hite-col>
-      </hite-row>
-      <hite-row :span="24" v-if="currentValue.syncElement == true">
-        <hite-col :span="12">
+        <hite-col :span="8" v-if="currentValue.syncElement == true">
           <hite-form-item label="全部同步">
             <hite-switch v-model="currentValue.syncAll"></hite-switch>
           </hite-form-item>
         </hite-col>
-        <hite-col :span="12">
+        <hite-col :span="8" v-if="currentValue.syncElement == true">
           <hite-form-item label="同步线路">
             <hite-switch v-model="currentValue.syncLine"></hite-switch>
           </hite-form-item>
         </hite-col>
+      </hite-row>
+      <hite-row v-if="currentValue.syncElement == true">
         <hite-col :span="23" v-if="currentValue.syncAll != true">
           <hite-form-item label="条件">
             <hite-button type="primary" @click="addFilter">新增</hite-button>
@@ -33,8 +33,8 @@
                       <resource-meta v-model="item.resourceClass" :root="'Resource'" placeholder="请选择"></resource-meta>
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="12">
-                    <hite-button type="text" style="float:right;" @click="() => deleteFilter(index, item)">删除</hite-button>
+                  <el-col :span="12" style="padding-left: 16px;">
+                    <hite-button type="text" @click="() => deleteFilter(index, item)">删除</hite-button>
                   </el-col>
                 </el-row>
                 <el-row>

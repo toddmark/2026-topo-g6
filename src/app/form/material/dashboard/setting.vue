@@ -17,8 +17,7 @@
       <el-switch v-model="element.parameters.required"></el-switch>
     </el-form-item>
     <el-form-item label="仪表盘">
-      <input v-model="element.parameters.dashboardName" type="hidden" />
-      <hite-input :value="dashboardLabel" readonly="readonly" placeholder="请选择">
+      <hite-input :value="element.parameters.dashboardLabel" readonly="readonly" placeholder="请选择">
         <div class="append-icon" slot="append" @click="openDashBoard">
           <svg-icon
           icon-class="select"
@@ -72,7 +71,6 @@ export default {
         stripe: false
       },
       dashboardPage: [],
-      dashboardLabel: '',
     };
   },
   computed: {
@@ -109,7 +107,7 @@ export default {
         });
         return
       }
-      this.dashboardLabel = selectedDashBoard.label
+      this.element.parameters.dashboardLabel = selectedDashBoard.label
       this.element.parameters.dashboardName = selectedDashBoard.name
       this.dialogDashBoardVisible = false
     },

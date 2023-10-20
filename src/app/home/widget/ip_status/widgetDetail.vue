@@ -104,7 +104,7 @@
         text-align: center;
         font-size: 14px;
         border-radius: 4px 4px 4px 4px;
-        border: 1px solid var(--input-border-color);
+        border: 1px solid var(--basic-border-color);
         cursor: pointer;
         &:not(:last-of-type) {
           margin-right: 2px;

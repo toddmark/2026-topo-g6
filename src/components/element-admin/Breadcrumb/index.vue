@@ -85,7 +85,7 @@ export default {
   white-space: nowrap;
   line-height: 36px;
   .bread_title {
-    color: var(--bread_title-color);
+    color: var(--basic-font-color);
     font-size: 14px;
     height: 22px;
     line-height: 36px;
@@ -95,7 +95,7 @@ export default {
     }
   }
   .bread_split {
-    color: var(--bread_title-color);
+    color: var(--basic-font-color);
     font-size: 14px;
     height: 22px;
     line-height: 36px;

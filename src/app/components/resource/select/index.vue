@@ -269,7 +269,7 @@ export default {
 <style lang="scss" scoped>
 .resource-select {
   min-height: 32px;
-  background: var(--main-wrapper-bg);
+  background: var(--basic-bg-color);
 }
 
 .dialog-body-wrapper {

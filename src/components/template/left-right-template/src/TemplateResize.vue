@@ -66,7 +66,7 @@
   .template_resize_container {
       display: flex;
       height: 100%;
-      background: var(--main-wrapper-bg);
+      background: var(--basic-bg-color);
       .right-side {
         flex: 1;
         overflow: hidden;

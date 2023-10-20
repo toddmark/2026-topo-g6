@@ -59,7 +59,7 @@
     border-radius: 8px 8px 0 0;
     font-size: 14px;
     font-weight: 400;
-    color: var(--el-collapse-item__header-color);
+    color: var(--basic-font-color);
     padding-left: 20px;
     position: relative;
 
@@ -85,7 +85,7 @@
 
   .el-collapse-item__wrap {
     border-bottom: 0 none;
-    background: var(--el-collapse-item__wrap-bg);
+    background: var(--basic-bg-color);
     border-radius: 0 0 8px 8px;
 
     .el-collapse-item__content {
@@ -102,8 +102,11 @@
 // ####### element card组件样式开始 ##########
 .hite-card {
   border-radius: 8px;
-  border: 0 none;
+  border: 1px solid var(--el-collapse-item-border-color);
   background-color: transparent;
+  &.is-always-shadow {
+    box-shadow: none;
+  }
   .el-card__header {
     background: var(--el-collapse-item__header-bg);
     border: 0 none;
@@ -111,19 +114,19 @@
     padding: 8px 20px;
     font-size: 14px;
     font-weight: 400;
-    color: var(--el-collapse-item__header-color);
+    color: var(--basic-font-color);
     position: relative;
   }
 
   .el-card__body {
     border-bottom: 0 none;
-    background: var(--el-collapse-item__wrap-bg);
+    background: var(--basic-bg-color);
     border-radius: 8px;
   }
   &.hasHeader {
     .el-card__body {
       border-bottom: 0 none;
-      background: var(--el-collapse-item__wrap-bg);
+      background: var(--basic-bg-color);
       border-radius: 0 0 8px 8px;
     }
   }
@@ -143,7 +146,7 @@
     border-radius: 8px 8px 0 0;
     font-size: 14px;
     font-weight: 400;
-    color: var(--el-collapse-item__header-color);
+    color: var(--basic-font-color);
     padding-left: 20px;
     position: relative;
 
@@ -169,7 +172,7 @@
 
   .el-collapse-item__wrap {
     border-bottom: 0 none;
-    background: var(--el-collapse-item__wrap-bg);
+    background: var(--basic-bg-color);
     border-radius: 0 0 8px 8px;
 
     .el-collapse-item__content {
@@ -189,7 +192,7 @@
 }
 
 .el-tree-node__content {
-  color: var(--el-tree-node__content-color);
+  color: var(--basic-font-color);
   height: 32px;
 
   &:hover {
@@ -211,30 +214,32 @@
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
 
-.el-form-item--mini .el-form-item__label,
-.el-form-item__label {
-  padding: 0 8px 0 0;
-  font-size: 14px;
-  line-height: 32px;
-  font-weight: 400;
-  color: var(--el-form-item__label-color);
-}
-
-.el-form-item--mini .el-form-item__content,
-.el-form-item__content {
-  line-height: 32px;
-}
-
-.el-row .el-form-item {
-  margin-bottom: 16px;
+.hite-form {
+  .el-form-item--mini .el-form-item__label,
+  .el-form-item__label {
+    padding: 0 8px 0 0;
+    font-size: 14px;
+    line-height: 32px;
+    font-weight: 400;
+    color: var(--basic-font-color);
+  }
+  
+  .el-form-item--mini .el-form-item__content,
+  .el-form-item__content {
+    line-height: 32px;
+  }
+  
+  .el-row .el-form-item {
+    margin-bottom: 5px;
+  }
 }
 
 .el-textarea {
   .el-textarea__inner {
-    color: var(--input__inner-color);
+    color: var(--basic-font-color);
     font-size: 14px;
     background: var(--input-bg-color);
-    border: 1px solid var(--input-border-color);
+    border: 1px solid var(--basic-border-color);
 
     &:hover {
       border-color: var(--input__inner-hover-border);
@@ -256,10 +261,10 @@
 
 .el-input {
   .el-input__inner {
-    color: var(--input__inner-color);
+    color: var(--basic-font-color);
     font-size: 14px;
     background: var(--input-bg-color);
-    border: 1px solid var(--input-border-color);
+    border: 1px solid var(--basic-border-color);
     height: 32px;
     line-height: 30px;
     padding: 0 12px;
@@ -302,15 +307,15 @@
 
   .el-input {
     .el-input__inner {
-      color: var(--select-el-input__inner-color);
+      color: var(--basic-font-color);
       font-size: 14px;
       background: var(--select-el-input__inner-bg);
-      border: 1px solid var(--select-el-input__inner-border);
+      border: 1px solid var(--basic-border-color);
       height: 32px;
       line-height: 30px;
 
       &[readonly] {
-        color: var(--select-el-input__inner-readonly-color);
+        color: var(--basic-font-color);
         background: var(--select-el-input__inner-readonly-bg);
         border: 1px solid var(--select-el-input__inner-readonly-border);
       }
@@ -339,7 +344,7 @@
 
 .el-select-dropdown.el-popper {
   background-color: var(--select-el-input__inner-bg);
-  border: 1px solid var(--select-el-input__inner-border);
+  border: 1px solid var(--basic-border-color);
 
   &[x-placement^=bottom] {
     margin-top: 8px;
@@ -355,7 +360,7 @@
       margin-right: 5px;
       padding: 0 11px;
       border-radius: 4px 4px 4px 4px;
-      color: var(--select-el-input__inner-color);
+      color: var(--basic-font-color);
       background-color: var(--select-el-input__inner-bg);
 
       &:hover {
@@ -365,8 +370,8 @@
   }
 
   .popper__arrow {
-    border-bottom-color: var(--select-el-input__inner-border);
-    border-top-color: var(--select-el-input__inner-border);
+    border-bottom-color: var(--basic-border-color);
+    border-top-color: var(--basic-border-color);
 
     &::after {
       border-bottom-color: var(--select-el-input__inner-bg);
@@ -393,7 +398,7 @@
 
 .el-input-group__append {
   background: transparent;
-  border: 1px solid var(--select-el-input__inner-border);
+  border: 1px solid var(--basic-border-color);
   border-left: 0 none;
 
   &[readonly] {
@@ -423,13 +428,13 @@
   background: var(--el-button--default-bg);
   border: var(--el-button--default-border);
   border-radius: 4px 4px 4px 4px;
-  color: var(--el-button--default-color);
+  color: var(--basic-font-color);
 
   &:hover,
   &:focus {
     background: var(--el-button--default-active-bg);
     border: var(--el-button--default-border);
-    color: var(--el-button--default-color);
+    color: var(--basic-font-color);
   }
 }
 
@@ -526,8 +531,8 @@
     .el-input-number__increase {
       width: 40px;
       background: var(--input-bg-color);
-      border-color: var(--input-border-color);
-      color: var(--input__inner-color);
+      border-color: var(--basic-border-color);
+      color: var(--basic-font-color);
 
       .el-icon-arrow-down,
       .el-icon-arrow-up {
@@ -585,13 +590,13 @@
   &.el-input-number--small {
     .el-input-number__decrease {
       background: var(--input-bg-color);
-      border-color: var(--input-border-color);
-      color: var(--input__inner-color);
+      border-color: var(--basic-border-color);
+      color: var(--basic-font-color);
     }
     .el-input-number__increase {
       background: var(--input-bg-color);
-      border-color: var(--input-border-color);
-      color: var(--input__inner-color);
+      border-color: var(--basic-border-color);
+      color: var(--basic-font-color);
     }
   }
 }
@@ -611,10 +616,10 @@
 .el-radio-group {
   .el-radio-button {
     .el-radio-button__inner {
-      color: var(--select-el-input__inner-color);
+      // color: var(--basic-font-color);
       font-size: 14px;
       // background: var(--select-el-input__inner-bg);
-      // border: 1px solid var(--select-el-input__inner-border);
+      // border: 1px solid var(--basic-border-color);
       padding-top: 0;
       padding-bottom: 0;
       height: 32px;
@@ -629,14 +634,14 @@
 .el-tabs {
   &.el-tabs--left {
     .el-tabs__header {
-      background: var(--main-content-bg-color);
+      background: var(--basic-bg-color);
       margin-right: 0;
       padding-top: 16px;
       padding-bottom: 16px;
 
       .el-tabs__nav-wrap.is-left::after {
         // display: none;
-        background: var(--main-content-bg-color);
+        background: var(--basic-bg-color);
       }
 
       .el-tabs__active-bar.is-left {
@@ -660,7 +665,7 @@
 
     .el-tabs__content {
       padding: 8px;
-      background: var(--main-content-bg-color);
+      background: var(--basic-bg-color);
     }
   }
 
@@ -694,7 +699,7 @@
         &.is-active {
           color: #39ADFF;
           // border-bottom: 0 none;
-          border-bottom-color: var(--main-content-bg-color);
+          border-bottom-color: var(--basic-bg-color);
         }
       }
     }
@@ -828,7 +833,7 @@
 
     .menu-text {
       display: inline-block;
-      color: var(--left-menu-item-color);
+      color: var(--basic-font-color);
       font-size: 16px;
       width: 16px;
       height: 16px;
@@ -859,7 +864,7 @@
   .el-submenu {
     .menu-text {
       display: inline-block;
-      color: var(--left-menu-item-color);
+      color: var(--basic-font-color);
       font-size: 16px;
       width: 16px;
       height: 16px;
@@ -886,7 +891,7 @@
 
     .menu-text {
       display: inline-block;
-      color: var(--left-menu-item-color);
+      color: var(--basic-font-color);
       font-size: 16px;
       width: 16px;
       height: 16px;
@@ -937,7 +942,7 @@
 
     &.active {
       //选中时字体颜色、背景色变化
-      color: var(--pagination-active-color);
+      color: var(--basic-font-color);
       background: transparent;
     }
   }
@@ -1027,7 +1032,7 @@
 
 .el-cascader__dropdown.el-popper {
   background-color: var(--select-el-input__inner-bg);
-  border: 1px solid var(--select-el-input__inner-border);
+  border: 1px solid var(--basic-border-color);
 
   &[x-placement^=bottom] {
     margin-top: 8px;
@@ -1053,7 +1058,7 @@
     }
 
     .el-cascader-menu {
-      border-right: 1px solid var(--select-el-input__inner-border);
+      border-right: 1px solid var(--basic-border-color);
 
       &:last-child {
         border-right: none;
@@ -1070,7 +1075,7 @@
         border-radius: 4px 4px 4px 4px;
         font-size: 14px;
         font-weight: 400;
-        color: var(--select-el-input__inner-color);
+        color: var(--basic-font-color);
         background-color: var(--select-el-input__inner-bg);
 
         &:hover {
@@ -1089,8 +1094,8 @@
   }
 
   .popper__arrow {
-    border-bottom-color: var(--select-el-input__inner-border);
-    border-top-color: var(--select-el-input__inner-border);
+    border-bottom-color: var(--basic-border-color);
+    border-top-color: var(--basic-border-color);
 
     &::after {
       border-bottom-color: var(--select-el-input__inner-bg);
@@ -1105,7 +1110,7 @@
   .el-input {
     .el-input__inner {
       &[readonly] {
-        color: var(--select-el-input__inner-readonly-color);
+        color: var(--basic-font-color);
         background: var(--select-el-input__inner-readonly-bg);
         border-color: var(--select-el-input__inner-readonly-border);
         cursor: default;
@@ -1138,14 +1143,14 @@
 .el-popover {
   color: var(--basic-font-color);
   padding: 10px 0;
-  background: var(--popover-bg-color);
-  border: 1px solid var(--popover-bg-color);
+  background: var(--basic-bg-color);
+  border: 1px solid var(--basic-bg-color);
 }
 
 .el-popper[x-placement^=bottom] .popper__arrow {
-  border-bottom-color: var(--popover-bg-color);
+  border-bottom-color: var(--basic-bg-color);
   &::after {
-    border-bottom-color: var(--popover-bg-color);
+    border-bottom-color: var(--basic-bg-color);
   }
 
 }

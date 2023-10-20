@@ -96,7 +96,7 @@
       }
       .widget-item-body {
         flex: 1;
-        background: var(--dashboard-widget-item-body-bg);
+        background: var(--basic-bg-color);
         border: 1px solid var(--dashboard-widget-item-border);
         border-top: 0 none;
         border-radius: 0 0 8px 8px;

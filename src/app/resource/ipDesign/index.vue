@@ -177,7 +177,7 @@
         line-height: 30px;
         margin-left: 6px;
         margin-right: 6px;
-        color: var(--input__inner-color);
+        color: var(--basic-font-color);
         text-align: center;
         &.split {
           width: 6px;

@@ -487,7 +487,7 @@ export default {
         display: inline-block;
         font-size: 14px;
         font-weight: 400;
-        color: var(--tags-view-item-color);
+        color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
       }
@@ -506,7 +506,7 @@ export default {
         .icon-item {
           font-size: 12px;
           font-weight: 400;
-          color: var(--tags-view-item-color);
+          color: var(--basic-font-color);
           // line-height: 24px;
           vertical-align: middle;
           width: 16px;

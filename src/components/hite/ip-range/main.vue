@@ -276,10 +276,10 @@ export default {
     display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    margin-left: 6px;
     // width: 95%;
     height: 30px;
     line-height: 30px;
+    overflow: hidden;
 
     .tag-item-text {
       flex: 1;
@@ -324,6 +324,8 @@ export default {
 }
 
 .ip-range-dropdown-menu {
+  background: var(--el-dialog__body-bg);
+  border: 1px solid var(--el-collapse-item-border-color);
   .dropdown-menu-main {
     padding: 8px 20px;
     min-width: 300px;
@@ -347,6 +349,21 @@ export default {
       }
     }
   }
-
+}
+</style>
+<style lang="scss">
+.ip-range-dropdown-menu {
+  &.el-popper[x-placement^=bottom], &.el-popper[x-placement^=top] {
+    .popper__arrow {
+      border-bottom-color: var(--basic-border-color);
+      border-top-color: var(--basic-border-color);
+  
+      &::after {
+        border-bottom-color: var(--el-dialog__body-bg);
+        border-top-color: var(--el-dialog__body-bg);
+      }
+    }
+  }
+  
 }
 </style>

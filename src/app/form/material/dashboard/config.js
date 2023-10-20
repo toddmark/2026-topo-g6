@@ -9,6 +9,7 @@ const material = {
     parameters: {
       labelPosition:"hidden",
       dashboardName: '',
+      dashboardLabel: '',
     },
     style: {
     },

@@ -130,7 +130,7 @@
     align-items: center;
     overflow: auto;
     background: var(--input-bg-color);
-    border: 1px solid var(--input-border-color);
+    border: 1px solid var(--basic-border-color);
     border-radius: 4px;
     box-sizing: border-box;
     &:hover {
@@ -156,7 +156,7 @@
       line-height: 30px;
       margin-left: 3px;
       margin-right: 3px;
-      color: var(--input__inner-color);
+      color: var(--basic-font-color);
       text-align: center;
     }
   }
