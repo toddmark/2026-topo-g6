@@ -3,7 +3,7 @@ import { ssoRequest } from '@/api/restful-api'
 
 const page = (model) => {
   return ssoRequest({
-    url: 'api/v1/sso/app/account/list',
+    url: 'api/v1/sso/app/account/page',
     method: 'post',
     data: model
   })
