@@ -10,7 +10,9 @@
           >
             <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
           </hite-input>
-          <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet" :showText="false" @confirm="confirmIpDesign"></hite-ip-range>
+          <div class="btn-wrapper" title="IP">
+            <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet" :showText="false" @confirm="confirmIpDesign"></hite-ip-range>
+          </div>
           <!-- <div class="btn-wrapper" title="IP">
           </div> -->
         </div>

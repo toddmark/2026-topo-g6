@@ -171,6 +171,7 @@ export default {
             this.$emit("change", val[0]);
           }
         }
+        this.resetInputHeight();
       }
     },
     "add.mode": {
@@ -259,7 +260,22 @@ export default {
           (item) => item.tagName === "INPUT"
         )[0];
         const sizeInMap = this.initialInputHeight || 32;
-        input.style.height = sizeInMap + "px"
+        let height = null
+        if(this.showText) {
+          const tags = this.$refs.tags;
+          const tagsHeight = tags
+            ? Math.round(tags.getBoundingClientRect().height)
+            : 0;
+          if(this.data == null || this.data.length == 0) {
+            height = sizeInMap + "px"
+          } else {
+            height = Math.max(
+                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0, sizeInMap) + "px";
+          }
+        } else {
+          height = sizeInMap + "px"
+        }
+        input.style.height = height
       });
     },
   }
@@ -270,19 +286,18 @@ export default {
 .ip-range {
   display: inline-block;
   position: relative;
+  width: 100%;
   .tag-item {
     // display: inline-block;
-    flex: 1;
+    // flex: 1;
     display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    // width: 95%;
     height: 30px;
     line-height: 30px;
     overflow: hidden;
 
     .tag-item-text {
-      flex: 1;
       display: inline-block;
       font-size: 14px;
       font-weight: 400;
