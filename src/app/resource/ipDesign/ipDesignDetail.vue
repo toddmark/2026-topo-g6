@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:componentType:edit" @click="createIP" v-if="form.name!== 'Component'">IP规划</hite-button>
+        <hite-button type="primary" @click="createIP" v-if="form.name!== 'Component'">IP规划</hite-button>
       </div>
       <section class="main-content">
         <hite-form

@@ -19,7 +19,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
             <template #headers v-if="this.currTreeId != 2">
-              <hite-button type="primary" permission="monitor:alarmRule:del" @click="batchRecoverAlarm">人工恢复</hite-button>
+              <hite-button type="primary" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
               <div class="level-bg" :class="getLevelStatusColor(data.row.alarmLevel)" v-if="data.column.name === 'alarmLevel'">
