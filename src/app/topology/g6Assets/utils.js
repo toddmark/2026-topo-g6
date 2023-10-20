@@ -113,7 +113,7 @@ const edgesToG6 = (serverEdgesData) => {
       id: `${id || resourceId}-edge`,
       source: fromId?.toString() || fromResourceId?.toString(),
       target: toId?.toString() || toResourceId?.toString(),
-      type: type === "1" ? "quadratic" : "",
+      type: type === "1" ? "topo-edge" : "",
     }
     result.push(edge);
   })

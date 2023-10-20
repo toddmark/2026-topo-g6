@@ -36,6 +36,7 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
+import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
 
 import {
@@ -140,6 +141,7 @@ export default {
 
     initG6() {
       registryTopoNode();
+      registryTopoEdge(this.config);
       // const grid = new G6.Grid();
       const minimap = new G6.Minimap({
         size: [200, 150],
@@ -176,27 +178,20 @@ export default {
           editEdge: [
             "drag-canvas",
             "zoom-canvas",
-            { type: "create-edge", trigger: "drag" },
+            {
+              type: "create-edge",
+              trigger: "drag",
+              edgeConfig: {
+                type: "topo-edge",
+              },
+            },
           ],
         },
         defaultNode: {
           type: "topo-node",
         },
         defaultEdge: {
-          // type: "line",
-          style: {
-            stroke: "#52BC47",
-            lineWidth: 2,
-            endArrow: false,
-            startArrow: false,
-            lineAppendWidth: 20,
-          },
-          labelCfg: {
-            style: {
-              fill: "#fff",
-              fontSize: 14,
-            },
-          },
+          type: "topo-edge",
         },
         nodeStateStyles: {
           hover: {

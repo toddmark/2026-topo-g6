@@ -5,9 +5,10 @@ import { topoNodeData } from "../../constant";
 export default {
   methods: {
     aftercreateedge() {
+      // return;
       const graph = this.graph;
       const edges = graph.save().edges;
-      G6.Util.processParallelEdges(edges);
+      G6.Util.processParallelEdges(edges, 10, "quadratic", "topo-edge");
       graph.getEdges().forEach((edge, i) => {
         graph.updateItem(edge, {
           curveOffset: edges[i].curveOffset,
