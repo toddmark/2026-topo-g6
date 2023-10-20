@@ -397,6 +397,11 @@ aside {
 
     .el-table__empty-block {
       background: var(--el-table__empty-block-bg);
+      height: 40px !important;
+      min-height: 40px;
+      .el-table__empty-text {
+        line-height: 40px;
+      }
     }
 
     .el-table__body tr:hover>td {
@@ -437,8 +442,8 @@ aside {
     .headerCellClassName {
       padding: 0;
       .cell {
-        height: 40px;
-        line-height: 40px;
+        height: 36px;
+        line-height: 36px;
         padding-left: 12px;
         padding-right: 12px;
         // text-align: left;
@@ -509,7 +514,7 @@ aside {
   }
   
   .no-data {
-    padding: 36px 0px 20px 0px;
+    // padding: 36px 0px 20px 0px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -518,12 +523,14 @@ aside {
       font-size: 14px;
       height: 24px;
       line-height: 24px;
-      margin: 11px auto;
+      // margin: 11px auto;
     }
   }
   .no-column {
-    height: 40px;
-    background: #414654;
+    height: 37px;
+    background: var(--header-row-class-name-bg);
+    color: var(--header-row-class-name-color);
+    border-bottom: 1px solid var(--header-row-class-name-border-color);
   }
 
 }
@@ -551,6 +558,10 @@ aside {
     }
     .el-radio-group {
       .el-radio-button {
+        .el-radio-button__inner {
+          border: 1px solid var(--select-el-input__inner-border);
+          border-radius: 4px;
+        }
         &:nth-child(2) {
           margin-left: 4px;
         }

@@ -214,22 +214,24 @@
 
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
 
-.el-form-item--mini .el-form-item__label,
-.el-form-item__label {
-  padding: 0 8px 0 0;
-  font-size: 14px;
-  line-height: 32px;
-  font-weight: 400;
-  color: var(--el-form-item__label-color);
-}
-
-.el-form-item--mini .el-form-item__content,
-.el-form-item__content {
-  line-height: 32px;
-}
-
-.el-row .el-form-item {
-  margin-bottom: 16px;
+.hite-form {
+  .el-form-item--mini .el-form-item__label,
+  .el-form-item__label {
+    padding: 0 8px 0 0;
+    font-size: 14px;
+    line-height: 32px;
+    font-weight: 400;
+    color: var(--el-form-item__label-color);
+  }
+  
+  .el-form-item--mini .el-form-item__content,
+  .el-form-item__content {
+    line-height: 32px;
+  }
+  
+  .el-row .el-form-item {
+    margin-bottom: 5px;
+  }
 }
 
 .el-textarea {
