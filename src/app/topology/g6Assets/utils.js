@@ -104,7 +104,7 @@ const edgesToServer = (g6EdgesData) => {
   return result;
 }
 
-const edgesToG6 = (serverEdgesData) => {
+const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
     const { id, fromId, toId, fromResourceId, toResourceId, type } = item;
@@ -113,7 +113,15 @@ const edgesToG6 = (serverEdgesData) => {
       id: `${id || resourceId}-edge`,
       source: fromId?.toString() || fromResourceId?.toString(),
       target: toId?.toString() || toResourceId?.toString(),
-      type: type === "1" ? "topo-edge" : "",
+      type: type === "1" ? "edge" : "",
+      // style: {
+      //   stroke: '#5dbc50',
+      // },
+      labelCfg: {
+        style: {
+          fill: topoConfig.labelColor,
+        },
+      },
     }
     result.push(edge);
   })

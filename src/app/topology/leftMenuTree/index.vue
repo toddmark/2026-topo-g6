@@ -78,7 +78,7 @@
                 复制拓扑图
               </li>
               <li @click="operateClick('delete', data)" class="pop-item">
-                删除拓扑图
+                删除{{data.isLeaf ? "拓扑图" : "文件夹"}}
               </li>
             </ul>
           </el-popover>

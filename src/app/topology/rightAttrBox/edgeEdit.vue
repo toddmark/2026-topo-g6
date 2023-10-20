@@ -7,10 +7,9 @@
         </el-form-item>
         <el-form-item label="线条形状">
           <el-select
-            v-model="form.shape"
+            v-model="form.type"
             @change="updateNodeInfo"
             placeholder="请选择"
-            :disabled="true"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -23,7 +22,7 @@
         </el-form-item>
         <el-form-item label="实/虚线">
           <el-select
-            v-model="form.type"
+            v-model="form.lineShape"
             @change="updateNodeInfo"
             placeholder="请选择"
             :disabled="true"
@@ -37,7 +36,7 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="箭头">
+        <!-- <el-form-item label="箭头">
           <el-select
             v-model="form.config.arrow"
             placeholder="请选择"
@@ -51,7 +50,7 @@
             >
             </el-option>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="粗细">
           <el-slider
             :disabled="true"
@@ -88,10 +87,10 @@ export default {
     return {
       name: ["1","2","3","4"],
       shapeOptions: [
-        { value: "1", label: "直线" },
-        { value: "2", label: "弧线" },
-        { value: "3", label: "折线" },
-        { value: "4", label: "三次贝塞尔曲线" },
+        { value: "line", label: "直线" },
+        { value: "arc", label: "弧线" },
+        { value: "polyline", label: "折线" },
+        { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
         { value: "quadratic", label: "实线" },
@@ -105,7 +104,7 @@ export default {
       ],
       form: {
         label: "",
-        shape: "",
+        lineShape: "",
         type: "",
         config: {
           arrow: "",

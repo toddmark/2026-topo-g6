@@ -36,7 +36,7 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
-import registryTopoEdge from "../g6Assets/topoEdge";
+// import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
 
 import {
@@ -135,13 +135,13 @@ export default {
       this.graphTitle = data.label + this.graphTitle;
 
       this.topoData.nodes = nodesToG6(data.elements);
-      this.topoData.edges = edgesToG6(data.lines);
+      this.topoData.edges = edgesToG6(data.lines, this.config);
       this.initG6();
     },
 
     initG6() {
       registryTopoNode();
-      registryTopoEdge(this.config);
+      // registryTopoEdge(this.config);
       // const grid = new G6.Grid();
       const minimap = new G6.Minimap({
         size: [200, 150],
@@ -181,9 +181,6 @@ export default {
             {
               type: "create-edge",
               trigger: "drag",
-              edgeConfig: {
-                type: "topo-edge",
-              },
             },
           ],
         },
@@ -191,7 +188,7 @@ export default {
           type: "topo-node",
         },
         defaultEdge: {
-          type: "topo-edge",
+          type: "line",
         },
         nodeStateStyles: {
           hover: {
@@ -216,7 +213,7 @@ export default {
           },
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 3,
+            lineWidth: 4,
             radius: 3,
             stroke: "#00B5FF",
           },
@@ -361,6 +358,7 @@ export default {
         this.config.backgroundSet.floatImg = nodeData;
       }
 
+      console.log("🚀 ~ updateNodeInfo ~ item, newModel:", item, newModel)
       this.graph.updateItem(item, newModel);
     },
 

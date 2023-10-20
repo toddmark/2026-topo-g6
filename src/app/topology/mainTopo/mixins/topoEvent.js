@@ -8,7 +8,7 @@ export default {
       // return;
       const graph = this.graph;
       const edges = graph.save().edges;
-      G6.Util.processParallelEdges(edges, 10, "quadratic", "topo-edge");
+      G6.Util.processParallelEdges(edges, 10, "quadratic", "line");
       graph.getEdges().forEach((edge, i) => {
         graph.updateItem(edge, {
           curveOffset: edges[i].curveOffset,
