@@ -35,7 +35,7 @@
                       <div class="ips-item" v-for="(item, index) in form.includeListArray" :key="index">
                         <hite-ip v-model="form.includeListArray[index][0]" @inputChange="params => updateEndIp(form.includeListArray[index], params)"></hite-ip>
                         <span class="ip-split">-</span>
-                        <hite-ip v-model="form.includeListArray[index][1]" :readonlys="[true, true, true, false]"></hite-ip>
+                        <hite-ip v-model="form.includeListArray[index][1]" :readonlys="[true, true, false, false]"></hite-ip>
                         <div class="row-btn">
                           <i v-if="index === (form.includeListArray.length-1)" class="row-icon el-icon-plus" @click="addIncludeList"></i>
                           <i v-if="form.includeListArray.length !== 1" class="row-icon el-icon-minus" @click="delIncludeList(index)"></i>
@@ -48,7 +48,7 @@
                       <div class="ips-item" v-for="(item, index) in form.excludeListArray" :key="index">
                         <hite-ip v-model="form.excludeListArray[index][0]" @inputChange="params => updateEndIp(form.excludeListArray[index], params)"></hite-ip>
                         <span class="ip-split">-</span>
-                        <hite-ip v-model="form.excludeListArray[index][1]"></hite-ip>
+                        <hite-ip v-model="form.excludeListArray[index][1]" :readonlys="[true, true, false, false]"></hite-ip>
                         <div class="row-btn">
                           <i v-if="index === (form.excludeListArray.length-1)" class="row-icon el-icon-plus" @click="addExcludeList"></i>
                           <i v-if="form.excludeListArray.length !== 1" class="row-icon el-icon-minus" @click="delExcludeList(index)"></i>

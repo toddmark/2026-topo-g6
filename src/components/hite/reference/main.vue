@@ -192,13 +192,15 @@ export default {
 <style lang="scss" scoped>
 .clear-input {
   .tag-item {
-    display: inline-block;
+    // display: inline-block;
+    display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    margin-left: 6px;
-    width: 95%;
+    // margin-left: 6px;
+    // width: 95%;
     height: 30px;
     line-height: 30px;
+    overflow: hidden;
     .tag-item-text {
       display: inline-block;
       font-size: 14px;
@@ -208,7 +210,7 @@ export default {
       vertical-align: middle;
       cursor: pointer;
       white-space: pre;
-      max-width: 60%;
+      // max-width: 60%;
       overflow: hidden;
       text-overflow: ellipsis;
     }

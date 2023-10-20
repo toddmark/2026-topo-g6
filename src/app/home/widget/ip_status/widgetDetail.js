@@ -37,6 +37,50 @@ export default {
         }
       }
     }
+    const checkExcludeList = (rule, value, callback) => {
+      if (value && value.length != 0) {
+        let flag = true
+        for(let arr of value) {
+          if(!flag) {
+            break
+          }
+          if(!arr || arr.length === 0) {
+            flag = false
+            break
+          }
+          let hasNotNull = false
+          for(let v of arr) {
+            if(v != null && v != '') {
+              hasNotNull = true
+              break
+            }
+          }
+          for(let v of arr) {
+            if(v === null || v === '') {
+              if(hasNotNull) {
+                flag = false
+                break
+              }
+            } else {
+              const ips = v.split('.')
+              for(let i of ips) {
+                if(i === null || i === '') {
+                  flag = false
+                  break
+                }
+              }
+            }
+          }
+        }
+        if(!flag) {
+          callback(new Error('请填写排除范围'))
+        } else {
+          callback()
+        }
+      } else {
+        callback()
+      }
+    }
     return {
       id: null,
       root: "",
@@ -57,6 +101,9 @@ export default {
         ],
         includeListArray: [
           { required: true, validator: checkIncludeList }
+        ],
+        excludeListArray: [
+          { validator: checkExcludeList }
         ]
       },
       step: 1,

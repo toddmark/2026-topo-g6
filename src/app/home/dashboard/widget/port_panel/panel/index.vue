@@ -12,7 +12,7 @@
                   </label>
                   <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
                     <span class="text-ellipsis">
-                      {{ form.baseInfo.manufacturer }}
+                      <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
                     </span>
                   </el-tooltip>
                 </div>
