@@ -76,8 +76,14 @@ body.light {
   --top-nav-active-color: #fff;
   --left-menu-bg: #FBFBFB;
   --left-menu-item-active-bg: rgba(20, 123, 244, 0.1);
-  --left-menu-item-active-color: #147BF4;
+  --left-menu-item-active-color: #39ADFF;
   --left-menu-item-active-shadow: none;
+  --left-menu-item-hover-bg: rgba(20, 123, 244, 0.1);
+  --left-menu-item-hover-color: #262626;
+  --left-menu-item-hover-shadow: none;
+  --left-menu-popper-menu-bg: #FBFBFB;
+  --left-menu-popper-menu-shadow:  0px 0px 10px 0px rgba(0,0,0,0.1);
+  --left-menu-popper-menu-item-active-bg: rgba(20, 123, 244, 0.1);
 
    //* collapse
    --el-collapse-item-border-color:#D9D9D9;

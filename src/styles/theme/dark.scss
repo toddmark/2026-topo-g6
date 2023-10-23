@@ -77,7 +77,13 @@ body.dark {
   --left-menu-bg: #22242F;
   --left-menu-item-active-bg: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
   --left-menu-item-active-color: #fff;
-  --left-menu-item-active-shadow: inset -3px 0px 0px 0px #147BF4;
+  --left-menu-item-active-shadow: inset -2px 0px 0px 0px #147BF4;
+  --left-menu-item-hover-bg: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+  --left-menu-item-hover-color: #FFFFFF;
+  --left-menu-item-hover-shadow: inset -2px 0px 0px 0px #147BF4;
+  --left-menu-popper-menu-bg: #22242F;
+  --left-menu-popper-menu-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5);
+  --left-menu-popper-menu-item-active-bg: rgba(4, 89, 189, 0.3);
 
   //* collapse
   --el-collapse-item-border-color:#3D4355;
