@@ -98,12 +98,14 @@ const edgesToServer = (g6EdgesData) => {
       delete tempLine.id
     }
 
-    // 线条形状字段存储用 shape，type 只用于渲染，故不提交
-    delete tempLine.type;
     if (style) {
       if (style.lineDash instanceof Array) {
         style.lineDash = style.lineDash[0];
       }
+    }
+
+    if (type === "quadratic") {
+      tempLine.shape = "quadratic";
     }
     result.push(tempLine);
   })

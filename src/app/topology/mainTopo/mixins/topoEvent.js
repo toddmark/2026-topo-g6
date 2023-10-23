@@ -8,20 +8,31 @@ export default {
     aftercreateedge() {
       // return;
       const graph = this.graph;
-      const edges = graph.save().edges;
-      // G6.Util.processParallelEdges(edges, 10, "quadratic", "line");
-      graph.getEdges().forEach((edge, i) => {
-        const model = edge.getModel();
-        graph.updateItem(edge, {
-          curveOffset: model.curveOffset,
-          curvePosition: model.curvePosition,
-        });
+      let edges = this.graph.save().edges
+      if (edges.length === 0) {
+        edges = this.topoData.edges;
+      }
+
+      const edgesCollect = {};
+      edges.forEach((edge, i) => {
+        const model = edge;
+        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("");
+        if (edgesCollect[key]) {
+          edgesCollect[key].push(edge)
+        } else {
+          edgesCollect[key] = [edge];
+        }
       });
+
+      Object.keys(edgesCollect).forEach(item => {
+        if (edgesCollect[item].length > 1) {
+          G6.Util.processParallelEdges(edgesCollect[item]);
+        }
+      })
     },
 
     initTopoEvent() {
       const graph = this.graph;
-      this.aftercreateedge();
 
       graph.on("canvas:drop", (evt) => {
         const type = this.$refs["topoTool"].dragElementType;

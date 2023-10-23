@@ -181,6 +181,11 @@ export default {
             {
               type: "create-edge",
               trigger: "drag",
+              edgeConfig: {
+                style: {
+                  stroke: "#5dbc50",
+                },
+              },
             },
           ],
         },
@@ -189,11 +194,6 @@ export default {
         },
         defaultEdge: {
           type: "line",
-          edgeConfig: {
-            style: {
-              stroke: "#5dbc50",
-            },
-          },
         },
         nodeStateStyles: {
           selected: {
@@ -232,7 +232,10 @@ export default {
         };
       }
 
+      this.aftercreateedge();
+
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
+
       graph.render(); // 渲染图
 
       if (this.config) {
@@ -245,12 +248,13 @@ export default {
         this.graph.setMode("editNode");
       }
 
-      // mixins
-      this.initTopoEvent();
       // floatimg
       if (this.config.backgroundSet.floatImg) {
         this.renderFloatImg(this.config.backgroundSet.floatImg);
       }
+
+      // mixins
+      this.initTopoEvent();
     },
 
     save() {

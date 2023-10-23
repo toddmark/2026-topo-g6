@@ -90,6 +90,7 @@ export default {
         { value: "line", label: "直线" },
         { value: "arc", label: "弧线" },
         { value: "polyline", label: "折线" },
+        { value: "quadratic", label: "二次贝塞尔曲线" },
         { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
