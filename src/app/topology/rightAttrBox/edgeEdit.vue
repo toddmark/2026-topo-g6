@@ -7,7 +7,7 @@
         </el-form-item>
         <el-form-item label="线条形状">
           <el-select
-            v-model="form.type"
+            v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
           >
@@ -22,10 +22,9 @@
         </el-form-item>
         <el-form-item label="实/虚线">
           <el-select
-            v-model="form.lineShape"
+            v-model="form.style.lineDash"
             @change="updateNodeInfo"
             placeholder="请选择"
-            :disabled="true"
           >
             <el-option
               v-for="item in typeOptions"
@@ -53,11 +52,11 @@
         </el-form-item> -->
         <el-form-item label="粗细">
           <el-slider
-            :disabled="true"
-            v-model="form.config.lineWidth"
+            v-model="form.style.lineWidth"
             @change="updateNodeInfo"
+            :step="0.1"
             :min="1"
-            :max="5"
+            :max="4"
           ></el-slider>
         </el-form-item>
       </hite-collapse-item>
@@ -76,6 +75,7 @@
 
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
+import { edgesToG6 } from '../g6Assets/utils';
 
 export default {
   name: "TopoEdgeEdit",
@@ -93,8 +93,8 @@ export default {
         { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
-        { value: "quadratic", label: "实线" },
-        { value: "2", label: "虚线" },
+        { value: 1, label: "实线" },
+        { value: 4, label: "虚线" },
       ],
       arrowOptions: [
         { value: 1, label: "无" },
@@ -104,19 +104,24 @@ export default {
       ],
       form: {
         label: "",
-        lineShape: "",
-        type: "",
+        shape: "",
         config: {
           arrow: "",
         },
+        style: {
+          lineWidth: 1,
+          lineDash: 1,
+        }
       },
+      topoConfig: {},
     };
   },
 
   mounted() {},
 
   methods: {
-    updateForm(item) {
+    updateForm(item, topoConfig) {
+      this.topoConfig = topoConfig;
       if (item) {
         this.form = { ...item };
         if (!this.form.config) {
@@ -130,7 +135,9 @@ export default {
     },
     handleChange(val) {},
     updateNodeInfo() {
-      this.$emit("updateNodeInfo", this.form);
+      // 更新单个节点的画布信息
+      const result = edgesToG6([this.form], this.topoConfig);
+      this.$emit("updateNodeInfo", result[0]);
     },
     resourceChange(id, val) {
       this.form.resourceClass = val.metaClass;

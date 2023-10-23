@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
+import { edgesToServer } from "../../g6Assets/utils";
 
 export default {
   methods: {
@@ -8,11 +9,12 @@ export default {
       // return;
       const graph = this.graph;
       const edges = graph.save().edges;
-      G6.Util.processParallelEdges(edges, 10, "quadratic", "line");
+      // G6.Util.processParallelEdges(edges, 10, "quadratic", "line");
       graph.getEdges().forEach((edge, i) => {
+        const model = edge.getModel();
         graph.updateItem(edge, {
-          curveOffset: edges[i].curveOffset,
-          curvePosition: edges[i].curvePosition,
+          curveOffset: model.curveOffset,
+          curvePosition: model.curvePosition,
         });
       });
     },
@@ -149,10 +151,11 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        const { id } = item.getModel();
+        const model = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
-          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-          this.editId = id;
+          const result = edgesToServer([item]);
+          this.$refs["rightAttrBox"].toggleVisible(result[0], this.config);
+          this.editId = model.id;
         }
       });
 

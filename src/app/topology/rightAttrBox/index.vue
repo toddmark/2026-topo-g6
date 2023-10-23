@@ -46,7 +46,7 @@ export default {
   mounted() {},
 
   methods: {
-    toggleVisible(item) {
+    toggleVisible(item, topoConfig) {
       if (typeof item === "boolean") {
         this.drawer = item;
       } else {
@@ -65,7 +65,7 @@ export default {
             // 确保父组件渲染之后，存在ref再继续调用
             this.$refs["nodeEdit"].updateForm(item);
           } else {
-            this.$refs["edgeEdit"].updateForm(item);
+            this.$refs["edgeEdit"].updateForm(item, topoConfig);
           }
         });
       }

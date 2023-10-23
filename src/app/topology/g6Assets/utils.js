@@ -1,6 +1,6 @@
 import { topoNodeData } from "../constant";
 
-
+// 节点对象到数据结构
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
@@ -25,6 +25,7 @@ const nodesToServer = (g6NodesData) => {
   return result;
 }
 
+// 数据结构到节点对象
 const nodesToG6 = (serverNodesData) => {
   const result = [];
   const allX = [];
@@ -68,15 +69,13 @@ const nodesToG6 = (serverNodesData) => {
 
 const TYPES_LINE = ["", "quadratic", "polyline"];
 
+// 链路对象到数据结构
 const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
-    const { id, source, target, type } = item.getModel();
+    const { id, source, target, type, style } = item.getModel();
     let tempLine = {
       ...item.getModel(),
-      // 官方文档说默认值是 line，但是我这里获取的却是 quadratic, 是因为 G6.Util.processParallelEdges(edges) 会将线统一处理
-      // https://g6.antv.antgroup.com/api/items/edge-properties
-      type: type === 'quadratic' ? "1" : "2"
     }
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
@@ -98,25 +97,37 @@ const edgesToServer = (g6EdgesData) => {
     } else {
       delete tempLine.id
     }
-    tempLine.type = type === "quadratic" ? "1" : "2";
+
+    // 线条形状字段存储用 shape，type 只用于渲染，故不提交
+    delete tempLine.type;
+    if (style) {
+      if (style.lineDash instanceof Array) {
+        style.lineDash = style.lineDash[0];
+      }
+    }
     result.push(tempLine);
   })
   return result;
 }
 
+// 数据结构到链路对象
 const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    const { id, fromId, toId, fromResourceId, toResourceId, type } = item;
+    const { shape, style, id, fromId, toId, fromResourceId, toResourceId, type } = item;
+
     let edge = {
       ...item,
-      id: `${id || resourceId}-edge`,
+      id: `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`,
       source: fromId?.toString() || fromResourceId?.toString(),
       target: toId?.toString() || toResourceId?.toString(),
-      type: type === "1" ? "edge" : "",
-      // style: {
-      //   stroke: '#5dbc50',
-      // },
+      type: shape,
+      style: {
+        ...style,
+        lineWidth: style?.lineWidth || 1,
+        lineDash: style?.lineDash === 1 ? 1 : [style.lineDash],
+        stroke: "#5dbc50"
+      },
       labelCfg: {
         style: {
           fill: topoConfig.labelColor,

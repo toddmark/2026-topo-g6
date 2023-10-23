@@ -189,14 +189,13 @@ export default {
         },
         defaultEdge: {
           type: "line",
+          edgeConfig: {
+            style: {
+              stroke: "#5dbc50",
+            },
+          },
         },
         nodeStateStyles: {
-          hover: {
-            // fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
-            radius: 3,
-            stroke: "#00B5FF",
-          },
           selected: {
             fill: "rgba(0,179,254,0.6)",
             lineWidth: 1,
@@ -205,12 +204,6 @@ export default {
           },
         },
         edgeStateStyles: {
-          hover: {
-            // fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
-            radius: 3,
-            stroke: "#00B5FF",
-          },
           selected: {
             fill: "rgba(0,179,254,0.6)",
             lineWidth: 4,
@@ -358,7 +351,7 @@ export default {
         this.config.backgroundSet.floatImg = nodeData;
       }
 
-      console.log("🚀 ~ updateNodeInfo ~ item, newModel:", item, newModel)
+      // console.log("🚀 ~ updateNodeInfo ~ item, newModel:", item, newModel)
       this.graph.updateItem(item, newModel);
     },
 
