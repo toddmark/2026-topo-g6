@@ -49,7 +49,7 @@
                   :options="column.options"></hite-enum>
               </span>
               <span v-else-if="column.type === 'router'">
-                <el-link type="primary" :underline="false" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</el-link>
+                <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</span>
               </span>
               <span v-else-if="column.type === 'template'">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
@@ -129,8 +129,11 @@
   .no-data-text {
     color: var(--basic-font-color);
   }
-}
-.router-tool-tip-color {
-  color: #18AFFF;
+  td.router-tool-tip-color {
+    color: #18AFFF;
+    .router-link {
+      cursor: pointer;
+    }
+  }
 }
 </style>

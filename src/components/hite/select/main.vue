@@ -7,6 +7,8 @@
     :multiple="multiple"
     :disabled="disabled"
     :clearable="clearable"
+    :allow-create="allowCreate"
+    :default-first-option="defaultFirstOption"
     ref="selectEnum"
     :filterable="filterable"
     :remote="remote"
@@ -73,6 +75,14 @@ export default {
       type: Array,
       default: () => [],
     },
+    allowCreate: {
+      type: Boolean,
+      default: false,
+    },
+    defaultFirstOption: {
+      type: Boolean,
+      default: false,
+    }
   },
 
   data() {

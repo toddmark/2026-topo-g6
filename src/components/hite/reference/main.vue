@@ -156,6 +156,9 @@ export default {
           (item) => item.tagName === "INPUT"
         )[0];
         const tags = this.$refs.tags;
+        if(tags && tags.getBoundingClientRect().height == 0) {
+          return
+        }
         const tagsHeight = tags
           ? Math.round(tags.getBoundingClientRect().height)
           : 0;
