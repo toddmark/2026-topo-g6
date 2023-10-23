@@ -73,22 +73,28 @@ const TYPES_LINE = ["", "quadratic", "polyline"];
 const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
+    console.log("🚀 ~ edgesToServer ~ item:", item)
     const { id, source, target, type, style } = item.getModel();
     let tempLine = {
       ...item.getModel(),
     }
+    // source
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
     } else if (source.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempFromId = source;
     }
+
+    // target
     if (!isNaN(parseInt(target))) {
       tempLine.toId = Number(target);
     } else if (target.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempToId = target;
     }
+
+    // id
     if (!isNaN(parseInt(id))) {
       tempLine = {
         ...tempLine,
@@ -118,16 +124,23 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
   serverEdgesData.forEach(item => {
     const { shape, style, id, fromId, toId, fromResourceId, toResourceId, type } = item;
 
+    let tempId = "";
+    if (id === undefined) {
+      tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
+    } else {
+      tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
+    }
+
     let edge = {
       ...item,
-      id: `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`,
+      id: tempId,
       source: fromId?.toString() || fromResourceId?.toString(),
       target: toId?.toString() || toResourceId?.toString(),
       type: shape,
       style: {
         ...style,
         lineWidth: style?.lineWidth || 1,
-        lineDash: style?.lineDash === 1 ? 1 : [style.lineDash],
+        lineDash: style?.lineDash === 1 ? 1 : [style?.lineDash],
         stroke: "#5dbc50"
       },
       labelCfg: {

@@ -10,6 +10,7 @@
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
+            :disabled="form.shape === 'quadratic'"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -75,7 +76,7 @@
 
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
-import { edgesToG6 } from '../g6Assets/utils';
+import { edgesToG6 } from "../g6Assets/utils";
 
 export default {
   name: "TopoEdgeEdit",
@@ -85,12 +86,12 @@ export default {
 
   data() {
     return {
-      name: ["1","2","3","4"],
+      name: ["1", "2", "3", "4"],
       shapeOptions: [
         { value: "line", label: "直线" },
         { value: "arc", label: "弧线" },
         { value: "polyline", label: "折线" },
-        { value: "quadratic", label: "二次贝塞尔曲线" },
+        { value: "quadratic", label: "平行边" },
         { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
@@ -112,7 +113,7 @@ export default {
         style: {
           lineWidth: 1,
           lineDash: 1,
-        }
+        },
       },
       topoConfig: {},
     };
@@ -137,8 +138,8 @@ export default {
     handleChange(val) {},
     updateNodeInfo() {
       // 更新单个节点的画布信息
-      const result = edgesToG6([this.form], this.topoConfig);
-      this.$emit("updateNodeInfo", result[0]);
+      const result = edgesToG6([this.form], this.topoConfig)[0];
+      this.$emit("updateNodeInfo", result);
     },
     resourceChange(id, val) {
       this.form.resourceClass = val.metaClass;

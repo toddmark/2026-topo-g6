@@ -27,6 +27,15 @@ export default {
       Object.keys(edgesCollect).forEach(item => {
         if (edgesCollect[item].length > 1) {
           G6.Util.processParallelEdges(edgesCollect[item]);
+        } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
+          // 当且仅当两点之间只有一条边，且边类型为二次曲线时
+          edgesCollect[item][0].type = "line";
+          edgesCollect[item][0].shape = "line";
+
+          const edge = this.graph.findById(edgesCollect[item][0].id);
+          if (edge) {
+            edge.update({ type: "line", shape: "line" });
+          }
         }
       })
     },
@@ -50,6 +59,7 @@ export default {
               }
             }
           }
+
           graph.addItem("node", model);
         }
       });
@@ -164,8 +174,8 @@ export default {
         const { item } = evt;
         const model = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
-          const result = edgesToServer([item]);
-          this.$refs["rightAttrBox"].toggleVisible(result[0], this.config);
+          const result = edgesToServer([item])[0];
+          this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
         }
       });
@@ -175,8 +185,15 @@ export default {
       })
 
       graph.on("aftercreateedge", (evt) => {
+        // 处理层级
+        evt.edge.toBack();
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
         this.aftercreateedge();
+
+        // 数据已经更新，刷新视图
+        this.graph.getEdges().map(item => {
+          item.update({});
+        })
       });
 
       graph.on("viewportchange", (evt) => {
