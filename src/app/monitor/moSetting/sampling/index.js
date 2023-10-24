@@ -60,7 +60,7 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          this.$error("查询失败", res);
         }
       })
     },
@@ -69,7 +69,6 @@ export default {
     },
     confirmAdd() {
       this.$refs.add.validate((valid, params) => {
-        this.debugger;
         if (valid) {
           appAccoutService.create(this.add.data).then(res => {
             if (res.status == 200) {

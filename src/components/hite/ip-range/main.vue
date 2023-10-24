@@ -158,7 +158,8 @@ export default {
     value: {
       handler(val) {
         this.setData(val);
-      }
+      },
+      deep: true
     },
     data: {
       handler(val) {

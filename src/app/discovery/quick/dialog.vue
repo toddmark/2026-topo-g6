@@ -11,6 +11,9 @@
                   <hite-form-item label="发现名称">
                     <hite-input v-model="params.label" disabled />
                   </hite-form-item>
+                  <hite-form-item label="采集器">
+                    <sampling-select v-model="params.samplingAppId"/>
+                  </hite-form-item>
                   <hite-form-item label="发现模式">
                     <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" disabled />
                   </hite-form-item>
@@ -43,8 +46,7 @@
                 <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
                   <!-- <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option
                     placeholder="请输入IP网段" :disabled="mode != 'meta'"></el-select> -->
-                    
-                    <hite-ip-range v-model="plan.ipRanges" :multiple="true" :disabled="mode != 'meta'"></hite-ip-range>
+                    <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="mode != 'meta'"></hite-ip-range>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="22" :gutter="20">
