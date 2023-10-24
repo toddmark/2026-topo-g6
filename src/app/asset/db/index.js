@@ -245,7 +245,7 @@ export default {
           let data = this.$refs.tree.getCurrentNode();
           let node = this.$refs.tree.getNode(data);
           if (node != null) {
-            this.formName = this._getMetaForm(node.data.name, "ASSET", "config");
+            this.formName = this.__getMetaForm(node.data.name, "ASSET", "config");
             formService.get(this.formName).then(res => {
               if (res.status == 200) {
   
@@ -255,7 +255,7 @@ export default {
                     { name: "delete", label: "删除", icon: "delete", act: this.rowAction }
                   ]
                 };
-                let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+                let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
                 tableConfig.refresh = { topics: "meta_object_asset_change" };
                 this.tableConfig = tableConfig;
                 this.$refs.table.reloadData()

@@ -74,7 +74,7 @@
                 <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
               </span>
               <span v-else-if="column.type === 'person'">{{ getPersonName(getCellValue(scope.row, column.name)) }}</span>
-              <span v-else-if="column.type === 'meta'">{{ _getMetaLabel(getCellValue(scope.row, column.name), column.metaTemplate)
+              <span v-else-if="column.type === 'meta'">{{ __getMetaLabel(getCellValue(scope.row, column.name), column.metaTemplate)
               }}</span>
               <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
             </template>

@@ -24,7 +24,7 @@ export default {
     this.meta = this.$route.params.meta;
     this.id = this.$route.params.id;
 
-    this.formName = this._getMetaForm(this.meta, "RESOURCE", "performance");
+    this.formName = this.__getMetaForm(this.meta, "RESOURCE", "performance");
     
     let res = await formService.get(this.formName);
     if (res.status == 200) {

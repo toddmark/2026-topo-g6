@@ -57,18 +57,18 @@ Vue.mixin({
             confirmButtonText: "确定",
             type: "warning"
           }).then(() => {
-            this._switchPage(to);
+            this.__switchPage(to);
           }).catch(err => {
           });
         } else {
-          this._switchPage(to);
+          this.__switchPage(to);
         }
       } else {
         this.$router.push(to);
       }
     },
-    _switchPage(to) {
-      this._deleteCache();
+    __switchPage(to) {
+      this.__deleteCache();
       this.$router.push(to);
     },
     findAppMain(arr) {
@@ -87,7 +87,7 @@ Vue.mixin({
       }
       return fd;
     },
-    _deleteCache(rt){
+    __deleteCache(rt){
       rt = rt || this.$route
       this.$deleteStore(rt);
             let root = this.$root;
@@ -103,12 +103,12 @@ Vue.mixin({
           confirmButtonText: "确定",
           type: "warning"
         }).then(() => {
-          this._deleteCache();
+          this.__deleteCache();
           callback && callback()
         }).catch(err => {
         });
       } else {
-        this._deleteCache();
+        this.__deleteCache();
         callback && callback()
       }
     },
@@ -121,12 +121,12 @@ Vue.mixin({
           confirmButtonText: "确定",
           type: "warning"
         }).then(() => {
-          this._deleteCache(routeInfo);
+          this.__deleteCache(routeInfo);
           callback && callback()
         }).catch(err => {
         });
       } else {
-        this._deleteCache(routeInfo);
+        this.__deleteCache(routeInfo);
         callback && callback()
       }
     },
@@ -270,7 +270,7 @@ Vue.mixin({
         }
       }
     },
-    _andFilters(source, target){
+    __andFilters(source, target){
       let result = [];
 
       if(source == null || source.length == 0 ){
@@ -287,7 +287,7 @@ Vue.mixin({
       }
       return result;
     },
-    _isNullOrBlank(string) {
+    __isNullOrBlank(string) {
       if (string != null) {
         if (string.trim().length > 0) {
           return false;
@@ -295,14 +295,14 @@ Vue.mixin({
       }
       return true;
     },
-    _getMetaClass(name, template) {
+    __getMetaClass(name, template) {
       return meta.getMetaClass(name, template);
     },
-    _getMetaLabel(name, template) {
+    __getMetaLabel(name, template) {
       if(name == null || name == '') {
         return ''
       } else {
-        let type = this._getMetaClass(name, template);
+        let type = this.__getMetaClass(name, template);
         if(type != null){
           return type.label;
         }else{
@@ -310,10 +310,13 @@ Vue.mixin({
         }
       }
     },
-    _getMetaForm(name, template, type) {
+    __isMeta(name, target, template){
+      return meta.is(name, target, template);
+    },
+    __getMetaForm(name, template, type) {
       return formUtils.getMetaForm(name, template, type);
     },
-    _parseTableConfig(config, operation){
+    __parseTableConfig(config, operation){
       return formUtils.parseTableConfig(config, operation);
     },
     /**
@@ -339,7 +342,7 @@ Vue.mixin({
       }
 
     },
-    _formatTime(time, format) {
+    __formatTime(time, format) {
       if (time == null || time == "") {
         return "";
       }
@@ -355,7 +358,7 @@ Vue.mixin({
 
     formatNow(format) {
       let time = new Date();
-      return this._formatTime(time, format);
+      return this.__formatTime(time, format);
     },
 
     string2date(dateString, addYear) {
@@ -406,7 +409,7 @@ Vue.mixin({
         return dt
       }
     },
-    _formatDuration(time1, time2){
+    __formatDuration(time1, time2){
       if(time2 == null){
         time2 = parseInt(new Date().getTime());
       }
@@ -436,7 +439,7 @@ Vue.mixin({
       res = res + s + "秒";
       return res;      
     },
-    _getAvatar(account){
+    __getAvatar(account){
       let info = this.$store.getters.accountsCache[account];
       if(info == null){
         return ""
@@ -448,19 +451,19 @@ Vue.mixin({
         return res;
       }
     },
-    _getEnum(name){
+    __getEnum(name){
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       return dictionaryCache[name];
     },
-    _getOptions(name){
-      let em = this._getEnum(name);
+    __getOptions(name){
+      let em = this.__getEnum(name);
       if(em == null){
         return [];
       }else{
         return em.options;
       }
     },
-    _parseColumnType(column){
+    __parseColumnType(column){
       let type = column.type;
       if(column.dataType != null){
         type = column.dataType;

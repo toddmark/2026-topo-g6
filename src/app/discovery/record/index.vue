@@ -5,7 +5,7 @@
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
           </template>
-          <template v-slot:row="scope"><span v-if="scope.column.name == 'interval'">{{ _formatDuration(scope.row.startTime, scope.row.endTime) }}</span>
+          <template v-slot:row="scope"><span v-if="scope.column.name == 'interval'">{{ __formatDuration(scope.row.startTime, scope.row.endTime) }}</span>
           </template>
 
         </hite-main-table>

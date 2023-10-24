@@ -99,7 +99,7 @@
                         font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                         text-align: left; line-height: 22px;">
                         <template v-for="(message, index) in messages">
-                          <span :key="index">{{ _formatTime(message.time) }}: {{ message.message }}<br /></span>
+                          <span :key="index">{{ __formatTime(message.time) }}: {{ message.message }}<br /></span>
                         </template>
                       </span>
                       <div id="message_end" style="height: 1px;"></div>

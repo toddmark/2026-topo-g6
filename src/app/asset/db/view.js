@@ -25,7 +25,7 @@ export default {
     this.id = this.$route.params.id;
     let formName = this.$route.query.form;
     if(formName == null || formName == ""){
-      formName = this._getMetaForm(this.meta, "ASSET", "config");
+      formName = this.__getMetaForm(this.meta, "ASSET", "config");
     }
     this.formName = formName;
     

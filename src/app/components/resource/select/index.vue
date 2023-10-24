@@ -96,7 +96,7 @@ export default {
     if (meta == null || meta == "") {
       meta = "Resource";
     }
-    let formName = this._getMetaForm(meta, "RESOURCE", "config");
+    let formName = this.__getMetaForm(meta, "RESOURCE", "config");
     if (formName == null || formName == "") {
       return;
     }
@@ -104,7 +104,7 @@ export default {
     formService.get(this.formName).then(res => {
       if (res.status == 200) {
         this.form = res.data;
-        this.select.config = this._parseTableConfig(this.form.tableConfig, {});
+        this.select.config = this.__parseTableConfig(this.form.tableConfig, {});
         if (this.multiple) {
           this.select.config.selectMode = "multi";
         } else {

@@ -86,7 +86,7 @@ export default {
   watch: {
     "form.resourceClass": {
       handler(val) {
-        let res = this._getMetaClass(val);
+        let res = this.__getMetaClass(val);
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")

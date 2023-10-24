@@ -130,7 +130,7 @@ export default {
       })
     },
     getResourceTree() {
-      this.resourceTreeData = this._getMetaClass("Resource").children;
+      this.resourceTreeData = this.__getMetaClass("Resource").children;
       this.addPermissionId(this.resourceTreeData, 'resource', 1)
       this.$nextTick(() => {
         document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {

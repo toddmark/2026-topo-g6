@@ -84,12 +84,12 @@ export default {
     changeHandle(val) {
       if(!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
-      let meta = this._getMetaClass(val);
+      let meta = this.__getMetaClass(val);
       this.$emit("change", val, );
     },
     getData() {
       let rt = this.root==""?"Resource": this.root;
-      let res = this._getMetaClass(rt);
+      let res = this.__getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
         this.options = this.getTreeData(res.children);

@@ -32,7 +32,7 @@ export default {
   watch: {
     "form.resourceClass": {
       handler(val) {
-        let res = this._getMetaClass(val);
+        let res = this.__getMetaClass(val);
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")
@@ -50,7 +50,7 @@ export default {
       visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          let sto = this._getMetaClass(this.form.resourceClass)
+          let sto = this.__getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
             this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });

@@ -5,7 +5,7 @@ export default {
   computed: {
   },
   data() {
-    let list = this._getOptions("network_manufacturer");
+    let list = this.__getOptions("network_manufacturer");
     return {
       current: "Hirschmann",
       list: list,

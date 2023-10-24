@@ -139,7 +139,7 @@ export default {
       return this.selection;
     },
     showDate(v, column) {
-      return this._formatTime(v, "YYYY-MM-DD HH:mm:ss");
+      return this.__formatTime(v, "YYYY-MM-DD HH:mm:ss");
     },
     onRowAction(row, index, act, action) {
       if (act != null && typeof (act) === 'function') {

@@ -12,7 +12,36 @@ function getMetaClass(name, template) {
   return metaClass;
 }
 
+function is(name, target, template) {
+  if(name == target){
+    return true;
+  }
+  let meta = getMetaClass(target, template);
+  if(meta == null){
+    throw new Error("找不到类型:" + target);
+  }else{
+    return has(meta.childre, name);
+  }
+}
+
+function has(array, name){
+  if(array != null && array.length > 0){
+    for(let o of array){
+      if(o.name == name){
+        return true;
+      }else{
+        let res = has(o.children, name);
+        if(res){
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 export default {
-  getMetaClass
+  getMetaClass,
+  is,
 }
 

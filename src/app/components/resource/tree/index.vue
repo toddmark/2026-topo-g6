@@ -40,13 +40,13 @@ export default {
   },
   methods: {
     getData() {
-      this.treeData = this._getMetaClass("Resource").children;
+      this.treeData = this.__getMetaClass("Resource").children;
     },
     reload() {
       this.getData()
     },
     init() {
-      this.treeData = this._getMetaClass("Resource").children;
+      this.treeData = this.__getMetaClass("Resource").children;
       if (this.treeData && this.treeData.length > 0) {
         const firstLeaf = this.getFirstLeaf(this.treeData[0])
         this.$emit('getFirstLeaf', firstLeaf)

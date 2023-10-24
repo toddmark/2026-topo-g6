@@ -40,7 +40,7 @@
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="资源条件" v-if="item.resourceClass != null && item.resourceClass != ''">
-                      <hite-filter-panel v-model="item.conditions" :mode="'tree'" :columns="Object.values(_getMetaClass(item.resourceClass).properties)"
+                      <hite-filter-panel v-model="item.conditions" :mode="'tree'" :columns="Object.values(__getMetaClass(item.resourceClass).properties)"
                         :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"
                         v-if="item.resourceClass != null && item.resourceClass != ''"></hite-filter-panel>
                     </hite-form-item>

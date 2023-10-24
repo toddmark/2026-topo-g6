@@ -105,7 +105,7 @@ export default {
               })
               if(!this.properties[item.resourceClass]) {
                 this.properties[item.resourceClass] = []
-                let res = this._getMetaClass(item.resourceClass);
+                let res = this.__getMetaClass(item.resourceClass);
                 if (JSON.stringify(res.properties) == "{}") {
                   this.$message.error(item.resourceClass + "里没有field值")
                 } else {
@@ -230,7 +230,7 @@ export default {
       this.$set(this.switchStatus, this.newMetricsForm.resourceClass+ '#' +this.newMetricsForm.indicator, false)
       if(!this.properties[this.newMetricsForm.resourceClass]) {
         this.properties[this.newMetricsForm.resourceClass] = []
-        let res = this._getMetaClass(this.newMetricsForm.resourceClass)
+        let res = this.__getMetaClass(this.newMetricsForm.resourceClass)
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
         } else {

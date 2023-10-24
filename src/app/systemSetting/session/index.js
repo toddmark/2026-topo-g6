@@ -165,7 +165,7 @@ export default {
     },
     //参数是登录时间，返回的是登录时长
     loginDuration(temp) {
-      return this._formatDuration(temp);
+      return this.__formatDuration(temp);
     },
 
     sessionExit(row) {
