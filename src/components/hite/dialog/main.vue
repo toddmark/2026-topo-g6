@@ -85,7 +85,10 @@
         type: Boolean,
         default: false
       },
-      destroyOnClose: Boolean,
+      destroyOnClose: {
+        type: Boolean,
+        default: true
+      },
       visible: {
         type: Boolean,
         default: false

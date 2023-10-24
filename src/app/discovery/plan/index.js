@@ -1,10 +1,12 @@
 import discoveryService from "@/api/discovery/discover.js";
 import planService from "@/api/discovery/planService.js";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
 
 export default {
   props: {
   },
   components: {
+    samplingSelect
   },
   computed: {
   },
@@ -37,7 +39,12 @@ export default {
         stripe: false,
         refresh: { topics: "monitor_discover_plan" }
       },
-      page: []
+      page: [],
+      sampling: {
+        visible: false,
+        id: 0,
+        samplingAppId: null
+      }
     }
   },
   methods: {
@@ -52,9 +59,16 @@ export default {
       })
     },
     start(row, index){
-      discoveryService.start(row.id).then(res => {
+      this.sampling.id = row.id;
+      this.sampling.visible = true;
+    },
+    startPlan(){
+      debugger;
+      let params = {id: this.sampling.id, samplingAppId: this.sampling.samplingAppId}
+      discoveryService.start(params).then(res => {
         if(res.status == 200){
           this.$refs.table.reloadData();
+          this.closeSampling();
           this.$success("启动成功");
           this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});
         }else{
@@ -63,6 +77,11 @@ export default {
       }).catch( err => {
         this.$error("启动失败", err);
       });
+    },
+    closeSampling(){
+      this.sampling.visible = false;
+      this.sampling.id = 0;
+      this.sampling.samplingAppId = null;
     },
     stop(row, index){
       discoveryService.stopPlan(row.id).then(res => {

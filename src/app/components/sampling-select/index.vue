@@ -33,10 +33,10 @@ export default {
             this.items.push({value: row.appId, label: row.ip, description: row.description});
           }
         }
+        this.currentValue = this.items[0].value;
         if(this.items.length == 1){
           this.disabled = true;
         }
-        this.currentValue = "default-sampling";
       } else {
         this.$error("查询失败", res);
       }
@@ -54,6 +54,9 @@ export default {
     currentValue: {
       handler(v) {
         this.$emit("change", v);
+        if(this.items.length == 1){
+          this.$emit("atom", true);
+        }
       },
     }
   }

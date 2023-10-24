@@ -1,6 +1,5 @@
 <template>
-  <hite-dialog :title="'自动发现'" :visible="true" width="1000px" height="80%" :show-close="false"
-    :close-on-press-escape="false" :close-on-click-modal="false" destroy-on-close>
+  <hite-dialog :title="'自动发现'" :visible="true" width="1000px" height="80%">
     <div style="padding:2px 12px 2px 12px;">
       <hite-collapse>
         <hite-form ref="form" :model="params" label-width="120px" :rules="rules">
