@@ -49,7 +49,7 @@
             <hite-collapse-item title="属性" name="2">
               <main class="content">
                 <hite-form-item label="属性" prop="properties">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <hite-static-table
                       ref="table"
                       :value="propertiesArray"

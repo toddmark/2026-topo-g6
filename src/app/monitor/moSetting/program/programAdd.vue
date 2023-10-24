@@ -227,12 +227,12 @@
 <style lang="scss" scoped>
 .programAdd-container {
   .no-data {
-    border-top: 1px solid #20242F;
+    border-top: 1px solid var(--static-table-wrapper-border-color);
     p {
       height: 20px;
       font-size: 14px;
       font-weight: 400;
-      color: #FFFFFF;
+      color: var(--basic-font-color);
       line-height: 20px;
       margin-top: 16px;
       margin-bottom: 16px;
@@ -244,12 +244,11 @@
       .indicator-item-header {
         display: flex;
         height: 36px;
-        border-bottom: 1px solid #20242F;
-        border-top: 1px solid #20242F;
+        border: 1px solid var(--static-table-wrapper-border-color);
         .header-switch {
           width: 38px;
           height: 100%;
-          border-right: 1px solid #20242F;
+          border-right: 1px solid var(--static-table-wrapper-border-color);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -269,7 +268,7 @@
             >label {
               font-size: 14px;
               font-weight: 400;
-              color: #FFFFFF;
+              color: var(--basic-font-color);
               padding-left: 12px;
               padding-right: 8px;
             }
@@ -277,7 +276,7 @@
               width: 300px;
               font-size: 14px;
               font-weight: 400;
-              color: rgba(255, 255, 255, 0.6);
+              color: var(--basic-font-color);
             }
             &:nth-child(n+2) {
               margin-left: 12px;
@@ -299,6 +298,8 @@
       }
       .indicator-item-body {
         padding: 8px 8px 8px 37px;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        border-top: 0 none;
       }
     }
   }

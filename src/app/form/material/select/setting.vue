@@ -41,7 +41,7 @@
       <hite-select v-model="element.parameters.enum" :options="allEnum" @change="changeHandle"></hite-select>
     </el-form-item>
     <div v-if="this.element.parameters.dataType == 'enum' && this.element.parameters.enum != ''"
-      style="border: 1px solid #20242f">
+      style="border: 1px solid var(--static-table-wrapper-border-color)">
       <hite-static-table ref="table" :value="enumOptions" :config="tableConfigEnum" readonly>
         <template slot-scope="scope" slot="row">
           <div>
