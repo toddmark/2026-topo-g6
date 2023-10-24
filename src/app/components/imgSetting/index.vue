@@ -5,7 +5,7 @@
         <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
       </div>
       <form ref="fileform" style="display: none;">
-        <input type="file" ref="fileInput" @change="uploaded" />
+        <input type="file" ref="fileInput"  accept=".svg, .png,"  @change="uploaded" />
       </form>
       <div class="main">
         <div class="main-pic">

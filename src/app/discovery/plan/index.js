@@ -63,7 +63,6 @@ export default {
       this.sampling.visible = true;
     },
     startPlan(){
-      debugger;
       let params = {id: this.sampling.id, samplingAppId: this.sampling.samplingAppId}
       discoveryService.start(params).then(res => {
         if(res.status == 200){

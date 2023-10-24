@@ -29,6 +29,10 @@ export default {
         return [];
       }
     },
+    sortable:{
+      type: String,
+      default: "auto"
+    },
     readonly: {
       type: Boolean,
       default() {

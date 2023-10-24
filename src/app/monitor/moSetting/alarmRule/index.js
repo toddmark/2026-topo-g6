@@ -26,7 +26,7 @@ export default {
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80},
+          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100 , widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', dataType: Boolean, width:80},
           { name: "indicator", label: "指标", width:120, type:"template", search: false }, 
           { name: "description", label: "描述", width:150, sortable:false }, 

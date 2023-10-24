@@ -211,9 +211,7 @@ export default {
       return false;
     },
     openDetail(item, event) {
-      if (this.status == 200) {
-        this.detail.visible = true;
-      }
+      this.detail.visible = true;
     },
     closeDetail() {
       this.detail.visible = false;
