@@ -35,6 +35,10 @@ export default {
       },
       required: false
     },
+    columnType: {
+      type: String,
+      default: 'select'
+    }
   },
   data() {
     return {

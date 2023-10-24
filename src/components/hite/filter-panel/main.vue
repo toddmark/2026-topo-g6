@@ -22,8 +22,9 @@
             </div>
             <!-- 列名 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-if="!readonly"></hite-select>
-              <hite-enum v-model="data.column" :options="columns" v-else > </hite-enum>
+              <el-input  v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
+              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-else-if="!readonly && columnType == 'select'"></hite-select>
+              <hite-enum v-model="data.column" :options="columns" v-else-if="readonly" > </hite-enum>
             </div>
             <!-- 比较符 -->
             <div style="width:120px;" :class="{'left-border': showHeader}">

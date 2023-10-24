@@ -68,7 +68,7 @@ export default {
       default: () => [],
     },
     value: {
-      type: String | Number | Boolean,
+      type: String | Number | Boolean | Array,
       default: "",
     },
     ignore: {

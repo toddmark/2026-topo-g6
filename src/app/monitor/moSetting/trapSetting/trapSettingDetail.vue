@@ -1,0 +1,153 @@
+<template>
+  <div class="container trapSettingDetail-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button type="primary" @click="save">保存</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form
+          :model="form"
+          :rules="rules"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse>
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则名称" prop="label">
+                      <hite-input v-model="form.label" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="状态">
+                      <hite-switch
+                        v-model="form.enable"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-text="启用"
+                        inactive-text="停用"
+                        disabled
+                        >
+                      </hite-switch>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="SNMP版本" prop="protocol">
+                      <hite-select
+                        v-model="form.version"
+                        :options="snmpOptions"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警等级" prop="level">
+                      <el-radio-group v-model="form.level" disabled class="level-radios">
+                        <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                        <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                        <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                        <el-radio :label="2"><span class="general">警告</span></el-radio>
+                        <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                      </el-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.version == 'V1'">
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型" prop="trapType">
+                      <hite-select v-model="form.trapType" enum="generic_trap" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
+                      <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple @change="changeOidOptions" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
+                    <hite-form-item label="IP" prop="ip">
+                      <hite-ip-range v-model="ips" :multiple="true" disabled></hite-ip-range>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="告警条件" name="2">
+              <main class="content">
+                <hite-row>
+                  <hite-form-item label="告警条件" prop="alarmConfig">
+                    <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input" readonly></hite-filter-panel>
+                  </hite-form-item>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="恢复条件" name="3">
+              <main class="content">
+                <hite-form-item label="恢复条件" prop="restoreConfig">
+                  <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input" readonly></hite-filter-panel>
+                </hite-form-item>
+              </main>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section>
+  </div>
+</template>
+
+<script src="./trapSettingDetail.js">
+</script>
+
+<style lang="scss" scoped>
+.trapSettingDetail-container {
+  .level-radios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    ::v-deep {
+      .el-radio {
+        margin-right: 0;
+      }
+    }
+  }
+
+  .urgency, .senior, .lurgency, .general, .hint {
+    display: inline-block;
+    padding: 0 16px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 4px 4px 4px 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .urgency {
+    background: #F84040;
+    color: #FFFFFF;
+  }
+  .senior {
+    background: #AC2DE9;
+    color: #FFFFFF;
+  }
+  .lurgency {
+    background: #F88240;
+    color: #FFFFFF;
+  }
+  .general {
+    background: #F2EB40;
+    color: #90793D;
+  }
+  .hint {
+    background: #44B2FF;
+    color: #FFFFFF;
+  }
+}
+</style>
