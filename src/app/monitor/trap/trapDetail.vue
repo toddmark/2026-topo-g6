@@ -67,7 +67,8 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="oid">
-                      <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple disabled></hite-select>
+                      <!-- <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple disabled></hite-select> -->
+                      <hite-input v-model="form.oid" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

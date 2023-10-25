@@ -130,7 +130,12 @@ export default {
       })
     },
     popReceiveDialog() {
-      trapSettingService.getTrapSetting().then(res => {
+      this.getTrapSetting().then(res => {
+        this.dialogReceiveVisible = true
+      })
+    },
+    getTrapSetting() {
+      return trapSettingService.getTrapSetting().then(res => {
         if(res.status == 200) {
           this.form = res.data
           this.ips = []
@@ -172,7 +177,6 @@ export default {
           } else {
             this.communitys = []
           }
-          this.dialogReceiveVisible = true
         } else {
           this.$message.error(res.message);
         }
@@ -213,7 +217,8 @@ export default {
                 type: 'success'
               });
               // this.$toPage({name: 'reportRule'}, true)
-              this.getData()
+              this.getTrapSetting()
+              this.dialogReceiveVisible = false
             } else {
               this.$message.error(res.message);
             }

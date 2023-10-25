@@ -28,6 +28,29 @@
                   enum="monitor_detector_level"
                 ></hite-enum>
               </div>
+              <template v-if="data.column.name == 'resourceLabel'">
+                <a 
+                  @click="data.row.recoverReason != 'RESOURCE_DELETED'? $router.push({name: 'resourceView', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')" 
+                  style="color:#18AFFF">
+                  {{ data.row.resourceLabel}}
+                </a>
+              </template>
+              <template v-if="data.column.name == 'detectorLabel'">
+                <a 
+                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $router.push({name: 'alarmRuleDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')" 
+                  style="color:#18AFFF"
+                  v-if="data.row.alarmType != 'trap'"
+                  >
+                  {{ data.row.detectorLabel}}
+                </a>
+                <a 
+                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $router.push({name: 'trapSettingDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')" 
+                  style="color:#18AFFF"
+                  v-else
+                  >
+                  {{ data.row.detectorLabel}}
+                </a>
+              </template>
               <hite-enum
                 v-if="data.column.name === 'confirmStatus'"
                 :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
