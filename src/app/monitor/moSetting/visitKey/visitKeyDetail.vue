@@ -83,7 +83,7 @@
                       <hite-input
                         v-model="form.parameters.community"
                         placeholder="请输入"
-                        maxlength="50"
+                        maxlength="50" readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -93,6 +93,24 @@
                         v-model="form.parameters.port"
                         placeholder=""
                         readonly="readonly"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="读共同体名" prop="parameters.communityRead">
+                      <hite-input
+                        v-model="form.parameters.communityRead"
+                        placeholder="请输入"
+                        maxlength="50" readonly="readonly"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="写共同体名" prop="parameters.communityWrite">
+                      <hite-input
+                        v-model="form.parameters.communityWrite"
+                        placeholder="请输入"
+                        maxlength="50" readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>

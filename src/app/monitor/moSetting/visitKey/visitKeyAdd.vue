@@ -58,7 +58,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.protocol != 'snmp'">
+                <hite-row v-if="form.protocol == 'ssh' || form.protocol == 'jdbc'">
                   <hite-col :span="12">
                     <hite-form-item label="用户名" prop="parameters.username">
                       <hite-input
@@ -94,6 +94,24 @@
                         v-model="form.parameters.port"
                         placeholder="请输入"
                         maxlength="20"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="读共同体名" prop="parameters.communityRead">
+                      <hite-input
+                        v-model="form.parameters.communityRead"
+                        placeholder="请输入"
+                        maxlength="50"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="写共同体名" prop="parameters.communityWrite">
+                      <hite-input
+                        v-model="form.parameters.communityWrite"
+                        placeholder="请输入"
+                        maxlength="50"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>

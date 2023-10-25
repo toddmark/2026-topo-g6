@@ -1,5 +1,7 @@
 import planService from "@/api/discovery/planService.js";
+import discoveryService from "@/api/discovery/discover.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
 import radarDark from "./radar-dark.json"
 import radarLight from "./radar-light.json"
 
@@ -9,6 +11,7 @@ export default {
   },
   components: {
     metaResource,
+    samplingSelect
   },
   computed: {
     radar(){
@@ -28,6 +31,10 @@ export default {
       plan: {
       },
       meta: "custom",
+      sampling: {
+        visible: false,
+        samplingAppId: null
+      },
       rules: {
         label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
         ipRanges: [{ required: true, message: "名称不能为空", trigger: "blur" }]
@@ -65,6 +72,27 @@ export default {
         this.$error("保存失败", err);
         console.log(err);
       })
+    },
+    start(row, index){
+      this.sampling.visible = true;
+    },
+    startPlan(){
+      let params = {id: this.id, samplingAppId: this.sampling.samplingAppId}
+      discoveryService.start(params).then(res => {
+        if(res.status == 200){
+          this.closeSampling();
+          this.$success("启动成功");
+          this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});
+        }else{
+          this.$error("启动失败", res);
+        }
+      }).catch( err => {
+        this.$error("启动失败", err);
+      });
+    },
+    closeSampling(){
+      this.sampling.visible = false;
+      this.sampling.samplingAppId = null;
     },
   },
   watch: {

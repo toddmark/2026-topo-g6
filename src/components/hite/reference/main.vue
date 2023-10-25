@@ -8,7 +8,7 @@
       <span>
         <template v-if="getItems.length > 0">
           <div class="tag-item" v-for="item in getItems" :key="item[paramKey]">
-            <span :title="item[paramLabel]" class="tag-item-text" @click="clickItem($event, item)">{{
+            <span :title="item[paramLabel]" :class="valid(item)? 'tag-item-text':'tag-item-text-wrong'" @click="clickItem($event, item)">{{
               item[paramLabel]
             }}</span>
             <span
@@ -55,6 +55,9 @@ export default {
     multiple: {
       type: Boolean,
       default: false,
+    },
+    validate: {
+      type: Function
     },
     readonly: {
       type: Boolean,
@@ -189,6 +192,12 @@ export default {
     clickItem(event, item) {
       this.$emit("clickItem", item, event);
     },
+    valid(item){
+      if(this.validate != null){
+        return this.validate(item);
+      }
+      return true;
+    }
   },
 };
 </script>
@@ -209,6 +218,19 @@ export default {
       font-size: 14px;
       font-weight: 400;
       color: #18afff;
+      height: 100%;
+      vertical-align: middle;
+      cursor: pointer;
+      white-space: pre;
+      // max-width: 60%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tag-item-text-wrong {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 400;
+      color: white;
       height: 100%;
       vertical-align: middle;
       cursor: pointer;
