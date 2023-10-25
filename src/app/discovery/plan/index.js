@@ -18,9 +18,9 @@ export default {
         selectMode: "multi",
         columns: [
         { name: "label", label: "发现名称", width: 200, type: "router", router: { name: "discoveryPlanView", params: "id" } },
-        { name: "mode", label: "发现模式", width: 150, type:"enum", enum:"discovery_mode", widthFixed: true },
-        { name: "importMode", label: "入库方式", type:"enum", enum:"discovery_import_mode", widthFixed: true },
-        { name: "method", label: "发现方式", type:"enum", enum:"discovery_method", widthFixed: true },
+        { name: "mode", label: "发现模式", width: 150, widthFixed: true, type:"enum", enum:"discovery_mode" },
+        { name: "importMode", label: "入库方式", width: 150, widthFixed: true, type:"enum", enum:"discovery_import_mode" },
+        { name: "method", label: "发现方式", type:"enum", enum:"discovery_method", width: 150, widthFixed: true },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
@@ -31,8 +31,12 @@ export default {
             {name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true, validate:(row, index)=>{
               return row.status == "running";
             }},
-            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit },
-            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }
+            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit, hide: true, validate:(row, index)=>{
+              return row.status == "waiting";
+            }},
+            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true, validate:(row, index)=>{
+              return row.status == "waiting";
+            } }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },

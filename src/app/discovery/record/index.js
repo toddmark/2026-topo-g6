@@ -19,18 +19,22 @@ export default {
         selectMode: "multi",
         columns: [
           { name: "name", label: "结果名称", width: 200, type: "router", router: { name: "discoveryRecordDetail", params: "id" } },
-          { name: "planName", label: "发现规则", width: 100},
+          { name: "planName", label: "发现规则", width: 100 },
           { name: "status", label: "执行状态", width: 120, type: "enum", enum: "discovery_status", widthFixed: true },
           { name: "startTime", label: "开始时间", type: Date, width: 180, widthFixed: true },
           { name: "endTime", label: "结束时间", type: Date, width: 180, widthFixed: true },
-          { name: "interval", label: "耗时", type: "template", width: 80, sortable:false, search: false},
-          { name: "operator", label: "执行人", width: 100, widthFixed: true}],
+          { name: "interval", label: "耗时", type: "template", width: 80, sortable: false, search: false },
+          { name: "operator", label: "执行人", width: 100, widthFixed: true }],
         operation: {
           actions: [
-            { name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true,
-              validate: (row, index) => { return row.status == 'processing'; }}, 
-            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true,
-              validate: (row, index) => { return row.status != 'processing'; }}
+            {
+              name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true,
+              validate: (row, index) => { return row.status == 'processing'; }
+            },
+            {
+              name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true,
+              validate: (row, index) => { return row.status != 'processing'; }
+            }
           ]
         },
         sort: { column: 'startTime', order: 'desc' },
@@ -50,27 +54,44 @@ export default {
         }
       })
     },
-    stop(row, index){
+    stop(row, index) {
       discoveryService.stop(row.id).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.$refs.table.reloadData();
           this.$success("中止成功");
-        }else{
+        } else {
           this.$error("中止失败", res);
         }
-      }).catch( err => {
+      }).catch(err => {
         this.$error("中止失败", err);
       });
     },
-    deleteRow(row, index){
+    deleteRow(row, index) {
       recordService.deletes(row.id).then(res => {
-        if(res.status == 200){
-          this.$refs.table.reloadData();
+        if (res.status == 200) {
           this.$success("删除成功");
-        }else{
-          this.$error("删除失败",res);
+        } else {
+          this.$error("删除失败", res);
         }
       })
+    },
+    deletes() {
+      let selection = this.$refs.table.getSelection();
+      if (selection != null && selection.length > 0) {
+        let ids = [];
+        for(let row of selection){
+          ids.push(row.id);
+        }
+        recordService.deletes(ids).then(res => {
+          if (res.status == 200) {
+            this.$deleteInfo(res.data);
+          } else {
+            this.$error("删除失败", res);
+          }
+        })
+      }else{
+        this.$warn("请选择需要删除的数据");
+      }
     },
   },
 };
