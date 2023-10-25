@@ -86,6 +86,13 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.oidOptions = []
+          this.oids.forEach(p => {
+            this.oidOptions.push({
+              label: p,
+              value: p
+            })
+          })
           this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
           this.$nextTick(() => {
           //   this.initialData = JSON.stringify(this.form)

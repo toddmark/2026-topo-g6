@@ -93,7 +93,8 @@ export default {
               metricsService.getMetricsByResourceClassAndName(item.resourceClass, item.indicator).then(res => {
                 if (res.status === 200) {
                   const metrics = res.data
-                  item.indicatorLabel = metrics.label
+                  this.$set(item, 'indicatorLabel', metrics.label)
+                  // item.indicatorLabel = metrics.label
                   if(!item.conditions || !item.conditions.filters || item.conditions.filters.length === 0) {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
                   } else {
