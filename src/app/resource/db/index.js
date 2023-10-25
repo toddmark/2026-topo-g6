@@ -39,12 +39,12 @@ export default {
       formName: "",
       page: [],
       tableConfig: {},
-      add:{
+      add: {
         visible: false,
         meta: ""
       },
       discovery: {
-        visible:false,
+        visible: false,
         plan: {}
       }
     }
@@ -63,30 +63,41 @@ export default {
       })
     },
     renderNode(h, { node, data, store }) {
-      return (
+      let res = (
         <span class="custom-tree-node">
           <span>{data.label} ({data.count})</span>
-          <span class="node-btns">
-            <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现" on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
-          </span>
+            <span class="node-btns">
+            </span>
         </span>
       );
+      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')){
+        res = (
+          <span class="custom-tree-node">
+            <span>{data.label} ({data.count})</span>
+            <span class="node-btns">
+              <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现" on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
+            </span>
+          </span>
+        );
+      }else{
+      }
+      return res;
     },
-    openMetaDiscovery(e, data){
+    openMetaDiscovery(e, data) {
       this.discovery.plan.label = data.label;
       this.discovery.plan.metaClasses = [data.name];
       this.discovery.plan.ipRanges = [];
       this.discovery.mode = "meta";
       this.discovery.visible = true;
     },
-    openResourceDiscovery(row){
+    openResourceDiscovery(row) {
       this.discovery.plan.label = row.label;
       this.discovery.plan.metaClasses = [row.metaClass];
-      this.discovery.plan.ipRanges= [row.ip];
+      this.discovery.plan.ipRanges = [row.ip];
       this.discovery.mode = "resource";
       this.discovery.visible = true;
     },
-    closeDiscovery(){
+    closeDiscovery() {
       this.discovery.visible = false;
       this.discovery.plan = {};
     },
@@ -109,10 +120,10 @@ export default {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
     batchDelete() {
-      
+
     },
     rowAction(row, index, action) {
-      if(action == "dicovery"){
+      if (action == "dicovery") {
         this.openResourceDiscovery(row);
       } else if (action == "edit") {
         this.editAction(row);
@@ -128,7 +139,7 @@ export default {
       }
     },
     editAction(row) {
-      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }});
+      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
     },
     deleteAction(row) {
       formDataService.deleteOne(this.formName, row.id).then(res => {
