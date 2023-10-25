@@ -67,7 +67,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                  <el-row>
+                  <el-row v-if="form.parentId != null">
                     <el-col :span="12">
                       <hite-form-item label="组织分类" prop="category">
                         <hite-select v-model="form.category" enum="sso_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
