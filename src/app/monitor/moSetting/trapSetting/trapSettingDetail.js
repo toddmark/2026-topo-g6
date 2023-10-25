@@ -101,27 +101,6 @@ export default {
         name: 'trapSetting'
       }, true)
     },
-    save() {
-      this.form.oid = this.oids?.join(',')
-      this.form.ip = this.ips?.join(',')
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          trapSettingService.editTrapAlarm(this.form).then(res => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: 'success'                                
-              });
-              this.init()
-            } else {
-              this.$message.error(res.message);
-            }
-          })
-        } else {
-          return false;
-        }
-      });
-    },
     changeOidOptions(param) {
       if(param != null && param.length > 0) {
         param.forEach(p => {
