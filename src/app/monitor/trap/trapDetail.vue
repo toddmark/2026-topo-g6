@@ -1,0 +1,104 @@
+<template>
+  <div class="container trapDetail-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button type="primary" @click="goback">返回</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form
+          :model="form"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse>
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="IP" prop="ip">
+                      <hite-input v-model="form.ip" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="接收时间" prop="time">
+                      <hite-input :value="formatterTime(form.time)" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="资源类型" prop="resourceClass">
+                      <resource-meta
+                        v-model="form.resourceClass"
+                        :root="root"
+                        :disabled="true"
+                      ></resource-meta>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="资源" prop="resourceId">
+                      <resource-select v-model="form.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="版本" prop="protocol">
+                      <hite-select
+                        v-model="form.version"
+                        :options="snmpOptions"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="共同体名" prop="community">
+                      <hite-input v-model="form.community" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型" prop="type">
+                      <hite-select v-model="form.type" enum="generic_trap" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
+                      <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="变量" name="2">
+              <main class="content">
+                <hite-form-item label="变量" prop="properties">
+                  <div>
+                    <hite-static-table
+                      ref="table"
+                      :value="variableList"
+                      :config="tableConfig"
+                    >
+                    </hite-static-table>
+                  </div>
+                </hite-form-item>
+              </main>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section>
+  </div>
+</template>
+
+<script src="./trapDetail.js">
+
+</script>
+
+<style lang="scss" scoped>
+  .trapDetail-container {
+  }
+</style>

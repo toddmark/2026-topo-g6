@@ -8,6 +8,7 @@ const queryTrapAlarmList = (params) => {
     data: params
   })
 }
+
 const deleteTrapAlarm = (idList) => {
   return monitorRequest({
     url: '/api/v1/monitor/trap/alarm/config',
@@ -62,6 +63,29 @@ const getTrapSetting= () => {
   })
 }
 
+const queryTrapList = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/list',
+    method: 'post',
+    data: params
+  })
+}
+
+const deleteTrap = (idList) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap',
+    method: 'delete',
+    data: idList
+  })
+}
+
+const getTrap = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/'+id,
+    method: 'get',
+  })
+}
+
 export default {
   queryTrapAlarmList,
   deleteTrapAlarm,
@@ -71,4 +95,7 @@ export default {
   getTrapAlarm,
   editTrapSetting,
   getTrapSetting,
+  queryTrapList,
+  deleteTrap,
+  getTrap,
 }

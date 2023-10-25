@@ -1,7 +1,7 @@
 <template>
   <div class="resource-select">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="openDetail"
-      placeholder="请选择" :readonly="readonly" :multiple="multiple">
+      :placeholder="!readonly? '请选择': ''"  :readonly="readonly" :multiple="multiple">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>

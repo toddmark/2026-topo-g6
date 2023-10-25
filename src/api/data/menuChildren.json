@@ -460,5 +460,13 @@
       "url": "monitor/moSetting/trapSetting/trapSettingDetail.vue",
       "title": "Trap设置详情"
     }
+  ],
+  "trap": [
+    {
+      "name": "trapDetail",
+      "path": "trapDetail/:id",
+      "url": "monitor/trap/trapDetail.vue",
+      "title": "Trap信息详情"
+    }
   ]
 }

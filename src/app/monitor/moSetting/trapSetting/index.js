@@ -13,7 +13,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          // topics: "report_rule_change"
+          topics: "monitor_trap_alarm_change"
         },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "trapSettingDetail", params: "id"}},
@@ -254,14 +254,9 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        debugger
         this.multipleSelection = selection.map(item => item.id);
         trapSettingService.deleteTrapAlarm(this.multipleSelection).then(res => {
           if(res.status === 200) {
-            // this.$message({
-            //   message: '删除成功',
-            //   type: 'success'
-            // });
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
@@ -309,10 +304,7 @@ export default {
       }).then(() => {  
         trapSettingService.deleteTrapAlarm([row.id]).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
             this.$message({
