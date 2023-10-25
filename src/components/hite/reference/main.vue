@@ -203,6 +203,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .clear-input {
+  width: 100%;
   .tag-item {
     // display: inline-block;
     display: flex;
