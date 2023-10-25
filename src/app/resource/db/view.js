@@ -11,6 +11,7 @@ export default {
   data() {
     return {
       id: null,
+      status: 200,
       mode: { type: "view", id: this.$route.params.id },
       formName: "",
       meta: "",
@@ -33,6 +34,7 @@ export default {
     if (res.status == 200) {
       this.form = res.data;
       let objectRes = await formDataService.get(this.formName, this.id);
+      this.status = objectRes.status;
       if (objectRes.status == 200) {
         this.object = objectRes.data;
       }else{
