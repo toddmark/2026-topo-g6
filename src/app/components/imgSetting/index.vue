@@ -69,6 +69,10 @@ export default {
       type: String,
       default: ''
     },
+    system: {
+      type: Boolean,
+      default: false
+    },
     popoverWidth: {
       type: Number,
       default: 400,
@@ -97,7 +101,7 @@ export default {
   },
   created() {
     this.icon = this.value;
-    iconService.queryIconList(this.category).then(res => {
+    iconService.queryIconList(this.category, this.system).then(res => {
       this.codeList = res.data.rows.map(row => row.code)
     })
   },

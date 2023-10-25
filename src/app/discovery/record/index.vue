@@ -6,7 +6,15 @@
           <template #headers>
             <hite-button type="primary" @click="deletes">删除</hite-button>
           </template>
-          <template v-slot:row="scope"><span v-if="scope.column.name == 'interval'">{{ __formatDuration(scope.row.startTime, scope.row.endTime) }}</span>
+          <template v-slot:row="scope">
+            <span v-if="scope.column.name == 'interval'">{{ __formatDuration(scope.row.startTime, scope.row.endTime) }}</span>
+            <el-link :underline="false"  v-if="scope.column.name == 'planName'" type="primary" @click="showPlan(scope.row)">{{ scope.row.planName }}</el-link>
+            <span v-if="scope.column.name == 'status'">
+              <span style="color:#52BC47" v-if="scope.row.status == 'succeed'">成功</span>
+              <span style="color:#FFF84F" v-if="scope.row.status == 'processing'">进行中</span>
+              <span style="color:#4679FC" v-if="scope.row.status == 'interrupted'">中断</span>
+              <span style="color:#F84040" v-if="scope.row.status == 'failed'">失败</span>
+            </span>
           </template>
         </hite-main-table>
       </div>
