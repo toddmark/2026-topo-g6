@@ -40,27 +40,52 @@ export default {
       })
     },
 
+    createNode(evt) {
+      const model = {
+        ...topoNodeData,
+        x: parseInt(evt.x) - 25,
+        y: parseInt(evt.y) - 25,
+        id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+      };
+      if (this.config.labelColor) {
+        model.style = {
+          text: {
+            color: this.config.labelColor
+          }
+        }
+      }
+      this.graph.addItem("node", model);
+    },
+
+    createCombo(evt) {
+      const model = {
+        id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+        label: `未命名组_${new Date().toLocaleTimeString().substring(3)}`,
+        x: parseInt(evt.x) - 25,
+        y: parseInt(evt.y) - 25,
+      }
+
+      const currentTopoData = this.graph.save();
+      if (!currentTopoData.combos) {
+        currentTopoData.combos = [];
+      }
+
+      currentTopoData.combos.push(model)
+      this.graph.changeData(currentTopoData);
+    },
+
     initTopoEvent() {
       const graph = this.graph;
 
       graph.on("canvas:drop", (evt) => {
         const type = this.$refs["topoTool"].dragElementType;
-        if (["node", "edge", "cluster"].includes(type)) {
-          const model = {
-            ...topoNodeData,
-            x: evt.x - 25,
-            y: evt.y - 25,
-            id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-          };
-          if (this.config.labelColor) {
-            model.style = {
-              text: {
-                color: this.config.labelColor
-              }
-            }
-          }
-
-          graph.addItem("node", model);
+        switch (type) {
+          case "node":
+            this.createNode(evt);
+            break;
+          case "combo":
+            this.createCombo(evt);
+            break;
         }
       });
 
@@ -123,6 +148,11 @@ export default {
             console.error("node:mouseenter ~ error:", error)
           }
         }
+
+        const edges = item.getEdges();
+        edges.forEach((edge) => {
+          edge.toBack();
+        });
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -146,13 +176,18 @@ export default {
           this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
         }
         this.editId = id;
+
+        // 可能是性能陷阱，后续考虑优化
+        this.graph.getNodes().forEach(item => {
+          item.toFront();
+        })
       });
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
         const node = evt.item;
         if (currentMode === "default") {
-          graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
+          // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
       });
 
@@ -174,11 +209,46 @@ export default {
         const { item } = evt;
         const model = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
+          if (model.isComboEdge) {
+            this.$message.warning("分组连线不可编辑");
+            return;
+          }
           const result = edgesToServer([item])[0];
           this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
         }
       });
+
+      graph.on("combo:click", (evt) => {
+        const { item } = evt;
+
+        const name = evt.target.get("name");
+        const { id } = item.getModel();
+        if (name === "edit-text-shape") {
+          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+          this.editId = id;
+        }
+      })
+
+      graph.on("combo:dblclick", (evt) => {
+        const { item } = evt;
+        // item.setState("collapse", !item.hasState("collapse"));
+        // console.log('item',item.getModel().collapsed);
+      })
+
+      graph.on("combo:dragend", (evt) => {
+        const { item } = evt;
+        const { x, y } = item.getModel();
+        item.update({ x: parseInt(x), y: parseInt(y) });
+
+        // stupid 这段代码有朝一日一定要移除
+        // graph.refreshPositions();
+        setTimeout(() => {
+          this.graph.getEdges()?.forEach(item => {
+            item.toBack();
+          })
+        }, 800)
+      })
 
       graph.on("contextmenu", (evt) => {
         this.onContextmenu(evt);
@@ -204,6 +274,7 @@ export default {
           this.config.canvasY = matrix[7];
         }
       });
+
     }
   },
 }

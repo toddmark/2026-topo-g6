@@ -1,6 +1,6 @@
 import { topoNodeData } from "../constant";
 
-// 节点对象到数据结构
+// 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
@@ -14,7 +14,13 @@ const nodesToServer = (g6NodesData) => {
     } else {
       tempItem = { ...tempItem, id };
     }
+
     tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
+    if (tempItem.comboId) {
+      tempItem.parentId = parseInt(tempItem.comboId);
+    } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
+      tempItem.parentId = 0;
+    }
 
     // 过滤悬浮背景节点
     const notTrueNodeIds = ["floatImgNode"];
@@ -25,13 +31,17 @@ const nodesToServer = (g6NodesData) => {
   return result;
 }
 
-// 数据结构到节点对象
+// 表结构到节点对象
 const nodesToG6 = (serverNodesData) => {
   const result = [];
   const allX = [];
   const allY = [];
   serverNodesData.forEach((item) => {
-    const { x, y, width, height, img, label, id, config } = item;
+    const { x, y, width, height, img, label, id, config, type } = item;
+    if (type === "group") {
+      // combos 类型需要另外处理
+      return;
+    }
     allX.push(x);
     allY.push(y);
     if (!config) {
@@ -44,6 +54,9 @@ const nodesToG6 = (serverNodesData) => {
     };
     node.type = item.type === 'node' ? "topo-node" : "";
     node.img = img || topoNodeData.img;
+    if (node.parentId) {
+      node.comboId = node.parentId.toString();
+    }
     result.push(node);
   });
 
@@ -69,11 +82,10 @@ const nodesToG6 = (serverNodesData) => {
 
 const TYPES_LINE = ["", "quadratic", "polyline"];
 
-// 链路对象到数据结构
+// 链路对象到表结构
 const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
-    console.log("🚀 ~ edgesToServer ~ item:", item)
     const { id, source, target, type, style } = item.getModel();
     let tempLine = {
       ...item.getModel(),
@@ -118,7 +130,7 @@ const edgesToServer = (g6EdgesData) => {
   return result;
 }
 
-// 数据结构到链路对象
+// 表结构到链路对象
 const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
@@ -230,10 +242,80 @@ const getAlignType = (type, nodeItems) => {
   return result;
 }
 
+
+const combosToServer = (g6CombosData) => {
+  const result = [];
+  g6CombosData.forEach(item => {
+    const { x, y, width, height, img, label, type, id } = item.getModel();
+    let tempItem = {
+      ...item.getModel()
+    };
+    if (id.includes("temp")) {
+      tempItem.tempId = tempItem.id;
+      delete tempItem.id
+    } else {
+      tempItem = { ...tempItem, id };
+    }
+    if (type === "topo-combo") {
+      tempItem.type = "group";
+    }
+    if (tempItem.collapsedSubstituteIcon) {
+      tempItem.style.collapsedSubstituteIcon = tempItem.collapsedSubstituteIcon;
+    }
+    const collapsed = tempItem.collapsed ? true : false;
+    if (tempItem.config && typeof tempItem.config === "object") {
+      tempItem.config.collapsed = collapsed;
+    } else {
+      tempItem.config = {
+        collapsed: collapsed
+      }
+    }
+    result.push(tempItem);
+  })
+  return result;
+
+}
+
+const combosToG6 = (serverCombosData, topoConfig) => {
+  const result = [];
+  serverCombosData.forEach(item => {
+    if (item.type !== "group") {
+      return;
+    }
+    const { id, collapsed, config, showLabel } = item;
+
+    let combo = {
+      ...item,
+      // keycode
+      id: id.toString(),
+      labelCfg: {
+        style: {
+          fill: topoConfig.labelColor,
+        },
+      },
+    }
+
+    if (combo.type === "group") {
+      combo.type = "topo-combo";
+    }
+    if (combo.style.collapsedSubstituteIcon) {
+      combo.collapsedSubstituteIcon = combo.style.collapsedSubstituteIcon;
+    }
+    if (config) {
+      combo.collapsed = config.collapsed ? true : false;
+    }
+    result.push(combo);
+  });
+
+  return result;
+}
+
 export {
   nodesToServer,
   nodesToG6,
   edgesToServer,
   edgesToG6,
+  combosToServer,
+  combosToG6,
   getAlignType,
 }

@@ -198,14 +198,14 @@
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-tuyuan"></use>
-            </svg>
+            <hite-svg-theme
+              :icon="{ dark: '#icon-tuyuan1', light: '#icon-tuyuan' }"
+            />
           </span>
         </el-tooltip>
 
-        <!-- <el-divider class="add-item-divider"></el-divider>
-
+        <!-- <el-divider class="add-item-divider"></el-divider> -->
+        <!--
         <el-tooltip content="集群" placement="right">
           <span
             @dragstart="dragStartElement('cluster')"
@@ -217,24 +217,22 @@
               <use xlink:href="#icon-jiqun"></use>
             </svg>
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <el-divider class="add-item-divider"></el-divider>
 
         <el-tooltip content="组" placement="right">
           <span
-            @dragstart="dragStartElement('edge')"
+            @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-zu"></use>
-            </svg>
+            <hite-svg-theme :icon="{ dark: '#icon-zu1', light: '#icon-zu' }" />
           </span>
         </el-tooltip>
 
-        <el-divider class="add-item-divider"></el-divider> -->
+        <!-- <el-divider class="add-item-divider"></el-divider> -->
       </div>
     </transition>
   </div>

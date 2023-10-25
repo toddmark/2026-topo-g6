@@ -45,6 +45,9 @@ export default {
       if (!this.graph) {
         return;
       }
+      if (!["addEdge"].includes(type)) {
+        this.graph.setMode("editNode");
+      }
       switch (type) {
         case "preview":
           topoToolVue.isEdit = false;
@@ -62,10 +65,17 @@ export default {
             })
             this.unSaveChange = false;
           }
+
+          this.graph.getCombos().forEach(item => {
+            item.update({});
+          })
           break;
         case "edit":
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
+          this.graph.getCombos().forEach(item => {
+            item.update({});
+          })
           break;
         case "save":
           this.save();

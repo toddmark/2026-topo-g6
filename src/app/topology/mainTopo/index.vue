@@ -36,6 +36,7 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
+import registryTopoCombo from "../g6Assets/topoCombo";
 // import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
 
@@ -44,6 +45,8 @@ import {
   nodesToServer,
   edgesToG6,
   edgesToServer,
+  combosToServer,
+  combosToG6,
 } from "../g6Assets/utils";
 
 // mixins
@@ -83,7 +86,7 @@ export default {
       editId: null,
       // topo接口数据，没有放在一个对象里，按功能拆分
       config: { ...originConfigInit },
-      topoData: { nodes: [], edges: [] },
+      topoData: { nodes: [], edges: [], combos: [] },
       syncSet: {
         syncAll: false,
         syncElement: false,
@@ -135,12 +138,16 @@ export default {
       this.graphTitle = data.label + this.graphTitle;
 
       this.topoData.nodes = nodesToG6(data.elements);
+      this.topoData.combos = combosToG6(data.elements, this.config);
       this.topoData.edges = edgesToG6(data.lines, this.config);
       this.initG6();
     },
 
     initG6() {
       registryTopoNode();
+      registryTopoCombo({
+        toolRef: this.$refs["topoTool"],
+      });
       // registryTopoEdge(this.config);
       // const grid = new G6.Grid();
       const minimap = new G6.Minimap({
@@ -162,7 +169,18 @@ export default {
         groupByTypes: false,
         linkCenter: true,
         modes: {
-          default: ["drag-canvas", "zoom-canvas", "drag-node"],
+          default: [
+            "drag-canvas",
+            "zoom-canvas",
+            "drag-node",
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+            },
+            "drag-combo",
+            "collapse-expand-combo",
+          ],
           editNode: [
             "drag-canvas",
             "zoom-canvas",
@@ -172,8 +190,9 @@ export default {
               type: "click-select",
               multiple: true,
               trigger: "ctrl",
-              // selectNode: false
             },
+            "drag-combo",
+            "collapse-expand-combo",
           ],
           editEdge: [
             "drag-canvas",
@@ -194,6 +213,43 @@ export default {
         },
         defaultEdge: {
           type: "line",
+        },
+        defaultCombo: {
+          type: "topo-combo",
+          size: [200, 100], // The minimum size of the Combo
+          padding: [30, 20, 20, 20],
+          style: {
+            stroke: "#548fed",
+            fill: "#548fed",
+            fillOpacity: 0.3,
+          },
+          labelCfg: {
+            // refY: 10,
+            // refX: 10,
+            style: {
+              fill: "#eee",
+            },
+            position: "bottom",
+          },
+          collapsedSubstituteIcon: {
+            show: true,
+            // img: "https://gw.alipayobjects.com/mdn/rms_f8c6a0/afts/img/A*IEQFS5VtXX8AAAAAAAAAAABkARQnAQ",
+            img: "https://gw.alipayobjects.com/mdn/rms_f8c6a0/afts/img/A*RsnHRqLfJn4AAAAAAAAAAAAAARQnAQ",
+            width: 72,
+            height: 72,
+          },
+        },
+        comboStateStyles: {
+          dragenter: {
+            lineWidth: 4,
+            stroke: "#FE9797",
+          },
+          selected: {
+            fill: "rgba(0,179,254,0.6)",
+            lineWidth: 1,
+            radius: 3,
+            stroke: "#00B5FF",
+          },
         },
         nodeStateStyles: {
           selected: {
@@ -238,6 +294,13 @@ export default {
 
       graph.render(); // 渲染图
 
+      // stupid code
+      setTimeout(() => {
+        this.graph.getEdges().forEach((item) => {
+          item.toBack();
+        });
+      }, 500);
+
       if (this.config) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
@@ -269,10 +332,16 @@ export default {
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
 
+      const combos = this.graph.getCombos();
+      topologySaveData.elements = topologySaveData.elements.concat(
+        combosToServer(combos)
+      );
+
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
 
+      console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
       topologySave(topologySaveData).then((res) => {
         if (res.status === 200) {
           this.unSaveChange = false;
@@ -302,8 +371,12 @@ export default {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
+      const combos = this.graph
+        .getCombos()
+        .filter((item) => item.hasState("selected"));
+
       let isDelete = false;
-      if (nodes.length === 0 && edges.length === 0) {
+      if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择节点或链路");
         return;
       }
@@ -314,6 +387,12 @@ export default {
         }
       });
       nodes.forEach((item) => {
+        if (item) {
+          isDelete = true;
+          this.graph.removeItem(item);
+        }
+      });
+      combos.forEach((item) => {
         if (item) {
           isDelete = true;
           this.graph.removeItem(item);
@@ -362,17 +441,18 @@ export default {
 
     changeLabelColor(val) {
       const nodes = this.graph.getNodes();
+      const edges = this.graph.getEdges();
+      const combos = this.graph.getCombos();
       this.config.labelColor = val;
+
       nodes.forEach((item) => {
-        const model = item.getModel();
-        this.graph.updateItem(item, {
-          ...model,
-          style: {
-            text: {
-              color: val,
-            },
-          },
-        });
+        item.update({ style: { text: { color: val } } });
+      });
+      edges.forEach((item) => {
+        item.update({ labelCfg: { style: { fill: val } } });
+      });
+      combos.forEach((item) => {
+        item.update({ labelCfg: { style: { fill: val } } });
       });
     },
 

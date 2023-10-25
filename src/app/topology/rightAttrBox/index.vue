@@ -17,6 +17,12 @@
         @updateNodeInfo="updateNodeInfo"
         :scale="scale"
       />
+      <ComboEditVue
+        v-if="editType === 'combo'"
+        ref="comboEdit"
+        @updateNodeInfo="updateNodeInfo"
+        :scale="scale"
+      />
     </div>
   </transition>
 </template>
@@ -26,6 +32,7 @@ import ResourceSelect from "@/app/components/resource/select/index.vue";
 import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
 import FloatImgVue from "./floatImg.vue";
+import ComboEditVue from "./comboEdit.vue";
 
 export default {
   name: "RightAttrBoxIndex",
@@ -34,6 +41,7 @@ export default {
     NodeEditVue,
     EdgeEditVue,
     FloatImgVue,
+    ComboEditVue,
   },
   data() {
     return {
@@ -57,15 +65,27 @@ export default {
           this.editType = "floatImg";
           this.scale = item.width / item.height;
         }
+
+        if (item.type === "topo-combo") {
+          this.editType = "combo";
+        }
+
         this.drawer = true;
+        // 确保父组件渲染之后，存在ref再继续调用
         this.$nextTick(() => {
-          if (item.id === "floatImgNode") {
-            this.$refs["floatImgNode"].updateForm(item);
-          } else if (item.type === "topo-node") {
-            // 确保父组件渲染之后，存在ref再继续调用
-            this.$refs["nodeEdit"].updateForm(item);
-          } else {
-            this.$refs["edgeEdit"].updateForm(item, topoConfig);
+          switch (this.editType) {
+            case "floatImg":
+              this.$refs["floatImgNode"].updateForm(item);
+              break;
+            case "node":
+              this.$refs["nodeEdit"].updateForm(item);
+              break;
+            case "edge":
+              this.$refs["edgeEdit"].updateForm(item, topoConfig);
+              break;
+            case "combo":
+              this.$refs["comboEdit"].updateForm(item);
+              break;
           }
         });
       }
