@@ -164,11 +164,10 @@
                 <div class="bar-item">
                   <div class="split-line"></div>
                 </div>
-                <div class="bar-item" @click="uploadFile">
-                  <svg-icon icon-class="device-panel-bg-settings" style="width: 24px; height: 24px;"/>
-                  <form ref="fileform" style="display: none;">
-                    <input type="file" ref="fileInput" @change="uploaded" />
-                  </form>
+                <div class="bar-item">
+                  <img-setting v-model="form.background" :category="category">
+                    <svg-icon icon-class="device-panel-bg-settings" style="width: 24px; height: 24px;" slot="img-cover" />
+                  </img-setting>
                 </div>
                 <div class="bar-item">
                   <span class="item-label">图示位置</span>

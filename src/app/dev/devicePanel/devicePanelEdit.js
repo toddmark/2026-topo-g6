@@ -105,6 +105,7 @@ export default {
         },
       ],
       alignType: "",
+      category: 'device.panel',
       theme: 'dark',
       initialData: null
     }
@@ -156,7 +157,6 @@ export default {
     init() {
       this.getData().then(() => {
         this.$nextTick(() => {
-          this.initialData = JSON.stringify(this.form)
           this.initG6()
         })
       })
@@ -176,6 +176,9 @@ export default {
             portType: dm.type,
             
           }))
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
         } else {
           this.$message.error(res.message);
         }

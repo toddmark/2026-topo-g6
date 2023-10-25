@@ -43,23 +43,25 @@
       </div>
     </div>
     <template slot="reference">
-      <div
-        :class="[{ normal: !disabled }]"
-        :style="{ width: wh + 'px', height: wh + 'px' }"
-      >
-        <template v-if="icon != ''">
-          <img
-            :src="'ops/api/v1/icon/download/' + icon"
-            style="height: 100%; width: 100%; border-radius: 8px"
-          />
-        </template>
-        <template v-else>
-          <div class="img-noImg"><slot name="blank"></slot></div>
-        </template>
-        <div class="img-cover" @click.stop="deleteImg" v-if="!disabled">
-          <svg-icon class="icon-item white-close" icon-class="white-close" />
+      <slot name="img-cover">
+        <div
+          :class="[{ normal: !disabled }]"
+          :style="{ width: wh + 'px', height: wh + 'px' }"
+        >
+          <template v-if="icon != ''">
+            <img
+              :src="'ops/api/v1/icon/download/' + icon"
+              style="height: 100%; width: 100%; border-radius: 8px"
+            />
+          </template>
+          <template v-else>
+            <div class="img-noImg"><slot name="blank"></slot></div>
+          </template>
+          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled">
+            <svg-icon class="icon-item white-close" icon-class="white-close" />
+          </div>
         </div>
-      </div>
+      </slot>
     </template>
   </el-popover>
 </template>
