@@ -51,11 +51,6 @@
                       </hite-col>
                     </hite-row>
                   </hite-col>
-                  <!-- <hite-col :span="12">
-                    <hite-form-item label="耗时">
-                      <el-input v-model="cost" disabled></el-input>
-                    </hite-form-item>
-                  </hite-col> -->
                 </hite-row>
               </main>
             </hite-collapse-item>

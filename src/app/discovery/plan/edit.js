@@ -2,8 +2,8 @@ import planService from "@/api/discovery/planService.js";
 import discoveryService from "@/api/discovery/discover.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
-import radarDark from "./radar-dark.json"
-import radarLight from "./radar-light.json"
+import radarDark from "../radar-dark.json"
+import radarLight from "../radar-light.json"
 
 export default {
   props: {

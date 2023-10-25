@@ -163,6 +163,7 @@ export default {
       let selection = this.$refs.table.getSelection();
       let arr = [];
       if(selection.length == 0) {
+        this.$warn("请选择需要导入的数据!");
         return;
       }
       for(let s of selection){

@@ -1,10 +1,12 @@
 import discoveryService from "@/api/discovery/discover.js";
-import recordService from "@/api/discovery/recordService.js";
+import recordService from "@/api/discovery/recordService.js";3
+import planInfo from "./plan.vue";
 
 export default {
   props: {
   },
   components: {
+    planInfo
   },
   computed: {
   },
@@ -40,7 +42,11 @@ export default {
         sort: { column: 'startTime', order: 'desc' },
         stripe: false,
       },
-      page: []
+      page: [],
+      plan: {
+        visible: false,
+        data: null,
+      }
     }
   },
   methods: {
@@ -55,7 +61,16 @@ export default {
       })
     },
     showPlan(row){
-      debugger;
+      if(row.planId != null){
+        this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
+      }else{
+        this.plan.visible = true;
+        this.plan.data = row.param;
+      }
+    },
+    closePlan(){
+      this.plan.visible = false;
+      this.plan.data = null;
     },
     stop(row, index) {
       discoveryService.stop(row.id).then(res => {

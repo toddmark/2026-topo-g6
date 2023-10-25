@@ -1,7 +1,7 @@
 import planService from "@/api/discovery/planService.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
-import radarDark from "./radar-dark.json"
-import radarLight from "./radar-light.json"
+import radarDark from "../radar-dark.json"
+import radarLight from "../radar-light.json"
 
 export default {
   props: {
