@@ -1,9 +1,10 @@
 'use strict';
 import {monitorRequest} from '@/api/restful-api'
 
-const queryMetricsList = (params) => {
+const queryMetricsList = (params, withItem) => {
+  withItem = withItem || false
   return monitorRequest({
-    url: '/api/v1/monitor/indicator/page',
+    url: '/api/v1/monitor/indicator/page?withItem=' + withItem,
     method: 'post',
     data: params
   })

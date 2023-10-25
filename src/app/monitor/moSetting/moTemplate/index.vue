@@ -78,6 +78,35 @@
               </hite-collapse-item>
               <hite-collapse-item title="指标信息" name="2">
                 <main class="content">
+                  <hite-form-item label="通断配置" prop="onlineConfig">
+                    <div class="simple-filter-panel">
+                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;">
+                        <el-cascader
+                          v-model="onlineValues"
+                          :options="onlineOptions"
+                          :disabled="mode=='review'"
+                          clearable
+                          :readonly="mode=='review'"
+                          :props="{
+                            checkStrictly: false,
+                            emitPath: true,
+                            expandTrigger: 'hover'
+                          }"
+                          :show-all-levels="true"
+                          @change="onlineValuesChange"
+                          popper-class="online-cascader"
+                        >
+                          <slot></slot>
+                        </el-cascader>
+                      </div>
+                      <div style="width:120px; margin-left: 8px;">
+                        <hite-select v-model="onlineComparison" :enum="'system_comparison'" :disabled="mode=='review'"></hite-select>
+                      </div>
+                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis; margin-left: 8px;">
+                        <hite-input v-model="onlineParams" :readonly="mode=='review'"></hite-input>
+                      </div>
+                    </div>
+                  </hite-form-item>
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable" :config="mode == 'review'? indicatorTableConfig: indicatorTableConfigOp" v-model="indicatorPage" :disabled="mode === 'review'">
                       <template v-slot:row="scope">
@@ -393,6 +422,10 @@
   }
   .rightsideCollapseBody {
     position: relative;
+    .simple-filter-panel {
+      width: 100%;
+      display: flex;
+    }
   }
   .main-mask {
     position: absolute;
@@ -464,6 +497,27 @@
   .hint {
     background: #44B2FF;
     color: #FFFFFF;
+  }
+}
+
+</style>
+<style lang="scss">
+.online-cascader {
+  .el-cascader-panel {
+    .el-cascader-menu {
+      .el-cascader-menu__list {
+        .el-cascader-node {
+          padding-left: 20px;
+          padding-right: 20px;
+          .el-cascader-node__prefix {
+            left: 3px;
+          }
+          .el-cascader-node__label {
+            // padding: 0 10px;
+          }
+        }
+      }
+    }
   }
 }
 </style>
