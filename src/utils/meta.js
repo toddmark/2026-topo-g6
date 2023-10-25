@@ -20,7 +20,7 @@ function is(name, target, template) {
   if(meta == null){
     throw new Error("找不到类型:" + target);
   }else{
-    return has(meta.childre, name);
+    return has(meta.children, name);
   }
 }
 
