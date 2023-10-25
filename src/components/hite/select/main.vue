@@ -12,6 +12,8 @@
     ref="selectEnum"
     :filterable="filterable"
     :remote="remote"
+    class="hite-select"
+    popper-class="hite-select-popper"
   >
     <el-option
       v-for="item in finalOptions"
