@@ -66,7 +66,7 @@ export default {
   watch: {
     value: {
       handler(val) {
-        if (val == null || val.name == null) {
+        if (val == null || val == "") {
           this.meta = {};
         } else {
           this.getMeta(val);
@@ -78,7 +78,8 @@ export default {
         if (val == null || val.name == null) {
           this.$emit("change", "");
         } else {
-          this.$emit("change", val.name);
+          let name = val.name;
+          this.$emit("change", name);
         }
       },
       deep: true
