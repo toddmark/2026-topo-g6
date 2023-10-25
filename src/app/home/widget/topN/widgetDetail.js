@@ -72,6 +72,7 @@ export default {
           { required: true, message: '请选择指标项', trigger: 'change' }
         ],
       },
+      resourceIdArr: [],
       indicatorOptions: [],
       metricsItemsColumns: [],
       orderTypeOptions: [{label: '升序', value: 'asc'}, {label: '降序', value: 'desc'}],
@@ -173,6 +174,9 @@ export default {
       this.form.indicatorId = null
       this.form.indicatorItem = ''
       this.form.indicatorItemLabel = ''
-    }
+    },
+    resourceIdArrChange(arr) {
+      this.form.resourceIds = arr.join(',')
+    },
   },
 };
