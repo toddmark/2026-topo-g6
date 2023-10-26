@@ -446,19 +446,19 @@
       "name": "trapSettingAdd",
       "path": "trapSettingAdd",
       "url": "monitor/moSetting/trapSetting/trapSettingAdd.vue",
-      "title": "新增Trap设置"
+      "title": "新增Trap告警"
     },
     {
       "name": "trapSettingEdit",
       "path": "trapSettingEdit/:id",
       "url": "monitor/moSetting/trapSetting/trapSettingEdit.vue",
-      "title": "编辑Trap设置"
+      "title": "编辑Trap告警"
     },
     {
       "name": "trapSettingDetail",
       "path": "trapSettingDetail/:id",
       "url": "monitor/moSetting/trapSetting/trapSettingDetail.vue",
-      "title": "Trap设置详情"
+      "title": "Trap告警详情"
     }
   ],
   "trap": [

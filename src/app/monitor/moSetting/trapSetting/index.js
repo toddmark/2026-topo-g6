@@ -59,6 +59,9 @@ export default {
         port: [
           { required: true, message: '请选择端口', trigger: 'change' }
         ],
+        validity: [
+          { required: true, message: '请输入保存时间', trigger: 'blur' }
+        ],
         // ip: [
         //   { required: true, message: '请选择IP', trigger: 'change' }
         // ],
