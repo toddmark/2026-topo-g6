@@ -8,8 +8,19 @@ function parseTableConfig(val, operation){
     stripe: false,
     operation: operation
   };
-  if(val != null && val.columns != null && val.columns.length > 0){
-    for(let col of val.columns){
+  if(val != null){
+    tableConfig.columns = buildColumns(val.columns);
+  }
+  if(tableConfig.columns.length == 0){
+    tableConfig.columns.push({name:"id", label: "ID"})
+  }
+  return tableConfig;
+}
+
+function buildColumns(raw){
+  let columns = [];
+  if(raw != null && raw.length > 0){
+    for(let col of raw){
       let column = {};
       if(col.parameters != null){
         column = JSON.parse(JSON.stringify(col.parameters));
@@ -22,13 +33,10 @@ function parseTableConfig(val, operation){
           console.log(ex);
         }
       }
-      tableConfig.columns.push(column);
+      columns.push(column);
     }
   }
-  if(tableConfig.columns.length == 0){
-    tableConfig.columns.push({name:"id", label: "ID"})
-  }
-  return tableConfig;
+  return columns
 }
 
 function isGroupType(type){

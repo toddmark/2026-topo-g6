@@ -1,12 +1,7 @@
 <template>
   <hite-collapse :value="['overview', 'setting']" class="form-table">
     <hite-collapse-item title="预览" name="overview">
-      <hite-static-table
-          ref="table"
-          :config="tableConfig"
-          :value="page"
-          v-if="showTable"
-        >
+      <hite-static-table ref="table" :config="tableConfig" :value="page" v-if="showTable">
       </hite-static-table>
     </hite-collapse-item>
     <hite-collapse-item title="设置" name="setting">

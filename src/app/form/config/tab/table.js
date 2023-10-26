@@ -160,14 +160,16 @@ export default {
   watch: {
     'form.tableConfig.columns': {
       handler(val) {
-        val && val.length > 0 && val.forEach((item, index) => {
-          this.rules['tableConfig.columns.'+index+'.name'] = [
-            { required: true, message: '请输入标识', trigger: 'blur' }
-          ]
-          this.rules['tableConfig.columns.'+index+'.label'] = [
-            { required: true, message: '请输入名称', trigger: 'blur' }
-          ]
-        })
+        // val && val.length > 0 && val.forEach((item, index) => {
+        //   this.rules['tableConfig.columns.'+index+'.name'] = [
+        //     { required: true, message: '请输入标识', trigger: 'blur' }
+        //   ]
+        //   this.rules['tableConfig.columns.'+index+'.label'] = [
+        //     { required: true, message: '请输入名称', trigger: 'blur' }
+        //   ]
+        // })
+        
+        this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
         this.config.columns = val
         this.showTable = false
         this.$nextTick(() => {
