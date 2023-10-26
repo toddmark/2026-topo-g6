@@ -134,7 +134,7 @@ export default {
           formDataService.page(this.formName, config).then(res => {
             if (res.status == 200) {
               for(let row of res.data.rows){
-                this.ids[id] = row;
+                this.ids[row.id] = row;
               }
               let data = Object.values(this.ids);
               for(let o of data){

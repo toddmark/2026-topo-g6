@@ -11,23 +11,23 @@ export default {
       list: list,
       config: {
         columns: [
-          { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
+          { name: 'arrow', label: "", type: 'expand', sortable: false, width: 50 },
           { name: "name", label: "标识", width: 200 },
-        { name: "label", label: "名称", width: 200 },
-        { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 }],
+          { name: "label", label: "名称", width: 200 },
+          { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 }],
         operation: {
           actions: [
             { name: "add", label: "新增", icon: "add", act: this.addRow },
             { name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
-          { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
+            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
         },
       },
       cConfig: {
-        tableHeight:400,
+        tableHeight: 400,
         columns: [{ name: "name", label: "标识", width: 200 },
         { name: "label", label: "名称", width: 200 },
-        // { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },
-      ],
+          // { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },
+        ],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
           { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
@@ -38,7 +38,7 @@ export default {
         data: {},
         visible: false
       },
-      edit:{
+      edit: {
         name: "",
         data: {},
         visible: false
@@ -74,20 +74,20 @@ export default {
       this.add.parent = row.name;
       this.add.visible = true;
     },
-    confirmAdd(){
+    confirmAdd() {
       service.create(this.add.data, this.add.parent).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.load();
           this.closeAdd();
-        }else{
+        } else {
           this.$error("新增失败", res);
         }
-      }).then( err => {
+      }).then(err => {
         this.$error("新增失败", err)
       })
       this.closeAdd();
     },
-    closeAdd(){
+    closeAdd() {
       this.add.visible = false;
       this.add.data = {};
       this.add.parent = null;
@@ -97,10 +97,10 @@ export default {
       this.edit.data = row;
       this.edit.visible = true;
     },
-    confirmEdit(){
+    confirmEdit() {
       this.closeEdit();
     },
-    closeEdit(){
+    closeEdit() {
       this.edit.visible = false;
       this.edit.name = "";
       this.edit.data = {};
