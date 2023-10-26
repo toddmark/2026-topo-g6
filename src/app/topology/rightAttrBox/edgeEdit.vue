@@ -10,7 +10,7 @@
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
-            :disabled="true"
+            :disabled="form.shape === 'quadratic'"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -23,10 +23,9 @@
         </el-form-item>
         <el-form-item label="实/虚线">
           <el-select
-            v-model="form.type"
+            v-model="form.style.lineDash"
             @change="updateNodeInfo"
             placeholder="请选择"
-            :disabled="true"
           >
             <el-option
               v-for="item in typeOptions"
@@ -37,7 +36,7 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="箭头">
+        <!-- <el-form-item label="箭头">
           <el-select
             v-model="form.config.arrow"
             placeholder="请选择"
@@ -51,20 +50,21 @@
             >
             </el-option>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="粗细">
           <el-slider
-            :disabled="true"
-            v-model="form.config.lineWidth"
+            v-model="form.style.lineWidth"
             @change="updateNodeInfo"
+            :step="0.1"
             :min="1"
-            :max="5"
+            :max="4"
           ></el-slider>
         </el-form-item>
       </hite-collapse-item>
       <hite-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
           <resource-select
+            meta="Link"
             v-model="form.resourceId"
             @change="resourceChange"
           ></resource-select>
@@ -76,6 +76,7 @@
 
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
+import { edgesToG6 } from "../g6Assets/utils";
 
 export default {
   name: "TopoEdgeEdit",
@@ -85,15 +86,17 @@ export default {
 
   data() {
     return {
+      name: ["1", "2", "3", "4"],
       shapeOptions: [
-        { value: "1", label: "直线" },
-        { value: "2", label: "弧线" },
-        { value: "3", label: "折线" },
-        { value: "4", label: "三次贝塞尔曲线" },
+        { value: "line", label: "直线" },
+        { value: "arc", label: "弧线" },
+        { value: "polyline", label: "折线" },
+        { value: "quadratic", label: "平行边" },
+        { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
-        { value: "quadratic", label: "实线" },
-        { value: "2", label: "虚线" },
+        { value: 1, label: "实线" },
+        { value: 4, label: "虚线" },
       ],
       arrowOptions: [
         { value: 1, label: "无" },
@@ -104,20 +107,24 @@ export default {
       form: {
         label: "",
         shape: "",
-        type: "",
         config: {
           arrow: "",
         },
+        style: {
+          lineWidth: 1,
+          lineDash: 1,
+        },
       },
+      topoConfig: {},
     };
   },
 
   mounted() {},
 
   methods: {
-    updateForm(item) {
+    updateForm(item, topoConfig) {
+      this.topoConfig = topoConfig;
       if (item) {
-        console.log("🚀 ~ updateForm ~ item:", item);
         this.form = { ...item };
         if (!this.form.config) {
           this.form.config = {
@@ -130,7 +137,9 @@ export default {
     },
     handleChange(val) {},
     updateNodeInfo() {
-      this.$emit("updateNodeInfo", this.form);
+      // 更新单个节点的画布信息
+      const result = edgesToG6([this.form], this.topoConfig)[0];
+      this.$emit("updateNodeInfo", result);
     },
     resourceChange(id, val) {
       this.form.resourceClass = val.metaClass;

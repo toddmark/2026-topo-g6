@@ -67,7 +67,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                  <el-row>
+                  <el-row v-if="form.parentId != null">
                     <el-col :span="12">
                       <hite-form-item label="组织分类" prop="category">
                         <hite-select v-model="form.category" enum="sso_org_type" :disabled="!edite" :placeholder="edite? '请选择':''"></hite-select>
@@ -94,7 +94,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="用户" :visible.sync="dialogPersonVisible" width="1275px" height="80%" destroy-on-close>
+    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%" destroy-on-close>
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">

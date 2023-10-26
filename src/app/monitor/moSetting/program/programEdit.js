@@ -93,7 +93,8 @@ export default {
               metricsService.getMetricsByResourceClassAndName(item.resourceClass, item.indicator).then(res => {
                 if (res.status === 200) {
                   const metrics = res.data
-                  item.indicatorLabel = metrics.label
+                  this.$set(item, 'indicatorLabel', metrics.label)
+                  // item.indicatorLabel = metrics.label
                   if(!item.conditions || !item.conditions.filters || item.conditions.filters.length === 0) {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
                   } else {
@@ -105,7 +106,7 @@ export default {
               })
               if(!this.properties[item.resourceClass]) {
                 this.properties[item.resourceClass] = []
-                let res = this._getMetaClass(item.resourceClass);
+                let res = this.__getMetaClass(item.resourceClass);
                 if (JSON.stringify(res.properties) == "{}") {
                   this.$message.error(item.resourceClass + "里没有field值")
                 } else {
@@ -230,7 +231,7 @@ export default {
       this.$set(this.switchStatus, this.newMetricsForm.resourceClass+ '#' +this.newMetricsForm.indicator, false)
       if(!this.properties[this.newMetricsForm.resourceClass]) {
         this.properties[this.newMetricsForm.resourceClass] = []
-        let res = this._getMetaClass(this.newMetricsForm.resourceClass)
+        let res = this.__getMetaClass(this.newMetricsForm.resourceClass)
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
         } else {

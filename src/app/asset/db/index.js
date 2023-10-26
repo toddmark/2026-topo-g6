@@ -142,8 +142,21 @@ export default {
     addClick() {
       this.$toPage({ name: "assetAdd", params: { meta: this.currentNode.name }, query: { form: this.formName } });
     },
-    batchDelete() {
-      
+    batchDelete() {      
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$warn("请选择需要删除的资产!");
+        return
+      }
+      formDataService.deletes(this.formName, selection).then(res => {
+        if (res.status == 200) {
+          this.$deleteInfo(res.data);
+        } else {
+          this.$error("删除失败", res);
+        }
+      }).catch(err => {
+        this.$error("删除失败", err);
+      })
     },
     batchDelSelResource() {
       let selection = this.$refs.selResourceTable.getSelection()
@@ -184,7 +197,7 @@ export default {
       this.$toPage({ name: "assetEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
     },
     deleteAction(row) {
-      formDataService.deleteOne(this.formName, row.id).then(res => {
+      formDataService.deletes(this.formName, row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
         } else {
@@ -245,7 +258,7 @@ export default {
           let data = this.$refs.tree.getCurrentNode();
           let node = this.$refs.tree.getNode(data);
           if (node != null) {
-            this.formName = this._getMetaForm(node.data.name, "ASSET", "config");
+            this.formName = this.__getMetaForm(node.data.name, "ASSET", "config");
             formService.get(this.formName).then(res => {
               if (res.status == 200) {
   
@@ -255,7 +268,7 @@ export default {
                     { name: "delete", label: "删除", icon: "delete", act: this.rowAction }
                   ]
                 };
-                let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+                let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
                 tableConfig.refresh = { topics: "meta_object_asset_change" };
                 this.tableConfig = tableConfig;
                 this.$refs.table.reloadData()

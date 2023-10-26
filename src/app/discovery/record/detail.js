@@ -23,7 +23,7 @@ export default {
         if(data.metaClass == "Resource"){
           label = "所有";
         }else{
-          label = this._getMetaLabel(data.metaClass);
+          label = this.__getMetaLabel(data.metaClass);
         }
         return label + " (" + data.count + ")" 
       } },
@@ -57,7 +57,7 @@ export default {
         if (res.status == 200) {
           this.record = res.data;
           if (this.record.status != "processing") {
-            this.cost = this._formatDuration(this.record.startTime, this.record.endTime);
+            this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);
           }
         } else {
           this.$error("读取失败", res);
@@ -125,12 +125,12 @@ export default {
     refresh(){
       this.load();
       if (this.record.status == "processing") {
-        this.cost = this._formatDuration(this.record.startTime);
+        this.cost = this.__formatDuration(this.record.startTime);
       }
     },
     refreshCost() {
       if (this.record.status == "processing") {
-        this.cost = this._formatDuration(this.record.startTime);
+        this.cost = this.__formatDuration(this.record.startTime);
       }
     },
     metaChange(data,node,c) {
@@ -163,6 +163,7 @@ export default {
       let selection = this.$refs.table.getSelection();
       let arr = [];
       if(selection.length == 0) {
+        this.$warn("请选择需要导入的数据!");
         return;
       }
       for(let s of selection){
@@ -187,14 +188,14 @@ export default {
         let node = this.$refs.tree.getNode(data);
         if (node != null) {
           this.tableLoaded = true;
-          this.formName = this._getMetaForm(node.data.metaClass, "RESOURCE", "config");
+          this.formName = this.__getMetaForm(node.data.metaClass, "RESOURCE", "config");
           // formService.get(this.formName).then(res => {
           //   if (res.status == 200) {
           //     let operation = {
           //       actions: [
           //         { name: "delete", label: "删除", icon: "&#xe65c;", act: this.rowAction }]
           //     };
-          //     let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+          //     let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
           //     this.tableConfig = tableConfig;
           //     this.tableLoaded = true;
           //   }

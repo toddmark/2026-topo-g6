@@ -104,7 +104,22 @@
           this.ip4 = e.target.value
         }
         this.$emit('change', this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4)
-      }
+      },
+      validate(){
+        if(this.ip1 == null || this.ip1 == ""){
+          return false;
+        }
+        if(this.ip2 == null || this.ip2 == ""){
+          return false;
+        }
+        if(this.ip3 == null || this.ip3 == ""){
+          return false;
+        }
+        if(this.ip4 == null || this.ip4 == ""){
+          return false;
+        }
+        return true;
+      },
     }
   };
 </script>
@@ -114,9 +129,25 @@
     justify-content: flex-start;
     align-items: center;
     overflow: auto;
+    background: var(--input-bg-color);
+    border: 1px solid var(--basic-border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+    &:hover {
+      border-color: var(--input__inner-hover-border);
+    }
+
+    &[disabled],
+    &[readonly] {
+      color: var(--input__inner-disabled-color);
+      background: var(--input__inner-disabled-bg);
+      border-color: var(--input__inner-disabled-border);
+      cursor: default;
+    }
     .native-input {
       flex: 1;
       min-width: 30px;
+      border: none;
     }
     .dot {
       display: inline-block;
@@ -125,7 +156,7 @@
       line-height: 30px;
       margin-left: 3px;
       margin-right: 3px;
-      color: var(--input__inner-color);
+      color: var(--basic-font-color);
       text-align: center;
     }
   }

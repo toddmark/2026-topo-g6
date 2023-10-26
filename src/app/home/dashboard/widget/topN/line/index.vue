@@ -109,10 +109,12 @@
                 type: 'line',
                 symbolSize: 4,
                 areaStyle: {},
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                },
-                data: this.form.map(im => [im.label, im.value])
+                data: this.form.map(im => ({
+                  value: [im.label, im.value],
+                  label: {
+                    show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  }
+                }))
               }
             }
             this.myChart.setOption(this.options, true)
@@ -138,7 +140,12 @@
             this.unit = res.data[0].unit
             this.options.title.subtext = this.unit
             this.options.xAxis.data = this.form.map(item => item.label)
-            this.options.series.data = this.form.map(im => [im.label, im.value])
+            this.options.series.data = this.form.map(im => ({
+              value: [im.label, im.value],
+              label: {
+                show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              }
+            }))
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);

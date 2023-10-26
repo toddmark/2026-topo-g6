@@ -2,12 +2,13 @@
 body.dark {
 
   // 一般变量名
-  --main-content-bg-color: #2C303B;
   --text-color: #eee;
   --text-color-hover: #147BF4;
   --text-color-hover20: rgba(20,123,244,0.2);
   --test-image: url('https://gd-hbimg.huaban.com/bc822338379d298b4820e02cee47a9b95ac6f34a55873a-2PX28W_fw658webp');
   --basic-font-color: #FFFFFF;
+  --basic-border-color: #495778;
+  --basic-bg-color: #2C303B;
 
 /*
   组件变量名
@@ -15,7 +16,6 @@ body.dark {
 
   //* button
   --el-button--default-bg: #5F6B7A;
-  --el-button--default-color: #FFFFFF;
   --el-button--default-border: 0 none;
   --el-button--default-active-bg: #5F6B7A;
   --el-button--primary-bg: #147BF4;
@@ -25,8 +25,6 @@ body.dark {
 
   //* input
   --input-bg-color: #21242C;
-  --input-border-color: #495778;
-  --input__inner-color: #FFFFFF;
   --input__inner-hover-border: #8B9CC2;
   --input__inner-focus-border: #147BF4;
   --input__inner-disabled-color: rgba(255, 255, 255, 0.6);
@@ -34,10 +32,7 @@ body.dark {
   --input__inner-disabled-border: #556487;
 
   //* select
-  --select-el-input__inner-color: #fff;
   --select-el-input__inner-bg: #21242C;
-  --select-el-input__inner-border: #495778;
-  --select-el-input__inner-readonly-color: #fff;
   --select-el-input__inner-readonly-bg: #21242C;
   --select-el-input__inner-readonly-border: #495778;
   --select-el-input__inner-hover-border: #8B9CC2;
@@ -48,7 +43,6 @@ body.dark {
   --select-dropdown__item-hover-bg: rgba(20,123,244,0.4);
 
   //* tree
-  --el-tree-node__content-color: #fff;
   --el-tree-node__content-active-color: #39ADFF;
   --el-tree-node__content-hover-color: #fff;
   --el-tree-node__content-active-bg: #234E85;
@@ -61,25 +55,26 @@ body.dark {
   --el-radio-button__inner-active-bg:#147BF4;
   --el-radio-button__inner-color: #FFFFFF;
   --el-radio-button__inner-active-color: #FFFFFF;
+  --el-radio__inner-bg:rgba(255,255,255,0.9);
+  --el-radio__inner-border: 1px solid #46A0FC;
+  --el-radio__inner-checked-bg:#46A0FC;
+  --el-radio__inner-checked-border: none;
+
+  --el-radio__inner-disabled-bg:#F5F5F5;
+  --el-radio__inner-disabled-border: 1px solid #D9D9D9;
+  --el-radio__inner-disabled-checked-bg:#5485BF;
+  --el-radio__inner-disabled-checked-border: none;
+
+
 
   //* table
-  --pagination-before-bg: #3D4355;
-  --filter-group-add-row-color: #fff;
-  --filter-group-add-row-border-color: #495778;
+  --pagination-before-border-color: #3D4355;
   --pagination-color: rgba(255,255,255,0.6);
-  --pagination-active-color: #FFFFFF;
   --static-table-wrapper-border-color: #20242F;
-  --el-table__empty-block-bg: #2C303B;
   --el-table__body-tr-hover-td-bg: #3B404D;
   --header-row-class-name-bg: #414654;
-  --header-row-class-name-color: #FFFFFF;
   --header-row-class-name-border-color: #20242F;
-  --row-class-name-bg: #2C303B;
-  --row-class-name-color: #FFFFFF;
-  --el-table__expanded-cell-bg: #2C303B;
-  --el-table__expanded-cell-hover-bg: #2C303B;
   --headerCellClassName-checkbox__inner-bg: #E4EAEF;
-  --headerCellClassName-checkbox__inner-border: #495778;
   --headerCellClassName-is-checked-checkbox__inner-bg: #147BF4;
   --headerCellClassName-is-checked-checkbox__inner-border: #147BF4;
 
@@ -92,23 +87,23 @@ body.dark {
   --top-nav-active-color: #fff;
   --left-menu-bg: #22242F;
   --left-menu-item-active-bg: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
-  --left-menu-item-color: #fff;
   --left-menu-item-active-color: #fff;
-  --left-menu-item-active-shadow: inset -3px 0px 0px 0px #147BF4;
+  --left-menu-item-active-shadow: inset -2px 0px 0px 0px #147BF4;
+  --left-menu-item-hover-bg: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+  --left-menu-item-hover-color: #FFFFFF;
+  --left-menu-item-hover-shadow: inset -2px 0px 0px 0px #147BF4;
+  --left-menu-popper-menu-bg: #22242F;
+  --left-menu-popper-menu-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5);
+  --left-menu-popper-menu-item-active-bg: rgba(4, 89, 189, 0.3);
 
   //* collapse
   --el-collapse-item-border-color:#3D4355;
   --el-collapse-item__header-bg:#262A35;
-  --el-collapse-item__header-color:#FFFFFF;
   --el-collapse-item__header-border-color:#3D4355;
-  --el-collapse-item__wrap-bg:#2C303B;
 
   //* filter-panel
   --filter-panel-node-label-bg: #20232B;
   --filter-panel-el-tree-node-bg: #272B35;
-
-  //* form
-  --el-form-item__label-color: #FFFFFF;
 
   //* dialog
   --el-dialog__header-bg: #363A43;
@@ -118,15 +113,11 @@ body.dark {
   --el-dialog__footer-bg: #363A43;
   --el-dialog__footer-border-top: #20242F;
 
-  //* popover
-  --popover-bg-color: #2c303b;
-
   //* 滚动条
   --scrollbar-track-bg: #3B3F4B;
   --scrollbar-thumb-bg: #565D6F;
 
   //* 顶部右侧个人中心
-  --msg-card-bg: #2C303B;
   --msg-card-box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.25);
   --msg-card-border-color: #3E4455;
   --msg-card__header_border-bottom: #3D4355;
@@ -136,13 +127,11 @@ body.dark {
   --right-main-section-border-left: #343A45;
   --breadcrumb-nav-bg: #14161A;
   --breadcrumb-nav-bg-border-color: #343A45;
-  --bread_title-color: #FFFFFF;
 
   --tags-view-bg: #1E2128;
   --tags-view-item-bg: #21242C;
   --tags-view-item-active-bg: #464D5A;
   --tags-view-border-color: #3D4355;
-  --tags-view-item-color: #ffffff;
   --tags-view-item-active-color: #ffffff;
   --tags-view-switch-icon-color: #FFFFFF;
   --tags-view-switch-icon-inactive-color: #A6A7AB;
@@ -152,14 +141,12 @@ body.dark {
   --tags-view-custom-menu-ul-li-color: #FFFFFF;
 
   // * page-layout
-  --main-wrapper-bg: #2C303B;
   --leftside-body-bg: #2C303B;
-  --rightside-body-bg: #2C303B;
   --leftside-body-border-color: #3D4355;
 
   //* 仪表盘
   --dashboard-widget-item-header-bg: #262A35;
-  --dashboard-widget-item-body-bg: #2C303B;
+  --dashboard-widget-item-header-hide-bg: rgba(38,42,53,0.7);
   --dashboard-widget-item-border: #3D4355;
   --dashboard-action-box-bg: #313541;
   --dashboard-action-box-hover-bg: rgba(49,53,65,0.8);

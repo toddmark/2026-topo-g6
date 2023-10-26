@@ -40,7 +40,7 @@ export default {
     };
   },
   created() {
-    let form = this._getMetaForm(this.meta, this.template, "config");
+    let form = this.__getMetaForm(this.meta, this.template, "config");
     if(this.formName != null && this.formName != ""){
       form = this.formName;
     }
@@ -52,7 +52,7 @@ export default {
     loadTableConfig(){      
       formService.get(this.name).then(res => {
         if (res.status == 200) {
-          let tableConfig = this._parseTableConfig(res.data.tableConfig, {});
+          let tableConfig = this.__parseTableConfig(res.data.tableConfig, {});
           tableConfig.limit = this.limit;
           this.tableConfig = tableConfig;
         }

@@ -1,11 +1,11 @@
 <template>
   <div>
-    <hite-mul-clear-input :items="meta" paramKey="name" paramLabel="label"
+    <hite-reference :items="meta" paramKey="name" paramLabel="label"
       @closeItem="deleteMeta" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
-    </hite-mul-clear-input>
+    </hite-reference>
     <hite-input v-model="this.meta.label" readonly v-else/>
     <el-dialog :visible.sync="select.show" title="选择类型" width="65%" top="9vh" :close-on-click-modal="false"
       :close-on-press-escape="false" append-to-body>
@@ -66,7 +66,7 @@ export default {
   watch: {
     value: {
       handler(val) {
-        if (val == null || val.name == null) {
+        if (val == null || val == "") {
           this.meta = {};
         } else {
           this.getMeta(val);
@@ -78,7 +78,8 @@ export default {
         if (val == null || val.name == null) {
           this.$emit("change", "");
         } else {
-          this.$emit("change", val.name);
+          let name = val.name;
+          this.$emit("change", name);
         }
       },
       deep: true

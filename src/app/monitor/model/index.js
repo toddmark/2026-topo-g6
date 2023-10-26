@@ -5,7 +5,7 @@ export default {
   computed: {
   },
   data() {
-    let list = this._getOptions("network_manufacturer");
+    let list = this.__getOptions("network_manufacturer");
     return {
       current: "Hirschmann",
       list: list,
@@ -23,7 +23,7 @@ export default {
         },
       },
       cConfig: {
-        tableHeight:200,
+        tableHeight:400,
         columns: [{ name: "name", label: "标识", width: 200 },
         { name: "label", label: "名称", width: 200 },
         // { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },

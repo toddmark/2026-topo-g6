@@ -1,7 +1,7 @@
 <template>
   <el-radio-group
     v-model="selValue"
-    :size="size"
+    size="mini"
     :fill="fill"
     :textColor="textColor"
     :disabled="disabled"
@@ -39,7 +39,7 @@ export default {
     },
     size: {
       type: String,
-      default: "mini",
+      default: "medium",
     },
     enum: {
       type: String,

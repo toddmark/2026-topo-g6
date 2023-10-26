@@ -145,7 +145,7 @@ echarts.registerTheme('hiteTheme', {
       "hideOverlap": true,
     },
     "splitLine": {
-      "show": true,
+      "show": false,
       "lineStyle": {
         "color": [
           "#DEDEDE"

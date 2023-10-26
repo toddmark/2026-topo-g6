@@ -6,6 +6,7 @@ import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
 import fileService from "@/api/file/fileService.js";
+import trapSettingService from '@/api/monitor/trapSettingService.js';
 
 export default {
   name: 'alarmDetail',
@@ -85,7 +86,24 @@ export default {
       },
       indicatorItemPage: [],
       showfilterPanel: true,
-      fileCategory: 'alarm'
+      fileCategory: 'alarm',
+      snmpOptions: [{
+        label: 'V1',
+        value: 'V1'
+      }, {
+        label: 'V2C',
+        value: 'V2C'
+      }],
+      trapTableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "key", label: "键", width: 120, sortable: false },
+          { name: "value", label: "值", width: 120, sortable: false },
+          { name: "description", label: "描述", width: 180, sortable: false }
+        ],
+        sort: {},
+      },
+      variableList: []
     }
   },
   created() {
@@ -99,13 +117,40 @@ export default {
         if(res.status == 200) {
           this.form = res.data? res.data: {}
           if(res.data) {
-            this.$set(this.form, 'duration', this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.alarmTime))
-            this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
+            this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
+            this.form.alarmType != 'trap' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
           }
           if(this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
           } else {
             this.isBeeper = false
+          }
+          if(this.form.alarmType == 'trap') {
+            this.variableList = []
+            if(this.form.trapInfo && this.form.trapInfo.variable != null) {
+              this.form.trapInfo.variable = JSON.parse(this.form.trapInfo.variable)
+              for (let [k, v] of Object.entries(this.form.trapInfo.variable)) {
+                this.variableList.push({
+                  key: k,
+                  value: v,
+                  description: ''
+                })
+              }
+              trapSettingService.getTrapSetting().then(res => {
+                if(res.status == 200) {
+                  if(res.data.config != null) {
+                    this.variableList.forEach(v => {
+                      if(Object.hasOwn(res.data.config, v.key)) {
+                        v.description = res.data.config[v.key]
+                      }
+                    })
+                  }
+                } else {
+                  this.$message.error(res.message);
+                }
+              })
+            }
+            this.showfilterPanel = true
           }
         } else {
           this.$message.error(res.message);
@@ -237,7 +282,7 @@ export default {
     },
     refreshDuration() {
       if(this.form) {
-        this.form.duration = this.alarmDuration(this.form.alarmStatus == 'ALARM'? new Date().getTime(): this.form.recoverTime, this.form.alarmTime)
+        this.form.duration = this.__formatDuration(this.form.alarmTime, this.form.recoverTime)
         if(this.form.alarmStatus == 'ALARM') {
           this.isBeeper = true
         } else {

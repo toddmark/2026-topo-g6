@@ -136,11 +136,14 @@
           },
           series: {
             type: 'line',
+            symbolSize: 4,
             areaStyle: {},
-            label: {
-              show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-            },
-            data: this.form.map(im => [im.name, im.value])
+            data: this.form.map(im => ({
+              value: [im.name, im.value],
+              label: {
+                show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              }
+            }))
           }
         }
         this.myChart.setOption(this.options, true)

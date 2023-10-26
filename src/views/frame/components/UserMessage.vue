@@ -26,21 +26,21 @@
               <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
               <div class="msg-content-text">
                 <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
-                <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+                <div><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
               </div>
             </div>
             <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click="() => clickAlarm(item)">
               <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
               <div class="msg-content-text">
                 <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-                <div><span class="content-label">告警消息：</span><span>{{ item.title }}</span></div>
+                <div><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
               </div>
             </div>
             <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'" @click="() => clickAlarm(item)">
               <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
               <div class="msg-content-text">
                 <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
-                <div><span class="content-label">通知消息：</span><span>{{ item.title }}</span></div>
+                <div><span class="content-label">通知消息：</span><span class="content-info">{{ item.title }}</span></div>
               </div>
             </div>
           </div>
@@ -227,7 +227,7 @@ export default {
     right: 2px; 
     z-index: 99;
     padding: 8px 16px 16px 16px;
-    background: var(--main-wrapper-bg);
+    background: var(--basic-bg-color);
     box-shadow: var(--msg-card-box-shadow);
     border: 1px solid var(--msg-card-border-color);
 
@@ -254,9 +254,11 @@ export default {
     }
     .msg-body {
       max-height: 462px;
-      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
       .notice-message {
         border-radius: 4px;
+        padding-right: 4px;
         width: 360px;
         &:not(&:last-of-type) {
           margin-bottom: 8px;
@@ -280,8 +282,13 @@ export default {
             font-weight: 400;
             color: var(--basic-font-color);
             line-height: 26px;
+            flex: 1;
+            overflow: hidden;
             .content-label {
               font-weight: 600;
+            }
+            .content-info {
+              word-wrap: break-word;
             }
           }
         }

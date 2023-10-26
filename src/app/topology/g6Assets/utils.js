@@ -1,6 +1,6 @@
 import { topoNodeData } from "../constant";
 
-
+// 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
@@ -14,18 +14,34 @@ const nodesToServer = (g6NodesData) => {
     } else {
       tempItem = { ...tempItem, id };
     }
+
     tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
-    result.push(tempItem);
+    if (tempItem.comboId) {
+      tempItem.parentId = parseInt(tempItem.comboId);
+    } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
+      tempItem.parentId = 0;
+    }
+
+    // 过滤悬浮背景节点
+    const notTrueNodeIds = ["floatImgNode"];
+    if (!notTrueNodeIds.includes(id)) {
+      result.push(tempItem);
+    }
   });
   return result;
 }
 
+// 表结构到节点对象
 const nodesToG6 = (serverNodesData) => {
   const result = [];
   const allX = [];
   const allY = [];
   serverNodesData.forEach((item) => {
-    const { x, y, width, height, img, label, id, config } = item;
+    const { x, y, width, height, img, label, id, config, type } = item;
+    if (type === "group") {
+      // combos 类型需要另外处理
+      return;
+    }
     allX.push(x);
     allY.push(y);
     if (!config) {
@@ -38,6 +54,9 @@ const nodesToG6 = (serverNodesData) => {
     };
     node.type = item.type === 'node' ? "topo-node" : "";
     node.img = img || topoNodeData.img;
+    if (node.parentId) {
+      node.comboId = node.parentId.toString();
+    }
     result.push(node);
   });
 
@@ -63,28 +82,31 @@ const nodesToG6 = (serverNodesData) => {
 
 const TYPES_LINE = ["", "quadratic", "polyline"];
 
+// 链路对象到表结构
 const edgesToServer = (g6EdgesData) => {
   const result = [];
   g6EdgesData.forEach(item => {
-    const { id, source, target, type } = item.getModel();
+    const { id, source, target, type, style } = item.getModel();
     let tempLine = {
       ...item.getModel(),
-      // 官方文档说默认值是 line，但是我这里获取的却是 quadratic, 是因为 G6.Util.processParallelEdges(edges) 会将线统一处理
-      // https://g6.antv.antgroup.com/api/items/edge-properties
-      type: type === 'quadratic' ? "1" : "2"
     }
+    // source
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
     } else if (source.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempFromId = source;
     }
+
+    // target
     if (!isNaN(parseInt(target))) {
       tempLine.toId = Number(target);
     } else if (target.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempToId = target;
     }
+
+    // id
     if (!isNaN(parseInt(id))) {
       tempLine = {
         ...tempLine,
@@ -93,22 +115,51 @@ const edgesToServer = (g6EdgesData) => {
     } else {
       delete tempLine.id
     }
-    tempLine.type = type === "quadratic" ? "1" : "2";
+
+    if (style) {
+      if (style.lineDash instanceof Array) {
+        style.lineDash = style.lineDash[0];
+      }
+    }
+
+    if (type === "quadratic") {
+      tempLine.shape = "quadratic";
+    }
     result.push(tempLine);
   })
   return result;
 }
 
-const edgesToG6 = (serverEdgesData) => {
+// 表结构到链路对象
+const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    const { id, fromId, toId, fromResourceId, toResourceId, type } = item;
+    const { shape, style, id, fromId, toId, fromResourceId, toResourceId, type } = item;
+
+    let tempId = "";
+    if (id === undefined) {
+      tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
+    } else {
+      tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
+    }
+
     let edge = {
       ...item,
-      id: `${id || resourceId}-edge`,
+      id: tempId,
       source: fromId?.toString() || fromResourceId?.toString(),
       target: toId?.toString() || toResourceId?.toString(),
-      type: type === "1" ? "quadratic" : "",
+      type: shape,
+      style: {
+        ...style,
+        lineWidth: style?.lineWidth || 1,
+        lineDash: style?.lineDash === 1 ? 1 : [style?.lineDash],
+        stroke: "#5dbc50"
+      },
+      labelCfg: {
+        style: {
+          fill: topoConfig.labelColor,
+        },
+      },
     }
     result.push(edge);
   })
@@ -191,10 +242,89 @@ const getAlignType = (type, nodeItems) => {
   return result;
 }
 
+
+const combosToServer = (g6CombosData) => {
+  const result = [];
+  g6CombosData.forEach(item => {
+    const { x, y, width, height, img, label, type, id } = item.getModel();
+
+    let tempItem = {
+      ...item.getModel()
+    };
+
+    if (id.includes("temp")) {
+      tempItem.tempId = tempItem.id;
+      delete tempItem.id
+    } else {
+      tempItem = { ...tempItem, id };
+    }
+
+    if (type === "topo-combo") {
+      tempItem.type = "group";
+    }
+
+    if (tempItem.collapsedSubstituteIcon) {
+      tempItem.style.collapsedSubstituteIcon = tempItem.collapsedSubstituteIcon;
+    }
+
+    const collapsed = tempItem.collapsed ? true : false;
+    if (tempItem.config && typeof tempItem.config === "object") {
+      tempItem.config.collapsed = collapsed;
+    } else {
+      tempItem.config = {
+        collapsed: collapsed
+      }
+    }
+
+    if (!tempItem.img) {
+      tempItem.img = "topology_group_default";
+    }
+    result.push(tempItem);
+  })
+
+  return result;
+}
+
+const combosToG6 = (serverCombosData, topoConfig) => {
+  const result = [];
+  serverCombosData.forEach(item => {
+    if (item.type !== "group") {
+      return;
+    }
+    const { id, collapsed, config, showLabel } = item;
+
+    let combo = {
+      ...item,
+      // keycode
+      id: id.toString(),
+      labelCfg: {
+        style: {
+          fill: topoConfig.labelColor,
+        },
+      },
+    }
+
+    if (combo.type === "group") {
+      combo.type = "topo-combo";
+    }
+    if (combo.style.collapsedSubstituteIcon) {
+      combo.collapsedSubstituteIcon = combo.style.collapsedSubstituteIcon;
+    }
+    if (config) {
+      combo.collapsed = config.collapsed ? true : false;
+    }
+    result.push(combo);
+  });
+
+  return result;
+}
+
 export {
   nodesToServer,
   nodesToG6,
   edgesToServer,
   edgesToG6,
+  combosToServer,
+  combosToG6,
   getAlignType,
 }

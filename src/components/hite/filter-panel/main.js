@@ -35,6 +35,10 @@ export default {
       },
       required: false
     },
+    columnType: {
+      type: String,
+      default: 'select'
+    }
   },
   data() {
     return {
@@ -77,7 +81,7 @@ export default {
           v = col.name;
         }
         if (v === val) {
-          let type = this._parseColumnType(col);
+          let type = this.__parseColumnType(col);
           if (type) {
             this.$set(data, 'type', type)
             // if (type === 'enum') {

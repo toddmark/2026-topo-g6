@@ -336,7 +336,7 @@ export default {
     async logout() {
       console.log('Userbar logout');
       await this.$store.dispatch('user/userLogout')
-      this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+      this.$router.push(`/login`)
     },
     popLogout() {
       this.$confirm('确认退出登录吗?', '提示', {

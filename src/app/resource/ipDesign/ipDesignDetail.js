@@ -61,8 +61,9 @@ export default {
       ip5: undefined,
       ipDesignVisible: false,
       ipDesignForm: {
-        ipRangeStart: '',
-        ipRangeEnd: ''
+        // ipRangeStart: '',
+        // ipRangeEnd: '',
+        range: ''
       },
       ipDesignRules: {
       },
@@ -92,14 +93,16 @@ export default {
       }, true)
     },
     createIP() {
-      this.ipDesignForm.ipRangeStart = this.form.ip
-      this.ipDesignForm.ipRangeEnd = ''
-      const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): []
-      this.ip1 = ipRanges[0]||''
-      this.ip2 = ipRanges[1]||''
-      this.ip3 = ipRanges[2]||''
-      this.ip4 = ipRanges[3]||''
-      this.ip5 = this.ipDesignForm.ipRangeEnd
+      // this.ipDesignForm.ipRangeStart = this.form.ip
+      // this.ipDesignForm.ipRangeEnd = ''
+      // const ipRanges = this.ipDesignForm.ipRangeStart? this.ipDesignForm.ipRangeStart.split('.'): []
+      // this.ip1 = ipRanges[0]||''
+      // this.ip2 = ipRanges[1]||''
+      // this.ip3 = ipRanges[2]||''
+      // this.ip4 = ipRanges[3]||''
+      // this.ip5 = this.ipDesignForm.ipRangeEnd
+      // this.ipDesignVisible = true
+      this.ipDesignForm.range = ''
       this.ipDesignVisible = true
     },
     focusValid(e, num) {
@@ -165,19 +168,19 @@ export default {
       }
     },
     confirmIpDesign() {
-      if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == '' 
-        || this.ip4 == null || this.ip4 == '' || this.ip5 == null || this.ip5 == ''
-      ) {
-        this.$message({
-          message: '请输入完整的IP规划！',
-          type: 'warning'
-        });
-        return
-      }
-      this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
-      this.ipDesignForm.ipRangeEnd = this.ip5
+      // if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == '' 
+      //   || this.ip4 == null || this.ip4 == '' || this.ip5 == null || this.ip5 == ''
+      // ) {
+      //   this.$message({
+      //     message: '请输入完整的IP规划！',
+      //     type: 'warning'
+      //   });
+      //   return
+      // }
+      // this.ipDesignForm.ipRangeStart = (this.ip1 || this.ip2 || this.ip3 || this.ip4)? this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4: ''
+      // this.ipDesignForm.ipRangeEnd = this.ip5
       ipDesignService.addIpDesign({
-        ipRange: this.ipDesignForm.ipRangeStart + '/' + this.ipDesignForm.ipRangeEnd
+        ipRange: this.ipDesignForm.range
       }).then(res => {
         if(res.status === 200) {
           this.$message({
@@ -185,6 +188,7 @@ export default {
             type: 'success'
           });
           this.ipDesignVisible = false
+          this.ipDesignForm.range = ''
           this.getIpDesign()
         } else {
           this.$message.error(res.message);

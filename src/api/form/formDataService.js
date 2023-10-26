@@ -23,9 +23,21 @@ const get = (form, id) => {
 }
 
 //通过标识查询
-const deleteOne = (form, ids) => {
+const deletes = (form, data) => {
+  let array = [];
+  if(Array.isArray(data)){
+    for(let item of data){
+      if(item.id == null){
+        array.push(item);
+      }else{
+        array.push(item.id);
+      }
+    }
+  }else{
+    array = [data];
+  }
   return opsRequest({
-    url: 'api/v1/form_data/' + form + '/' + ids,
+    url: 'api/v1/form_data/' + form + '/' + array.join(","),
     method: 'delete'
   })
 }
@@ -59,5 +71,5 @@ export default {
     page,
     get,
     save,
-    deleteOne
+    deletes
 }

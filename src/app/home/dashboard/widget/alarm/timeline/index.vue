@@ -308,7 +308,7 @@
               this.normalCount = 0
               
               this.form.forEach(item => {
-                this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
+                this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
                 if(item.alarmStatus === 'ALARM') {
                   if (item.alarmLevel == "1") {
                     this.hintCount++
@@ -349,7 +349,7 @@
             this.hintCount = 0
             this.normalCount = 0
             this.form.forEach(item => {
-              this.$set(item, 'duration', this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime))
+              this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
               if(item.alarmStatus === 'ALARM') {
                 if (item.alarmLevel == "1") {
                   this.hintCount++
@@ -565,7 +565,7 @@
       refreshDuration() {
         if(this.form && this.form.length > 0) {
           this.form.forEach(item => {
-            item.duration = this.alarmDuration(item.alarmStatus == 'ALARM'? new Date().getTime(): item.recoverTime, item.createdTime)
+            item.duration = this.__formatDuration(item.createdTime, item.recoverTime)
           })
         }
       },

@@ -37,7 +37,7 @@ export default {
       if(this.conditions != null){
         filters = this.conditions.filters;
       }
-      params.filters = this._andFilters(config.filters, filters);
+      params.filters = this.__andFilters(config.filters, filters);
       resourceService.page(params).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;

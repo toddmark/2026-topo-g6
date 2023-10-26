@@ -1,3 +1,4 @@
+
 import {monitorRequest} from '@/api/restful-api'
 
 const page = (params) => {
@@ -22,8 +23,11 @@ const tree = (id) => {
   })
 }
 
-const deletes = (id) => {
-  let data = [id];
+const deletes = (ids) => {
+  let data = ids;
+  if(!Array.isArray(ids)){
+    data = [ids]
+  }
   return monitorRequest({
     url: '/api/v1/discovery/record',
     method: 'delete',

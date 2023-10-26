@@ -2,7 +2,7 @@
   <el-form :model="model" :rules="rules" :labelPosition="labelPosition" :labelWidth="labelWidth"
     :labelSuffix="labelSuffix" :inline="inline" :inlineMessage="inlineMessage" :statusIcon="statusIcon"
     :showMessage="showMessage" :size="size" :disabled="disabled" :validateOnRuleChange="validateOnRuleChange"
-    :hideRequiredAsterisk="hideRequiredAsterisk" ref="elForm">
+    :hideRequiredAsterisk="hideRequiredAsterisk" ref="elForm" class="hite-form">
     <slot></slot>
   </el-form>
 </template>

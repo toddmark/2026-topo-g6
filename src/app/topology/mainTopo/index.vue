@@ -1,22 +1,27 @@
 <template>
-  <div class="main-topo-container" v-loading="loading">
-    <TopoTool ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs" />
+  <div class="main-topo-container">
+    <TopoTool
+      ref="topoTool"
+      @emitToolsClick="emitToolsClick"
+      v-bind="$attrs"
+      :labelColor="config.labelColor"
+    />
     <div class="topo-graph">
       <div
         class="mount-node"
         id="mountNode"
-        :style="
-          config.backgroundSet.usePureColor
-            ? `background-color: ${config.backgroundSet.color};`
-            : `background-image: url(/ops/api/v1/icon/download/${config.backgroundSet.bgImg})`
-        "
+        :style="renderBackgroundImg()"
       ></div>
     </div>
     <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" :value="syncSet" />
-    <BackgroundSetVue ref="backgroundSetDialog" :value="config.backgroundSet" />
+    <BackgroundSetVue
+      ref="backgroundSetDialog"
+      :value="config.backgroundSet"
+      @renderFloatImg="renderFloatImg"
+    />
   </div>
 </template>
 
@@ -31,6 +36,8 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
+import registryTopoCombo from "../g6Assets/topoCombo";
+// import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
 
 import {
@@ -38,6 +45,8 @@ import {
   nodesToServer,
   edgesToG6,
   edgesToServer,
+  combosToServer,
+  combosToG6,
 } from "../g6Assets/utils";
 
 // mixins
@@ -56,6 +65,7 @@ const originConfigInit = {
     bgImg: "",
     floatImg: "",
   },
+  labelColor: "rgba(204, 204, 204, 1)",
 };
 
 export default {
@@ -76,13 +86,14 @@ export default {
       editId: null,
       // topo接口数据，没有放在一个对象里，按功能拆分
       config: { ...originConfigInit },
-      topoData: { nodes: [], edges: [] },
+      topoData: { nodes: [], edges: [], combos: [] },
       syncSet: {
         syncAll: false,
         syncElement: false,
         syncLine: false,
         syncRule: [],
       },
+      unSaveChange: false,
     };
   },
 
@@ -109,8 +120,13 @@ export default {
       }
 
       if (data.config) {
-        this.config = Object.assign({ ...originConfigInit }, this.config, data.config);
+        this.config = Object.assign(
+          { ...originConfigInit },
+          this.config,
+          data.config
+        );
       }
+
       const { syncAll, syncElement, syncLine, syncRule } = data;
       this.syncSet = {
         syncAll,
@@ -122,13 +138,19 @@ export default {
       this.graphTitle = data.label + this.graphTitle;
 
       this.topoData.nodes = nodesToG6(data.elements);
-      this.topoData.edges = edgesToG6(data.lines);
+      this.topoData.combos = combosToG6(data.elements, this.config);
+      this.topoData.edges = edgesToG6(data.lines, this.config);
       this.initG6();
     },
 
     initG6() {
       registryTopoNode();
-      const grid = new G6.Grid();
+      registryTopoCombo({
+        toolRef: this.$refs["topoTool"],
+        labelColor: this.config.labelColor,
+      });
+      // registryTopoEdge(this.config);
+      // const grid = new G6.Grid();
       const minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",
@@ -145,9 +167,21 @@ export default {
         width: 1420, // Number，必须，图的宽度
         height: 820, // Number，必须，图的高度
 
+        groupByTypes: false,
         linkCenter: true,
         modes: {
-          default: ["drag-canvas", "zoom-canvas", "drag-node"],
+          default: [
+            "drag-canvas",
+            "zoom-canvas",
+            "drag-node",
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+            },
+            "drag-combo",
+            "collapse-expand-combo",
+          ],
           editNode: [
             "drag-canvas",
             "zoom-canvas",
@@ -157,41 +191,67 @@ export default {
               type: "click-select",
               multiple: true,
               trigger: "ctrl",
-              // selectNode: false
             },
+            "drag-combo",
+            "collapse-expand-combo",
           ],
           editEdge: [
             "drag-canvas",
             "zoom-canvas",
-            { type: "create-edge", trigger: "drag" },
+            {
+              type: "create-edge",
+              trigger: "drag",
+              edgeConfig: {
+                style: {
+                  stroke: "#5dbc50",
+                },
+              },
+            },
           ],
         },
         defaultNode: {
           type: "topo-node",
         },
         defaultEdge: {
-          // type: "line",
+          type: "line",
+        },
+        defaultCombo: {
+          type: "topo-combo",
+          size: [200, 100], // The minimum size of the Combo
+          padding: [30, 20, 20, 20],
           style: {
-            stroke: "#52BC47",
-            lineWidth: 2,
-            endArrow: false,
-            startArrow: false,
-            lineAppendWidth: 20,
+            stroke: "#548fed",
+            fill: "#548fed",
+            fillOpacity: 0.3,
           },
           labelCfg: {
+            refY: 10,
+            refX: 10,
             style: {
-              fill: "#fff",
-              fontSize: 14,
+              fill: "#eee",
             },
+            position: "bottom",
+          },
+          collapsedSubstituteIcon: {
+            show: true,
+            img: "topology_group_default",
+            width: 72,
+            height: 72,
           },
         },
-        nodeStateStyles: {
-          hover: {
-            // fill: "rgba(0,179,254,0.6)",
+        comboStateStyles: {
+          dragenter: {
+            lineWidth: 4,
+            stroke: "#FE9797",
+          },
+          selected: {
+            fill: "rgba(0,179,254,0.6)",
             lineWidth: 1,
             radius: 3,
             stroke: "#00B5FF",
           },
+        },
+        nodeStateStyles: {
           selected: {
             fill: "rgba(0,179,254,0.6)",
             lineWidth: 1,
@@ -200,27 +260,46 @@ export default {
           },
         },
         edgeStateStyles: {
-          hover: {
-            // fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
-            radius: 3,
-            stroke: "#00B5FF",
-          },
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 3,
+            lineWidth: 4,
             radius: 3,
             stroke: "#00B5FF",
           },
         },
 
-        plugins: [grid, minimap, tooltip()],
+        plugins: [
+          // grid,
+          minimap,
+          tooltip(),
+        ],
       });
 
       const graph = this.graph;
 
+      if (typeof window !== "undefined") {
+        const container = document.getElementById("mountNode");
+        window.onresize = () => {
+          if (!graph || graph.get("destroyed")) return;
+          if (!container || !container.scrollWidth || !container.scrollHeight)
+            return;
+
+          graph.changeSize(container.scrollWidth, container.scrollHeight);
+        };
+      }
+
+      this.aftercreateedge();
+
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
+
       graph.render(); // 渲染图
+
+      // stupid code
+      setTimeout(() => {
+        this.graph.getEdges().forEach((item) => {
+          item.toBack();
+        });
+      }, 500);
 
       if (this.config) {
         graph.zoom(this.config.zoom);
@@ -232,6 +311,12 @@ export default {
         this.graph.setMode("editNode");
       }
 
+      // floatimg
+      if (this.config.backgroundSet.floatImg) {
+        this.renderFloatImg(this.config.backgroundSet.floatImg);
+      }
+
+      // mixins
       this.initTopoEvent();
     },
 
@@ -247,11 +332,19 @@ export default {
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
 
+      const combos = this.graph.getCombos();
+      topologySaveData.elements = topologySaveData.elements.concat(
+        combosToServer(combos)
+      );
+
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
+
+      console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
       topologySave(topologySaveData).then((res) => {
-        if(res.status === 200) {
+        if (res.status === 200) {
+          this.unSaveChange = false;
           this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId);
         } else {
@@ -278,8 +371,12 @@ export default {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
+      const combos = this.graph
+        .getCombos()
+        .filter((item) => item.hasState("selected"));
+
       let isDelete = false;
-      if (nodes.length === 0 && edges.length === 0) {
+      if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择节点或链路");
         return;
       }
@@ -295,8 +392,15 @@ export default {
           this.graph.removeItem(item);
         }
       });
+      combos.forEach((item) => {
+        if (item) {
+          isDelete = true;
+          this.graph.removeItem(item);
+        }
+      });
       if (isDelete) {
         this.$message.success("删除成功,请点击【保存】!");
+        this.aftercreateedge();
       }
     },
 
@@ -306,10 +410,13 @@ export default {
         this.graph.destroy();
       }
       this.$refs["topoTool"].isEdit = false;
+      this.$refs["topoTool"].showAddList = false;
+      this.$refs["rightAttrBox"].drawer = false;
       this.getTopologyData(id);
     },
 
     updateNodeInfo(nodeData) {
+      this.unSaveChange = true;
       const item = this.graph.findById(this.editId);
       const model = item.getModel();
       const { x, y, img } = nodeData;
@@ -317,22 +424,93 @@ export default {
         ...model,
         ...nodeData,
       };
+
+      // 悬浮背景的特殊处理
+      if (nodeData.id === "floatImgNode") {
+        if (nodeData.isLock) {
+          item.lock();
+        } else {
+          item.unlock();
+        }
+        this.config.backgroundSet.floatImg = nodeData;
+      }
+
+
       this.graph.updateItem(item, newModel);
     },
 
     changeLabelColor(val) {
       const nodes = this.graph.getNodes();
+      const edges = this.graph.getEdges();
+      const combos = this.graph.getCombos();
+      this.config.labelColor = val;
+
       nodes.forEach((item) => {
-        const model = item.getModel();
-        this.graph.updateItem(item, {
-          ...model,
-          style: {
-            text: {
-              color: val,
-            },
-          },
-        });
+        item.update({ style: { text: { color: val } } });
       });
+      edges.forEach((item) => {
+        item.update({ labelCfg: { style: { fill: val } } });
+      });
+      combos.forEach((item) => {
+        item.update({ labelCfg: { style: { fill: val } } });
+      });
+    },
+
+    renderFloatImg(item) {
+      const attrbox = this.$refs["rightAttrBox"].$refs;
+      if (attrbox["floatImgNode"]) {
+        this.$refs["rightAttrBox"].toggleVisible(false);
+      }
+
+      const { img, label, width, height, x, y, isLock } = item;
+      const id = "floatImgNode";
+      let node = this.graph.findById(id);
+
+      if (!img) {
+        if (node) {
+          this.graph.removeItem(node);
+        }
+        return;
+      }
+      const imgDom = document.createElement("img");
+      const src = "ops/api/v1/icon/download/" + img;
+      imgDom.src = src;
+      imgDom.onload = () => {
+        const model = {
+          id,
+          type: "topo-node",
+          x: x || 0,
+          y: y || 0,
+          width: width || imgDom.width,
+          height: height || imgDom.height,
+          img,
+          label,
+          isLock: isLock || false,
+        };
+
+        if (node) {
+          this.graph.updateItem(node, model);
+        } else {
+          node = this.graph.addItem("node", model);
+        }
+
+        if (item.isLock) {
+          node.lock();
+        } else {
+          node.unlock();
+        }
+        node.toBack();
+
+        // 更新需要提交的数据
+        this.config.backgroundSet.floatImg = model;
+      };
+    },
+    renderBackgroundImg() {
+      if (this.config.backgroundSet.usePureColor) {
+        return `background-color: ${this.config.backgroundSet.color};`;
+      } else if (this.config.backgroundSet.bgImg) {
+        return `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg})`;
+      }
     },
   },
 };
@@ -345,9 +523,10 @@ export default {
   overflow: hidden;
   .topo-graph {
     width: 100%;
-    height: calc(100vh - 180px);
+    height: 100vh;
   }
   .mount-node {
+    height: 100%;
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;

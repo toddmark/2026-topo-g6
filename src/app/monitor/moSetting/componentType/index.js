@@ -23,10 +23,10 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit",  permission: "monitor:componentType:edit", act: this.componentTypeEdit, hide: true, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "edit", act: this.componentTypeEdit, hide: true, validate:(row, index)=>{
               return row.name !== 'Component';
             }},
-            {name: "del", label: "删除", icon: "delete", permission: "monitor:componentType:del", act: this.delComponentType, hide: true, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", act: this.delComponentType, hide: true, validate:(row, index)=>{
               return row.flag == "1" && row.name !== 'Component';
             }}
           ]
@@ -79,10 +79,7 @@ export default {
       }).then(() => {    
         componentTypeService.delComponentType(row.name).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
             this.$message({

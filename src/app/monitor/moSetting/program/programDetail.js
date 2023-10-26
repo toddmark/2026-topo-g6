@@ -61,7 +61,7 @@ export default {
               })
               if(!this.properties[item.resourceClass]) {
                 this.properties[item.resourceClass] = []
-                let res = this._getMetaClass(item.resourceClass);
+                let res = this.__getMetaClass(item.resourceClass);
                 if (JSON.stringify(res.properties) == "{}") {
                   this.$message.error(item.resourceClass + "里没有field值")
                 } else {

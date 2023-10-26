@@ -32,7 +32,9 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit },
+          actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit, validate: (row, index) => {
+            return row.status == "1";
+          } },
           {
             name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
               return row.status == "1" && row.id !== this.$store.getters.userInfo.id;
@@ -183,10 +185,11 @@ export default {
       }).then(() => {
         accountService.deleteAccount([row.id]).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
             this.$message({

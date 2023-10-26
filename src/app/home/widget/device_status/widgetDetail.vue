@@ -1,6 +1,6 @@
 <template>
-  <div class="container widgetDialog-container">
-    <section class="main-collapse-wrapper">
+  <div class="container widgetDetail-container">
+    <section class="main-collapse-wrapper" v-if="step === 1">
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="88px" ref="form" class="content-form">
           <hite-collapse>
@@ -9,7 +9,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="面板名称" prop="label">
-                      <hite-input v-model="form.label"></hite-input>
+                      <hite-input v-model="form.label" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -35,7 +35,7 @@
                       <div class="ips-item" v-for="(item, index) in form.includeListArray" :key="index">
                         <hite-ip v-model="form.includeListArray[index][0]" @inputChange="params => updateEndIp(form.includeListArray[index], params)"></hite-ip>
                         <span class="ip-split">-</span>
-                        <hite-ip v-model="form.includeListArray[index][1]" :readonlys="[true, true, true, false]"></hite-ip>
+                        <hite-ip v-model="form.includeListArray[index][1]" :readonlys="[true, true, false, false]"></hite-ip>
                         <div class="row-btn">
                           <i v-if="index === (form.includeListArray.length-1)" class="row-icon el-icon-plus" @click="addIncludeList"></i>
                           <i v-if="form.includeListArray.length !== 1" class="row-icon el-icon-minus" @click="delIncludeList(index)"></i>
@@ -48,7 +48,7 @@
                       <div class="ips-item" v-for="(item, index) in form.excludeListArray" :key="index">
                         <hite-ip v-model="form.excludeListArray[index][0]" @inputChange="params => updateEndIp(form.excludeListArray[index], params)"></hite-ip>
                         <span class="ip-split">-</span>
-                        <hite-ip v-model="form.excludeListArray[index][1]"></hite-ip>
+                        <hite-ip v-model="form.excludeListArray[index][1]" :readonlys="[true, true, false, false]"></hite-ip>
                         <div class="row-btn">
                           <i v-if="index === (form.excludeListArray.length-1)" class="row-icon el-icon-plus" @click="addExcludeList"></i>
                           <i v-if="form.excludeListArray.length !== 1" class="row-icon el-icon-minus" @click="delExcludeList(index)"></i>
@@ -63,46 +63,52 @@
         </hite-form>
       </section>
     </section>
+    <template v-if="step === 2">
+      <scatter-chart></scatter-chart>
+    </template>
   </div>
 </template>
 
-<script src="./dialog.js"></script>
+<script src="./widgetDetail.js">
+
+</script>
 
 <style lang="scss" scoped>
-  .widgetDialog-container .main-collapse-wrapper .main-content .content {
-    padding: 24px 24px 0px 20px;
-  }
-  .ips-item {
-    display: flex;
-    width: 100%;
-    &:nth-child(n + 2) {
-      margin-top: 8px;
+  .widgetDetail-container {
+    .main-collapse-wrapper .main-content .content {
+      padding: 24px 24px 0px 20px;
     }
-    .ip-split {
-      font-size: 8px;
-      height: 32px;
-      line-height: 32px;
+    .ips-item {
+      display: flex;
+      &:nth-child(n + 2) {
+        margin-top: 8px;
+      }
+      .ip-split {
+        font-size: 8px;
+        height: 32px;
+        line-height: 32px;
+        margin-left: 4px;
+        margin-right: 4px;
+      }
+    }
+    .row-btn {
+      display: flex;
+      align-items: center;
       margin-left: 4px;
-      margin-right: 4px;
-    }
-  }
-  .row-btn {
-    display: flex;
-    align-items: center;
-    margin-left: 4px;
-    .row-icon {
-      height: 32px;
-      width: 32px;
-      line-height: 32px;
-      color: var(--basic-font-color);
-      font-weight: 600;
-      text-align: center;
-      font-size: 14px;
-      border-radius: 4px 4px 4px 4px;
-      border: 1px solid var(--input-border-color);
-      cursor: pointer;
-      &:not(:last-of-type) {
-        margin-right: 2px;
+      .row-icon {
+        height: 32px;
+        width: 32px;
+        line-height: 32px;
+        color: var(--basic-font-color);
+        font-weight: 600;
+        text-align: center;
+        font-size: 14px;
+        border-radius: 4px 4px 4px 4px;
+        border: 1px solid var(--basic-border-color);
+        cursor: pointer;
+        &:not(:last-of-type) {
+          margin-right: 2px;
+        }
       }
     }
   }

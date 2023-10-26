@@ -70,7 +70,7 @@ export default {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);
         if (node != null) {
-          this.formName = this._getMetaForm(node.data.name, "RESOURCE", "performance");
+          this.formName = this.__getMetaForm(node.data.name, "RESOURCE", "performance");
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
@@ -78,7 +78,7 @@ export default {
                 actions: [
                   { name: "config", label: "查看资源", icon: "setting", act: this.rowAction }]
               };
-              this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+              this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               this.tableLoaded = true;
             }
           }).catch(err => {

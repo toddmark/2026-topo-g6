@@ -41,7 +41,8 @@ export default {
         description: "",
         updatedTime: "",
         indicators: [],
-        detectors: []
+        detectors: [],
+        onlineConfig: {}
       },
       templateList: [],
       templateOptions: [],
@@ -99,7 +100,7 @@ export default {
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:80},
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
@@ -110,7 +111,7 @@ export default {
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:80},
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         operation:{
@@ -134,7 +135,7 @@ export default {
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:80},
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
           { name: "indicator", label: "指标", width:120, type: 'template', search: false}, 
           { name: "description", label: "描述", width:150, sortable:false }, 
@@ -200,7 +201,11 @@ export default {
       oriId: null,
       formJson: '',
       nodeId: null,
-      copyVisible: false
+      copyVisible: false,
+      onlineOptions: [],
+      onlineValues: [],
+      onlineComparison: '',
+      onlineParams: ''
     }
 
   },
@@ -325,7 +330,7 @@ export default {
     },
     getMetricsList() {
       const config = { filters: [], pageNum: 1, pageSize: 1000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.form.resourceClass }
-      return metricsService.queryMetricsList(config).then(res => {
+      return metricsService.queryMetricsList(config, true).then(res => {
         if(res.status == 200) {
           this.indicatorPage = res.data.rows.map(row => ({
             id: undefined,
@@ -335,7 +340,19 @@ export default {
             retries: undefined,
             retryInterval: 0,
             indicatorId: row.id,
+            items: row.items
           }))
+          this.onlineOptions = []
+          if(this.indicatorPage && this.indicatorPage.length > 0) {
+            this.onlineOptions = this.indicatorPage.map(i => ({
+              label: i.label,
+              value: i.indicator,
+              children: i.items.map(item => ({
+                label: item.label,
+                value: item.name
+              }))
+            }))
+          }
           this.indicatorTableConfig.total = res.data.total
         } else {
           this.$message.error(res.message);
@@ -387,6 +404,14 @@ export default {
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
+          this.onlineValues = []
+          this.onlineComparison = ''
+          this.onlineParams = ''
+          if(this.form.onlineConfig != null) {
+            this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
+            this.onlineComparison = this.form.onlineConfig.comparison
+            this.onlineParams = this.form.onlineConfig.params
+          }
           this.formJson = JSON.stringify(this.form)
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
@@ -419,6 +444,14 @@ export default {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
+            this.onlineValues = []
+            this.onlineComparison = ''
+            this.onlineParams = ''
+            if(this.form.onlineConfig != null) {
+              this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
+              this.onlineComparison = this.form.onlineConfig.comparison
+              this.onlineParams = this.form.onlineConfig.params
+            }
             this.formJson = JSON.stringify(this.form)
             this.alarmRulePage = {}
             this.form.detectors.forEach(detector => {
@@ -447,6 +480,9 @@ export default {
               this.showIndicatorTable = true
             }
             this.form.id = null
+            this.onlineValues = []
+            this.onlineComparison = ''
+            this.onlineParams = ''
             this.oriId = null
             this.toAdd()
           }
@@ -502,6 +538,16 @@ export default {
           this.form.detectors.push(...vs)
         }
       }
+
+      if(this.onlineValues != null && this.onlineValues.length > 0) {
+        this.form.onlineConfig = {
+          comparison: this.onlineComparison,
+          indicator: this.onlineValues[0],
+          indicatorItem: this.onlineValues[1],
+          params: this.onlineParams
+        }
+      }
+
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           if(this.mode === 'add') {
@@ -777,6 +823,10 @@ export default {
     },
     getResourceTreeData() {
       this.$refs.resourceTree.reload()
+    },
+    onlineValuesChange(val) {
+      this.onlineComparison = ''
+      this.onlineParams = ''
     }
   },
 };

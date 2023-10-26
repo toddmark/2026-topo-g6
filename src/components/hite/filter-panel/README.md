@@ -9,7 +9,7 @@
 * mode 模式，默认值list,当为tree时，可配置复杂的嵌套条件
 * readonly 只读，默认值false
 * headerTitles 非必填，字符串数组。数组不为空，则显示表头
-
+* columnType 列的类型，下拉框或者输入框。select下拉框，input输入框。默认select
 
 
 ## events

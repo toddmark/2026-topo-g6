@@ -96,7 +96,7 @@
                           <hite-collapse-item title="系统属性" name="3">
                             <main class="content">
                               <hite-form-item label="属性">
-                                <div style="border: 1px solid #20242f">
+                                <div>
                                   <hite-static-table ref="table" :value="systemPropertiesValues"
                                     :config="tableConfigBase">
                                     <template v-slot:row="scope">
@@ -114,7 +114,7 @@
                             v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
                             <main class="content">
                               <hite-form-item label="属性">
-                                <div style="border: 1px solid #20242f">
+                                <div>
                                   <hite-static-table ref="table" :value="propertiesValues[source]"
                                     :config="tableConfigBase">
                                     <template v-slot:row="scope">

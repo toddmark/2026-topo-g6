@@ -7,6 +7,7 @@ import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
+import { randomName } from "@/utils";
 
 export default {
   name: "devicePanelEdit",
@@ -105,7 +106,9 @@ export default {
         },
       ],
       alignType: "",
+      category: 'panel.background',
       theme: 'dark',
+      mountNodeId: randomName(12),
       initialData: null
     }
   },
@@ -156,7 +159,6 @@ export default {
     init() {
       this.getData().then(() => {
         this.$nextTick(() => {
-          this.initialData = JSON.stringify(this.form)
           this.initG6()
         })
       })
@@ -169,13 +171,16 @@ export default {
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
             label: index + 1, 
-            type: "port-node",
+            type: "port-node-design",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
             portType: dm.type,
             
           }))
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+          })
         } else {
           this.$message.error(res.message);
         }
@@ -221,7 +226,7 @@ export default {
         },
       });
       this.graph = new G6.Graph({
-        container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+        container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: this.panelWidth - 5,
         height: this.panelHeight - 5,
         linkCenter: true,
@@ -376,8 +381,9 @@ export default {
                 type: 'success'     
               });
               this.getData()
-            } else
-              this.$error("更新失败", res.message)
+            } else {
+              this.$message.error(res.message)
+            }
           })
         } else {
           return false;
@@ -415,7 +421,7 @@ export default {
           if (res.status == 200) {
             this.form.background = res.data;
           } else {
-            this.$error("上传失败", res);
+            this.$message.error(res.message);
           }
         })
       }

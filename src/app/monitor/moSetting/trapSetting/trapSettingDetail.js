@@ -1,0 +1,120 @@
+import trapSettingService from '@/api/monitor/trapSettingService.js';
+
+export default {
+  name: 'trapSettingDetail',
+  components: {
+  },
+  data() {
+    var validateAlarmConfig = (rule, value, callback) => {
+      if(this.form.alarmConfig && this.form.alarmConfig.filters && this.form.alarmConfig.filters.length > 0) {
+        for(let filter of this.form.alarmConfig.filters.values()) {
+          if(filter.column == null || filter.column == '') {
+            return callback(new Error('请填写OID'));
+          } else if(filter.params == null || filter.params == '') {
+            return callback(new Error('请填写阈值'));
+          } 
+        }
+      }
+      callback();
+    };
+    var validateRestoreConfig = (rule, value, callback) => {
+      if(this.form.restoreConfig && this.form.restoreConfig.filters && this.form.restoreConfig.filters.length > 0) {
+        for(let filter of this.form.restoreConfig.filters.values()) {
+          if(filter.column == null || filter.column == '') {
+            return callback(new Error('请填写OID'));
+          } else if(filter.params == null || filter.params == '') {
+            return callback(new Error('请填写阈值'));
+          } 
+        }
+      }
+      callback();
+    };
+    return {
+      form: {
+        alarmConfig: {},
+        enable: false,
+        ip: "",
+        label: "",
+        level: 1,
+        oid: "",
+        restoreConfig: {},
+        trapType: "",
+        version: ""
+      },
+      oids: [],
+      ips: [],
+      rules: {
+        label: [
+          { required: true, message: '请输入规则名称', trigger: 'blur' }
+        ],
+        version: [
+          { required: true, message: '请选择SNMP版本', trigger: 'change'  }
+        ],
+        trapType: [
+          { required: true, message: '请选择Trap类型', trigger: 'change'  }
+        ],
+        level: [
+          { required: true, message: '请选择告警等级', trigger: 'change'  }
+        ],
+        alarmConfig: [
+          { validator: validateAlarmConfig, trigger: 'change'  }
+        ],
+        restoreConfig: [
+          { validator: validateRestoreConfig, trigger: 'change'  }
+        ],
+      },
+      snmpOptions: [{
+        label: 'V1',
+        value: 'V1'
+      }, {
+        label: 'V2C',
+        value: 'V2C'
+      }],
+      oidOptions: [],
+      showfilterPanel: true,
+      status: 200,
+      initialData: null
+    }
+  },
+  created() {
+    this.form.id = this.$route.params.id
+    this.init()
+  },
+  methods: {
+    init() {
+      this.showfilterPanel = false
+      trapSettingService.getTrapAlarm(this.form.id).then(res => {
+        this.status = res.status
+        if(res.status == 200) {
+          this.form = res.data
+          this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
+          this.$nextTick(() => {
+            this.initialData = JSON.stringify(this.form)
+            this.showfilterPanel = true
+          })
+        } else if(res.status != 404) {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    goback() {
+      this.$toPage({
+        name: 'trapSetting'
+      }, true)
+    },
+    changeOidOptions(param) {
+      if(param != null && param.length > 0) {
+        param.forEach(p => {
+          const index = this.oidOptions.findIndex(po => po.value == p)
+          if(index < 0) {
+            this.oidOptions.push({
+              label: p,
+              value: p
+            })
+          }
+        })
+      }
+    }
+  },
+};

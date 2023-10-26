@@ -24,9 +24,9 @@
           </li>
         </ul>
         <span class="add-operate-icon" slot="reference">
-          <svg class="hite-iconfont" aria-hidden="true">
-            <use xlink:href="#icon-tuoputu1"></use>
-          </svg>
+          <hite-svg-theme
+            :icon="{ dark: '#icon-tuoputu1', light: '#icon-tuoputu' }"
+          />
         </span>
       </el-popover>
     </div>
@@ -40,6 +40,7 @@
       highlight-current
       :allow-drop="allowDrop"
       @node-click="nodeClick"
+      @node-drop="nodeDrop"
       node-key="treeId"
       :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
     >
@@ -55,7 +56,7 @@
         </div>
         <div class="node-operate" v-if="isEdit">
           <span @click.stop="operateClick('add', data)" class="item-ope">
-            <svg class="hite-iconfont" aria-hidden="true">
+            <svg v-if="!node.isLeaf" class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>
             </svg>
           </span>
@@ -77,7 +78,7 @@
                 复制拓扑图
               </li>
               <li @click="operateClick('delete', data)" class="pop-item">
-                删除拓扑图
+                删除{{data.isLeaf ? "拓扑图" : "文件夹"}}
               </li>
             </ul>
           </el-popover>
@@ -102,7 +103,6 @@ import {
   copyTopology,
 } from "@/api/topology";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
-import { Dropdown } from "element-ui";
 
 export default {
   components: {
@@ -130,9 +130,11 @@ export default {
   },
   methods: {
     allowDrop(draggingNode, dropNode, type) {
-      const { isLeaf } = dropNode.data;
       // 拓扑图不可作为目录添加子节点
-      return !isLeaf;
+      if (type === "inner") {
+        return !dropNode.data.isLeaf;
+      }
+      return true;
     },
     filterNode(value, data) {
       if (!value) return true;
@@ -153,6 +155,19 @@ export default {
             ...item,
             treeId: `${item.id}-${item.isLeaf}`,
           }));
+
+          function orderBySort(array) {
+            array.sort((a, b) => {
+              return a.sort - b.sort;
+            });
+            array.forEach((item) => {
+              if (item.children.length > 0) {
+                orderBySort(item.children);
+              }
+            });
+          }
+
+          orderBySort(this.treeData);
         } else {
           window.localStorage.removeItem("currentTopoNode");
         }
@@ -204,7 +219,7 @@ export default {
           addCategory({
             label: paramsTreeNode.label,
             parentId: paramsTreeNode.parentId,
-            sort: paramsTreeNode.sort,
+            sort: paramsTreeNode.sort + 100,
           }).then((res) => {
             if (res.data === null) {
               this.$message.error(res.message);
@@ -223,7 +238,7 @@ export default {
           addTopology({
             label: paramsTreeNode.label,
             categoryId: paramsTreeNode.categoryId,
-            sort: paramsTreeNode.sort,
+            sort: paramsTreeNode.sort + 100,
           }).then((res) => {
             if (res.data === null) {
               this.$message.error(res.message);
@@ -277,6 +292,10 @@ export default {
       });
     },
     clickDelete(data) {
+      if (data.children.length > 0) {
+        this.$message.error("该文件夹下存在拓扑图无法删除");
+        return;
+      }
       this.$confirm("此操作将永久删除, 是否继续?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
@@ -303,6 +322,7 @@ export default {
         }
       });
     },
+
     nodeClick(data, node, tree) {
       this.currentNode = data;
       // 只写入需要的数据，不要无脑往storage丢东西
@@ -321,6 +341,50 @@ export default {
         this.$emit("changeCurrentTopo", data.id);
       }
     },
+
+    nodeDrop(draggingNode, lastNode, type, event) {
+      const { id, label, parentId, sort, isLeaf, categoryId } =
+        draggingNode.data;
+
+      const params = {
+        id,
+        label,
+        parentId,
+        sort,
+      };
+
+      if (type === "before") {
+        params.sort = lastNode.data.sort - 1;
+        if (params.sort < 0) {
+          params.sort = 0;
+        }
+      }
+
+      if (type === "after") {
+        params.sort = lastNode.data.sort + 1;
+      }
+
+      params.parentId = lastNode.data.parentId;
+      if (type === "inner") {
+        params.parentId = lastNode.data.id;
+      }
+
+      if (!isLeaf) {
+        editCategory(params).then((res) => {
+          if (res.status === 200) {
+            this.getCategoryTree();
+          }
+        });
+      } else {
+        params.categoryId = params.parentId;
+        delete params.parentId;
+        editTopology(params).then((res) => {
+          if (res.status === 200) {
+            this.getCategoryTree();
+          }
+        });
+      }
+    },
   },
 };
 </script>
@@ -329,12 +393,14 @@ export default {
 .tree-menu-container {
   padding-left: 16px;
   padding-top: 8px;
+  padding-bottom: 120px;
+  overflow: auto;
   width: 280px;
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
   border-right: 1px solid var(--leftside-body-border-color);
   height: 100vh;
-  background-color: var(--main-content-bg-color);
+  background-color: var(--basic-bg-color);
   .search-panel {
     width: 100%;
   }

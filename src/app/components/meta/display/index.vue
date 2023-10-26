@@ -23,7 +23,7 @@ export default {
         if (v == null || v == '') {
           label = "";
         } else {
-          let type = this._getMetaClass(v, this.template);
+          let type = this.__getMetaClass(v, this.template);
           if (type != null) {
             label = type.label;
           } else {

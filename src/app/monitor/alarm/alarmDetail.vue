@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:alarmRule:del" @click="popConfirmAlarm">确认告警</hite-button>
-        <hite-button type="primary" permission="monitor:alarmRule:del" @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'">人工恢复</hite-button>
+        <hite-button type="primary" @click="popConfirmAlarm">确认告警</hite-button>
+        <hite-button type="primary" @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'">人工恢复</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -71,17 +71,47 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row  v-if="form.alarmType == 'trap'">
+                  <hite-col :span="12">
+                    <hite-form-item label="版本" prop="protocol">
+                      <hite-select
+                        :value="form.trapInfo && form.trapInfo.version"
+                        :options="snmpOptions"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="共同体名" prop="community">
+                      <hite-input :value="form.trapInfo && form.trapInfo.community" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row  v-if="form.alarmType == 'trap'">
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型" prop="type">
+                      <hite-select :value="form.trapInfo && form.trapInfo.type" enum="generic_trap" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
+                      <hite-input :value="form.trapInfo && form.trapInfo.oid" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="告警值" name="2">
               <main class="content">
                 <hite-form-item label="属性">
-                  <hite-static-table ref="indicatorItemTable" :value="indicatorItemPage" :config="indicatorItemTableConfig">
+                  <hite-static-table ref="indicatorItemTable" :value="indicatorItemPage" :config="indicatorItemTableConfig" key="1"  v-if="form.alarmType != 'trap'">
                     <template v-slot:row="data">
                       <span v-if="data.column.name =='value'">
                         {{ data.row.value + data.row.unit }}
                       </span>
                     </template>
+                  </hite-static-table>
+                  <hite-static-table ref="trapTable" :value="variableList" :config="trapTableConfig" key="2" v-else>
                   </hite-static-table>
                 </hite-form-item>
               </main>
@@ -94,20 +124,25 @@
                       <hite-input v-model="form.detectorLabel" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="form.alarmType != 'trap'">
                     <hite-form-item label="指标" prop="indicatorLabel">
                       <hite-input v-model="form.indicatorLabel" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.alarmType != 'trap'">
                   <hite-form-item label="属性条件" prop="detectorExpression">
                     <hite-filter-panel v-model="form.detectorExpression" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
+                <hite-row v-else>
+                  <hite-form-item label="属性条件" prop="detectorExpression">
+                    <hite-filter-panel :value="form.detectorExpression" :columns="[]" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input" readonly></hite-filter-panel>
+                  </hite-form-item>
+                </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="历史告警" name="4">
+            <hite-collapse-item title="历史告警" name="4" v-if="form.alarmType != 'trap'">
               <main class="content" style="24px 40px 24px 20px;">
                 <div class="fishbone">
                   <div class="fishbone-tail" style="width: 86px; height: 100px;">
@@ -178,7 +213,7 @@
                       <div class="fishbone-thorn top-thorn top-thorn4">
                         <svg-icon icon-class="fishbone-top-thorn-current" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[0])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[0].id == form.id}]" @click="alarmClick(form.historyAlarmList[0])">
                             {{ formatterTime(form.historyAlarmList[0].alarmTime) }}
                           </div>
                         </div>
@@ -210,7 +245,7 @@
                     </div>
                     <div class="msg-body">
                       <div class="confirm-avatar">
-                        <img v-if="_getAvatar(item.account) != ''" :src="'ops/api/v1/icon/download/' + _getAvatar(item.account)" style="height: 100%; width: 100%;" />
+                        <img v-if="__getAvatar(item.account) != ''" :src="'ops/api/v1/icon/download/' + __getAvatar(item.account)" style="height: 100%; width: 100%;" />
                         <!-- <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" /> -->
                       </div>
                       <div class="confirm-msg">
@@ -341,6 +376,10 @@
             line-height: 22px;
             color: #39ADFF;
             cursor: pointer;
+            &.current-msg-text-date {
+              color: var(--basic-font-color);
+              cursor: default;
+            }
           }
         }
         .top-thorn {

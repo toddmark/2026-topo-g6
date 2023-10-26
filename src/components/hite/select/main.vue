@@ -7,9 +7,13 @@
     :multiple="multiple"
     :disabled="disabled"
     :clearable="clearable"
+    :allow-create="allowCreate"
+    :default-first-option="defaultFirstOption"
     ref="selectEnum"
     :filterable="filterable"
     :remote="remote"
+    class="hite-select"
+    popper-class="hite-select-popper"
   >
     <el-option
       v-for="item in finalOptions"
@@ -66,13 +70,21 @@ export default {
       default: () => [],
     },
     value: {
-      type: String | Number | Boolean,
+      type: String | Number | Boolean | Array,
       default: "",
     },
     ignore: {
       type: Array,
       default: () => [],
     },
+    allowCreate: {
+      type: Boolean,
+      default: false,
+    },
+    defaultFirstOption: {
+      type: Boolean,
+      default: false,
+    }
   },
 
   data() {

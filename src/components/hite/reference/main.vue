@@ -3,12 +3,12 @@
     <div
       class="el-select__tags"
       ref="tags"
-      :style="{ 'max-width': inputWidth - 36 + 'px', width: '100%' }"
+      :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }"
     >
       <span>
         <template v-if="getItems.length > 0">
           <div class="tag-item" v-for="item in getItems" :key="item[paramKey]">
-            <span :title="item[paramLabel]" class="tag-item-text" @click="clickItem($event, item)">{{
+            <span :title="item[paramLabel]" :class="valid(item)? 'tag-item-text':'tag-item-text-wrong'" @click="clickItem($event, item)">{{
               item[paramLabel]
             }}</span>
             <span
@@ -38,7 +38,7 @@
 
 <script>
 export default {
-  name: "HiteMulClearInput",
+  name: "HiteReference",
   inheritAttrs: false,
   props: {
     items: {
@@ -55,6 +55,9 @@ export default {
     multiple: {
       type: Boolean,
       default: false,
+    },
+    validate: {
+      type: Function
     },
     readonly: {
       type: Boolean,
@@ -138,10 +141,10 @@ export default {
   mounted() {
     const input = this.$refs.reference.$el.querySelector("input");
     this.initialInputHeight = input.getBoundingClientRect().height;
-    this.$nextTick(() => {
+    setTimeout(() => {
       this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
       this.resetInputHeight();
-    });
+    }, 0)
     window.addEventListener("resize", () => {
       this.resetInputHeight();
     });
@@ -156,6 +159,9 @@ export default {
           (item) => item.tagName === "INPUT"
         )[0];
         const tags = this.$refs.tags;
+        if(tags && tags.getBoundingClientRect().height == 0) {
+          return
+        }
         const tagsHeight = tags
           ? Math.round(tags.getBoundingClientRect().height)
           : 0;
@@ -186,19 +192,28 @@ export default {
     clickItem(event, item) {
       this.$emit("clickItem", item, event);
     },
+    valid(item){
+      if(this.validate != null){
+        return this.validate(item);
+      }
+      return true;
+    }
   },
 };
 </script>
 <style lang="scss" scoped>
 .clear-input {
+  width: 100%;
   .tag-item {
-    display: inline-block;
+    // display: inline-block;
+    display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    margin-left: 6px;
-    width: 95%;
+    // margin-left: 6px;
+    // width: 95%;
     height: 30px;
     line-height: 30px;
+    overflow: hidden;
     .tag-item-text {
       display: inline-block;
       font-size: 14px;
@@ -208,7 +223,20 @@ export default {
       vertical-align: middle;
       cursor: pointer;
       white-space: pre;
-      max-width: 60%;
+      // max-width: 60%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tag-item-text-wrong {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      height: 100%;
+      vertical-align: middle;
+      cursor: pointer;
+      white-space: pre;
+      // max-width: 60%;
       overflow: hidden;
       text-overflow: ellipsis;
     }

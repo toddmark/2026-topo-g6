@@ -1,6 +1,5 @@
 <template>
-  <hite-dialog :title="'自动发现'" :visible="true" width="1000px" height="80%" :show-close="false"
-    :close-on-press-escape="false" :close-on-click-modal="false" destroy-on-close>
+  <hite-dialog :title="'自动发现'" :visible="true" width="1000px" height="80%">
     <div style="padding:2px 12px 2px 12px;">
       <hite-collapse>
         <hite-form ref="form" :model="params" label-width="120px" :rules="rules">
@@ -10,6 +9,9 @@
                 <hite-col :span="12">
                   <hite-form-item label="发现名称">
                     <hite-input v-model="params.label" disabled />
+                  </hite-form-item>
+                  <hite-form-item label="采集器">
+                    <sampling-select v-model="params.samplingAppId"/>
                   </hite-form-item>
                   <hite-form-item label="发现模式">
                     <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" disabled />
@@ -41,8 +43,9 @@
               </hite-col>
               <hite-col :span="22" :gutter="20">
                 <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
-                  <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option
-                    placeholder="请输入IP网段" :disabled="mode != 'meta'"></el-select>
+                  <!-- <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option
+                    placeholder="请输入IP网段" :disabled="mode != 'meta'"></el-select> -->
+                    <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="mode != 'meta'"></hite-ip-range>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="22" :gutter="20">

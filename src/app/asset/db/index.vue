@@ -22,8 +22,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1200px" height="80%" 
-      :close-on-press-escape="false" @close="closeSync" :close-on-click-modal="false" destroy-on-close>
+    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1200px" height="80%" @close="closeSync" destroy-on-close>
       <div class="dialog-content">
         <div class="sync-left">
           <div class="sync-left-top">
@@ -88,6 +87,7 @@
       height: 100%;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .sync-left {
       .sync-left-top {

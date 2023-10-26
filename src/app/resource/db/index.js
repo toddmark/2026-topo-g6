@@ -39,12 +39,12 @@ export default {
       formName: "",
       page: [],
       tableConfig: {},
-      add:{
+      add: {
         visible: false,
         meta: ""
       },
       discovery: {
-        visible:false,
+        visible: false,
         plan: {}
       }
     }
@@ -63,30 +63,41 @@ export default {
       })
     },
     renderNode(h, { node, data, store }) {
-      return (
+      let res = (
         <span class="custom-tree-node">
           <span>{data.label} ({data.count})</span>
           <span class="node-btns">
-            <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现" on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
           </span>
         </span>
       );
+      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')) {
+        res = (
+          <span class="custom-tree-node">
+            <span>{data.label} ({data.count})</span>
+            <span class="node-btns">
+              <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现" on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
+            </span>
+          </span>
+        );
+      } else {
+      }
+      return res;
     },
-    openMetaDiscovery(e, data){
+    openMetaDiscovery(e, data) {
       this.discovery.plan.label = data.label;
       this.discovery.plan.metaClasses = [data.name];
       this.discovery.plan.ipRanges = [];
       this.discovery.mode = "meta";
       this.discovery.visible = true;
     },
-    openResourceDiscovery(row){
+    openResourceDiscovery(row) {
       this.discovery.plan.label = row.label;
       this.discovery.plan.metaClasses = [row.metaClass];
-      this.discovery.plan.ipRanges= [row.ip];
+      this.discovery.plan.ipRanges = [row.ip];
       this.discovery.mode = "resource";
       this.discovery.visible = true;
     },
-    closeDiscovery(){
+    closeDiscovery() {
       this.discovery.visible = false;
       this.discovery.plan = {};
     },
@@ -108,11 +119,24 @@ export default {
     addClick() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
-    batchDelete() {
-      
+    batchDelete() {      
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$warn("请选择需要删除的资源!");
+        return
+      }
+      formDataService.deletes(this.formName, selection).then(res => {
+        if (res.status == 200) {
+          this.$deleteInfo(res.data);
+        } else {
+          this.$error("删除失败", res);
+        }
+      }).catch(err => {
+        this.$error("删除失败", err);
+      })
     },
     rowAction(row, index, action) {
-      if(action == "dicovery"){
+      if (action == "dicovery") {
         this.openResourceDiscovery(row);
       } else if (action == "edit") {
         this.editAction(row);
@@ -128,10 +152,10 @@ export default {
       }
     },
     editAction(row) {
-      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass }});
+      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
     },
     deleteAction(row) {
-      formDataService.deleteOne(this.formName, row.id).then(res => {
+      formDataService.deletes(this.formName, row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
         } else {
@@ -148,7 +172,7 @@ export default {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);
         if (node != null) {
-          this.formName = this._getMetaForm(node.data.name, "RESOURCE", "config");
+          this.formName = this.__getMetaForm(node.data.name, "RESOURCE", "config");
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
@@ -159,7 +183,7 @@ export default {
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
                   { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };
-              let tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+              let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.refresh = { topics: "meta_object_resource_change" };
               this.tableConfig = tableConfig;
               this.tableLoaded = true;

@@ -52,7 +52,7 @@ export default {
     height: 100%;
     width: 100%;
     padding: 0 0px;
-    background-color: var(--main-content-bg-color);
+    background-color: var(--basic-bg-color);
     position: relative;
   }
 }

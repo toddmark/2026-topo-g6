@@ -1,7 +1,7 @@
 <template>
   <el-form label-position="left" ref="form" :model="form" label-width="80px">
-    <hite-collapse class="collapse" @change="handleChange">
-      <hite-collapse-item title="基本信息" name="1">
+    <el-collapse class="collapse" @change="handleChange" v-model="name">
+      <el-collapse-item title="基本信息" name="1">
         <el-form-item label="节点名称">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </el-form-item>
@@ -24,6 +24,7 @@
             v-model="form.img"
             :wh="50"
             :category="form.resourceClass"
+            :popoverWidth="290"
           >
           </img-setting>
         </el-form-item>
@@ -57,12 +58,13 @@
             ></el-input-number>
           </div>
         </el-form-item>
-      </hite-collapse-item>
-      <hite-collapse-item title="资源信息" name="2">
+      </el-collapse-item>
+      <el-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
           <resource-select
             v-model="form.resourceId"
             @change="resourceChange"
+            meta="network"
           ></resource-select>
         </el-form-item>
         <el-form-item v-if="form.resourceId" label="显示光圈">
@@ -94,8 +96,8 @@
           >
           </el-slider>
         </el-form-item> -->
-      </hite-collapse-item>
-      <hite-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
+      </el-collapse-item>
+      <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
         <el-checkbox-group
           v-model="form.config.tipInfo"
           @change="updateNodeInfo"
@@ -108,8 +110,8 @@
             {{ item.label }}
           </el-checkbox>
         </el-checkbox-group>
-      </hite-collapse-item>
-      <hite-collapse-item title="右键菜单信息" name="4">
+      </el-collapse-item>
+      <el-collapse-item title="右键菜单信息" name="4">
         <el-checkbox-group
           v-model="form.config.contextMenuInfo"
           @change="updateNodeInfo"
@@ -119,8 +121,8 @@
           <br />
           <el-checkbox label="Ping"></el-checkbox>
         </el-checkbox-group>
-      </hite-collapse-item>
-    </hite-collapse>
+      </el-collapse-item>
+    </el-collapse>
   </el-form>
 </template>
 
@@ -142,6 +144,7 @@ export default {
 
   data() {
     return {
+      name: ["1", "2", "3", "4"],
       form: {
         label: "",
         img: "",
@@ -209,7 +212,13 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
-      this.form.resourceClass = val.metaClass;
+      if (id === undefined) {
+        this.form.resourceId = null;
+        this.form.resourceClass = "";
+        console.log("🚀 ~ resourceChange ~ id, val:", id, val);
+      } else {
+        this.form.resourceClass = val.metaClass;
+      }
       this.updateNodeInfo();
     },
     performanceSet(val) {

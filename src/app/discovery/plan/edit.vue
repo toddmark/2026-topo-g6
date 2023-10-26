@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goBack">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button type="primary" @click="start">开始发现</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -45,10 +46,12 @@
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
                   <hite-form-item v-if="plan.method == 'direct'" label="生效IP网段" prop="ipRanges">
-                    <el-select v-model="plan.ipRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select>
+                    <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
+                    <!-- <el-select v-model="plan.ipRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select> -->
                   </hite-form-item>
                   <hite-form-item v-if="plan.method == 'direct'" label="排除IP网段">
-                    <el-select v-model="plan.excludeIpRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select>
+                    <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true"></hite-ip-range>
+                    <!-- <el-select v-model="plan.excludeIpRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select> -->
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
@@ -73,6 +76,25 @@
         </hite-collapse>
       </div>
     </div>
+    <hite-dialog :title="'自动发现'" :visible="sampling.visible" width="1000px" height="80%">
+      <div style="padding:2px 12px 2px 12px;" v-if="sampling.visible">
+        <hite-form ref="form" :model="params" label-width="120px" :rules="rules">
+          <main class="content" style="padding:12px 1px 1px 1px;">
+            <hite-row>
+              <hite-col :span="12">
+                <hite-form-item label="采集器">
+                  <sampling-select v-model="sampling.samplingAppId" @atom="startPlan"></sampling-select>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
+          </main>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeSampling">取消</hite-button>
+        <hite-button type="primary" @click="startPlan">开始发现</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 

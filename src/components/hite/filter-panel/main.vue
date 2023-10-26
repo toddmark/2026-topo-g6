@@ -5,8 +5,8 @@
     </header>
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">
-        <div class="col column-name" :style="'width:' + (176 + (level - 1) * 36)   + 'px;'">{{headerTitles[0]}}</div>
-        <div class="col param-key" style="flex: 2; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[1]}}</div>
+        <div class="col column-name" :style="'width:' + (60 + (level - 1) * 36)   + 'px;'">{{headerTitles[0]}}</div>
+        <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[1]}}</div>
         <div class="col param-comparison" style="width:120px;">{{headerTitles[2]}}</div>
         <div class="col param-value" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[3]}}</div>
         <div class="col param-relation" style="width:120px;" v-if="showRelation">{{headerTitles[4]}}</div>
@@ -17,13 +17,14 @@
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
             <!-- 序号 -->
-            <div class="node-label" :style="'width: 36px; margin-right:' + (140 + (level - node.level) * 36)   + 'px;'">
+            <div class="node-label" :style="'width: 36px; margin-right:' + (24 + (level - node.level) * 36)   + 'px;'">
               <span>{{ aliasMap[data.index] }}</span>
             </div>
             <!-- 列名 -->
-            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-if="!readonly"></hite-select>
-              <hite-enum v-model="data.column" :options="columns" v-else > </hite-enum>
+            <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
+              <el-input  v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
+              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-else-if="!readonly && columnType == 'select'"></hite-select>
+              <hite-enum v-model="data.column" :options="columns" v-else-if="readonly" > </hite-enum>
             </div>
             <!-- 比较符 -->
             <div style="width:120px;" :class="{'left-border': showHeader}">
@@ -101,14 +102,14 @@
         display: flex;
         align-items: center;
         background: var(--header-row-class-name-bg);
-        color: var(--header-row-class-name-color);
+        color: var(--basic-font-color);
         border-bottom: 1px solid var(--header-row-class-name-border-color);
         .col {
           height: 100%;
           line-height: 38px;
           padding-left: 12px;
           padding-right: 12px;
-          color: var(--header-row-class-name-color);
+          color: var(--basic-font-color);
           &:nth-child(n+2) {
             border-left: 1px solid var(--header-row-class-name-border-color);
           }

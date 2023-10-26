@@ -1,34 +1,69 @@
 <template>
-    <el-popover popper-class="imgSetting-container" placement="bottom-start" width="400" v-model="show" trigger="click" :disabled="disabled" @hide="hidePopover">
-      <div class="title">
-        <a @click="openUpload">上传</a>
-        <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']" v-if="codeList && codeList.length > 0">确认</a>
-      </div>
-      <form ref="fileform" style="display: none;">
-        <input type="file" ref="fileInput" @change="uploaded" />
-      </form>
-      <div class="main">
-        <div class="main-pic">
-          <div v-for="item in codeList" :key="item" class="pic-frame"
-            :style="'width:' + imgSize + 'px;height:' + imgSize + 'px; padding:' + Math.ceil(imgSize / 7) + 'px;'"
-            :class="{ active: select == item }" @click="e => onSelect(item, e)">
-            <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
-          </div>
+  <el-popover
+    popper-class="imgSetting-container"
+    placement="bottom-start"
+    :width="popoverWidth"
+    v-model="show"
+    trigger="click"
+    :disabled="disabled"
+    @hide="hidePopover"
+  >
+    <div class="title">
+      <a @click="openUpload">上传</a>
+      <a
+        @click="confirmSelect"
+        :class="[{ active: select != '' }, 'syscomfirm']"
+        v-if="codeList && codeList.length > 0"
+        >确认</a
+      >
+    </div>
+    <form ref="fileform" style="display: none">
+      <input type="file" ref="fileInput" @change="uploaded" />
+    </form>
+    <div class="main">
+      <div class="main-pic">
+        <div
+          v-for="item in codeList"
+          :key="item"
+          class="pic-frame"
+          :style="
+            'width:' +
+            imgSize +
+            'px;height:' +
+            imgSize +
+            'px; padding:' +
+            Math.ceil(imgSize / 7) +
+            'px;'
+          "
+          :class="{ active: select == item }"
+          @click="(e) => onSelect(item, e)"
+        >
+          <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
         </div>
       </div>
-      <template slot="reference">
-        <div :class="[{ normal: ! disabled }]" :style="{width: wh + 'px', height: wh + 'px'}">
+    </div>
+    <template slot="reference">
+      <slot name="img-cover">
+        <div
+          :class="[{ normal: !disabled }]"
+          :style="{ width: wh + 'px', height: wh + 'px' }"
+        >
           <template v-if="icon != ''">
-            <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px;" />
+            <img
+              :src="'ops/api/v1/icon/download/' + icon"
+              style="height: 100%; width: 100%; border-radius: 8px"
+            />
           </template>
           <template v-else>
             <div class="img-noImg"><slot name="blank"></slot></div>
           </template>
-          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled"><svg-icon class="icon-item white-close" icon-class="white-close"/>
+          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled">
+            <svg-icon class="icon-item white-close" icon-class="white-close" />
           </div>
         </div>
-      </template>
-    </el-popover>
+      </slot>
+    </template>
+  </el-popover>
 </template>
 <script>
 import iconService from "@/api/icon/iconService.js";
@@ -39,101 +74,115 @@ export default {
     event: ["change"],
   },
   props: {
-    value: {
-    },
+    value: {},
     imgSize: {
       type: Number,
-      default: 56
+      default: 56,
     },
-    wh:{
+    wh: {
       type: Number,
-      default: 80
+      default: 80,
     },
     category: {
       type: String,
-      default: ''
+      default: "",
     },
     autoCommit: {
       type: Boolean,
-      default: false
+      default: false,
     },
     disabled: {
       type: Boolean,
-      default: false
+      default: false,
     },
     insetType: {
       type: String,
-      default: ''
+      default: "",
     },
     temp: {
       type: String,
-      default: ''
-    }
+      default: "",
+    },
+    system: {
+      type: Boolean,
+      default: false,
+    },
+    popoverWidth: {
+      type: Number,
+      default: 400,
+    },
   },
   data() {
     return {
-      icon:"",
+      icon: "<init>",
       select: "",
       codeList: [],
       show: false,
-      cache: {}
-    }
+      cache: {},
+    };
   },
   watch: {
     value: {
-      handler(val){
+      handler(val) {
         this.icon = val;
+      },
+    },
+    icon(val, oldVal) {
+      // 初始化不用触发此逻辑，优化拓扑图逻辑渲染
+      if (
+        oldVal !== "<init>" &&
+        val !== "topology_node_default" &&
+        val !== "topology_group_default"
+      ) {
+        this.$emit("change", val);
       }
     },
-    icon(val){
-      this.$emit("change", val);
-    },
-    show(val){
-    }
+    show(val) {},
   },
   created() {
     this.icon = this.value;
-    iconService.queryIconList(this.category).then(res => {
-      this.codeList = res.data.rows.map(row => row.code)
-    })
+    iconService.queryIconList(this.category).then((res) => {
+      this.codeList = res.data.rows.map((row) => row.code);
+    });
   },
-  mounted() {
-  },
+  mounted() {},
   methods: {
     openUpload() {
-      this.$refs.fileInput.click()
+      this.$refs.fileInput.click();
     },
     uploaded(e) {
-      const file = e.target.files[0]
+      const file = e.target.files[0];
       if (file) {
-        const mb = file.size / (1024 * 1024)
-        if(mb > 10) {
+        const mb = file.size / (1024 * 1024);
+        if (mb > 10) {
           this.$message({
-            message: '文件不能超过10M，请重新上传！',
-            type: 'warning'
+            message: "文件不能超过10M，请重新上传！",
+            type: "warning",
           });
-          return
+          return;
         }
-        const formData = new FormData()
-        formData.append('file', file)
-        iconService.upload(formData, this.category, this.autoCommit).then(res => {
-          if (res.status == 200) {
-            this.deleteCache(this.icon);
-            this.icon = res.data;
-            this.cache[this.icon] = "1";
-            this.hidePopover();
-          } else {
-            this.$error("上传失败", res);
-          }
-        })
+        const formData = new FormData();
+        formData.append("file", file);
+        iconService
+          .upload(formData, this.category, this.autoCommit)
+          .then((res) => {
+            if (res.status == 200) {
+              this.deleteCache(this.icon);
+              this.icon = res.data;
+              this.cache[this.icon] = "1";
+              this.hidePopover();
+            } else {
+              this.$error("上传失败", res);
+            }
+          });
       }
     },
     onSelect(code, e) {
-      this.select = code
+      this.select = code;
     },
     confirmSelect() {
-      if (this.select === null || this.select === '') {
-        return
+      if (this.select === null || this.select === "") {
+        return;
       }
       this.icon = this.select;
       this.hidePopover();
@@ -142,61 +191,60 @@ export default {
       this.select = "";
       this.show = false;
     },
-    deleteImg(){
+    deleteImg() {
       this.deleteCache(this.icon);
       this.icon = "";
       this.$refs.fileform.reset();
     },
-    deleteCache(key){
-      if(key != null && key != ""){
+    deleteCache(key) {
+      if (key != null && key != "") {
         Reflect.deleteProperty(this.cache, key);
       }
     },
-    confirm(){
-      if(Object.keys(this.cache).length > 0) {
+    confirm() {
+      if (Object.keys(this.cache).length > 0) {
         iconService.batchConfirmUpload(Object.keys(this.cache));
       }
-    }
-  }
-}
+    },
+  },
+};
 </script>
 <style lang="scss">
-
 .img-cover {
-        position: absolute;
-        top: -10px;
-        right: -10px;
-        width: 20px;
-        height: 20px;
-        display: none;
-        background: #495778;
-        border-radius: 50%;
-        cursor: pointer;
-        text-align: center;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  display: none;
+  background: #495778;
+  border-radius: 50%;
+  cursor: pointer;
+  text-align: center;
 
-        .icon-item {
-          width: 14px;
-          height: 14px;
-          vertical-align: 0.105em;
-        }
-      }
+  .icon-item {
+    width: 14px;
+    height: 14px;
+    vertical-align: 0.105em;
+  }
+}
 
-    .img-noImg {
-      width: 80px;
-      height: 80px;
-      border: 1px dashed #55617D;
-      border-radius: 8px 8px 8px 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-    }
+.img-noImg {
+  width: 80px;
+  height: 80px;
+  border: 1px dashed #55617d;
+  border-radius: 8px 8px 8px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
 .imgSetting-container {
   padding: 8px;
-  background: #21242C;
+  background: #21242c;
   border: 1px solid #495778;
 
-  &[x-placement^=top] {
+  &[x-placement^="top"] {
     margin-bottom: 8px;
 
     .popper__arrow {
@@ -204,11 +252,11 @@ export default {
     }
 
     .popper__arrow::after {
-      border-top-color: #21242C;
+      border-top-color: #21242c;
     }
   }
 
-  &[x-placement^=bottom] {
+  &[x-placement^="bottom"] {
     margin-top: 8px;
 
     .popper__arrow {
@@ -216,7 +264,7 @@ export default {
     }
 
     .popper__arrow::after {
-      border-bottom-color: #21242C;
+      border-bottom-color: #21242c;
     }
   }
 
@@ -229,7 +277,7 @@ export default {
       height: 22px;
       font-size: 14px;
       font-weight: 400;
-      color: #39ADFF;
+      color: #39adff;
       line-height: 22px;
       cursor: pointer;
     }
@@ -239,7 +287,7 @@ export default {
       cursor: not-allowed;
 
       &.active {
-        color: #39ADFF;
+        color: #39adff;
         cursor: pointer;
       }
     }
@@ -259,15 +307,15 @@ export default {
         cursor: pointer;
 
         &.active {
-          border: 1px solid #39ADFF;
+          border: 1px solid #39adff;
         }
 
-        >img {
+        > img {
           width: 100%;
           height: 100%;
         }
-
       }
     }
   }
-}</style>
+}
+</style>

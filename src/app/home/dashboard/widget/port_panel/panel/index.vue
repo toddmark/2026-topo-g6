@@ -12,7 +12,7 @@
                   </label>
                   <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
                     <span class="text-ellipsis">
-                      {{ form.baseInfo.manufacturer }}
+                      <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
                     </span>
                   </el-tooltip>
                 </div>
@@ -163,7 +163,7 @@
             </div>
           </template> 
           <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-            <div id="mountNode" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  0 0 no-repeat'"></div>
+            <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat'"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1" :style="'width: 100%; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -380,6 +380,7 @@
           portType: 1,
           data: {}
         },
+        mountNodeId: randomName(12),
         isBeeper: false,
         theme: 'dark',
         // customMenuId: randomName(12)
@@ -434,6 +435,7 @@
                 let portData = null
                 if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
                   portData = this.electricData[electricIndex]
+                  portData.key = portData.id + randomName(6)
                   this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
@@ -447,6 +449,7 @@
                   electricIndex++
                 } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
                   portData = this.opticalData[opticalIndex]
+                  portData.key = portData.id + randomName(6)
                   this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
@@ -460,6 +463,7 @@
                   opticalIndex++
                 } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
                   portData = this.hybridData[hybridIndex]
+                  portData.key = portData.id + randomName(6)
                   this.graphData.nodes.push({
                     id: dm.id + '',
                     label: index + 1, 
@@ -472,19 +476,7 @@
                   })
                   hybridIndex++
                 }
-
-                // return {
-                //     id: dm.id + '',
-                //     label: index + 1, 
-                //     type: "port-node",
-                //     direction: dm.direction,
-                //     x: dm.x,
-                //     y: dm.y,
-                //     portType: dm.type,
-                //     portData: portData
-                //   }
-                }
-              )
+              })
               this.ifAdminStatusOn = 0
               this.ifAdminStatusOff = 0
               this.operStatusOn = 0
@@ -547,7 +539,7 @@
           this.graph.destroy();
         }
         this.graph = new G6.Graph({
-          container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+          container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
           width: this.panelWidth - 5,
           height: this.panelHeight - 5,
           linkCenter: true,
@@ -575,6 +567,7 @@
               let portData = null
               if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
                 portData = this.electricData[electricIndex]
+                portData.key = portData.id + randomName(6)
                 this.graphData.nodes.push({
                   id: dm.id + '',
                   label: index + 1, 
@@ -588,6 +581,7 @@
                 electricIndex++
               } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
                 portData = this.opticalData[opticalIndex]
+                portData.key = portData.id + randomName(6)
                 this.graphData.nodes.push({
                   id: dm.id + '',
                   label: index + 1, 
@@ -601,6 +595,7 @@
                 opticalIndex++
               } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
                 portData = this.hybridData[hybridIndex]
+                portData.key = portData.id + randomName(6)
                 this.graphData.nodes.push({
                   id: dm.id + '',
                   label: index + 1, 
@@ -613,18 +608,7 @@
                 })
                 hybridIndex++
               }
-              // return {
-              //     id: dm.id + '',
-              //     label: index + 1, 
-              //     type: "port-node",
-              //     direction: dm.direction,
-              //     x: dm.x,
-              //     y: dm.y,
-              //     portType: dm.type,
-              //     portData: portData
-              //   }
-              }
-            )
+            })
             this.ifAdminStatusOn = 0
             this.ifAdminStatusOff = 0
             this.operStatusOn = 0

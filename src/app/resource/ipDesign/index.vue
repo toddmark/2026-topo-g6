@@ -10,9 +10,11 @@
           >
             <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
           </hite-input>
-          <div class="btn-wrapper" title="IP" @click="createIP(null)">
-            <svg-icon icon-class="icon-ip" slot="suffix" class-name="icon-ip" style="width: 18px; height: 18px; vertical-align: middle;" />
+          <div class="btn-wrapper" title="IP">
+            <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet" :showText="false" @confirm="confirmIpDesign"></hite-ip-range>
           </div>
+          <!-- <div class="btn-wrapper" title="IP">
+          </div> -->
         </div>
         <ul class="hite-ul">
           <li :class="['tooltip-li', {active: (item.id === activeId)}]" v-for="item in ipDesignCopy" :key="item.id">
@@ -91,8 +93,8 @@
         >
         <hite-row>
           <hite-col :span="24">
-            <hite-form-item label="IP范围" prop="ipRangeStart">
-              <div class="ips-wrapper">
+            <hite-form-item label="IP范围" prop="range">
+              <!-- <div class="ips-wrapper">
                 <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="native-input" />
                 <span class="dot">.</span>
                 <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="native-input" />
@@ -102,14 +104,15 @@
                 <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="native-input" />
                 <span class="dot split">/</span>
                 <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="native-input" />
-              </div>
+              </div> -->
+              <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet"></hite-ip-range>
             </hite-form-item>
           </hite-col>
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="ipDesignVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIpDesign">确定</hite-button>
+        <hite-button type="primary" @click="confirmIpDesign(true)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog
@@ -176,7 +179,7 @@
         line-height: 30px;
         margin-left: 6px;
         margin-right: 6px;
-        color: var(--input__inner-color);
+        color: var(--basic-font-color);
         text-align: center;
         &.split {
           width: 6px;

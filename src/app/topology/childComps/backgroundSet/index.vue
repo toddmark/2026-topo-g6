@@ -21,6 +21,7 @@
             </el-form-item>
           </el-form>
           <BgImgListVue
+            v-model="backgroundSet.bgImg"
             :imgList="bgImgList"
             @change="changeImg"
             @refresh="getTopologyBg"
@@ -30,6 +31,7 @@
       <el-tab-pane label="地图" name="float">
         <div class="tab-content">
           <BgImgListVue
+            v-model="backgroundSet.floatImg.img"
             :imgList="floatImgList"
             @change="changeImg"
             @refresh="getTopologyBg('topology.floatBg')"
@@ -80,7 +82,9 @@ export default {
       uploadCategory: "topology.bg",
       bgImgList: [],
       floatImgList: [],
-      backgroundSet: {},
+      backgroundSet: {
+        floatImg: {},
+      },
       currentTab: "bg",
     };
   },
@@ -139,11 +143,14 @@ export default {
     openUpload() {
       this.$refs.fileInput.click();
     },
-    changeImg(val) {
+    changeImg(item) {
+      const { code, fileName } = item;
       if (this.currentTab === "bg") {
-        this.backgroundSet.bgImg = val;
-      } else {
-        this.backgroundSet.floatImg = val;
+        this.backgroundSet.bgImg = code;
+      } else if (this.currentTab === "float") {
+        this.$emit("renderFloatImg", { img: code, label: fileName });
+        this.backgroundSet.floatImg.img = code;
+        this.backgroundSet.floatImg.label = fileName;
       }
     },
     tabClick(val) {

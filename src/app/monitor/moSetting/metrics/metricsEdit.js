@@ -274,7 +274,7 @@ export default {
       if(row.condition) {
         this.filterConditions = JSON.parse(row.condition)
         this.columnOptions = []
-        let res = this._getMetaClass(row.resourceClass)
+        let res = this.__getMetaClass(row.resourceClass)
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
         } else {

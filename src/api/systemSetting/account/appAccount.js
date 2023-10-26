@@ -3,17 +3,16 @@ import { ssoRequest } from '@/api/restful-api'
 
 const page = (model) => {
   return ssoRequest({
-    url: 'api/v1/sso/app/account/list',
+    url: 'api/v1/sso/app/account/page',
     method: 'post',
     data: model
   })
 }
 
-const deleteApp = (idList) => {
+const get = (id) => {
   return ssoRequest({
-    url: 'api/v1/sso/app/account',
-    method: 'delete',
-    data: idList
+    url: 'api/v1/sso/app/account/' + id,
+    method: 'get'
   })
 }
 
@@ -26,17 +25,26 @@ const create = (accountAddModel) => {
   })
 }
 //编辑
-const update = (accountEditModel) => {
+const update = (data) => {
   return ssoRequest({
     url: 'api/v1/sso/app/account',
     method: 'put',
-    data: accountEditModel
+    data: data
+  })
+}
+
+const deletes = (idList) => {
+  return ssoRequest({
+    url: 'api/v1/sso/app/account',
+    method: 'delete',
+    data: idList
   })
 }
 
 export default {
   page,
-  deleteApp,
+  get,
   create,
   update,
+  deletes,
 }

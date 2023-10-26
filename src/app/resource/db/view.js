@@ -11,6 +11,7 @@ export default {
   data() {
     return {
       id: null,
+      status: 200,
       mode: { type: "view", id: this.$route.params.id },
       formName: "",
       meta: "",
@@ -25,7 +26,7 @@ export default {
     this.id = this.$route.params.id;
     let formName = this.$route.query.form;
     if(formName == null || formName == ""){
-      formName = this._getMetaForm(this.meta, "RESOURCE", "config");
+      formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
     }
     this.formName = formName;
     
@@ -33,9 +34,10 @@ export default {
     if (res.status == 200) {
       this.form = res.data;
       let objectRes = await formDataService.get(this.formName, this.id);
+      this.status = objectRes.status;
       if (objectRes.status == 200) {
         this.object = objectRes.data;
-      }else{
+      }else if(objectRes.status != 404){
         this.object = {};
         this.$message.error("加载数据失败:" + objectRes.message);
       }

@@ -13,17 +13,13 @@ export default {
       this.graph.stopAnimate();
       let targetImg = node.get('group').findAll(() => true);
       targetImg.forEach(item => {
-        // 此处动画有缺陷，位置计算不是一个整体，放大的时候存在图元之间比例不协调的效果，后续考虑优化
         const { width, height, r, x, y } = item.attrs;
         item.animate(
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
             return {
-              // x: diff + x,
-              // y: diff + y,
               width: diff + width,
               height: diff + height,
-              // r: diff + r,
             };
           },
           {
@@ -49,16 +45,37 @@ export default {
       if (!this.graph) {
         return;
       }
+      if (!["addEdge"].includes(type)) {
+        this.graph.setMode("editNode");
+      }
       switch (type) {
         case "preview":
           topoToolVue.isEdit = false;
           topoToolVue.showAddList = false;
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
+          if (this.unSaveChange) {
+            this.$confirm('是否保存对当前拓扑图所做的更改？', '提示', {
+              confirmButtonText: '保存',
+              cancelButtonText: '不保存',
+              type: 'info'
+            }).then(() => {
+              this.save();
+            }).catch(res => {
+            })
+            this.unSaveChange = false;
+          }
+
+          this.graph.getCombos().forEach(item => {
+            item.update({});
+          })
           break;
         case "edit":
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
+          this.graph.getCombos().forEach(item => {
+            item.update({});
+          })
           break;
         case "save":
           this.save();
@@ -114,15 +131,22 @@ export default {
           let layoutConfig = {
             "concentric": {
               type: "concentric",
-              preventOverlap: true,     // 可选，必须配合 nodeSize
               nodeSize: 100,             // 可选
+              preventOverlap: true,     // 可选，必须配合 nodeSize
+              strictRadial: false,       // 可选
+              workerEnabled: true
             },
             "radial": {
               type: "radial",
+              nodeSize: 100,
               preventOverlap: true,     // 可选，必须配合 nodeSize
-              nodeSize: 50,
-              linkDistance: 100, // 可选，边长
-            }
+              strictRadial: false,       // 可选
+              workerEnabled: true
+            },
+            "circular": {
+              type: 'circular',
+              radius: this.topoData.nodes.length * 10 + 100,
+            },
           };
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };

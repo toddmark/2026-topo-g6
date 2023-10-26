@@ -1,6 +1,6 @@
 <template>
   <div class="container alarm-container">
-    <left-right-template :leftWidth="260" height="100%" mode="switch">
+    <left-right-template :leftWidth="200" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <div class="tree-wrapper">
           <hite-tree
@@ -19,7 +19,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
             <template #headers v-if="this.currTreeId != 2">
-              <hite-button type="primary" permission="monitor:alarmRule:del" @click="batchRecoverAlarm">人工恢复</hite-button>
+              <hite-button type="primary" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
               <div class="level-bg" :class="getLevelStatusColor(data.row.alarmLevel)" v-if="data.column.name === 'alarmLevel'">
@@ -28,6 +28,29 @@
                   enum="monitor_detector_level"
                 ></hite-enum>
               </div>
+              <template v-if="data.column.name == 'resourceLabel'">
+                <a 
+                  @click="data.row.recoverReason != 'RESOURCE_DELETED'? $router.push({name: 'resourceView', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')" 
+                  style="color:#18AFFF">
+                  {{ data.row.resourceLabel}}
+                </a>
+              </template>
+              <template v-if="data.column.name == 'detectorLabel'">
+                <a 
+                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $router.push({name: 'alarmRuleDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')" 
+                  style="color:#18AFFF"
+                  v-if="data.row.alarmType != 'trap'"
+                  >
+                  {{ data.row.detectorLabel}}
+                </a>
+                <a 
+                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $router.push({name: 'trapSettingDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')" 
+                  style="color:#18AFFF"
+                  v-else
+                  >
+                  {{ data.row.detectorLabel}}
+                </a>
+              </template>
               <hite-enum
                 v-if="data.column.name === 'confirmStatus'"
                 :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"

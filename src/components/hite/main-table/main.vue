@@ -2,7 +2,7 @@
   <div class="main-table-container">
     <template v-if="searchBar">
       <div class="btn-group">
-        <el-radio-group v-model="search.mode">
+        <el-radio-group v-model="search.mode" size="small">
           <el-radio-button :label="'keywords'" :border="false">模糊搜索</el-radio-button>
           <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
         </el-radio-group>
@@ -114,7 +114,7 @@
       </div>
     </template>
     <div class="table-content">
-      <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange"
+      <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
           @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange">
           <template v-slot:row="{ row, column, index }">
               <div>

@@ -7,8 +7,6 @@ export default {
   data() {
     return {
       timer: null,
-      tooltipClientX: 10,
-      tooltipClientY: 10,
     }
   },
   mounted() {
@@ -72,10 +70,10 @@ export default {
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
             const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
-            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 6)
+            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
-              ['r', Math.PI / 2 * (direction - 1) ],
+              // ['r', Math.PI / 2 * (direction - 1) ],
               ['t', offsetX, offsetY]
             ])
             textShape.setMatrix(newTextShapeMatrix)
@@ -139,11 +137,13 @@ export default {
         graph.setItemState(item, "hover", true);
       });
       graph.on("node:mousemove", (evt) => {
-        const tooltipDom = document.getElementsByClassName('port-detail-tooltip')[0];
-        if(tooltipDom) {
-          console.log('tooltipDomtooltipDom');
-          tooltipDom.style.left = this.tooltipClientX + 10 + 'px'
-          tooltipDom.style.top = this.tooltipClientY + 10 + 'px'
+        const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
+        if(tooltipDoms && tooltipDoms.length > 0) {
+          const tooltipDom = tooltipDoms[tooltipDoms.length -1]
+          const tooltipClientX = evt.clientX
+          const tooltipClientY = evt.clientY
+          tooltipDom.style.left = tooltipClientX + 10 + 'px'
+          tooltipDom.style.top = tooltipClientY + 10 + 'px'
         }
       })
 
@@ -169,8 +169,6 @@ export default {
         // 允许出现 tooltip 的 item 类型
         shouldBegin: (evt) => {
           const model = evt.item.getModel();
-          this.tooltipClientX = evt.clientX
-          this.tooltipClientY = evt.clientY
           if(model.portData == null) {
             return false
           }

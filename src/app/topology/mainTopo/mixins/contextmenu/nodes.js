@@ -4,14 +4,16 @@ export const getNodes = (mainTopo, item) => {
   const { config } = model;
 
   let result = [];
-  config.contextMenuInfo.forEach(item => {
-    result.push({
-      label: item,
-      onClick: () => {
-        mainTopo.$message.info('click '+ item);
-      },
+  if (config) {
+    config.contextMenuInfo.forEach(item => {
+      result.push({
+        label: item,
+        onClick: () => {
+          mainTopo.$message.info('click ' + item);
+        },
+      })
     })
-  })
+  }
 
   return result;
 }

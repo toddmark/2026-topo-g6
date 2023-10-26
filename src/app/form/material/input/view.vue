@@ -27,27 +27,21 @@ export default {
   props: {
     value: {},
     element: {
-      required: false,
     },
     mode: {
-      required: true,
     },
     form: {
-      required: false,
     },
     data: {
-      required: false,
     },
     readonly: {
       type: Boolean,
-      required: false,
       default: function () {
         return false;
       },
     },
     hidden: {
       type: Boolean,
-      required: false,
       default: function () {
         return false;
       },

@@ -29,6 +29,10 @@ export default {
         return [];
       }
     },
+    sortable:{
+      type: String,
+      default: "auto"
+    },
     readonly: {
       type: Boolean,
       default() {
@@ -47,6 +51,8 @@ export default {
       selection: null,
       sort: { prop: '', order: '' },
       defaultSelection: null,
+      showEmpty: false,
+      showNoColumnEmpty: false
     };
   },
   created() {
@@ -75,6 +81,12 @@ export default {
         this.defaultSelection = this.config.selection;
       }
     }
+    window.setTimeout(() => {
+      this.showEmpty = true
+    }, 500)
+    window.setTimeout(() => {
+      this.showNoColumnEmpty = true
+    }, 1000)
   },
 
   methods: {
@@ -131,7 +143,7 @@ export default {
       return this.selection;
     },
     showDate(v, column) {
-      return this._formatTime(v, "YYYY-MM-DD HH:mm:ss");
+      return this.__formatTime(v, "YYYY-MM-DD HH:mm:ss");
     },
     onRowAction(row, index, act, action) {
       if (act != null && typeof (act) === 'function') {

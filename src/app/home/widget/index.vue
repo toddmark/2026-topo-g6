@@ -9,7 +9,7 @@
     <hite-dialog title="面板配置" :visible.sync="dialogPreviewVisible" width="1000px" destroy-on-close>
       <div class="dialog-wrapper">
         <resource v-if="chartName === 'resource'" ref="resource" :previewId="previewId"></resource>
-        <ip_status v-if="chartName === 'ip_status'" ref="ip_status" :previewId="previewId"></ip_status>
+        <device_status v-if="chartName === 'device_status'" ref="device_status" :previewId="previewId"></device_status>
         <performance v-if="chartName === 'performance'" ref="performance" :previewId="previewId"></performance>
         <concerned_indicators v-if="chartName === 'concerned_indicators'" ref="concerned_indicators" :previewId="previewId"></concerned_indicators>
         <alarm v-if="chartName === 'alarm'" ref="alarm" :previewId="previewId"></alarm>

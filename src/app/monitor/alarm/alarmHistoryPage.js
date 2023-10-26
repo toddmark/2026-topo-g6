@@ -23,15 +23,15 @@ export default {
           topics: "alarm_change"
         },
         columns:[
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "resourceLabel", label: "资源名称", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"}, {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "alarmTime", label: "告警时间", type: Date, width:100},
-          { name: "duration", label: "持续时间", width:100, search: false, sortable: false },
-          { name: "recoverTime", label: "恢复时间", type: Date, width:100},
+          { name: "resourceLabel", label: "资源名称", width:120, type:"template"},
+          { name: "alarmTime", label: "告警时间", type: Date, width:160, widthFixed: true},
+          { name: "duration", label: "持续时间", width:125, widthFixed: true, search: false, sortable: false },
+          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
-          { name: "detectorLabel", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: { paramKey: 'id', key: "detectorId"}}},
+          { name: "detectorLabel", label: "告警规则", width:120, type:"template"},
           { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, sortable: false, width:80}],
         operation:{
           width: 55,
@@ -67,7 +67,7 @@ export default {
         if(res.status == 200) {
           if(res.data.rows && res.data.rows.length > 0) {
             res.data.rows.forEach(item => {
-              this.$set(item, 'duration', this.alarmDuration(item.recoverTime, item.alarmTime))
+              this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
             })
           }
           this.page = res.data.rows
@@ -81,7 +81,7 @@ export default {
     refreshDuration() {
       if(this.page && this.page.length > 0) {
         this.page.forEach(item => {
-          item.duration = this.alarmDuration(item.recoverTime, item.alarmTime)
+          item.duration = this.__formatDuration(item.alarmTime, item.recoverTime)
         })
       }
     },
@@ -191,6 +191,13 @@ export default {
     removeFile() {
       this.confirmForm.fileCode = ""
       this.confirmForm.fileName = ""
+    },
+    clickTip(msg) {
+      this.$message({
+        message: msg,
+        type: 'warning'
+      });
+      return
     }
   },
 };

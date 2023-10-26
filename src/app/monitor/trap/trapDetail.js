@@ -1,0 +1,100 @@
+import trapSettingService from '@/api/monitor/trapSettingService.js';
+import utils from '@/utils/utils.js'
+import resourceMeta from '@/app/components/meta/resource/index.vue'
+import ResourceSelect from "@/app/components/resource/select/index.vue";
+
+export default {
+  name: 'trapDetail',
+  components: {
+    resourceMeta,
+    ResourceSelect
+  },
+  data() {
+    return {
+      root: "",
+      form: {
+        community: "",
+        flag: 1,
+        id: null,
+        ip: "",
+        resourceClass: '',
+        resourceId: null,
+        oid: "",
+        time: null,
+        type: "",
+        variable: {},
+        version: ""
+      },
+      variableList: [],   
+      tableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "key", label: "键", width: 120, sortable: false },
+          { name: "value", label: "值", width: 120, sortable: false },
+          { name: "description", label: "描述", width: 180, sortable: false }
+        ],
+        sort: {},
+      },
+      snmpOptions: [{
+        label: 'V1',
+        value: 'V1'
+      }, {
+        label: 'V2C',
+        value: 'V2C'
+      }],
+      oids: [],
+      oidOptions: [],
+    }
+  },
+  created() {
+    this.form.id = this.$route.params.id
+    this.getTrapDetail()
+  },
+  methods: {
+    getTrapDetail() {
+      trapSettingService.getTrap(this.form.id).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+          this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.variableList = []
+          if(this.form.variable != null) {
+            this.form.variable = JSON.parse(this.form.variable)
+            for (let [k, v] of Object.entries(this.form.variable)) {
+              this.variableList.push({
+                key: k,
+                value: v,
+                description: ''
+              })
+            }
+            trapSettingService.getTrapSetting().then(res => {
+              if(res.status == 200) {
+                if(res.data.config != null) {
+                  this.variableList.forEach(v => {
+                    if(Object.hasOwn(res.data.config, v.key)) {
+                      v.description = res.data.config[v.key]
+                    }
+                  })
+                }
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          }
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    goback() {
+      this.$toPage({
+        name: 'trap'
+      }, true)
+    },
+    formatterTime(time) {
+      if(!time) {
+        return ''
+      }
+      return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+    },
+  },
+};

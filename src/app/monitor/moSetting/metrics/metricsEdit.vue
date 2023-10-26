@@ -108,7 +108,7 @@
             <hite-collapse-item title="程序信息" name="3">
               <main class="content">
                 <hite-form-item label="程序">
-                  <div style="border: 1px solid #20242f">
+                  <div>
                     <hite-static-table ref="table" v-model="programData" :config="programTableConfig">
                     </hite-static-table>
                   </div>

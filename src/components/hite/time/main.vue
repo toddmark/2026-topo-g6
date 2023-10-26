@@ -25,7 +25,7 @@
     watch:{
       value:{
         handler(v){
-          this.display = this._formatTime(v, this.format);
+          this.display = this.__formatTime(v, this.format);
         },
         immediate:true
       }

@@ -49,7 +49,7 @@
                   :options="column.options"></hite-enum>
               </span>
               <span v-else-if="column.type === 'router'">
-                <el-link type="primary" :underline="false" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</el-link>
+                <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</span>
               </span>
               <span v-else-if="column.type === 'template'">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
@@ -74,7 +74,7 @@
                 <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
               </span>
               <span v-else-if="column.type === 'person'">{{ getPersonName(getCellValue(scope.row, column.name)) }}</span>
-              <span v-else-if="column.type === 'meta'">{{ _getMetaLabel(getCellValue(scope.row, column.name), column.metaTemplate)
+              <span v-else-if="column.type === 'meta'">{{ __getMetaLabel(getCellValue(scope.row, column.name), column.metaTemplate)
               }}</span>
               <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
             </template>
@@ -102,7 +102,7 @@
           </template>
         </el-table-column>
         <template v-slot:empty>
-          <div class="no-data">
+          <div class="no-data" v-show="showEmpty">
             <svg-icon icon-class="noData" class-name="noData" style="width: 120px; height: 120px;"
               v-if="config.showEmptyImg" />
             <p class="no-data-text">暂无数据</p>
@@ -111,9 +111,9 @@
       </el-table>
       <div v-else>
         <div class="no-column"></div>
-        <!-- <div class="no-data">
+        <div class="no-data" v-show="showNoColumnEmpty">
           <p class="no-data-text">暂无数据</p>
-        </div> -->
+        </div>
       </div>
     </div>
     
@@ -125,7 +125,15 @@
 <script src="./main.js"></script>
 
 <style lang="scss">
-.router-tool-tip-color {
-  color: #18AFFF;
+.static-table-container {
+  .no-data-text {
+    color: var(--basic-font-color);
+  }
+  td.router-tool-tip-color {
+    color: #18AFFF;
+    .router-link {
+      cursor: pointer;
+    }
+  }
 }
 </style>

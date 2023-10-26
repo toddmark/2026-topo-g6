@@ -11,6 +11,18 @@
         ref="edgeEdit"
         @updateNodeInfo="updateNodeInfo"
       />
+      <FloatImgVue
+        v-if="editType === 'floatImg'"
+        ref="floatImgNode"
+        @updateNodeInfo="updateNodeInfo"
+        :scale="scale"
+      />
+      <ComboEditVue
+        v-if="editType === 'combo'"
+        ref="comboEdit"
+        @updateNodeInfo="updateNodeInfo"
+        :scale="scale"
+      />
     </div>
   </transition>
 </template>
@@ -19,6 +31,8 @@
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
+import FloatImgVue from "./floatImg.vue";
+import ComboEditVue from "./comboEdit.vue";
 
 export default {
   name: "RightAttrBoxIndex",
@@ -26,29 +40,52 @@ export default {
     ResourceSelect,
     NodeEditVue,
     EdgeEditVue,
+    FloatImgVue,
+    ComboEditVue,
   },
   data() {
     return {
       drawer: false,
       editType: "node",
+      scale: 1,
     };
   },
 
   mounted() {},
 
   methods: {
-    toggleVisible(item) {
+    toggleVisible(item, topoConfig) {
       if (typeof item === "boolean") {
         this.drawer = item;
       } else {
-        this.editType = item.type !== "topo-node" ? "edge" : "node";
+        // 节点和链路的判断
+        this.editType = item.type === "topo-node" ? "node" : "edge";
+        // 浮动背景（地图）判断
+        if (item.id === "floatImgNode") {
+          this.editType = "floatImg";
+          this.scale = item.width / item.height;
+        }
+
+        if (item.type === "topo-combo") {
+          this.editType = "combo";
+        }
+
         this.drawer = true;
+        // 确保父组件渲染之后，存在ref再继续调用
         this.$nextTick(() => {
-          if (item.type === "topo-node") {
-            // 确保父组件渲染之后，存在ref再继续调用
-            this.$refs["nodeEdit"].updateForm(item);
-          } else {
-            this.$refs["edgeEdit"].updateForm(item);
+          switch (this.editType) {
+            case "floatImg":
+              this.$refs["floatImgNode"].updateForm(item);
+              break;
+            case "node":
+              this.$refs["nodeEdit"].updateForm(item);
+              break;
+            case "edge":
+              this.$refs["edgeEdit"].updateForm(item, topoConfig);
+              break;
+            case "combo":
+              this.$refs["comboEdit"].updateForm(item);
+              break;
           }
         });
       }
@@ -78,7 +115,7 @@ export default {
   top: 0;
   right: 0;
   height: calc(100vh - 125px);
-  background: var(--main-content-bg-color);
+  background: var(--basic-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);
   overflow: hidden;
   .el-drawer__header {
@@ -94,7 +131,7 @@ export default {
     }
     .el-collapse-item__header,
     .el-collapse-item__wrap {
-      background: var(--main-content-bg-color);
+      background: var(--basic-bg-color);
       color: var(--text-color);
     }
 

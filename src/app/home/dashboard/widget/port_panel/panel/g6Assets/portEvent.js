@@ -7,8 +7,6 @@ export default {
   data() {
     return {
       timer: null,
-      tooltipClientX: 10,
-      tooltipClientY: 10,
     }
   },
   mounted() {
@@ -78,10 +76,10 @@ export default {
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
             const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
-            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 6)
+            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
-              ['r', Math.PI / 2 * (direction - 1) ],
+              // ['r', Math.PI / 2 * (direction - 1) ],
               ['t', offsetX, offsetY]
             ])
             textShape.setMatrix(newTextShapeMatrix)
@@ -165,17 +163,51 @@ export default {
                 portData = {...model.portData, ...{bitRate: data.bitRate}, ...{txPowerBm: data.txPowerBm}, ...{rxPowerBm: data.rxPowerBm}, ...{temperature: data.temperature}}
               }
               const liHtml = this.fetchTooltipMenu(model.portType, portData);
-              const tooltipDom = document.getElementsByClassName('port-detail-tooltip')[0];
-              tooltipDom.innerHTML = liHtml
+              const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
+              if(tooltipDoms && tooltipDoms.length > 0) {
+                let tooltipDom = null
+                for(let i = tooltipDomsLen-1; i >= 0; i--) {
+                  const ul = tooltipDoms[i].getElementsByTagName("ul")[0]
+                  if(ul == null) {
+                    continue
+                  }
+                  const key = ul.getAttribute("key")
+                  if(key == model.portData.key) {
+                    tooltipDom = tooltipDoms[i]
+                    break
+                  }
+                }
+                if(tooltipDom) {
+                  tooltipDom.innerHTML = liHtml
+                }
+              }
             }
           })
         }, 5000)
       });
       graph.on("node:mousemove", (evt) => {
-        const tooltipDom = document.getElementsByClassName('port-detail-tooltip')[0];
-        if(tooltipDom) {
-          tooltipDom.style.left = this.tooltipClientX + 10 + 'px'
-          tooltipDom.style.top = this.tooltipClientY + 10 + 'px'
+        const model = evt.item.getModel()
+        const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
+        if(tooltipDoms && tooltipDoms.length > 0) {
+          const tooltipDomsLen = tooltipDoms.length
+          let tooltipDom = null
+          for(let i = tooltipDomsLen-1; i >= 0; i--) {
+            const ul = tooltipDoms[i].getElementsByTagName("ul")[0]
+            if(ul == null) {
+              continue
+            }
+            const key = ul.getAttribute("key")
+            if(key == model.portData.key) {
+              tooltipDom = tooltipDoms[i]
+              break
+            }
+          }
+          if(tooltipDom) {
+            const tooltipClientX = evt.clientX
+            const tooltipClientY = evt.clientY
+            tooltipDom.style.left = tooltipClientX + 10 + 'px'
+            tooltipDom.style.top = tooltipClientY + 10 + 'px'
+          }
         }
       })
 
@@ -202,11 +234,10 @@ export default {
         // 允许出现 tooltip 的 item 类型
         shouldBegin: (evt) => {
           const model = evt.item.getModel();
-          this.tooltipClientX = evt.clientX
-          this.tooltipClientY = evt.clientY
           if(model.portData == null) {
             return false
           }
+          
           return true;
         },
         // itemTypes: ['node'],
@@ -225,7 +256,7 @@ export default {
     fetchTooltipMenu(portType, data) {
       if(portType == 1) { // 电口
         return `
-        <ul>
+        <ul key=${data.key}>
           <li>
             <span class="label">端口名称：</span>
             <span class="text">${data.name != null? data.name: ''}</span>
@@ -274,7 +305,7 @@ export default {
       `
       } else if(portType == 2) { // 光口
         return `
-        <ul>
+        <ul key=${data.key}>
           <li>
             <span class="label">端口名称：</span>
             <span class="text">${data.name != null? data.name: ''}</span>

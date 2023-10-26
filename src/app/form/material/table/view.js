@@ -81,7 +81,7 @@ export default {
             { name: "delete", label: "删除", icon: "delete", act: this.rowAction, validate:this.actionValidate, hide: true},
             { name: "view", label: "查看", icon: "eye-open", act: this.rowAction}]
         };
-        this.tableConfig = this._parseTableConfig(res.data.tableConfig, operation);
+        this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
         this.tableHeight = "150px";
       } else {
         this.$message.error("加载表单失败:" + res.message);

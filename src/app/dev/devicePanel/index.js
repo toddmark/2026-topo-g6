@@ -50,6 +50,8 @@ export default {
         resourceIds: '',
       },
       dialogCopyVisible: false,
+      resourceClass: 'network',
+      resourceIdArr: [],
       tempCopyRules: {
         name: [
           { required: true, message: '请输入面板标识', trigger: 'blur' }
@@ -160,10 +162,7 @@ export default {
         const multipleSelection = selection.map(item => item.id);
         devicePanelService.deletePanel(multipleSelection.join(',')).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: res.message,
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
           } else {
             this.$message({
               message: res.message,
@@ -193,10 +192,7 @@ export default {
       }).then(() => {
         devicePanelService.deletePanel(row.id).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: res.message,
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
           } else {
             this.$message({
               message: res.message,
@@ -213,6 +209,7 @@ export default {
     },
     resourceIdArrChange(arr) {
       this.tempForm.resourceIds = arr.join(',')
+      this.resourceIdArr = []
     },
     manufacturerChange() {
       this.tempForm.model = ''

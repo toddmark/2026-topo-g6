@@ -202,7 +202,7 @@ export default {
     resourceClassChange(resourceClass, index) {
       this.syncForm.syncList[index].properties = []
       if(resourceClass != null && resourceClass != '') {
-        let res = this._getMetaClass(resourceClass);
+        let res = this.__getMetaClass(resourceClass);
         if (JSON.stringify(res.properties) == "{}") {
           this.$error(val + "里没有field值")
         }
@@ -315,7 +315,7 @@ export default {
           this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
             this.$set(item, 'properties', [])
             if(item.resourceClass != null && item.resourceClass != '') {
-              let res = this._getMetaClass(item.resourceClass);
+              let res = this.__getMetaClass(item.resourceClass);
               if (JSON.stringify(res.properties) == "{}") {
                 this.$error(val + "里没有field值")
               }
@@ -411,10 +411,7 @@ export default {
       }).then(() => {
         assetService.deleteClass(data.name).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '成功',
-              type: 'success',
-            });
+            this.$deleteInfo(res.data);
             this.refreshAssetTree()
           } else {
             this.$error("删除失败", res);

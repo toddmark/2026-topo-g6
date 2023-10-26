@@ -241,7 +241,7 @@
   .tree-wrapper {
     display: flex;
     height: 450px;
-    border: 1px solid #20242F;
+    border: 1px solid var(--static-table-wrapper-border-color);
     .left-tab {
       background: #414654;
       margin-right: 32px;

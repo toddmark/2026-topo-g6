@@ -157,7 +157,8 @@
           <el-color-picker
             class="color-picker"
             v-model="pickerColor"
-            @active-change="activeChangeColor"
+            @change="activeChangeColor"
+            show-alpha
           ></el-color-picker>
         </el-tooltip>
 
@@ -197,14 +198,14 @@
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-tuyuan"></use>
-            </svg>
+            <hite-svg-theme
+              :icon="{ dark: '#icon-tuyuan1', light: '#icon-tuyuan' }"
+            />
           </span>
         </el-tooltip>
 
-        <!-- <el-divider class="add-item-divider"></el-divider>
-
+        <!-- <el-divider class="add-item-divider"></el-divider> -->
+        <!--
         <el-tooltip content="集群" placement="right">
           <span
             @dragstart="dragStartElement('cluster')"
@@ -216,24 +217,22 @@
               <use xlink:href="#icon-jiqun"></use>
             </svg>
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <el-divider class="add-item-divider"></el-divider>
 
         <el-tooltip content="组" placement="right">
           <span
-            @dragstart="dragStartElement('edge')"
+            @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
             class="add-item"
             draggable="true"
           >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-zu"></use>
-            </svg>
+            <hite-svg-theme :icon="{ dark: '#icon-zu1', light: '#icon-zu' }" />
           </span>
         </el-tooltip>
 
-        <el-divider class="add-item-divider"></el-divider> -->
+        <!-- <el-divider class="add-item-divider"></el-divider> -->
       </div>
     </transition>
   </div>
@@ -243,6 +242,7 @@
 import { alignOptions, layoutOptions } from "../constant";
 export default {
   name: "TopoTool",
+  props: ["labelColor"],
   data() {
     return {
       activeType: false,
@@ -250,7 +250,7 @@ export default {
       dragElementType: "",
       isEdit: false,
       eagleEye: false,
-      pickerColor: "",
+      pickerColor: this.labelColor,
       alignType: "",
       alignOptions,
       layoutType: "",
@@ -262,6 +262,9 @@ export default {
   watch: {
     isEdit(newVal) {
       this.$attrs.changeEdit(newVal);
+    },
+    labelColor(newVal) {
+      this.pickerColor = newVal;
     },
   },
 
@@ -313,7 +316,7 @@ export default {
       padding-top: 4px;
       padding-bottom: 2px;
       width: 100%;
-      background: var(--main-content-bg-color);
+      background: var(--basic-bg-color);
       // background: #fafafa;
       border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;
@@ -376,8 +379,8 @@ export default {
     height: 100vh;
     // border-right: 1px solid #d9d9d9;
     border-right: 1px solid var(--leftside-body-border-color);
-    // background: var(--main-content-bg-color);
-    background: var(--main-content-bg-color);
+    // background: var(--basic-bg-color);
+    background: var(--basic-bg-color);
     display: flex;
     flex-direction: column;
     align-items: center;

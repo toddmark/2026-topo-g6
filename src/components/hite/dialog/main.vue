@@ -48,7 +48,7 @@
       },
       modalAppendToBody: {
         type: Boolean,
-        default: true
+        default: false
       },
       appendToBody: {
         type: Boolean,
@@ -60,15 +60,15 @@
       },
       closeOnClickModal: {
         type: Boolean,
-        default: true
+        default: false
       },
       closeOnPressEscape: {
         type: Boolean,
-        default: true
+        default: false
       },
       showClose: {
         type: Boolean,
-        default: true
+        default: false
       },
       width: String,
       fullscreen: Boolean,
@@ -85,7 +85,10 @@
         type: Boolean,
         default: false
       },
-      destroyOnClose: Boolean,
+      destroyOnClose: {
+        type: Boolean,
+        default: true
+      },
       visible: {
         type: Boolean,
         default: false

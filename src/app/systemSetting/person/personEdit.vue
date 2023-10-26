@@ -20,7 +20,7 @@
                     </el-row>
                     <el-row>
                       <hite-form-item label="账户" prop="accountName">
-                        <hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
+                        <hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
                           <div class="append-icon" @click="dialogAccountVisible=true">
                             <svg-icon
                               icon-class="select"
@@ -28,7 +28,7 @@
                               class-name="icon-search"
                             />
                           </div>
-                        </hite-mul-clear-input>
+                        </hite-reference>
                       </hite-form-item>
                     </el-row>
                   </el-col>
@@ -36,7 +36,7 @@
                     <el-row>
                       <hite-form-item label="头像">
                         <div class="avater">
-                          <img-setting ref="imgSetting" v-model="form.avatar" :category="'avatar.default'">
+                          <img-setting ref="imgSetting" v-model="form.avatar" :category="'avatar.default'" :system="true">
                             <template #blank>
                               <img src="@/icons/img/avatar.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                             </template>

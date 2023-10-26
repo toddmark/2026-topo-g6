@@ -1,4 +1,4 @@
-# hite-mul-clear-input
+# hite-reference
 
 ## 功能和职责
 * 可逐项删除的输入框组件。支持多选和单选
@@ -10,12 +10,12 @@
 * paramKey: 选项的key，默认是"id"
 * paramLabel: 选项的label，默认是"name"
 * multiple: 是否多选，默认false
-支持图标slot，只需在<hite-mul-clear-input>和</hite-mul-clear-input>中间写入svg-icon
+支持图标slot，只需在<hite-reference>和</hite-reference>中间写入svg-icon
 ## events
 closeItem: 选择关闭事件，参数是选项
 
 ## demo
-<hite-mul-clear-input :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount">
+<hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount">
   <div class="append-icon" @click="dialogProgramVisible=true">
     <svg-icon
         icon-class="select"
@@ -23,4 +23,4 @@ closeItem: 选择关闭事件，参数是选项
         class-name="icon-search"
       />
   </div> 
-</hite-mul-clear-input>
+</hite-reference>

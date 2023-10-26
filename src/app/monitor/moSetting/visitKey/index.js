@@ -132,10 +132,7 @@ export default {
       }).then(() => {
         visitKeyService.delVisitKey(row.name).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
             this.$message({

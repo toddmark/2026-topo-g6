@@ -6,7 +6,7 @@
         <hite-button type="primary" @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
       </div>
       <div class="main-content">
-        <hite-collapse :value="['1', '2']">
+        <hite-collapse>
           <hite-form ref="form" label-width="120px">
             <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
               <main class="content">
@@ -51,11 +51,6 @@
                       </hite-col>
                     </hite-row>
                   </hite-col>
-                  <!-- <hite-col :span="12">
-                    <hite-form-item label="耗时">
-                      <el-input v-model="cost" disabled></el-input>
-                    </hite-form-item>
-                  </hite-col> -->
                 </hite-row>
               </main>
             </hite-collapse-item>
@@ -99,7 +94,7 @@
                         font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                         text-align: left; line-height: 22px;">
                         <template v-for="(message, index) in messages">
-                          <span :key="index">{{ _formatTime(message.time) }}: {{ message.message }}<br /></span>
+                          <span :key="index">{{ __formatTime(message.time) }}: {{ message.message }}<br /></span>
                         </template>
                       </span>
                       <div id="message_end" style="height: 1px;"></div>

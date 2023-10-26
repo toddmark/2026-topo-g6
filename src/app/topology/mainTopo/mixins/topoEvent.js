@@ -1,35 +1,93 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
+import { edgesToServer } from "../../g6Assets/utils";
 
 export default {
   methods: {
     aftercreateedge() {
+      // return;
       const graph = this.graph;
-      const edges = graph.save().edges;
-      G6.Util.processParallelEdges(edges);
-      graph.getEdges().forEach((edge, i) => {
-        graph.updateItem(edge, {
-          curveOffset: edges[i].curveOffset,
-          curvePosition: edges[i].curvePosition,
-        });
+      let edges = this.graph.save().edges
+      if (edges.length === 0) {
+        edges = this.topoData.edges;
+      }
+
+      const edgesCollect = {};
+      edges.forEach((edge, i) => {
+        const model = edge;
+        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("");
+        if (edgesCollect[key]) {
+          edgesCollect[key].push(edge)
+        } else {
+          edgesCollect[key] = [edge];
+        }
       });
+
+      Object.keys(edgesCollect).forEach(item => {
+        if (edgesCollect[item].length > 1) {
+          G6.Util.processParallelEdges(edgesCollect[item]);
+        } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
+          // 当且仅当两点之间只有一条边，且边类型为二次曲线时
+          edgesCollect[item][0].type = "line";
+          edgesCollect[item][0].shape = "line";
+
+          const edge = this.graph.findById(edgesCollect[item][0].id);
+          if (edge) {
+            edge.update({ type: "line", shape: "line" });
+          }
+        }
+      })
+    },
+
+    createNode(evt) {
+      const model = {
+        ...topoNodeData,
+        x: parseInt(evt.x) - 25,
+        y: parseInt(evt.y) - 25,
+        id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+      };
+      if (this.config.labelColor) {
+        model.style = {
+          text: {
+            color: this.config.labelColor
+          }
+        }
+      }
+      this.graph.addItem("node", model);
+    },
+
+    createCombo(evt) {
+      const model = {
+        id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+        label: `未命名组_${new Date().toLocaleTimeString().substring(3)}`,
+        showLabel: true,
+        x: parseInt(evt.x) - 25,
+        y: parseInt(evt.y) - 25,
+        img: "topology_group_default",
+      }
+
+      const currentTopoData = this.graph.save();
+      if (!currentTopoData.combos) {
+        currentTopoData.combos = [];
+      }
+
+      currentTopoData.combos.push(model)
+      this.graph.changeData(currentTopoData);
     },
 
     initTopoEvent() {
       const graph = this.graph;
-      this.aftercreateedge();
 
       graph.on("canvas:drop", (evt) => {
         const type = this.$refs["topoTool"].dragElementType;
-        if (["node", "edge", "cluster"].includes(type)) {
-          const model = {
-            ...topoNodeData,
-            x: evt.x - 25,
-            y: evt.y - 25,
-            id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-          };
-          graph.addItem("node", model);
+        switch (type) {
+          case "node":
+            this.createNode(evt);
+            break;
+          case "combo":
+            this.createCombo(evt);
+            break;
         }
       });
 
@@ -92,6 +150,11 @@ export default {
             console.error("node:mouseenter ~ error:", error)
           }
         }
+
+        const edges = item.getEdges();
+        edges.forEach((edge) => {
+          edge.toBack();
+        });
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -104,16 +167,29 @@ export default {
 
       graph.on("node:dragend", (evt) => {
         const { item } = evt;
-        const { id } = item.getModel();
-        this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
+        const { id, x, y } = item.getModel();
+
+        // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
+        if (id === "floatImgNode") {
+          this.config.backgroundSet.floatImg.x = x;
+          this.config.backgroundSet.floatImg.y = y;
+          this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
+        } else {
+          this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
+        }
         this.editId = id;
+
+        // 可能是性能陷阱，后续考虑优化
+        this.graph.getNodes().forEach(item => {
+          item.toFront();
+        })
       });
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
         const node = evt.item;
         if (currentMode === "default") {
-          graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
+          // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
       });
 
@@ -133,20 +209,72 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        const { id } = item.getModel();
+        const model = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
-          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-          this.editId = id;
+          if (model.isComboEdge) {
+            this.$message.warning("分组连线不可编辑");
+            return;
+          }
+          const result = edgesToServer([item])[0];
+          this.$refs["rightAttrBox"].toggleVisible(result, this.config);
+          this.editId = model.id;
         }
       });
+
+      graph.on("combo:click", (evt) => {
+        const { item } = evt;
+
+        const name = evt.target.get("name");
+        const { id } = item.getModel();
+        if (name === "edit-text-shape") {
+          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+          this.editId = id;
+
+          // 点击编辑不要选中
+          setTimeout(() => {
+            item.setState("selected", false);
+          }, 0)
+        }
+      })
+
+      graph.on("combo:dblclick", (evt) => {
+        const { item } = evt;
+        // item.setState("collapse", !item.hasState("collapse"));
+        // console.log('item',item.getModel().collapsed);
+      })
+
+      graph.on("combo:dragend", (evt) => {
+        const { item } = evt;
+        const { x, y, id } = item.getModel();
+        item.update({ x: parseInt(x), y: parseInt(y) });
+
+        // stupid 这段代码有朝一日一定要移除
+        // graph.refreshPositions();
+        setTimeout(() => {
+          this.graph.getEdges()?.forEach(item => {
+            item.toBack();
+          })
+        }, 800)
+        //end stupid
+
+        this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
+        this.editId = id;
+      })
 
       graph.on("contextmenu", (evt) => {
         this.onContextmenu(evt);
       })
 
       graph.on("aftercreateedge", (evt) => {
+        // 处理层级
+        evt.edge.toBack();
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
         this.aftercreateedge();
+
+        // 数据已经更新，刷新视图
+        this.graph.getEdges().map(item => {
+          item.update({});
+        })
       });
 
       graph.on("viewportchange", (evt) => {
@@ -157,6 +285,7 @@ export default {
           this.config.canvasY = matrix[7];
         }
       });
+
     }
   },
 }

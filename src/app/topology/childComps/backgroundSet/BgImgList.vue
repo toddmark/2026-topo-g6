@@ -1,16 +1,27 @@
 <template>
   <div class="imglist-container">
     <el-radio
+      key="no-img"
+      v-model="stateValue"
+      label=""
+      @change="change"
+    >
+      <div class="img-item">
+      <p class="img-filename">无图片</p>
+      </div>
+    </el-radio>
+    </el-radio>
+    <el-radio
       v-for="item in imgList"
       :key="item.code"
-      v-model="value"
+      v-model="stateValue"
       :label="item.code"
       :disabled="backgroundSet.usePureColor"
-      @change="change"
+      @change="change(item)"
     >
       <div
         class="img-item"
-        :style="`background-image: url(/ops/api/v1/icon/download/${item.code});`"
+        :style="`background-image: url(ops/api/v1/icon/download/${item.code});`"
       >
         <i
           class="el-icon-circle-close img-close"
@@ -34,19 +45,19 @@
 import iconService from "@/api/icon/iconService";
 export default {
   name: "BgImgList",
-  props: ["imgList"],
+  props: ["imgList", "value"],
   data() {
     return {
       backgroundSet: {},
-      value: "",
+      stateValue: this.value,
     };
   },
 
   mounted() {},
 
   methods: {
-    change(val) {
-      this.$emit("change", val);
+    change(item) {
+      this.$emit("change", item);
     },
     deleteImg(code) {
       this.$confirm("确认删除吗?", "提示", {
@@ -55,7 +66,11 @@ export default {
         type: "warning",
       }).then((res) => {
         iconService.deleteIcon(code).then((res) => {
-          this.$message.success(res.message);
+          if (res.status === 200) {
+            this.$message.success(res.message);
+          } else {
+            this.$message.error(res.message);
+          }
           this.$emit("refresh");
         });
       });
