@@ -59,7 +59,7 @@
     methods: {
       init() {
         this.$nextTick(() => {
-          widgetService.queryWidgetByName('ip_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
+          widgetService.queryWidgetByName('device_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
             if(res.status == 200) {
               this.form = res.data
               this.isBeeper = true
@@ -70,7 +70,7 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName('ip_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
+        widgetService.queryWidgetByName('device_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList}).then(res => {
           if(res.status == 200) {
             this.form = res.data
           } else {

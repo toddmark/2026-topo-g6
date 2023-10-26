@@ -86,7 +86,7 @@ export default {
       root: "",
       form: {
         id: 0,
-        name: 'ip_status',
+        name: 'device_status',
         label: "",
         showLabel: '1',
         frequency: 300,

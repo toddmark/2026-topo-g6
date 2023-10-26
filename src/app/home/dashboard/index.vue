@@ -172,7 +172,7 @@
     <hite-dialog title="面板配置" :visible.sync="dialogSettingWidgetVisible" width="1000px" :close-on-click-modal="false" destroy-on-close>
       <div class="dialog-wrapper">
         <resource-dialog v-if="currWidget && currWidget.name === 'resource'" ref="resourceDialog" :key="currWidget.i" :data="currWidget"></resource-dialog>
-        <ip_status-dialog v-if="currWidget && currWidget.name === 'ip_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget"></ip_status-dialog>
+        <device_status-dialog v-if="currWidget && currWidget.name === 'device_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget"></device_status-dialog>
         <concerned_indicators-dialog v-if="currWidget && currWidget.name === 'concerned_indicators'" ref="focusIndicatorDialog" :key="currWidget.i" :data="currWidget"></concerned_indicators-dialog>
         <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget"></performance-dialog>
         <alarm-dialog v-if="currWidget && currWidget.name === 'alarm'" ref="alarmdDialog" :key="currWidget.i" :data="currWidget"></alarm-dialog>

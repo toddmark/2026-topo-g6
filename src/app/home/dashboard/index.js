@@ -2,8 +2,8 @@ import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
 import ResourceDialog from './widget/resource/dialog.vue'
 import ResourceChart from './widget/resource/chart.vue'
-import Ip_statusDialog from './widget/ip_status/dialog.vue'
-import Ip_statusChart from './widget/ip_status/chart.vue'
+import device_statusDialog from './widget/device_status/dialog.vue'
+import device_statusChart from './widget/device_status/chart.vue'
 import Concerned_indicatorsDialog from './widget/concerned_indicators/dialog.vue'
 import Concerned_indicatorsChart from './widget/concerned_indicators/chart.vue'
 import PerformanceDialog from './widget/performance/dialog.vue'
@@ -44,8 +44,8 @@ export default {
     GridItem,
     ResourceDialog,
     ResourceChart,
-    Ip_statusDialog,
-    Ip_statusChart,
+    device_statusDialog,
+    device_statusChart,
     Concerned_indicatorsDialog,
     Concerned_indicatorsChart,
     PerformanceDialog,
@@ -433,7 +433,7 @@ export default {
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
-      } else if(this.currWidget.name === 'ip_status') {
+      } else if(this.currWidget.name === 'device_status') {
         this.$refs.ipStatusDialog.getForm(data => {
           if(!data) {
             return
