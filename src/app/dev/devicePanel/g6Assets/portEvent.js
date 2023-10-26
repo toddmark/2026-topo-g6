@@ -6,7 +6,7 @@ export default {
   mounted() {
     const _this = this
     G6.registerNode(
-      'port-node',
+      'port-node-design',
       {
         // options: {
         //   style: {
