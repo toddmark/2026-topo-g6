@@ -1678,6 +1678,7 @@
           width: 16px;
           height: 16px;
           margin: 2px;
+          cursor: pointer;
         }
       }
     }
