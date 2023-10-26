@@ -87,6 +87,7 @@
       height: 100%;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .sync-left {
       .sync-left-top {
