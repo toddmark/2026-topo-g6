@@ -128,7 +128,7 @@ export default {
           const config = {
             id: `temp_${createUniqueString()}`,
             label: this.graphData.nodes.length + 1,
-            type: "port-node",
+            type: "port-node-design",
             direction: 1,
             x: evt.x,
             y: evt.y,
