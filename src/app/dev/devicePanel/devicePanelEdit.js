@@ -105,7 +105,7 @@ export default {
         },
       ],
       alignType: "",
-      category: 'device.panel',
+      category: 'panel.background',
       theme: 'dark',
       initialData: null
     }

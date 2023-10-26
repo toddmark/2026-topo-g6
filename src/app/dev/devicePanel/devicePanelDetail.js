@@ -82,7 +82,7 @@ export default {
       shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {label: '左', value: 4}],
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
-      category: 'device.panel',
+      category: 'panel.background',
       theme: 'dark',
       initialData: null
     }
