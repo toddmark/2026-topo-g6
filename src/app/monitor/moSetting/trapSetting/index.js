@@ -59,12 +59,12 @@ export default {
         port: [
           { required: true, message: '请选择端口', trigger: 'change' }
         ],
-        ip: [
-          { required: true, message: '请选择IP', trigger: 'change' }
-        ],
-        community: [
-          { required: true, message: '请选择共同体名', trigger: 'change' }
-        ],
+        // ip: [
+        //   { required: true, message: '请选择IP', trigger: 'change' }
+        // ],
+        // community: [
+        //   { required: true, message: '请选择共同体名', trigger: 'change' }
+        // ],
       },
       portOptions: [],
       communityOptions: [],
