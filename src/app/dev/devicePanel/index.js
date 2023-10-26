@@ -162,10 +162,7 @@ export default {
         const multipleSelection = selection.map(item => item.id);
         devicePanelService.deletePanel(multipleSelection.join(',')).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: res.message,
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
           } else {
             this.$message({
               message: res.message,
@@ -195,10 +192,7 @@ export default {
       }).then(() => {
         devicePanelService.deletePanel(row.id).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: res.message,
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
           } else {
             this.$message({
               message: res.message,

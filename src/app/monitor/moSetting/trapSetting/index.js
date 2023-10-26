@@ -295,7 +295,7 @@ export default {
       })
     },
     delReportRule(row) {
-      if (row.enable == '1') {
+      if (row.enable) {
         this.$message({
           message: '报表规则启用状态，不能删除',
           type: 'warning'

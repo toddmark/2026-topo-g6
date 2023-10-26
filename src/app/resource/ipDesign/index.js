@@ -189,10 +189,7 @@ export default {
       }).then(() => {    
         ipDesignService.deleteIpDesign(item.id).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            this.$deleteInfo(res.data);
             this.getIpDesignList().then(() => {
               if(this.activeId === item.id) {
                 if(this.ipDesign && this.ipDesign.length > 0) {

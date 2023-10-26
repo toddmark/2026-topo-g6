@@ -260,7 +260,7 @@ Vue.mixin({
       console.log(data);
       if(data.success == 0){
         if(data.fail > 0){
-          this.$error("删除失败 " + data.success + " 条 。失败原因: [" + data.message + "]");
+          this.$error("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
         }
       }else{
         if(data.fail == 0){

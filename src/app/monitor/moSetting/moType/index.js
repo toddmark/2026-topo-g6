@@ -316,10 +316,7 @@ export default {
       }).then(() => {
         metaService.deleteMeta(data.name).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '成功',
-              type: 'success',
-            });
+            this.$deleteInfo(res.data);
             this.refreshResourceTree()
           } else {
             this.$message.error(res.message);

@@ -411,10 +411,7 @@ export default {
       }).then(() => {
         assetService.deleteClass(data.name).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '成功',
-              type: 'success',
-            });
+            this.$deleteInfo(res.data);
             this.refreshAssetTree()
           } else {
             this.$error("删除失败", res);

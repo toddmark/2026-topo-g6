@@ -160,10 +160,11 @@ export default {
       }).then(() => {
         reportItemsService.delReportItems([id]).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
           } else {
             this.$message({
               message: '删除失败:'+res.message,

@@ -125,10 +125,11 @@ export default {
       }).then(() => { 
         dataSetService.delDataSet([row.id]).then(res => {
           if(res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
             this.$message({
