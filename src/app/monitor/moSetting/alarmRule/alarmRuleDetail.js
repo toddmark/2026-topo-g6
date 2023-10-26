@@ -60,6 +60,7 @@ export default {
         ],
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+      status: 200,
     }
   },
   created() {
@@ -70,6 +71,7 @@ export default {
   methods: {
     getAlarmRule() {
       alarmRuleService.getAlarmRule(this.form.id).then(res => {
+        this.status = res.status
         if(res.status == 200) {
           this.form = res.data
           if(this.form.indicator) {
@@ -81,7 +83,7 @@ export default {
               }
             })
           }
-        } else {
+        } else if(res.status != 404) {
           this.$message.error(res.message);
         }
       })

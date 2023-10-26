@@ -1,6 +1,7 @@
 <template>
   <div class="container alarmRuleDetail-container">
-    <section class="main-collapse-wrapper">
+    <hite-no-data v-if="status == 404" info="规则已删除!"></hite-no-data>
+    <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-permission-button type="primary" permission="monitor:indicator:edit" @click="goEdit">编辑</hite-permission-button>

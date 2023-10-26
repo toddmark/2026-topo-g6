@@ -1,6 +1,7 @@
 <template>
   <div class="container trapSettingDetail-container">
-    <section class="main-collapse-wrapper">
+    <hite-no-data v-if="status == 404" info="规则已删除!"></hite-no-data>
+    <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
       </div>

@@ -72,6 +72,7 @@ export default {
       }],
       oidOptions: [],
       showfilterPanel: true,
+      status: 200,
       initialData: null
     }
   },
@@ -83,6 +84,7 @@ export default {
     init() {
       this.showfilterPanel = false
       trapSettingService.getTrapAlarm(this.form.id).then(res => {
+        this.status = res.status
         if(res.status == 200) {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
@@ -91,7 +93,7 @@ export default {
             this.initialData = JSON.stringify(this.form)
             this.showfilterPanel = true
           })
-        } else {
+        } else if(res.status != 404) {
           this.$message.error(res.message);
         }
       })

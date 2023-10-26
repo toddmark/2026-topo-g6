@@ -37,7 +37,7 @@ export default {
       this.status = objectRes.status;
       if (objectRes.status == 200) {
         this.object = objectRes.data;
-      }else{
+      }else if(objectRes.status != 404){
         this.object = {};
         this.$message.error("加载数据失败:" + objectRes.message);
       }
