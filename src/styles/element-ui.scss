@@ -230,7 +230,7 @@
   }
 
   .el-row .el-form-item {
-    margin-bottom: 5px;
+    margin-bottom: 15px;
   }
 }
 
@@ -656,6 +656,22 @@
       height: 32px;
       line-height: 32px;
       vertical-align: middle;
+      .el-radio__inner {
+        background-color: var(--el-radio__inner-bg);
+        border: var(--el-radio__inner-border);
+      }
+      &.is-checked .el-radio__inner {
+        background-color: var(--el-radio__inner-checked-bg);
+        border: var(--el-radio__inner-checked-border);
+      }
+      &.is-disabled .el-radio__inner {
+        background-color: var(--el-radio__inner-disabled-bg);
+        border: var(--el-radio__inner-disabled-border);
+      }
+      &.is-disabled.is-checked .el-radio__inner {
+        background-color: var(--el-radio__inner-disabled-checked-bg);
+        border: var(--el-radio__inner-disabled-checked-border);
+      }
     }
 
     .el-radio__label {

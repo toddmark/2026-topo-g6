@@ -55,6 +55,15 @@ body.light {
   --el-radio-button__inner-active-bg:#46A0FC;
   --el-radio-button__inner-color: #8C8C8C;
   --el-radio-button__inner-active-color: #FFFFFF;
+  --el-radio__inner-bg:rgba(255,255,255,0.9);
+  --el-radio__inner-border: 1px solid #DDDFE4;
+  --el-radio__inner-checked-bg:#147BF4;
+  --el-radio__inner-checked-border: none;
+
+  --el-radio__inner-disabled-bg:#F5F5F5;
+  --el-radio__inner-disabled-border: 1px solid #D9D9D9;
+  --el-radio__inner-disabled-checked-bg:#F5F5F5;
+  --el-radio__inner-disabled-checked-border: 1px solid #D9D9D9;
 
   //* table
   --pagination-before-border-color: #D9D9D9;
