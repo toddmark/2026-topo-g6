@@ -203,9 +203,9 @@
                           <label>
                             厂商：
                           </label>
-                          <el-tooltip effect="dark" :content="'赫斯曼'" placement="top-start">
+                          <el-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
                             <span class="text-ellipsis">
-                              赫斯曼
+                              赫思曼
                             </span>
                           </el-tooltip>
                         </div>
@@ -284,9 +284,9 @@
                             <label>
                               厂商：
                             </label>
-                            <el-tooltip effect="dark" :content="'赫斯曼'" placement="top-start">
+                            <el-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
                               <span class="text-ellipsis">
-                                赫斯曼
+                                赫思曼
                               </span>
                             </el-tooltip>
                           </div>
@@ -372,9 +372,9 @@
                             <label>
                               厂商：
                             </label>
-                            <el-tooltip effect="dark" :content="'赫斯曼'" placement="top-start">
+                            <el-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
                               <span class="text-ellipsis">
-                                赫斯曼
+                                赫思曼
                               </span>
                             </el-tooltip>
                           </div>
@@ -454,9 +454,9 @@
                           <label>
                             厂商：
                           </label>
-                          <el-tooltip effect="dark" :content="'赫斯曼'" placement="top-start">
+                          <el-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
                             <span class="text-ellipsis">
-                              赫斯曼
+                              赫思曼
                             </span>
                           </el-tooltip>
                         </div>
