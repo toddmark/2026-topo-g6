@@ -247,21 +247,26 @@ const combosToServer = (g6CombosData) => {
   const result = [];
   g6CombosData.forEach(item => {
     const { x, y, width, height, img, label, type, id } = item.getModel();
+
     let tempItem = {
       ...item.getModel()
     };
+
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
       delete tempItem.id
     } else {
       tempItem = { ...tempItem, id };
     }
+
     if (type === "topo-combo") {
       tempItem.type = "group";
     }
+
     if (tempItem.collapsedSubstituteIcon) {
       tempItem.style.collapsedSubstituteIcon = tempItem.collapsedSubstituteIcon;
     }
+
     const collapsed = tempItem.collapsed ? true : false;
     if (tempItem.config && typeof tempItem.config === "object") {
       tempItem.config.collapsed = collapsed;
@@ -270,10 +275,14 @@ const combosToServer = (g6CombosData) => {
         collapsed: collapsed
       }
     }
+
+    if (!tempItem.img) {
+      tempItem.img = "topology_group_default";
+    }
     result.push(tempItem);
   })
-  return result;
 
+  return result;
 }
 
 const combosToG6 = (serverCombosData, topoConfig) => {

@@ -147,6 +147,7 @@ export default {
       registryTopoNode();
       registryTopoCombo({
         toolRef: this.$refs["topoTool"],
+        labelColor: this.config.labelColor,
       });
       // registryTopoEdge(this.config);
       // const grid = new G6.Grid();
@@ -224,8 +225,8 @@ export default {
             fillOpacity: 0.3,
           },
           labelCfg: {
-            // refY: 10,
-            // refX: 10,
+            refY: 10,
+            refX: 10,
             style: {
               fill: "#eee",
             },
@@ -233,8 +234,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            // img: "https://gw.alipayobjects.com/mdn/rms_f8c6a0/afts/img/A*IEQFS5VtXX8AAAAAAAAAAABkARQnAQ",
-            img: "https://gw.alipayobjects.com/mdn/rms_f8c6a0/afts/img/A*RsnHRqLfJn4AAAAAAAAAAAAAARQnAQ",
+            img: "topology_group_default",
             width: 72,
             height: 72,
           },
@@ -435,7 +435,7 @@ export default {
         this.config.backgroundSet.floatImg = nodeData;
       }
 
-      // console.log("🚀 ~ updateNodeInfo ~ item, newModel:", item, newModel)
+
       this.graph.updateItem(item, newModel);
     },
 

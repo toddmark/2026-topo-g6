@@ -129,7 +129,11 @@ export default {
     },
     icon(val, oldVal) {
       // 初始化不用触发此逻辑，优化拓扑图逻辑渲染
-      if (oldVal !== "<init>" && val !== "topology_node_default") {
+      if (
+        oldVal !== "<init>" &&
+        val !== "topology_node_default" &&
+        val !== "topology_group_default"
+      ) {
         this.$emit("change", val);
       }
     },

@@ -61,8 +61,10 @@ export default {
       const model = {
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
         label: `未命名组_${new Date().toLocaleTimeString().substring(3)}`,
+        showLabel: true,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
+        img: "topology_group_default",
       }
 
       const currentTopoData = this.graph.save();
@@ -227,6 +229,11 @@ export default {
         if (name === "edit-text-shape") {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
+
+          // 点击编辑不要选中
+          setTimeout(() => {
+            item.setState("selected", false);
+          }, 0)
         }
       })
 
@@ -238,7 +245,7 @@ export default {
 
       graph.on("combo:dragend", (evt) => {
         const { item } = evt;
-        const { x, y } = item.getModel();
+        const { x, y, id } = item.getModel();
         item.update({ x: parseInt(x), y: parseInt(y) });
 
         // stupid 这段代码有朝一日一定要移除
@@ -248,6 +255,10 @@ export default {
             item.toBack();
           })
         }, 800)
+        //end stupid
+
+        this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
+        this.editId = id;
       })
 
       graph.on("contextmenu", (evt) => {
