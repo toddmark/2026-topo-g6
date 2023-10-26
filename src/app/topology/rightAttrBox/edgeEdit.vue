@@ -17,6 +17,7 @@
               :key="item.value"
               :label="item.label"
               :value="item.value"
+              :disabled="item.disabled"
             >
             </el-option>
           </el-select>
@@ -91,7 +92,7 @@ export default {
         { value: "line", label: "直线" },
         { value: "arc", label: "弧线" },
         { value: "polyline", label: "折线" },
-        { value: "quadratic", label: "平行边" },
+        { value: "quadratic", label: "平行边", disabled: true, },
         { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [

@@ -70,6 +70,8 @@ const TopoCombo = (options) => {
 
       this.updateLabelText(cfg, group);
 
+      // 处理编辑态更新折叠状态下的 icon img，width，height 更新逻辑
+      this.customUpdateCollapsedIcon(cfg, group);
     },
 
     updateLabelText(cfg, group) {
@@ -79,6 +81,34 @@ const TopoCombo = (options) => {
         'opacity': showLabel ? 1 : 0,
         fill: labelColor
       });
+
+
+    },
+
+    customUpdateCollapsedIcon(cfg, group) {
+      const collapsedIcon = group.find((ele) => ele.get('name') === 'combo-collapsed-substitute-icon');
+      const { collapsed } = cfg;
+      const { img, width, height } = cfg.collapsedSubstituteIcon;
+
+      if (collapsed) {
+        //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
+        if (collapsedIcon) {
+          // const { width, height } = collapsedIcon.getBBox();
+          collapsedIcon.attr({
+            x: -width / 2,
+            y: 70 - height,
+            width,
+            height,
+          })
+          console.log("🚀 ~ updateLabelText ~ collapsedIcon:", width, 70 - height)
+        }
+      } else {
+        collapsedIcon.attr({
+          img,
+          width,
+          height
+        })
+      }
     },
 
   }, "rect")

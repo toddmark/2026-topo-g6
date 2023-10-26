@@ -262,6 +262,7 @@ const combosToServer = (g6CombosData) => {
     if (type === "topo-combo") {
       tempItem.type = "group";
     }
+      console.log("🚀 ~ combosToServer ~ tempItem:", tempItem)
 
     if (tempItem.collapsedSubstituteIcon) {
       tempItem.style.collapsedSubstituteIcon = tempItem.collapsedSubstituteIcon;

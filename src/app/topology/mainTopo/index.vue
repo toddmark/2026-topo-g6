@@ -234,7 +234,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            img: "topology_group_default",
+            img: "ops/api/v1/icon/download/topology_group_default",
             width: 72,
             height: 72,
           },
@@ -434,7 +434,6 @@ export default {
         }
         this.config.backgroundSet.floatImg = nodeData;
       }
-
 
       this.graph.updateItem(item, newModel);
     },

@@ -64,7 +64,6 @@ export default {
         showLabel: true,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
-        img: "topology_group_default",
       }
 
       const currentTopoData = this.graph.save();
@@ -257,8 +256,10 @@ export default {
         }, 800)
         //end stupid
 
-        this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
-        this.editId = id;
+        if (this.$refs["rightAttrBox"]?.$refs["comboEdit"]) {
+          this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
+          this.editId = id;
+        }
       })
 
       graph.on("contextmenu", (evt) => {

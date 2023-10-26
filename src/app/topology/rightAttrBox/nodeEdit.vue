@@ -215,7 +215,6 @@ export default {
       if (id === undefined) {
         this.form.resourceId = null;
         this.form.resourceClass = "";
-        console.log("🚀 ~ resourceChange ~ id, val:", id, val);
       } else {
         this.form.resourceClass = val.metaClass;
       }
