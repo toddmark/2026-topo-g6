@@ -180,14 +180,6 @@
                       return utils.timestampToString(value, 'MM-dd HH:mm')
                   }
                 },
-                axisLine: {
-                  show: true,
-                  color: ['#777777']
-                },
-                splitLine: {
-                  show: true,
-                  color: ['#DEDEDE'] ,
-                }
               },
               yAxis: yAxisOptions,
               series: seriesData
