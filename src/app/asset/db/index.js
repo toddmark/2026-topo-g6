@@ -142,8 +142,21 @@ export default {
     addClick() {
       this.$toPage({ name: "assetAdd", params: { meta: this.currentNode.name }, query: { form: this.formName } });
     },
-    batchDelete() {
-      
+    batchDelete() {      
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$warn("请选择需要删除的资产!");
+        return
+      }
+      formDataService.deletes(this.formName, selection).then(res => {
+        if (res.status == 200) {
+          this.$deleteInfo(res.data);
+        } else {
+          this.$error("删除失败", res);
+        }
+      }).catch(err => {
+        this.$error("删除失败", err);
+      })
     },
     batchDelSelResource() {
       let selection = this.$refs.selResourceTable.getSelection()
@@ -184,7 +197,7 @@ export default {
       this.$toPage({ name: "assetEdit", params: { id: row.id, meta: row.metaClass }, query: { form: this.formName } });
     },
     deleteAction(row) {
-      formDataService.deleteOne(this.formName, row.id).then(res => {
+      formDataService.deletes(this.formName, row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
         } else {

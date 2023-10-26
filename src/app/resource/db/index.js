@@ -66,11 +66,11 @@ export default {
       let res = (
         <span class="custom-tree-node">
           <span>{data.label} ({data.count})</span>
-            <span class="node-btns">
-            </span>
+          <span class="node-btns">
+          </span>
         </span>
       );
-      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')){
+      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')) {
         res = (
           <span class="custom-tree-node">
             <span>{data.label} ({data.count})</span>
@@ -79,7 +79,7 @@ export default {
             </span>
           </span>
         );
-      }else{
+      } else {
       }
       return res;
     },
@@ -119,8 +119,21 @@ export default {
     addClick() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
-    batchDelete() {
-
+    batchDelete() {      
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$warn("请选择需要删除的资源!");
+        return
+      }
+      formDataService.deletes(this.formName, selection).then(res => {
+        if (res.status == 200) {
+          this.$deleteInfo(res.data);
+        } else {
+          this.$error("删除失败", res);
+        }
+      }).catch(err => {
+        this.$error("删除失败", err);
+      })
     },
     rowAction(row, index, action) {
       if (action == "dicovery") {
@@ -142,7 +155,7 @@ export default {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
     },
     deleteAction(row) {
-      formDataService.deleteOne(this.formName, row.id).then(res => {
+      formDataService.deletes(this.formName, row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
         } else {
