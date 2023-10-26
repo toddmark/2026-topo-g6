@@ -18,14 +18,22 @@
       }
     },
     watch: {
-      orgId() {
-        this.init()
+      orgId(val) {
+        if(val != null && val != '') {
+          this.init()
+        } else {
+          this.orgNames = ''
+        }
       }
     },
     created() {
       this.treeData = JSON.parse(localStorage.getItem('treeData'))
       this.initNodeParent(null, this.treeData)
-      this.init()
+      if(this.orgId != null && this.orgId != '') {
+        this.init()
+      } else {
+        this.orgNames = ''
+      }
     },
     methods: {
       init() {
