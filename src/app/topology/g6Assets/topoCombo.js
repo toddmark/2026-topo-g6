@@ -78,10 +78,10 @@ const TopoCombo = (options) => {
       const { showLabel } = cfg;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       labelText.attr({
-        'opacity': showLabel ? 1 : 0,
+        // 'opacity': showLabel ? 1 : 0,
+        visiable: showLabel,
         fill: labelColor
       });
-
 
     },
 
@@ -90,23 +90,19 @@ const TopoCombo = (options) => {
       const { collapsed } = cfg;
       const { img, width, height } = cfg.collapsedSubstituteIcon;
 
-      if (collapsed) {
-        //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
-        if (collapsedIcon) {
+      if (collapsedIcon) {
+        if (collapsed) {
+          //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
           // const { width, height } = collapsedIcon.getBBox();
           collapsedIcon.attr({
             x: -width / 2,
             y: 70 - height,
-            width,
-            height,
           })
-          console.log("🚀 ~ updateLabelText ~ collapsedIcon:", width, 70 - height)
         }
-      } else {
         collapsedIcon.attr({
-          img,
           width,
-          height
+          height,
+          img,
         })
       }
     },

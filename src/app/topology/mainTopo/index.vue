@@ -534,10 +534,10 @@ export default {
 </style>
 <style lang="scss">
 .topo-tools-minimap {
-  display: none;
+  // display: none;
   position: absolute;
   right: 10px;
-  bottom: 140px;
+  bottom: 180px;
   border: 1px solid #e2e2e2;
 }
 .g6-component-tooltip {

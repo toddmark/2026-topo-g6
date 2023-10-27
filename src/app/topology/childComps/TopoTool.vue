@@ -249,7 +249,7 @@ export default {
       showAddList: false,
       dragElementType: "",
       isEdit: false,
-      eagleEye: false,
+      eagleEye: true,
       pickerColor: this.labelColor,
       alignType: "",
       alignOptions,

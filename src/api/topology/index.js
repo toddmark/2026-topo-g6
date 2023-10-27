@@ -17,6 +17,15 @@ export const addCategory = (params) => {
   })
 }
 
+// 排序
+export const categorySort = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/category/sort',
+    method: 'POST',
+    data: params
+  })
+}
+
 // 监控中心--拓扑图 新增
 export const addTopology = (params) => {
   return monitorRequest({

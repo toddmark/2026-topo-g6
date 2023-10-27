@@ -111,14 +111,16 @@ export default {
           if (!domEagleEye) {
             return;
           }
-          if (this.eagleEye) {
+
+          if (topoToolVue.eagleEye) {
             domEagleEye.style.display = "none";
-            this.eagleEye = false;
+            topoToolVue.eagleEye = false;
           } else {
             domEagleEye.style.display = "block";
-            this.eagleEye = true;
+            topoToolVue.eagleEye = true;
           }
           break;
+
         case "snapshot":
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;

@@ -78,7 +78,7 @@
                 复制拓扑图
               </li>
               <li @click="operateClick('delete', data)" class="pop-item">
-                删除{{data.isLeaf ? "拓扑图" : "文件夹"}}
+                删除{{ data.isLeaf ? "拓扑图" : "文件夹" }}
               </li>
             </ul>
           </el-popover>
@@ -97,6 +97,7 @@ import {
   addCategory,
   deleteCategory,
   editCategory,
+  categorySort,
   addTopology,
   deleteTopology,
   editTopology,
@@ -184,38 +185,44 @@ export default {
       }
       const paramsTreeNode = { ...treeNode };
       // 当前有选中，则以选中节点开始新建子节点
-      if (this.currentNode.id) {
-        if (!this.currentNode.isLeaf) {
-          // 节点为类目时
-          if (type === "类目") {
-            // 添加类目，parentId  为当前选中的 id
-            paramsTreeNode.parentId = this.currentNode.id;
-          } else {
-            // 添加拓扑图, categoryId 为类目 id
-            paramsTreeNode.categoryId = this.currentNode.id || 0;
-          }
-        } else {
-          // 节点为拓扑图时
-          if (type === "类目") {
-            // 添加类目，parentId 为 当前选中的 parentId
-            paramsTreeNode.parentId = this.currentNode.parentId;
-          } else {
-            // 添加拓扑图, categoryId 为节点的 parentId
-            paramsTreeNode.categoryId = this.currentNode.parentId || 0;
-          }
-        }
-        paramsTreeNode.sort = ++this.currentNode.sort;
-      } else {
-        paramsTreeNode.categoryId = 0;
-        paramsTreeNode.sort = 0;
-      }
-
-      if (type === "类目") {
-        if (isEdit) {
+      if (isEdit) {
+        if (type === "类目") {
           editCategory(paramsTreeNode).then((res) => {
             this.getCategoryTree();
           });
         } else {
+          editTopology(paramsTreeNode).then((res) => {
+            this.getCategoryTree();
+          });
+        }
+      } else {
+        if (this.currentNode.id) {
+          if (!this.currentNode.isLeaf) {
+            // 节点为类目时
+            if (type === "类目") {
+              // 添加类目，parentId  为当前选中的 id
+              paramsTreeNode.parentId = this.currentNode.id;
+            } else {
+              // 添加拓扑图, categoryId 为类目 id
+              paramsTreeNode.categoryId = this.currentNode.id || 0;
+            }
+          } else {
+            // 节点为拓扑图时
+            if (type === "类目") {
+              // 添加类目，parentId 为 当前选中的 parentId
+              paramsTreeNode.parentId = this.currentNode.parentId;
+            } else {
+              // 添加拓扑图, categoryId 为节点的 parentId
+              paramsTreeNode.categoryId = this.currentNode.parentId || 0;
+            }
+          }
+          paramsTreeNode.sort = ++this.currentNode.sort;
+        } else {
+          paramsTreeNode.categoryId = 0;
+          paramsTreeNode.sort = 0;
+        }
+
+        if (type === "类目") {
           addCategory({
             label: paramsTreeNode.label,
             parentId: paramsTreeNode.parentId,
@@ -228,13 +235,8 @@ export default {
             this.getCategoryTree();
           });
         }
-      }
-      if (type === "拓扑图") {
-        if (isEdit) {
-          editTopology(paramsTreeNode).then((res) => {
-            this.getCategoryTree();
-          });
-        } else {
+
+        if (type === "拓扑图") {
           addTopology({
             label: paramsTreeNode.label,
             categoryId: paramsTreeNode.categoryId,
@@ -249,6 +251,7 @@ export default {
         }
       }
     },
+
     operateClick(type, data) {
       switch (type) {
         case "add":
@@ -353,37 +356,9 @@ export default {
         sort,
       };
 
-      if (type === "before") {
-        params.sort = lastNode.data.sort - 1;
-        if (params.sort < 0) {
-          params.sort = 0;
-        }
-      }
-
-      if (type === "after") {
-        params.sort = lastNode.data.sort + 1;
-      }
-
-      params.parentId = lastNode.data.parentId;
-      if (type === "inner") {
-        params.parentId = lastNode.data.id;
-      }
-
-      if (!isLeaf) {
-        editCategory(params).then((res) => {
-          if (res.status === 200) {
-            this.getCategoryTree();
-          }
-        });
-      } else {
-        params.categoryId = params.parentId;
-        delete params.parentId;
-        editTopology(params).then((res) => {
-          if (res.status === 200) {
-            this.getCategoryTree();
-          }
-        });
-      }
+      categorySort(this.treeData).then((res) => {
+        this.getCategoryTree();
+      });
     },
   },
 };

@@ -64,7 +64,10 @@ export default {
         showLabel: true,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
-      }
+        config: {
+          showType: "collapse"
+        }
+      };
 
       const currentTopoData = this.graph.save();
       if (!currentTopoData.combos) {
@@ -173,10 +176,15 @@ export default {
           this.config.backgroundSet.floatImg.x = x;
           this.config.backgroundSet.floatImg.y = y;
           this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
+          if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
+            this.editId = id;
+          }
         } else {
           this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
+          if (this.$refs["rightAttrBox"]?.$refs["nodeEdit"]) {
+            this.editId = id;
+          }
         }
-        this.editId = id;
 
         // 可能是性能陷阱，后续考虑优化
         this.graph.getNodes().forEach(item => {
@@ -238,8 +246,8 @@ export default {
 
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
-        // item.setState("collapse", !item.hasState("collapse"));
-        // console.log('item',item.getModel().collapsed);
+        // 分组双击后 minimap 无法自动响应，如果需要，取消下行注释
+        // this.graph.changeData();
       })
 
       graph.on("combo:dragend", (evt) => {
