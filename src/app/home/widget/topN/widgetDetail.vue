@@ -110,7 +110,7 @@
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
                         <hite-checkbox label="showUnit">单位</hite-checkbox>
-                        <hite-checkbox label="showLegend" v-if="form.showType != '5'">图例</hite-checkbox>
+                        <hite-checkbox label="showLegend" v-if="form.showType != '2' && form.showType != '3' && form.showType != '5'">图例</hite-checkbox>
                         <hite-checkbox label="showTag">标签</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>

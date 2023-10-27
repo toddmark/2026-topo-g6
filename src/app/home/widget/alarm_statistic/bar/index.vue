@@ -49,24 +49,20 @@
           "config": null
         }
         this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-        const series = []
         const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
-        levelArr.forEach(l => {
-          series.push({
-            type: 'bar',
+        const series = [{
+          type: 'bar',
+          data: levelArr.map(l => ({
             name: this.levelEnumOptions[l],
-            data: [{
-              value: [this.levelEnumOptions[l], this.form[l]], 
-            }],
-            label: {
-              show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-            },
+            value: [this.levelEnumOptions[l], this.form[l]],
             itemStyle: {
               color: this.leverColor[l]
             }
-          })
-
-        })
+          })),
+          label: {
+            show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+          },
+        }]
         this.options = {
           title: {
             show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,

@@ -5,7 +5,7 @@
 </template>
 <script>
    import * as echarts from 'echarts';
-   import widgetService from '@/api/home/widget/widgetService.js';
+   import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',
@@ -80,19 +80,19 @@
         ]
         this.unit = 'bps'
         this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-        const series = []
-        this.form.forEach((item, index) => {
-          series.push({
-            type: 'bar',
+        const series = [{
+          type: 'bar',
+          data: this.form.map((item, index) => ({
             name: item.name,
-            data: [{
-              value: [item.name, item.value],
-              label: {
-                show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-              }
-            }],
-          })
-        })
+            value: [item.name, item.value],
+            itemStyle: {
+              color: colorboard[index]
+            },
+            label: {
+              show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+            }
+          })),
+        }]
         this.options = {
           title: {
             show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
