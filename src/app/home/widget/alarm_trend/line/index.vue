@@ -203,8 +203,8 @@
               if(params == null) {
                 return ''
               }
-              let str = utils.timestampToString(params.data[0], 'MM-dd HH:mm') + "<br />";
-              str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.data[1] + (params.data[2] != null? params.data[2]: '') + "<br />";
+              let str = utils.timestampToString(params.value[0], 'MM-dd HH:mm') + "<br />";
+              str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.value[1] + (params.value[2] != null? params.value[2]: '') + "<br />";
               return str;
             }
           },
