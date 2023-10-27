@@ -145,7 +145,7 @@ export default {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.resourceIdArr = this.form.resourceIds != null? this.form.resourceIds.split(','): []
+          this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
             label: index + 1, 
@@ -253,73 +253,6 @@ export default {
           id: this.form.id
         }
       }, true)
-    },
-    save() {
-      this.$refs.form.validate(async (valid) => {
-        if (valid) {
-          if (this.form.label == ''){
-            this.form.label = this.form.name
-          }
-          const codes = []
-          if(this.form.background != null && this.form.background != '') {
-            codes.push(this.form.background)
-          }
-          if(this.form.portIcon != null) {
-            if(this.form.portIcon.electric.working != null || this.form.portIcon.electric.working != '') {
-              codes.push(this.form.portIcon.electric.working)
-            }
-            if(this.form.portIcon.electric.notWorking != null || this.form.portIcon.electric.notWorking != '') {
-              codes.push(this.form.portIcon.electric.notWorking)
-            }
-            if(this.form.portIcon.electric.shutDown != null || this.form.portIcon.electric.shutDown != '') {
-              codes.push(this.form.portIcon.electric.shutDown)
-            }
-
-            if(this.form.portIcon.optical.working != null || this.form.portIcon.optical.working != '') {
-              codes.push(this.form.portIcon.optical.working)
-            }
-            if(this.form.portIcon.optical.notWorking != null || this.form.portIcon.optical.notWorking != '') {
-              codes.push(this.form.portIcon.optical.notWorking)
-            }
-            if(this.form.portIcon.optical.shutDown != null || this.form.portIcon.optical.shutDown != '') {
-              codes.push(this.form.portIcon.optical.shutDown)
-            }
-
-            if(this.form.portIcon.hybrid.working != null || this.form.portIcon.hybrid.working != '') {
-              codes.push(this.form.portIcon.hybrid.working)
-            }
-            if(this.form.portIcon.hybrid.notWorking != null || this.form.portIcon.hybrid.notWorking != '') {
-              codes.push(this.form.portIcon.hybrid.notWorking)
-            }
-            if(this.form.portIcon.hybrid.shutDown != null || this.form.portIcon.hybrid.shutDown != '') {
-              codes.push(this.form.portIcon.hybrid.shutDown)
-            }
-          }
-          if(codes.length > 0) {
-            await iconService.batchConfirmUpload(codes)
-          }
-
-          this.form.detailModelList = this.graphData.nodes.map((node) => ({
-            id: node.id.startsWith('temp_')? undefined: JSON.parse(node.id),
-            direction: node.direction,
-            type: node.portType,
-            x: node.x,
-            y: node.y
-          }))
-          devicePanelService.updatePanel(this.form).then(res => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: 'success'     
-              });
-              this.getData()
-            } else
-              this.$message.error(res.message);
-          })
-        } else {
-          return false;
-        }
-      });
     },
     popPortSetting() {
       this.portSettingForm = JSON.parse(JSON.stringify(this.form.portIcon))

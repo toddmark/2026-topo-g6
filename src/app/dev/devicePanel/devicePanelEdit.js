@@ -167,7 +167,7 @@ export default {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.resourceIdArr = this.form.resourceIds != null? this.form.resourceIds.split(','): []
+          this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
             label: index + 1, 
@@ -324,6 +324,12 @@ export default {
               type: 'warning'
             });
             return
+          }
+          if(this.form.resourceIds != null && this.form.resourceIds != '') {
+            this.form.manufacturer = ''
+            this.form.model = ''
+          } else if(this.form.manufacturer != null && this.form.manufacturer != '') {
+            this.form.resourceIds = ''
           }
           if (this.form.label == ''){
             this.form.label = this.form.name

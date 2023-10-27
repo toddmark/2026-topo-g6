@@ -43,38 +43,38 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row v-if="resourceIdArr == null || resourceIdArr.length == 0">
+                  <hite-col :span="12">
+                    <hite-form-item label="厂商" prop="manufacturer">
+                      <hite-select v-model="form.manufacturer" enum="network_manufacturer" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="型号" prop="model">
+                      <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.manufacturer == null || form.manufacturer == ''">
+                  <hite-col :span="12">
+                    <hite-form-item label="资源" prop="resourceIds">
+                      <resource-select v-model="resourceIdArr" :meta="resourceClass" :multiple="true" readonly></resource-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
                 <hite-row>
-                    <hite-col :span="12">
-                      <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" disabled></hite-select>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item label="型号" prop="model">
-                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
-                  <hite-row>
-                    <hite-col :span="12">
-                      <hite-form-item label="资源" prop="resourceIds">
-                        <resource-select v-model="resourceIdArr" :meta="resourceClass" :multiple="true" readonly></resource-select>
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
-                  <hite-row>
-                    <hite-col>
-                      <hite-form-item label="备注" prop="remark">
-                        <hite-input
-                          v-model="form.remark"
-                          type="textarea"
-                          :rows="3"
-                          maxlength="255"
-                          readonly
-                        ></hite-input>
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
+                  <hite-col>
+                    <hite-form-item label="备注" prop="remark">
+                      <hite-input
+                        v-model="form.remark"
+                        type="textarea"
+                        :rows="3"
+                        maxlength="255"
+                        readonly
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </el-tab-pane>
             <el-tab-pane label="面板设计" name="designer" class="designer-tab">

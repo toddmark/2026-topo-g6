@@ -71,6 +71,12 @@ export default {
             });
             return
           }
+          if(this.form.resourceIds != null && this.form.resourceIds != '') {
+            this.form.manufacturer = ''
+            this.form.model = ''
+          } else if(this.form.manufacturer != null && this.form.manufacturer != '') {
+            this.form.resourceIds = ''
+          }
           if (this.form.label == ''){
             this.form.label = this.form.name
           }
