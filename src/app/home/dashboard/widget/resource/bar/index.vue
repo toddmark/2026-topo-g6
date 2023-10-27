@@ -64,10 +64,10 @@
               toolbox: {
                 show: false
               },
-              legend: {
-                type: 'scroll',
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-              },
+              // legend: {
+              //   type: 'scroll',
+              //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+              // },
               grid: {
                 top: 60,
                 left: 20,
