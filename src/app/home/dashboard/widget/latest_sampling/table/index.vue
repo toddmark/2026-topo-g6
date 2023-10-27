@@ -26,7 +26,7 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px" destroy-on-close append-to-body>
+    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px">
       <div class="dialog-wrapper">
         <history-chart v-if="showHistoryChartVisible" :indicatorName="indicatorItemsChartForm.indicatorName" :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" :alias="indicatorItemsChartForm.alias"/>
       </div>
@@ -34,7 +34,7 @@
         <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px" destroy-on-close append-to-body>
+    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px">
       <div class="dialog-wrapper">
         <real-time-chart v-if="showRealTimeChartVisible" :indicatorName="indicatorItemsChartForm.indicatorName" :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" :alias="indicatorItemsChartForm.alias"/>
       </div>

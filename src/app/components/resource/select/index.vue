@@ -6,8 +6,7 @@
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
       </div>
     </hite-reference>
-    <el-dialog :visible.sync="select.visible" title="选择资源" width="65%" top="9vh" :close-on-click-modal="false"
-      :close-on-press-escape="false" append-to-body>
+    <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
@@ -19,8 +18,8 @@
         <el-button type="primary" @click="closeSelect">取消</el-button>
         <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
-    </el-dialog>
-    <hite-dialog :visible.sync="detail.visible" title="资源详情" width="65%" top="9vh">
+    </hite-dialog>
+    <hite-dialog :visible.sync="detail.visible" title="资源详情" width="75%" top="9vh">
       <div class="dialog-wrapper" v-if="detail.visible">
         <div class="dialog-body-wrapper">
           <form-body v-model="detail.data" :form="form" :mode="mode" :readonly="true" style="height: 600px"></form-body>

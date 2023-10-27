@@ -111,7 +111,7 @@
           </el-form>
         </div>
       </div>
-      <hite-dialog :title="currColumn.type === 'eval'? 'eval': currColumn.type === 'html'? 'html': 'vue'" :visible.sync="dialogTextVisible" width="1275px" height="80%" destroy-on-close @close="closeText">
+      <hite-dialog :title="currColumn.type === 'eval'? 'eval': currColumn.type === 'html'? 'html': 'vue'" :visible.sync="dialogTextVisible" width="1275px" height="80%">
         <editor v-model="currText" @init="editorInit" lang="currColumn.type === 'eval'? 'javascript': currColumn.type === 'html'? 'html': 'xml'" theme="chrome" min-width="500" height="300"
           :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
         </editor>

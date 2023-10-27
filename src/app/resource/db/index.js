@@ -151,6 +151,13 @@ export default {
         })
       }
     },
+    validateDiscovery(data){
+      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')) {
+        return false;
+      }else{
+        return true;
+      }
+    },
     editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
     },
@@ -179,7 +186,7 @@ export default {
 
               let operation = {
                 actions: [
-                  { name: "dicovery", label: "发现", icon: "&#xe67b;", act: this.rowAction },
+                  { name: "dicovery", label: "发现", icon: "&#xe67b;", hide:true, act: this.rowAction, validate: this.validateDiscovery },
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
                   { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };

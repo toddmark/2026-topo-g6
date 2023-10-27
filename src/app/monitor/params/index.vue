@@ -25,8 +25,7 @@
       </div>
     </left-right-template>
     
-    <hite-dialog title="新增参数" :visible.sync="add.visible" width="30%" :show-close="false" :close-on-click-modal="false" 
-      :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog title="新增参数" :visible.sync="add.visible" width="30%">
       <hite-form label-position="right" label-width="120px" ref="add" class="dialog-form">
         <hite-form-item label="键" prop="name">
           <hite-input v-model="add.data.name" placeholder="请输入"></hite-input>

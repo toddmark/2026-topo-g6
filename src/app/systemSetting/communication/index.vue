@@ -77,7 +77,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="560px" height="336px" destroy-on-close>
+    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="560px" height="336px">
       <div class="dialog-wrapper">
         <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" class="dialog-form">
           <input type="hidden" v-model="testForm.code"/>

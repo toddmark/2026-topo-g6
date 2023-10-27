@@ -27,7 +27,7 @@
       </section>
     </section>
 
-    <hite-dialog title="下载" :visible.sync="dialogDownloadVisible" width="40%" height="80%" destroy-on-close @close="closeDownloadDialog">
+    <hite-dialog title="下载" :visible.sync="dialogDownloadVisible" width="40%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-content">
           <label for="fileType" class="fileType-label">文件类型</label>

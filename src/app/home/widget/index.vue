@@ -6,7 +6,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="面板配置" :visible.sync="dialogPreviewVisible" width="1000px" destroy-on-close>
+    <hite-dialog title="面板配置" :visible.sync="dialogPreviewVisible" width="1000px">
       <div class="dialog-wrapper">
         <resource v-if="chartName === 'resource'" ref="resource" :previewId="previewId"></resource>
         <device_status v-if="chartName === 'device_status'" ref="device_status" :previewId="previewId"></device_status>

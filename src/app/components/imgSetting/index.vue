@@ -141,7 +141,7 @@ export default {
   },
   created() {
     this.icon = this.value;
-    iconService.queryIconList(this.category).then((res) => {
+    iconService.queryIconList(this.category, this.system).then((res) => {
       this.codeList = res.data.rows.map((row) => row.code);
     });
   },

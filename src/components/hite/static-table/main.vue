@@ -23,7 +23,7 @@
           <el-table-column type="selection" fixed="left" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
           </el-table-column>
-          <el-table-column label="选择" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
+          <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
             <template slot-scope="scope">
               <el-radio v-model="selection" :label="scope.row" :disabled="disabled"><i></i></el-radio>
             </template>

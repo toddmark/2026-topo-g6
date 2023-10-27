@@ -281,8 +281,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" :show-close="false" :close-on-click-modal="false"
-      @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
         <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
@@ -306,7 +305,7 @@
         <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="历史数据" :visible.sync="showRecoverChartVisible" width="1000px" destroy-on-close>
+    <hite-dialog title="历史数据" :visible.sync="showRecoverChartVisible" width="1000px">
       <div class="dialog-wrapper">
         <history-chart v-if="showRecoverChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
       </div>
@@ -314,7 +313,7 @@
         <hite-button type="primary" @click="showRecoverChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="实时数据" :visible.sync="showAlarmChartVisible" width="1000px" destroy-on-close>
+    <hite-dialog title="实时数据" :visible.sync="showAlarmChartVisible" width="1000px">
       <div class="dialog-wrapper">
         <alarm-chart v-if="showAlarmChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
       </div>

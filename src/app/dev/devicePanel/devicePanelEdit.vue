@@ -536,7 +536,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="750px" destroy-on-close>
+    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="750px">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <div class="table">

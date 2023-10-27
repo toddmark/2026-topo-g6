@@ -94,7 +94,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%" destroy-on-close>
+    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">

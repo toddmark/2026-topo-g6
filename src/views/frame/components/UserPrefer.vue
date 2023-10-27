@@ -1,13 +1,5 @@
 <template>
-  <hite-dialog
-    :visible.sync="show"
-    width="560px"
-    :close-on-click-modal="false"
-    :close-on-press-escape="false"
-    append-to-body
-    destroy-on-close
-    @close="$emit('update:visible', false)"
-  >
+  <hite-dialog :visible.sync="show" width="560px" @close="$emit('update:visible', false)">
     <slot slot="title">
       <span class="el-dialog__title title">个人偏好</span>
     </slot>

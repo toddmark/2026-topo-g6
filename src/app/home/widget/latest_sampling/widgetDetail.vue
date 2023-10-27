@@ -69,7 +69,7 @@
     <template v-if="step === 2">
       <table-chart :settingData="form"></table-chart>
     </template>
-    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%" destroy-on-close append-to-body>
+    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="indicatorTable" v-model="tableConfig" :page="page" @load="getMetricsList" v-if="dialogIndicatorVisible">

@@ -16,8 +16,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="导入" :visible.sync="importConfig.visible" :show-close="false"
-      :close-on-press-escape="false" :close-on-click-modal="false">
+    <hite-dialog title="导入" :visible.sync="importConfig.visible">
       <el-form v-if="importConfig.visible">
         <el-row>
           <el-col :span="21">

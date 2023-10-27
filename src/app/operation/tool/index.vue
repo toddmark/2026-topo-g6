@@ -32,8 +32,7 @@
         </el-row>
       </div>
     </left-right-template>
-    <el-dialog v-if="act.visible" :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh"
-      :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false" append-to-body>
+    <hite-dialog v-if="act.visible" :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
       <div style="height: 10px"></div>
       <div>
         <hite-form v-model="act.params" label-width="120px" :disabled="act.started">
@@ -82,7 +81,7 @@
         <el-button type="primary" @click="closeTool">关闭</el-button>
         <el-button type="primary" :disabled="act.started == true" @click="executeTool">执行</el-button>
       </span>
-    </el-dialog>
+    </hite-dialog>
   </div>
 </template>
 

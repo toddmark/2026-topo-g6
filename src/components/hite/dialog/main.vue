@@ -2,7 +2,7 @@
   <el-dialog
     :title="title"
     :modal="modal"
-    :modalAppendToBody="modalAppendToBody"
+    :modalAppendToBody="appendToBody"
     :appendToBody="appendToBody"
     :lockScroll="lockScroll"
     :closeOnClickModal="closeOnClickModal"
@@ -46,13 +46,9 @@
         type: Boolean,
         default: true
       },
-      modalAppendToBody: {
-        type: Boolean,
-        default: false
-      },
       appendToBody: {
         type: Boolean,
-        default: false
+        default: true
       },
       lockScroll: {
         type: Boolean,

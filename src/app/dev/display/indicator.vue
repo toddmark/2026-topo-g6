@@ -26,8 +26,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="新增" :visible.sync="add.visible" width="900px" height="80%" :close-on-press-escape="false"
-      :close-on-click-modal="false" destroy-on-close :show-close="false">
+    <hite-dialog title="新增" :visible.sync="add.visible" width="900px" height="80%">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px">
           <hite-row :span="24" style="padding-right: 50px">
@@ -69,8 +68,7 @@
         <hite-button type="primary" @click="confirmAdd">确认</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="查看" :visible.sync="view.visible" width="900px" height="80%" :close-on-press-escape="false"
-      :close-on-click-modal="false" destroy-on-close :show-close="false">
+    <hite-dialog title="查看" :visible.sync="view.visible" width="900px" height="80%">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px">
           <hite-row :span="24" style="padding-right: 50px">

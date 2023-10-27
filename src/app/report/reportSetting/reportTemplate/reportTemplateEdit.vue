@@ -51,7 +51,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="70%" height="70%" destroy-on-close>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="70%" height="70%">
       <div class="dialog-wrapper">
         <div class="echarts-container" id="echarts-container">
           <template v-for="(item, index) in layout">
