@@ -59,35 +59,36 @@
           </div>
         </el-form-item>
       </el-collapse-item>
-      <el-collapse-item title="资源信息" name="2">
-        <el-form-item label="关联资源">
-          <resource-select
-            v-model="form.resourceId"
-            @change="resourceChange"
-            meta="network"
-          ></resource-select>
-        </el-form-item>
-        <el-form-item v-if="form.resourceId" label="显示光圈">
-          <el-switch
-            v-model="form.showHalo"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
-            :active-value="true"
-            :inactive-value="false"
-            @change="showHaloChange"
-          >
-          </el-switch>
-        </el-form-item>
-        <el-form-item v-if="form.resourceId" label="性能指标">
-          <indicator-config
-            v-if="form.resourceId"
-            :value="form.config.performance"
-            :meta="form.resourceClass"
-            @change="performanceSet"
-          ></indicator-config>
-          <!-- <el-input v-model="form.performance" @change="updateNodeInfo" /> -->
-        </el-form-item>
-        <!-- <el-form-item v-if="form.resourceId" label="阈值范围">
+      <fragment v-if="!form.config.isSubgraph">
+        <el-collapse-item title="资源信息" name="2">
+          <el-form-item label="关联资源">
+            <resource-select
+              v-model="form.resourceId"
+              @change="resourceChange"
+              meta="network"
+            ></resource-select>
+          </el-form-item>
+          <el-form-item v-if="form.resourceId" label="显示光圈">
+            <el-switch
+              v-model="form.showHalo"
+              active-color="#13ce66"
+              inactive-color="#ff4949"
+              :active-value="true"
+              :inactive-value="false"
+              @change="showHaloChange"
+            >
+            </el-switch>
+          </el-form-item>
+          <el-form-item v-if="form.resourceId" label="性能指标">
+            <indicator-config
+              v-if="form.resourceId"
+              :value="form.config.performance"
+              :meta="form.resourceClass"
+              @change="performanceSet"
+            ></indicator-config>
+            <!-- <el-input v-model="form.performance" @change="updateNodeInfo" /> -->
+          </el-form-item>
+          <!-- <el-form-item v-if="form.resourceId" label="阈值范围">
           <el-slider
             v-model="form.config.valueRange"
             range
@@ -96,32 +97,37 @@
           >
           </el-slider>
         </el-form-item> -->
-      </el-collapse-item>
-      <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
-        <el-checkbox-group
-          v-model="form.config.tipInfo"
-          @change="updateNodeInfo"
-        >
-          <el-checkbox
-            v-for="item in resourcePanel"
-            :label="JSON.stringify({ name: item.name, label: item.label })"
-            :key="item.id.toString()"
+        </el-collapse-item>
+        <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
+          <el-checkbox-group
+            v-model="form.config.tipInfo"
+            @change="updateNodeInfo"
           >
-            {{ item.label }}
-          </el-checkbox>
-        </el-checkbox-group>
-      </el-collapse-item>
-      <el-collapse-item title="右键菜单信息" name="4">
-        <el-checkbox-group
-          v-model="form.config.contextMenuInfo"
-          @change="updateNodeInfo"
-        >
-          <el-checkbox label="仪表盘"></el-checkbox>
-          <el-checkbox label="实时告警"></el-checkbox>
-          <br />
-          <el-checkbox label="Ping"></el-checkbox>
-        </el-checkbox-group>
-      </el-collapse-item>
+            <el-checkbox
+              v-for="item in resourcePanel"
+              :label="JSON.stringify({ name: item.name, label: item.label })"
+              :key="item.id.toString()"
+            >
+              {{ item.label }}
+            </el-checkbox>
+          </el-checkbox-group>
+        </el-collapse-item>
+        <el-collapse-item title="右键菜单信息" name="4">
+          <el-checkbox-group
+            v-model="form.config.contextMenuInfo"
+            @change="updateNodeInfo"
+          >
+            <el-checkbox label="仪表盘"></el-checkbox>
+            <el-checkbox label="实时告警"></el-checkbox>
+            <br />
+            <el-checkbox label="Ping"></el-checkbox>
+          </el-checkbox-group>
+        </el-collapse-item>
+      </fragment>
+      <fragment v-else-if="form.config.isSubgraph">
+        <el-collapse-item title="资源信息" name="2">
+        </el-collapse-item>
+      </fragment>
     </el-collapse>
   </el-form>
 </template>
@@ -157,6 +163,7 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
+          isSubgraph: false,
           performance: {},
           tipInfo: [],
           contextMenuInfo: [],
@@ -184,6 +191,7 @@ export default {
 
   methods: {
     updateForm(item) {
+      console.log("🚀 ~ updateForm ~ item:", item)
       if (item) {
         // this.nodeInfo = item;
         this.form = {

@@ -356,7 +356,24 @@ export default {
         sort,
       };
 
-      categorySort(this.treeData).then((res) => {
+      const result = [];
+      function resortTree(branch, parentId) {
+        branch.forEach((item, index) => {
+          if (item.children && item.children.length > 0) {
+            resortTree(item.children, item.id);
+          }
+          const { id, isLeaf } = item;
+          result.push({
+            id,
+            isLeaf,
+            sort: index,
+            parentId,
+          });
+        });
+      }
+      resortTree(this.treeData, 0);
+
+      categorySort(result).then((res) => {
         this.getCategoryTree();
       });
     },

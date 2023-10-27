@@ -232,7 +232,17 @@
           </span>
         </el-tooltip>
 
-        <!-- <el-divider class="add-item-divider"></el-divider> -->
+        <el-divider class="add-item-divider"></el-divider>
+        <el-tooltip content="子图" placement="right">
+          <span
+            @dragstart="dragStartElement('subgraph')"
+            @dragend="dragEndElement"
+            class="add-item"
+            draggable="true"
+          >
+            <hite-svg-theme :icon="{ dark: '#icon-tu', light: '#icon-zu' }" />
+          </span>
+        </el-tooltip>
       </div>
     </transition>
   </div>

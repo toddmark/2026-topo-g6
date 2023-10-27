@@ -40,7 +40,7 @@ export default {
       })
     },
 
-    createNode(evt) {
+    createNode(evt, type) {
       const model = {
         ...topoNodeData,
         x: parseInt(evt.x) - 25,
@@ -54,6 +54,12 @@ export default {
           }
         }
       }
+
+      if (type === 'subgraph') {
+        model.label = `未命名子图_${new Date().toLocaleTimeString().substring(3)}`;
+        model.config.isSubgraph = true;
+      }
+
       this.graph.addItem("node", model);
     },
 
@@ -85,7 +91,8 @@ export default {
         const type = this.$refs["topoTool"].dragElementType;
         switch (type) {
           case "node":
-            this.createNode(evt);
+          case "subgraph":
+            this.createNode(evt, type);
             break;
           case "combo":
             this.createCombo(evt);

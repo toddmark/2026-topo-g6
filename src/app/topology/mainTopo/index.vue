@@ -377,26 +377,20 @@ export default {
 
       let isDelete = false;
       if (nodes.length + edges.length + combos.length === 0) {
-        this.$message.error("请先选择节点或链路");
+        this.$message.error("请先选择元素");
         return;
       }
       edges.forEach((item) => {
-        if (item) {
-          isDelete = true;
-          this.graph.removeItem(item);
-        }
+        isDelete = true;
+        this.graph.removeItem(item);
       });
       nodes.forEach((item) => {
-        if (item) {
-          isDelete = true;
-          this.graph.removeItem(item);
-        }
+        isDelete = true;
+        this.graph.removeItem(item);
       });
       combos.forEach((item) => {
-        if (item) {
-          isDelete = true;
-          this.graph.removeItem(item);
-        }
+        isDelete = true;
+        this.graph.removeItem(item);
       });
       if (isDelete) {
         this.$message.success("删除成功,请点击【保存】!");
