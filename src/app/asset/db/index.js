@@ -37,7 +37,7 @@ export default {
       currentNode: null,
       formName: "",
       page: [],
-      tableConfig: {},
+      tableConfig: null,
       sync: {
         visible: false,
       },

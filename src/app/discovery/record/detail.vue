@@ -87,14 +87,12 @@
                   </left-right-template>
                 </el-tab-pane>
                 <el-tab-pane label="执行日志">
-                  <div style="margin-left:10px;margin-right:10px;">
-                    <div
-                      style="background-color: rgba(23, 23, 23, 1); height:  calc(100vh - 480px); width: 100%; overflow:auto;">
-                      <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
-                        font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
-                        text-align: left; line-height: 22px;">
+                  <div style="margin-left:8px;margin-right:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
+                    <div style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                      <span style="overflow-wrap: break-word; 
+                        font-size: 14px; text-align: left; line-height: 22px;">
                         <template v-for="(message, index) in messages">
-                          <span :key="index">{{ __formatTime(message.time) }}: {{ message.message }}<br /></span>
+                          <span :style="$$theme == 'dark'?{'color': '#FFFFFF'}:{}" :key="index">{{ __formatTime(message.time) }}: {{ message.message }}<br /></span>
                         </template>
                       </span>
                       <div id="message_end" style="height: 1px;"></div>

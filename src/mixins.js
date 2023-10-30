@@ -36,6 +36,9 @@ Vue.mixin({
     }
   },
   computed: {
+    $$theme(){
+      return window.localStorage.getItem('theme') || 'dark';
+    } 
   },
   methods: {
     $toPage(to, close) {

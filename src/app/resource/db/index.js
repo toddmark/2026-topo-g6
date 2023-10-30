@@ -38,7 +38,7 @@ export default {
       current: null,
       formName: "",
       page: [],
-      tableConfig: {},
+      tableConfig: null,
       add: {
         visible: false,
         meta: ""

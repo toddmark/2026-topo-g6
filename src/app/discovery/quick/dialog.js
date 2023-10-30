@@ -21,7 +21,7 @@ export default {
   },
   computed: {
     radar(){
-      if(window.localStorage.getItem('theme') == 'dark'){
+      if(this.$$theme == 'dark'){
         return {jsonData: radarDark};
       }else{
         return {jsonData: radarLight};
