@@ -115,7 +115,7 @@
             font-size: 14px;
             height: 22px;
             line-height: 22px;
-            color: #FFFFFF;
+            color: var(--basic-font-color);
             > img {
               vertical-align: middle;
             }

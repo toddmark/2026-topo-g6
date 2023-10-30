@@ -19,15 +19,10 @@ export default {
         callback(new Error('请填写生效范围'))
       } else {
         let flag = true
-        for(let arr of value) {
-          if(!flag) {
+        for(let item of value) {
+          if(item == null && item == '') {
+            flag = false
             break
-          }
-          for(let v of arr) {
-            if(v === null || v === '') {
-              flag = false
-              break
-            }
           }
         }
         if(!flag) {
@@ -40,36 +35,10 @@ export default {
     const checkExcludeList = (rule, value, callback) => {
       if (value && value.length != 0) {
         let flag = true
-        for(let arr of value) {
-          if(!flag) {
-            break
-          }
-          if(!arr || arr.length === 0) {
+        for(let item of value) {
+          if(item == null && item == '') {
             flag = false
             break
-          }
-          let hasNotNull = false
-          for(let v of arr) {
-            if(v != null && v != '') {
-              hasNotNull = true
-              break
-            }
-          }
-          for(let v of arr) {
-            if(v === null || v === '') {
-              if(hasNotNull) {
-                flag = false
-                break
-              }
-            } else {
-              const ips = v.split('.')
-              for(let i of ips) {
-                if(i === null || i === '') {
-                  flag = false
-                  break
-                }
-              }
-            }
           }
         }
         if(!flag) {
@@ -116,20 +85,14 @@ export default {
   computed: {
   },
   watch: {
-    'form.includeListArray': {
-      handler() {
-        this.$refs.form.validateField('includeListArray');
-      },
-      deep: true
-    }
   },
   methods: {
     getData() {
       widgetService.queryWidgetById(this.form.id).then(res => {
         if(res.status == 200) {
           this.form.label = res.data? res.data.label: ''
-          this.form.includeListArray = [['','']]
-          this.form.excludeListArray = [['','']]
+          this.form.includeListArray = []
+          this.form.excludeListArray = []
         } else {
           this.$message.error(res.message);
         }
@@ -138,27 +101,5 @@ export default {
     showChart() {
       this.step = 2
     },
-    addIncludeList() {
-      this.form.includeListArray.push(['', ''])
-    },
-    delIncludeList(index) {
-      this.form.includeListArray.splice(index, 1)
-    },
-    addExcludeList() {
-      this.form.excludeListArray.push(['', ''])
-    },
-    delExcludeList(index) {
-      this.form.excludeListArray.splice(index, 1)
-    },
-    updateEndIp(item, params) {
-      if(params.num != 4 && params.value != null && params.value != '') {
-        if(item[1] == null || item[1] == '') {
-          item[1] = '...'
-        }
-        const items = item[1].split('.')
-        items[params.num - 1] = params.value
-        item[1] = items.join('.')
-      }
-    }
   },
 };

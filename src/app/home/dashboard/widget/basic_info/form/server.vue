@@ -148,6 +148,12 @@ export default {
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            this.urgencyCount = 0
+            this.seniorCount = 0
+            this.lurgencyCount = 0
+            this.generalCount = 0
+            this.hintCount = 0
+            this.calcUpTime(this.form)
             this.form.alarmList.forEach(item => {
               if (item.alarmLevel == "1") {
                 this.hintCount++
@@ -176,6 +182,12 @@ export default {
       }).then(res => {
         if(res.status == 200) {
           this.form = res.data[0]
+          this.urgencyCount = 0
+          this.seniorCount = 0
+          this.lurgencyCount = 0
+          this.generalCount = 0
+          this.hintCount = 0
+          this.calcUpTime(this.form)
           this.form.alarmList.forEach(item => {
             if (item.alarmLevel == "1") {
               this.hintCount++
@@ -194,6 +206,17 @@ export default {
         }
       })
     },
+    calcUpTime(item) {
+      const current = new Date().getTime()
+      const interval = (current - item.collectionTime) / 1000
+      const day = Math.floor((item.collectionValue / 100 + interval) / (24 * 60 * 60))
+      const excessSecond = (item.collectionValue / 100 + interval) % (24 * 60 * 60)
+      const hour = Math.floor(excessSecond / (60 * 60))
+      const minuter = Math.floor(excessSecond % (60 * 60) / 60)
+      const second = Math.floor((excessSecond % (60 * 60) % 60))
+      let res = day + '天' + hour + '小时' + minuter + '分'
+      item.upTime = res
+    }
   },
 };
 </script>

@@ -32,7 +32,7 @@ export default {
     return {
       form: {
         alarmConfig: {},
-        enable: false,
+        enable: true,
         ip: "",
         label: "",
         level: 1,

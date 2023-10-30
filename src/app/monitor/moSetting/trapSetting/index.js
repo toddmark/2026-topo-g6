@@ -44,7 +44,7 @@ export default {
       page: [],
       dialogReceiveVisible: false,
       form: {
-        enable: false,
+        enable: true,
         validity: 0,
         port: '',
         ip: '',

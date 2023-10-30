@@ -17,27 +17,10 @@ export default {
         callback(new Error('请填写生效范围'))
       } else {
         let flag = true
-        for(let arr of value) {
-          if(!flag) {
-            break
-          }
-          if(!arr || arr.length === 0) {
+        for(let item of value) {
+          if(item == null && item == '') {
             flag = false
             break
-          }
-          for(let v of arr) {
-            if(v === null || v === '') {
-              flag = false
-              break
-            } else {
-              const ips = v.split('.')
-              for(let i of ips) {
-                if(i === null || i === '') {
-                  flag = false
-                  break
-                }
-              }
-            }
           }
         }
         if(!flag) {
@@ -50,36 +33,10 @@ export default {
     const checkExcludeList = (rule, value, callback) => {
       if (value && value.length != 0) {
         let flag = true
-        for(let arr of value) {
-          if(!flag) {
-            break
-          }
-          if(!arr || arr.length === 0) {
+        for(let item of value) {
+          if(item == null && item == '') {
             flag = false
             break
-          }
-          let hasNotNull = false
-          for(let v of arr) {
-            if(v != null && v != '') {
-              hasNotNull = true
-              break
-            }
-          }
-          for(let v of arr) {
-            if(v === null || v === '') {
-              if(hasNotNull) {
-                flag = false
-                break
-              }
-            } else {
-              const ips = v.split('.')
-              for(let i of ips) {
-                if(i === null || i === '') {
-                  flag = false
-                  break
-                }
-              }
-            }
           }
         }
         if(!flag) {
@@ -127,12 +84,6 @@ export default {
     data(val) {
       this.getData()
     },
-    'form.includeListArray': {
-      handler() {
-        this.$refs.form.validateField('includeListArray');
-      },
-      deep: true
-    }
   },
   methods: {
     getData() {
@@ -145,31 +96,31 @@ export default {
         if(this.form.includeList && this.form.includeList.length > 0) {
           this.form.includeListArray = this.form.includeList.map(item => {
             const arr = item.split(',')
-            return [arr[0], arr.length > 1? arr[1]: '']
+            if(arr && arr.length > 1) {
+              return arr[0] + '-' + arr[1]
+            }
           })
         } else {
-          this.form.includeListArray = [
-            ['','']
-          ]
+          this.form.includeListArray = []
         }
         this.form.excludeList = this.data.config.excludeList
         if(this.form.excludeList && this.form.excludeList.length > 0) {
           this.form.excludeListArray = this.form.excludeList.map(item => {
             const arr = item.split(',')
-            return [arr[0], arr.length > 1? arr[1]: '']
+            if(arr && arr.length > 1) {
+              return arr[0] + '-' + arr[1]
+            }
           })
         } else {
-          this.form.excludeListArray = [
-            ['', '']
-          ]
+          this.form.excludeListArray = []
         }
       } else {
         this.form.id = this.data.config.id
         widgetService.queryWidgetById(this.data.config.id).then(res => {
           if(res.status == 200) {
             this.form.label = res.data? res.data.label: ''
-            this.form.includeListArray = [['', '']]
-            this.form.excludeListArray = [['', '']]
+            this.form.includeListArray = []
+            this.form.excludeListArray = []
           } else {
             this.$message.error(res.message);
           }
@@ -180,26 +131,22 @@ export default {
       this.$refs.form.validate((valid) => {
         if (valid) {
           this.form.includeList = this.form.includeListArray.filter(item => {
-            if(item == null || item.length === 0) {
-              return false
-            }
-            if((item[0] == null || item[0] == '') && (item[1] == null || item[1] == '')) {
+            if(item == null || item === '') {
               return false
             }
             return true
           }).map(item => {
-            return item[0] + ','+ item[1]
+            const items = item.split('-')
+            return items[0] + ','+ items[1]
           })
           this.form.excludeList = this.form.excludeListArray.filter(item => {
-            if(item == null || item.length === 0) {
-              return false
-            }
-            if((item[0] == null || item[0] == '') && (item[1] == null || item[1] == '')) {
+            if(item == null || item === '') {
               return false
             }
             return true
           }).map(item => {
-            return item[0] + ','+ item[1]
+            const items = item.split('-')
+            return items[0] + ','+ items[1]
           })
           callback(this.form)
         } else {
@@ -207,27 +154,5 @@ export default {
         }
       })
     },
-    addIncludeList() {
-      this.form.includeListArray.push(['', ''])
-    },
-    delIncludeList(index) {
-      this.form.includeListArray.splice(index, 1)
-    },
-    addExcludeList() {
-      this.form.excludeListArray.push(['', ''])
-    },
-    delExcludeList(index) {
-      this.form.excludeListArray.splice(index, 1)
-    },
-    updateEndIp(item, params) {
-      if(params.num != 4 && params.value != null && params.value != '') {
-        if(item[1] == null || item[1] == '') {
-          item[1] = '...'
-        }
-        const items = item[1].split('.')
-        items[params.num - 1] = params.value
-        item[1] = items.join('.')
-      }
-    }
   },
 };

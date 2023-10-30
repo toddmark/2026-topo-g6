@@ -230,7 +230,7 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="确认信息" name="5">
-              <main class="msg-container">
+              <main class="msg-container" v-if="form.confirmDataList && form.confirmDataList.length > 0">
                 <template v-for="(item, index) in form.confirmDataList">
                   <div class="left-msg-container" v-if="index % 2 === 0" :key="item.id">
                     <div class="msg-head">
@@ -276,6 +276,9 @@
                   </div>
                 </template> 
               </main>
+              <div class="no-data" v-else>
+                <p class="no-data-text">暂无数据</p>
+              </div>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
@@ -504,6 +507,16 @@
           border-radius: 4px 4px 4px 4px;
         }
       }
+    }
+  }
+
+  .no-data {
+    padding-top: 8px;
+    text-align: center;
+    .no-data-text {
+      height: 40px;
+      line-height: 40px;
+      color: var(--basic-font-color);
     }
   }
 
