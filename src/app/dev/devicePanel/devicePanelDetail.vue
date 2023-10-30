@@ -87,6 +87,12 @@
                   </div>
                 </div>
                 <div class="bar-item">
+                  <span class="item-label">标注颜色</span>
+                  <div class="item-content">
+                    <hite-select v-model="form.fontColor" :options="fontColorOptions" disabled></hite-select>
+                  </div>
+                </div>
+                <div class="bar-item">
                   <div class="split-line"></div>
                 </div>
                 <div class="bar-item">

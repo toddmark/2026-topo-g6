@@ -138,6 +138,12 @@
                   </div>
                 </div>
                 <div class="bar-item">
+                  <span class="item-label">标注颜色</span>
+                  <div class="item-content">
+                    <hite-select v-model="form.fontColor" :options="fontColorOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                  </div>
+                </div>
+                <div class="bar-item">
                   <!-- <span class="item-label">对齐方式</span>
                   <div class="item-content">
                     <hite-select v-model="alignType" :options="alignOptions" placeholder="请选择" @change="repaitG6"></hite-select>

@@ -363,6 +363,7 @@
             shardPercent: 50,
             shardType: 1,
             showType: 3,
+            fontColor: '#FFFFFF',
             portIcon: {},
           }
         },

@@ -27,6 +27,7 @@ export default {
         resourceIds: '',
         remark: '',
         showType: 3,
+        fontColor: '#FFFFFF',
         width: 400,
         height: 400,
         shardPercent: 50,
@@ -83,6 +84,7 @@ export default {
       shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {label: '左', value: 4}],
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       alignOptions: [
         {
           value: "left",
