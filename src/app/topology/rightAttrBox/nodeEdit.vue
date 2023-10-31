@@ -126,6 +126,39 @@
       </fragment>
       <fragment v-else-if="form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
+          <el-form-item label="关联子图">
+            <el-input placeholder="请选择" readonly>
+              <template slot="append">
+                <div class="append-icon" @click="subgraphDialog = true">
+                  <svg-icon
+                    icon-class="select"
+                    style="width: 16px; height: 16px"
+                    class-name="icon-search"
+                  />
+                </div>
+              </template>
+            </el-input>
+            <el-dialog
+              title="关联子图"
+              :visible.sync="subgraphDialog"
+              width="40%"
+            >
+              <el-tree
+                ref="tree"
+                :check-strictly="true"
+                show-checkbox
+                :data="treeData"
+                node-key="treeId"
+                @check="treeCheck"
+                :default-checked-keys="defaultCheckedKeys"
+              ></el-tree>
+              <span slot="footer" class="dialog-footer">
+                <el-button type="primary" @click="subgraphDialog = false"
+                  >关闭</el-button
+                >
+              </span>
+            </el-dialog>
+          </el-form-item>
         </el-collapse-item>
       </fragment>
     </el-collapse>
@@ -138,6 +171,7 @@ import service from "@/api/display/indicator.js";
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/topology/childComps/indicatorConfig.vue";
+import { getCategoryTree } from "@/api/topology";
 
 export default {
   name: "TopoNodeEdit",
@@ -150,7 +184,10 @@ export default {
 
   data() {
     return {
+      currentNode:
+        JSON.parse(window.localStorage.getItem("currentTopoNode")) || {},
       name: ["1", "2", "3", "4"],
+      treeData: [],
       form: {
         label: "",
         img: "",
@@ -170,6 +207,8 @@ export default {
         },
       },
       resourcePanel: [],
+      defaultCheckedKeys: [],
+      subgraphDialog: false,
     };
   },
 
@@ -191,7 +230,7 @@ export default {
 
   methods: {
     updateForm(item) {
-      console.log("🚀 ~ updateForm ~ item:", item)
+      // console.log("🚀 ~ updateForm ~ item:", item);
       if (item) {
         // this.nodeInfo = item;
         this.form = {
@@ -205,6 +244,13 @@ export default {
         //   contextMenuInfo: [],
         //   ...this.form.config,
         // };
+        if (this.form.config.subgraph) {
+          const { id, isLeaf } = this.form.config.subgraph;
+          this.defaultCheckedKeys = [`${id}-${isLeaf}`];
+        }
+        if (this.form.config.isSubgraph) {
+          this.getCategoryTree();
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
@@ -233,6 +279,41 @@ export default {
         this.form.config.performance.reverse = val.reverse;
         this.updateNodeInfo();
       }
+    },
+
+    getCategoryTree() {
+      getCategoryTree().then((res) => {
+        if (res.data.length > 0) {
+          const resortTree = (branch, parentId) => {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              item.treeId = `${item.id}-${item.isLeaf}`;
+              // 相等或者不是拓扑图，均不可选择
+              item.disabled =
+                !isLeaf ||
+                `${this.currentNode.id}-${this.currentNode.isLeaf}` ===
+                  item.treeId;
+            });
+          };
+          resortTree(res.data, 0);
+
+          this.treeData = res.data;
+        }
+      });
+    },
+
+    treeCheck(data, { checkedNodes, checkedKeys }) {
+      this.$refs.tree.setCheckedNodes([data]);
+      this.form.config.subgraph = {
+        id: data.id,
+        isLeaf: data.isLeaf,
+        label: data.label,
+      };
+
+      this.$emit("updateNodeInfo", this.form);
     },
   },
 };

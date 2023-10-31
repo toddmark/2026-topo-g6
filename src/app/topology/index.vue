@@ -1,7 +1,15 @@
 <template>
   <div class="topology-edit-container">
-    <LeftMenuTree @changeCurrentTopo="changeCurrentTopo" :isEdit="isEdit" />
-    <MainTopo ref="mainTopo" :changeEdit="changeEdit" />
+    <LeftMenuTree
+      ref="leftTree"
+      @changeCurrentTopo="changeCurrentTopo"
+      :isEdit="isEdit"
+    />
+    <MainTopo
+      ref="mainTopo"
+      :changeEdit="changeEdit"
+      :getLeftTree="getLeftTree"
+    />
   </div>
 </template>
 
@@ -31,6 +39,9 @@ export default {
     },
     changeCurrentTopo(id) {
       this.$refs["mainTopo"].changeCurrentTopo(id);
+    },
+    getLeftTree() {
+      return this.$refs.leftTree;
     },
   },
 };

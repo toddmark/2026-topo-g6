@@ -45,14 +45,9 @@
       :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
     >
       <div
-        :class="
-          `${currentNode.id}-${currentNode.isLeaf}` ===
-          `${node.id}-${node.isLeaf}`
-            ? 'active'
-            : ''
-        "
         class="custom-tree-node"
-        slot-scope="{ node, data }"
+        :data-treeId="`${data.id}-${data.isLeaf}`"
+        slot-scope="{ data }"
       >
         <div class="node-icon">
           <svg v-if="!data.isLeaf" class="hite-iconfont">
@@ -61,11 +56,11 @@
           <svg v-if="data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-tu"></use>
           </svg>
-          <span>{{ node.label }}</span>
+          <span>{{ data.label }}</span>
         </div>
         <div class="node-operate" v-if="isEdit">
           <span @click.stop="operateClick('add', data)" class="item-ope">
-            <svg v-if="!node.isLeaf" class="hite-iconfont" aria-hidden="true">
+            <svg v-if="!data.isLeaf" class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>
             </svg>
           </span>
@@ -138,15 +133,8 @@ export default {
   mounted() {
     this.getCategoryTree();
   },
-  updated() {
-    this.fixSecondLevelHighlight();
-  },
+  updated() {},
   methods: {
-    fixSecondLevelHighlight() {
-      const activeEle = this.$refs.tree.$el.getElementsByClassName("active");
-      console.log("🚀 ~ fixSecondLevelHighlight ~ activeEle:", activeEle)
-      // activeEle[0].parentElement.parentElement.class.add("is-current");
-    },
     allowDrop(draggingNode, dropNode, type) {
       // 拓扑图不可作为目录添加子节点
       if (type === "inner") {
@@ -169,10 +157,19 @@ export default {
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
-          this.treeData = res.data.map((item) => ({
-            ...item,
-            treeId: `${item.id}-${item.isLeaf}`,
-          }));
+
+          function resortTree(branch, parentId) {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              item.treeId = `${item.id}-${item.isLeaf}`;
+            });
+          }
+          resortTree(res.data, 0);
+
+          this.treeData = res.data;
         } else {
           window.localStorage.removeItem("currentTopoNode");
         }
@@ -330,7 +327,7 @@ export default {
       });
     },
 
-    nodeClick(data, node, tree) {
+    nodeClick(data) {
       this.currentNode = data;
       // 只写入需要的数据，不要无脑往storage丢东西
       window.localStorage.setItem(
@@ -343,6 +340,7 @@ export default {
           label: data.label,
         })
       );
+      this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
 
       if (data.isLeaf) {
         // 更新拓扑图的逻辑

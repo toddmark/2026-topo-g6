@@ -240,7 +240,7 @@
             class="add-item"
             draggable="true"
           >
-            <hite-svg-theme :icon="{ dark: '#icon-tu', light: '#icon-zu' }" />
+            <hite-svg-theme :icon="{ dark: '#icon-zu1', light: '#icon-zu' }" />
           </span>
         </el-tooltip>
       </div>

@@ -215,8 +215,12 @@ export default {
           this.editId = id;
         } else {
           if (config.isSubgraph) {
-            console.log('item', item);
-            this.changeCurrentTopo(1);
+            const leftTree = this.$attrs.getLeftTree()
+            const { id, isLeaf } = config.subgraph;
+            leftTree.nodeClick({
+              id,
+              isLeaf,
+            })
           }
         }
       });

@@ -296,7 +296,7 @@ export default {
 
       // stupid code
       setTimeout(() => {
-        this.graph.getEdges().forEach((item) => {
+        this.graph.getEdges()?.forEach((item) => {
           item.toBack();
         });
       }, 500);
