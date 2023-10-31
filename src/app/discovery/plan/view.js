@@ -15,11 +15,12 @@ export default {
   },
   computed: {
     radar(){
-      if(this.$$theme == 'dark'){
-        return {jsonData: radarDark};
-      }else{
-        return {jsonData: radarLight};
-      }
+      // if(this.$$theme == 'dark'){
+      //   return {jsonData: radarDark};
+      // }else{
+      //   return {jsonData: radarLight};
+      // }
+      return this.radars[this.$$theme];
     }
   },
   created() {
@@ -38,7 +39,8 @@ export default {
       rules: {
         label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
         ipRanges: [{ required: true, message: "名称不能为空", trigger: "blur" }]
-      }
+      },
+      radars:{'dark':  {jsonData: radarDark}, 'light': {jsonData: radarLight}}
     }
   },
   methods: {

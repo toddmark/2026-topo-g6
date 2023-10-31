@@ -6,7 +6,9 @@ const state = {
     withoutAnimation: false
   },
   device: 'desktop',
-  size: Cookies.get('size') || 'medium'
+  size: Cookies.get('size') || 'medium',
+  showDialog: false,
+  theme: 'dark'
 }
 
 const mutations = {
@@ -30,6 +32,9 @@ const mutations = {
   SET_SIZE: (state, size) => {
     state.size = size
     Cookies.set('size', size)
+  },
+  SET_THEME: (state, theme) => {
+    state.theme = theme;
   }
 }
 
@@ -45,6 +50,9 @@ const actions = {
   },
   setSize({ commit }, size) {
     commit('SET_SIZE', size)
+  },
+  setTheme({ commit }, theme) {
+    commit('SET_THEME', theme)
   }
 }
 

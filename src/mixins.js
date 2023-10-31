@@ -37,7 +37,7 @@ Vue.mixin({
   },
   computed: {
     $$theme(){
-      return window.localStorage.getItem('theme') || 'dark';
+      return this.$store.getters.theme;
     } 
   },
   methods: {

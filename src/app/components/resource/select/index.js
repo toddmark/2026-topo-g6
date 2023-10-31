@@ -183,6 +183,9 @@ export default {
       }
       return false;
     },
+    toDetail(item){
+      this.$toPage({name: "resourceShow", params: { meta:item.metaClass, id:item.id}});
+    },
     openDetail(item, event) {
       if(!item.__deleted){
         this.detail.data = item;

@@ -69,6 +69,7 @@ export default {
     changeTab(active) {
       this.tab = active;
       window.localStorage.setItem('theme', active);
+      this.$store.dispatch('app/setTheme', active);
       this.resetBodyClass(active);
     },
     resetBodyClass(theme) {
