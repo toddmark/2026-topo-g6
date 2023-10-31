@@ -22,7 +22,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1200px" height="80%">
+    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1300px" height="80%" :append-to-body="false">
       <div class="dialog-content">
         <div class="sync-left">
           <div class="sync-left-top">
@@ -31,7 +31,7 @@
           </div>
           <div class="sync-body">
             <div class="body-title">待选资源</div>
-            <hite-main-table ref="resourceTable" v-model="resourceTableConfig" :page="resourcePage" @load="getResourceList">
+            <hite-main-table ref="resourceTable" v-model="resourceTableConfig" :pagination-brief="true" :page="resourcePage" @load="getResourceList">
             </hite-main-table>
           </div>
         </div>

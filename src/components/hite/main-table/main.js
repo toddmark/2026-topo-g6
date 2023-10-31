@@ -35,6 +35,12 @@ export default {
       default() {
         return true;
       }
+    },
+    paginationBrief: {
+      type: Boolean,
+      default() {
+        return false;
+      }
     }
   },
   data() {
