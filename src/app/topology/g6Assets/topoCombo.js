@@ -92,6 +92,7 @@ const TopoCombo = (options) => {
 
       if (collapsedIcon) {
         if (collapsed) {
+          // console.log("🚀 ~ customUpdateCollapsedIcon ~ collapsedIcon:", collapsedIcon)
           //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
           // const { width, height } = collapsedIcon.getBBox();
           collapsedIcon.attr({

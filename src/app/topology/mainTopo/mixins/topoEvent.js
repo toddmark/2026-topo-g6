@@ -254,7 +254,8 @@ export default {
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
         // 分组双击后 minimap 无法自动响应，如果需要，取消下行注释
-        // this.graph.changeData();
+        // 此操作可能会有性能问题
+        this.graph.changeData();
       })
 
       graph.on("combo:dragend", (evt) => {

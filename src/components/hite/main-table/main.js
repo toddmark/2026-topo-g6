@@ -74,7 +74,7 @@ export default {
         this.config.pageNum = 1;
       }
       if (this.config.pageSize == null) {
-        this.config.pageSize = 15;
+        this.$set(this.config, "pageSize", 15);
       }
       this.sort = this.config.sort;
     },
@@ -103,7 +103,7 @@ export default {
     reloadData() {
       this.config.pageNum = 1
       if (this.config.pageSize == null) {
-        this.config.pageSize = 15
+        this.$set(this.config, "pageSize", 15);
       }
       this.loadPage();
     },
@@ -144,7 +144,7 @@ export default {
       this.loadPage();
     },
     onSizeChange(pageSize) {
-      this.config.pageSize = pageSize;
+      this.$set(this.config, "pageSize", pageSize);
       this.loadPage();
     },
     getSelection() {
