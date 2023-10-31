@@ -8,7 +8,7 @@ const state = {
   device: 'desktop',
   size: Cookies.get('size') || 'medium',
   showDialog: false,
-  theme: 'dark'
+  theme: window.localStorage.getItem('theme') || 'dark'
 }
 
 const mutations = {
