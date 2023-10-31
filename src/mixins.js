@@ -46,9 +46,9 @@ Vue.mixin({
   methods: {
     $toPage(to, close) {
       if(this.$$dialogOpen){
+        this.$warn("当前还有页面未关闭!");
         return;
       }
-      if(this.$$)
       if (typeof to === "string") {
         to = { name: to };
       }
