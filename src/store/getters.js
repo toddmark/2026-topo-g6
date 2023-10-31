@@ -3,6 +3,7 @@ const getters = {
   size: state => state.app.size,
   device: state => state.app.device,
   theme: state => state.app.theme,
+  dialog: state => (state.app.dialog > 0),
   visitedViews: state => state.tagsView.visitedViews,
   cachedViews: state => state.tagsView.cachedViews,
   token: state => state.user.token,

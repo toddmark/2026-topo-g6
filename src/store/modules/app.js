@@ -8,7 +8,8 @@ const state = {
   device: 'desktop',
   size: Cookies.get('size') || 'medium',
   showDialog: false,
-  theme: window.localStorage.getItem('theme') || 'dark'
+  theme: window.localStorage.getItem('theme') || 'dark',
+  dialog: 0
 }
 
 const mutations = {
@@ -35,7 +36,14 @@ const mutations = {
   },
   SET_THEME: (state, theme) => {
     state.theme = theme;
-  }
+  },
+  SET_DIALOG: (state, dialog) => {
+    if(dialog){
+      state.dialog ++ ;
+    }else{
+      state.dialog -- ;
+    }
+  },
 }
 
 const actions = {
@@ -53,6 +61,9 @@ const actions = {
   },
   setTheme({ commit }, theme) {
     commit('SET_THEME', theme)
+  },
+  setDialog({ commit }, dialog) {
+    commit('SET_DIALOG', dialog)
   }
 }
 

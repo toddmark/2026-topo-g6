@@ -38,10 +38,17 @@ Vue.mixin({
   computed: {
     $$theme(){
       return this.$store.getters.theme;
-    } 
+    },
+    $$dialogOpen(){
+      return this.$store.getters.dialog;
+    },
   },
   methods: {
     $toPage(to, close) {
+      if(this.$$dialogOpen){
+        return;
+      }
+      if(this.$$)
       if (typeof to === "string") {
         to = { name: to };
       }
