@@ -37,14 +37,23 @@
       :filter-node-method="filterNode"
       ref="tree"
       draggable
-      highlight-current
       :allow-drop="allowDrop"
       @node-click="nodeClick"
       @node-drop="nodeDrop"
+      highlight-current
       node-key="treeId"
       :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
     >
-      <div class="custom-tree-node" slot-scope="{ node, data }">
+      <div
+        :class="
+          `${currentNode.id}-${currentNode.isLeaf}` ===
+          `${node.id}-${node.isLeaf}`
+            ? 'active'
+            : ''
+        "
+        class="custom-tree-node"
+        slot-scope="{ node, data }"
+      >
         <div class="node-icon">
           <svg v-if="!data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-wenjianjia"></use>
@@ -129,7 +138,15 @@ export default {
   mounted() {
     this.getCategoryTree();
   },
+  updated() {
+    this.fixSecondLevelHighlight();
+  },
   methods: {
+    fixSecondLevelHighlight() {
+      const activeEle = this.$refs.tree.$el.getElementsByClassName("active");
+      console.log("🚀 ~ fixSecondLevelHighlight ~ activeEle:", activeEle)
+      // activeEle[0].parentElement.parentElement.class.add("is-current");
+    },
     allowDrop(draggingNode, dropNode, type) {
       // 拓扑图不可作为目录添加子节点
       if (type === "inner") {
@@ -156,19 +173,6 @@ export default {
             ...item,
             treeId: `${item.id}-${item.isLeaf}`,
           }));
-
-          function orderBySort(array) {
-            array.sort((a, b) => {
-              return a.sort - b.sort;
-            });
-            array.forEach((item) => {
-              if (item.children.length > 0) {
-                orderBySort(item.children);
-              }
-            });
-          }
-
-          orderBySort(this.treeData);
         } else {
           window.localStorage.removeItem("currentTopoNode");
         }
@@ -336,6 +340,7 @@ export default {
           isLeaf: data.isLeaf,
           parentId: data.parentId,
           sort: data.sort,
+          label: data.label,
         })
       );
 

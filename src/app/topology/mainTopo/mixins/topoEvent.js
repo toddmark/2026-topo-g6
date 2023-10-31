@@ -209,10 +209,15 @@ export default {
 
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
-        const { id } = item.getModel();
+        const { id, config } = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
+        } else {
+          if (config.isSubgraph) {
+            console.log('item', item);
+            this.changeCurrentTopo(1);
+          }
         }
       });
 
