@@ -64,7 +64,14 @@
         </hite-col>
       </hite-row>
       <hite-row>
-        <hite-col :span="24">
+        <hite-col :span="12">
+          <hite-form-item label="运行状态">
+            <div class="alarm">
+              <div class="alarm-level online">在线</div>
+            </div>
+          </hite-form-item>
+        </hite-col>
+        <hite-col :span="12">
           <hite-form-item label="实时告警">
             <div class="alarm">
               <div class="alarm-level urgency">1</div>
@@ -186,6 +193,21 @@ export default {
       &.hint {
         &::before {
           background: #44B2FF;
+        }
+      }
+      &.online {
+        &::before {
+          background: #339F28;
+        }
+      }
+      &.offline {
+        &::before {
+          background: #EC3F3F;
+        }
+      }
+      &.unknown {
+        &::before {
+          background: #D9D9D9;
         }
       }
     }

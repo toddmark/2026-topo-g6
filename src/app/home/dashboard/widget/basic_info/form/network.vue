@@ -65,7 +65,16 @@
         </hite-col>
       </hite-row>
       <hite-row>
-        <hite-col :span="24">
+        <hite-col :span="12">
+          <hite-form-item label="运行状态">
+            <div class="alarm">
+              <div class="alarm-level online" v-if="form.workingState == 'online'">在线</div>
+              <div class="alarm-level offline" v-else-if="form.workingState == 'offline'">离线</div>
+              <div class="alarm-level unknown" v-else>未知</div>
+            </div>
+          </hite-form-item>
+        </hite-col>
+        <hite-col :span="12">
           <hite-form-item label="实时告警">
             <div class="alarm">
               <div class="alarm-level urgency">{{ urgencyCount }}</div>
@@ -76,7 +85,6 @@
             </div>
           </hite-form-item>
         </hite-col>
-        
       </hite-row>
       <hite-row>
         <hite-col :span="24">
@@ -269,6 +277,21 @@ export default {
       &.hint {
         &::before {
           background: #44B2FF;
+        }
+      }
+      &.online {
+        &::before {
+          background: #339F28;
+        }
+      }
+      &.offline {
+        &::before {
+          background: #EC3F3F;
+        }
+      }
+      &.unknown {
+        &::before {
+          background: #D9D9D9;
         }
       }
     }
