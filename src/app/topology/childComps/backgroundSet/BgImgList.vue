@@ -53,6 +53,12 @@ export default {
     };
   },
 
+  watch: {
+    value(newVal) {
+      this.stateValue = newVal;
+    },
+  },
+
   mounted() {},
 
   methods: {
@@ -116,7 +122,7 @@ export default {
     top: 127px;
     left: 15px;
     color: var(--text-color);
-    height: 15px;
+    padding-bottom: 4px;
   }
   ::v-deep .el-radio__input {
     position: relative;

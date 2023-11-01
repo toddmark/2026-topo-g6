@@ -171,7 +171,6 @@ export default {
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         tooltipDom.innerHTML = '';
-        graph.setItemState(item, "hover", false);
       });
 
       graph.on("node:dragend", (evt) => {
@@ -186,6 +185,9 @@ export default {
           if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
             this.editId = id;
           }
+          setTimeout(() => {
+            item.toBack();
+          }, 100)
         } else {
           this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
           if (this.$refs["rightAttrBox"]?.$refs["nodeEdit"]) {
@@ -198,6 +200,10 @@ export default {
           item.toFront();
         })
       });
+
+      graph.on("node:drop", (evt) => {
+        console.log('evt',evt.item);
+      })
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
@@ -214,7 +220,7 @@ export default {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
         } else {
-          if (config.isSubgraph) {
+          if (config?.isSubgraph) {
             const leftTree = this.$attrs.getLeftTree()
             const { id, isLeaf } = config.subgraph;
             leftTree.nodeClick({
@@ -233,6 +239,7 @@ export default {
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
         const model = item.getModel();
+
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
             this.$message.warning("分组连线不可编辑");
@@ -265,6 +272,13 @@ export default {
         // 分组双击后 minimap 无法自动响应，如果需要，取消下行注释
         // 此操作可能会有性能问题
         this.graph.changeData();
+
+        // stupid but effect
+        setTimeout(() => {
+          this.graph.getEdges().forEach(item => {
+            item.toBack()
+          })
+        }, 1000)
       })
 
       graph.on("combo:dragend", (evt) => {
@@ -278,7 +292,7 @@ export default {
           this.graph.getEdges()?.forEach(item => {
             item.toBack();
           })
-        }, 800)
+        }, 500)
         //end stupid
 
         if (this.$refs["rightAttrBox"]?.$refs["comboEdit"]) {
@@ -311,6 +325,13 @@ export default {
           this.config.canvasY = matrix[7];
         }
       });
+
+      window.onresize = () => {
+        if (!graph || graph.get('destroyed')) return;
+        const container = document.getElementById("mountNode");
+        if (!container || !container.scrollWidth || !container.scrollHeight) return;
+        graph.changeSize(container.scrollWidth, container.scrollHeight);
+      };
 
     }
   },

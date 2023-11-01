@@ -118,6 +118,7 @@ export default {
   background: var(--basic-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);
   overflow: hidden;
+  user-select: none;
   .el-drawer__header {
     display: none;
   }

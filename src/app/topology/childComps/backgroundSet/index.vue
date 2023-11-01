@@ -83,7 +83,10 @@ export default {
       bgImgList: [],
       floatImgList: [],
       backgroundSet: {
-        floatImg: {},
+        bgImg: "",
+        floatImg: {
+          img: "",
+        },
       },
       currentTab: "bg",
     };

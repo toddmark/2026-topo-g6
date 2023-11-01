@@ -38,6 +38,9 @@ export default {
       this.isEdit = val;
     },
     changeCurrentTopo(id) {
+      if (id === null) {
+        this.$refs["mainTopo"].graph.destroy();
+      }
       this.$refs["mainTopo"].changeCurrentTopo(id);
     },
     getLeftTree() {

@@ -86,7 +86,7 @@ export default {
       editId: null,
       // topo接口数据，没有放在一个对象里，按功能拆分
       config: { ...originConfigInit },
-      topoData: { nodes: [], edges: [], combos: [] },
+      topoData: { edges: [], combos: [], nodes: [] },
       syncSet: {
         syncAll: false,
         syncElement: false,
@@ -115,7 +115,7 @@ export default {
       const { data, status, message } = await getTopology(id);
       this.loading = false;
       if (!data) {
-        this.$message.info(message);
+        console.info(message);
         return;
       }
 
@@ -137,14 +137,16 @@ export default {
 
       this.graphTitle = data.label + this.graphTitle;
 
-      this.topoData.nodes = nodesToG6(data.elements);
-      this.topoData.combos = combosToG6(data.elements, this.config);
       this.topoData.edges = edgesToG6(data.lines, this.config);
+      this.topoData.combos = combosToG6(data.elements, this.config);
+      this.topoData.nodes = nodesToG6(data.elements);
       this.initG6();
     },
 
     initG6() {
-      registryTopoNode();
+      registryTopoNode({
+        labelColor: this.config.labelColor,
+      });
       registryTopoCombo({
         toolRef: this.$refs["topoTool"],
         labelColor: this.config.labelColor,
@@ -261,7 +263,6 @@ export default {
         },
         edgeStateStyles: {
           selected: {
-            fill: "rgba(0,179,254,0.6)",
             lineWidth: 4,
             radius: 3,
             stroke: "#00B5FF",
@@ -294,13 +295,6 @@ export default {
 
       graph.render(); // 渲染图
 
-      // stupid code
-      setTimeout(() => {
-        this.graph.getEdges()?.forEach((item) => {
-          item.toBack();
-        });
-      }, 500);
-
       if (this.config) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
@@ -318,6 +312,7 @@ export default {
 
       // mixins
       this.initTopoEvent();
+
     },
 
     save() {
@@ -485,6 +480,11 @@ export default {
           this.graph.updateItem(node, model);
         } else {
           node = this.graph.addItem("node", model);
+          setTimeout(() => {
+            this.graph.getEdges().forEach((item) => {
+              item.toBack();
+            });
+          }, 1000);
         }
 
         if (item.isLock) {
@@ -533,6 +533,7 @@ export default {
   right: 10px;
   bottom: 180px;
   border: 1px solid #e2e2e2;
+  background: var(--basic-bg-color);
 }
 .g6-component-tooltip {
   padding: 10px;

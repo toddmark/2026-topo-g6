@@ -2,10 +2,10 @@
   <el-form label-position="left" ref="form" :model="form" label-width="80px">
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <el-form-item label="节点名称">
+        <el-form-item label="图元名称">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </el-form-item>
-        <el-form-item label="显示下标">
+        <el-form-item label="图元下标">
           <el-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -16,7 +16,7 @@
           >
           </el-switch>
         </el-form-item>
-        <el-form-item label="节点图片">
+        <el-form-item label="图元logo">
           <img-setting
             :auto-commit="true"
             @change="updateNodeInfo"
@@ -28,7 +28,7 @@
           >
           </img-setting>
         </el-form-item>
-        <el-form-item label="图片大小">
+        <el-form-item label="图元尺寸">
           <el-slider
             v-model="form.width"
             @change="updateNodeInfo"
@@ -36,7 +36,7 @@
             :max="200"
           ></el-slider>
         </el-form-item>
-        <el-form-item label="节点坐标">
+        <el-form-item label="图元位置">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -127,7 +127,7 @@
       <fragment v-else-if="form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
           <el-form-item label="关联子图">
-            <el-input placeholder="请选择" readonly>
+            <el-input placeholder="请选择" readonly v-model="form.config.subgraph.label">
               <template slot="append">
                 <div class="append-icon" @click="subgraphDialog = true">
                   <svg-icon
@@ -324,5 +324,15 @@ export default {
   ::v-deep .el-input-number--mini {
     width: 85px;
   }
+}
+</style>
+
+<style lang="scss">
+.img-cover {
+  display: block;
+}
+.img-noImg {
+  width: 60px;
+  height: 60px;
 }
 </style>

@@ -157,7 +157,6 @@ export default {
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
-
           function resortTree(branch, parentId) {
             branch.forEach((item, index) => {
               if (item.children && item.children.length > 0) {
@@ -313,6 +312,7 @@ export default {
               type: "success",
               message: "删除成功!",
             });
+            this.$emit("changeCurrentTopo", null);
           });
         } else {
           // 删除类目
@@ -322,6 +322,7 @@ export default {
               type: "success",
               message: "删除成功!",
             });
+            this.$emit("changeCurrentTopo", null);
           });
         }
       });

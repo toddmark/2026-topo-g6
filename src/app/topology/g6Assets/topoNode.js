@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 
-const TopoNode = () => {
+const TopoNode = (options) => {
+  const { labelColor } = options;
   G6.registerNode(
     'topo-node',
     {
@@ -29,7 +30,7 @@ const TopoNode = () => {
             attrs: {
               x: width / 2,
               y: width / 2,
-              r: width / 4 + width * 0.4,
+              r: width / 10 + width * 0.4,
               fill: '#52BC47',
             },
             name: 'circle-shape',
@@ -73,7 +74,7 @@ const TopoNode = () => {
               textBaseline: 'middle',
               text: label,
               fontSize: 14,
-              fill: text?.color || '#eee',
+              fill: text?.color || labelColor || '#eee',
             },
             name: 'node-text-shape',
           });

@@ -3,7 +3,7 @@ import { getAlignType } from "../../g6Assets/utils";
 export default {
 
   data() {
-    return {};
+    return { lastSearchItem: null };
   },
 
   mounted() { },
@@ -103,7 +103,7 @@ export default {
           this.graph.moveTo(0, 0);
           break;
         case "adjust":
-          this.graph.fitView(20);
+          this.graph.fitView(50);
           break;
         case "eagleEye":
           const domEagleEye =
@@ -180,6 +180,9 @@ export default {
           this.$refs["syncSetDialog"].dialogVisible = true;
           break;
         case "search":
+          if (this.lastSearchItem) {
+            this.lastSearchItem.setState("selected", false);
+          }
           const item = this.graph.find('node', (node) => {
             return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
           });
@@ -187,6 +190,8 @@ export default {
             this.$message.error("没有找到");
             return;
           }
+          item.setState("selected", true);
+          this.lastSearchItem = item;
           this.executeAnimation(item);
           break;
         default:

@@ -179,6 +179,7 @@
         class="tools-search"
         placeholder="关键词搜索"
         v-model="searchLabel"
+        @change="clickToolItem('search')"
       >
         <el-button
           @click="clickToolItem('search')"

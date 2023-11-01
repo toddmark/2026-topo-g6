@@ -111,7 +111,7 @@ export default {
         text-align: center;
         font-size: 14px;
         opacity: 0.6;
-        color: #fff;
+        color: var(--text-color);
       }
     }
   }
