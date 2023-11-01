@@ -6,7 +6,7 @@
         <ul class="hite-ul">
           <li :class="['tooltip-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
             <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
-              <div class="label" @click="handleItem(item.id)">
+              <div class="label" @click="getItem(item.id)">
                 {{ item.label }}
               </div>
             </el-tooltip>
@@ -63,6 +63,7 @@
               :i="item.i"
               :key="item.i"
               @resized="chartResizedEvent(item.i)"
+              @move="chartMoveEvent"
               drag-allow-from=".widget-item-header"
               drag-ignore-from=".widget-item-body"
             >

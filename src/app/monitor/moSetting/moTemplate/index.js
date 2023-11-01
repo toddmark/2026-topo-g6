@@ -360,6 +360,9 @@ export default {
       })
     },
     moNodeClick(data) {
+      if(data.id == this.nodeId) {
+        return
+      }
       if(this.formJson !== JSON.stringify(this.form)) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',

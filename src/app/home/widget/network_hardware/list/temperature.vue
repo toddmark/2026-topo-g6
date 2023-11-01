@@ -14,7 +14,7 @@
           </div>
           <div class="hardware-info-item">
             <span class="info-title">状态：</span>
-            <span class="info-text">正常</span>
+            <span class="info-text normal">正常</span>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">温度：</span>
@@ -35,7 +35,7 @@
           </div>
           <div class="hardware-info-item">
             <span class="info-title">状态：</span>
-            <span class="info-text">正常</span>
+            <span class="info-text normal">正常</span>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">温度：</span>
@@ -58,7 +58,7 @@
           </div>
           <div class="hardware-info-item">
             <span class="info-title">状态：</span>
-            <span class="info-text">正常</span>
+            <span class="info-text normal">正常</span>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">温度：</span>
@@ -79,7 +79,7 @@
           </div>
           <div class="hardware-info-item">
             <span class="info-title">状态：</span>
-            <span class="info-text">正常</span>
+            <span class="info-text normal">正常</span>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">温度：</span>

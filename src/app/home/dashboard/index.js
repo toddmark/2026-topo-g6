@@ -122,6 +122,7 @@ export default {
       renameLock: false,
       pinFlag: false,
       showWdList: true,
+      beChanged: false,
     }
   },
   created() {
@@ -170,6 +171,24 @@ export default {
         }
       })
     },
+    getItem(id) {
+      if(this.beChanged) {
+        this.$confirm('有数据未保存，确认继续吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.handleItem(id)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.handleItem(id)
+      }
+    },
     handleItem(id) {
       // 每次实例初始化时，都清除上一次的tooltip
       const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
@@ -186,11 +205,12 @@ export default {
           if(this.currItem && this.currItem.widgets) {
             this.widgets = this.currItem.widgets
             for(let w of this.widgets){
-              w.i = w.name + randomName(16);
+              this.$set(w, 'i', w.name + randomName(16))
               this.$set(w, 'w', w.width)
               this.$set(w, 'h', w.height)
             }
           }
+          this.beChanged = false
         } else {
           this.$message.error(res.message);
         }
@@ -207,8 +227,24 @@ export default {
       this.state = 'edit'
     },
     goback() {
-      this.state = 'view'
-      this.handleItem(this.activeId)
+      if(this.beChanged) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.state = 'view'
+          this.handleItem(this.activeId)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.state = 'view'
+        this.handleItem(this.activeId)
+      }
     },
     save() {
       if(this.currItem && this.currItem.widgets) {
@@ -224,6 +260,7 @@ export default {
             message: '保存成功',
             type: 'success'
           });
+          this.beChanged = false
           this.handleItem(this.currItem.id)
         } else {
           this.$message({
@@ -260,6 +297,7 @@ export default {
         }
       }
       this.widgets.push(tempItem)
+      this.beChanged = true
       this.$nextTick(() => {
         this.settingWidget(tempItem)
       })
@@ -298,13 +336,13 @@ export default {
       }
       this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
+      this.beChanged = true
       this.$nextTick(() => {
         this.settingWidget(tempItem)
       })
     },
     renameDashboard(item) {
       this.renameId = item.id
-      // this.handleItem(item.id)
       this.renameLabel = item.label
     },
     rename(item) {
@@ -642,11 +680,13 @@ export default {
           this.dialogSettingWidgetVisible = false
         })
       }
+      this.beChanged = true
     },
     delWidget(item) {
       const index = this.widgets.findIndex(w => w.i === item.i)
       if(index >= 0) {
         this.widgets.splice(index, 1)
+        this.beChanged = true
       }
     },
     resize() {
@@ -661,6 +701,10 @@ export default {
     },
     chartResizedEvent(i) {
       this.$refs[i][0] && this.$refs[i][0].refreshChart()
+      this.beChanged = true
+    },
+    chartMoveEvent() {
+      this.beChanged = true
     },
     closeLeft() {
       this.isUnfold = !this.isUnfold
