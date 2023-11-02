@@ -22,6 +22,16 @@
       :value="config.backgroundSet"
       @renderFloatImg="renderFloatImg"
     />
+    <hite-beeper
+      type="websocket"
+      topics="topology_alarm"
+      @beep="listenWebsocket"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_indicator"
+      @beep="listenWebsocket"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -312,7 +322,6 @@ export default {
 
       // mixins
       this.initTopoEvent();
-
     },
 
     save() {
@@ -478,12 +487,14 @@ export default {
 
         if (node) {
           this.graph.updateItem(node, model);
+          node.toBack();
         } else {
           node = this.graph.addItem("node", model);
           setTimeout(() => {
             this.graph.getEdges().forEach((item) => {
               item.toBack();
             });
+            node.toBack();
           }, 1000);
         }
 
@@ -492,7 +503,6 @@ export default {
         } else {
           node.unlock();
         }
-        node.toBack();
 
         // 更新需要提交的数据
         this.config.backgroundSet.floatImg = model;
@@ -504,6 +514,9 @@ export default {
       } else if (this.config.backgroundSet.bgImg) {
         return `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg})`;
       }
+    },
+    listenWebsocket(val) {
+      console.log("🚀 ~ listenWebsocket ~ val:", val);
     },
   },
 };

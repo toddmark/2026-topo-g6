@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37922056",
+      "name": "组织-保存",
+      "font_class": "zuzhi-baocun",
+      "unicode": "e67f",
+      "unicode_decimal": 59007
+    },
+    {
+      "icon_id": "37922055",
+      "name": "组织-刷新",
+      "font_class": "zuzhi-shuaxin",
+      "unicode": "e680",
+      "unicode_decimal": 59008
+    },
+    {
       "icon_id": "37696188",
       "name": "复制",
       "font_class": "fuzhi",
@@ -329,7 +343,7 @@
     },
     {
       "icon_id": "37105929",
-      "name": "集群",
+      "name": "子图1",
       "font_class": "jiqun1",
       "unicode": "e64a",
       "unicode_decimal": 58954
@@ -490,7 +504,7 @@
     },
     {
       "icon_id": "37047007",
-      "name": "集群",
+      "name": "子图",
       "font_class": "jiqun",
       "unicode": "e639",
       "unicode_decimal": 58937

@@ -160,10 +160,10 @@ export default {
           }
         }
 
-        const edges = item.getEdges();
-        edges.forEach((edge) => {
-          edge.toBack();
-        });
+        // const edges = item.getEdges();
+        // edges.forEach((edge) => {
+        //   edge.toBack();
+        // });
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -172,6 +172,18 @@ export default {
         // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         tooltipDom.innerHTML = '';
       });
+
+
+      graph.on("node:dragstart", (evt) => {
+        const { item } = evt;
+        const { id } = item.getModel();
+        if (id === "floatImgNode") {
+          item.toBack();
+          this.graph.getCombos()?.forEach((item) => {
+            item.changeVisibility(false);
+          })
+        }
+      })
 
       graph.on("node:dragend", (evt) => {
         const { item } = evt;
@@ -197,12 +209,21 @@ export default {
 
         // 可能是性能陷阱，后续考虑优化
         this.graph.getNodes().forEach(item => {
-          item.toFront();
+          const { id } = item.getModel();
+          if (id === "floatImgNode") {
+            item.toBack();
+          } else {
+            item.toFront();
+          }
+        })
+
+        this.graph.getCombos()?.forEach(item => {
+          item.changeVisibility(true);
         })
       });
 
       graph.on("node:drop", (evt) => {
-        console.log('evt',evt.item);
+        // console.log('evt', evt.item);
       })
 
       graph.on("node:click", (evt) => {
@@ -269,16 +290,10 @@ export default {
 
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
-        // 分组双击后 minimap 无法自动响应，如果需要，取消下行注释
-        // 此操作可能会有性能问题
-        this.graph.changeData();
 
-        // stupid but effect
-        setTimeout(() => {
-          this.graph.getEdges().forEach(item => {
-            item.toBack()
-          })
-        }, 1000)
+        this.sortLayerOrder(() => {
+          this.graph.emit('afterrender');
+        })
       })
 
       graph.on("combo:dragend", (evt) => {
@@ -286,14 +301,7 @@ export default {
         const { x, y, id } = item.getModel();
         item.update({ x: parseInt(x), y: parseInt(y) });
 
-        // stupid 这段代码有朝一日一定要移除
-        // graph.refreshPositions();
-        setTimeout(() => {
-          this.graph.getEdges()?.forEach(item => {
-            item.toBack();
-          })
-        }, 500)
-        //end stupid
+        this.sortLayerOrder();
 
         if (this.$refs["rightAttrBox"]?.$refs["comboEdit"]) {
           this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
@@ -333,6 +341,21 @@ export default {
         graph.changeSize(container.scrollWidth, container.scrollHeight);
       };
 
+    },
+    sortLayerOrder(fn) {
+      setTimeout(() => {
+        this.graph.getEdges()?.forEach(item => {
+          item.toBack();
+        })
+        const floatImg = this.graph.findById("floatImgNode");
+        if (floatImg) {
+          floatImg.toBack();
+        }
+        if (fn) {
+          fn();
+        }
+      }, 500)
     }
+
   },
 }
