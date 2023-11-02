@@ -7,7 +7,7 @@
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
-   import colorboard from "@/utils/colorboard.js"
+  //  import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',
@@ -58,7 +58,7 @@
                 name: item.label,
                 value: [item.label, item.value],
                 itemStyle: {
-                  color: colorboard[index]
+                  color: '#2F8FFF'
                 },
                 label: {
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -144,7 +144,7 @@
                 name: item.label,
                 value: [item.label, item.value],
                 itemStyle: {
-                  color: colorboard[index]
+                  color: '#2F8FFF'
                 },
                 label: {
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
