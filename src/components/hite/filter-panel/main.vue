@@ -9,8 +9,8 @@
         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[1]}}</div>
         <div class="col param-comparison" style="width:120px;">{{headerTitles[2]}}</div>
         <div class="col param-value" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[3]}}</div>
-        <div class="col param-relation" style="width:120px;" v-if="showRelation">{{headerTitles[4]}}</div>
-        <div class="col column-operation" v-if="!readonly" style="width:60px;">操作</div>
+        <div class="col param-relation" style="width:100px;" v-if="showRelation">{{headerTitles[4]}}</div>
+        <div class="col column-operation" v-if="!readonly" style="width:80px;">操作</div>
       </div>
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
         :props="defaultProps" class="filter-panel-tree" :indent="36" ref="tree">
@@ -52,15 +52,15 @@
               </template>
             </div>
             <!-- 关联条件 -->
-            <div style="width:120px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index" :class="{'left-border': showHeader}">
+            <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index" :class="{'left-border': showHeader}">
               <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  v-if="!readonly">
               </hite-select>
               <hite-enum v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]" v-else > </hite-enum>
             </div>
-            <div style="width:120px;" v-else-if="showRelation" :class="{'left-border': showHeader}"></div>
+            <div style="width:100px;" v-else-if="showRelation" :class="{'left-border': showHeader}"></div>
             <!-- 添加/删除按钮 -->
-            <div class="row-btn" style="width:60px;" v-if="!readonly" :class="{'left-border': showHeader}">
-              <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < 5"></i>
+            <div class="row-btn" style="width:80px;" v-if="!readonly" :class="{'left-border': showHeader}">
+              <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < levelLimit"></i>
               <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
             </div>
           </div>

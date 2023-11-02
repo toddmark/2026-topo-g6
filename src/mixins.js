@@ -40,7 +40,7 @@ Vue.mixin({
       return this.$store.getters.theme;
     },
     $$dialogOpen(){
-      return this.$store.getters.dialog;
+      return this.$store.getters.dialog > 0;
     },
   },
   methods: {

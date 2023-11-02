@@ -22,12 +22,6 @@ export default {
       type: String,
       default: "list"
     },
-    readonly: {
-      type: Boolean,
-      default() {
-        return false;
-      }
-    },
     headerTitles: {
       type: Array,
       default() {
@@ -38,7 +32,17 @@ export default {
     columnType: {
       type: String,
       default: 'select'
-    }
+    },
+    levelLimit: {
+      type: Number,
+      default: 3
+    },
+    readonly: {
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
   },
   data() {
     return {
@@ -133,7 +137,7 @@ export default {
         if (this.level < level) {
           this.level = level
         }
-        let lastCondition = "AND";
+        let lastCondition = "且";
         for (let filter of filters) {
           let section = this.aliasMap[filter.index];
           if (section != "") {
@@ -142,10 +146,10 @@ export default {
             } else {
               res = res + " " + lastCondition + " " + section;
             }
-            lastCondition = filter.condition;
+            lastCondition = filter.condition == "AND"? "且":"或";
             let childExpression = this.calExpression(filter.filters, level + 1);
             if (childExpression != "") {
-              res = res + " " + lastCondition + " (" + childExpression + ")";
+              res = res + " " + lastCondition + " ( " + childExpression + " )";
             }
           }
         }

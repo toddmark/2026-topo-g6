@@ -1,61 +1,38 @@
 <template>
-  <el-popover
-    popper-class="imgSetting-container"
-    placement="bottom-start"
-    :width="popoverWidth"
-    v-model="show"
-    trigger="click"
-    :disabled="disabled"
-    @hide="hidePopover"
-  >
+  <el-popover popper-class="imgSetting-container" placement="bottom-start" :width="popoverWidth" v-model="show"
+    trigger="click" :disabled="disabled" @hide="hidePopover">
     <div class="title">
       <a @click="openUpload">上传</a>
-      <a
-        @click="confirmSelect"
-        :class="[{ active: select != '' }, 'syscomfirm']"
-        v-if="codeList && codeList.length > 0"
-        >确认</a
-      >
+      <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']"
+        v-if="codeList && codeList.length > 0">确认</a>
     </div>
     <form ref="fileform" style="display: none">
       <input type="file" ref="fileInput" @change="uploaded" />
     </form>
     <div class="main">
       <div class="main-pic">
-        <div
-          v-for="item in codeList"
-          :key="item"
-          class="pic-frame"
-          :style="
-            'width:' +
-            imgSize +
-            'px;height:' +
-            imgSize +
-            'px; padding:' +
-            Math.ceil(imgSize / 7) +
-            'px;'
-          "
-          :class="{ active: select == item }"
-          @click="(e) => onSelect(item, e)"
-        >
+        <div v-for="item in codeList" :key="item" class="pic-frame" :style="'width:' +
+          imgSize +
+          'px;height:' +
+          imgSize +
+          'px; padding:' +
+          Math.ceil(imgSize / 7) +
+          'px;'
+          " :class="{ active: select == item }" @click="(e) => onSelect(item, e)">
           <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
         </div>
       </div>
     </div>
     <template slot="reference">
       <slot name="img-cover">
-        <div
-          :class="[{ normal: !disabled }]"
-          :style="{ width: wh + 'px', height: wh + 'px' }"
-        >
+        <div :class="[{ normal: !disabled }]" :style="{ width: wh + 'px', height: wh + 'px' }">
           <template v-if="icon != ''">
-            <img
-              :src="'ops/api/v1/icon/download/' + icon"
-              style="height: 100%; width: 100%; border-radius: 8px"
-            />
+            <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
           </template>
           <template v-else>
-            <div class="img-noImg"><slot name="blank"></slot></div>
+            <div class="img-noImg">
+              <slot name="blank"></slot>
+            </div>
           </template>
           <div class="img-cover" @click.stop="deleteImg" v-if="!disabled">
             <svg-icon class="icon-item white-close" icon-class="white-close" />
@@ -137,15 +114,23 @@ export default {
         this.$emit("change", val);
       }
     },
-    show(val) {},
+    show(val) { },
+    category: {
+      handler(val) {
+        if (val != null && val != "") {
+          this.codeList.splice(0, this.codeList.length);
+          iconService.queryIconList(this.category, this.system).then((res) => {
+            this.codeList = res.data.rows.map((row) => row.code);
+          });
+        }
+      },
+      immediate: true
+    }
   },
   created() {
     this.icon = this.value;
-    iconService.queryIconList(this.category, this.system).then((res) => {
-      this.codeList = res.data.rows.map((row) => row.code);
-    });
   },
-  mounted() {},
+  mounted() { },
   methods: {
     openUpload() {
       this.$refs.fileInput.click();
@@ -239,6 +224,7 @@ export default {
   align-items: center;
   cursor: pointer;
 }
+
 .imgSetting-container {
   padding: 8px;
   background: #21242c;
@@ -310,7 +296,7 @@ export default {
           border: 1px solid #39adff;
         }
 
-        > img {
+        >img {
           width: 100%;
           height: 100%;
         }

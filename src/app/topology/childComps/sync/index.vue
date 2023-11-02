@@ -1,8 +1,9 @@
 <template>
   <el-dialog title="同步设置" :visible.sync="dialogVisible" width="60%">
-    <Sync v-bind="$attrs" />
+    <Sync v-bind="data" />
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="dialogVisible = false">关闭</el-button>
+      <hite-button @click="closeSync">关闭</hite-button>
+      <hite-button type="primary" @click="confirmSync">确定</hite-button>
     </span>
   </el-dialog>
 </template>
@@ -14,16 +15,26 @@ export default {
   components: {
     Sync,
   },
-
+  props:{
+    value:{}
+  },
   data() {
     return {
+      data: JSON.parse(JSON.stringify(this.value)),
       dialogVisible: false,
     };
   },
-
   mounted() {},
-
-  methods: {},
+  methods: {
+    confirmSync(){
+      this.value = this.data;
+      this.closeSync();
+    },
+    closeSync(){
+      this.data
+      this.dialogVisible = false;
+    },
+  },
 };
 </script>
 

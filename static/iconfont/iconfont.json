@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37935280",
+      "name": "错误提示",
+      "font_class": "cuowutishi",
+      "unicode": "e681",
+      "unicode_decimal": 59009
+    },
+    {
       "icon_id": "37922056",
       "name": "组织-保存",
       "font_class": "zuzhi-baocun",

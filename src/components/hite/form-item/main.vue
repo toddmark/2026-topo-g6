@@ -8,9 +8,11 @@
     :error="error"
     :validateStatus="validateStatus"
     :for="myFor"
-    :inlineMessage="inlineMessage"
     :showMessage="showMessage"
     :size="size"
+    :inline-message="inlineMessage"
+    :status-icon="true"
+    style="padding-right: 40px"
   >
     <template v-slot:default>
       <slot></slot>
@@ -18,8 +20,8 @@
     <template v-slot:label>
       <slot name="label"></slot>
     </template>
-    <template v-slot:error>
-      <slot name="error"></slot>
+    <template v-slot:error="{error}">
+      <i style="position: absolute; top: 50%; transform: translateY(-50%); right: -40px; width: 32px;height: 32px;" class="iconfont" :title="error">&#xe681;</i>
     </template>
   </el-form-item>
 </template>

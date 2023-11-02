@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label" prop="currentValue">
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label" prop="currentValue">
       <el-input v-if="localParameters.inputType == 'textarea'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         type="textarea" :autosize="autosize" :style="localStyle">
       </el-input>
@@ -9,8 +9,8 @@
         show-password></el-input>
       <el-input v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange"  :style="localStyle"></el-input>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

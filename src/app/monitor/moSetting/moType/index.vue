@@ -48,7 +48,7 @@
                                   <hite-row>
                                     <hite-form-item label="类型图标">
                                       <div class="avater">
-                                        <img-setting v-model="meta.icon" :category="'meta.' + meta.name">
+                                        <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon" :category="'meta.' + meta.name">
                                           <template #blank>
                                             <svg-icon icon-class="close-white" style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
                                           </template>
