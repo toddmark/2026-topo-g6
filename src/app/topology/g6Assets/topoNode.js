@@ -27,9 +27,14 @@ const TopoNode = (options) => {
         height = height || 50;
         img = img || 'topology_node_default';
         if (showHalo && resourceId) {
-          const colorList = ['#66bc57', '#f1cc3d', '#ec343e'];
+          const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
+          let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
+          if (config.performance.reverse) {
+            colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
+          }
           const val = Number(performanceValue);
           const [min, max] = config.performance.range;
+          console.info('val min max',val, min, max);
           let color = colorList[0];
           if (val > min && val < max) {
             color = colorList[1];
