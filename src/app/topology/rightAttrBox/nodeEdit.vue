@@ -113,7 +113,7 @@
           </el-checkbox-group>
         </el-collapse-item>
         <el-collapse-item title="右键菜单信息" name="4">
-          <el-checkbox-group
+          <!-- <el-checkbox-group
             v-model="form.config.contextMenuInfo"
             @change="updateNodeInfo"
           >
@@ -121,7 +121,15 @@
             <el-checkbox label="实时告警"></el-checkbox>
             <br />
             <el-checkbox label="Ping"></el-checkbox>
-          </el-checkbox-group>
+          </el-checkbox-group> -->
+          <el-tree
+            :data="rightMenuData"
+            show-checkbox
+            default-expand-all
+            draggable
+            :allow-drop="allowDrop"
+          >
+          </el-tree>
         </el-collapse-item>
       </fragment>
       <fragment v-else-if="form.config.isSubgraph">
@@ -214,6 +222,24 @@ export default {
       resourcePanel: [],
       defaultCheckedKeys: [],
       subgraphDialog: false,
+      rightMenuData: [
+        {
+          id: 1,
+          label: "实时告警",
+        },
+        {
+          id: 2,
+          label: "性能详情",
+        },
+        {
+          id: 3,
+          label: "配置详情",
+        },
+        {
+          id: 4,
+          label: "Ping",
+        },
+      ],
     };
   },
 
@@ -255,7 +281,6 @@ export default {
         if (this.form.config.isSubgraph) {
           this.getCategoryTree();
         }
-
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
@@ -319,6 +344,13 @@ export default {
       };
 
       this.$emit("updateNodeInfo", this.form);
+    },
+
+    allowDrop(draggingNode, dropNode, type) {
+      if (type === "inner") {
+        return false;
+      }
+      return true;
     },
   },
 };

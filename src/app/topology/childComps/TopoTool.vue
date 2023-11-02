@@ -6,18 +6,16 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <fragment v-if="isEdit">
-        <el-tooltip content="退出编辑" placement="bottom">
-          <span @click="clickToolItem('preview')" class="tools-item">
-            <hite-svg-theme icon="#icon-tuichubianji" />
-          </span>
-        </el-tooltip>
-        <el-tooltip content="保存" placement="bottom">
-          <span @click="clickToolItem('save')" class="tools-item">
-            <hite-svg-theme icon="#icon-baocun" />
-          </span>
-        </el-tooltip>
-      </fragment>
+      <el-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
+        <span @click="clickToolItem('preview')" class="tools-item">
+          <hite-svg-theme icon="#icon-tuichubianji" />
+        </span>
+      </el-tooltip>
+      <el-tooltip v-if="isEdit" content="保存" placement="bottom">
+        <span @click="clickToolItem('save')" class="tools-item">
+          <hite-svg-theme icon="#icon-baocun" />
+        </span>
+      </el-tooltip>
       <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />

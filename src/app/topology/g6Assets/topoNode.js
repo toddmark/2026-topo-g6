@@ -33,13 +33,15 @@ const TopoNode = (options) => {
             colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
           }
           const val = Number(performanceValue);
-          const [min, max] = config.performance.range;
-          console.info('val min max',val, min, max);
           let color = colorList[0];
-          if (val > min && val < max) {
-            color = colorList[1];
-          } else if (val >= max) {
-            color = colorList[2];
+          if (config.performance.range) {
+            const [min, max] = config.performance.range;
+            if (val > min && val < max) {
+              color = colorList[1];
+            } else if (val >= max) {
+              color = colorList[2];
+            }
+            console.info('val min max', val, min, max);
           }
           group.addShape('circle', {
             attrs: {
