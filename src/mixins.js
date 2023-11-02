@@ -46,7 +46,8 @@ Vue.mixin({
   methods: {
     $toPage(to, close) {
       if(this.$$dialogOpen){
-        this.$warn("当前还有页面未关闭!");
+        // this.$warn("当前还有页面未关闭!");
+        console.log("当前还有页面未关闭!");
         return;
       }
       if (typeof to === "string") {
@@ -487,6 +488,10 @@ Vue.mixin({
           return 'IP';
         case 'META':
           return 'META';
+        case 'TIMESTAMP':
+        case 'DATE':
+        case 'TIME':
+          return Date;
         default:
           return null;
       }

@@ -1,15 +1,17 @@
 <template>
   <section class="filter-panel-container">
     <header v-if="!readonly" class="filter-panel-header">
-      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">+</span><span class="add-text">新增</span></el-button>
+      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">+</span><span
+          class="add-text">新增</span></el-button>
     </header>
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">
-        <div class="col column-name" :style="'width:' + (60 + (level - 1) * 36)   + 'px;'">{{headerTitles[0]}}</div>
-        <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[1]}}</div>
-        <div class="col param-comparison" style="width:120px;">{{headerTitles[2]}}</div>
-        <div class="col param-value" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{headerTitles[3]}}</div>
-        <div class="col param-relation" style="width:100px;" v-if="showRelation">{{headerTitles[4]}}</div>
+        <div class="col column-name" :style="'width:' + (60 + (level - 1) * 36) + 'px;'">{{ headerTitles[0] }}</div>
+        <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{ headerTitles[1] }}</div>
+        <div class="col param-comparison" style="width:120px;">{{ headerTitles[2] }}</div>
+        <div class="col param-value" style="flex: 2; overflow: hidden; text-overflow: ellipsis;">{{ headerTitles[3] }}
+        </div>
+        <div class="col param-relation" style="width:100px;" v-if="showRelation">{{ headerTitles[4] }}</div>
         <div class="col column-operation" v-if="!readonly" style="width:80px;">操作</div>
       </div>
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
@@ -17,50 +19,72 @@
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
             <!-- 序号 -->
-            <div class="node-label" :style="'width: 36px; margin-right:' + (24 + (level - node.level) * 36)   + 'px;'">
+            <div class="node-label" :style="'width: 36px; margin-right:' + (24 + (level - node.level) * 36) + 'px;'">
               <span>{{ aliasMap[data.index] }}</span>
             </div>
             <!-- 列名 -->
-            <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
-              <el-input  v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
-              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" v-else-if="!readonly && columnType == 'select'"></hite-select>
-              <hite-enum v-model="data.column" :options="columns" v-else-if="readonly" > </hite-enum>
+            <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
+              <el-input v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
+              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
+                v-else-if="!readonly && columnType == 'select'"></hite-select>
+              <hite-enum v-model="data.column" :options="columns" v-else-if="readonly"> </hite-enum>
             </div>
             <!-- 比较符 -->
-            <div style="width:120px;" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.comparison" :enum="'system_comparison'" v-if="!readonly">
-              </hite-select>
-              <hite-enum v-model="data.comparison" enum="system_comparison" v-else ></hite-enum>
+            <div style="width:120px;" :class="{ 'left-border': showHeader }">
+              <template v-if="!readonly">
+                <hite-select v-if="data.type === Date || data.type === 'Date'" v-model="data.comparison"
+                  :enum="'time_comparison'">
+                </hite-select>
+                <hite-select v-else v-model="data.comparison" :enum="'system_comparison'">
+                </hite-select>
+              </template>
+              <hite-enum v-model="data.comparison" enum="system_comparison" v-else></hite-enum>
             </div>
             <!-- 参数 -->
-            <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{'left-border': showHeader}">
-              <template v-if="data.type === 'enum'">
-                <hite-select v-model="data.params" :enum="data.enum" v-if="!readonly"></hite-select>
-                <hite-enum v-model="data.params" :enum="data.enum" v-else > </hite-enum>
-              </template>
-              <template v-else-if="data.type === 'meta'">
-                <resource-meta v-model="data.params" :disabled="readonly"></resource-meta>
-              </template>
-              <template v-else-if="data.type === 'boolean'">
-                <hite-select v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]"  v-if="!readonly">
-                </hite-select>
-                <hite-enum v-model="data.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]" v-else > </hite-enum>
-              </template>
-              <template v-else>
-                <el-input  v-model="data.params" v-if="!readonly"></el-input>
-                <span style="color: var(--basic-font-color)" v-else>{{ data.params }}</span>
+            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
+              <template v-if="data.comparison != 'IS_N' && data.comparison != 'IS_NN'">
+                <template v-if="data.type === 'enum'">
+                  <hite-select v-model="data.params" :enum="data.enum" v-if="!readonly"></hite-select>
+                  <hite-enum v-model="data.params" :enum="data.enum" v-else> </hite-enum>
+                </template>
+                <template v-else-if="data.type === 'meta'">
+                  <resource-meta v-model="data.params" :disabled="readonly"></resource-meta>
+                </template>
+                <template v-else-if="data.type === 'boolean'">
+                  <hite-select v-model="data.params"
+                    :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" v-if="!readonly">
+                  </hite-select>
+                  <hite-enum v-model="data.params" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]"
+                    v-else> </hite-enum>
+                </template>
+                <template v-else-if="data.type === Date || data.type === 'Date'">
+                  <el-date-picker v-if="data.comparison == 'BT'" v-model="data.params" range-separator="至"
+                    :disabled="readonly" type="datetimerange">
+                  </el-date-picker>
+                  <el-date-picker v-else v-model="data.params" value-format="yyyy-MM-dd HH:mm:ss" :disabled="readonly"
+                    type="datetime">
+                  </el-date-picker>
+                </template>
+                <template v-else>
+                  <el-input v-model="data.params" v-if="!readonly"></el-input>
+                  <span style="color: var(--basic-font-color)" v-else>{{ data.params }}</span>
+                </template>
               </template>
             </div>
             <!-- 关联条件 -->
-            <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length -1] !==data.index" :class="{'left-border': showHeader}">
-              <hite-select v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]"  v-if="!readonly">
+            <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"
+              :class="{ 'left-border': showHeader }">
+              <hite-select v-model="data.condition"
+                :options="[{ 'value': 'AND', 'label': '且' }, { 'value': 'OR', 'label': '或' }]" v-if="!readonly">
               </hite-select>
-              <hite-enum v-model="data.condition" :options="[{'value':'AND', 'label': '且'}, {'value':'OR', 'label': '或'}]" v-else > </hite-enum>
+              <hite-enum v-model="data.condition"
+                :options="[{ 'value': 'AND', 'label': '且' }, { 'value': 'OR', 'label': '或' }]" v-else> </hite-enum>
             </div>
-            <div style="width:100px;" v-else-if="showRelation" :class="{'left-border': showHeader}"></div>
+            <div style="width:100px;" v-else-if="showRelation" :class="{ 'left-border': showHeader }"></div>
             <!-- 添加/删除按钮 -->
-            <div class="row-btn" style="width:80px;" v-if="!readonly" :class="{'left-border': showHeader}">
-              <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)" v-if="mode=='tree' && node.level < levelLimit"></i>
+            <div class="row-btn" style="width:80px;" v-if="!readonly" :class="{ 'left-border': showHeader }">
+              <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)"
+                v-if="mode == 'tree' && node.level < levelLimit"></i>
               <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
             </div>
           </div>
@@ -75,110 +99,131 @@
 
 <script src="./main.js"></script>
 <style lang="scss">
-  .filter-panel-container {
-    background: transparent;
-    .filter-panel-header {
-      height: 36px;
-      border: 1px solid var(--static-table-wrapper-border-color);
-      border-bottom: 0 none;
-      padding: 0 12px;
-      line-height: 34px;
-      .add-filter {
-         .add-text {
-           font-size: 14px;
-           height: 22px;
-           color: #39ADFF;
-           &:first-of-type {
-            margin-right: 8px;
-           }
-         }
+.filter-panel-container {
+  background: transparent;
+
+  .filter-panel-header {
+    height: 36px;
+    border: 1px solid var(--static-table-wrapper-border-color);
+    border-bottom: 0 none;
+    padding: 0 12px;
+    line-height: 34px;
+
+    .add-filter {
+      .add-text {
+        font-size: 14px;
+        height: 22px;
+        color: #39ADFF;
+
+        &:first-of-type {
+          margin-right: 8px;
+        }
       }
     }
-    .filter-panel-main {
-      border: 1px solid var(--static-table-wrapper-border-color);
-      // border-top: 0 none;
-      .header-title {
-        height: 40px;
-        display: flex;
-        align-items: center;
-        background: var(--header-row-class-name-bg);
+  }
+
+  .filter-panel-main {
+    border: 1px solid var(--static-table-wrapper-border-color);
+
+    // border-top: 0 none;
+    .header-title {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      background: var(--header-row-class-name-bg);
+      color: var(--basic-font-color);
+      border-bottom: 1px solid var(--header-row-class-name-border-color);
+
+      .col {
+        height: 100%;
+        line-height: 38px;
+        padding-left: 12px;
+        padding-right: 12px;
         color: var(--basic-font-color);
-        border-bottom: 1px solid var(--header-row-class-name-border-color);
-        .col {
-          height: 100%;
-          line-height: 38px;
-          padding-left: 12px;
-          padding-right: 12px;
-          color: var(--basic-font-color);
-          &:nth-child(n+2) {
-            border-left: 1px solid var(--header-row-class-name-border-color);
-          }
+
+        &:nth-child(n+2) {
+          border-left: 1px solid var(--header-row-class-name-border-color);
         }
       }
-      .filter-panel-tree {
-        .expanded, .is-leaf {
-          display: none;
+    }
+
+    .filter-panel-tree {
+
+      .expanded,
+      .is-leaf {
+        display: none;
+      }
+
+      .el-tree-node {
+        margin-top: 4px;
+
+        .el-tree-node__content {
+          background: var(--filter-panel-el-tree-node-bg);
+          height: 48px;
         }
-        .el-tree-node {
-          margin-top: 4px;
-          
-          .el-tree-node__content {
-            background: var(--filter-panel-el-tree-node-bg);
-            height: 48px;
-          }
-        }
-        >.el-tree-node:first-child {
-          margin-top: 0;
-        }
-        .custom-tree-node {
+      }
+
+      >.el-tree-node:first-child {
+        margin-top: 0;
+      }
+
+      .custom-tree-node {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+
+        >div {
+          height: 100%;
+          padding-left: 12px;
+          padding-right: 12px;
           display: flex;
           align-items: center;
+          // justify-content: center;
+        }
+
+        .left-border {
+          border-left: 1px solid var(--header-row-class-name-border-color);
+        }
+
+        .node-label {
           height: 100%;
-          width: 100%;
-          font-size: 14px;
-          font-weight: 400;
-          color: var(--basic-font-color);
-          > div {
-            height: 100%;
-            padding-left: 12px;
-            padding-right: 12px;
-            display: flex;
-            align-items: center;
-            // justify-content: center;
-          }
-          .left-border {
-            border-left: 1px solid var(--header-row-class-name-border-color);
-          }
-          .node-label {
-            height: 100%;
-            background: var(--filter-panel-node-label-bg);
-            text-align: center;
-            line-height: 48px;
-          }
-          .row-btn {
-            display: flex;
-            align-items: center;
-            .row-icon {
-              color: #39ADFF;
-              font-size: 18px;
-              &:not(:last-of-type) {
-                margin-right: 8px;
-              }
+          background: var(--filter-panel-node-label-bg);
+          text-align: center;
+          line-height: 48px;
+        }
+
+        .row-btn {
+          display: flex;
+          align-items: center;
+
+          .row-icon {
+            color: #39ADFF;
+            font-size: 18px;
+
+            &:not(:last-of-type) {
+              margin-right: 8px;
             }
           }
         }
       }
     }
-    .filter-panel-footer {
-      margin-top: 8px;
-      padding-left: 6px;
-      > p {
-        height: 22px;
-        line-height: 22px;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--basic-font-color);
-      }
+  }
+
+  .filter-panel-footer {
+    margin-top: 8px;
+    padding-left: 6px;
+
+    >p {
+      height: 22px;
+      line-height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
     }
   }
+}
 </style>
