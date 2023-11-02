@@ -23,12 +23,6 @@ export default {
         } else {
           callback();
         }
-      } else if (value === 'custom') {
-        if(this.form.dateTimeRange == null || this.form.dateTimeRange == '') {
-          callback(new Error('请选择时间范围'));
-        } else {
-          callback();
-        }
       } else {
         callback();
       }
@@ -58,7 +52,10 @@ export default {
         ],
         timeRange: [
           { required: true, validator: checkTimeRange, trigger: 'change' }
-        ]
+        ],
+        dateTimeRange: [
+          { required: true, message: '请选择自定义时间段', trigger: 'change' }
+        ],
       },
       step: 1,
       timeRangeOptions: [
