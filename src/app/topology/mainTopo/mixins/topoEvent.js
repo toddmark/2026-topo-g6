@@ -46,6 +46,7 @@ export default {
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+        label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
       };
       if (this.config.labelColor) {
         model.style = {

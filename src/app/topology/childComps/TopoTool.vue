@@ -52,7 +52,11 @@
       </el-tooltip>
       <!-- 鹰眼 -->
       <el-tooltip content="鹰眼" placement="bottom">
-        <span @click="clickToolItem('eagleEye')" class="tools-item">
+        <span
+          @click="clickToolItem('eagleEye')"
+          class="tools-item"
+          :class="eagleEye && 'border'"
+        >
           <hite-svg-theme icon="#icon-yingyan" />
         </span>
       </el-tooltip>
@@ -241,7 +245,9 @@
             class="add-item"
             draggable="true"
           >
-            <hite-svg-theme :icon="{ dark: '#icon-zu1', light: '#icon-zu' }" />
+            <hite-svg-theme
+              :icon="{ dark: '#icon-jiqun1', light: '#icon-jiqun' }"
+            />
           </span>
         </el-tooltip>
       </div>
@@ -358,6 +364,12 @@ export default {
       }
       &.active {
         background: #000;
+      }
+      &.border {
+        .hite-iconfont {
+          border: 1px solid var(--text-color);
+          scale: 0.9;
+        }
       }
     }
     &-divider {

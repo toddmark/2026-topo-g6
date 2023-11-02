@@ -127,7 +127,11 @@
       <fragment v-else-if="form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
           <el-form-item label="关联子图">
-            <el-input placeholder="请选择" readonly v-model="form.config.subgraph.label">
+            <el-input
+              placeholder="请选择"
+              readonly
+              v-model="form.config.subgraph.label"
+            >
               <template slot="append">
                 <div class="append-icon" @click="subgraphDialog = true">
                   <svg-icon
@@ -201,6 +205,7 @@ export default {
         resourceClass: "topology.default",
         config: {
           isSubgraph: false,
+          subgraph: {},
           performance: {},
           tipInfo: [],
           contextMenuInfo: [],
@@ -238,19 +243,19 @@ export default {
           x: parseInt(item.x),
           y: parseInt(item.y),
         };
-        // this.form.config = {
-        //   performance: {},
-        //   tipInfo: [],
-        //   contextMenuInfo: [],
-        //   ...this.form.config,
-        // };
+
+        // 处理子图逻辑
         if (this.form.config.subgraph) {
           const { id, isLeaf } = this.form.config.subgraph;
           this.defaultCheckedKeys = [`${id}-${isLeaf}`];
+        } else {
+          this.form.config.subgraph = {};
         }
+
         if (this.form.config.isSubgraph) {
           this.getCategoryTree();
         }
+
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

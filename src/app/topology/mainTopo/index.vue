@@ -117,6 +117,30 @@ export default {
     } catch (error) {
       console.error("error", error);
     }
+
+    // setInterval(() => {
+    //   const mock = {
+    //     topology_alarm: [
+    //       {
+    //         elementId: 357,
+    //         resourceId: 442,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //       },
+    //       {
+    //         elementId: 411,
+    //         resourceId: 382,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //       },
+    //       {
+    //         elementId: 411,
+    //         resourceId: 448,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //       },
+    //     ],
+    //     topology_indicator: [{ elementId: 3, resourceId: 382, pertest: Math.round(Math.random() * 600) + 200 }],
+    //   };
+    //   this.listenWebsocket(mock);
+    // }, 2000);
   },
 
   methods: {
@@ -508,6 +532,7 @@ export default {
         this.config.backgroundSet.floatImg = model;
       };
     },
+
     renderBackgroundImg() {
       if (this.config.backgroundSet.usePureColor) {
         return `background-color: ${this.config.backgroundSet.color};`;
@@ -515,8 +540,55 @@ export default {
         return `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg})`;
       }
     },
+
     listenWebsocket(val) {
-      console.log("🚀 ~ listenWebsocket ~ val:", val);
+      // topology_alarm  告警topic
+      // {"elementId":3,"resourceId":3,"count":2}
+
+      // topology_indicator 指标topic
+      // {"elementId":3,"resourceId":3,"指标名称":""}
+
+      // @ApiModelProperty("当前告警值") private Integer alarmCount;
+      // @ApiModelProperty("当前配置的性能指标值") private String performanceValue;
+      if (!val) {
+        return;
+      }
+
+      if (val.topology_alarm) {
+        const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
+          acc[cur.resourceId] = cur.count;
+          return acc;
+        }, {});
+        this.graph.getNodes()?.forEach((item) => {
+          const { resourceId } = item.getModel();
+          const condition = Object.keys(allResource).includes(
+            resourceId?.toString()
+          );
+          if (condition) {
+            item.update({ alarmCount: allResource[resourceId] });
+          }
+        });
+      }
+
+      if (val.topology_indicator) {
+        const allPerformance = val.topology_indicator?.reduce((acc, cur, i) => {
+          acc[cur.resourceId] = cur;
+          return acc;
+        }, {});
+        this.graph.getNodes()?.forEach((item) => {
+          const { resourceId, config } = item.getModel();
+          const condition = Object.keys(allPerformance).includes(
+            resourceId?.toString()
+          );
+          if (condition) {
+            const { performance } = config;
+            const val = allPerformance[resourceId][performance.name];
+            if (performance.name && val) {
+              item.update({ performanceValue: val });
+            }
+          }
+        });
+      }
     },
   },
 };
