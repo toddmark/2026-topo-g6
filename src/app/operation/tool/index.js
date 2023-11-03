@@ -24,7 +24,7 @@ export default {
         label: 'label'
       },
       act:{
-        tool: null,
+        tool: {},
         visible: false,
         params: {},
         started: false,
@@ -110,7 +110,7 @@ export default {
     closeTool(){
       websocket.unSubscribe("tool-execute");
       this.act.visible = false;
-      this.act.tool = null;
+      this.act.tool = {};
       this.act.topic = "";
       this.act.params = {};
       this.act.started = false;

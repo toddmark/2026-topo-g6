@@ -7,7 +7,7 @@
         v-if="codeList && codeList.length > 0">确认</a>
     </div>
     <form ref="fileform" style="display: none">
-      <input type="file" ref="fileInput" @change="uploaded" />
+      <input type="file" ref="fileInput" accept=".svg, .png," @change="uploaded" />
     </form>
     <div class="main">
       <div class="main-pic">
@@ -138,6 +138,14 @@ export default {
     uploaded(e) {
       const file = e.target.files[0];
       if (file) {
+        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".svg"))){
+          this.$message({
+            message: "文件格式不正确，请重新上传！",
+            type: "warning",
+          });
+          return;
+        }
+
         const mb = file.size / (1024 * 1024);
         if (mb > 10) {
           this.$message({

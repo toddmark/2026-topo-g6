@@ -32,7 +32,7 @@
             <!-- 比较符 -->
             <div style="width:120px;" :class="{ 'left-border': showHeader }">
               <template v-if="!readonly">
-                <hite-select v-if="data.type === Date || data.type === 'Date'" v-model="data.comparison"
+                <hite-select v-if="data.type === 'DATE'" v-model="data.comparison"
                   :enum="'time_comparison'">
                 </hite-select>
                 <hite-select v-else v-model="data.comparison" :enum="'system_comparison'">
@@ -57,7 +57,7 @@
                   <hite-enum v-model="data.params" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]"
                     v-else> </hite-enum>
                 </template>
-                <template v-else-if="data.type === Date || data.type === 'Date'">
+                <template v-else-if="data.type === 'DATE'">
                   <el-date-picker v-if="data.comparison == 'BT'" v-model="data.params" range-separator="至"
                     :disabled="readonly" type="datetimerange">
                   </el-date-picker>

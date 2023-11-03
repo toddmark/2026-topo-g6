@@ -1,10 +1,12 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
-import imgSetting from '@/app/components/imgSetting'
+import imgSetting from '@/app/components/imgSetting';
+import enumSelect from '@/app/components/enum/select';
 
 export default {
   name: 'componentTypeAdd',
   components: {
-    imgSetting
+    imgSetting,
+    enumSelect,
   },
   data() {
     return {

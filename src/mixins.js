@@ -42,6 +42,9 @@ Vue.mixin({
     $$dialogOpen(){
       return this.$store.getters.dialog > 0;
     },
+    $$random(){
+      return this.randomName();
+    }
   },
   methods: {
     $toPage(to, close) {
@@ -491,10 +494,15 @@ Vue.mixin({
         case 'TIMESTAMP':
         case 'DATE':
         case 'TIME':
-          return Date;
+          return "DATE";
+        case 'ENUM':
+          return "ENUM";
         default:
           return null;
       }
+    },
+    __ends(str, suffix) {
+      return utils.endsWith(str, suffix);
     },
     randomName(length, chars) {
       if (!length) {

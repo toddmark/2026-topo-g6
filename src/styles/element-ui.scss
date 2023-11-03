@@ -1146,6 +1146,7 @@
 
 //下拉框里10页，20页修改。。。。。看需求修改
 .select_bottom {
+  position: absolute;
   background: $select-dropdown-background;
 
   .el-select-dropdown__item.selected {

@@ -1,8 +1,10 @@
 <template>
   <el-select
     v-model="selValue"
+    :key="Math.random()"
     :placeholder="placeholder"
     :size="size"
+    :popper-append-to-body="false"
     @change="changeHandle"
     :multiple="multiple"
     :disabled="disabled"
@@ -123,10 +125,7 @@ export default {
     },
     listDict() {
       //读不到enum属性，暂时没加key属性
-      if (
-        (this.enum == "failed" || this.enum == "") &&
-        this.options.length != 0
-      ) {
+      if ((this.enum == "failed" || this.enum == "") && this.options.length != 0) {
         this.finalOptions = [];
         for (let val of this.options) {
           if (typeof val === "object" && "value" in val) {

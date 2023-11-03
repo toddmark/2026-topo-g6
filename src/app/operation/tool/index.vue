@@ -32,7 +32,7 @@
         </el-row>
       </div>
     </left-right-template>
-    <hite-dialog v-if="act.visible" :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
+    <hite-dialog :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
       <div style="height: 10px"></div>
       <div>
         <hite-form v-model="act.params" label-width="120px" :disabled="act.started">

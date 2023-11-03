@@ -34,9 +34,9 @@ export default {
       tableConfig: {
         columns: [
         { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
-        { name: "label", label: "名称", type:"template"},
+        { name: "label", label: "名称"},
         { name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
-        { name: "name", label: "标识", type:"template"},
+        { name: "name", label: "标识"},
         { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
         operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
         sort: { column: 'updatedTime', order: 'desc' },

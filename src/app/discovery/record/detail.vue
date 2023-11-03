@@ -75,10 +75,10 @@
                               <template #headers>
                                 <hite-button type="primary" @click="batchImport">入库</hite-button>
                               </template>
-                              <template v-slot:row="scope">
+                              <!-- <template v-slot:row="scope">
                                 <el-link :underline="false" type="primary" v-if="scope.column.name == 'name'">{{ scope.row.name }}</el-link>
                                 <el-link :underline="false" type="primary" v-if="scope.column.name == 'label'">{{ scope.row.label }}</el-link>
-                              </template>
+                              </template> -->
                             </hite-main-table>
                           </el-scrollbar>
                         </div>

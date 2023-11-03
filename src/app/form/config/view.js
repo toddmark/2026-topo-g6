@@ -10,19 +10,19 @@ export default {
     },
     data() {
         return {
-            name: null,
+            formName: null,
             form: {
             },
             localName: this.name
         }
     },
     created() {
-        this.name = this.$route.params.name
+        this.formName = this.$route.params.name
         this.getData()
     },
     methods: {
         getData() {
-            formService.get(this.name).then(res => {
+            formService.get(this.formName).then(res => {
                 if (res.status === 200) {
                     this.form = res.data ? res.data : {}
                 } else {
@@ -42,7 +42,7 @@ export default {
             this.$toPage({
                 name: this.localName.replace('Detail', 'Edit'),
                 params: {
-                    name: this.name
+                    name: this.formName
                 }
             })
         }

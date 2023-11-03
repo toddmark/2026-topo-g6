@@ -16,7 +16,7 @@ export default {
     return {
       tableConfig: {
         refresh: {
-          topics: "form_change"
+          topics: "form"
         },
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
