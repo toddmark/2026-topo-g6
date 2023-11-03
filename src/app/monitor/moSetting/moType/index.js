@@ -242,7 +242,6 @@ export default {
           })
           this.$nextTick(() => {
             this.originalData = JSON.stringify(this.meta)
-            console.log('this.meta.name:', this.meta.name);
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
         } else {

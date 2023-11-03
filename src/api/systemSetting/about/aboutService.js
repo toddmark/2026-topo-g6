@@ -35,6 +35,7 @@ const licenseDownload = () => {
       let a = document.createElement('a')
       let url = URL.createObjectURL(blob)
       a.href = url
+      a.target = "_blank"
       fileName && (a.download = fileName)
       a.click()
       window.URL.revokeObjectURL(url)

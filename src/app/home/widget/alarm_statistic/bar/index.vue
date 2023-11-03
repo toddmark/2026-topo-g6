@@ -106,7 +106,6 @@
           },
           series: series
         }
-        console.log('this.options:', this.options);
         this.myChart.setOption(this.options, true)
       },
       resize() {

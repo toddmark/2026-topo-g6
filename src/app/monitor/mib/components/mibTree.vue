@@ -1,0 +1,309 @@
+<template>
+  <div class="mibtree-container">
+    <div class="search-wrapper">
+      <hite-input
+        placeholder="关键词搜索"
+        v-model="filterText"
+        style="flex: 1; height: 32px"
+      >
+        <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
+      </hite-input>
+      <slot name="actions"></slot>
+    </div>
+    <div class="tree-wrapper">
+      <hite-tree
+        class="filter-tree"
+        :props="defaultProps"
+        :highlight-current="true"
+        :expand-on-click-node="false"
+        lazy
+        :load="loadNode"
+        node-key="nodeId"
+        :default-expand-all="false"
+        :filter-node-method="filterNode"
+        :render-content="renderContent"
+        @node-click="nodeClick"
+        ref="tree"
+        v-if="showTree"
+      >
+      </hite-tree>
+    </div>
+    <hite-beeper type="websocket" topics="" @beep="reload"></hite-beeper>
+  </div>
+</template>
+<script>
+import mibService from "@/api/monitor/mibService.js";
+
+
+export default {
+  data() {
+    return {
+      filterText: "",
+      treeData: [],
+      defaultProps: {
+        children: "childModels",
+        label: "label",
+        isLeaf: (data) => {
+          return data.nodeType === 2;
+        },
+        disabled: (data, node) => {
+          return data.nodeType === 'manufacturer'
+        }
+      },
+      showTree: true,
+      manufacturerOptions: {}
+    };
+  },
+  props: {
+    currNodeId: {
+      default: null,
+    },
+    showAction: {
+      type: Boolean,
+      default: false
+    }
+  },
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
+    },
+    currNodeId(val) {
+      this.$refs.tree.setCurrentKey(val);
+    }
+  },
+  created() {
+    const dictionaryManufacturer = this.$store.getters.dictionaryInfo.network_manufacturer
+    this.manufacturerOptions['common'] = '公共MIB库'
+    dictionaryManufacturer.options.forEach(op => {
+      this.manufacturerOptions[op.value] = op.label
+    })
+    // this.reload();
+  },
+  methods: {
+    nodeClick(data, node) {
+      if(data.nodeType === 'manufacturer') {
+        this.$refs.tree.setCurrentKey(null)
+      } else {
+        this.$refs.tree.setCurrentKey(data.nodeId);
+      }
+      this.$emit('nodeClick', data, node)
+    },
+    getFirstLeafId(data) {
+      if (!data.children || data.children.length === 0) {
+        return data.id;
+      } else {
+        return this.getFirstLeafId(data.children[0]);
+      }
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      if(data.id == 'common') {
+        return true;
+      }
+      return data.label != null && data.label != '' && data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+    },
+    loadNode(node, resolve) {
+      if (node.level === 0) {
+          mibService.queryMibManufacture().then(res => {
+          this.treeData = []
+          if(res.data) {
+            for(const entry of Object.entries(res.data)) {
+              this.treeData.push({
+                nodeId: entry[0],
+                id: entry[0],
+                label: this.manufacturerOptions[entry[0]] != null? this.manufacturerOptions[entry[0]]: entry[0],
+                nodeType: "manufacturer",
+                childModels: entry[1] && entry[1].length > 0? entry[1].map(e => ({
+                  nodeId: e.id,
+                  id: e.id,
+                  label: e.mibName,
+                  nodeType: 'document'
+                })): []
+              })
+            }
+          }
+          resolve(this.treeData)
+          // if (this.treeData && this.treeData.length > 0) {
+          //   const firstLeafId = this.getFirstLeafId(this.treeData[0])
+          //   this.$emit('getFirstLeafId', firstLeafId)
+          // }
+        })
+      } else  if (node.level === 1 || node.level > 2) {
+        if(node.data && node.data.childModels && node.data.childModels.length > 0) {
+          resolve(node.data.childModels)
+        } else {
+          resolve([])
+        }
+      } else if (node.level === 2){
+        mibService.queryMibTree(node.data.id).then(res => {
+          if(res.status == 200) {
+            if(res.data != null) {
+              this.recursionNodes([res.data], node.data.id)
+              resolve([res.data])
+            } else {
+              resolve([])
+            }
+          } else {
+            resolve([])
+            this.$message.error(res.message);
+          }
+        })
+      }
+    },
+    recursionNodes(arr, baseId) {
+      arr.forEach(item => {
+        item.nodeId = baseId + '#' + item.id
+        if (item.smiType == 'OBJECT-IDENTIFIER' || (item.childModels && item.childModels.length > 0)) {
+          item.nodeType = 1
+        } else {
+          item.nodeType = 2
+        }
+        item.childModels && item.childModels.length > 0 && this.recursionNodes(item.childModels, baseId)
+      })
+    },
+    remove(data) {
+      this.$refs.tree.remove(data);
+    },
+    renderContent(h, { node, data, store }) {
+      const iconClass =
+        data.nodeType == "manufacturer"
+          ? "mib-manufacturer"
+          : data.nodeType == "document"
+          ? "mib-document"
+          : data.nodeType == "1"
+          ? "mib-folder"
+          : "mib-leaf";
+      return (
+        <span class="mib-tree-node">
+          <span class="tree-node-row">
+            <span class="node-icon">
+              <svg-icon
+                icon-class={iconClass}
+                style="width: 14px; height: 14px"
+              />
+            </span>
+            <span class="node-label">{node.label}</span>
+            {
+              data.nodeType == "document" && this.showAction && (
+                <span class="node-btns">
+                  <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMibNode(e, data, node)} />
+                </span>
+              )
+            }
+          </span>
+        </span>
+      );
+    },
+    delMibNode(e, data, node) {
+      if (e.stopPropagation) {
+        e.stopPropagation()
+      } else {
+        e.cancelBubble = true
+      }
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        mibService.deleteMib(data.id).then(res => {
+          if(res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$emit('node-del', data, node)
+            this.reload()
+          } else {
+            this.$message.error(res.message);
+          } 
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })        
+      })
+    },
+    reload() {
+      this.showTree = false
+      this.$nextTick(() => {
+        this.showTree = true
+      })
+    }
+  }
+};
+</script>
+<style lang="scss" scoped>
+.mibtree-container {
+  height: 100%;
+  background: var(--basic-bg-color);
+  margin-right: 5px;
+  border-radius: 8px 8px 8px 8px;
+  opacity: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--basic-font-color);
+  line-height: 22px;
+  // padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 11px;
+    .el-icon {
+      font-size: 16px;
+      padding: 5px;
+      margin-left: 5px;
+    }
+    .btn-wrapper {
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      line-height: 32px;
+      background: rgba(199, 208, 229, 0.1);
+      border-radius: 4px 4px 4px 4px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+  }
+  .tree-wrapper {
+    flex: 1;
+    overflow: auto;
+    .filter-tree {
+      background-color: transparent;
+      ::v-deep .el-tree-node__content {
+        margin-top: 3px;
+        margin-bottom: 3px;
+      }
+    }
+    ::v-deep .mib-tree-node {
+      height: 32px;
+      // padding-top: 3px;
+      // padding-bottom: 3px;
+      line-height: 32px;
+      flex: 1;
+      .tree-node-row {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        .node-label {
+          margin-left: 4px;
+        }
+
+        .node-btns {
+          display: flex;
+          align-items: center;
+          visibility: hidden;
+          margin-left: auto;
+          padding-right: 4px;
+        }
+        &:hover {
+          .node-btns {
+            visibility: visible;
+          }
+        }
+      }
+    }
+  }
+}
+</style>
