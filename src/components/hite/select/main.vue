@@ -4,7 +4,6 @@
     :key="Math.random()"
     :placeholder="placeholder"
     :size="size"
-    :popper-append-to-body="false"
     @change="changeHandle"
     :multiple="multiple"
     :disabled="disabled"
