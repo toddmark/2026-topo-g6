@@ -32,11 +32,10 @@ const queryMibTree = (baseId) => {
   })
 }
 
-const editMib = (params) => {
+const editMib = (baseId, manufacture) => {
   return monitorRequest({
-    url: '/api/v1/monitor/mib/'+params.id,
+    url: '/api/v1/monitor/mib/base/manufacture/' + baseId + '/' + manufacture,
     method: 'put',
-    data: params
   })
 }
 
