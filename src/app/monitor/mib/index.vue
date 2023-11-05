@@ -21,9 +21,9 @@
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
           <hite-button type="primary" v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest">测试</hite-button>
-          <hite-button type="primary" v-if="mode == 'edit'" @click="toReview">返回</hite-button>
+          <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview">返回</hite-button>
           <hite-button type="primary" v-if="mode == 'review' && form.id != null && currNodeType == 'document'" @click="toEdit">编辑厂商</hite-button>
-          <hite-button type="primary" v-if="mode == 'edit'" @click="saveMib">保存</hite-button>
+          <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" @click="saveMib">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="mode == 'edit'? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -38,7 +38,6 @@
                           :options="manufacturerOptions"
                           placeholder="请选择"
                           :disabled="mode == 'review'"
-                          @change="categoryChange"
                           clearable
                         ></hite-select>
                       </hite-form-item>
@@ -268,7 +267,7 @@
             </el-col>
             <el-col :span="12">
               <hite-form-item label="方式">
-                <hite-radio-group v-model="testForm.handlerType">
+                <hite-radio-group v-model="testForm.handlerType" @change="handlerTypeChange">
                   <hite-radio :label="1">获取</hite-radio>
                   <hite-radio :label="2">获取下一个</hite-radio>
                   <hite-radio :label="3">获取表</hite-radio>
@@ -299,18 +298,90 @@
           </hite-row>
           <hite-row v-if="testForm.version == 3">
             <hite-col :span="12">
-              <hite-form-item label="用户名" prop="username">
+              <hite-form-item label="用户名" prop="snmpV3Param.username">
                 <hite-input
-                  v-model="testForm.username"
+                  v-model="testForm.snmpV3Param.userName"
                   placeholder="请输入"
                   maxlength="50"
                 ></hite-input>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="密码" prop="password">
+              <hite-form-item label="安全级别" prop="snmpV3Param.security">
+                <hite-select
+                  v-model="testForm.snmpV3Param.security"
+                  @change="securityChange"
+                  :options="[{
+                    label: 'auth_nopriv',
+                    value: 2
+                  }, {
+                    label: 'auth_priv',
+                    value: 3
+                  }]"
+                  first
+                ></hite-select>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row v-if="testForm.version == 3">
+            <hite-col :span="12">
+              <hite-form-item label="认证协议" prop="snmpV3Param.authType">
+                <hite-select
+                  v-model="testForm.snmpV3Param.authType"
+                  :options="[{
+                    label: 'SHA',
+                    value: 0
+                  }, {
+                    label: 'MD5',
+                    value: 1
+                  }, {
+                    label: 'SHA256',
+                    value: 2
+                  }]"
+                  first
+                ></hite-select>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="认证密码" prop="snmpV3Param.authPass">
                 <hite-input
-                  v-model="testForm.password"
+                  v-model="testForm.snmpV3Param.authPass"
+                  placeholder="请输入"
+                  maxlength="255"
+                ></hite-input>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row v-if="testForm.version == 3 && testForm.snmpV3Param.security == 3">
+            <hite-col :span="12">
+              <hite-form-item label="加密协议" prop="snmpV3Param.privType">
+                <hite-select
+                  v-model="testForm.snmpV3Param.privType"
+                  :options="[{
+                    label: 'DES',
+                    value: 0
+                  }, {
+                    label: 'DESEDE',
+                    value: 1
+                  }, {
+                    label: 'AES128',
+                    value: 2
+                  }, {
+                    label: 'AES192',
+                    value: 3
+                  }, {
+                    label: 'AES256',
+                    value: 4
+                  }]"
+                  first
+                ></hite-select>
+              </hite-form-item>
+            </hite-col>
+            
+            <hite-col :span="12">
+              <hite-form-item label="加密密码" prop="snmpV3Param.privPass">
+                <hite-input
+                  v-model="testForm.snmpV3Param.privPass"
                   placeholder="请输入"
                   maxlength="255"
                 ></hite-input>
@@ -319,33 +390,43 @@
           </hite-row>
           <hite-row v-if="testForm.handlerType == 4">
             <hite-col :span="12">
-              <hite-form-item label="数据类型" prop="dataType">
-                <hite-select v-model="testForm.dataType" enum="meta_property_type"></hite-select>
+              <hite-form-item label="数据类型" prop="snmpSetParam.dataType">
+                <hite-select v-model="testForm.snmpSetParam.dataType" enum="snmp_data_type"></hite-select>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="值" prop="value">
-                <hite-input v-model="testForm.value"></hite-input>
+              <hite-form-item label="值" prop="snmpSetParam.value">
+                <hite-input v-model="testForm.snmpSetParam.value"></hite-input>
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row v-if="(testForm.handlerType != 3 && testResult != null) || testForm.handlerType == 3 && testResultTable != null">
-            <hite-form-item label="执行结果" v-if="testForm.handlerType != 3">
-              <hite-input
-                :value="testResult"
-                type="textarea"
-                :rows="10"
-                resize="none"
-                readonly
-              ></hite-input>
-            </hite-form-item>
-            <hite-form-item label="执行结果" v-else>
-              <hite-static-table
-                :value="testResultTable"
-                :config="testResultTableConfig"
-              >
-              </hite-static-table>
-            </hite-form-item>
+          <hite-row v-if="(testForm.handlerType != 3 && testResult[testForm.topic] != null) || (testForm.handlerType == 3 && testResult[testForm.topic] != null)">
+            <el-tabs type="card" class="mib-card" ref="mibCard">
+              <el-tab-pane label="执行日志" v-if="testResult[testForm.topic] != null">
+                <div style="margin-left:8px;margin-right:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
+                  <div style="height: 400px; width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                    <span style="overflow-wrap: break-word; 
+                      font-size: 14px; text-align: left; line-height: 22px;">
+                      <template v-for="(message, index) in testResult[testForm.topic]">
+                        <span :style="$$theme == 'dark'?{'color': '#FFFFFF'}:{}" :key="index">{{ message}}<br /></span>
+                      </template>
+                    </span>
+                    <div id="message_end" style="height: 1px;"></div>
+                  </div>
+                </div>
+              </el-tab-pane>
+              <el-tab-pane label="执行结果" v-if="testForm.handlerType == 3">
+                <div style="margin-left:8px;margin-right:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
+                  <div style="height: 400px; width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                    <!-- <hite-static-table
+                      :value="testResultTable[testForm.topic]"
+                      :config="testResultTableConfig"
+                    >
+                    </hite-static-table> -->
+                  </div>
+                </div>
+              </el-tab-pane>
+            </el-tabs>
           </hite-row>
         </hite-form>
       </div>
@@ -419,5 +500,19 @@
 
 <style lang="scss">
   .mib-container {
+  }
+  .el-tabs {
+    &.mib-card {
+      &.el-tabs--top {
+        .el-tabs__header {
+          margin-bottom: 0;
+        }
+        .el-tabs__content {
+          border: 1px solid var(--el-collapse-item-border-color);
+          border-top: 0 none;
+          min-height: 40px;
+        }
+      }
+    }
   }
 </style>

@@ -10,7 +10,34 @@ export default {
     },
     data(){
       return {
-        form: {},
+        form: {
+          oid: '',
+          port: 161,
+          ip: '',
+          authType: 'visitKey',
+          credentialId: null,
+          version: null,
+          handlerType: 1,
+          readCommunity: null,
+          writeCommunity: null,
+          username: null,
+          password: null,
+          dataType: null,
+          value: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
+          topic: null
+        },
         mode: 'review',
         currId: null,
         currNodeId: null,
@@ -97,10 +124,10 @@ export default {
           name: '',
           id: null
         },
-        beChanged: false,
+        originCategory: null,
         listenTest: false, // 是否监听测试结果
-        testResult: null, // 测试返回结果
-        testResultTable: null, // 测试返回结果(表格)
+        testResult: {}, // 测试返回结果
+        testResultTable: {}, // 测试返回结果(表格)
         testResultTableConfig: {
           selectMode: false,
           columns: [],
@@ -162,14 +189,15 @@ export default {
         this.currNodeId = data.nodeId
         this.currNode = node
         this.currNodeType = data.nodeType
-        if(this.beChanged) {
+        if(this.originCategory != null && this.originCategory != this.form.category) {
           this.$confirm('有数据未保存，确认继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
           }).then(() => {
             this.getMibDetail(data.nodeType, data.id).then(() => {
-              this.beChanged = false
+              this.$refs.form.clearValidate()
+              this.mode = 'review'
             })
           }).catch(() => {
             this.$message({
@@ -178,7 +206,10 @@ export default {
             })
           })
         } else {
-          this.getMibDetail(data.nodeType, data.id)
+          this.getMibDetail(data.nodeType, data.id).then(() => {
+            this.$refs.form.clearValidate()
+            this.mode = 'review'
+          })
         }
       },
       nodeDel(data, node) {
@@ -198,7 +229,34 @@ export default {
             }
           }
           if(isSon) { // 是子孙节点，则文件删除，右侧清空
-            this.form = {}
+            this.form = {
+              oid: '',
+              port: 161,
+              ip: '',
+              authType: 'visitKey',
+              credentialId: null,
+              version: null,
+              handlerType: 1,
+              readCommunity: null,
+              writeCommunity: null,
+              username: null,
+              password: null,
+              dataType: null,
+              value: null,
+              snmpV3Param: {
+                authPass: "",
+                authType: 0,
+                privPass: "",
+                privType: 0,
+                security: 2,
+                userName: ""
+              },
+              snmpSetParam: {
+                dataType: "",
+                value: ""
+              },
+              topic: null
+            }
             this.currId = null
             this.currNodeId = null
             this.currNode = null
@@ -211,6 +269,7 @@ export default {
           return mibService.getMibFileDetail(id).then( res => {
             if(res.status == 200) {
               this.form = res.data
+              this.originCategory = this.form.category
             } else {
               this.$message.error(res.message);
             }
@@ -219,6 +278,7 @@ export default {
           return mibService.getMibDetail(id).then( res => {
             if(res.status == 200) {
               this.form = res.data
+              this.originCategory = this.form.category
               if(this.form.enumList != null && this.form.enumList != '') {
                 this.form.enumList = JSON.parse(this.form.enumList)
               }
@@ -246,23 +306,38 @@ export default {
           password: null,
           dataType: null,
           value: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
           topic: null
         }
         this.testForm.oid = this.form.oid
-        this.testResult = null
-        this.testResultTable = null
+        this.testResult = {}
+        this.testResultTable = {}
         this.dialogTestVisible = true
       },
       test() {
         this.$refs.testForm.validate((valid) => {
           if (valid) {
             this.testForm.topic = 'mib-test' + randomName(12)
+            this.listenTest = true
             mibService.mibTest(this.testForm).then(res => {
               if(res.status === 200) {
-                this.listenTest = true
               } else {
+                this.listenTest = false
                 this.$message.error(res.message)
               }
+            }).catch(err => {
+              this.listenTest = false
             })
           } else {
             return false;
@@ -271,8 +346,8 @@ export default {
       },
       closeTestDialog() {
         this.dialogTestVisible = false
-        this.testResult = null
-        this.testResultTable = null
+        this.testResult = {}
+        this.testResultTable = {}
         this.listenTest = false
         this.testForm = {
           oid: '',
@@ -292,14 +367,32 @@ export default {
         }
       },
       receiveResult(data) {
-        this.listenTest = false
-        if(this.testForm.handlerType != 3) {
-          this.testResult = data[this.testForm.topic].join('\n')
-          this.testResultTable = null
-        } else {
-          this.testResultTable = data[this.testForm.topic]
-          this.testResult = null
+        console.log('receive test topic data:', data);
+        const len = data[this.testForm.topic].length
+        let finalData = data[this.testForm.topic]
+        if(data[this.testForm.topic][len - 1] == this.testForm.topic + 'finish') {
+          this.listenTest = false
+          finalData = data[this.testForm.topic].slice(0, len - 1)
         }
+        if(this.testResult[this.testForm.topic] == null) {
+          this.testResult[this.testForm.topic] = []
+        }
+        if(this.testForm.handlerType != 3) {
+          this.testResult[this.testForm.topic].push(...finalData)
+          // this.testResult[this.testForm.topic] = this.testResult[this.testForm.topic].concat(finalData)
+          this.testResultTable = {}
+        } else {
+          this.testResult[this.testForm.topic].push(...finalData)
+          // this.testResult[this.testForm.topic] = this.testResult[this.testForm.topic].concat(finalData)
+          this.testResultTable[this.testForm.topic] = finalData
+          this.testResultTableConfig.columns = []
+        }
+        this.$forceUpdate()
+      },
+      handlerTypeChange() {
+        this.testResult = {}
+        this.testResultTable = {}
+        this.listenTest = false
       },
       authTypeChange(authType) {
         if(authType == 'visitKey') {
@@ -325,12 +418,15 @@ export default {
           this.testForm.writeCommunity = null
         }
       },
+      securityChange(security) {
+
+      },
       toEdit() {
         this.mode = 'edit'
         this.$refs.form.clearValidate()
       },
       toReview() {
-        if(this.beChanged) {
+        if(this.originCategory != this.form.category) {
           this.$confirm('有数据未保存，确认返回吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
@@ -352,23 +448,60 @@ export default {
         }
       },
       saveMib() {
-        mibService.editMib({
-          id: this.form.id,
-          category: this.form.category
-        }).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: "保存成功",
-              type: 'success'
-            });
-            this.getMibDetail(this.currNodeType, this.currId).then(() => {
-              this.beChanged = false
-              this.mode = 'review'
+        this.$refs.form.validate(async (valid) => {
+          if (valid) {
+            mibService.editMib(
+              this.form.id, this.form.category
+            ).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: 'success'
+                });
+                if(this.originCategory != this.form.category) {
+                  this.$refs.mibTree.reload()
+                  this.form = {
+                    oid: '',
+                    port: 161,
+                    ip: '',
+                    authType: 'visitKey',
+                    credentialId: null,
+                    version: null,
+                    handlerType: 1,
+                    readCommunity: null,
+                    writeCommunity: null,
+                    username: null,
+                    password: null,
+                    dataType: null,
+                    value: null,
+                    snmpV3Param: {
+                      authPass: "",
+                      authType: 0,
+                      privPass: "",
+                      privType: 0,
+                      security: 2,
+                      userName: ""
+                    },
+                    snmpSetParam: {
+                      dataType: "",
+                      value: ""
+                    },
+                    topic: null
+                  }
+                  this.currId = null
+                  this.currNodeId = null
+                  this.currNode = null
+                  this.currNodeType = null
+                  this.originCategory = null
+                }
+              } else {
+                this.$message.error(res.message);
+              }
             })
           } else {
-            this.$message.error(res.message);
+            return false;
           }
-        })
+        });
       },
       popConfirmAlarm() {
         this.importForm.manufacturer = ""
@@ -408,23 +541,12 @@ export default {
                   message: '上传成功',
                   type: 'success',
                 });
+                this.$refs.mibTree.reload()
                 this.dialogImportVisible = false
               } else {
                 this.$message.error(res.message);
               }
             })
-            // alarmService.confirmAlarm(this.importForm).then(res => {
-            //   if(res.status === 200) {
-            //     this.$message({
-            //       message: '确认成功',
-            //       type: 'success',
-            //     });
-            //     this.getAlarm()
-            //     this.dialogImportVisible = false
-            //   } else {
-            //     this.$message.error(res.message);
-            //   }
-            // })
           } else {
             return false;
           }
@@ -462,8 +584,5 @@ export default {
           }
         })
       },
-      categoryChange() {
-        this.beChanged = true
-      }
     },
   };
