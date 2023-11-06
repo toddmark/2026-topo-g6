@@ -49,7 +49,7 @@ export default {
   data() {
     return {
       backgroundSet: {},
-      stateValue: this.value,
+      stateValue: this.value || "",
     };
   },
 

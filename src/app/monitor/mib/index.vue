@@ -220,17 +220,7 @@
               </hite-form-item>
             </el-col>
             <el-col :span="12">
-              <hite-form-item label="认证">
-                <hite-radio-group v-model="testForm.authType" @change="authTypeChange">
-                  <hite-radio label="visitKey">访问凭据</hite-radio>
-                  <hite-radio label="manual">手动录入</hite-radio>
-                </hite-radio-group>
-              </hite-form-item>
-            </el-col>
-          </hite-row>
-          <hite-row>
-            <el-col :span="12" v-if="testForm.authType == 'visitKey'">
-              <hite-form-item label="访问凭据" prop="credentialId">
+              <hite-form-item label="访问凭据">
                 <hite-reference :items="visitKeyItems" paramKey="id" paramLabel="name" @closeItem="closeVisitKey" placeholder="请选择">
                   <div class="append-icon" @click="dialogVisitKeyVisible=true">
                     <svg-icon
@@ -242,7 +232,9 @@
                 </hite-reference>
               </hite-form-item>
             </el-col>
-            <el-col :span="12" v-else-if="testForm.authType == 'manual'">
+          </hite-row>
+          <hite-row>
+            <el-col :span="12">
               <hite-form-item label="协议类型" prop="version">
                 <hite-select
                   v-model="testForm.version"
@@ -257,7 +249,6 @@
                     label: 'V3',
                     value: 3
                   }]"
-                  first
                 ></hite-select>
               </hite-form-item>
             </el-col>
@@ -314,7 +305,6 @@
                     label: 'auth_priv',
                     value: 3
                   }]"
-                  first
                 ></hite-select>
               </hite-form-item>
             </hite-col>
@@ -334,7 +324,6 @@
                     label: 'SHA256',
                     value: 2
                   }]"
-                  first
                 ></hite-select>
               </hite-form-item>
             </hite-col>
@@ -369,7 +358,6 @@
                     label: 'AES256',
                     value: 4
                   }]"
-                  first
                 ></hite-select>
               </hite-form-item>
             </hite-col>

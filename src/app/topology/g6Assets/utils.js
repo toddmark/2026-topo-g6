@@ -17,7 +17,11 @@ const nodesToServer = (g6NodesData) => {
 
     tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
     if (tempItem.comboId) {
-      tempItem.parentId = parseInt(tempItem.comboId);
+      if (tempItem.comboId.includes("temp")) {
+        tempItem.tempParentId = tempItem.comboId;
+      } else {
+        tempItem.parentId = parseInt(tempItem.comboId);
+      }
     } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
       tempItem.parentId = 0;
     }
@@ -262,7 +266,6 @@ const combosToServer = (g6CombosData) => {
     if (type === "topo-combo") {
       tempItem.type = "group";
     }
-      console.log("🚀 ~ combosToServer ~ tempItem:", tempItem)
 
     if (tempItem.collapsedSubstituteIcon) {
       tempItem.style.collapsedSubstituteIcon = tempItem.collapsedSubstituteIcon;

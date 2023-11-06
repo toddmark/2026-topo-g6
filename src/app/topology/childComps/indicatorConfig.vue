@@ -179,7 +179,9 @@ export default {
 .label {
   position: absolute;
   left: -80px;
-  color: var(--basic-font-color);
+  // color: var(--basic-font-color);
+  font-weight: 700;
+  color: #606266;
   font-size: 14px;
 }
 .reverse-btn {

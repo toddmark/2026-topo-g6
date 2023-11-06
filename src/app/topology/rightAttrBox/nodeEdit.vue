@@ -86,52 +86,62 @@
               :meta="form.resourceClass"
               @change="performanceSet"
             ></indicator-config>
-            <!-- <el-input v-model="form.performance" @change="updateNodeInfo" /> -->
           </el-form-item>
-          <!-- <el-form-item v-if="form.resourceId" label="阈值范围">
-          <el-slider
-            v-model="form.config.valueRange"
-            range
-            show-stops
-            :max="10"
-          >
-          </el-slider>
-        </el-form-item> -->
         </el-collapse-item>
         <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
-          <el-checkbox-group
-            v-model="form.config.tipInfo"
-            @change="updateNodeInfo"
-          >
-            <el-checkbox
-              v-for="item in resourcePanel"
-              :label="JSON.stringify({ name: item.name, label: item.label })"
-              :key="item.id.toString()"
-            >
-              {{ item.label }}
-            </el-checkbox>
-          </el-checkbox-group>
-        </el-collapse-item>
-        <el-collapse-item title="右键菜单信息" name="4">
-          <!-- <el-checkbox-group
-            v-model="form.config.contextMenuInfo"
-            @change="updateNodeInfo"
-          >
-            <el-checkbox label="仪表盘"></el-checkbox>
-            <el-checkbox label="实时告警"></el-checkbox>
-            <br />
-            <el-checkbox label="Ping"></el-checkbox>
-          </el-checkbox-group> -->
+          <!-- 这两颗树，总感觉需要优化一下 -->
           <el-tree
-            :data="rightMenuData"
+            ref="tipInfoTree"
+            :data="tipInfoTreeData"
             show-checkbox
             default-expand-all
             draggable
             :allow-drop="allowDrop"
+            @check="tipInfoTreeCheck"
+            @node-drop="tipInfoTreeNodeDrop"
+            node-key="id"
+            :default-checked-keys="tipInfoDefaultCheckedKeys"
           >
+            <span class="custom-tree-node" slot-scope="{ node, data }">
+              <span>{{ node.label }}</span>
+              <span class="custom-tree-node-icon">
+                <svg-icon
+                  icon-class="three-dot"
+                  style="width: 16px; height: 16px"
+                  class-name="three-dot"
+                />
+              </span>
+            </span>
+          </el-tree>
+        </el-collapse-item>
+        <el-collapse-item title="右键菜单信息" name="4">
+          <el-tree
+            ref="rightMenuTree"
+            :data="rightMenuTreeData"
+            show-checkbox
+            default-expand-all
+            draggable
+            :allow-drop="allowDrop"
+            @check="rightMenuTreeCheck"
+            @node-drop="rightMenuTreeNodeDrop"
+            node-key="id"
+            :default-checked-keys="rightMenuDefaultCheckedKeys"
+          >
+            <span class="custom-tree-node" slot-scope="{ node, data }">
+              <span>{{ node.label }}</span>
+              <span class="custom-tree-node-icon">
+                <svg-icon
+                  icon-class="three-dot"
+                  style="width: 16px; height: 16px"
+                  class-name="three-dot"
+                />
+              </span>
+            </span>
           </el-tree>
         </el-collapse-item>
       </fragment>
+
+      <!-- 子团编辑逻辑 -->
       <fragment v-else-if="form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
           <el-form-item label="关联子图">
@@ -156,13 +166,13 @@
               width="40%"
             >
               <el-tree
-                ref="tree"
+                ref="subgraphTree"
                 :check-strictly="true"
                 show-checkbox
-                :data="treeData"
+                :data="subgraphTreeData"
                 node-key="treeId"
-                @check="treeCheck"
-                :default-checked-keys="defaultCheckedKeys"
+                @check="subgraphTreeCheck"
+                :default-checked-keys="subgraphDefaultCheckedKeys"
               ></el-tree>
               <span slot="footer" class="dialog-footer">
                 <el-button type="primary" @click="subgraphDialog = false"
@@ -199,7 +209,6 @@ export default {
       currentNode:
         JSON.parse(window.localStorage.getItem("currentTopoNode")) || {},
       name: ["1", "2", "3", "4"],
-      treeData: [],
       form: {
         label: "",
         img: "",
@@ -219,10 +228,10 @@ export default {
           contextMenuInfo: [],
         },
       },
-      resourcePanel: [],
-      defaultCheckedKeys: [],
+      subgraphTreeData: [],
+      subgraphDefaultCheckedKeys: [],
       subgraphDialog: false,
-      rightMenuData: [
+      rightMenuTreeData: [
         {
           id: 1,
           label: "实时告警",
@@ -240,6 +249,9 @@ export default {
           label: "Ping",
         },
       ],
+      rightMenuDefaultCheckedKeys: [],
+      tipInfoTreeData: [],
+      tipInfoDefaultCheckedKeys: [],
     };
   },
 
@@ -249,7 +261,28 @@ export default {
         if (val) {
           service.list(val).then((res) => {
             if (res.data) {
-              this.resourcePanel = res.data;
+              const { config } = this.form;
+              const serverData = res.data.map((item) => ({
+                id: item.id,
+                label: item.label,
+                name: item.name,
+              }));
+              if (config.tipInfo.length > 0) {
+                this.tipInfoTreeData = config.tipInfo;
+                const existedIds = config.tipInfo.map((item) => item.id);
+                serverData.forEach((item) => {
+                  if (!existedIds.includes(item.id)) {
+                    this.tipInfoTreeData.push({
+                      id: item.id,
+                      label: item.label,
+                      name: item.name,
+                      checked: false,
+                    });
+                  }
+                });
+              } else {
+                this.tipInfoTreeData = serverData;
+              }
             }
           });
         }
@@ -270,15 +303,42 @@ export default {
           y: parseInt(item.y),
         };
 
+        const { config } = this.form;
         // 处理子图逻辑
-        if (this.form.config.subgraph) {
-          const { id, isLeaf } = this.form.config.subgraph;
-          this.defaultCheckedKeys = [`${id}-${isLeaf}`];
+        if (config.subgraph) {
+          const { id, isLeaf } = config.subgraph;
+          this.subgraphDefaultCheckedKeys = [`${id}-${isLeaf}`];
         } else {
-          this.form.config.subgraph = {};
+          config.subgraph = {};
+        }
+        if (config.contextMenuInfo.length > 0) {
+          this.rightMenuDefaultCheckedKeys = config.contextMenuInfo
+            .filter((item) => item.checked)
+            .map((item) => item.id);
+          this.rightMenuTreeData = config.contextMenuInfo;
+        } else {
+          this.rightMenuDefaultCheckedKeys = [];
+          // 注意 el-tree 的default checked keys 刷新时机
+          this.$refs.rightMenuTree?.setCheckedKeys([]);
         }
 
-        if (this.form.config.isSubgraph) {
+        if (config.tipInfo.length > 0) {
+          this.tipInfoDefaultCheckedKeys = config.tipInfo
+            .filter((item) => item.checked)
+            .map((item) => item.id);
+          this.tipInfoTreeData = config.tipInfo.map((item) => ({
+            id: item.id,
+            label: item.label,
+            checked: item.checked,
+            name: item.name,
+          }));
+        } else {
+          this.tipInfoDefaultCheckedKeys = [];
+          // 注意 el-tree 的default checked keys 刷新时机
+          this.$refs.tipInfoTree?.setCheckedKeys([]);
+        }
+
+        if (config.isSubgraph) {
           this.getCategoryTree();
         }
       } else {
@@ -330,13 +390,13 @@ export default {
           };
           resortTree(res.data, 0);
 
-          this.treeData = res.data;
+          this.subgraphTreeData = res.data;
         }
       });
     },
 
-    treeCheck(data, { checkedNodes, checkedKeys }) {
-      this.$refs.tree.setCheckedNodes([data]);
+    subgraphTreeCheck(data, { checkedNodes, checkedKeys }) {
+      this.$refs.subgraphTree.setCheckedNodes([data]);
       this.form.config.subgraph = {
         id: data.id,
         isLeaf: data.isLeaf,
@@ -352,6 +412,37 @@ export default {
       }
       return true;
     },
+
+    rightMenuTreeCheck(data, { checkedNodes, checkedKeys }) {
+      const wantedMenus = this.rightMenuTreeData.map((item) => ({
+        id: item.id,
+        label: item.label,
+        checked: checkedKeys.includes(item.id),
+      }));
+      this.form.config.contextMenuInfo = wantedMenus;
+      this.rightMenuDefaultCheckedKeys = checkedKeys;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    rightMenuTreeNodeDrop() {
+      this.$refs.rightMenuTree.setCheckedKeys(this.rightMenuDefaultCheckedKeys);
+    },
+
+    tipInfoTreeCheck(data, { checkedNodes, checkedKeys }) {
+      const wantedMenus = this.tipInfoTreeData.map((item) => ({
+        id: item.id,
+        label: item.label,
+        name: item.name,
+        checked: checkedKeys.includes(item.id),
+      }));
+      this.form.config.tipInfo = wantedMenus;
+      this.tipInfoDefaultCheckedKeys = checkedKeys;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    tipInfoTreeNodeDrop() {
+      this.$refs.tipInfoTree.setCheckedKeys(this.tipInfoDefaultCheckedKeys);
+    },
   },
 };
 </script>
@@ -362,6 +453,11 @@ export default {
     width: 85px;
   }
 }
+.custom-tree-node-icon {
+  position: absolute;
+  left: 0;
+  top: 4px;
+}
 </style>
 
 <style lang="scss">
@@ -371,5 +467,10 @@ export default {
 .img-noImg {
   width: 60px;
   height: 60px;
+}
+.right-attr-box {
+  .el-tree-node {
+    position: relative;
+  }
 }
 </style>

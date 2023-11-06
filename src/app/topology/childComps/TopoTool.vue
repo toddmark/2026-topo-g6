@@ -185,6 +185,14 @@
             />
           </span>
         </el-tooltip>
+
+        <!-- 卡片风格 -->
+        <el-tooltip content="下标颜色" placement="bottom">
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">123 </el-popover>
+          </span>
+        </el-tooltip>
+
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
       <el-input
@@ -285,9 +293,6 @@ export default {
   },
 
   watch: {
-    isEdit(newVal) {
-      this.$attrs.changeEdit(newVal);
-    },
     labelColor(newVal) {
       this.pickerColor = newVal;
     },

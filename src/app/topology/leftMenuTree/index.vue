@@ -58,7 +58,7 @@
           </svg>
           <span>{{ data.label }}</span>
         </div>
-        <div class="node-operate" v-if="isEdit">
+        <div class="node-operate">
           <span @click.stop="operateClick('add', data)" class="item-ope">
             <svg v-if="!data.isLeaf" class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>

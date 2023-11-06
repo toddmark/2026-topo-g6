@@ -75,7 +75,7 @@ const originConfigInit = {
     usePureColor: false,
     color: "#eee",
     bgImg: "",
-    floatImg: "",
+    floatImg: { img: "" },
   },
   labelColor: "rgba(204, 204, 204, 1)",
 };
@@ -149,6 +149,7 @@ export default {
   methods: {
     async getTopologyData(id) {
       this.loading = true;
+      this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
       this.loading = false;
       if (!data) {
@@ -372,7 +373,12 @@ export default {
       topologySaveData.lines = edgesToServer(edges);
       this.loading = true;
 
+      const floatImg = this.graph.findById("floatImgNode");
+      if (!floatImg) {
+        topologySaveData.config.backgroundSet.floatImg = {};
+      }
       console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
+
       topologySave(topologySaveData).then((res) => {
         if (res.status === 200) {
           this.unSaveChange = false;
