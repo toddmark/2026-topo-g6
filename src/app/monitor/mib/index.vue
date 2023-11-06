@@ -448,7 +448,7 @@
         <hite-form-item label="厂商" prop="manufacturer" style="margin-bottom: 3px">
           <hite-select
             v-model="importForm.manufacturer"
-            enum="network_manufacturer"
+            :options="manufacturerOptions"
             placeholder="请选择"
             clearable
           ></hite-select>
