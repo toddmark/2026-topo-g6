@@ -11,32 +11,22 @@ export default {
     data(){
       return {
         form: {
+          id: null,
+          category: '',
+          fileName: '',
+          mibName: '',
+          baseInfo: {},
+          name: '',
           oid: '',
-          port: 161,
-          ip: '',
-          authType: 'visitKey',
-          credentialId: null,
-          version: null,
-          handlerType: 1,
-          readCommunity: null,
-          writeCommunity: null,
-          username: null,
-          password: null,
-          dataType: null,
-          value: null,
-          snmpV3Param: {
-            authPass: "",
-            authType: 0,
-            privPass: "",
-            privType: 0,
-            security: 2,
-            userName: ""
-          },
-          snmpSetParam: {
-            dataType: "",
-            value: ""
-          },
-          topic: null
+          composedType: '',
+          baseType: '',
+          status: '',
+          access: '',
+          smiType: '',
+          size: '',
+          model: '',
+          enumList: null,
+          description: ''
         },
         mode: 'review',
         currId: null,
@@ -53,16 +43,22 @@ export default {
           oid: '',
           port: 161,
           ip: '',
-          authType: 'visitKey',
-          credentialId: null,
           version: null,
           handlerType: 1,
           readCommunity: null,
           writeCommunity: null,
-          username: null,
-          password: null,
-          dataType: null,
-          value: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
           topic: null
         },
         testRules: {
@@ -72,19 +68,16 @@ export default {
           ip: [
             { required: true, message: '请输入IP地址', trigger: 'blur' }
           ],
-          credentialId:  [
-            { required: true, message: '请选择访问凭据', trigger: 'change' }
-          ],
           readCommunity: [
             { required: true, message: '请输入共同体名', trigger: 'blur' }
           ],
           writeCommunity: [
             { required: true, message: '请输入共同体名', trigger: 'blur' }
           ],
-          username: [
+          'snmpV3Param.username': [
             { required: true, message: '请输入用户名', trigger: 'blur' }
           ],
-          value: [
+          'snmpSetParam.value': [
             { required: true, message: '请输入值', trigger: 'blur' }
           ],
         },
@@ -110,7 +103,7 @@ export default {
           },
           columns: [
             { name: "name", label: "访问凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" }  },
-            { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100 },
+            { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100, search: false},
             { name: "resourceClass", label: "资源类型", type: "meta", width: 120},
             { name: "description", label: "描述", width: 150, sortable: false },
             { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -120,10 +113,7 @@ export default {
           stripe: false
         },
         visitKeyPage: [],
-        visitKeyItems: {
-          name: '',
-          id: null
-        },
+        visitKeyItems: null,
         originCategory: null,
         listenTest: false, // 是否监听测试结果
         testResult: {}, // 测试返回结果
@@ -231,32 +221,22 @@ export default {
           }
           if(isSon) { // 是子孙节点，则文件删除，右侧清空
             this.form = {
+              id: null,
+              category: '',
+              fileName: '',
+              mibName: '',
+              baseInfo: {},
+              name: '',
               oid: '',
-              port: 161,
-              ip: '',
-              authType: 'visitKey',
-              credentialId: null,
-              version: null,
-              handlerType: 1,
-              readCommunity: null,
-              writeCommunity: null,
-              username: null,
-              password: null,
-              dataType: null,
-              value: null,
-              snmpV3Param: {
-                authPass: "",
-                authType: 0,
-                privPass: "",
-                privType: 0,
-                security: 2,
-                userName: ""
-              },
-              snmpSetParam: {
-                dataType: "",
-                value: ""
-              },
-              topic: null
+              composedType: '',
+              baseType: '',
+              status: '',
+              access: '',
+              smiType: '',
+              size: '',
+              model: '',
+              enumList: null,
+              description: ''
             }
             this.currId = null
             this.currNodeId = null
@@ -297,16 +277,10 @@ export default {
           oid: '',
           port: 161,
           ip: '',
-          authType: 'visitKey',
-          credentialId: null,
           version: null,
           handlerType: 1,
           readCommunity: null,
           writeCommunity: null,
-          username: null,
-          password: null,
-          dataType: null,
-          value: null,
           snmpV3Param: {
             authPass: "",
             authType: 0,
@@ -354,16 +328,22 @@ export default {
           oid: '',
           port: 161,
           ip: '',
-          authType: 'visitKey',
-          credentialId: null,
           version: null,
           handlerType: 1,
           readCommunity: null,
           writeCommunity: null,
-          username: null,
-          password: null,
-          dataType: null,
-          value: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
           topic: null
         }
       },
@@ -404,25 +384,14 @@ export default {
         this.testResultTable = {}
         this.listenTest = false
       },
-      authTypeChange(authType) {
-        if(authType == 'visitKey') {
-          this.testForm.version = null
-          this.testForm.readCommunity = null
-          this.testForm.writeCommunity = null
-          this.testForm.username = null
-          this.testForm.password = null
-        } else if(authType == 'manual') {
-          this.visitKeyItems = {
-            name: '',
-            id: null
-          }
-          this.testForm.credentialId = null
-        }
-      },
       versionChange(version) {
         if(version == 1 || version == 2) {
-          this.testForm.username = null
-          this.testForm.password = null
+          this.testForm.snmpV3Param.username = null
+          this.testForm.snmpV3Param.security = null
+          this.testForm.snmpV3Param.authType = null
+          this.testForm.snmpV3Param.authPass = null
+          this.testForm.snmpV3Param.privType = null
+          this.testForm.snmpV3Param.privPass = null
         } else if(version == 3) {
           this.testForm.readCommunity = null
           this.testForm.writeCommunity = null
@@ -471,32 +440,22 @@ export default {
                 if(this.originCategory != this.form.category) {
                   this.$refs.mibTree.reload()
                   this.form = {
+                    id: null,
+                    category: '',
+                    fileName: '',
+                    mibName: '',
+                    baseInfo: {},
+                    name: '',
                     oid: '',
-                    port: 161,
-                    ip: '',
-                    authType: 'visitKey',
-                    credentialId: null,
-                    version: null,
-                    handlerType: 1,
-                    readCommunity: null,
-                    writeCommunity: null,
-                    username: null,
-                    password: null,
-                    dataType: null,
-                    value: null,
-                    snmpV3Param: {
-                      authPass: "",
-                      authType: 0,
-                      privPass: "",
-                      privType: 0,
-                      security: 2,
-                      userName: ""
-                    },
-                    snmpSetParam: {
-                      dataType: "",
-                      value: ""
-                    },
-                    topic: null
+                    composedType: '',
+                    baseType: '',
+                    status: '',
+                    access: '',
+                    smiType: '',
+                    size: '',
+                    model: '',
+                    enumList: null,
+                    description: ''
                   }
                   this.currId = null
                   this.currNodeId = null
@@ -563,10 +522,16 @@ export default {
         });
       },
       closeVisitKey() {
-        this.visitKeyItems = {
-          name: '',
-          id: null
-        }
+        this.visitKeyItems = null
+        this.testForm.version = null
+        this.testForm.readCommunity = null
+        this.testForm.writeCommunity = null
+        this.testForm.snmpV3Param.userName = null
+        this.testForm.snmpV3Param.security = null
+        this.testForm.snmpV3Param.authType = null
+        this.testForm.snmpV3Param.authPass = null
+        this.testForm.snmpV3Param.privType = null
+        this.testForm.snmpV3Param.privPass = null
       },
       confirmVisitKey() {
         const selectedVisitKey = this.$refs.visitKeyTable.getSelection()
@@ -577,14 +542,28 @@ export default {
           });
           return
         }
-        this.visitKeyItems = {
-          name: selectedVisitKey.name,
-          id: selectedVisitKey.id
+        this.visitKeyItems = selectedVisitKey
+        if(this.visitKeyItems.protocol == 'snmp') {
+          this.testForm.version = 2
+          this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
+          this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
+        } else if(this.visitKeyItems.protocol == 'snmpv3') {
+          this.testForm.version = 3
+          this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
+          this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
+          this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
+          this.testForm.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
+          this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
+          this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
         }
-        this.testForm.credentialId = this.visitKeyItems.id
+        console.log('this.visitKeyItems:', this.visitKeyItems);
         this.dialogVisitKeyVisible = false
       },
       visitKeyLoadPage(config) {
+        if(!config) {
+          config = {filters: []}
+        }
+        config.filters.push({ column: 'protocol', comparison: "IN", params: ["snmp", "snmpv3"], condition: "AND" })
         visitKeyService.queryVisitKey(config).then(res => {
           if (res.status == 200) {
             this.visitKeyPage = res.data.rows;
