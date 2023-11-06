@@ -5,21 +5,20 @@
         <div class="sync-body">
           <div class="body-title">待选同步资源</div>
           <div class="right-table">
-            <hite-static-table :config="resourceTableConfig" :value="resources">
+            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
             </hite-static-table>
           </div>
         </div>
       </div>
-      <div class="sync-middle" @click="addSync">
+      <div class="sync-middle">
+        <el-button type="primary" @click="addSync">&gt;</el-button>
+        <el-button type="primary" style="margin-top: 48px" @click="deletes">&lt;</el-button>
       </div>
       <div class="sync-table">
         <div class="sync-body">
           <div class="body-title">已选资源</div>
-          <!-- <div class="del-div">
-            <hite-button type="primary" @click="deletes">删除</hite-button>
-          </div> -->
           <div class="right-table">
-            <hite-static-table ref="selResourceTable" :config="syncTableConfig" :value="syncResources">
+            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
             </hite-static-table>
           </div>
         </div>
@@ -55,6 +54,7 @@ export default {
           { name: "description", label: "描述", width: 120 }
         ],
         sort: { column: 'updateTime', order: 'desc' },
+        height: 480
       },
       resources: [],
       syncTableConfig: {
@@ -66,6 +66,7 @@ export default {
           { name: "description", label: "描述", width: 120 }
         ],
         sort: { column: 'updateTime', order: 'desc' },
+        height: 480
       },
       syncResources: []
     };
@@ -89,8 +90,54 @@ export default {
         }
       })
     },
-    addSync() { },
-    deletes() { },
+    addSync() {
+      let selection = this.$refs.left.getSelection();
+      if(selection.length > 0){
+        let ids = [];
+        for(let s of selection){
+          this.syncResources.push(s);
+          ids.push(s.id);
+        }
+
+        for(let id of ids){
+          let d = null;
+          for(let i = 0; i < this.resources.length; i++){
+            let r = this.resources[i];
+            if(r.id == id){
+              d = i;
+              break;
+            }
+          }
+          if(d != null){
+            this.resources.splice(d, 1);
+          }
+        }
+      }
+    },
+    deletes() {
+      let selection = this.$refs.right.getSelection();
+      if(selection.length > 0){
+        let ids = [];
+        for(let s of selection){
+          this.resources.push(s);
+          ids.push(s.id);
+        }
+
+        for(let id of ids){
+          let d = null;
+          for(let i = 0; i < this.syncResources.length; i++){
+            let r = this.syncResources[i];
+            if(r.id == id){
+              d = i;
+              break;
+            }
+          }
+          if(d != null){
+            this.syncResources.splice(d, 1);
+          }
+        }
+      }
+     },
     confirmSync() {
       this.value = this.data;
       this.closeSync();
@@ -157,20 +204,11 @@ export default {
   .sync-middle {
     width: 40px;
     height: 36px;
-    background: #147BF4;
     border-radius: 4px 4px 4px 4px;
     margin-left: 24px;
     margin-right: 24px;
     cursor: pointer;
     text-align: center;
-
-    &::before {
-      content: '>';
-      color: rgba(255, 255, 255, 0.96);
-      font-size: 14px;
-      line-height: 36px;
-      text-align: center;
-    }
   }
 
   .main-table-container {
