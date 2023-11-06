@@ -10,11 +10,7 @@
           ref="mibTree"
         >
         <div class="btn-wrapper" title="导入" @click="popConfirmAlarm" slot="actions">
-          <svg-icon
-            icon-class="save-white"
-            style="width: 16px; height: 16px"
-            class-name="save-white"
-          />
+          <i class="iconfont" style="width: 16px; height: 16px; color: var(--basic-font-color);">&#xe682;</i>
         </div>
         </mib-tree>
       </div>
@@ -400,11 +396,11 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row v-if="(testForm.handlerType != 3 && testResult[testForm.topic] != null) || (testForm.handlerType == 3 && testResult[testForm.topic] != null)">
+          <hite-row v-if="testResult[testForm.topic] != null">
             <el-tabs type="card" class="mib-card" ref="mibCard">
-              <el-tab-pane label="执行日志" v-if="testResult[testForm.topic] != null">
-                <div style="margin-left:8px;margin-right:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
-                  <div style="height: 400px; width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+              <el-tab-pane label="执行日志">
+                <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
+                  <div style="height: 400px; overflow:auto;">
                     <span style="overflow-wrap: break-word; 
                       font-size: 14px; text-align: left; line-height: 22px;">
                       <template v-for="(message, index) in testResult[testForm.topic]">
@@ -415,14 +411,14 @@
                   </div>
                 </div>
               </el-tab-pane>
-              <el-tab-pane label="执行结果" v-if="testForm.handlerType == 3">
-                <div style="margin-left:8px;margin-right:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
-                  <div style="height: 400px; width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
-                    <!-- <hite-static-table
+              <el-tab-pane label="执行结果" v-if="currNode.data.nodeType == 1 || currNode.data.nodeType == 3">
+                <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
+                  <div style="height: 400px; overflow:auto;">
+                    <hite-static-table
                       :value="testResultTable[testForm.topic]"
                       :config="testResultTableConfig"
                     >
-                    </hite-static-table> -->
+                    </hite-static-table>
                   </div>
                 </div>
               </el-tab-pane>

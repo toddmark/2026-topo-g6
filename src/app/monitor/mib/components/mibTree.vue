@@ -44,10 +44,10 @@ export default {
         children: "childModels",
         label: "label",
         isLeaf: (data) => {
-          return data.nodeType === 2;
+          return data.iconType === 2;
         },
         disabled: (data, node) => {
-          return data.nodeType === 'manufacturer'
+          return data.iconType === 'manufacturer'
         }
       },
       showTree: true,
@@ -81,7 +81,7 @@ export default {
   },
   methods: {
     nodeClick(data, node) {
-      if(data.nodeType === 'manufacturer') {
+      if(data.iconType === 'manufacturer') {
         this.$refs.tree.setCurrentKey(null)
       } else {
         this.$refs.tree.setCurrentKey(data.nodeId);
@@ -110,23 +110,19 @@ export default {
             for(const entry of Object.entries(res.data)) {
               this.treeData.push({
                 nodeId: entry[0],
+                iconType: "manufacturer",
                 id: entry[0],
                 label: this.manufacturerOptions[entry[0]] != null? this.manufacturerOptions[entry[0]]: entry[0],
-                nodeType: "manufacturer",
                 childModels: entry[1] && entry[1].length > 0? entry[1].map(e => ({
                   nodeId: e.id,
                   id: e.id,
                   label: e.mibName,
-                  nodeType: 'document'
+                  iconType: 'document'
                 })): []
               })
             }
           }
           resolve(this.treeData)
-          // if (this.treeData && this.treeData.length > 0) {
-          //   const firstLeafId = this.getFirstLeafId(this.treeData[0])
-          //   this.$emit('getFirstLeafId', firstLeafId)
-          // }
         })
       } else  if (node.level === 1 || node.level > 2) {
         if(node.data && node.data.childModels && node.data.childModels.length > 0) {
@@ -154,9 +150,9 @@ export default {
       arr.forEach(item => {
         item.nodeId = baseId + '#' + item.id
         if (item.smiType == 'OBJECT-IDENTIFIER' || (item.childModels && item.childModels.length > 0)) {
-          item.nodeType = 1
+          item.iconType = 1
         } else {
-          item.nodeType = 2
+          item.iconType = 2
         }
         item.childModels && item.childModels.length > 0 && this.recursionNodes(item.childModels, baseId)
       })
@@ -166,11 +162,11 @@ export default {
     },
     renderContent(h, { node, data, store }) {
       const iconClass =
-        data.nodeType == "manufacturer"
+        data.iconType == "manufacturer"
           ? "mib-manufacturer"
-          : data.nodeType == "document"
+          : data.iconType == "document"
           ? "mib-document"
-          : data.nodeType == "1"
+          : data.iconType == "1"
           ? "mib-folder"
           : "mib-leaf";
       return (
@@ -184,7 +180,7 @@ export default {
             </span>
             <span class="node-label">{node.label}</span>
             {
-              data.nodeType == "document" && this.showAction && (
+              data.iconType == "document" && this.showAction && (
                 <span class="node-btns">
                   <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMibNode(e, data, node)} />
                 </span>
@@ -233,7 +229,7 @@ export default {
 <style lang="scss" scoped>
 .mibtree-container {
   height: 100%;
-  background: var(--basic-bg-color);
+  // background: var(--basic-bg-color);
   margin-right: 5px;
   border-radius: 8px 8px 8px 8px;
   opacity: 1;

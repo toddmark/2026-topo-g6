@@ -131,6 +131,7 @@ export default {
         testResultTableConfig: {
           selectMode: false,
           columns: [],
+          tableHeight: 400,
           stripe: false
         }
       }
@@ -182,20 +183,20 @@ export default {
         }
       },
       getNodeInfo(data, node) {
-        if(data.nodeId == this.currNodeId || data.nodeType == 'manufacturer') {
+        if(data.nodeId == this.currNodeId || data.iconType == 'manufacturer') {
           return
         }
         this.currId = data.id
         this.currNodeId = data.nodeId
         this.currNode = node
-        this.currNodeType = data.nodeType
+        this.currNodeType = data.iconType
         if(this.originCategory != null && this.originCategory != this.form.category) {
           this.$confirm('有数据未保存，确认继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
           }).then(() => {
-            this.getMibDetail(data.nodeType, data.id).then(() => {
+            this.getMibDetail(data.iconType, data.id).then(() => {
               this.$refs.form.clearValidate()
               this.mode = 'review'
             })
@@ -206,7 +207,7 @@ export default {
             })
           })
         } else {
-          this.getMibDetail(data.nodeType, data.id).then(() => {
+          this.getMibDetail(data.iconType, data.id).then(() => {
             this.$refs.form.clearValidate()
             this.mode = 'review'
           })
@@ -264,8 +265,8 @@ export default {
           }
         }
       },
-      getMibDetail(nodeType, id) {
-        if(nodeType == 'document') { // 文件节点
+      getMibDetail(iconType, id) {
+        if(iconType == 'document') { // 文件节点
           return mibService.getMibFileDetail(id).then( res => {
             if(res.status == 200) {
               this.form = res.data
@@ -370,22 +371,31 @@ export default {
         console.log('receive test topic data:', data);
         const len = data[this.testForm.topic].length
         let finalData = data[this.testForm.topic]
+        let tableDataStr = null
         if(data[this.testForm.topic][len - 1] == this.testForm.topic + 'finish') {
           this.listenTest = false
-          finalData = data[this.testForm.topic].slice(0, len - 1)
+          let slice = 1
+          if(len > 1 && data[this.testForm.topic][len - 2].startsWith(this.testForm.topic+ 'table@')) {
+            tableDataStr = data[this.testForm.topic][len - 2].substr(this.testForm.topic.length + 6)
+            slice++
+          }
+          finalData = data[this.testForm.topic].slice(0, len - slice)
         }
         if(this.testResult[this.testForm.topic] == null) {
           this.testResult[this.testForm.topic] = []
         }
-        if(this.testForm.handlerType != 3) {
-          this.testResult[this.testForm.topic].push(...finalData)
-          // this.testResult[this.testForm.topic] = this.testResult[this.testForm.topic].concat(finalData)
-          this.testResultTable = {}
-        } else {
-          this.testResult[this.testForm.topic].push(...finalData)
-          // this.testResult[this.testForm.topic] = this.testResult[this.testForm.topic].concat(finalData)
-          this.testResultTable[this.testForm.topic] = finalData
-          this.testResultTableConfig.columns = []
+        if(this.testResultTable[this.testForm.topic] == null) {
+          this.testResultTable[this.testForm.topic] = []
+        }
+        this.testResult[this.testForm.topic].push(...finalData)
+        if(tableDataStr != null && tableDataStr != '') {
+          let tableData = JSON.parse(tableDataStr)
+          this.testResultTable[this.testForm.topic] = tableData.objects? tableData.objects: []
+          this.testResultTableConfig.columns = tableData.columns.map(col => ({
+            name: col,
+            label: col,
+            width: 100,
+          }))
         }
         this.$forceUpdate()
       },
