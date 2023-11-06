@@ -45,6 +45,12 @@ export default {
         return false;
       }
     },
+    showOperation: { // 是否显示操作列
+      type: Boolean,
+      default() {
+        return true;
+      }
+    },
   },
   data() {
     return {
