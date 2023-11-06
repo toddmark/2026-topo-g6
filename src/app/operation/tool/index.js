@@ -1,5 +1,6 @@
 import toolService from '@/api/operation/toolervice.js';
-import websocket from "@/utils/websocket.js";
+import toolExecutor from '@/api/operation/toolExecutor.js';
+
 const parmsMap = {
   "ping": {
     ipAddress: "",
@@ -71,25 +72,14 @@ export default {
     },
     openAct(tool, index){
       this.act.tool = tool;
-      this.buildTopic();
       let params = parmsMap[tool.name];
       this.act.params = JSON.parse(JSON.stringify(params));
       this.act.result = "";
       this.act.visible = true;
     },
-    buildTopic(){
-      if(this.act.topic != null && this.act.topic != ""){
-        websocket.unSubscribe("tool-execute");
-      }
-      this.$nextTick(() => {
-        let topic = "tool_" + this.act.tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
-        this.act.topic = topic;
-        websocket.subscribe([topic], "tool-execute", this.onMessage);
-      });
-    },
     executeTool(){
       let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
-      toolService.executeTool(params).then(res => {
+      toolExecutor.connect(1, this.act.tool.name).then(res => {
         if (res.status == 200) {
           this.addMessage("开始执行!");
           this.act.started = true;
@@ -108,28 +98,11 @@ export default {
       });
     },
     closeTool(){
-      websocket.unSubscribe("tool-execute");
       this.act.visible = false;
       this.act.tool = {};
-      this.act.topic = "";
       this.act.params = {};
       this.act.started = false;
       this.act.result = "";
     },
-    onMessage(msg){
-      let messages = msg[this.act.topic];
-      if(messages != null){
-        for(let message of messages){
-          if(message == this.act.topic + " finish"){
-            this.buildTopic();
-            this.addMessage("执行结束!");
-            this.act.started = false;
-            break;
-          }else{
-            this.addMessage(message);
-          }
-        }
-      }
-    }
   },
 };
