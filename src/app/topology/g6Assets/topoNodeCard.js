@@ -96,11 +96,11 @@ const TopoNode = (options) => {
 
         const keyShape = group.addShape('rect', {
           attrs: {
-            // x,
-            // y,
-            width,
+            width: width + 100,
             height,
-            stroke: "#3DB25E"
+            stroke: "#3DB25E",
+            fill: "#000",
+            fillOpacity: 0.1,
           },
           name: 'node-rect-shape',
           draggable: true,

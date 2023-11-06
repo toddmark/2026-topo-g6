@@ -260,10 +260,10 @@ export default {
         },
         defaultEdge: {
           type: "line",
-          style: {
-            endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
-            startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
-          },
+          // style: {
+          //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+          //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+          // },
         },
         defaultCombo: {
           type: "topo-combo",
