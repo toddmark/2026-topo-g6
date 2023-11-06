@@ -4,6 +4,7 @@
       ref="topoTool"
       @emitToolsClick="emitToolsClick"
       v-bind="$attrs"
+      :diffs="diffs"
       :labelColor="config.labelColor"
     />
     <div class="topo-graph">
@@ -17,7 +18,7 @@
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
-    <SyncVue ref="syncDialog" :id="currentTopoId" />
+    <SyncVue ref="syncDialog" :id="currentTopoId"/>
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
@@ -65,7 +66,7 @@ import {
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
-import { getTopology, topologySave } from "@/api/topology";
+import { getTopology, topologySave, countDiff } from "@/api/topology";
 
 const originConfigInit = {
   canvasX: 0,
@@ -107,6 +108,7 @@ export default {
         syncRule: [],
       },
       unSaveChange: false,
+      diffs: 0
     };
   },
 
@@ -116,6 +118,15 @@ export default {
       if (node && node.isLeaf) {
         this.currentTopoId = node.id;
         this.getTopologyData(node.id);
+        countDiff(node.id).then(res => {
+          if(res.status == 200){
+            this.diffs = res.data;
+          }else{
+            this.$error("读取失败",res);
+          }
+        }).catch(err => {
+          console.log(err);
+        })
       }
     } catch (error) {
       console.error("error", error);
