@@ -3,6 +3,7 @@ import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
 import { edgesToServer } from "../../g6Assets/utils";
 
+
 export default {
   methods: {
     aftercreateedge() {
@@ -125,19 +126,20 @@ export default {
         if (resourceId && mode === 'default') {
           try {
             const params = config.tipInfo.map(item => {
-              return JSON.parse(item).name
+              return item.name
             });
             service.getData(resourceId, params).then(res => {
               const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
               const liItems = tooltipDom.children[0]?.children;
 
-              liItems && liItems.forEach(item => {
-                const name = item.getAttribute('data-attr');
-                const valueDom = item.getElementsByClassName('value')[0];
-                if (name.includes('Usage')) {
-                  // render progressbar
-                  const numValue = parseInt(res.data[name]) || 0;
-                  const progressHTML = `<div style="width: 170px;"
+              if (res.data) {
+                liItems && liItems.forEach(item => {
+                  const name = item.getAttribute('data-attr');
+                  const valueDom = item.getElementsByClassName('value')[0];
+                  if (name.includes('Usage')) {
+                    // render progressbar
+                    const numValue = parseInt(res.data[name]) || 0;
+                    const progressHTML = `<div style="width: 170px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
@@ -150,11 +152,12 @@ export default {
                       </div>
                     </div>
                   </div>`;
-                  valueDom.innerHTML = progressHTML;
-                } else {
-                  valueDom.innerHTML = res.data[name];
-                }
-              })
+                    valueDom.innerHTML = progressHTML;
+                  } else {
+                    valueDom.innerHTML = res.data[name];
+                  }
+                })
+              }
             })
           } catch (error) {
             console.error("node:mouseenter ~ error:", error)

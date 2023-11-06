@@ -117,7 +117,7 @@ export default {
   height: calc(100vh - 125px);
   background: var(--basic-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);
-  overflow: hidden;
+  overflow-y: auto;
   user-select: none;
   .el-drawer__header {
     display: none;
