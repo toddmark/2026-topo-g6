@@ -27,7 +27,6 @@ export default {
         { name: "value", label: "选项值", width: 100, sortable: false },
         { name: "description", label: "描述", width: 100, sortable: false }],
         sort: {},
-        stripe: false
       },
     }
   },

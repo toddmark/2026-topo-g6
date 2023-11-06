@@ -27,7 +27,6 @@ export default {
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
         },
-        // stripe: false
       },
       data: [],
       add:{

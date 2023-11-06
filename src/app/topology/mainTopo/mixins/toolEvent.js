@@ -177,7 +177,10 @@ export default {
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
         case "syncSet":
-          this.$refs["syncSetDialog"].dialogVisible = true;
+          this.$refs["syncSetDialog"].visible = true;
+          break;
+        case "sync":
+          this.$refs["syncDialog"].visible = true;
           break;
         case "search":
           if (this.lastSearchItem) {

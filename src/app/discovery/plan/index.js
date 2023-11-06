@@ -17,30 +17,37 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-        { name: "label", label: "发现名称", width: 200, type: "router", router: { name: "discoveryPlanView", params: "id" } },
-        { name: "mode", label: "发现模式", width: 150, widthFixed: true, type:"enum", enum:"discovery_mode" },
-        { name: "importMode", label: "入库方式", width: 150, widthFixed: true, type:"enum", enum:"discovery_import_mode" },
-        { name: "method", label: "发现方式", type:"enum", enum:"discovery_method", width: 150, widthFixed: true },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
+          { name: "label", label: "发现名称", width: 200, type: "router", router: { name: "discoveryPlanView", params: "id" } },
+          { name: "mode", label: "发现模式", width: 150, widthFixed: true, type: "enum", enum: "discovery_mode" },
+          { name: "importMode", label: "入库方式", width: 150, widthFixed: true, type: "enum", enum: "discovery_import_mode" },
+          { name: "method", label: "发现方式", type: "enum", enum: "discovery_method", width: 150, widthFixed: true },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [
-            {name: "start", label: "启动", icon: "start", act: this.start, hide: true, validate:(row, index)=>{
-              return row.status == "waiting";
-            }},
-            {name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true, validate:(row, index)=>{
-              return row.status == "running";
-            }},
-            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit, hide: true, validate:(row, index)=>{
-              return row.status == "waiting";
-            }},
-            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true, validate:(row, index)=>{
-              return row.status == "waiting";
-            } }
+            {
+              name: "start", label: "启动", icon: "start", act: this.start, hide: true, validate: (row, index) => {
+                return row.status == "waiting";
+              }
+            },
+            {
+              name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true, validate: (row, index) => {
+                return row.status == "running";
+              }
+            },
+            {
+              name: "edit", label: "编辑", icon: "edit", act: this.goEdit, hide: true, validate: (row, index) => {
+                return row.status == "waiting";
+              }
+            },
+            {
+              name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true, validate: (row, index) => {
+                return row.status == "waiting";
+              }
+            }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false,
         refresh: { topics: "monitor_discover_plan" }
       },
       page: [],
@@ -62,39 +69,39 @@ export default {
         }
       })
     },
-    start(row, index){
+    start(row, index) {
       this.sampling.id = row.id;
       this.sampling.visible = true;
     },
-    startPlan(){
-      let params = {id: this.sampling.id, samplingAppId: this.sampling.samplingAppId}
+    startPlan() {
+      let params = { id: this.sampling.id, samplingAppId: this.sampling.samplingAppId }
       discoveryService.start(params).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
+          this.$success("启动成功");
           this.$refs.table.reloadData();
           this.closeSampling();
-          this.$success("启动成功");
-          this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});
-        }else{
+          this.$toPage({ name: "discoveryRecordDetail", params: { id: res.data } });
+        } else {
           this.$error("启动失败", res);
         }
-      }).catch( err => {
+      }).catch(err => {
         this.$error("启动失败", err);
       });
     },
-    closeSampling(){
+    closeSampling() {
       this.sampling.visible = false;
       this.sampling.id = 0;
       this.sampling.samplingAppId = null;
     },
-    stop(row, index){
+    stop(row, index) {
       discoveryService.stopPlan(row.id).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.$refs.table.reloadData();
           this.$success("中止成功");
-        }else{
+        } else {
           this.$error("中止失败", res);
         }
-      }).catch( err => {
+      }).catch(err => {
         this.$error("中止失败", err);
       });
     },
@@ -111,9 +118,9 @@ export default {
     },
     deleteRow(row, rowIndex) {
       planService.deletes(row.id).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.$success("删除成功");
-        }else{
+        } else {
           this.$error("删除失败", res);
         }
       }).catch(err => {

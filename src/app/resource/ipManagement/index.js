@@ -28,8 +28,7 @@ export default {
           { name: "connectedTo.portStatus", label: "上联设备端口状态", type:"template", width:130, search: false}, 
           { name: "updatedTime", label: "最近更新时间", type: Date, width:120, search: false},
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
+        sort: { column: 'updatedTime',order: 'desc'}
       },
       page: [],
       multipleSelection: []

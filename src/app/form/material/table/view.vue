@@ -21,7 +21,7 @@
         <el-button type="primary" @click="confirmAdd">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog :visible.sync="select.show" v-if="select.show" :title="'选择'+element.label" width="65%" top="9vh">
+    <hite-dialog :visible.sync="select.show" :title="'选择'+element.label" width="65%" top="9vh">
       <object-pick ref="pick" :meta="element.parameters.meta" :template="'COMPONENT'" :form-name="element.parameters.form" :title="'选择'+element.label" :limit="element.parameters.limit" :used="[]"
         @selectionChange="onSelectionChange">
       </object-pick>

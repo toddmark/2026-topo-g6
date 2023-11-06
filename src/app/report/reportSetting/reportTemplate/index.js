@@ -41,7 +41,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       dialogPreviewVisible: false,
@@ -58,7 +57,6 @@ export default {
         selectMode: 'null',
         columns:[
         ],
-        stripe: false
       },
     }
 

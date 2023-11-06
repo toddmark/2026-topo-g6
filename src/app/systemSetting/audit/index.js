@@ -17,7 +17,6 @@ export default {
         { name: "action", label: "动作", width: 120, widthFixed: true },
         { name: "content", label: "内容", width: 200}],
         sort: { column: 'time', order: 'desc' },
-        stripe: false
       },
       page: [],
     };

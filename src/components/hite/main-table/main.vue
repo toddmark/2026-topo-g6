@@ -118,7 +118,7 @@
           @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange">
           <template v-slot:row="{ row, column, index }">
               <div>
-                  <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
+                <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
               </div>
           </template>
       </hite-static-table>
@@ -126,7 +126,7 @@
     <div class="pagination">
       <el-pagination :key="$$random" ref="pagination" :page-sizes="[15, 30, 50, 100]" :layout="'total, sizes, prev, pager, next'"
             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
-          @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom">
+          @size-change="onSizeChange" @current-change="onPageNumChange" style="position: absolute;" popper-class="select_bottom">
       </el-pagination>
     </div>
     <hite-beeper v-if="config.refresh != null" :type="config.refresh.type" :timeout="config.refresh.timeout" :topics="config.refresh.topics"

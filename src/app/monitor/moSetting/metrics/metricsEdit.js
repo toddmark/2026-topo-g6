@@ -47,7 +47,6 @@ export default {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
-        stripe: false
       },
       tableConfigCollection: {
         selectMode: false,
@@ -66,7 +65,6 @@ export default {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
-        stripe: false
       },
       is_counter_options: [{
         label: '直接获取',
@@ -90,7 +88,6 @@ export default {
           actions: [{ name: "eye-open", label: "查看", icon: "eye-open", act: this.showFilterExpressDialog }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       initialData: null,
       filterExpressVisible: false,

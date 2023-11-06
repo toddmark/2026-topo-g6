@@ -40,7 +40,6 @@ export default {
           ]
         },
         sort: { column: 'alarmTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       isBeeper: false,

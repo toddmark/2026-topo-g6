@@ -37,8 +37,7 @@ export default {
             }
           ]
         },
-        sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
+        sort: { column: 'updatedTime', order: 'desc' }
       },
       page: [],
       tempForm: {

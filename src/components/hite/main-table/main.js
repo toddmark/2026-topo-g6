@@ -291,7 +291,13 @@ export default {
         this.initSearch(val);
       },
       deep: true
-    }
+    },
+    "config.total": {
+      handler(val) {
+        debugger;
+      },
+      deep: true
+    },
   },
   computed: {
   }

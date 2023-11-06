@@ -5,8 +5,10 @@ function parseTableConfig(val, operation){
     selectMode: "multi",
     columns: [],
     sort: { },
-    stripe: false,
-    operation: operation
+    operation: operation,
+    pageSize: 15,
+    pageNum: 1,
+    total: 0
   };
   if(val != null){
     tableConfig.columns = buildColumns(val.columns);

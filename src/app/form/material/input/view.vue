@@ -2,13 +2,13 @@
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
       <el-input v-if="localParameters.inputType == 'textarea'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        type="textarea" :autosize="autosize" :style="localStyle">
+        type="textarea" :autosize="autosize" :style="localStyle" :maxlength="maxlength">
       </el-input>
       <el-input v-else-if="localParameters.inputType == 'password'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-      :style="localStyle"
+      :style="localStyle" :maxlength="maxlength"
         show-password></el-input>
       <el-input v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange"  :style="localStyle"></el-input>
+        @change="onChange" :style="localStyle" :maxlength="maxlength"></el-input>
     </hite-form-item>
   </hite-form>
 </template>
@@ -113,6 +113,12 @@ export default {
       }
       return rules;
     },
+    maxlength(){
+      if(this.localParameters.max > 0){
+        return this.localParameters.max;
+      }
+      return null;
+    }
   },
 };
 </script>

@@ -33,6 +33,9 @@
     <el-form-item label="默认值">
       <el-input textType="textarea" v-model="element.parameters.defaultValue" autosize></el-input>
     </el-form-item>
+    <el-form-item label="长度">
+      <el-input-number v-model="element.parameters.max" :controls="true" :min="0" :max="Infinity"></el-input-number>
+    </el-form-item>
     <el-form-item label="校验">
       <el-select v-model="element.parameters.validator" placeholder="请选择">
         <el-option v-for="item in validatorOptions" :key="item.value" :label="item.label" :value="item.value">
@@ -87,6 +90,12 @@ export default {
     },
   },
   methods: {
+    onPropertyChange(val, property) {
+      if (this.element.id == null) {
+        this.element.label = property.label;
+        this.element.parameters.precision = property.decimals;
+      }
+    },
   },
 };
 </script>

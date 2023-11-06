@@ -75,7 +75,6 @@
           ],
           tableHeight: undefined,
           sort: { column: 'intervalTime',order: 'desc'},
-          stripe: false
         },
         indicatorPage: [],
         indicatorItemsTableConfig: {
@@ -95,7 +94,6 @@
             ]
           },
           sort: {},
-          stripe: false
         },
         indicatorItemsChartForm: {
           itemName: '',

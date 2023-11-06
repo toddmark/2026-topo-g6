@@ -57,7 +57,6 @@ export default {
         columns:[
         ],
         tableHeight: undefined,
-        stripe: false
       },
       initialData: null
     }

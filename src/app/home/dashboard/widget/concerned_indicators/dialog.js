@@ -66,7 +66,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       orderTypeOptions: [{label: '升序', value: 'asc'}, {label: '降序', value: 'desc'}],

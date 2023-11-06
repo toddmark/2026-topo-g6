@@ -16,7 +16,8 @@
     <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
 
     <!-- 弹窗组件 -->
-    <SyncSetVue ref="syncSetDialog" :value="syncSet" />
+    <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
+    <SyncVue ref="syncDialog" :id="currentTopoId" />
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
@@ -41,7 +42,8 @@ import G6 from "@antv/g6";
 //组件
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
-import SyncSetVue from "../childComps/sync/index.vue";
+import SyncSetVue from "../childComps/sync/config.vue";
+import SyncVue from "../childComps/sync/index.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
@@ -85,6 +87,7 @@ export default {
     TopoTool,
     RightAttrBox,
     SyncSetVue,
+    SyncVue,
     BackgroundSetVue,
   },
   data() {

@@ -22,7 +22,6 @@ export default {
           actions: [{ name: "del", label: "删除", icon: "delete", act: this.del }]
         },
         sort: { column: 'time', order: 'desc' },
-        stripe: false
       },
       page: [],
     };

@@ -112,7 +112,7 @@ export default {
     onPropertyChange(val, property) {
       if (this.element.id == null) {
         this.element.label = property.label;
-        this.element.parameters.precision = property.decimals;
+        this.element.parameters.max = property.length;
       }
     },
   },

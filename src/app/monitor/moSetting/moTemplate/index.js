@@ -55,7 +55,6 @@ export default {
           { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
@@ -72,7 +71,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       indicatorPage: [],
       tempData: {},
@@ -104,7 +102,6 @@ export default {
           { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
@@ -122,7 +119,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       alarmRulePage: {},
       detectorsPageObj: {},
@@ -142,7 +138,6 @@ export default {
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       selectRulesPage: [],
       dialogNewRuleVisible: false,

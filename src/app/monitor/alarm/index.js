@@ -59,7 +59,6 @@ export default {
           ]
         },
         sort: { column: 'alarmTime', order: 'desc'},
-        stripe: false
       },
       alarmTableConfig: {
         selectMode: "multi",
@@ -83,7 +82,6 @@ export default {
           ]
         },
         sort: { column: 'alarmTime',order: 'desc'},
-        stripe: false
       },
       recoverTableConfig: {
         selectMode: "multi",
@@ -108,7 +106,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       isBeeper: false,

@@ -96,7 +96,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
         ],
         sort: {},
-        stripe: false
       },
       tableConfig: {
         selectMode: false,
@@ -118,7 +117,6 @@ export default {
           ]
         },
         sort: {},
-        stripe: false,
       },
       propertiesValues: {},
       systemPropertiesValues: [],
@@ -138,7 +136,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       componentTypePage: []
     }

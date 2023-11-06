@@ -96,3 +96,27 @@ export const editCategory = (params) => {
     data: params
   })
 }
+
+// 监控中心--拓扑图 读取区别数
+export const countDiff = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/getSyncElementCount/' + id,
+    method: 'GET'
+  })
+}
+
+// 监控中心--拓扑图 读取区别
+export const getDiff = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/getSyncElementList/' + id,
+    method: 'GET'
+  })
+}
+
+// 监控中心--拓扑图 读取链路区别
+export const getDiffLink = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/getSyncLineList/' + id,
+    method: 'GET'
+  })
+}

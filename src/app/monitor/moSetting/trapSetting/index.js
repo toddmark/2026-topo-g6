@@ -39,7 +39,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       dialogReceiveVisible: false,
@@ -81,7 +80,6 @@ export default {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
-        stripe: false
       }
     }
   },

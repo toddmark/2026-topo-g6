@@ -127,7 +127,6 @@ export default {
             }]
         },
         sort: {},
-        stripe: false
       },
       allEnum: [],
       enumOptions: [],
@@ -141,7 +140,6 @@ export default {
           actions:
             [],
           sort: {},
-          stripe: false
         }
       },
     };

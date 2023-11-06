@@ -11,7 +11,6 @@ export default {
           { name: "used", label: "已用节点", search: false, sortable: false },
           { name: "remain", label: "剩余节点", search: false, sortable: false }
         ],
-        stripe: false,
       },
       form: {
 
@@ -26,7 +25,6 @@ export default {
           { name: "used", label: "已用节点", search: false, sortable: false },
           { name: 'sumTotal', label: "合计", search: false, sortable: false }
         ],
-        stripe: false,
       },
       version: PRO_VERSION,
       releaseTime: PRO_RELEASE_TIME

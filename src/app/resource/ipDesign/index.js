@@ -39,7 +39,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       multipleSelection: [],
@@ -69,7 +68,6 @@ export default {
           { name: "ip", label: "IP", type: 'ip', width:120 }, 
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       unusedIpsPage: [],
       config: {

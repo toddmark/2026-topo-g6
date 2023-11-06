@@ -175,6 +175,16 @@
             />
           </span>
         </el-tooltip>
+        <el-tooltip content="同步" placement="bottom">
+          <span @click="clickToolItem('sync')" class="tools-item">
+            <hite-svg-theme
+              :icon="{
+                dark: '#icon-fuzhi',
+                light: '#icon-fuzhi',
+              }"
+            />
+          </span>
+        </el-tooltip>
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
       <el-input
