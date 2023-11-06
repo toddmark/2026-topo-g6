@@ -48,6 +48,7 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
+import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
 // import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
@@ -187,6 +188,9 @@ export default {
       registryTopoNode({
         labelColor: this.config.labelColor,
       });
+      registryTopoNodeCard({
+        labelColor: this.config.labelColor,
+      });
       registryTopoCombo({
         toolRef: this.$refs["topoTool"],
         labelColor: this.config.labelColor,
@@ -256,6 +260,10 @@ export default {
         },
         defaultEdge: {
           type: "line",
+          style: {
+            endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+            startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+          },
         },
         defaultCombo: {
           type: "topo-combo",

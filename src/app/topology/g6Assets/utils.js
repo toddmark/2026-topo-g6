@@ -4,10 +4,19 @@ import { topoNodeData } from "../constant";
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
+    const notTrueNodeIds = ["floatImgNode"];
     const { x, y, width, height, img, label, type, id } = item.getModel();
+
+    // 过滤悬浮背景节点
+    if (notTrueNodeIds.includes(id)) {
+      return;
+    }
+
     let tempItem = {
       ...item.getModel()
     };
+
+    console.log('model', tempItem.config, tempItem.id, tempItem.label);
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
       delete tempItem.id
@@ -15,7 +24,13 @@ const nodesToServer = (g6NodesData) => {
       tempItem = { ...tempItem, id };
     }
 
-    tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
+    if (tempItem.type.includes('topo-node')) {
+      tempItem.config.nodeType = tempItem.type;
+      tempItem.type = "node";
+    } else {
+      tempItem.type = "";
+    }
+
     if (tempItem.comboId) {
       if (tempItem.comboId.includes("temp")) {
         tempItem.tempParentId = tempItem.comboId;
@@ -26,11 +41,7 @@ const nodesToServer = (g6NodesData) => {
       tempItem.parentId = 0;
     }
 
-    // 过滤悬浮背景节点
-    const notTrueNodeIds = ["floatImgNode"];
-    if (!notTrueNodeIds.includes(id)) {
-      result.push(tempItem);
-    }
+    result.push(tempItem);
   });
   return result;
 }
@@ -56,7 +67,13 @@ const nodesToG6 = (serverNodesData) => {
       ...item,
       id: id.toString()
     };
-    node.type = item.type === 'node' ? "topo-node" : "";
+    if (item.type === 'node') {
+      if (config.nodeType) {
+        node.type = config.nodeType;
+      } else {
+        node.type = "topo-node";
+      }
+    }
     node.img = img || topoNodeData.img;
     if (node.parentId) {
       node.comboId = node.parentId.toString();

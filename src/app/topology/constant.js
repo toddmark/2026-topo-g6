@@ -80,6 +80,7 @@ export const topoNodeData = {
   labelCfg: {},
   img: "topology_node_default",
   config: {
+    nodeType: "topo-node",
     tipInfo: [],
     contextMenuInfo: [],
     performance: {},

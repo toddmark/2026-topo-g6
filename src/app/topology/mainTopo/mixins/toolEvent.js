@@ -45,9 +45,11 @@ export default {
       if (!this.graph) {
         return;
       }
+
       if (!["addEdge"].includes(type)) {
         this.graph.setMode("editNode");
       }
+
       switch (type) {
         case "preview":
           topoToolVue.isEdit = false;
@@ -181,6 +183,16 @@ export default {
           break;
         case "sync":
           this.$refs["syncDialog"].visible = true;
+          break;
+        case "nodeStyleNormal":
+          this.graph.getNodes().forEach(item => {
+            item.update({ type: 'topo-node' });
+          })
+          break;
+        case "nodeStyleCard":
+          this.graph.getNodes().forEach(item => {
+            item.update({ type: 'topo-node-card' });
+          })
           break;
         case "search":
           if (this.lastSearchItem) {
