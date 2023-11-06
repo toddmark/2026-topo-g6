@@ -247,14 +247,14 @@ export default {
         });
         return
       }
-      selection = selection.filter(sel => sel.enable == false)
-      if(selection.length === 0) {
-        this.$message({
-          message: '没有停用规则，不能进行删除',
-          type: 'warning'
-        });
-        return
-      }
+      // selection = selection.filter(sel => sel.enable == false)
+      // if(selection.length === 0) {
+      //   this.$message({
+      //     message: '没有停用规则，不能进行删除',
+      //     type: 'warning'
+      //   });
+      //   return
+      // }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',

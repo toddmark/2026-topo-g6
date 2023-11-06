@@ -41,7 +41,13 @@ export default {
       default() {
         return false;
       }
-    }
+    },
+    showOperation: { // 是否显示操作列
+      type: Boolean,
+      default() {
+        return true;
+      }
+    },
   },
   data() {
     return {
@@ -294,7 +300,7 @@ export default {
     },
     "config.total": {
       handler(val) {
-        debugger;
+        // debugger;
       },
       deep: true
     },

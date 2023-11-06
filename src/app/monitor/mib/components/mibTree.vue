@@ -28,7 +28,7 @@
       >
       </hite-tree>
     </div>
-    <hite-beeper type="websocket" topics="" @beep="reload"></hite-beeper>
+    <hite-beeper type="websocket" topics="mib_change" @beep="reload"></hite-beeper>
   </div>
 </template>
 <script>
@@ -100,6 +100,9 @@ export default {
       if(data.id == 'common') {
         return true;
       }
+      if(data.manufacturerId == 'common') {
+        return true;
+      }
       return data.label != null && data.label != '' && data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1;
     },
     loadNode(node, resolve) {
@@ -107,13 +110,34 @@ export default {
           mibService.queryMibManufacture().then(res => {
           this.treeData = []
           if(res.data) {
+            let commonManufacturer = null
             for(const entry of Object.entries(res.data)) {
-              this.treeData.push({
-                nodeId: entry[0],
+              if(entry[0] != 'common') {
+                this.treeData.push({
+                  nodeId: entry[0],
+                  iconType: "manufacturer",
+                  id: entry[0],
+                  label: this.manufacturerOptions[entry[0]] != null? this.manufacturerOptions[entry[0]]: entry[0],
+                  childModels: entry[1] && entry[1].length > 0? entry[1].map(e => ({
+                    manufacturerId: entry[0],
+                    nodeId: e.id,
+                    id: e.id,
+                    label: e.mibName,
+                    iconType: 'document'
+                  })): []
+                })
+              } else {
+                commonManufacturer = entry
+              }
+            }
+            if(commonManufacturer != null) {
+              this.treeData.unshift({
+                nodeId: commonManufacturer[0],
                 iconType: "manufacturer",
-                id: entry[0],
-                label: this.manufacturerOptions[entry[0]] != null? this.manufacturerOptions[entry[0]]: entry[0],
-                childModels: entry[1] && entry[1].length > 0? entry[1].map(e => ({
+                id: commonManufacturer[0],
+                label: this.manufacturerOptions[commonManufacturer[0]] != null? this.manufacturerOptions[commonManufacturer[0]]: commonManufacturer[0],
+                childModels: commonManufacturer[1] && commonManufacturer[1].length > 0? commonManufacturer[1].map(e => ({
+                  manufacturerId: commonManufacturer[0],
                   nodeId: e.id,
                   id: e.id,
                   label: e.mibName,
@@ -134,7 +158,7 @@ export default {
         mibService.queryMibTree(node.data.id).then(res => {
           if(res.status == 200) {
             if(res.data != null) {
-              this.recursionNodes([res.data], node.data.id)
+              this.recursionNodes([res.data], node.data.id, node.parent.data.id)
               resolve([res.data])
             } else {
               resolve([])
@@ -146,15 +170,16 @@ export default {
         })
       }
     },
-    recursionNodes(arr, baseId) {
+    recursionNodes(arr, baseId, manufacturerId) {
       arr.forEach(item => {
+        item.manufacturerId = manufacturerId
         item.nodeId = baseId + '#' + item.id
         if (item.smiType == 'OBJECT-IDENTIFIER' || (item.childModels && item.childModels.length > 0)) {
           item.iconType = 1
         } else {
           item.iconType = 2
         }
-        item.childModels && item.childModels.length > 0 && this.recursionNodes(item.childModels, baseId)
+        item.childModels && item.childModels.length > 0 && this.recursionNodes(item.childModels, baseId, manufacturerId)
       })
     },
     remove(data) {

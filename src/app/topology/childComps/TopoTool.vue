@@ -193,15 +193,15 @@
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
-                <p>
+                <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
                   <span class="icon">
-                    <hite-svg-theme :icon="'#icon-yingyan'" />
+                    <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
                   </span>
                   <span class="label">经典风格</span>
                 </p>
-                <p>
+                <p class="node-style" @click="clickToolItem('nodeStyleCard')">
                   <span class="icon">
-                    <hite-svg-theme :icon="'#icon-yingyan'" />
+                    <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
                   </span>
                   <span class="label">卡片风格</span>
                 </p>
@@ -476,7 +476,6 @@ export default {
 <style lang="scss">
 .topo-tools-align-type-style {
   margin: 2px;
-
   p {
     padding-left: 12px;
     width: 140px;
@@ -499,6 +498,19 @@ export default {
 
     .label {
       vertical-align: super;
+    }
+  }
+  .node-style {
+    padding-top: 5px;
+    width: 200px;
+    height: 60px;
+    .icon {
+      width: 70px;
+      height: 50px;
+      svg {
+        width: 100%;
+        height: 100%;
+      }
     }
   }
 }

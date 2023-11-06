@@ -285,7 +285,7 @@
           </hite-row>
           <hite-row v-if="testForm.version == 3">
             <hite-col :span="12">
-              <hite-form-item label="用户名" prop="snmpV3Param.username">
+              <hite-form-item label="用户名" prop="snmpV3Param.userName">
                 <hite-input
                   v-model="testForm.snmpV3Param.userName"
                   placeholder="请输入"

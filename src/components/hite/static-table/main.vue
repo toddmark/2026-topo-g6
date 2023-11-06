@@ -82,7 +82,7 @@
         </template>
 
         <el-table-column fixed="right"
-          v-if="config.operation && config.operation.actions && config.operation.actions.length > 0"
+          v-if="showOperation && config.operation && config.operation.actions && config.operation.actions.length > 0"
           :label="config.operation.label || '操作'" :width="actionWidth">
           <template slot-scope="scope">
             <a v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index">

@@ -56,6 +56,7 @@
   searchBar：是否显示搜索栏，true：显示；false：不显示。默认true(显示)
   immediate: 表格初始化完毕是否立即请求接口，true：是；false：否。默认true(是),
   paginationBrief：分页组件是否简短显示(不显示前往XX页，类似资产同步的弹框需要节约空间)
+  showOperation：是否显示操作列(在点击节点，要求有的节点显示操作列，有的节点不显示操作列时可用)。默认true
 
 ## events
 * load: 加载回调, 回调参数:config(通用的分页查询参数), 手动完成数据加载，需要修改 config.total 

@@ -107,7 +107,6 @@ const TopoNode = (options) => {
         if (showLabel) {
           const { text } = style;
           group.addShape('text', {
-            position: "bottom",
             attrs: {
               // ...style,
               x: width / 2,

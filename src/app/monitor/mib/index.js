@@ -74,7 +74,7 @@ export default {
           writeCommunity: [
             { required: true, message: '请输入共同体名', trigger: 'blur' }
           ],
-          'snmpV3Param.username': [
+          'snmpV3Param.userName': [
             { required: true, message: '请输入用户名', trigger: 'blur' }
           ],
           'snmpSetParam.value': [
@@ -295,6 +295,7 @@ export default {
           },
           topic: null
         }
+        this.closeVisitKey()
         this.testForm.oid = this.form.oid
         this.testResult = {}
         this.testResultTable = {}
@@ -346,6 +347,7 @@ export default {
           },
           topic: null
         }
+        this.closeVisitKey()
       },
       receiveResult(data) {
         console.log('receive test topic data:', data);
@@ -385,17 +387,17 @@ export default {
         this.listenTest = false
       },
       versionChange(version) {
-        if(version == 1 || version == 2) {
-          this.testForm.snmpV3Param.username = null
-          this.testForm.snmpV3Param.security = null
-          this.testForm.snmpV3Param.authType = null
-          this.testForm.snmpV3Param.authPass = null
-          this.testForm.snmpV3Param.privType = null
-          this.testForm.snmpV3Param.privPass = null
-        } else if(version == 3) {
-          this.testForm.readCommunity = null
-          this.testForm.writeCommunity = null
-        }
+        // if(version == 1 || version == 2) {
+        //   this.testForm.snmpV3Param.userName = null
+        //   this.testForm.snmpV3Param.security = null
+        //   this.testForm.snmpV3Param.authType = null
+        //   this.testForm.snmpV3Param.authPass = null
+        //   this.testForm.snmpV3Param.privType = null
+        //   this.testForm.snmpV3Param.privPass = null
+        // } else if(version == 3) {
+        //   this.testForm.readCommunity = null
+        //   this.testForm.writeCommunity = null
+        // }
       },
       securityChange(security) {
 

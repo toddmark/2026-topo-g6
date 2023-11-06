@@ -36,7 +36,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList" :immediate="false">
+          <hite-main-table ref="table" v-model="tableConfig" :showOperation="activeId === -1" :page="page" @load="queryIpList" :immediate="false">
             <template #headers>
               <hite-button type="primary" @click="showUnusedIps" v-if="activeId !== -1">未使用IP: {{ unusedIpsCount }}</hite-button>
             </template>
