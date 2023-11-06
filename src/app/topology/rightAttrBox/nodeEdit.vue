@@ -108,7 +108,6 @@
                 <svg-icon
                   icon-class="three-dot"
                   style="width: 16px; height: 16px"
-                  class-name="three-dot"
                 />
               </span>
             </span>
@@ -133,7 +132,6 @@
                 <svg-icon
                   icon-class="three-dot"
                   style="width: 16px; height: 16px"
-                  class-name="three-dot"
                 />
               </span>
             </span>

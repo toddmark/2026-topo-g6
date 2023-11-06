@@ -4,7 +4,6 @@
       ref="topoTool"
       @emitToolsClick="emitToolsClick"
       v-bind="$attrs"
-      :diffs="diffs"
       :labelColor="config.labelColor"
     />
     <div class="topo-graph">
@@ -18,7 +17,7 @@
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
-    <SyncVue ref="syncDialog" :id="currentTopoId"/>
+    <SyncVue ref="syncDialog" :id="currentTopoId" />
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
@@ -108,7 +107,6 @@ export default {
         syncRule: [],
       },
       unSaveChange: false,
-      diffs: 0
     };
   },
 
@@ -118,15 +116,6 @@ export default {
       if (node && node.isLeaf) {
         this.currentTopoId = node.id;
         this.getTopologyData(node.id);
-        countDiff(node.id).then(res => {
-          if(res.status == 200){
-            this.diffs = res.data;
-          }else{
-            this.$error("读取失败",res);
-          }
-        }).catch(err => {
-          console.log(err);
-        })
       }
     } catch (error) {
       console.error("error", error);
@@ -156,6 +145,8 @@ export default {
     //   this.listenWebsocket(mock);
     // }, 2000);
   },
+
+  updated() {},
 
   methods: {
     async getTopologyData(id) {
@@ -455,6 +446,17 @@ export default {
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
       this.getTopologyData(id);
+      countDiff(id)
+        .then((res) => {
+          if (res.status == 200) {
+            this.$refs["topoTool"].diffs = res.data;
+          } else {
+            this.$error("读取失败", res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     },
 
     updateNodeInfo(nodeData) {

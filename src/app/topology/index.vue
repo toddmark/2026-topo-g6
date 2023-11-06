@@ -3,7 +3,6 @@
     <LeftMenuTree
       ref="leftTree"
       @changeCurrentTopo="changeCurrentTopo"
-      :isEdit="isEdit"
     />
     <MainTopo
       ref="mainTopo"
