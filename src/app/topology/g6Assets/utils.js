@@ -16,7 +16,6 @@ const nodesToServer = (g6NodesData) => {
       ...item.getModel()
     };
 
-    console.log('model', tempItem.config, tempItem.id, tempItem.label);
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
       delete tempItem.id
@@ -67,13 +66,15 @@ const nodesToG6 = (serverNodesData) => {
       ...item,
       id: id.toString()
     };
+
     if (item.type === 'node') {
-      if (config.nodeType) {
+      if (config && config.nodeType) {
         node.type = config.nodeType;
       } else {
         node.type = "topo-node";
       }
     }
+
     node.img = img || topoNodeData.img;
     if (node.parentId) {
       node.comboId = node.parentId.toString();
