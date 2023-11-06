@@ -1,7 +1,7 @@
 <template>
   <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <el-form-item :label="label" prop="element.parameters.dashboardName">
-      <dashboard :dashboardName="element.parameters.dashboardName" :params="params" :style="localStyle" in-sight="inSight"></dashboard>
+      <dashboard :dashboardName="element.parameters.dashboardName" :params="params" :style="localStyle" :in-sight="inSight"></dashboard>
     </el-form-item>
   </el-form>
 </template>
