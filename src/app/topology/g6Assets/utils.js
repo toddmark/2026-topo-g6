@@ -140,14 +140,21 @@ const edgesToServer = (g6EdgesData) => {
 
     if (style) {
       if (style.lineDash instanceof Array) {
-        style.lineDash = style.lineDash[0];
+        style.lineDash = style.lineDash[0] || 1;
+      } else {
+        style.lineDash = 1;
       }
+    }
+
+    if (!tempLine.shape) {
+      tempLine.shape = type;
     }
 
     if (type === "quadratic") {
       tempLine.shape = "quadratic";
     }
     result.push(tempLine);
+    console.log("🚀 ~ edgesToServer ~ tempLine:", tempLine)
   })
   return result;
 }

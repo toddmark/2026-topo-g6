@@ -263,6 +263,7 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
+        console.log("🚀 ~ graph.on ~ item:", item)
         const model = item.getModel();
 
         if (this.$refs["topoTool"].isEdit) {

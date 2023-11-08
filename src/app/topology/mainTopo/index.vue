@@ -252,6 +252,13 @@ export default {
                   stroke: "#5dbc50",
                 },
               },
+              shouldEnd: (e, self) => {
+                const { target } = e;
+                if (target?.cfg?.name === "circle-shape") {
+                  return false;
+                }
+                return true;
+              },
             },
           ],
         },
@@ -260,10 +267,11 @@ export default {
         },
         defaultEdge: {
           type: "line",
-          // style: {
+          style: {
+            lineAppendWidth: 16,
           //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
-          // },
+          },
         },
         defaultCombo: {
           type: "topo-combo",
@@ -312,7 +320,6 @@ export default {
         edgeStateStyles: {
           selected: {
             lineWidth: 4,
-            radius: 3,
             stroke: "#00B5FF",
           },
         },
