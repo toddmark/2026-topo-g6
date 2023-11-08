@@ -314,6 +314,12 @@ export default {
         }
       })
 
+      // graph.on("combo:mouseenter", (evt) => {
+      // })
+
+      // graph.on("combo:mouseleave", (evt) => {
+      // })
+
       graph.on("contextmenu", (evt) => {
         this.onContextmenu(evt);
       })

@@ -220,6 +220,10 @@ export default {
             "drag-canvas",
             "zoom-canvas",
             "drag-node",
+            // {
+            //   type: "drag-node",
+            //   onlyChangeComboSize: true,
+            // },
             {
               type: "click-select",
               multiple: true,
@@ -269,8 +273,8 @@ export default {
           type: "line",
           style: {
             lineAppendWidth: 16,
-          //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
-          //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+            //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+            //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           },
         },
         defaultCombo: {
@@ -438,14 +442,25 @@ export default {
         isDelete = true;
         this.graph.removeItem(item);
       });
+
       nodes.forEach((item) => {
         isDelete = true;
         this.graph.removeItem(item);
       });
+
       combos.forEach((item) => {
         isDelete = true;
-        this.graph.removeItem(item);
+        const { nodes: childNodes, combos: childCombos } = item.getChildren();
+
+        childCombos.forEach((combo) => {
+          // const res = item.removeChild(combo);
+          this.graph.uncombo(combo);
+        });
+
+        this.graph.uncombo(item);
+
       });
+
       if (isDelete) {
         this.$message.success("删除成功,请点击【保存】!");
         this.aftercreateedge();
@@ -460,18 +475,20 @@ export default {
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
-      this.getTopologyData(id);
-      countDiff(id)
-        .then((res) => {
-          if (res.status == 200) {
-            this.$refs["topoTool"].diffs = res.data;
-          } else {
-            this.$error("读取失败", res);
-          }
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+      if (id) {
+        this.getTopologyData(id);
+        countDiff(id)
+          .then((res) => {
+            if (res.status == 200) {
+              this.$refs["topoTool"].diffs = res.data;
+            } else {
+              this.$error("读取失败", res);
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
     },
 
     updateNodeInfo(nodeData) {

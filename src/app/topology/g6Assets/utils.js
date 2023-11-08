@@ -154,7 +154,6 @@ const edgesToServer = (g6EdgesData) => {
       tempLine.shape = "quadratic";
     }
     result.push(tempLine);
-    console.log("🚀 ~ edgesToServer ~ tempLine:", tempLine)
   })
   return result;
 }
@@ -308,6 +307,15 @@ const combosToServer = (g6CombosData) => {
     if (!tempItem.img) {
       tempItem.img = "topology_group_default";
     }
+
+    if (tempItem.parentId) {
+      if (tempItem.parentId.includes("temp")) {
+        tempItem.tempParentId = tempItem.parentId;
+      } else {
+        tempItem.parentId = parseInt(tempItem.parentId);
+      }
+    }
+
     result.push(tempItem);
   })
 
@@ -342,6 +350,11 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     if (config) {
       combo.collapsed = config.collapsed ? true : false;
     }
+
+    if (combo.parentId) {
+      combo.parentId = combo.parentId.toString();
+    }
+
     result.push(combo);
   });
 
