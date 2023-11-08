@@ -1,5 +1,6 @@
 import toolService from '@/api/operation/toolervice.js';
 import toolExecutor from '@/api/operation/toolExecutor.js';
+import samplingSelect from "@/app/components/sampling-select/index.vue";
 
 const parmsMap = {
   "ping": {
@@ -12,6 +13,7 @@ const parmsMap = {
 
 export default {
   components: {
+    samplingSelect
   },
   data() {
     return {
@@ -30,7 +32,8 @@ export default {
         params: {},
         started: false,
         result: ""
-      }
+      },
+      samplingId: null
     }
   },
   watch: {

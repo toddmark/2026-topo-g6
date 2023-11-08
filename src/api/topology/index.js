@@ -108,7 +108,7 @@ export const countDiff = (id) => {
 // 监控中心--拓扑图 读取区别
 export const getDiff = (id) => {
   return monitorRequest({
-    url: '/api/v1/monitor/topology/getSyncElementList/' + id,
+    url: '/api/v1/monitor/topology/getSyncResourceList/' + id,
     method: 'GET'
   })
 }

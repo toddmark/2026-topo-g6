@@ -31,7 +31,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                      <hite-form-item label="资源" prop="resourceId">
+                      <hite-form-item label="资源">
                         <resource-select v-model="form.resourceId" :meta="resourceClass"></resource-select>
                       </hite-form-item>
                     </hite-col>

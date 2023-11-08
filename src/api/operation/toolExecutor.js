@@ -15,7 +15,6 @@ function send(str) {
 }
 
 function connect(samplingId, type) {
-  debugger;
   return new Promise((resolve, reject) => {
     if (!url) {
       url = server.getServer().monitor + "/tool/" + samplingId + "/" + type;
@@ -27,17 +26,17 @@ function connect(samplingId, type) {
     };
     stomp.connect(headers);
     sock.onopen = function () {
+      debugger;
       console.log('已连接');
       resolve("ws connect succeed");
     }
 
     sock.onmessage = (message) => {
-      console.log(message);
-      debugger;
+            console.log(message);
     }
 
     sock.onclose = (e) => {
-      console.log('已关闭');
+            console.log('已关闭');
       console.log(e);
     };
   });
