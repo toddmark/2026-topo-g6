@@ -52,25 +52,20 @@ export default {
     },
     batchDelDictionary() {
       let selection = this.$refs.table.getSelection();
-      let names = "";
-      if (selection != null && selection.length > 0) {
-        selection = selection.filter(sel => sel.flag == "1")
-        if(selection.length === 0) {
-          return
-        }
-        for (let o of selection) {
-          if (names == "") {
-            names = o.name;
-          } else {
-            names = names + "," + o.name;
-          }
-        }
-      } else {
+      if(selection.length == 0) {
         this.$message({
           message: '请选择至少一条记录删除',
           type: 'warning'
         });
         return
+      }
+      let names = "";
+      for (let o of selection) {
+        if (names == "") {
+          names = o.name;
+        } else {
+          names = names + "," + o.name;
+        }
       }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
