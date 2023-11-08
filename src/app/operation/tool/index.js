@@ -81,7 +81,7 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      toolExecutor.connect(1, this.act.tool.name, this.connected, this.addMessage)
+      toolExecutor.connect(1, this.act.tool.name, this.connected, this.disconnected,this.addMessage)
       // .then(res => {
       //   if (res.status == 200) {
       //     this.addMessage("开始执行!");
@@ -96,9 +96,13 @@ export default {
     connected(){
       this.addMessage("开始执行!");
       
-      let str = JSON.stringify({ executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params });
-      console.log(str);
-      toolExecutor.send(str)
+      // let str = JSON.stringify(this.act.params);
+      // console.log(str);
+      toolExecutor.send(this.act.params);
+    },
+    disconnected(e){
+      this.addMessage("执行完成!");
+      this.act.started = false;      
     },
     addMessage(message){
       this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";

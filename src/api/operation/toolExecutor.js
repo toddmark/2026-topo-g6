@@ -6,15 +6,16 @@ var sock = null;
 var stomp = null;
 var url = '';
 
-function send(str) {
+function send(params) {
   try{
+    let str = JSON.stringify(params);
     sock.send(str);
   }catch(ex){
     console.log(ex);
   }
 }
 
-function connect(samplingId, type, cb, mcb) {
+function connect(samplingId, type, scb, fcb, mcb) {
   return new Promise((resolve, reject) => {
     url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
     sock = new SockJS(url, [], {
@@ -26,7 +27,7 @@ function connect(samplingId, type, cb, mcb) {
 
     sock.onopen = ()=> {
       console.log('onopen');
-      cb();
+      scb();
     }
 
     sock.onmessage = (message) => {
@@ -38,6 +39,7 @@ function connect(samplingId, type, cb, mcb) {
     sock.onclose = (e) => {
       console.log('onclose');
       console.log(e);
+      fcb(e);
     };
   });
 }
