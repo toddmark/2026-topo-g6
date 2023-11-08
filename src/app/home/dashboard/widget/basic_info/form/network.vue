@@ -25,8 +25,13 @@
               <td>{{ form.ip }}</td>
             </el-tooltip>
             <th>厂商</th>
-            <el-tooltip effect="dark" :content="form.manufacturer" :disabled="form.manufacturer == null" placement="top-start">
-              <td>{{ form.manufacturer }}</td>
+            <el-tooltip effect="dark" :disabled="form.manufacturer == null" placement="top-start">
+              <span slot="content">
+                {{ $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer)!=null? $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer).label: form.manufacturer }}
+              </span>
+              <td>
+                <hite-enum v-model="form.manufacturer" enum="network_manufacturer"></hite-enum>
+              </td>
             </el-tooltip>
           </tr>
           <tr class="tr">
