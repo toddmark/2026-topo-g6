@@ -17,7 +17,11 @@
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
-    <SyncVue ref="syncDialog" :id="currentTopoId" />
+    <SyncVue
+      ref="syncDialog"
+      :id="currentTopoId"
+      :topoKit="{ graph: this.graph, syncSet: this.syncSet }"
+    />
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
@@ -458,7 +462,6 @@ export default {
         });
 
         this.graph.uncombo(item);
-
       });
 
       if (isDelete) {

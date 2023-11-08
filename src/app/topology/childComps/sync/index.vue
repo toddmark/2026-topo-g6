@@ -5,20 +5,31 @@
         <div class="sync-body">
           <div class="body-title">待选同步资源</div>
           <div class="right-table">
-            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
+            <hite-static-table
+              ref="left"
+              :config="resourceTableConfig"
+              :value="resources"
+              :max-height="500"
+            >
             </hite-static-table>
           </div>
         </div>
       </div>
       <div class="sync-middle">
         <el-button type="primary" @click="addSync">&gt;</el-button>
-        <el-button type="primary" style="margin-top: 48px" @click="deletes">&lt;</el-button>
+        <el-button type="primary" style="margin-top: 48px" @click="deletes"
+          >&lt;</el-button
+        >
       </div>
       <div class="sync-table">
         <div class="sync-body">
           <div class="body-title">已选资源</div>
           <div class="right-table">
-            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
+            <hite-static-table
+              ref="right"
+              :config="syncTableConfig"
+              :value="syncResources"
+            >
             </hite-static-table>
           </div>
         </div>
@@ -33,13 +44,12 @@
 
 <script>
 import { getDiff } from "@/api/topology/index.js";
+import { edgesToG6, nodesToG6 } from "../../g6Assets/utils";
 export default {
-  components: {
-  },
+  components: {},
   props: {
-    id: {
-
-    }
+    id: {},
+    topoKit: Object,
   },
   data() {
     return {
@@ -50,11 +60,11 @@ export default {
         columns: [
           { name: "label", label: "资源名称", width: 120 },
           { name: "metaClass", label: "资源类型", type: "meta", width: 80 },
-          { name: "ip", label: "IP地址", type: 'ip', width: 100 },
-          { name: "description", label: "描述", width: 120 }
+          { name: "ip", label: "IP地址", type: "ip", width: 100 },
+          { name: "description", label: "描述", width: 120 },
         ],
-        sort: { column: 'updateTime', order: 'desc' },
-        height: 480
+        sort: { column: "updateTime", order: "desc" },
+        height: 480,
       },
       resources: [],
       syncTableConfig: {
@@ -62,53 +72,81 @@ export default {
         columns: [
           { name: "label", label: "资源名称", width: 120 },
           { name: "metaClass", label: "资源类型", type: "meta", width: 80 },
-          { name: "ip", label: "IP地址", type: 'ip', width: 100 },
-          { name: "description", label: "描述", width: 120 }
+          { name: "ip", label: "IP地址", type: "ip", width: 100 },
+          { name: "description", label: "描述", width: 120 },
         ],
-        sort: { column: 'updateTime', order: 'desc' },
-        height: 480
+        sort: { column: "updateTime", order: "desc" },
+        height: 480,
       },
-      syncResources: []
+      syncResources: [],
     };
   },
-  created() {
+  created() {},
+  mounted() {},
+  updated() {
+    /**
+     * @params graph: 拓扑图对象;
+     * @params sncSet: 同步设置的表单数据;
+     */
+    const { graph, syncSet } = this.topoKit;
+    console.log("🚀 ~ updated ~ graph, syncSet:", graph, syncSet);
+    // 获取拓扑图现有数据
+    const { nodes, edges } = graph.save();
+    // 渲染指定数据
+    graph.changeData({ nodes });
+
+    // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
+    // 服务端节点 elements 数据转 G6 渲染数据 nodesToG6
+    /**
+     *  serverNode: Array<element>;
+     *  const nodes = nodesToG6(serverNode);
+     *
+     */
+    // 服务端链路 lines 数据转 G6 渲染数据 edgesToG6
+    /**
+     *  serverEdge: Array<line>;
+     *  const edges = nodesToG6(serverEdge);
+     */
+
+    // graph.changeData({nodes, edges})
+    ;
   },
   watch: {
     visible(val) {
       if (val) {
         this.loadSync();
       }
-    }
+    },
   },
   methods: {
     loadSync() {
-      getDiff(this.id).then(res => {
+      getDiff(this.id).then((res) => {
         if (res.status == 200) {
           this.resources = res.data;
         } else {
           this.$error("读取失败", res);
         }
-      })
+      });
     },
     addSync() {
       let selection = this.$refs.left.getSelection();
-      if(selection.length > 0){
+      if (selection.length > 0) {
         let ids = [];
-        for(let s of selection){
+        for (let s of selection) {
           this.syncResources.push(s);
           ids.push(s.id);
         }
 
-        for(let id of ids){
+        for (let id of ids) {
           let d = null;
-          for(let i = 0; i < this.resources.length; i++){
+          for (let i = 0; i < this.resources.length; i++) {
             let r = this.resources[i];
-            if(r.id == id){
+            if (r.id == id) {
               d = i;
               break;
             }
           }
-          if(d != null){
+          if (d != null) {
             this.resources.splice(d, 1);
           }
         }
@@ -116,28 +154,28 @@ export default {
     },
     deletes() {
       let selection = this.$refs.right.getSelection();
-      if(selection.length > 0){
+      if (selection.length > 0) {
         let ids = [];
-        for(let s of selection){
+        for (let s of selection) {
           this.resources.push(s);
           ids.push(s.id);
         }
 
-        for(let id of ids){
+        for (let id of ids) {
           let d = null;
-          for(let i = 0; i < this.syncResources.length; i++){
+          for (let i = 0; i < this.syncResources.length; i++) {
             let r = this.syncResources[i];
-            if(r.id == id){
+            if (r.id == id) {
               d = i;
               break;
             }
           }
-          if(d != null){
+          if (d != null) {
             this.syncResources.splice(d, 1);
           }
         }
       }
-     },
+    },
     confirmSync() {
       this.value = this.data;
       this.closeSync();
@@ -247,10 +285,8 @@ export default {
           height: 0;
           display: none;
         }
-
-        ;
       }
     }
-
   }
-}</style>
+}
+</style>
