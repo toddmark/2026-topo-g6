@@ -2,99 +2,97 @@
   <hite-form
     :model="form"
     label-position="left"
-    label-width="120px"
+    label-width="90px"
     ref="form"
     class="content-form"
   >
     <main class="content">
-      <hite-row>
-        <hite-col :span="12">
-          <hite-form-item label="资源名称" prop="resourceId">
-            <!-- <resource-select
-              v-model="settingData.resourceId"
-              :meta="'Resource'"
-              :readonly="true"
-            ></resource-select> -->
-            <span>{{ form.label }}</span>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="12">
-          <hite-form-item label="资源类型">
-            <resource-meta
-              v-model="settingData.resourceClass"
-              :root="root"
-              disabled
-            ></resource-meta>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-      <hite-row>
-        <hite-col :span="12">
-          <hite-form-item label="管理IP">
-            <span>{{ form.ip }}</span>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="12">
-          <hite-form-item label="厂商">
-            <span>{{ form.manufacturer }}</span>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-      <hite-row>
-        <hite-col :span="12">
-          <hite-form-item label="MAC地址">
-            <span>{{ form.mac }}</span>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="12">
-          <hite-form-item label="型号">
-            <span>{{ form.model }}</span>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-      <hite-row>
-        <hite-col :span="12">
-          <hite-form-item label="运行时长">
-            <span>{{ form.upTime }}</span>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="12">
-          <hite-form-item label="序列号">
-            <span>{{ form.serialNumber }}</span>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-      <hite-row>
-        <hite-col :span="12">
-          <hite-form-item label="运行状态">
-            <div class="alarm">
-              <div class="alarm-level online" v-if="form.workingState == 'online'">在线</div>
-              <div class="alarm-level offline" v-else-if="form.workingState == 'offline'">离线</div>
-              <div class="alarm-level unknown" v-else>未知</div>
-            </div>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="12">
-          <hite-form-item label="实时告警">
-            <div class="alarm">
-              <div class="alarm-level urgency">{{ urgencyCount }}</div>
-              <div class="alarm-level senior">{{ seniorCount }}</div>
-              <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
-              <div class="alarm-level general">{{ generalCount }}</div>
-              <div class="alarm-level hint">{{ hintCount }}</div>
-            </div>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-      <hite-row>
-        <hite-col :span="24">
-          <hite-form-item label="系统描述">
-            <div class="mul-line-text">
-              {{ form.systemDesc }}
-            </div>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
+      <table border="0" class="table">
+        <tbody class="table-body">
+          <tr class="tr">
+            <th>资源名称</th>
+            <el-tooltip effect="dark" :content="form.label" :disabled="form.label == null" placement="top-start">
+              <td>{{ form.label }}</td>
+            </el-tooltip>
+            <th>资源类型</th>
+            <el-tooltip effect="dark" :content="__getMetaLabel(settingData.resourceClass)"  :disabled="__getMetaLabel(settingData.resourceClass) == null" placement="top-start">
+              <td>{{ __getMetaLabel(settingData.resourceClass) }}</td>
+            </el-tooltip>
+          </tr>
+          <tr class="tr">
+            <th>管理IP</th>
+            <el-tooltip effect="dark" :content="form.ip" :disabled="form.ip == null" placement="top-start">
+              <td>{{ form.ip }}</td>
+            </el-tooltip>
+            <th>厂商</th>
+            <el-tooltip effect="dark" :content="form.manufacturer" :disabled="form.manufacturer == null" placement="top-start">
+              <td>{{ form.manufacturer }}</td>
+            </el-tooltip>
+          </tr>
+          <tr class="tr">
+            <th>MAC地址</th>
+            <el-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null" placement="top-start">
+              <td>{{ form.mac }}</td>
+            </el-tooltip>
+            <th>型号</th>
+            <el-tooltip effect="dark" :content="form.model" :disabled="form.model == null" placement="top-start">
+              <td>{{ form.model }}</td>
+            </el-tooltip>
+          </tr>
+          <tr class="tr">
+            <th>运行时长</th>
+            <el-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null" placement="top-start">
+              <td>{{ form.upTime }}</td>
+            </el-tooltip>
+            <th>序列号</th>
+            <el-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null" placement="top-start">
+              <td>{{ form.serialNumber }}</td>
+            </el-tooltip>
+          </tr>
+          <tr class="tr">
+            <th>运行状态</th>
+            <el-tooltip effect="dark" :content="form.workingState == 'online'? '在线': form.workingState == 'offline'? '离线': '未知'" placement="top-start">
+              <td>
+                <div class="alarm">
+                  <div class="alarm-level online" v-if="form.workingState == 'online'">在线</div>
+                  <div class="alarm-level offline" v-else-if="form.workingState == 'offline'">离线</div>
+                  <div class="alarm-level unknown" v-else>未知</div>
+                </div>
+              </td>
+            </el-tooltip>
+            <th>实时告警</th>
+            <el-tooltip effect="dark" placement="top-start">
+              <td slot="content">
+                <div class="alarm-tooltip">
+                  <div class="alarm-level urgency">{{ urgencyCount }}</div>
+                  <div class="alarm-level senior">{{ seniorCount }}</div>
+                  <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
+                  <div class="alarm-level general">{{ generalCount }}</div>
+                  <div class="alarm-level hint">{{ hintCount }}</div>
+                </div> 
+              </td>
+              <td>
+                <div class="alarm">
+                  <div class="alarm-level urgency">{{ urgencyCount }}</div>
+                  <div class="alarm-level senior">{{ seniorCount }}</div>
+                  <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
+                  <div class="alarm-level general">{{ generalCount }}</div>
+                  <div class="alarm-level hint">{{ hintCount }}</div>
+                </div> 
+              </td>
+            </el-tooltip>
+          </tr>
+          <tr class="tr">
+            <th>系统描述</th>
+            <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null" placement="top-start">
+              <td colspan="3" style="padding-left: 0; padding-right: 0;">
+                <textarea v-model="form.systemDesc" readonly class="mul-line-textarea">
+                </textarea>
+              </td>
+            </el-tooltip>
+          </tr>
+        </tbody>
+      </table>
     </main>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <hite-beeper type="websocket" topics="alarm_change" @beep="repaitTable"></hite-beeper>
@@ -190,7 +188,7 @@ export default {
           this.lurgencyCount = 0
           this.generalCount = 0
           this.hintCount = 0
-          this.calcUpTime(item)
+          this.calcUpTime(this.form)
           this.form.alarmList.forEach(item => {
             if (item.alarmLevel == "1") {
               this.hintCount++
@@ -210,32 +208,92 @@ export default {
       })
     },
     calcUpTime(item) {
-      const current = new Date().getTime()
-      const interval = (current - item.collectionTime) / 1000
-      const day = Math.floor((item.collectionValue / 100 + interval) / (24 * 60 * 60))
-      const excessSecond = (item.collectionValue / 100 + interval) % (24 * 60 * 60)
-      const hour = Math.floor(excessSecond / (60 * 60))
-      const minuter = Math.floor(excessSecond % (60 * 60) / 60)
-      const second = Math.floor((excessSecond % (60 * 60) % 60))
-      let res = day + '天' + hour + '小时' + minuter + '分'
-      item.upTime = res
+      if(item.collectionTime != null) {
+        const current = new Date().getTime()
+        const interval = (current - item.collectionTime) / 1000
+        const day = Math.floor((item.collectionValue / 100 + interval) / (24 * 60 * 60))
+        const excessSecond = (item.collectionValue / 100 + interval) % (24 * 60 * 60)
+        const hour = Math.floor(excessSecond / (60 * 60))
+        const minuter = Math.floor(excessSecond % (60 * 60) / 60)
+        const second = Math.floor((excessSecond % (60 * 60) % 60))
+        let res = day + '天' + hour + '小时' + minuter + '分'
+        item.upTime = res
+      } else {
+        item.upTime = '0天0小时0分'
+      }
     }
   }
 };
 </script>
 <style lang="scss" scoped>
-  .el-form-item {
-    ::v-deep {
-      .el-form-item__content {
-        .mul-line-text {
-          display: inline-block;
+  .table {
+    width: 100%;
+    border-bottom: solid 1px var(--el-collapse-item-border-color);
+    border-collapse:collapse;
+    table-layout: fixed;
+    .table-body {
+      width: 100%;
+      .tr {
+        >th, >td {
+          padding-top: 0;
+          padding-bottom: 0;
+          padding-left: 12px;
+          padding-right: 12px;
+          font-size: 14px;
+          font-weight: 400;
+          height: 36px;
+          line-height: 36px;
           color: var(--basic-font-color);
+          vertical-align: middle;
+          border: solid 1px var(--el-collapse-item-border-color);
+        }
+        th {
+          width: 95px;
+          font-weight: 600;
+          text-align: left;
+          white-space: nowrap;
+          background: var(--el-collapse-item__header-bg);
+          &:first-of-type {
+            border-left: 0 none;
+          }
+        }
+        td {
+          text-align: left;
+          overflow: hidden; 
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          background: var(--basic-bg-color);
+          &:last-of-type {
+            border-right: 0 none;
+          }
+        }
+        &:first-of-type {
+          >th, >td {
+            border-top: 0 none;
+          }
+        }
+        .mul-line-textarea {
+          display: block;
+          margin: 0;
+          width: 100%;
+          height: 70px;
+          line-height: 26px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--basic-font-color);
+          background: var(--basic-bg-color);
+          border: 0 none;
+          resize: none;
+          overflow-x: hidden;
+          overflow-y: auto;
+          &:focus-visible {
+            outline: none;
+          }
         }
       }
     }
   }
-
-  .alarm {
+  .alarm, .alarm-tooltip {
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -243,7 +301,6 @@ export default {
       position: relative;
       padding-left: 14px;
       padding-right: 10px;
-      color: var(--basic-font-color);
       &::before {
         content: '';
         position: absolute;
@@ -293,6 +350,11 @@ export default {
         &::before {
           background: #D9D9D9;
         }
+      }
+    }
+    &.alarm {
+      .alarm-level {
+        color: var(--basic-font-color);
       }
     }
   }

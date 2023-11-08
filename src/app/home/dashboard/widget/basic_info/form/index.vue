@@ -31,9 +31,9 @@ export default {
 .basic_info-container {
   width: 100%;
   height: 100%;
-  padding-left: 8px;
-  padding-right: 8px;
-  padding-top: 8px;
+  // padding-left: 4px;
+  // padding-right: 4px;
+  // padding-top: 4px;
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--dashboard-chart-bg);
