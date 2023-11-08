@@ -92,6 +92,7 @@ export default {
     console.log("🚀 ~ updated ~ graph, syncSet:", graph, syncSet);
     // 获取拓扑图现有数据
     const { nodes, edges } = graph.save();
+    console.log("🚀 ~ updated ~ nodes:", nodes)
     // 渲染指定数据
     graph.changeData({ nodes });
 

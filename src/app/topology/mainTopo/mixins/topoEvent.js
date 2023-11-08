@@ -32,7 +32,6 @@ export default {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           edgesCollect[item][0].type = "line";
           edgesCollect[item][0].shape = "line";
-
           const edge = this.graph.findById(edgesCollect[item][0].id);
           if (edge) {
             edge.update({ type: "line", shape: "line" });
@@ -118,6 +117,7 @@ export default {
 
       graph.on("node:mouseenter", (evt) => {
         const { item } = evt;
+        item.toFront();
         graph.setItemState(item, "hover", true);
 
         // 处理 tooltip 中的数据展示
@@ -204,6 +204,9 @@ export default {
           setTimeout(() => {
             item.toBack();
           }, 100)
+          this.graph.getCombos()?.forEach(item => {
+            item.changeVisibility(true);
+          })
         } else {
           this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
           if (this.$refs["rightAttrBox"]?.$refs["nodeEdit"]) {
@@ -221,9 +224,6 @@ export default {
           }
         })
 
-        this.graph.getCombos()?.forEach(item => {
-          item.changeVisibility(true);
-        })
       });
 
       graph.on("node:drop", (evt) => {
@@ -247,11 +247,13 @@ export default {
         } else {
           if (config?.isSubgraph) {
             const leftTree = this.$attrs.getLeftTree()
-            const { id, isLeaf } = config.subgraph;
-            leftTree.nodeClick({
-              id,
-              isLeaf,
-            })
+            if (config.subgraph) {
+              const { id, isLeaf } = config.subgraph;
+              leftTree.nodeClick({
+                id,
+                isLeaf,
+              })
+            }
           }
         }
       });
@@ -279,7 +281,7 @@ export default {
 
       graph.on("combo:click", (evt) => {
         const { item } = evt;
-
+        item.toBack();
         const name = evt.target.get("name");
         const { id } = item.getModel();
         if (name === "edit-text-shape") {
@@ -295,7 +297,6 @@ export default {
 
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
-
         this.sortLayerOrder(() => {
           this.graph.emit('afterrender');
         })
@@ -314,8 +315,9 @@ export default {
         }
       })
 
-      // graph.on("combo:mouseenter", (evt) => {
-      // })
+      graph.on("combo:mousemove", (evt) => {
+        // console.log("🚀 ~ graph.on ~ evt:", evt)
+      })
 
       // graph.on("combo:mouseleave", (evt) => {
       // })
@@ -345,6 +347,7 @@ export default {
         }
       });
 
+
       window.onresize = () => {
         if (!graph || graph.get('destroyed')) return;
         const container = document.getElementById("mountNode");
@@ -353,8 +356,12 @@ export default {
       };
 
     },
+
     sortLayerOrder(fn) {
       setTimeout(() => {
+        // this.graph.getCombos()?.forEach(item => {
+        //   item.toBack();
+        // })
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })

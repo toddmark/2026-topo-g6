@@ -27,6 +27,7 @@
             v-model="form.style.fill"
             show-alpha
             @change="updateNodeInfo"
+            popper-class="combo-edit"
           ></el-color-picker>
         </el-form-item>
         <el-form-item label="节点图片">
@@ -184,6 +185,14 @@ export default {
 .pos-input {
   ::v-deep .el-input-number--mini {
     width: 85px;
+  }
+}
+</style>
+
+<style lang="scss">
+.combo-edit {
+  .el-color-dropdown__link-btn {
+    display: none;
   }
 }
 </style>

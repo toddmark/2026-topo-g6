@@ -3,7 +3,7 @@
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
         <el-form-item label="图元名称">
-          <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
+          <el-input :maxlength="50" @blur="updateNodeInfo" v-model="form.label"></el-input>
         </el-form-item>
         <el-form-item label="图元下标">
           <el-switch

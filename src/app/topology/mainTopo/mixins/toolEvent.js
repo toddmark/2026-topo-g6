@@ -104,6 +104,9 @@ export default {
           this.graph.zoomTo(1);
           this.graph.moveTo(0, 0);
           break;
+        case "fullscreen":
+          document.getElementById("mountNode").requestFullscreen();
+          break;
         case "adjust":
           this.graph.fitView(50);
           break;

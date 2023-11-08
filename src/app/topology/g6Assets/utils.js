@@ -30,6 +30,10 @@ const nodesToServer = (g6NodesData) => {
       tempItem.type = "";
     }
 
+    if (tempItem.config.isSubgraph) {
+      tempItem.type = "subgraph";
+    }
+
     if (tempItem.comboId) {
       if (tempItem.comboId.includes("temp")) {
         tempItem.tempParentId = tempItem.comboId;
@@ -67,7 +71,7 @@ const nodesToG6 = (serverNodesData) => {
       id: id.toString()
     };
 
-    if (item.type === 'node') {
+    if (['node', 'subgraph'].includes(item.type)) {
       if (config && config.nodeType) {
         node.type = config.nodeType;
       } else {

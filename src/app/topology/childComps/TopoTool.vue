@@ -42,6 +42,13 @@
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
+      <!-- 全屏 -->
+      <el-tooltip content="全屏" placement="bottom">
+        <span @click="clickToolItem('fullscreen')" class="tools-item">
+          <hite-svg-theme icon="#icon-quanping" />
+        </span>
+      </el-tooltip>
+
       <!-- 自适应 -->
       <el-tooltip content="自适应" placement="bottom">
         <span @click="clickToolItem('adjust')" class="tools-item">

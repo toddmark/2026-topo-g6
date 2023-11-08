@@ -341,16 +341,16 @@ export default {
 
       const graph = this.graph;
 
-      if (typeof window !== "undefined") {
-        const container = document.getElementById("mountNode");
-        window.onresize = () => {
-          if (!graph || graph.get("destroyed")) return;
-          if (!container || !container.scrollWidth || !container.scrollHeight)
-            return;
-
-          graph.changeSize(container.scrollWidth, container.scrollHeight);
-        };
-      }
+      graph.on("afterrender", () => {
+        setTimeout(() => {
+          this.graph.getNodes().forEach((item) => {
+            item.toFront();
+          });
+          this.graph.getCombos().forEach((item) => {
+            item.toBack();
+          });
+        }, 600);
+      });
 
       this.aftercreateedge();
 
@@ -454,13 +454,6 @@ export default {
 
       combos.forEach((item) => {
         isDelete = true;
-        const { nodes: childNodes, combos: childCombos } = item.getChildren();
-
-        childCombos.forEach((combo) => {
-          // const res = item.removeChild(combo);
-          this.graph.uncombo(combo);
-        });
-
         this.graph.uncombo(item);
       });
 
