@@ -14,7 +14,7 @@ function send(str) {
   }
 }
 
-function connect(samplingId, type) {
+function connect(samplingId, type, cb, mcb) {
   return new Promise((resolve, reject) => {
     url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
     sock = new SockJS(url, [], {
@@ -24,14 +24,15 @@ function connect(samplingId, type) {
     };
     stomp.connect(headers);
 
-    sock.onopen = function () {
+    sock.onopen = ()=> {
       console.log('onopen');
-      resolve("ws connect succeed");
+      cb();
     }
 
     sock.onmessage = (message) => {
       console.log('onmessage');
       console.log(message);
+      mcb(message);
     }
 
     sock.onclose = (e) => {

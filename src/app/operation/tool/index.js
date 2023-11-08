@@ -81,17 +81,24 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
-      toolExecutor.connect(1, this.act.tool.name).then(res => {
-        if (res.status == 200) {
-          this.addMessage("开始执行!");
-          this.act.started = true;
-        } else {
-          this.addMessage("执行失败:" + res.message);
-        }
-      }).catch(err => {
-        this.addMessage("执行失败:" + err);
-      })
+      toolExecutor.connect(1, this.act.tool.name, this.connected, this.addMessage)
+      // .then(res => {
+      //   if (res.status == 200) {
+      //     this.addMessage("开始执行!");
+      //     this.act.started = true;
+      //   } else {
+      //     this.addMessage("执行失败:" + res.message);
+      //   }
+      // }).catch(err => {
+      //   this.addMessage("执行失败:" + err);
+      // })
+    },
+    connected(){
+      this.addMessage("开始执行!");
+      
+      let str = JSON.stringify({ executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params });
+      console.log(str);
+      toolExecutor.send(str)
     },
     addMessage(message){
       this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";
