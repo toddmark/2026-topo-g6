@@ -95,6 +95,7 @@ export default {
     },
     connected(){
       this.addMessage("开始执行!");
+      this.act.started = true;
       
       // let str = JSON.stringify(this.act.params);
       // console.log(str);
