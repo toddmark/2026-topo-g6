@@ -27,6 +27,7 @@ const TopoNode = (options) => {
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
+
         if (showHalo && resourceId) {
           const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
           let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
@@ -46,8 +47,8 @@ const TopoNode = (options) => {
           }
           group.addShape('circle', {
             attrs: {
-              x: width / 2,
-              y: width / 2,
+              x: width / 2 + width / 2,
+              y: height / 2 + height / 12,
               r: width / 10 + width * 0.4,
               fill: color,
             },
@@ -57,8 +58,8 @@ const TopoNode = (options) => {
 
         group.addShape('image', {
           attrs: {
-            x: 0.5,
-            y: 0.5,
+            x: 0.5 + width / 2,
+            y: 0.5 + height / 12,
             width: width - 1,
             height: height - 1,
             img: 'ops/api/v1/icon/download/' + img,
@@ -94,43 +95,46 @@ const TopoNode = (options) => {
           });
         }
 
+        if (showLabel) {
+          const { text } = style;
+          group.addShape('rect', {
+            attrs: {
+              x: -1,
+              y: height + height / 6,
+              width: width + width + 2,
+              height: height / 3,
+              fill: "#3DB25E",
+              radius: [0, 0, 4, 4],
+            }
+          })
+          group.addShape('text', {
+            attrs: {
+              // ...style,
+              x: (width + width + 2) / 2,
+              y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: label,
+              fontSize: Math.round(width * 12 / 50),
+              fill: text?.color || labelColor || '#eee',
+            },
+            name: 'node-text-shape',
+          });
+        }
+
         const keyShape = group.addShape('rect', {
           attrs: {
-            width: width + 100,
-            height,
+            width: width + width,
+            height: height + height / 2,
             stroke: "#3DB25E",
+            lineWidth: 2,
+            radius: 4, // 左上、右上、右下、左下
             fill: "#000",
             fillOpacity: 0.1,
           },
           name: 'node-rect-shape',
           draggable: true,
         });
-
-        if (showLabel) {
-          const { text } = style;
-          group.addShape('rect', {
-            attrs: {
-              x: 0,
-              y: height,
-              width,
-              height: height/2,
-              fill: "#3DB25E",
-            }
-          })
-          group.addShape('text', {
-            attrs: {
-              // ...style,
-              x: width / 2,
-              y: Math.round(height + width * 16 / 50),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: label,
-              fontSize: Math.round(width * 14 / 50),
-              fill: text?.color || labelColor || '#eee',
-            },
-            name: 'node-text-shape',
-          });
-        }
         return keyShape;
       },
       /**
