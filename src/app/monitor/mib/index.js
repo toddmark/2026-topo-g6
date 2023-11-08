@@ -1,5 +1,6 @@
 import visitKeyService from "@/api/monitor/visitKeyService";
 import MibTree from '@/app/monitor/mib/components/mibTree.vue'
+import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
 import toolExecutor from '@/api/operation/toolExecutor.js';
 import { randomName } from "@/utils";
@@ -7,7 +8,8 @@ import { randomName } from "@/utils";
 export default {
     name: "mib",
     components: {
-      MibTree
+      MibTree,
+      SamplingSelect
     },
     data(){
       return {
@@ -43,7 +45,7 @@ export default {
         testForm: {
           oid: '',
           port: 161,
-          ip: '',
+          ipAddress: '',
           version: null,
           handlerType: 1,
           readCommunity: null,
@@ -66,7 +68,7 @@ export default {
           port: [
             { required: true, message: '请输入端口', trigger: 'blur' }
           ],
-          ip: [
+          ipAddress: [
             { required: true, message: '请输入IP地址', trigger: 'blur' }
           ],
           readCommunity: [
@@ -125,7 +127,6 @@ export default {
           tableHeight: 400,
           stripe: false
         },
-        samplingId: null
       }
 
     },
@@ -252,6 +253,9 @@ export default {
           return mibService.getMibFileDetail(id).then( res => {
             if(res.status == 200) {
               this.form = res.data
+              if(this.form.baseInfo && this.form.baseInfo.requires != null) {
+                this.form.baseInfo.requires = JSON.parse(this.form.baseInfo.requires)
+              }
               this.originCategory = this.form.category
             } else {
               this.$message.error(res.message);
@@ -278,7 +282,7 @@ export default {
         this.testForm = {
           oid: '',
           port: 161,
-          ip: '',
+          ipAddress: '',
           version: null,
           handlerType: 1,
           readCommunity: null,
@@ -308,30 +312,38 @@ export default {
           if (valid) {
             this.testForm.topic = 'mib-test' + randomName(12)
             this.listenTest = true
-            mibService.mibTest(this.testForm).then(res => {
-              if(res.status === 200) {
-              } else {
-                this.listenTest = false
-                this.$message.error(res.message)
-              }
-            }).catch(err => {
-              this.listenTest = false
-            })
+            this.test1()
+
+            // mibService.mibTest(this.testForm.appId, this.testForm, (data, flag) => {
+
+            // }).then(res => {
+            //   if(res.status === 200) {
+            //   } else {
+            //     this.listenTest = false
+            //     this.$message.error(res.message)
+            //   }
+            // }).catch(err => {
+            //   this.listenTest = false
+            // })
           } else {
             return false;
           }
         });
       },
       test1(){
-        toolExecutor.connect(this.samplingId, "snmp", this.connected, this.disconnected, this.onMsg)
+        toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
       },
       connected(){
-        toolExecutor.send(this.act.params);
+        toolExecutor.send(this.testForm);
       },
       disconnected(e){
+
       },
       onMsg(msg){
         let data = JSON.parse(msg);
+        this.receiveResult(data)
+        console.log(msg);
+        // {"content":"finished","progress":"end"}
       },      
       closeTestDialog() {
         this.dialogTestVisible = false
@@ -341,7 +353,7 @@ export default {
         this.testForm = {
           oid: '',
           port: 161,
-          ip: '',
+          ipAddress: '',
           version: null,
           handlerType: 1,
           readCommunity: null,
@@ -362,19 +374,20 @@ export default {
         }
         this.closeVisitKey()
       },
-      receiveResult(data) {
-        console.log('receive test topic data:', data);
-        const len = data[this.testForm.topic].length
-        let finalData = data[this.testForm.topic]
+      receiveResult(finalData) {
+        // console.log('receive test topic data:', data);
+        // const len = data[this.testForm.topic].length
+        // let finalData = data[this.testForm.topic]
+
         let tableDataStr = null
-        if(data[this.testForm.topic][len - 1] == this.testForm.topic + 'finish') {
+        if(finalData[len - 1] == this.testForm.topic + 'finish') {
           this.listenTest = false
           let slice = 1
-          if(len > 1 && data[this.testForm.topic][len - 2].startsWith(this.testForm.topic+ 'table@')) {
-            tableDataStr = data[this.testForm.topic][len - 2].substr(this.testForm.topic.length + 6)
+          if(len > 1 && finalData[len - 2].startsWith(this.testForm.topic+ 'table@')) {
+            tableDataStr = finalData[len - 2].substr(this.testForm.topic.length + 6)
             slice++
           }
-          finalData = data[this.testForm.topic].slice(0, len - slice)
+          finalData = finalData.slice(0, len - slice)
         }
         if(this.testResult[this.testForm.topic] == null) {
           this.testResult[this.testForm.topic] = []

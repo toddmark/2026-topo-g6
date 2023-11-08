@@ -214,9 +214,8 @@
           </hite-row>
           <hite-row>
             <el-col :span="12">
-              <hite-form-item label="IP地址" prop="ip">
-                <!-- <hite-ip v-model="testForm.ip"></hite-ip> -->
-                <hite-ip-range v-model="testForm.ip" modes="ip" default-mode="ip"></hite-ip-range>
+              <hite-form-item label="IP地址" prop="ipAddress">
+                <hite-ip-range v-model="testForm.ipAddress" modes="ip" default-mode="ip"></hite-ip-range>
               </hite-form-item>
             </el-col>
             <el-col :span="12">
@@ -282,6 +281,11 @@
                 ></hite-input>
               </hite-form-item>
             </el-col>
+            <hite-form-item label="采集器">
+              <el-col :span="12">
+                <sampling-select v-model="testForm.appId"/>
+              </el-col>
+            </hite-form-item>
           </hite-row>
           <hite-row v-if="testForm.version == 3">
             <hite-col :span="12">
@@ -475,7 +479,7 @@
         <hite-button type="primary" @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" :topics="testForm.topic" v-if="listenTest" @beep="receiveResult"></hite-beeper>
+    <!-- <hite-beeper type="websocket" :topics="testForm.topic" v-if="listenTest" @beep="receiveResult"></hite-beeper> -->
   </div>
 </template>
 
