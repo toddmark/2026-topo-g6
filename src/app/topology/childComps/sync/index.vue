@@ -121,7 +121,7 @@ export default {
   },
   methods: {
     loadSync() {
-      getDiff(this.id).then((res) => {
+      getDiff(this.id, [], []).then((res) => {
         if (res.status == 200) {
           this.resources = res.data;
         } else {

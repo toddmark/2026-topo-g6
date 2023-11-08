@@ -16,27 +16,26 @@ function send(str) {
 
 function connect(samplingId, type) {
   return new Promise((resolve, reject) => {
-    if (!url) {
-      url = server.getServer().monitor + "/tool/" + samplingId + "/" + type;
-    }
+    url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
     sock = new SockJS(url, [], {
     });
     stomp = Stomp.over(sock);
     let headers = {
     };
     stomp.connect(headers);
+
     sock.onopen = function () {
-      debugger;
-      console.log('已连接');
+      console.log('onopen');
       resolve("ws connect succeed");
     }
 
     sock.onmessage = (message) => {
-            console.log(message);
+      console.log('onmessage');
+      console.log(message);
     }
 
     sock.onclose = (e) => {
-            console.log('已关闭');
+      console.log('onclose');
       console.log(e);
     };
   });

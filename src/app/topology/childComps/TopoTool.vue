@@ -182,6 +182,7 @@
             />
           </span>
         </el-tooltip>
+        <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0"> -->
         <el-tooltip content="同步" placement="bottom">
           <el-badge :value="diffs" class="item" :hidden="diffs == 0">
             <span @click="clickToolItem('sync')" class="tools-item">

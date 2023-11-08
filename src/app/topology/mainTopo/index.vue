@@ -473,20 +473,24 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
         this.getTopologyData(id);
-        countDiff(id)
-          .then((res) => {
-            if (res.status == 200) {
-              this.$refs["topoTool"].diffs = res.data;
-            } else {
-              this.$error("读取失败", res);
-            }
-          })
-          .catch((err) => {
-            console.log(err);
-          });
+        this.setDiffCount(id);
       }
     },
+    setDiffCount(id){
+      this.$refs["topoTool"].diffs = 0;
+      if(this.syncSet !=null && this.syncSet.syncElement == true &&  this.syncSet.syncAll != true && this.syncSet.syncRule != null && this.syncSet.syncRule.length > 0 ){
 
+        countDiff(id, this.syncSet.syncRule, []).then((res) => {
+          if (res.status == 200) {
+            this.$refs["topoTool"].diffs = res.data;
+          } else {
+            this.$error("读取失败", res);
+          }
+        }).catch((err) => {
+          console.log(err);
+        });
+      }
+    },
     updateNodeInfo(nodeData) {
       this.unSaveChange = true;
       const item = this.graph.findById(this.editId);
