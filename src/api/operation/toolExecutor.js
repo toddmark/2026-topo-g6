@@ -32,7 +32,7 @@ function connect(samplingId, type, scb, fcb, mcb) {
 
     sock.onmessage = (message) => {
       console.log('onmessage');
-      console.log(data);
+      console.log(message);
       if(message.type == "message"){
         let data = message.data;
         mcb(data);
