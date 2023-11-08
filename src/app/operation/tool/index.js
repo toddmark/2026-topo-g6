@@ -81,7 +81,7 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      toolExecutor.connect(1, this.act.tool.name, this.connected, this.disconnected,this.addMessage)
+      toolExecutor.connect(1, this.act.tool.name, this.connected, this.disconnected,this.onMsg)
       // .then(res => {
       //   if (res.status == 200) {
       //     this.addMessage("开始执行!");
@@ -103,6 +103,10 @@ export default {
     disconnected(e){
       this.addMessage("执行完成!");
       this.act.started = false;      
+    },
+    onMsg(msg){
+      let data = JSON.parse(msg);
+      this.addMessage(data.content);
     },
     addMessage(message){
       this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";
