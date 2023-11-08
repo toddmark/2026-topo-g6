@@ -81,7 +81,7 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      toolExecutor.connect(1, this.act.tool.name, this.connected, this.disconnected,this.onMsg)
+      toolExecutor.connect(this.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg)
       // .then(res => {
       //   if (res.status == 200) {
       //     this.addMessage("开始执行!");

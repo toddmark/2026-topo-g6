@@ -1,6 +1,7 @@
 import visitKeyService from "@/api/monitor/visitKeyService";
 import MibTree from '@/app/monitor/mib/components/mibTree.vue'
 import mibService from "@/api/monitor/mibService.js";
+import toolExecutor from '@/api/operation/toolExecutor.js';
 import { randomName } from "@/utils";
 
 export default {
@@ -123,7 +124,8 @@ export default {
           columns: [],
           tableHeight: 400,
           stripe: false
-        }
+        },
+        samplingId: null
       }
 
     },
@@ -320,6 +322,17 @@ export default {
           }
         });
       },
+      test1(){
+        toolExecutor.connect(this.samplingId, "snmp", this.connected, this.disconnected, this.onMsg)
+      },
+      connected(){
+        toolExecutor.send(this.act.params);
+      },
+      disconnected(e){
+      },
+      onMsg(msg){
+        let data = JSON.parse(msg);
+      },      
       closeTestDialog() {
         this.dialogTestVisible = false
         this.testResult = {}
