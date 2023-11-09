@@ -344,7 +344,7 @@ export default {
       },
       onMsg(msg){
         let data = JSON.parse(msg);
-        this.receiveResult(data)
+        this.receiveResult(data.content)
         console.log(msg);
         // {"content":"finished","progress":"end"}
       },      
