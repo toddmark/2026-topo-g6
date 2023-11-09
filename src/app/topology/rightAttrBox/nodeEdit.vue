@@ -313,7 +313,7 @@ export default {
         } else {
           config.subgraph = {};
         }
-        if (config.contextMenuInfo.length > 0) {
+        if (config?.contextMenuInfo.length > 0) {
           this.rightMenuDefaultCheckedKeys = config.contextMenuInfo
             .filter((item) => item.checked)
             .map((item) => item.id);
@@ -358,7 +358,6 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
-      console.log("🚀 ~ resourceChange ~ val:", val);
       const { metaClass, icon, label } = val;
       if (id === undefined) {
         this.form.resourceId = null;

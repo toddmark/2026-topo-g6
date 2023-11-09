@@ -14,7 +14,7 @@ const tooltip = () => {
       }
       const model = evt.item.getModel();
       if (evt.target.cfg.name === 'node-image-shape' && model.resourceId) {
-        if (model.config.tipInfo.length) {
+        if (model.config.tipInfo?.length) {
           return true;
         }
       }

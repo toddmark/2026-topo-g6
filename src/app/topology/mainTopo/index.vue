@@ -197,6 +197,7 @@ export default {
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
+        theme: this.$$theme,
       });
       registryTopoCombo({
         toolRef: this.$refs["topoTool"],
@@ -475,8 +476,7 @@ export default {
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
-        this.getTopologyData(id, () => {
-        });
+        this.getTopologyData(id, () => {});
       }
     },
     setDiffCount() {
@@ -490,8 +490,12 @@ export default {
       ) {
         const nodes = this.graph.getNodes();
         let ids = [];
-        for(let node of nodes){
-          if(node._cfg != null && node._cfg.model != null && node._cfg.model.resourceId != null){
+        for (let node of nodes) {
+          if (
+            node._cfg != null &&
+            node._cfg.model != null &&
+            node._cfg.model.resourceId != null
+          ) {
             ids.push(node._cfg.model.resourceId);
           }
         }
@@ -526,6 +530,10 @@ export default {
           item.unlock();
         }
         this.config.backgroundSet.floatImg = nodeData;
+      }
+
+      if (newModel.resourceId) {
+        console.log("!!!", newModel.resourceId);
       }
 
       this.graph.updateItem(item, newModel);
@@ -664,11 +672,11 @@ export default {
   },
   watch: {
     syncSet: {
-      handler(val){
+      handler(val) {
         this.setDiffCount();
       },
-    }
-  }
+    },
+  },
 };
 </script>
 

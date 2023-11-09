@@ -123,7 +123,7 @@ export default {
         // 处理 tooltip 中的数据展示
         const { config, resourceId } = item.getModel();
         const mode = graph.getCurrentMode();
-        if (resourceId && mode === 'default') {
+        if (resourceId && mode === 'default' && config.tipInfo) {
           try {
             const params = config.tipInfo.map(item => {
               return item.name
@@ -234,7 +234,8 @@ export default {
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
-        const node = evt.item;
+        const { item: node } = evt;
+        console.log("🚀 ~ graph.on ~ node:", node, this.graph)
         if (currentMode === "default") {
           // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }

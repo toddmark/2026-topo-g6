@@ -2,7 +2,7 @@
 import G6 from "@antv/g6";
 
 const TopoNode = (options) => {
-  const { labelColor } = options;
+  const { labelColor, theme } = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -43,8 +43,8 @@ const TopoNode = (options) => {
             } else if (val >= max) {
               color = colorList[2];
             }
-            console.info('val min max', val, min, max);
           }
+
           group.addShape('circle', {
             attrs: {
               x: width / 2 + width / 2,
@@ -129,7 +129,7 @@ const TopoNode = (options) => {
             stroke: "#3DB25E",
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
-            fill: "#000",
+            fill: theme === "dark" ? "#000" : "#fff",
             fillOpacity: 0.1,
           },
           name: 'node-rect-shape',
