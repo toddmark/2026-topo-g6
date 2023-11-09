@@ -412,7 +412,7 @@ export default {
             width: 100,
           }))
         }
-        this.$forceUpdate()
+        // this.$forceUpdate()
       },
       handlerTypeChange() {
         this.testResult = []
