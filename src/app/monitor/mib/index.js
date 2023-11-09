@@ -343,9 +343,9 @@ export default {
         this.started = false; 
       },
       onMsg(msg){
+        console.log('onMsg:', msg);
         let data = JSON.parse(msg);
         this.receiveResult(data.content)
-        console.log(msg);
         // {"content":"finished","progress":"end"}
       },      
       closeTestDialog() {
