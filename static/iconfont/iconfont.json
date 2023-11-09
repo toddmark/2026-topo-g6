@@ -6,6 +6,34 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38031797",
+      "name": "全屏-1",
+      "font_class": "quanping-1",
+      "unicode": "e686",
+      "unicode_decimal": 59014
+    },
+    {
+      "icon_id": "38031798",
+      "name": "全屏-2",
+      "font_class": "quanping-2",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "38031479",
+      "name": "同步-1",
+      "font_class": "tongbu-1",
+      "unicode": "e684",
+      "unicode_decimal": 59012
+    },
+    {
+      "icon_id": "38031478",
+      "name": "同步-2",
+      "font_class": "tongbu-2",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
       "icon_id": "38028391",
       "name": "搜索",
       "font_class": "search",
