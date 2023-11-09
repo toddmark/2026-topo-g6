@@ -475,12 +475,10 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
         this.getTopologyData(id, () => {
-          this.setDiffCount(id);
         });
       }
     },
-
-    setDiffCount(id) {
+    setDiffCount() {
       this.$refs["topoTool"].diffs = 0;
       if (
         this.syncSet != null &&
@@ -489,7 +487,14 @@ export default {
         this.syncSet.syncRule != null &&
         this.syncSet.syncRule.length > 0
       ) {
-        countDiff(id, this.syncSet.syncRule, [])
+        const nodes = this.graph.getNodes();
+        let ids = [];
+        for(let node of nodes){
+          if(node._cfg != null && node._cfg.model != null && node._cfg.model.resourceId != null){
+            ids.push(node._cfg.model.resourceId);
+          }
+        }
+        countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
           .then((res) => {
             if (res.status == 200) {
               this.$refs["topoTool"].diffs = res.data;
@@ -656,6 +661,13 @@ export default {
       }
     },
   },
+  watch: {
+    syncSet: {
+      handler(val){
+        this.setDiffCount();
+      },
+    }
+  }
 };
 </script>
 

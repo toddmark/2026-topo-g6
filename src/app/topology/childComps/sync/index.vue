@@ -189,12 +189,12 @@ export default {
 
         x += 200;
         if ((i % 10) == 0) {
-          y += 100;
+          y += 150;
           x = 200;
         }
       let id = this.randomName();
         let node = {
-          id: id,
+          id: `temp_${id}`,
           config: {},
           height: 50,
           img: this.__getResourceIcon(resource),

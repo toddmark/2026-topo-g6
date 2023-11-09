@@ -3,7 +3,11 @@
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
         <el-form-item label="图元名称">
-          <el-input :maxlength="50" @blur="updateNodeInfo" v-model="form.label"></el-input>
+          <el-input
+            :maxlength="50"
+            @blur="updateNodeInfo"
+            v-model="form.label"
+          ></el-input>
         </el-form-item>
         <el-form-item label="图元下标">
           <el-switch
@@ -354,12 +358,23 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
+      console.log("🚀 ~ resourceChange ~ val:", val);
+      const { metaClass, icon, label } = val;
       if (id === undefined) {
         this.form.resourceId = null;
         this.form.resourceClass = "";
       } else {
-        this.form.resourceClass = val.metaClass;
+        this.form.resourceClass = metaClass;
       }
+
+      if (icon) {
+        this.form.img = icon;
+      }
+
+      if (label) {
+        this.form.label = label;
+      }
+
       this.updateNodeInfo();
     },
     performanceSet(val) {

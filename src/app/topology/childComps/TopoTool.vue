@@ -45,7 +45,9 @@
       <!-- 全屏 -->
       <el-tooltip content="全屏" placement="bottom">
         <span @click="clickToolItem('fullscreen')" class="tools-item">
-          <hite-svg-theme icon="#icon-quanping" />
+          <hite-svg-theme
+            :icon="{ dark: '#icon-quanping-2', light: '#icon-quanping-1' }"
+          />
         </span>
       </el-tooltip>
 
@@ -182,14 +184,13 @@
             />
           </span>
         </el-tooltip>
-        <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0"> -->
-        <el-tooltip content="同步" placement="bottom">
-          <el-badge :value="diffs" class="item" :hidden="diffs == 0">
+        <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
+          <el-badge :value="diffs" class="item">
             <span @click="clickToolItem('sync')" class="tools-item">
               <hite-svg-theme
                 :icon="{
-                  dark: '#icon-fuzhi',
-                  light: '#icon-fuzhi',
+                  dark: '#icon-tongbu-1',
+                  light: '#icon-tongbu-2',
                 }"
               />
             </span>
