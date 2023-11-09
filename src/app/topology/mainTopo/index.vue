@@ -119,8 +119,7 @@ export default {
     try {
       const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
       if (node && node.isLeaf) {
-        this.currentTopoId = node.id;
-        this.getTopologyData(node.id);
+        this.changeCurrentTopo(node.id);
       }
     } catch (error) {
       console.error("error", error);
@@ -154,7 +153,7 @@ export default {
   updated() {},
 
   methods: {
-    async getTopologyData(id) {
+    async getTopologyData(id, fn) {
       this.loading = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
@@ -186,6 +185,9 @@ export default {
       this.topoData.combos = combosToG6(data.elements, this.config);
       this.topoData.nodes = nodesToG6(data.elements);
       this.initG6();
+      if (typeof fn === "function") {
+        fn();
+      }
     },
 
     initG6() {
@@ -343,10 +345,10 @@ export default {
 
       graph.on("afterrender", () => {
         setTimeout(() => {
-          this.graph.getNodes().forEach((item) => {
+          this.graph.getNodes()?.forEach((item) => {
             item.toFront();
           });
-          this.graph.getCombos().forEach((item) => {
+          this.graph.getCombos()?.forEach((item) => {
             item.toBack();
           });
         }, 600);
@@ -472,23 +474,32 @@ export default {
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
-        this.getTopologyData(id);
-        this.setDiffCount(id);
+        this.getTopologyData(id, () => {
+          this.setDiffCount(id);
+        });
       }
     },
-    setDiffCount(id){
-      this.$refs["topoTool"].diffs = 0;
-      if(this.syncSet !=null && this.syncSet.syncElement == true &&  this.syncSet.syncAll != true && this.syncSet.syncRule != null && this.syncSet.syncRule.length > 0 ){
 
-        countDiff(id, this.syncSet.syncRule, []).then((res) => {
-          if (res.status == 200) {
-            this.$refs["topoTool"].diffs = res.data;
-          } else {
-            this.$error("读取失败", res);
-          }
-        }).catch((err) => {
-          console.log(err);
-        });
+    setDiffCount(id) {
+      this.$refs["topoTool"].diffs = 0;
+      if (
+        this.syncSet != null &&
+        this.syncSet.syncElement == true &&
+        this.syncSet.syncAll != true &&
+        this.syncSet.syncRule != null &&
+        this.syncSet.syncRule.length > 0
+      ) {
+        countDiff(id, this.syncSet.syncRule, [])
+          .then((res) => {
+            if (res.status == 200) {
+              this.$refs["topoTool"].diffs = res.data;
+            } else {
+              this.$error("读取失败", res);
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+          });
       }
     },
     updateNodeInfo(nodeData) {
