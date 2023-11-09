@@ -10,6 +10,9 @@ export default {
     discoveryDialog
   },
   computed: {
+    notAbstract(){
+      return this.current.abstraction == "0";
+    }
   },
   created() {
   },
@@ -140,6 +143,10 @@ export default {
         this.openResourceDiscovery(row);
       } else if (action == "edit") {
         this.editAction(row);
+      }else if (action == "start") {
+        this.start(row);
+      } else if (action == "stop") {
+        this.stop(row);
       } else if (action == "delete") {
         this.$confirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
@@ -151,11 +158,35 @@ export default {
         })
       }
     },
+    start(row){
+      let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
+      formDataService.save(this.formName, data).then(res => {
+        if(res.status == 200){
+          this.$success("启用成功");
+        }else{
+          this.$error("启用失败", res);
+        }
+      }).catch(err => {
+        this.$error("启用失败", err);
+      })
+    },
+    stop(row){
+      let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
+      formDataService.save(this.formName, data).then(res => {
+        if(res.status == 200){
+          this.$success("停用成功");
+        }else{
+          this.$error("停用失败", res);
+        }
+      }).catch(err => {
+        this.$error("停用失败", err);
+      })
+    },
     validateDiscovery(data){
-      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')) {
-        return false;
-      }else{
+      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'Device')) {
         return true;
+      }else{
+        return false;
       }
     },
     editAction(row) {
@@ -183,10 +214,15 @@ export default {
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
-
               let operation = {
                 actions: [
                   { name: "dicovery", label: "发现", icon: "&#xe67b;", hide:true, act: this.rowAction, validate: this.validateDiscovery },
+                  {label: "启用", icon: "start", act: this.rowAction, hide: true, validate:(row, index)=>{
+                    return row.monitorState == "0";
+                  }},
+                  {label: "停用", icon: "stop", act: this.rowAction, hide: true, validate:(row, index)=>{
+                    return row.monitorState == "1";
+                  }},
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
                   { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
               };

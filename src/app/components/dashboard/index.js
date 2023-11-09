@@ -41,7 +41,8 @@ export default {
   props: {
     dashboardName: null,
     inSight: {
-      type: Boolean
+      type: Boolean,
+      default: true
     },
     params: {
       type: Object,

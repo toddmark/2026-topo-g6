@@ -29,7 +29,8 @@ export default {
       },
     },
     inSight: {
-      type: Boolean
+      type: Boolean,
+      default: true
     },
     readonly: {
       type: Boolean,

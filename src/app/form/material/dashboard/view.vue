@@ -26,7 +26,8 @@ export default {
     data: {
     },
     inSight:{
-      type: Boolean
+      type: Boolean,
+      default: true
     },
     hidden: {
       type: Boolean,

@@ -60,18 +60,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <!-- <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="告警频率" prop="interval">
-                      <hite-select v-model="form.interval" enum="monitor_detector_interval" :ignore="[0]" disabled></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="状态频率" prop="catInterval">
-                      <hite-select v-model="form.catInterval" enum="monitor_detector_interval" disabled></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row> -->
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="人工恢复" prop="manualRecover">
