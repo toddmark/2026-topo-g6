@@ -45,7 +45,9 @@
       <!-- 全屏 -->
       <el-tooltip content="全屏" placement="bottom">
         <span @click="clickToolItem('fullscreen')" class="tools-item">
-          <hite-svg-theme icon="#icon-quanping" />
+          <hite-svg-theme
+            :icon="{ dark: '#icon-quanping-2', light: '#icon-quanping-1' }"
+          />
         </span>
       </el-tooltip>
 
