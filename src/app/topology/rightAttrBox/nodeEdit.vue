@@ -296,7 +296,7 @@ export default {
 
   methods: {
     updateForm(item) {
-      // console.log("🚀 ~ updateForm ~ item:", item);
+      console.log("🚀 ~ updateForm ~ item:", item);
       if (item) {
         // this.nodeInfo = item;
         this.form = {
