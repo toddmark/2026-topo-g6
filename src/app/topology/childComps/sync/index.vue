@@ -199,7 +199,7 @@ export default {
           height: 50,
           img: this.__getResourceIcon(resource),
           label: resource.label,
-          name: resource.name,
+          // name: resource.name,
           parentId: 0,
           resourceClass: resource.metaClass,
           resourceId: resource.id,
