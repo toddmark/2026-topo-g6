@@ -199,7 +199,7 @@
     </left-right-template>
     <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false">
       <div class="dialog-wrapper">
-        <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" class="dialog-form">
+        <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" :disabled="started" class="dialog-form">
           <hite-row>
             <el-col :span="12">
               <hite-form-item label="OID" prop="oid">
@@ -261,31 +261,6 @@
                 </hite-radio-group>
               </hite-form-item>
             </el-col>
-          </hite-row>
-          <hite-row v-if="testForm.version == 1 || testForm.version == 2">
-            <el-col :span="12" v-if="testForm.handlerType != 4">
-              <hite-form-item label="共同体名" prop="readCommunity">
-                <hite-input
-                  v-model="testForm.readCommunity"
-                  placeholder="请输入"
-                  maxlength="50"
-                ></hite-input>
-              </hite-form-item>
-            </el-col>
-            <el-col :span="12" v-else>
-              <hite-form-item label="共同体名" prop="writeCommunity">
-                <hite-input
-                  v-model="testForm.writeCommunity"
-                  placeholder="请输入"
-                  maxlength="50"
-                ></hite-input>
-              </hite-form-item>
-            </el-col>
-            <hite-form-item label="采集器">
-              <el-col :span="12">
-                <sampling-select v-model="testForm.appId"/>
-              </el-col>
-            </hite-form-item>
           </hite-row>
           <hite-row v-if="testForm.version == 3">
             <hite-col :span="12">
@@ -388,14 +363,39 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row v-if="testResult[testForm.topic] != null">
+          <hite-row>
+            <el-col :span="12" v-if="(testForm.version == 1 || testForm.version == 2) && testForm.handlerType != 4">
+              <hite-form-item label="共同体名" prop="readCommunity">
+                <hite-input
+                  v-model="testForm.readCommunity"
+                  placeholder="请输入"
+                  maxlength="50"
+                ></hite-input>
+              </hite-form-item>
+            </el-col>
+            <el-col :span="12" v-else-if="testForm.version == 1 || testForm.version == 2">
+              <hite-form-item label="共同体名" prop="writeCommunity">
+                <hite-input
+                  v-model="testForm.writeCommunity"
+                  placeholder="请输入"
+                  maxlength="50"
+                ></hite-input>
+              </hite-form-item>
+            </el-col>
+            <el-col :span="12">
+              <hite-form-item label="采集器" prop="appId">
+                <sampling-select v-model="testForm.appId"/>
+              </hite-form-item>
+            </el-col>
+          </hite-row>
+          <hite-row v-if="testResult != null && testResult.length > 0">
             <el-tabs type="card" class="mib-card" ref="mibCard">
               <el-tab-pane label="执行日志">
                 <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
                   <div style="height: 400px; overflow:auto;">
                     <span style="overflow-wrap: break-word; 
                       font-size: 14px; text-align: left; line-height: 22px;">
-                      <template v-for="(message, index) in testResult[testForm.topic]">
+                      <template v-for="(message, index) in testResult">
                         <span :style="$$theme == 'dark'?{'color': '#FFFFFF'}:{}" :key="index">{{ message}}<br /></span>
                       </template>
                     </span>
@@ -403,11 +403,11 @@
                   </div>
                 </div>
               </el-tab-pane>
-              <el-tab-pane label="执行结果" v-if="currNode.data.nodeType == 1 || currNode.data.nodeType == 3">
+              <el-tab-pane label="执行结果" v-if="testForm.handlerType == 3 &&(currNode.data.nodeType == 1 || currNode.data.nodeType == 3)">
                 <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
                   <div style="height: 400px; overflow:auto;">
                     <hite-static-table
-                      :value="testResultTable[testForm.topic]"
+                      :value="testResultTable"
                       :config="testResultTableConfig"
                     >
                     </hite-static-table>
@@ -420,7 +420,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeTestDialog">取消</hite-button>
-        <hite-button type="primary" @click="test">执行</hite-button>
+        <hite-button type="primary" :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%">
@@ -479,7 +479,6 @@
         <hite-button type="primary" @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
-    <!-- <hite-beeper type="websocket" :topics="testForm.topic" v-if="listenTest" @beep="receiveResult"></hite-beeper> -->
   </div>
 </template>
 

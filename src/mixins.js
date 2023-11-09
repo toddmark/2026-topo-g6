@@ -332,7 +332,7 @@ Vue.mixin({
     __getResourceIcon(resource) {
       let icon  = resource.icon;
       if(icon == null || icon == ""){
-        return __getMetaIcon(resource.metaClass);
+        return this.__getMetaIcon(resource.metaClass);
       }else{
         return icon;
       }
