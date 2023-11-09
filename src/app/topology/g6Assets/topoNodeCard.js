@@ -52,7 +52,7 @@ const TopoNode = (options) => {
               r: width / 10 + width * 0.4,
               fill: color,
             },
-            name: 'circle-shape',
+            name: 'card-circle-shape',
           });
         }
 
@@ -64,7 +64,7 @@ const TopoNode = (options) => {
             height: height - 1,
             img: 'ops/api/v1/icon/download/' + img,
           },
-          name: 'node-image-shape',
+          name: 'card-node-image-shape',
           draggable: true,
         });
 
@@ -78,7 +78,7 @@ const TopoNode = (options) => {
               symbol: 'circle',
             },
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'alarm-marker-shape',
+            name: 'card-alarm-marker-shape',
           });
           group.addShape('text', {
             attrs: {
@@ -91,7 +91,7 @@ const TopoNode = (options) => {
               fontSize: Math.round(width * 12 / 50),
             },
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'alarm-text-shape',
+            name: 'card-alarm-text-shape',
           });
         }
 
@@ -118,7 +118,7 @@ const TopoNode = (options) => {
               fontSize: Math.round(width * 12 / 50),
               fill: text?.color || labelColor || '#eee',
             },
-            name: 'node-text-shape',
+            name: 'card-node-text-shape',
           });
         }
 
@@ -132,7 +132,7 @@ const TopoNode = (options) => {
             fill: theme === "dark" ? "#000" : "#fff",
             fillOpacity: 0.1,
           },
-          name: 'node-rect-shape',
+          name: 'card-node-rect-shape',
           draggable: true,
         });
         return keyShape;
