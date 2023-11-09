@@ -162,6 +162,7 @@ export default {
       let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
       formDataService.save(this.formName, data).then(res => {
         if(res.status == 200){
+          this.$refs.table.reloadData();
           this.$success("启用成功");
         }else{
           this.$error("启用失败", res);
@@ -174,6 +175,7 @@ export default {
       let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
       formDataService.save(this.formName, data).then(res => {
         if(res.status == 200){
+          this.$refs.table.reloadData();
           this.$success("停用成功");
         }else{
           this.$error("停用失败", res);
@@ -217,10 +219,10 @@ export default {
               let operation = {
                 actions: [
                   { name: "dicovery", label: "发现", icon: "&#xe67b;", hide:true, act: this.rowAction, validate: this.validateDiscovery },
-                  {label: "启用", icon: "start", act: this.rowAction, hide: true, validate:(row, index)=>{
+                  { name: "start", label: "启用", icon: "start", act: this.rowAction, hide: true, validate:(row, index)=>{
                     return row.monitorState == "0";
                   }},
-                  {label: "停用", icon: "stop", act: this.rowAction, hide: true, validate:(row, index)=>{
+                  { name: "stop", label: "停用", icon: "stop", act: this.rowAction, hide: true, validate:(row, index)=>{
                     return row.monitorState == "1";
                   }},
                   { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },

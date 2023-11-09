@@ -300,7 +300,6 @@ export default {
     },
     "config.total": {
       handler(val) {
-        // debugger;
       },
       deep: true
     },
