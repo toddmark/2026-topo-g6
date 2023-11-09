@@ -367,12 +367,14 @@ export default {
         this.form.resourceClass = metaClass;
       }
 
-      if (icon) {
-        this.form.img = icon;
-      }
+      if (this.form.label.includes("未命名")) {
+        if (icon) {
+          this.form.img = icon;
+        }
 
-      if (label) {
-        this.form.label = label;
+        if (label) {
+          this.form.label = label;
+        }
       }
 
       this.updateNodeInfo();
