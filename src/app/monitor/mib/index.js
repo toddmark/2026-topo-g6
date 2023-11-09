@@ -314,26 +314,10 @@ export default {
             this.testResult = []
             this.testResultTable = []
             toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
-            // this.test1()
-
-            // mibService.mibTest(this.testForm.appId, this.testForm, (data, flag) => {
-
-            // }).then(res => {
-            //   if(res.status === 200) {
-            //   } else {
-            //     this.listenTest = false
-            //     this.$message.error(res.message)
-            //   }
-            // }).catch(err => {
-            //   this.listenTest = false
-            // })
           } else {
             return false;
           }
         });
-      },
-      test1(){
-        toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
       },
       connected(){
         this.started = true;
@@ -343,12 +327,10 @@ export default {
         this.started = false; 
       },
       onMsg(msg){
-        console.log('onMsg:', msg);
         let data = JSON.parse(msg);
         if(data.progress == 'processing') {
           this.receiveResult(data.content)
         }
-        // {"content":"finished","progress":"end"}
       },      
       closeTestDialog() {
         this.dialogTestVisible = false
@@ -380,39 +362,27 @@ export default {
         this.closeVisitKey()
       },
       receiveResult(finalData) {
-        // console.log('receive test topic data:', data);
-        // const len = data[this.testForm.topic].length
-        // let finalData = data[this.testForm.topic]
         let tableDataStr = null
-        // if(finalData[len - 1] == 'finish') {
-        //   // this.listenTest = false
-        //   let slice = 1
-        //   if(len > 1 && finalData[len - 2].startsWith('table@')) {
-        //     tableDataStr = finalData[len - 2].substr(6)
-        //     slice++
-        //   }
-        //   finalData = finalData.slice(0, len - slice)
-        // }
         if(finalData.startsWith('table@')) {
           tableDataStr = finalData.substr(6)
+          if(this.testResultTable == null) {
+            this.testResultTable = []
+          }
+          if(tableDataStr != null && tableDataStr != '') {
+            let tableData = JSON.parse(tableDataStr)
+            this.testResultTable = tableData.objects? tableData.objects: []
+            this.testResultTableConfig.columns = tableData.columns.map(col => ({
+              name: col,
+              label: col,
+              width: 100,
+            }))
+          }
+        } else {
+          if(this.testResult == null) {
+            this.testResult = []
+          }
+          this.testResult.push(finalData)
         }
-        if(this.testResult == null) {
-          this.testResult = []
-        }
-        if(this.testResultTable == null) {
-          this.testResultTable = []
-        }
-        this.testResult.push(finalData)
-        if(tableDataStr != null && tableDataStr != '') {
-          let tableData = JSON.parse(tableDataStr)
-          this.testResultTable = tableData.objects? tableData.objects: []
-          this.testResultTableConfig.columns = tableData.columns.map(col => ({
-            name: col,
-            label: col,
-            width: 100,
-          }))
-        }
-        // this.$forceUpdate()
       },
       handlerTypeChange() {
         this.testResult = []

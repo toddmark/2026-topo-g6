@@ -83,13 +83,6 @@ const downloadMibFile = (baseId) => {
   xhr.send()
 }
 
-const mibTest = (data) => {
-  return monitorRequest({
-    url: '/api/v1/monitor/snmp/execute' ,
-    method: 'post',
-    data: data
-  })
-}
 export default {
   getMibFileDetail,
   getMibDetail,
@@ -99,5 +92,4 @@ export default {
   deleteMib,
   uploadMibFile,
   downloadMibFile,
-  mibTest,
 }
