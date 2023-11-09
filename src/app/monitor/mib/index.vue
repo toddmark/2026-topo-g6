@@ -203,7 +203,7 @@
           <hite-row>
             <el-col :span="12">
               <hite-form-item label="OID" prop="oid">
-                <hite-input v-model="testForm.oid" readonly></hite-input>
+                <oid-select v-model="testForm.oid"></oid-select>
               </hite-form-item>
             </el-col>
             <el-col :span="12">

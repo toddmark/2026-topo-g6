@@ -3,13 +3,14 @@ import MibTree from '@/app/monitor/mib/components/mibTree.vue'
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
 import toolExecutor from '@/api/operation/toolExecutor.js';
-import { randomName } from "@/utils";
+import OidSelect from '@/app/components/oid/select/index.vue'
 
 export default {
     name: "mib",
     components: {
       MibTree,
-      SamplingSelect
+      SamplingSelect,
+      OidSelect
     },
     data(){
       return {
@@ -321,6 +322,7 @@ export default {
       },
       connected(){
         this.started = true;
+        console.log('connected this.testForm:', this.testForm);
         toolExecutor.send(this.testForm);
       },
       disconnected(e){
