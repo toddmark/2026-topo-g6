@@ -13,7 +13,7 @@
         <span class="el-dropdown-link" style="padding: 3px; cursor: pointer;">
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
-        <el-dropdown-menu slot="dropdown" class="login-logout">
+        <el-dropdown-menu slot="dropdown" class="user-setting">
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">更改密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
@@ -459,10 +459,10 @@ export default {
     }
   }
 }
-.login-logout {
-  background: #474D5C;
+.el-popper.user-setting {
+  background: var(--user-setting-bg);
   border-radius: 4px 4px 4px 4px;
-  border: 1px solid #3D4355;
+  border: 1px solid var(--user-setting-border);
   padding: 6px 0px 3px;
   .el-dropdown-menu__item {
     height: 32px;
@@ -472,16 +472,16 @@ export default {
     line-height: 32px;
     padding: 0 24px;
     &:not(.is-disabled):hover, &:focus {
-      background-color: #3A3F4F;
+      background-color: var(--user-setting-item-hover-bg);
       // color: #46a6ff;
     }
   }
   ::v-deep .popper__arrow {
-    border-bottom-color: #495778;
-    border-top-color: #495778;
+    border-bottom-color: var(--user-setting-border);
+    border-top-color: var(--user-setting-border);
     &::after {
-      border-bottom-color: #3D4355;
-      border-top-color: #3D4355;
+      border-bottom-color: var(--user-setting-bg);
+      border-top-color: var(--user-setting-bg);
     }
   }
 }

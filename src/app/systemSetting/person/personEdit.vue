@@ -42,11 +42,11 @@
                             </template>
                           </img-setting>
                           <div class="avater-sex">
-                            <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': ''}" @click="form.gender = '1'">
-                              <svg-icon icon-class="male"></svg-icon>
+                            <div class="sex-div" :style="form.gender == '1'? 'background: #147BF4': 'color:'+ $$theme == 'dark'? '#FFFFFF': '#d9d9d9'" @click="form.gender = '1'">
+                              <i class="iconfont" style="width: 12px; height: 12px;">&#xe689;</i>
                             </div>
-                            <div class="sex-div" :style="{background: form.gender == '2'? '#EC5959': ''}" @click="form.gender = '2'">
-                              <svg-icon icon-class="female"></svg-icon>
+                            <div class="sex-div" :style="form.gender == '2'? 'background: #EC5959': 'color:'+ $$theme == 'dark'? '#FFFFFF': '#d9d9d9'" @click="form.gender = '2'">
+                              <i class="iconfont" style="width: 12px; height: 12px;">&#xe688;</i>
                             </div>
                           </div>
                         </div>
@@ -211,7 +211,7 @@
         }
         .avater-sex {
           margin-left: 10px;
-          border: 1px solid #495778;
+          border: 1px solid var(--basic-border-color);
           align-self: flex-end;
           border-radius: 2px 2px 2px 2px;
           padding: 2px;

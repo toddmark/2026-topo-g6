@@ -73,7 +73,7 @@ export default {
       trapReceiveTableConfig: {
         selectMode: false,
         columns: [
-          { name: "oid", label: "oid", width: 100, type: 'input', isRequired: true, sortable: false },
+          { name: "oid", label: "oid", width: 100, type: 'input', sortable: false },
           { name: "label", label: "显示", width: 100, type: 'input', sortable: false },
         ],
         operation: {
