@@ -161,7 +161,7 @@
                       <div class="fishbone-thorn top-thorn top-thorn1">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 7">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[6])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[6].id == form.id}]" @click="alarmClick(form.historyAlarmList[6])">
                             {{ formatterTime(form.historyAlarmList[6].alarmTime) }}
                           </div>
                         </div>
@@ -171,7 +171,7 @@
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 6">
       
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[5])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[5].id == form.id}]" @click="alarmClick(form.historyAlarmList[5])">
                             {{ formatterTime(form.historyAlarmList[5].alarmTime) }}
                           </div>
                         </div>
@@ -179,7 +179,7 @@
                       <div class="fishbone-thorn top-thorn top-thorn2">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 5">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[4])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[4].id == form.id}]" @click="alarmClick(form.historyAlarmList[4])">
                             {{ formatterTime(form.historyAlarmList[4].alarmTime) }}
                           </div>
                         </div>
@@ -188,7 +188,7 @@
                       <div class="fishbone-thorn bottom-thorn bottom-thorn3">
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 4">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[3])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[3].id == form.id}]" @click="alarmClick(form.historyAlarmList[3])">
                             {{ formatterTime(form.historyAlarmList[3].alarmTime) }}
                           </div>
                         </div>
@@ -196,7 +196,7 @@
                       <div class="fishbone-thorn top-thorn top-thorn3">
                         <svg-icon icon-class="fishbone-top-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 3">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[2])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[2].id == form.id}]" @click="alarmClick(form.historyAlarmList[2])">
                             {{ formatterTime(form.historyAlarmList[2].alarmTime) }}
                           </div>
                         </div>
@@ -205,7 +205,7 @@
                       <div class="fishbone-thorn bottom-thorn bottom-thorn4">
                         <svg-icon icon-class="fishbone-bottom-thorn" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 2">
-                          <div class="msg-text-date" @click="alarmClick(form.historyAlarmList[1])">
+                          <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[1].id == form.id}]" @click="alarmClick(form.historyAlarmList[1])">
                             {{ formatterTime(form.historyAlarmList[1].alarmTime) }}
                           </div>
                         </div>

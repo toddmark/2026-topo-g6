@@ -107,6 +107,7 @@ const TopoNode = (options) => {
               radius: [0, 0, 4, 4],
             }
           })
+
           group.addShape('text', {
             attrs: {
               // ...style,

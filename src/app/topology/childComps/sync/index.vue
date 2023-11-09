@@ -5,20 +5,31 @@
         <div class="sync-body">
           <div class="body-title">待选同步资源 {{ resources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
+            <hite-static-table
+              ref="left"
+              :config="resourceTableConfig"
+              :value="resources"
+              :max-height="500"
+            >
             </hite-static-table>
           </div>
         </div>
       </div>
       <div class="sync-middle">
         <el-button type="primary" @click="addSync">&gt;</el-button>
-        <el-button type="primary" style="margin-top: 48px" @click="deletes">&lt;</el-button>
+        <el-button type="primary" style="margin-top: 48px" @click="deletes"
+          >&lt;</el-button
+        >
       </div>
       <div class="sync-table">
         <div class="sync-body">
           <div class="body-title">已选资源 {{ syncResources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
+            <hite-static-table
+              ref="right"
+              :config="syncTableConfig"
+              :value="syncResources"
+            >
             </hite-static-table>
           </div>
         </div>
@@ -26,7 +37,12 @@
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="closeSync">取消</hite-button>
-      <hite-button type="primary" :disabled="syncResources.length == 0" @click="confirmSync">同步</hite-button>
+      <hite-button
+        type="primary"
+        :disabled="syncResources.length == 0"
+        @click="confirmSync"
+        >同步</hite-button
+      >
     </div>
   </hite-dialog>
 </template>
@@ -70,8 +86,8 @@ export default {
       syncResources: [],
     };
   },
-  created() { },
-  mounted() { },
+  created() {},
+  mounted() {},
   updated() {
     // /**
     //  * @params graph: 拓扑图对象;
@@ -84,7 +100,6 @@ export default {
     // console.log("🚀 ~ updated ~ nodes:", nodes)
     // // 渲染指定数据
     // graph.changeData({ nodes });
-
     // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
     // 服务端节点 elements 数据转 G6 渲染数据 nodesToG6
     /**
@@ -97,9 +112,7 @@ export default {
      *  serverEdge: Array<line>;
      *  const edges = edgesToG6(serverEdge);
      */
-
     // graph.changeData({nodes, edges})
-    ;
   },
   watch: {
     visible(val) {
@@ -183,19 +196,25 @@ export default {
       let x = 0;
       let y = 0;
 
-      let arr = []
+      let arr = [];
       for (let i = 0; i < this.syncResources.length; i++) {
         let resource = this.syncResources[i];
 
         x += 200;
-        if ((i % 10) == 0) {
+        if (i % 10 == 0) {
           y += 150;
           x = 200;
         }
-      let id = this.randomName();
+        let id = this.randomName();
         let node = {
           id: `temp_${id}`,
-          config: {},
+          config: {
+            nodeType: "topo-node",
+            tipInfo: [],
+            contextMenuInfo: [],
+            performance: {},
+            isSubgraph: false,
+          },
           height: 50,
           img: this.__getResourceIcon(resource),
           label: resource.label,
@@ -209,14 +228,14 @@ export default {
           type: "node",
           width: 50,
           x: x,
-          y: y
-        }
-        arr.push(node)
+          y: y,
+        };
+        arr.push(node);
       }
       const temp = nodesToG6(arr);
       nodes = nodes.concat(temp);
 
-      console.log(nodes)
+      console.log(nodes);
       // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
 
       graph.changeData({ nodes });
