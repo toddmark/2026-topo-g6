@@ -59,9 +59,11 @@ export default {
       if (type === 'subgraph') {
         model.label = `未命名子图_${new Date().toLocaleTimeString().substring(3)}`;
         model.config.isSubgraph = true;
+      } else {
+        model.config.isSubgraph = false;
       }
 
-      this.graph.addItem("node", model);
+      this.graph.addItem("node", JSON.parse(JSON.stringify(model)));
     },
 
     createCombo(evt) {
