@@ -67,7 +67,7 @@
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         :picker-options="pickerOptions"
-                        :default-time="['00:00:00', '23:59:59']"
+                        :default-time="['00:00:00', '00:00:00']"
                         popper-class="hidden-minus-date-picker"
                         format="yyyy-MM-dd HH"
                         >

@@ -12,7 +12,7 @@
     </hite-input>
     <hite-dialog :visible.sync="mibDialogVisible" title="选择类型" width="500px" top="9vh">
       <div class="dialog-wrapper dialog-form">
-        <div class="tree-wrapper">
+        <div class="mib-tree-wrapper">
           <mib-tree @nodeClick="mibClick"></mib-tree>
         </div>
       </div>
@@ -79,8 +79,9 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-.tree-wrapper {
-  min-height: 400px;
+<style lang="scss">
+.mib-tree-wrapper {
+  height: 400px;
+  overflow: auto;
 }
 </style>
