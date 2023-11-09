@@ -123,7 +123,9 @@ export default {
     loadSync() {
       getDiff(this.id, [], []).then((res) => {
         if (res.status == 200) {
-          this.resources = res.data;
+          if(res.data != null && res.data.resourceList != null){
+            this.resources = res.data.resourceList;
+          }
         } else {
           this.$error("读取失败", res);
         }
