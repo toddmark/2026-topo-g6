@@ -3,33 +3,22 @@
     <div class="dialog-content">
       <div class="sync-table">
         <div class="sync-body">
-          <div class="body-title">待选同步资源</div>
+          <div class="body-title">待选同步资源 {{ resources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table
-              ref="left"
-              :config="resourceTableConfig"
-              :value="resources"
-              :max-height="500"
-            >
+            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
             </hite-static-table>
           </div>
         </div>
       </div>
       <div class="sync-middle">
         <el-button type="primary" @click="addSync">&gt;</el-button>
-        <el-button type="primary" style="margin-top: 48px" @click="deletes"
-          >&lt;</el-button
-        >
+        <el-button type="primary" style="margin-top: 48px" @click="deletes">&lt;</el-button>
       </div>
       <div class="sync-table">
         <div class="sync-body">
-          <div class="body-title">已选资源</div>
+          <div class="body-title">已选资源 {{ syncResources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table
-              ref="right"
-              :config="syncTableConfig"
-              :value="syncResources"
-            >
+            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
             </hite-static-table>
           </div>
         </div>
@@ -37,7 +26,7 @@
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="closeSync">取消</hite-button>
-      <hite-button type="primary" @click="confirmSync">同步</hite-button>
+      <hite-button type="primary" :disabled="syncResources.length == 0" @click="confirmSync">同步</hite-button>
     </div>
   </hite-dialog>
 </template>
@@ -53,7 +42,7 @@ export default {
   },
   data() {
     return {
-      data: null,
+      // data: null,
       visible: false,
       resourceTableConfig: {
         selectMode: "multi",
@@ -81,20 +70,20 @@ export default {
       syncResources: [],
     };
   },
-  created() {},
-  mounted() {},
+  created() { },
+  mounted() { },
   updated() {
-    /**
-     * @params graph: 拓扑图对象;
-     * @params sncSet: 同步设置的表单数据;
-     */
-    const { graph, syncSet } = this.topoKit;
-    console.log("🚀 ~ updated ~ graph, syncSet:", graph, syncSet);
-    // 获取拓扑图现有数据
-    const { nodes, edges } = graph.save();
-    console.log("🚀 ~ updated ~ nodes:", nodes)
-    // 渲染指定数据
-    graph.changeData({ nodes });
+    // /**
+    //  * @params graph: 拓扑图对象;
+    //  * @params sncSet: 同步设置的表单数据;
+    //  */
+    // const { graph, syncSet } = this.topoKit;
+    // console.log("🚀 ~ updated ~ graph, syncSet:", graph, syncSet);
+    // // 获取拓扑图现有数据
+    // const { nodes, edges } = graph.save();
+    // console.log("🚀 ~ updated ~ nodes:", nodes)
+    // // 渲染指定数据
+    // graph.changeData({ nodes });
 
     // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
     // 服务端节点 elements 数据转 G6 渲染数据 nodesToG6
@@ -121,9 +110,18 @@ export default {
   },
   methods: {
     loadSync() {
-      getDiff(this.id, [], []).then((res) => {
+      const { graph, syncSet } = this.topoKit;
+      this.resources.splice(0, this.resources.length);
+      let { nodes, edges } = graph.save();
+      let ids = [];
+      for (let node of nodes) {
+        if (node.resourceId != null) {
+          ids.push(node.resourceId);
+        }
+      }
+      getDiff(this.id, syncSet.syncRule, ids).then((res) => {
         if (res.status == 200) {
-          if(res.data != null && res.data.resourceList != null){
+          if (res.data != null && res.data.resourceList != null) {
             this.resources = res.data.resourceList;
           }
         } else {
@@ -180,12 +178,54 @@ export default {
       }
     },
     confirmSync() {
-      this.value = this.data;
+      const { graph, syncSet } = this.topoKit;
+      let { nodes, edges } = graph.save();
+      let x = 0;
+      let y = 0;
+
+      let arr = []
+      for (let i = 0; i < this.syncResources.length; i++) {
+        let resource = this.syncResources[i];
+
+        x += 200;
+        if ((i % 10) == 0) {
+          y += 100;
+          x = 200;
+        }
+      let id = this.randomName();
+        let node = {
+          id: id,
+          config: {},
+          height: 50,
+          img: this.__getResourceIcon(resource),
+          label: resource.label,
+          name: resource.name,
+          parentId: 0,
+          resourceClass: resource.metaClass,
+          resourceId: resource.id,
+          resourceType: "2",
+          style: {},
+          tempId: id,
+          type: "node",
+          width: 50,
+          x: x,
+          y: y
+        }
+        arr.push(node)
+      }
+      const temp = nodesToG6(arr);
+      nodes = nodes.concat(temp);
+
+      console.log(nodes)
+      // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
+
+      graph.changeData({ nodes });
+
       this.closeSync();
     },
     closeSync() {
       this.visible = false;
-      this.data = null;
+      this.syncResources.splice(0, this.syncResources.length);
     },
   },
 };
