@@ -214,12 +214,16 @@
   }
 
   .filter-panel-footer {
-    margin-top: 8px;
-    padding-left: 6px;
-
+    margin-top: 6px;
+    padding-left: 12px;
+    height: 32px;
+    line-height: 30px;
+    border-radius: 4px 4px 4px 4px;
+    background: var(--input__inner-disabled-bg);
+    border: 1px solid var(--basic-border-color);
     >p {
-      height: 22px;
-      line-height: 22px;
+      height: 100%;
+      line-height: 30px;
       font-size: 14px;
       font-weight: 400;
       color: var(--basic-font-color);
