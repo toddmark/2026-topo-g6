@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38034492",
+      "name": "女",
+      "font_class": "nv",
+      "unicode": "e688",
+      "unicode_decimal": 59016
+    },
+    {
+      "icon_id": "38034491",
+      "name": "男",
+      "font_class": "nan",
+      "unicode": "e689",
+      "unicode_decimal": 59017
+    },
+    {
       "icon_id": "38031797",
       "name": "全屏-1",
       "font_class": "quanping-1",
