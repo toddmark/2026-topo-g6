@@ -10,6 +10,8 @@ export default {
       type: Object,
       required: true
     },
+    visible:{
+    },
     mode:{
       type: String,
       default: "meta"
@@ -48,8 +50,7 @@ export default {
         if(v){
           discoveryService.start(this.params).then(res => {
             if(res.status == 200){
-              this.close();
-              this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});
+              this.close(res.data);
             }else{
               this.$error("启动失败", res);
             }
@@ -59,8 +60,9 @@ export default {
         }
       });
     },
-    close(){
-      this.$emit("close");
+    close(id){
+      this.visible = false;
+      this.$emit("close", id);
     },
   },
   watch: {
