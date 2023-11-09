@@ -345,7 +345,9 @@ export default {
       onMsg(msg){
         console.log('onMsg:', msg);
         let data = JSON.parse(msg);
-        this.receiveResult(data.content)
+        if(data.progress == 'processing') {
+          this.receiveResult(data.content)
+        }
         // {"content":"finished","progress":"end"}
       },      
       closeTestDialog() {
@@ -381,16 +383,18 @@ export default {
         // console.log('receive test topic data:', data);
         // const len = data[this.testForm.topic].length
         // let finalData = data[this.testForm.topic]
-        const len = finalData.length
         let tableDataStr = null
-        if(finalData[len - 1] == 'finish') {
-          // this.listenTest = false
-          let slice = 1
-          if(len > 1 && finalData[len - 2].startsWith('table@')) {
-            tableDataStr = finalData[len - 2].substr(6)
-            slice++
-          }
-          finalData = finalData.slice(0, len - slice)
+        // if(finalData[len - 1] == 'finish') {
+        //   // this.listenTest = false
+        //   let slice = 1
+        //   if(len > 1 && finalData[len - 2].startsWith('table@')) {
+        //     tableDataStr = finalData[len - 2].substr(6)
+        //     slice++
+        //   }
+        //   finalData = finalData.slice(0, len - slice)
+        // }
+        if(finalData.startsWith('table@')) {
+          tableDataStr = finalData.substr(6)
         }
         if(this.testResult == null) {
           this.testResult = []
@@ -398,7 +402,7 @@ export default {
         if(this.testResultTable == null) {
           this.testResultTable = []
         }
-        this.testResult.push(...finalData)
+        this.testResult.push(finalData)
         if(tableDataStr != null && tableDataStr != '') {
           let tableData = JSON.parse(tableDataStr)
           this.testResultTable = tableData.objects? tableData.objects: []
