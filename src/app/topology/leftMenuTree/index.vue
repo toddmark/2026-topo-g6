@@ -308,21 +308,29 @@ export default {
         if (data.isLeaf) {
           deleteTopology([data.id]).then((res) => {
             this.getCategoryTree();
-            this.$message({
-              type: "success",
-              message: "删除成功!",
-            });
-            this.$emit("changeCurrentTopo", null);
+            if (res.status === 200) {
+              this.$message({
+                type: "success",
+                message: "删除成功!",
+              });
+              this.$emit("changeCurrentTopo", null);
+            } else {
+              this.$error("删除失败", res);
+            }
           });
         } else {
           // 删除类目
           deleteCategory([data.id]).then((res) => {
             this.getCategoryTree();
-            this.$message({
-              type: "success",
-              message: "删除成功!",
-            });
-            this.$emit("changeCurrentTopo", null);
+            if (res.status === 200) {
+              this.$message({
+                type: "success",
+                message: "删除成功!",
+              });
+              this.$emit("changeCurrentTopo", null);
+            } else {
+              this.$error("删除失败", res);
+            }
           });
         }
       });

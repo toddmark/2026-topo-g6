@@ -217,16 +217,7 @@ export default {
           }
         }
 
-        // 可能是性能陷阱，后续考虑优化
-        this.graph.getNodes().forEach(item => {
-          const { id } = item.getModel();
-          if (id === "floatImgNode") {
-            item.toBack();
-          } else {
-            item.toFront();
-          }
-        })
-
+        this.sortLayerOrder();
       });
 
       // graph.on("node:drop", (evt) => {
