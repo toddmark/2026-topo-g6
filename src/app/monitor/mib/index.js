@@ -378,7 +378,7 @@ export default {
         // console.log('receive test topic data:', data);
         // const len = data[this.testForm.topic].length
         // let finalData = data[this.testForm.topic]
-
+        const len = finalData.length
         let tableDataStr = null
         if(finalData[len - 1] == 'finish') {
           this.listenTest = false
