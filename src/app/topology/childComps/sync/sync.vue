@@ -8,9 +8,9 @@
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
-          <hite-form-item label="自动同步" v-if="currentValue.syncElement == true">
-            <hite-checkbox v-model="currentValue.syncAll" style="margin-left: 50px;" border>所有节点</hite-checkbox>
-            <hite-checkbox v-model="currentValue.syncLine" border>线路</hite-checkbox>
+          <hite-form-item label="同步" v-if="currentValue.syncElement == true">
+            <hite-checkbox v-model="currentValue.syncAll" style="margin-left: 50px;" border>所有</hite-checkbox>
+            <hite-checkbox v-model="currentValue.syncLine"  v-if="currentValue.syncAll != true" border>线路</hite-checkbox>
           </hite-form-item>
         </hite-col>
       </hite-row>
