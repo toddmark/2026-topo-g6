@@ -107,7 +107,7 @@ export default {
       }
     },
     reloadData() {
-      this.config.pageNum = 1
+      // this.config.pageNum = 1
       if (this.config.pageSize == null) {
         this.$set(this.config, "pageSize", 15);
       }

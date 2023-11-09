@@ -184,7 +184,9 @@ export default {
       return false;
     },
     toDetail(item){
-      this.$toPage({name: "resourceShow", params: { meta:item.metaClass, id:item.id}});
+      if(item.__deleted == true){}else{
+        this.$toPage({name: "resourceShow", params: { meta:item.metaClass, id:item.id}});
+      }
     },
     openDetail(item, event) {
       if(!item.__deleted){

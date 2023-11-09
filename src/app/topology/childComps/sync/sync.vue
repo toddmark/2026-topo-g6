@@ -2,21 +2,21 @@
   <hite-form label-width="120px">
     <main class="form-content">
       <hite-row>
-        <hite-col :span="6">
-          <hite-form-item label="同步">
+        <hite-col :span="3">
+          <hite-form-item label="开启同步">
             <hite-switch v-model="currentValue.syncElement"></hite-switch>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
-          <hite-form-item label="同步" v-if="currentValue.syncElement == true">
-            <hite-checkbox v-model="currentValue.syncAll" style="margin-left: 50px;" border>所有</hite-checkbox>
+          <hite-form-item label="" v-if="currentValue.syncElement == true">
+            <hite-checkbox v-model="currentValue.syncAll" style="margin-left: 50px;" border>自动同步所有</hite-checkbox>
             <hite-checkbox v-model="currentValue.syncLine"  v-if="currentValue.syncAll != true" border>线路</hite-checkbox>
           </hite-form-item>
         </hite-col>
       </hite-row>
       <hite-row v-if="currentValue.syncElement == true">
         <hite-col :span="23" v-if="currentValue.syncAll != true">
-          <hite-form-item label="条件">
+          <hite-form-item label="同步条件">
             <hite-button type="primary" @click="addFilter">新增</hite-button>
             <hite-form :model="currentValue" :rules="syncRules" label-position="right" label-width="120px"
               style="max-height: 480px; overflow: auto; margin-top: 8px;">

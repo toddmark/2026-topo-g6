@@ -119,7 +119,7 @@ export default {
     addClick() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
-    batchDelete() {      
+    batchDelete() {
       let selection = this.$refs.table.getSelection();
       if(selection.length == 0) {
         this.$warn("请选择需要删除的资源!");
