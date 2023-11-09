@@ -10,7 +10,7 @@
           ref="mibTree"
         >
         <div class="btn-wrapper" title="导入" @click="popConfirmAlarm" slot="actions">
-          <i class="iconfont" style="width: 16px; height: 16px; color: var(--basic-font-color);">&#xe682;</i>
+          <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe682;</i>
         </div>
         </mib-tree>
       </div>

@@ -152,6 +152,7 @@
         height: 32px;
         text-align: center;
         line-height: 32px;
+        border: 1px solid var(--basic-border-color);
         background: rgba(199,208,229,0.1);
         border-radius: 4px 4px 4px 4px;
         margin-left: 8px;

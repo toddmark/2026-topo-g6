@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38041947",
+      "name": "编辑2",
+      "font_class": "bianji2",
+      "unicode": "e68a",
+      "unicode_decimal": 59018
+    },
+    {
       "icon_id": "38034492",
       "name": "女",
       "font_class": "nv",

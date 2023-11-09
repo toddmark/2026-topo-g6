@@ -17,7 +17,7 @@
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
           </div>
           <div class="btn-wrapper" title="编辑" v-else-if="visible" @click="canEditor">
-            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe640;</i>
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
           </div>
           <!-- <div class="btn-wrapper">
           </div> -->
@@ -136,6 +136,7 @@
         height: 32px;
         text-align: center;
         line-height: 32px;
+        border: 1px solid var(--basic-border-color);
         background: rgba(199,208,229,0.1);
         border-radius: 4px 4px 4px 4px;
         margin-left: 8px;
