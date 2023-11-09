@@ -19,13 +19,10 @@
         </ul>
       </div>
       <div slot="rightside"  class="rightsideBody">
-        <div class="pin-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
-          <div class="pin-icon" v-if="pinFlag === false" @mouseenter="pinClick">
-            <svg-icon icon-class="dashboard-pin" class="dashboard-pin" />
-          </div>
-          <div class="action-box-view-wrapper"  v-else-if="pinFlag">
-            <div class="action-box" @mouseleave="pinClose">
-              <hite-permission-button type="primary" permission="index:dashboard:edit" @click.prevent="editDashboard">编辑</hite-permission-button>
+        <div class="action-box-view-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
+          <div class="action-box">
+            <div class="img-icon" title="编辑" @click="editDashboard">
+              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe68a;</i>
             </div>
           </div>
         </div>
@@ -35,7 +32,7 @@
               <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
             </div>
             <div class="img-icon" title="保存" @click="save">
-              <svg-icon icon-class="save" style="width: 24px; height: 24px;" class-name="save" />
+              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe67f;</i>
             </div>
             <div class="img-icon" title="添加面板" @click="addWidget">
               <svg-icon icon-class="add-widget" style="width: 24px; height: 24px;" class-name="add-widget" />
@@ -238,60 +235,57 @@
     }
     .rightsideBody {
       padding: 0;
-      .pin-wrapper {
-        height: 12px;
-        margin-bottom: -4px;
-        z-index: 999;
-        .pin-icon {
-          position: relative;
-          width: 80px;
-          height: 100%;
-          margin: 0 auto;
-          cursor: pointer;
-        }
-        .dashboard-pin {
-          position: absolute;
-          width: 80px;
-          height: 4px;
-          left: 50%;
-          transform: translateX(-50%);
-          top: 4px;
-        }
-      }
       .action-box-view-wrapper {
-        height: 48px;
-        line-height: 48px;
-        margin: 0 auto;
+        width: 100%;
+        height: 2px;
+        position: relative;
+        z-index: 9999;
         .action-box {
-          display: flex;
-          width: 128px;
           height: 48px;
           line-height: 48px;
-          margin: 0 auto;
-          justify-content: center;
+          justify-content: flex-start;
           align-items: center;
+          display: none;
           background: var(--dashboard-action-box-hover-bg);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
+          backdrop-filter: blur(2px);
+          padding-left: 8px;
           .el-button {
             height: 32px;
           }
         }
-
+        &:hover {
+          .action-box {
+            display: flex;
+          }
+        }
+        .img-icon {
+          display: inline-block;
+          line-height: 24px;
+          width: 24px;
+          height: 24px;
+          text-align: center;
+          border: 1px solid var(--basic-border-color);
+          border-radius: 4px 4px 4px 4px;
+          background: rgba(199,208,229,0.1);
+          margin-left: 8px;
+          cursor: pointer;
+          &:first-of-type {
+            margin-left: 16px;
+          }
+        }
       }
       .action-box-edit-wrapper {
-        display: inline-block;
         height: 48px;
         line-height: 48px;
-        margin: 0 auto;
         .action-box {
           display: flex;
-          justify-content: center;
+          justify-content: flex-start;
           align-items: center;
           height: 100%;
           background: var(--dashboard-action-box-bg);
           box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2);
-          padding-left: 20px;
-          padding-right: 20px;
+          padding-left: 8px;
           .el-button {
             height: 32px;
           }
@@ -301,9 +295,16 @@
           .img-icon {
             display: inline-block;
             line-height: 24px;
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            border: 1px solid var(--basic-border-color);
+            border-radius: 4px 4px 4px 4px;
+            background: rgba(199,208,229,0.1);
+            margin-left: 8px;
             cursor: pointer;
-            &:nth-child(n + 2) {
-              margin-left: 8px;
+            &:first-of-type {
+              margin-left: 16px;
             }
           }
         }

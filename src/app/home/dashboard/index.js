@@ -119,7 +119,6 @@ export default {
       isUnfold: true, // 是否展开状态
       switchIcon: 'to-left',
       renameLock: false,
-      pinFlag: false,
       showWdList: true,
       beChanged: false,
     }
@@ -709,12 +708,6 @@ export default {
       this.isUnfold = !this.isUnfold
       this.switchIcon = this.isUnfold? 'to-left': 'to-right'
     },
-    pinClick() {
-      this.pinFlag = true
-    },
-    pinClose() {
-      this.pinFlag = false
-    }
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.resize)
