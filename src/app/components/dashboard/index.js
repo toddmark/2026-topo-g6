@@ -40,6 +40,10 @@ export default {
   name: 'dashboardMeta',
   props: {
     dashboardName: null,
+    inSight: {
+      type: Boolean,
+      default: true
+    },
     params: {
       type: Object,
       default: null

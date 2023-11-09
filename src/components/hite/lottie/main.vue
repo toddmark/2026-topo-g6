@@ -39,6 +39,20 @@ export default {
     };
   },
 
+  watch: {
+    options(newVal) {
+      this.anim.destroy();
+      this.anim = lottie.loadAnimation({
+        container: this.$refs.lavContainer,
+        renderer: "svg",
+        loop: newVal.loop !== false,
+        autoplay: newVal.autoplay !== false,
+        animationData: newVal.jsonData,
+        rendererSettings: newVal.rendererSettings,
+      });
+    },
+  },
+
   mounted() {
     this.anim = lottie.loadAnimation({
       container: this.$refs.lavContainer,

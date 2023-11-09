@@ -36,9 +36,28 @@ Vue.mixin({
     }
   },
   computed: {
+    $$theme() {
+      return this.$store.getters.theme;
+    },
+    $$dialogOpen() {
+      return this.$store.getters.dialog > 0;
+    },
+    $$random() {
+      return this.randomName();
+    }
   },
   methods: {
     $toPage(to, close) {
+      this.$nextTick(() => {
+        this.__toPage(to, close);
+      })
+    },
+    __toPage(to, close) {
+      if (this.$$dialogOpen) {
+        // this.$warn("当前还有页面未关闭!");
+        console.log("当前还有页面未关闭!");
+        return;
+      }
       if (typeof to === "string") {
         to = { name: to };
       }
@@ -73,24 +92,24 @@ Vue.mixin({
     },
     findAppMain(arr) {
       let fd = null
-      for(let vc of arr){
+      for (let vc of arr) {
         if (vc.myName == "appMain") {
           fd = vc;
           break;
         }
         if (vc.$children != null) {
           fd = this.findAppMain(vc.$children);
-          if(fd != null){
+          if (fd != null) {
             break;
           }
         }
       }
       return fd;
     },
-    __deleteCache(rt){
+    __deleteCache(rt) {
       rt = rt || this.$route
       this.$deleteStore(rt);
-            let root = this.$root;
+      let root = this.$root;
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(rt.path, appMain);
     },
@@ -137,7 +156,7 @@ Vue.mixin({
       this.$deleteCache(view.path, appMain);
       let { fullPath } = to;
       this.$router.replace({
-          path: '/redirect' + fullPath
+        path: '/redirect' + fullPath
       });
     },
     $deleteStore(rt) {
@@ -219,33 +238,33 @@ Vue.mixin({
     $getLocaleStorage(item) {
       return window.localStorage.getItem(item);
     },
-    $getServer(){
+    $getServer() {
       return server.getServer();
     },
-    $success(msg){
-      if(msg == null || msg == ""){
+    $success(msg) {
+      if (msg == null || msg == "") {
         msg = "成功";
       }
       this.$message.success(msg);
     },
-    $error(msg, err){
-      if(err == null || err == ""){
+    $error(msg, err) {
+      if (err == null || err == "") {
         this.$message.error(msg);
-      }else{
-        if(typeof err === 'object'){
-          if(err.message != null && err.message != ""){
+      } else {
+        if (typeof err === 'object') {
+          if (err.message != null && err.message != "") {
             this.$message.error(msg + ":" + err.message);
-          }else{
+          } else {
             this.$message.error(msg);
           }
-        }else{
+        } else {
           this.$message.error(msg + ":" + err.message);
         }
         console.log(err);
       }
     },
-    $warn(msg){
-      if(msg == null || msg == ""){
+    $warn(msg) {
+      if (msg == null || msg == "") {
         msg = "警告";
       }
       this.$message({
@@ -253,36 +272,36 @@ Vue.mixin({
         type: 'warning'
       });
     },
-    $deleteInfo(data){
-      if(data == null){
+    $deleteInfo(data) {
+      if (data == null) {
         return;
       }
       console.log(data);
-      if(data.success == 0){
-        if(data.fail > 0){
+      if (data.success == 0) {
+        if (data.fail > 0) {
           this.$error("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
         }
-      }else{
-        if(data.fail == 0){
+      } else {
+        if (data.fail == 0) {
           this.$success("成功删除 " + data.success + " 条");
-        }else{
+        } else {
           this.$warn("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
         }
       }
     },
-    __andFilters(source, target){
+    __andFilters(source, target) {
       let result = [];
 
-      if(source == null || source.length == 0 ){
+      if (source == null || source.length == 0) {
         result = target;
-      }else{
-        if(target != null && target.length > 0){
-          result = [{condition: "AND", filters: source}, {condition: "AND", filters: target}]
-        }else{
+      } else {
+        if (target != null && target.length > 0) {
+          result = [{ condition: "AND", filters: source }, { condition: "AND", filters: target }]
+        } else {
           result = source;
         }
       }
-      if(result == null){
+      if (result == null) {
         result = [];
       }
       return result;
@@ -299,24 +318,48 @@ Vue.mixin({
       return meta.getMetaClass(name, template);
     },
     __getMetaLabel(name, template) {
-      if(name == null || name == '') {
+      if (name == null || name == '') {
         return ''
       } else {
         let type = this.__getMetaClass(name, template);
-        if(type != null){
+        if (type != null) {
           return type.label;
-        }else{
+        } else {
           return name;
         }
       }
     },
-    __isMeta(name, target, template){
+    __getResourceIcon(resource) {
+      let icon  = resource.icon;
+      if(icon == null || icon == ""){
+        return this.__getMetaIcon(resource.metaClass);
+      }else{
+        return icon;
+      }
+    },
+    __getMetaIcon(name) {
+      if(name == null || name == ""){
+        return "";
+      }
+      let type = this.__getMetaClass(name);
+      if (type != null) {
+        let icon = type.icon;
+        if(icon == null || icon == ""){
+          return this.__getMetaIcon(parent);
+        }else{
+          return icon;
+        }
+      } else {
+        return "";
+      }
+    },
+    __isMeta(name, target, template) {
       return meta.is(name, target, template);
     },
     __getMetaForm(name, template, type) {
       return formUtils.getMetaForm(name, template, type);
     },
-    __parseTableConfig(config, operation){
+    __parseTableConfig(config, operation) {
       return formUtils.parseTableConfig(config, operation);
     },
     /**
@@ -349,9 +392,9 @@ Vue.mixin({
       if (format == null) {
         format = "yyyy-MM-DD hh:mm:ss";
       }
-      if(typeof time == "bigint" || typeof time == "number"){
+      if (typeof time == "bigint" || typeof time == "number") {
         return moment(time).format(format);
-      }else{
+      } else {
         return moment(time).format(format);
       }
     },
@@ -409,8 +452,8 @@ Vue.mixin({
         return dt
       }
     },
-    __formatDuration(time1, time2){
-      if(time2 == null){
+    __formatDuration(time1, time2) {
+      if (time2 == null) {
         time2 = parseInt(new Date().getTime());
       }
       let now = Math.floor((time2 - time1) / 1000);
@@ -428,58 +471,67 @@ Vue.mixin({
         s = now - h * 3600 - m * 60
       }
       let res = "";
-      if(h > 0){
+      if (h > 0) {
         res += (h + "时");
       }
-      if(res == "" && m == 0){
+      if (res == "" && m == 0) {
 
-      }else{
+      } else {
         res = res + m + "分";
       }
       res = res + s + "秒";
-      return res;      
+      return res;
     },
-    __getAvatar(account){
+    __getAvatar(account) {
       let info = this.$store.getters.accountsCache[account];
-      if(info == null){
+      if (info == null) {
         return ""
-      }else{
+      } else {
         let res = info.avatar;
-        if(res == null){
+        if (res == null) {
           res = "";
         }
         return res;
       }
     },
-    __getEnum(name){
+    __getEnum(name) {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       return dictionaryCache[name];
     },
-    __getOptions(name){
+    __getOptions(name) {
       let em = this.__getEnum(name);
-      if(em == null){
+      if (em == null) {
         return [];
-      }else{
+      } else {
         return em.options;
       }
     },
-    __parseColumnType(column){
+    __parseColumnType(column) {
       let type = column.type;
-      if(column.dataType != null){
+      if (column.dataType != null) {
         type = column.dataType;
       }
-      if(type == null){
+      if (type == null) {
         return null;
       }
       type = (type + "").toUpperCase();
-      switch(type) {
+      switch (type) {
         case 'IP':
           return 'IP';
         case 'META':
           return 'META';
+        case 'TIMESTAMP':
+        case 'DATE':
+        case 'TIME':
+          return "DATE";
+        case 'ENUM':
+          return "ENUM";
         default:
           return null;
       }
+    },
+    __ends(str, suffix) {
+      return utils.endsWith(str, suffix);
     },
     randomName(length, chars) {
       if (!length) {
@@ -496,18 +548,18 @@ Vue.mixin({
       return uuid.join('');
     },
 
-    $download(service, url){
+    $download(service, url) {
       url = service + url;
       let token = this.$store.getters.token;
       axios.get(url, {
-          responseType: 'arraybuffer',
-          headers: { 'token': token }
+        responseType: 'arraybuffer',
+        headers: { 'token': token }
       }).then(response => {
-          const blob = new Blob([response.data]);
-          let fileName = response.headers["content-disposition"].split(";")[1].split("filename=")[1];
-          this.$exportFile(blob, fileName);
+        const blob = new Blob([response.data]);
+        let fileName = response.headers["content-disposition"].split(";")[1].split("filename=")[1];
+        this.$exportFile(blob, fileName);
       }).catch(res => {
-          console.log(res)
+        console.log(res)
       });
 
     },

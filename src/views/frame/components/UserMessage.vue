@@ -56,6 +56,18 @@
           </div>
         </div>
       </div>
+      <div class="more-message" v-if="list && list.length > 0">
+        <p>
+          <span @click="goHomeMessage" class="more-text">
+            <i class="more-icon el-icon-d-arrow-right"></i><br/>
+            <a  
+              style="color:#18AFFF;"
+              >
+              更多
+            </a>
+          </span>
+        </p>
+      </div>
     </el-card>
     <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
@@ -107,26 +119,26 @@ export default {
       }
     },
     loadList(){
-      let params = { pageNum: 1, pageSize: 1000000, status:"2", sort: { column: "updatedTime", order: "desc" } };
-        userService.pageMessage(params).then(res => {
-          if (res.status == 200) {
-            for(let row of res.data.rows){
-              let content = {};
-              try{
-                content = JSON.parse(row.content);
-              }catch(ex){
-                console.log(ex);
-              }
-              row.content = content;
+      let params = { pageNum: 1, pageSize: 100, status:"2", sort: { column: "updatedTime", order: "desc" } };
+      userService.pageMessage(params).then(res => {
+        if (res.status == 200) {
+          for(let row of res.data.rows){
+            let content = {};
+            try{
+              content = JSON.parse(row.content);
+            }catch(ex){
+              console.log(ex);
             }
-            this.list = res.data.rows;
-          } else {
-            this.$message.error("读取消息失败：" + res.message);
-            console.log(res);
+            row.content = content;
           }
-        }).catch(err => {
-          console.log(err);
-        })
+          this.list = res.data.rows;
+        } else {
+          this.$message.error("读取消息失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
     },
     loadTotal() {
       userService.getMessageCount(0).then(res => {
@@ -184,6 +196,10 @@ export default {
         return this.theme === 'light'? "urgency-light": "urgency-dark"
       }
     },
+    goHomeMessage() {
+      this.show = false;
+      this.$toPage("message");
+    }
   },
   watch: {
     count: {
@@ -226,7 +242,7 @@ export default {
     top: 55px; 
     right: 2px; 
     z-index: 99;
-    padding: 8px 16px 16px 16px;
+    padding: 8px 16px 8px 16px;
     background: var(--basic-bg-color);
     box-shadow: var(--msg-card-box-shadow);
     border: 1px solid var(--msg-card-border-color);
@@ -293,6 +309,7 @@ export default {
           }
         }
       }
+      
       .no-message {
         height: 462px;
         .no-msg-wrapper {
@@ -314,7 +331,24 @@ export default {
         }
       }
     }
-
+    .more-message {
+      p {
+        text-align: center;
+        .more-text {
+          display: inline-block;
+          padding: 5px;
+          font-size: 14px;
+          font-weight: 400;
+          text-align: center;
+          cursor: pointer;
+          .more-icon {
+            color:#18AFFF;
+            margin-bottom: 4px;
+            transform: rotate(90deg);
+          }
+        }
+      }
+    }
   }
 
   .urgency-light {

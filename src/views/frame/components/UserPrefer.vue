@@ -1,13 +1,5 @@
 <template>
-  <hite-dialog
-    :visible.sync="show"
-    width="560px"
-    :close-on-click-modal="false"
-    :close-on-press-escape="false"
-    append-to-body
-    destroy-on-close
-    @close="$emit('update:visible', false)"
-  >
+  <hite-dialog :visible.sync="show" width="560px" @close="$emit('update:visible', false)">
     <slot slot="title">
       <span class="el-dialog__title title">个人偏好</span>
     </slot>
@@ -77,6 +69,7 @@ export default {
     changeTab(active) {
       this.tab = active;
       window.localStorage.setItem('theme', active);
+      this.$store.dispatch('app/setTheme', active);
       this.resetBodyClass(active);
     },
     resetBodyClass(theme) {
@@ -118,7 +111,7 @@ export default {
         text-align: center;
         font-size: 14px;
         opacity: 0.6;
-        color: #fff;
+        color: var(--text-color);
       }
     }
   }

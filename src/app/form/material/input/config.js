@@ -11,6 +11,7 @@ const material = {
       validator: "none",
       rows: 3,
       defaultValue: "",
+      max: 0
     },
     style: {
     },

@@ -27,7 +27,7 @@
         </div>
       </hite-input>
     </el-form-item>
-    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" @close="dialogDashBoardVisible = false" width="80%" height="80%" destroy-on-close>
+    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="dashBoardTable" v-model="dashboardTableConfig" :page="dashboardPage" @load="getDashboardList">
@@ -68,7 +68,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       dashboardPage: [],
     };

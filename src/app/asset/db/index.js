@@ -37,7 +37,7 @@ export default {
       currentNode: null,
       formName: "",
       page: [],
-      tableConfig: {},
+      tableConfig: null,
       sync: {
         visible: false,
       },
@@ -51,8 +51,7 @@ export default {
           { name: "ip", label: "IP地址", type: 'ip', width:100 },
           { name: "description", label: "描述", width:120 }
         ],
-        sort: { column: 'updateTime', order: 'desc'},
-        stripe: false
+        sort: { column: 'updateTime', order: 'desc'}
       },
       resourcePage: [],
       selResourceTableConfig: {
@@ -63,8 +62,7 @@ export default {
           { name: "ip", label: "IP地址", type: 'ip', width:100 },
           { name: "description", label: "描述", width:120 }
         ],
-        sort: { column: 'updateTime', order: 'desc'},
-        stripe: false
+        sort: { column: 'updateTime', order: 'desc'}
       },
       selResourcePage: []
     }

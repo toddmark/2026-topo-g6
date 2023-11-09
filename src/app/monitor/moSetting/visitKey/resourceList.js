@@ -20,7 +20,6 @@ export default {
         { name: "ip", label: "IP地址", width: 100, type: "IP"},
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false,
         operation: {}
       }
     }

@@ -164,7 +164,6 @@ export default {
           ],
         },
         sort: {},
-        stripe: false,
       },
       tableConfigNoOperation: {
         selectMode: false,
@@ -202,7 +201,6 @@ export default {
           },
         ],
         sort: {},
-        stripe: false,
       },
     };
   },

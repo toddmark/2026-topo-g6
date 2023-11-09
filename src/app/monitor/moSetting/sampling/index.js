@@ -28,7 +28,6 @@ export default {
               }
             }]
         },
-        stripe: false
       },
       page: [],
       add: {

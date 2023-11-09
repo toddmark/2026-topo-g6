@@ -39,12 +39,11 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       dialogReceiveVisible: false,
       form: {
-        enable: false,
+        enable: true,
         validity: 0,
         port: '',
         ip: '',
@@ -74,14 +73,13 @@ export default {
       trapReceiveTableConfig: {
         selectMode: false,
         columns: [
-          { name: "oid", label: "oid", width: 100, type: 'input', isRequired: true, sortable: false },
+          { name: "oid", label: "oid", width: 100, type: 'input', sortable: false },
           { name: "label", label: "显示", width: 100, type: 'input', sortable: false },
         ],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
-        stripe: false
       }
     }
   },
@@ -249,14 +247,14 @@ export default {
         });
         return
       }
-      selection = selection.filter(sel => sel.enable == false)
-      if(selection.length === 0) {
-        this.$message({
-          message: '没有停用规则，不能进行删除',
-          type: 'warning'
-        });
-        return
-      }
+      // selection = selection.filter(sel => sel.enable == false)
+      // if(selection.length === 0) {
+      //   this.$message({
+      //     message: '没有停用规则，不能进行删除',
+      //     type: 'warning'
+      //   });
+      //   return
+      // }
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',

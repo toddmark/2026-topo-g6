@@ -9,7 +9,7 @@
         <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
           <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch">
             <div class="search-wrapper" slot="suffix" @click="onKeywordSearch">
-              <svg-icon icon-class="search" class-name="icon-search"/>
+              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </el-input>
         </div>
@@ -47,10 +47,12 @@
   
           <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
             <el-col :span="10">
-              <hite-select
+              <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
                 v-model="filter.params"
-                :enum="enumMap[filter.column]"
-              ></hite-select>
+                :enum="enumMap[filter.column]" :multiple="true"></hite-select>
+              <hite-select v-else
+                v-model="filter.params"
+                :enum="enumMap[filter.column]" first></hite-select>
             </el-col>
           </div>
           <div v-else-if="filter.column && filter.meta" >
@@ -115,18 +117,18 @@
     </template>
     <div class="table-content">
       <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
-          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange">
+          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation">
           <template v-slot:row="{ row, column, index }">
               <div>
-                  <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
+                <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
               </div>
           </template>
       </hite-static-table>
     </div>
     <div class="pagination">
-      <el-pagination ref="pagination" :page-sizes="[15, 30, 50, 100]" layout="total, sizes, prev, pager, next, jumper"
+      <el-pagination :key="$$random" ref="pagination" :page-sizes="[15, 30, 50, 100]" :layout="'total, sizes, prev, pager, next'"
             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
-          @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom">
+          @size-change="onSizeChange" @current-change="onPageNumChange" style="position: absolute;" popper-class="select_bottom">
       </el-pagination>
     </div>
     <hite-beeper v-if="config.refresh != null" :type="config.refresh.type" :timeout="config.refresh.timeout" :topics="config.refresh.topics"

@@ -23,7 +23,7 @@ export default {
           { name: "name", label: "面板标识", width: 100 },
           { name: "label", label: "面板名称", width: 100, type: "router", router: { name: "devicePanelDetail", params: "id" } },
           { name: "panelType", label: "面板类型", type: "enum", options: [{label: '网络设备', value: 1}, {label: '服务器', value: 2}], width: 100 },
-          { name: "manufacturer", label: "厂商", width: 100 },
+          { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },
           { name: "model", label: "型号", width: 100 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "remark", label: "备注", width: 130 }
@@ -37,8 +37,7 @@ export default {
             }
           ]
         },
-        sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
+        sort: { column: 'updatedTime', order: 'desc' }
       },
       page: [],
       tempForm: {

@@ -39,7 +39,6 @@ export default {
           actions: [{name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems}]
         },
         sort: { column: 'createdTime',order: 'desc'},
-        stripe: false
       },
       page: [],
     }

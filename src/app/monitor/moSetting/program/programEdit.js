@@ -69,7 +69,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       indicatorPage: [],
       switchStatus: {}
@@ -111,7 +110,8 @@ export default {
                   this.$message.error(item.resourceClass + "里没有field值")
                 } else {
                   for (var key in res.properties) {
-                    this.properties[item.resourceClass].push({ label: res.properties[key].label, value: res.properties[key].name })
+                    let p = res.properties[key];
+                    this.properties[item.resourceClass].push({ label: p.label, value: p.name, type: p.dataType })
                   }
                 }
               }
@@ -236,7 +236,8 @@ export default {
           this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
         } else {
           for (var key in res.properties) {
-            this.properties[this.newMetricsForm.resourceClass].push({ label: res.properties[key].label, value: res.properties[key].name })
+            let p = res.properties[key];
+            this.properties[this.newMetricsForm.resourceClass].push({ label: p.label, value: p.name, type:p.dataType })
           }
         }
       }

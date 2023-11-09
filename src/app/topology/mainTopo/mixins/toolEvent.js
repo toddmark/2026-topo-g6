@@ -3,7 +3,7 @@ import { getAlignType } from "../../g6Assets/utils";
 export default {
 
   data() {
-    return {};
+    return { lastSearchItem: null };
   },
 
   mounted() { },
@@ -45,9 +45,11 @@ export default {
       if (!this.graph) {
         return;
       }
+
       if (!["addEdge"].includes(type)) {
         this.graph.setMode("editNode");
       }
+
       switch (type) {
         case "preview":
           topoToolVue.isEdit = false;
@@ -89,7 +91,11 @@ export default {
           this.addEdge(topoToolVue.activeType === "addEdge");
           break;
         case "delete":
-          this.delete();
+          this.$confirm("是否删除所选节点或链路？", "提示").then(res => {
+            this.delete();
+          }).catch(res => {
+            console.log(res)
+          })
           break;
 
         case "zoomOut":
@@ -102,8 +108,11 @@ export default {
           this.graph.zoomTo(1);
           this.graph.moveTo(0, 0);
           break;
+        case "fullscreen":
+          document.getElementById("mountNode").requestFullscreen();
+          break;
         case "adjust":
-          this.graph.fitView(20);
+          this.graph.fitView(50);
           break;
         case "eagleEye":
           const domEagleEye =
@@ -111,14 +120,16 @@ export default {
           if (!domEagleEye) {
             return;
           }
-          if (this.eagleEye) {
+
+          if (topoToolVue.eagleEye) {
             domEagleEye.style.display = "none";
-            this.eagleEye = false;
+            topoToolVue.eagleEye = false;
           } else {
             domEagleEye.style.display = "block";
-            this.eagleEye = true;
+            topoToolVue.eagleEye = true;
           }
           break;
+
         case "snapshot":
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
@@ -175,9 +186,25 @@ export default {
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
         case "syncSet":
-          this.$refs["syncSetDialog"].dialogVisible = true;
+          this.$refs["syncSetDialog"].visible = true;
+          break;
+        case "sync":
+          this.$refs["syncDialog"].visible = true;
+          break;
+        case "nodeStyleNormal":
+          this.graph.getNodes().forEach(item => {
+            item.update({ type: 'topo-node' });
+          })
+          break;
+        case "nodeStyleCard":
+          this.graph.getNodes().forEach(item => {
+            item.update({ type: 'topo-node-card' });
+          })
           break;
         case "search":
+          if (this.lastSearchItem) {
+            this.lastSearchItem.setState("selected", false);
+          }
           const item = this.graph.find('node', (node) => {
             return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
           });
@@ -185,6 +212,8 @@ export default {
             this.$message.error("没有找到");
             return;
           }
+          item.setState("selected", true);
+          this.lastSearchItem = item;
           this.executeAnimation(item);
           break;
         default:

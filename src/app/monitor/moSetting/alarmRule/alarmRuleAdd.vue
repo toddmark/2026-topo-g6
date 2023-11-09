@@ -59,18 +59,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <!-- <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="告警频率" prop="interval">
-                      <hite-select v-model="form.interval" enum="monitor_detector_interval" :ignore="[0]"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="状态频率" prop="catInterval">
-                      <hite-select v-model="form.catInterval" enum="monitor_detector_interval"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row> -->
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="人工恢复" prop="manualRecover">
@@ -128,7 +116,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" height="80%" destroy-on-close>
+    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="indicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">

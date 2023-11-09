@@ -50,6 +50,7 @@ const downloadRecord = (id, type) => {
       //创键临时url对象
       let url = URL.createObjectURL(blob)
       a.href = url
+      a.target = "_blank"
       fileName && (a.download = fileName)
       a.click()
       //释放之前创建的URL对象

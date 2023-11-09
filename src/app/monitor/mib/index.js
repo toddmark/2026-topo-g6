@@ -1,0 +1,584 @@
+import visitKeyService from "@/api/monitor/visitKeyService";
+import MibTree from '@/app/monitor/mib/components/mibTree.vue'
+import SamplingSelect from "@/app/components/sampling-select/index.vue";
+import mibService from "@/api/monitor/mibService.js";
+import toolExecutor from '@/api/operation/toolExecutor.js';
+import OidSelect from '@/app/components/oid/select/index.vue'
+
+export default {
+    name: "mib",
+    components: {
+      MibTree,
+      SamplingSelect,
+      OidSelect
+    },
+    data(){
+      return {
+        form: {
+          id: null,
+          category: '',
+          fileName: '',
+          mibName: '',
+          baseInfo: {},
+          name: '',
+          oid: '',
+          composedType: '',
+          baseType: '',
+          status: '',
+          access: '',
+          smiType: '',
+          size: '',
+          model: '',
+          enumList: null,
+          description: ''
+        },
+        mode: 'review',
+        currId: null,
+        currNodeId: null,
+        currNode: null,
+        currNodeType: null,
+        rules: {
+          category: [
+            { required: true, message: '请选择厂商', trigger: 'change' }
+          ],
+        },
+        dialogTestVisible: false,
+        testForm: {
+          oid: '',
+          port: 161,
+          ipAddress: '',
+          version: null,
+          handlerType: 1,
+          readCommunity: null,
+          writeCommunity: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
+        },
+        started: false,
+        testRules: {
+          port: [
+            { required: true, message: '请输入端口', trigger: 'blur' }
+          ],
+          ipAddress: [
+            { required: true, message: '请输入IP地址', trigger: 'blur' }
+          ],
+          readCommunity: [
+            { required: true, message: '请输入共同体名', trigger: 'blur' }
+          ],
+          writeCommunity: [
+            { required: true, message: '请输入共同体名', trigger: 'blur' }
+          ],
+          'snmpV3Param.userName': [
+            { required: true, message: '请输入用户名', trigger: 'blur' }
+          ],
+          'snmpSetParam.value': [
+            { required: true, message: '请输入值', trigger: 'blur' }
+          ],
+        },
+        importForm: {
+          manufacturer: "",
+          fileName: "",
+        },
+        importRules: {
+          manufacturer: [
+            { required: true, message: '请选择厂商', trigger: 'change' }
+          ],
+          fileName: [
+            { required: true, message: '请上传附件', trigger: 'change' }
+          ],
+        },
+        manufacturerOptions: [],
+        dialogImportVisible: false,
+        dialogVisitKeyVisible: false,
+        visitKeyTableConfig: {
+          selectMode: "single",
+          refresh: {
+            topics: "monitor_credential"
+          },
+          columns: [
+            { name: "name", label: "访问凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" }  },
+            { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100, search: false},
+            { name: "resourceClass", label: "资源类型", type: "meta", width: 120},
+            { name: "description", label: "描述", width: 150, sortable: false },
+            { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+            { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }
+          ],
+          sort: { column: 'updatedTime', order: 'desc' },
+          stripe: false
+        },
+        visitKeyPage: [],
+        visitKeyItems: null,
+        originCategory: null,
+        // listenTest: false, // 是否监听测试结果
+        testResult: [], // 测试返回结果
+        testResultTable: [], // 测试返回结果(表格)
+        testResultTableConfig: {
+          selectMode: false,
+          columns: [],
+          tableHeight: 400,
+          stripe: false
+        },
+      }
+
+    },
+    computed: {
+      enumListHtml() {
+        let html = ''
+        if(this.form.enumList != null) {
+          this.form.enumList.forEach((el, index) => {
+            let entry = Object.entries(el)[0]
+            html += entry[0] + '（' + entry[1] + '）'
+            if(index < this.form.enumList.length -1) {
+              html += '\n'
+            }
+          })
+        }
+        return html
+      }
+    },
+    created() {
+      this.init();
+    },
+    methods: {
+      init() {
+        const dictionaryManufacturer = this.$store.getters.dictionaryInfo.network_manufacturer
+        this.manufacturerOptions.push({
+          label: '公共MIB库',
+          value: 'common'
+        })
+        dictionaryManufacturer.options.forEach(op => {
+          this.manufacturerOptions.push({
+            label: op.label,
+            value: op.value
+          })
+        })
+      },
+      searchNodeData(datas, id) {
+        for(let i = 0; i < datas.length; i++) {
+          const data = datas[i]
+          if(data.id === id) {
+            return data
+          }else if(data.children && data.children.length > 0) {
+            const ret = this.searchNodeData(data.children, id)
+            if(ret) {
+              return ret
+            }
+          }
+        }
+      },
+      getNodeInfo(data, node) {
+        if(data.nodeId == this.currNodeId || data.iconType == 'manufacturer') {
+          return
+        }
+        this.currId = data.id
+        this.currNodeId = data.nodeId
+        this.currNode = node
+        this.currNodeType = data.iconType
+        if(this.originCategory != null && this.originCategory != this.form.category) {
+          this.$confirm('有数据未保存，确认继续吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.getMibDetail(data.iconType, data.id).then(() => {
+              this.$refs.form.clearValidate()
+              this.mode = 'review'
+            })
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else {
+          this.getMibDetail(data.iconType, data.id).then(() => {
+            this.$refs.form.clearValidate()
+            this.mode = 'review'
+          })
+        }
+      },
+      nodeDel(data, node) {
+        // 判断右侧详情对应的节点，是否是删除的文件的子孙节点
+        if(this.currNode != null) { 
+          let isSon = false
+          if(this.currNode.data.id == data.id) {
+            isSon = true
+          } else {
+            let p =this.currNode.parent
+            while(p != null && p.data != null) {
+              if(p.data.id == data.id) {
+                isSon = true
+                break
+              }
+              p = p.parent
+            }
+          }
+          if(isSon) { // 是子孙节点，则文件删除，右侧清空
+            this.form = {
+              id: null,
+              category: '',
+              fileName: '',
+              mibName: '',
+              baseInfo: {},
+              name: '',
+              oid: '',
+              composedType: '',
+              baseType: '',
+              status: '',
+              access: '',
+              smiType: '',
+              size: '',
+              model: '',
+              enumList: null,
+              description: ''
+            }
+            this.currId = null
+            this.currNodeId = null
+            this.currNode = null
+            this.currNodeType = null
+          }
+        }
+      },
+      getMibDetail(iconType, id) {
+        if(iconType == 'document') { // 文件节点
+          return mibService.getMibFileDetail(id).then( res => {
+            if(res.status == 200) {
+              this.form = res.data
+              if(this.form.baseInfo && this.form.baseInfo.requires != null) {
+                this.form.baseInfo.requires = JSON.parse(this.form.baseInfo.requires)
+              }
+              this.originCategory = this.form.category
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else { // 文件夹和叶子节点
+          return mibService.getMibDetail(id).then( res => {
+            if(res.status == 200) {
+              this.form = res.data
+              this.originCategory = this.form.category
+              if(this.form.enumList != null && this.form.enumList != '') {
+                this.form.enumList = JSON.parse(this.form.enumList)
+              }
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        }
+      },
+      downFile(id) {
+        mibService.downloadMibFile(id)
+      },
+      openTest() {
+        this.testForm = {
+          oid: '',
+          port: 161,
+          ipAddress: '',
+          version: null,
+          handlerType: 1,
+          readCommunity: null,
+          writeCommunity: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
+        }
+        this.closeVisitKey()
+        this.testForm.oid = this.form.oid
+        this.testResult = []
+        this.testResultTable = []
+        this.dialogTestVisible = true
+      },
+      test() {
+        this.$refs.testForm.validate((valid) => {
+          if (valid) {
+            // this.testForm.topic = 'mib-test' + randomName(12)
+            // this.listenTest = true
+            this.testResult = []
+            this.testResultTable = []
+            toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
+          } else {
+            return false;
+          }
+        });
+      },
+      connected(){
+        this.started = true;
+        console.log('connected this.testForm:', this.testForm);
+        toolExecutor.send(this.testForm);
+      },
+      disconnected(e){
+        this.started = false; 
+      },
+      onMsg(msg){
+        let data = JSON.parse(msg);
+        if(data.progress == 'processing') {
+          this.receiveResult(data.content)
+        }
+      },      
+      closeTestDialog() {
+        this.dialogTestVisible = false
+        this.started = false;
+        this.testResult = []
+        this.testResultTable = []
+        // this.listenTest = false
+        this.testForm = {
+          oid: '',
+          port: 161,
+          ipAddress: '',
+          version: null,
+          handlerType: 1,
+          readCommunity: null,
+          writeCommunity: null,
+          snmpV3Param: {
+            authPass: "",
+            authType: 0,
+            privPass: "",
+            privType: 0,
+            security: 2,
+            userName: ""
+          },
+          snmpSetParam: {
+            dataType: "",
+            value: ""
+          },
+        }
+        this.closeVisitKey()
+      },
+      receiveResult(finalData) {
+        let tableDataStr = null
+        if(finalData.startsWith('table@')) {
+          tableDataStr = finalData.substr(6)
+          if(this.testResultTable == null) {
+            this.testResultTable = []
+          }
+          if(tableDataStr != null && tableDataStr != '') {
+            let tableData = JSON.parse(tableDataStr)
+            this.testResultTable = tableData.objects? tableData.objects: []
+            this.testResultTableConfig.columns = tableData.columns.map(col => ({
+              name: col,
+              label: col,
+              width: 100,
+            }))
+          }
+        } else {
+          if(this.testResult == null) {
+            this.testResult = []
+          }
+          this.testResult.push(finalData)
+        }
+      },
+      handlerTypeChange() {
+        this.testResult = []
+        this.testResultTable = []
+        // this.listenTest = false
+      },
+      versionChange(version) {
+        // if(version == 1 || version == 2) {
+        //   this.testForm.snmpV3Param.userName = null
+        //   this.testForm.snmpV3Param.security = null
+        //   this.testForm.snmpV3Param.authType = null
+        //   this.testForm.snmpV3Param.authPass = null
+        //   this.testForm.snmpV3Param.privType = null
+        //   this.testForm.snmpV3Param.privPass = null
+        // } else if(version == 3) {
+        //   this.testForm.readCommunity = null
+        //   this.testForm.writeCommunity = null
+        // }
+      },
+      securityChange(security) {
+
+      },
+      toEdit() {
+        this.mode = 'edit'
+        this.$refs.form.clearValidate()
+      },
+      toReview() {
+        if(this.originCategory != this.form.category) {
+          this.$confirm('有数据未保存，确认返回吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.getMibDetail(this.currNodeType, this.currId).then(() => {
+              this.$refs.form.clearValidate()
+              this.mode = 'review'
+            })
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else {
+          this.$refs.form.clearValidate()
+          this.mode = 'review'
+        }
+      },
+      saveMib() {
+        this.$refs.form.validate(async (valid) => {
+          if (valid) {
+            mibService.editMib(
+              this.form.id, this.form.category
+            ).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: 'success'
+                });
+                if(this.originCategory != this.form.category) {
+                  this.$refs.mibTree.reload()
+                  this.form = {
+                    id: null,
+                    category: '',
+                    fileName: '',
+                    mibName: '',
+                    baseInfo: {},
+                    name: '',
+                    oid: '',
+                    composedType: '',
+                    baseType: '',
+                    status: '',
+                    access: '',
+                    smiType: '',
+                    size: '',
+                    model: '',
+                    enumList: null,
+                    description: ''
+                  }
+                  this.currId = null
+                  this.currNodeId = null
+                  this.currNode = null
+                  this.currNodeType = null
+                  this.originCategory = null
+                }
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          } else {
+            return false;
+          }
+        });
+      },
+      popConfirmAlarm() {
+        this.importForm.manufacturer = ""
+        this.importForm.fileName = ""
+        this.dialogImportVisible = true;
+      },
+      uploadFile() {
+        this.$refs.fileInput.click();
+      },
+      fileChange(e) {
+        const file = e.target.files[0]
+        if(file) {
+          const mb = file.size / (1024 * 1024)
+          if(mb > 5) {
+            this.$message({
+              message: '文件不能超过5M，请重新上传！',
+              type: 'warning'
+            });
+            return
+          }
+          const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+          this.importForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+        }
+      },
+      removeFile() {
+        this.importForm.fileName = ""
+      },
+      confirmImport() {
+        this.$refs.importForm.validate(async (valid) => {
+          if (valid) {
+            const formData = new FormData()
+            formData.append('file', this.$refs.fileInput.files[0])
+            
+            mibService.uploadMibFile(formData, this.importForm.manufacturer).then(res => {
+              if(res.status === 200) {
+                this.$message({
+                  message: '上传成功',
+                  type: 'success',
+                });
+                this.$refs.mibTree.reload()
+                this.dialogImportVisible = false
+              } else {
+                this.$message.error(res.message);
+              }
+            })
+          } else {
+            return false;
+          }
+        });
+      },
+      closeVisitKey() {
+        this.visitKeyItems = null
+        this.testForm.version = null
+        this.testForm.readCommunity = null
+        this.testForm.writeCommunity = null
+        this.testForm.snmpV3Param.userName = null
+        this.testForm.snmpV3Param.security = null
+        this.testForm.snmpV3Param.authType = null
+        this.testForm.snmpV3Param.authPass = null
+        this.testForm.snmpV3Param.privType = null
+        this.testForm.snmpV3Param.privPass = null
+      },
+      confirmVisitKey() {
+        const selectedVisitKey = this.$refs.visitKeyTable.getSelection()
+        if (selectedVisitKey == null) {
+          this.$message({
+            message: '请选择访问凭据',
+            type: 'warning'
+          });
+          return
+        }
+        this.visitKeyItems = selectedVisitKey
+        if(this.visitKeyItems.protocol == 'snmp') {
+          this.testForm.version = 2
+          this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
+          this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
+        } else if(this.visitKeyItems.protocol == 'snmpv3') {
+          this.testForm.version = 3
+          this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
+          this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
+          this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
+          this.testForm.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
+          this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
+          this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
+        }
+        console.log('this.visitKeyItems:', this.visitKeyItems);
+        this.dialogVisitKeyVisible = false
+      },
+      visitKeyLoadPage(config) {
+        if(!config) {
+          config = {filters: []}
+        }
+        config.filters.push({ column: 'protocol', comparison: "IN", params: ["snmp", "snmpv3"], condition: "AND" })
+        visitKeyService.queryVisitKey(config).then(res => {
+          if (res.status == 200) {
+            this.visitKeyPage = res.data.rows;
+            this.visitKeyTableConfig.total = res.data.total;
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
+    },
+  };

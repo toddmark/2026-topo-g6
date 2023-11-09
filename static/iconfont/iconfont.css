@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1697444859857') format('woff2'),
-       url('iconfont.woff?t=1697444859857') format('woff'),
-       url('iconfont.ttf?t=1697444859857') format('truetype'),
-       url('iconfont.svg?t=1697444859857#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1699510581916') format('woff2'),
+       url('iconfont.woff?t=1699510581916') format('woff'),
+       url('iconfont.ttf?t=1699510581916') format('truetype'),
+       url('iconfont.svg?t=1699510581916#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,50 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-nv:before {
+  content: "\e688";
+}
+
+.icon-nan:before {
+  content: "\e689";
+}
+
+.icon-quanping-1:before {
+  content: "\e686";
+}
+
+.icon-quanping-2:before {
+  content: "\e687";
+}
+
+.icon-tongbu-1:before {
+  content: "\e684";
+}
+
+.icon-tongbu-2:before {
+  content: "\e685";
+}
+
+.icon-search:before {
+  content: "\e683";
+}
+
+.icon-daoru:before {
+  content: "\e682";
+}
+
+.icon-cuowutishi:before {
+  content: "\e681";
+}
+
+.icon-zuzhi-baocun:before {
+  content: "\e67f";
+}
+
+.icon-zuzhi-shuaxin:before {
+  content: "\e680";
 }
 
 .icon-fuzhi:before {

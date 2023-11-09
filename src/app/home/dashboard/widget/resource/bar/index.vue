@@ -7,6 +7,7 @@
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
+   import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',
@@ -41,19 +42,19 @@
           if(res.status == 200) {
             this.form = res.data
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            const series = []
-            this.form.forEach((item, index) => {
-              series.push({
-                type: 'bar',
+            const series = [{
+              type: 'bar',
+              data: this.form.map((item, index) => ({
                 name: item.label,
-                data: [{
-                  value: [item.label, item.count], 
-                }],
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                value: [item.label, item.count],
+                itemStyle: {
+                  color: colorboard[index]
                 }
-              })
-            })
+              })),
+              label: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              }
+            }]
             this.options = {
               title: {
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
@@ -64,10 +65,10 @@
               toolbox: {
                 show: false
               },
-              legend: {
-                type: 'scroll',
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-              },
+              // legend: {
+              //   type: 'scroll',
+              //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+              // },
               grid: {
                 top: 60,
                 left: 20,
@@ -108,19 +109,19 @@
         widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            const series = []
-            this.form.forEach((item, index) => {
-              series.push({
-                type: 'bar',
+            const series = [{
+              type: 'bar',
+              data: this.form.map((item, index) => ({
                 name: item.label,
-                data: [{
-                  value: [item.label, item.count], 
-                }],
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                value: [item.label, item.count],
+                itemStyle: {
+                  color: colorboard[index]
                 }
-              })
-            })
+              })),
+              label: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              }
+            }]
             this.options.xAxis.data = this.form.map(item => item.label)
             this.options.series = series
             this.myChart.setOption(this.options, true)

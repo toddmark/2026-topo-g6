@@ -1,4 +1,4 @@
-// mainTopo is this
+// this: mainTopo
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
   const { config } = model;
@@ -6,12 +6,41 @@ export const getNodes = (mainTopo, item) => {
   let result = [];
   if (config) {
     config.contextMenuInfo.forEach(item => {
-      result.push({
-        label: item,
-        onClick: () => {
-          mainTopo.$message.info('click ' + item);
-        },
-      })
+      if (item.checked) {
+        result.push({
+          label: item.label,
+          onClick: () => {
+            // id: 1, label: "实时告警", id: 2, label: "性能详情",
+            // id: 3, label: "配置详情", id: 4, label: "Ping",
+            switch (item.id) {
+              // case 1:
+              //   break;
+              case 2:
+                mainTopo.$toPage({
+                  name: "performanceDetail",
+                  params: {
+                    meta: model.resourceClass,
+                    id: model.resourceId
+                  }
+                });
+                break;
+              case 3:
+                mainTopo.$toPage({
+                  name: "resourceShow",
+                  params: {
+                    meta: model.resourceClass,
+                    id: model.resourceId,
+                    template: 'resource',
+                  }
+                });
+                break;
+              default:
+                mainTopo.$message.info('click ' + item.label);
+                break;
+            }
+          },
+        })
+      }
     })
   }
 

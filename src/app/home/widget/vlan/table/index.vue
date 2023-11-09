@@ -53,7 +53,6 @@
           ],
           tableHeight: undefined,
           sort: { column: 'value', order: 'desc' },
-          stripe: false,
           pageNum: 1,
           pageSize: 15,
         },

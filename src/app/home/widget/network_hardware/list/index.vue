@@ -89,6 +89,24 @@ export default {
               white-space: nowrap;
               overflow: hidden;
               text-overflow: ellipsis;
+              &.normal {
+                color: #339F28;
+              }
+              &.exception {
+                color: #EC3F3F;
+              }
+              &.uninstalled {
+                color: #489CFF;
+              }
+              &.unknown {
+                color: #D9D9D9;
+              }
+              &.lowtrap {
+                color: #489CFF;
+              }
+              &.hightrap {
+                color: #EC3F3F;
+              }
             }
           }
         }

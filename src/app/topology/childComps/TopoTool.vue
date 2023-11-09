@@ -6,18 +6,16 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <fragment v-if="isEdit">
-        <el-tooltip content="退出编辑" placement="bottom">
-          <span @click="clickToolItem('preview')" class="tools-item">
-            <hite-svg-theme icon="#icon-tuichubianji" />
-          </span>
-        </el-tooltip>
-        <el-tooltip content="保存" placement="bottom">
-          <span @click="clickToolItem('save')" class="tools-item">
-            <hite-svg-theme icon="#icon-baocun" />
-          </span>
-        </el-tooltip>
-      </fragment>
+      <el-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
+        <span @click="clickToolItem('preview')" class="tools-item">
+          <hite-svg-theme icon="#icon-tuichubianji" />
+        </span>
+      </el-tooltip>
+      <el-tooltip v-if="isEdit" content="保存" placement="bottom">
+        <span @click="clickToolItem('save')" class="tools-item">
+          <hite-svg-theme icon="#icon-baocun" />
+        </span>
+      </el-tooltip>
       <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
@@ -44,6 +42,15 @@
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
+      <!-- 全屏 -->
+      <el-tooltip content="全屏" placement="bottom">
+        <span @click="clickToolItem('fullscreen')" class="tools-item">
+          <hite-svg-theme
+            :icon="{ dark: '#icon-quanping-2', light: '#icon-quanping-1' }"
+          />
+        </span>
+      </el-tooltip>
+
       <!-- 自适应 -->
       <el-tooltip content="自适应" placement="bottom">
         <span @click="clickToolItem('adjust')" class="tools-item">
@@ -52,7 +59,11 @@
       </el-tooltip>
       <!-- 鹰眼 -->
       <el-tooltip content="鹰眼" placement="bottom">
-        <span @click="clickToolItem('eagleEye')" class="tools-item">
+        <span
+          @click="clickToolItem('eagleEye')"
+          class="tools-item"
+          :class="eagleEye && 'border'"
+        >
           <hite-svg-theme icon="#icon-yingyan" />
         </span>
       </el-tooltip>
@@ -173,12 +184,53 @@
             />
           </span>
         </el-tooltip>
+        <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
+          <el-badge :value="diffs" class="item">
+            <span @click="clickToolItem('sync')" class="tools-item">
+              <hite-svg-theme
+                :icon="{
+                  dark: '#icon-tongbu-1',
+                  light: '#icon-tongbu-2',
+                }"
+              />
+            </span>
+          </el-badge>
+        </el-tooltip>
+
+        <!-- 卡片风格 -->
+        <el-tooltip content="图元风格" placement="bottom">
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
+                  <span class="icon">
+                    <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
+                  </span>
+                  <span class="label">经典风格</span>
+                </p>
+                <p class="node-style" @click="clickToolItem('nodeStyleCard')">
+                  <span class="icon">
+                    <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
+                  </span>
+                  <span class="label">卡片风格</span>
+                </p>
+              </div>
+              <svg-icon
+                slot="reference"
+                icon-class="topo-tools-card"
+                style="width: 22px; height: 22px"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
+
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
       <el-input
         class="tools-search"
         placeholder="关键词搜索"
         v-model="searchLabel"
+        @change="clickToolItem('search')"
       >
         <el-button
           @click="clickToolItem('search')"
@@ -232,7 +284,19 @@
           </span>
         </el-tooltip>
 
-        <!-- <el-divider class="add-item-divider"></el-divider> -->
+        <el-divider class="add-item-divider"></el-divider>
+        <el-tooltip content="子图" placement="right">
+          <span
+            @dragstart="dragStartElement('subgraph')"
+            @dragend="dragEndElement"
+            class="add-item"
+            draggable="true"
+          >
+            <hite-svg-theme
+              :icon="{ dark: '#icon-jiqun1', light: '#icon-jiqun' }"
+            />
+          </span>
+        </el-tooltip>
       </div>
     </transition>
   </div>
@@ -242,41 +306,33 @@
 import { alignOptions, layoutOptions } from "../constant";
 export default {
   name: "TopoTool",
-  props: ["labelColor"],
+  props: {
+    labelColor: {},
+  },
   data() {
     return {
       activeType: false,
       showAddList: false,
       dragElementType: "",
       isEdit: false,
-      eagleEye: false,
+      eagleEye: true,
       pickerColor: this.labelColor,
       alignType: "",
       alignOptions,
       layoutType: "",
       layoutOptions,
       searchLabel: "",
+      diffs: 0,
     };
   },
 
   watch: {
-    isEdit(newVal) {
-      this.$attrs.changeEdit(newVal);
-    },
     labelColor(newVal) {
       this.pickerColor = newVal;
     },
   },
 
-  mounted() {
-    // test code
-    if (this.$route.query.debug) {
-      setTimeout(() => {
-        this.clickToolItem("edit");
-      }, 1000);
-    }
-    // test code end
-  },
+  mounted() {},
 
   methods: {
     clickToolItem(type) {
@@ -308,6 +364,7 @@ export default {
 <style lang="scss" scoped>
 .header-tools {
   position: relative;
+
   .tools {
     &-panel {
       display: flex;
@@ -321,10 +378,12 @@ export default {
       border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;
       transition: all 0.3s;
+
       &.active {
         padding-left: 60px;
       }
     }
+
     &-item {
       display: inline-block;
       margin-top: 3px;
@@ -335,37 +394,53 @@ export default {
       transition: all 0.2s;
       text-align: center;
       line-height: 26px;
+
       &:hover {
         cursor: pointer;
         transform: scale(1.5);
       }
+
       &.is-active {
         transform: scale(1.5);
       }
+
       i {
         font-size: 20px;
       }
+
       &.active {
         background: #000;
       }
+
+      &.border {
+        .hite-iconfont {
+          border: 1px solid var(--text-color);
+          scale: 0.9;
+        }
+      }
     }
+
     &-divider {
       height: 32px;
       background-color: var(--leftside-body-border-color);
     }
+
     &-search {
       width: 300px;
       user-select: none;
     }
   }
+
   .panel-left-enter-active,
   .panel-left-leave-active {
     transition: all 0.3s;
   }
+
   .panel-left-enter,
   .panel-left-leave-to {
     left: -50px;
   }
+
   .panel-left-enter-to,
   .panel-left-leave {
     left: 0px;
@@ -385,6 +460,7 @@ export default {
     flex-direction: column;
     align-items: center;
     overflow: hidden;
+
     .add-item {
       display: inline-block;
       margin-top: 5px;
@@ -392,10 +468,12 @@ export default {
       width: 30px;
       height: 30px;
       cursor: move;
+
       img {
         width: 100%;
       }
     }
+
     .add-item-divider {
       margin: 0;
       width: 60%;
@@ -415,20 +493,37 @@ export default {
     color: var(--basic-font-color);
     font-size: 14px;
     cursor: pointer;
+
     &:hover {
       color: var(--text-color-hover);
       background: var(--text-color-hover20);
     }
+
     .icon {
       display: inline-block;
       width: 24px;
       height: 24px;
     }
+
     .label {
       vertical-align: super;
     }
   }
+  .node-style {
+    padding-top: 5px;
+    width: 200px;
+    height: 60px;
+    .icon {
+      width: 70px;
+      height: 50px;
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
 }
+
 .color-picker {
   position: relative;
   top: 2px;

@@ -17,7 +17,6 @@ export default {
           width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
-        stripe: false
       },
       page: [],
       pageCopy: [],

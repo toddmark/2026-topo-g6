@@ -6,6 +6,83 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38034492",
+      "name": "女",
+      "font_class": "nv",
+      "unicode": "e688",
+      "unicode_decimal": 59016
+    },
+    {
+      "icon_id": "38034491",
+      "name": "男",
+      "font_class": "nan",
+      "unicode": "e689",
+      "unicode_decimal": 59017
+    },
+    {
+      "icon_id": "38031797",
+      "name": "全屏-1",
+      "font_class": "quanping-1",
+      "unicode": "e686",
+      "unicode_decimal": 59014
+    },
+    {
+      "icon_id": "38031798",
+      "name": "全屏-2",
+      "font_class": "quanping-2",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "38031479",
+      "name": "同步-1",
+      "font_class": "tongbu-1",
+      "unicode": "e684",
+      "unicode_decimal": 59012
+    },
+    {
+      "icon_id": "38031478",
+      "name": "同步-2",
+      "font_class": "tongbu-2",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
+      "icon_id": "38028391",
+      "name": "搜索",
+      "font_class": "search",
+      "unicode": "e683",
+      "unicode_decimal": 59011
+    },
+    {
+      "icon_id": "37964679",
+      "name": "导入",
+      "font_class": "daoru",
+      "unicode": "e682",
+      "unicode_decimal": 59010
+    },
+    {
+      "icon_id": "37935280",
+      "name": "错误提示",
+      "font_class": "cuowutishi",
+      "unicode": "e681",
+      "unicode_decimal": 59009
+    },
+    {
+      "icon_id": "37922056",
+      "name": "组织-保存",
+      "font_class": "zuzhi-baocun",
+      "unicode": "e67f",
+      "unicode_decimal": 59007
+    },
+    {
+      "icon_id": "37922055",
+      "name": "组织-刷新",
+      "font_class": "zuzhi-shuaxin",
+      "unicode": "e680",
+      "unicode_decimal": 59008
+    },
+    {
       "icon_id": "37696188",
       "name": "复制",
       "font_class": "fuzhi",
@@ -329,7 +406,7 @@
     },
     {
       "icon_id": "37105929",
-      "name": "集群",
+      "name": "子图1",
       "font_class": "jiqun1",
       "unicode": "e64a",
       "unicode_decimal": 58954
@@ -490,7 +567,7 @@
     },
     {
       "icon_id": "37047007",
-      "name": "集群",
+      "name": "子图",
       "font_class": "jiqun",
       "unicode": "e639",
       "unicode_decimal": 58937

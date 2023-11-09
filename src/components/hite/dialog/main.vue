@@ -2,7 +2,7 @@
   <el-dialog
     :title="title"
     :modal="modal"
-    :modalAppendToBody="modalAppendToBody"
+    :modalAppendToBody="appendToBody"
     :appendToBody="appendToBody"
     :lockScroll="lockScroll"
     :closeOnClickModal="closeOnClickModal"
@@ -15,7 +15,7 @@
     :beforeClose="beforeClose"
     :center="center"
     :destroyOnClose="destroyOnClose"
-    :visible="visible"
+    :visible="show"
     @update:visible="updateVisible"
     @close="close"
     @closed="closed"
@@ -46,13 +46,9 @@
         type: Boolean,
         default: true
       },
-      modalAppendToBody: {
-        type: Boolean,
-        default: false
-      },
       appendToBody: {
         type: Boolean,
-        default: false
+        default: true
       },
       lockScroll: {
         type: Boolean,
@@ -98,6 +94,11 @@
         default: 'b'
       }
     },
+    data(){
+      return {
+        show: this.visible
+      }
+    },
     methods: {
       close() {
         this.$emit('close');
@@ -114,6 +115,19 @@
       updateVisible(v) {
         this.$emit('update:visible', v);
       }
+    },
+    watch:{
+      visible:{
+        handler(val){
+          if(val == true){
+            this.$store.dispatch('app/setDialog', true);
+          }else if(this.show == true){
+            this.$store.dispatch('app/setDialog', false);
+          }
+          this.show = val;
+        },
+        immediate: true,
+      },
     }
   };
 </script>

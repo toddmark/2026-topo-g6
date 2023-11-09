@@ -82,8 +82,7 @@ export default {
       return new Promise((resolve, reject) => {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
-          v.validate()
-            .then((valid, info) => {
+          v.validate((valid, info) => {
               resolve(valid);
             })
             .catch((res, info) => {

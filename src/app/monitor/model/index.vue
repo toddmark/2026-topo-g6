@@ -29,8 +29,7 @@
           </section>
         </div>
       </left-right-template>
-      <hite-dialog title="新增" :visible.sync="add.visible" width="30%" :show-close="false" :close-on-click-modal="false"
-        :close-on-press-escape="false" destroy-on-close>
+      <hite-dialog title="新增" :visible.sync="add.visible" width="30%">
         <hite-form label-position="right" label-width="120px" ref="add" class="dialog-form">
           <hite-form-item label="标识" prop="name">
             <hite-input v-model="add.data.name" placeholder="请输入"></hite-input>
@@ -47,8 +46,7 @@
           <hite-button type="primary" @click="confirmAdd">确定</hite-button>
         </div>
       </hite-dialog>
-      <hite-dialog title="编辑" :visible.sync="edit.visible" width="30%" :show-close="false" :close-on-click-modal="false"
-        :close-on-press-escape="false" destroy-on-close>
+      <hite-dialog title="编辑" :visible.sync="edit.visible" width="30%">
         <hite-form label-position="right" label-width="120px" ref="edit" class="dialog-form">
           <hite-form-item label="标识" prop="name">
             <hite-input v-model="edit.data.name" placeholder="请输入" :disabled="true"></hite-input>

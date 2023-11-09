@@ -54,7 +54,6 @@ export default {
           width: 130
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       page: []
     }

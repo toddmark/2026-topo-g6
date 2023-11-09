@@ -44,7 +44,6 @@ export default {
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
         ],
         sort: {},
-        stripe: false
       },
       tableConfigCollection: {
         selectMode: false,
@@ -60,7 +59,6 @@ export default {
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
         ],
         sort: {},
-        stripe: false
       },
       is_counter_options: [{
         label: '直接获取',
@@ -85,7 +83,6 @@ export default {
           actions: [{ name: "eye-open", label: "查看", icon: "eye-open", act: this.showFilterExpressDialog }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       filterExpressVisible: false,
       filterConditions: null,

@@ -44,7 +44,6 @@ export default {
           ]
         },
         sort: { column: 'lastTime',order: 'desc'},
-        stripe: false
       },
       page: [],
     }

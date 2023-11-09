@@ -16,7 +16,7 @@ export default {
     return {
       tableConfig: {
         refresh: {
-          topics: "form_change"
+          topics: "form"
         },
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
@@ -35,7 +35,6 @@ export default {
           }]
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       page: [],
       localCategory: this.category,

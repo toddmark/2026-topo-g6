@@ -142,7 +142,7 @@ export default {
     const input = this.$refs.reference.$el.querySelector("input");
     this.initialInputHeight = input.getBoundingClientRect().height;
     setTimeout(() => {
-      this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
+      this.inputWidth = this.$refs?.reference?.$el.getBoundingClientRect().width;
       this.resetInputHeight();
     }, 0)
     window.addEventListener("resize", () => {

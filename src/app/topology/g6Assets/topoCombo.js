@@ -55,7 +55,8 @@ const TopoCombo = (options) => {
               x: editTextStyle.x,
               y: editTextStyle.y,
               fontSize: 12,
-              fill: '#eee',
+              fill: '#1e6bc5',
+              cursor: "pointer",
             },
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
             name: 'edit-text-shape',
@@ -70,15 +71,42 @@ const TopoCombo = (options) => {
 
       this.updateLabelText(cfg, group);
 
+      // 处理编辑态更新折叠状态下的 icon img，width，height 更新逻辑
+      this.customUpdateCollapsedIcon(cfg, group);
     },
 
     updateLabelText(cfg, group) {
       const { showLabel } = cfg;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       labelText.attr({
-        'opacity': showLabel ? 1 : 0,
+        // 'opacity': showLabel ? 1 : 0,
+        visiable: showLabel,
         fill: labelColor
       });
+
+    },
+
+    customUpdateCollapsedIcon(cfg, group) {
+      const collapsedIcon = group.find((ele) => ele.get('name') === 'combo-collapsed-substitute-icon');
+      const { collapsed } = cfg;
+      const { img, width, height } = cfg.collapsedSubstituteIcon;
+
+      if (collapsedIcon) {
+        if (collapsed) {
+          // console.log("🚀 ~ customUpdateCollapsedIcon ~ collapsedIcon:", collapsedIcon)
+          //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
+          // const { width, height } = collapsedIcon.getBBox();
+          collapsedIcon.attr({
+            x: -width / 2,
+            y: 70 - height,
+          })
+        }
+        collapsedIcon.attr({
+          width,
+          height,
+          img,
+        })
+      }
     },
 
   }, "rect")

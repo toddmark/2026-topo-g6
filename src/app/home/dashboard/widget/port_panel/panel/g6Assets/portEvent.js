@@ -68,7 +68,7 @@ export default {
                 textBaseline: 'middle',
                 text: label,
                 fontSize: 14,
-                fill: _this.theme === 'dark'? '#FFFFFF': '#262626'
+                fill: _this.form.panel.fontColor? _this.form.panel.fontColor: '#FFFFFF'
               },
               name: 'port-text-shape',
             });

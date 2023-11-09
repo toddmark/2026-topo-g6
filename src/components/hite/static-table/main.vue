@@ -8,7 +8,7 @@
     </el-row>
 
     <div class="table-wrapper">
-      <el-table ref="table" style="width: 100%"
+      <el-table ref="table" style="width: 100%" :max-height="config.height"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
@@ -23,7 +23,7 @@
           <el-table-column type="selection" fixed="left" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
           </el-table-column>
-          <el-table-column label="选择" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
+          <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
             <template slot-scope="scope">
               <el-radio v-model="selection" :label="scope.row" :disabled="disabled"><i></i></el-radio>
             </template>
@@ -82,12 +82,10 @@
         </template>
 
         <el-table-column fixed="right"
-          v-if="config.operation && config.operation.actions && config.operation.actions.length > 0"
+          v-if="showOperation && config.operation && config.operation.actions && config.operation.actions.length > 0"
           :label="config.operation.label || '操作'" :width="actionWidth">
           <template slot-scope="scope">
-            <el-tooltip effect="dark" :hide-after="2000" placement="top"
-              v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index" :content="action.label"
-              :enterable="false">
+            <a v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index">
               <hite-permission-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text"
                 :icon="action.icon" :disabled="action.disabled" :label="action.label" :permission="action.permission"
                 v-if="action.permission != null" :timeout="action.immediate ? 0 : 1000"
@@ -98,7 +96,7 @@
                 :disabled="action.disabled" :label="action.label"
                 :timeout="action.immediate ? 0 : 1000" @click="onRowAction(scope.row, scope.$index, action.act, action)">
               </hite-button>
-            </el-tooltip>
+            </a>
           </template>
         </el-table-column>
         <template v-slot:empty>
@@ -129,6 +127,15 @@
   .no-data-text {
     color: var(--basic-font-color);
   }
+  
+
+  .el-table__body tr.hover-row>td,
+    .el-table__body tr.hover-row.current-row>td,
+    .el-table__body tr.hover-row.el-table__row--striped>td,
+    .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
+      background-color: var(--el-table__body-tr-hover-td-bg);
+    }
+
   td.router-tool-tip-color {
     color: #18AFFF;
     .router-link {

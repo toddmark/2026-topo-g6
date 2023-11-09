@@ -11,13 +11,13 @@
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
           <div class="btn-wrapper" title="保存" v-if="edite && visible" @click="saveOrgTree">
-            <svg-icon icon-class="save-white" style="width: 16px; height: 16px;" class-name="save-white" />
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
           <div class="btn-wrapper" title="刷新" v-if="edite && visible" @click="refreshOrgTree">
-            <svg-icon icon-class="refresh-white" style="width: 16px; height: 16px" class-name="refresh-white" />
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
           </div>
           <div class="btn-wrapper" title="编辑" v-else-if="visible" @click="canEditor">
-            <svg-icon icon-class="white-edit" style="width: 16px; height: 16px" class-name="white-edit" />
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe640;</i>
           </div>
           <!-- <div class="btn-wrapper">
           </div> -->
@@ -94,7 +94,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%" destroy-on-close>
+    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">

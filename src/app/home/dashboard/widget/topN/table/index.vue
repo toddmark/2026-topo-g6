@@ -42,7 +42,6 @@
             { name: "value", label: "值", type:"template", width:120 }
           ],
           tableHeight: undefined,
-          stripe: false,
           showIndex: true,
         },
         showTable: true,

@@ -52,7 +52,6 @@
           columns:[],
           tableHeight: undefined,
           sort: {},
-          stripe: false,
           showIndex: true,
           pageNum: 1,
           pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,

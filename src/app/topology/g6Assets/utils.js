@@ -4,10 +4,18 @@ import { topoNodeData } from "../constant";
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
+    const notTrueNodeIds = ["floatImgNode"];
     const { x, y, width, height, img, label, type, id } = item.getModel();
+
+    // 过滤悬浮背景节点
+    if (notTrueNodeIds.includes(id)) {
+      return;
+    }
+
     let tempItem = {
       ...item.getModel()
     };
+
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
       delete tempItem.id
@@ -15,18 +23,28 @@ const nodesToServer = (g6NodesData) => {
       tempItem = { ...tempItem, id };
     }
 
-    tempItem.type = tempItem.type === 'topo-node' ? "node" : "";
+    if (tempItem.type.includes('topo-node')) {
+      tempItem.config.nodeType = tempItem.type;
+      tempItem.type = "node";
+    } else {
+      tempItem.type = "";
+    }
+
+    if (tempItem.config.isSubgraph) {
+      tempItem.type = "subgraph";
+    }
+
     if (tempItem.comboId) {
-      tempItem.parentId = parseInt(tempItem.comboId);
+      if (tempItem.comboId.includes("temp")) {
+        tempItem.tempParentId = tempItem.comboId;
+      } else {
+        tempItem.parentId = parseInt(tempItem.comboId);
+      }
     } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
       tempItem.parentId = 0;
     }
 
-    // 过滤悬浮背景节点
-    const notTrueNodeIds = ["floatImgNode"];
-    if (!notTrueNodeIds.includes(id)) {
-      result.push(tempItem);
-    }
+    result.push(tempItem);
   });
   return result;
 }
@@ -52,7 +70,15 @@ const nodesToG6 = (serverNodesData) => {
       ...item,
       id: id.toString()
     };
-    node.type = item.type === 'node' ? "topo-node" : "";
+
+    if (['node', 'subgraph'].includes(item.type)) {
+      if (config && config.nodeType) {
+        node.type = config.nodeType;
+      } else {
+        node.type = "topo-node";
+      }
+    }
+
     node.img = img || topoNodeData.img;
     if (node.parentId) {
       node.comboId = node.parentId.toString();
@@ -118,8 +144,14 @@ const edgesToServer = (g6EdgesData) => {
 
     if (style) {
       if (style.lineDash instanceof Array) {
-        style.lineDash = style.lineDash[0];
+        style.lineDash = style.lineDash[0] || 1;
+      } else {
+        style.lineDash = 1;
       }
+    }
+
+    if (!tempLine.shape) {
+      tempLine.shape = type;
     }
 
     if (type === "quadratic") {
@@ -279,6 +311,15 @@ const combosToServer = (g6CombosData) => {
     if (!tempItem.img) {
       tempItem.img = "topology_group_default";
     }
+
+    if (tempItem.parentId) {
+      if (tempItem.parentId.includes("temp")) {
+        tempItem.tempParentId = tempItem.parentId;
+      } else {
+        tempItem.parentId = parseInt(tempItem.parentId);
+      }
+    }
+
     result.push(tempItem);
   })
 
@@ -313,6 +354,11 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     if (config) {
       combo.collapsed = config.collapsed ? true : false;
     }
+
+    if (combo.parentId) {
+      combo.parentId = combo.parentId.toString();
+    }
+
     result.push(combo);
   });
 

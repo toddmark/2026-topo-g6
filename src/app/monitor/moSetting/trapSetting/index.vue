@@ -25,7 +25,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="Trap接收设置" :visible.sync="dialogReceiveVisible" width="800px" destroy-on-close>
+    <hite-dialog title="Trap接收设置" :visible.sync="dialogReceiveVisible" width="800px">
       <div class="dialog-wrapper">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="dialog-form">
           <hite-row>

@@ -6,7 +6,7 @@
       </div>
     </div>
 
-    <el-dialog :visible.sync="script.visible" title="脚本" width="600" :close-on-click-modal="false">
+    <hite-dialog :visible.sync="script.visible" title="脚本" width="600">
       <editor v-model="script.text" @init="editorInit" lang="javascript" theme="chrome" min-width="1500" height="700"
         :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
       </editor>
@@ -14,7 +14,7 @@
         <el-button type="primary" @click="closeScript">取消</el-button>
         <el-button type="primary" @click="confirmScript">确定</el-button>
       </div>
-    </el-dialog>
+    </hite-dialog>
   </div>
 </template>
 

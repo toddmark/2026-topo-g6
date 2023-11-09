@@ -27,6 +27,7 @@ export default {
         resourceIds: '',
         remark: '',
         showType: 3,
+        fontColor: '#FFFFFF',
         width: 400,
         height: 400,
         shardPercent: 50,
@@ -83,6 +84,7 @@ export default {
       shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {label: '左', value: 4}],
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       alignOptions: [
         {
           value: "left",
@@ -167,7 +169,7 @@ export default {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.resourceIdArr = this.form.resourceIds != null? this.form.resourceIds.split(','): []
+          this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
             label: index + 1, 
@@ -324,6 +326,12 @@ export default {
               type: 'warning'
             });
             return
+          }
+          if(this.form.resourceIds != null && this.form.resourceIds != '') {
+            this.form.manufacturer = ''
+            this.form.model = ''
+          } else if(this.form.manufacturer != null && this.form.manufacturer != '') {
+            this.form.resourceIds = ''
           }
           if (this.form.label == ''){
             this.form.label = this.form.name

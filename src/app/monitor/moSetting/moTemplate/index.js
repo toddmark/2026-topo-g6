@@ -55,7 +55,6 @@ export default {
           { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
@@ -72,7 +71,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       indicatorPage: [],
       tempData: {},
@@ -92,7 +90,7 @@ export default {
       },
       alarmRuleRules: {
         catInterval: [
-          { required: true, message: '请选择状态频率', trigger: 'change' }
+          { required: true, message: '请选择复检频率', trigger: 'change' }
         ],
       },
       alarmRuleTableConfig: {
@@ -101,10 +99,9 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
-          { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
@@ -112,7 +109,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
-          { name: "catInterval", label: "状态频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
         ],
         operation:{
           width: 80,
@@ -122,7 +119,6 @@ export default {
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       alarmRulePage: {},
       detectorsPageObj: {},
@@ -142,7 +138,6 @@ export default {
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       selectRulesPage: [],
       dialogNewRuleVisible: false,
@@ -360,6 +355,9 @@ export default {
       })
     },
     moNodeClick(data) {
+      if(data.id == this.nodeId) {
+        return
+      }
       if(this.formJson !== JSON.stringify(this.form)) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',

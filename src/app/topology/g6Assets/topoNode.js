@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 
-const TopoNode = () => {
+const TopoNode = (options) => {
+  const { labelColor } = options;
   G6.registerNode(
     'topo-node',
     {
@@ -19,18 +20,35 @@ const TopoNode = () => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { width, height, img, label, showLabel, showHalo, style, resourceId, x, y } = cfg;
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
-
         if (showHalo && resourceId) {
+          const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
+          let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
+          if (config.performance.reverse) {
+            colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
+          }
+          const val = Number(performanceValue);
+          let color = colorList[0];
+          if (config.performance.range) {
+            const [min, max] = config.performance.range;
+            if (val > min && val < max) {
+              color = colorList[1];
+            } else if (val >= max) {
+              color = colorList[2];
+            }
+            console.info('val min max', val, min, max);
+          }
           group.addShape('circle', {
             attrs: {
               x: width / 2,
               y: width / 2,
-              r: width / 4 + width * 0.4,
-              fill: '#52BC47',
+              r: width / 10 + width * 0.4,
+              fill: color,
             },
             name: 'circle-shape',
           });
@@ -48,6 +66,33 @@ const TopoNode = () => {
           draggable: true,
         });
 
+        if (id !== 'floatImgNode' && alarmCount > 0) {
+          group.addShape('marker', {
+            attrs: {
+              x: width,
+              y: 0,
+              r: width / 5,
+              fill: "#f00",
+              symbol: 'circle',
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-marker-shape',
+          });
+          group.addShape('text', {
+            attrs: {
+              x: width,
+              y: 0 + Math.round(width * 1 / 50),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: Number(alarmCount) > 99 ? 99 : alarmCount,
+              fill: 'white',
+              fontSize: Math.round(width * 12 / 50),
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-text-shape',
+          });
+        }
+
         const keyShape = group.addShape('rect', {
           attrs: {
             // x,
@@ -59,21 +104,18 @@ const TopoNode = () => {
           draggable: true,
         });
 
-
-
         if (showLabel) {
           const { text } = style;
           group.addShape('text', {
-            position: "bottom",
             attrs: {
               // ...style,
               x: width / 2,
-              y: height + 16,
+              y: Math.round(height + width * 16 / 50),
               textAlign: 'center',
               textBaseline: 'middle',
               text: label,
-              fontSize: 14,
-              fill: text?.color || '#eee',
+              fontSize: Math.round(width * 14 / 50),
+              fill: text?.color || labelColor || '#eee',
             },
             name: 'node-text-shape',
           });

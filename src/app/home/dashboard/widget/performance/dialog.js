@@ -84,7 +84,6 @@ export default {
           { name: "keyValue", label: "键值", width:150, sortable:false}, 
           { name: "alias", label: "别名", width:150, sortable:false}, 
         ],
-        stripe: false
       },
       indicatorTableConfig: {
         selectMode: "single",
@@ -98,7 +97,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       indicatorPage: [],
       newMetricsVisible: false,

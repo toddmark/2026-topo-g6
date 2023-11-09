@@ -43,39 +43,39 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row v-if="resourceIdArr == null || resourceIdArr.length == 0">
+                  <hite-col :span="12">
+                    <hite-form-item label="厂商" prop="manufacturer">
+                      <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择" clearable @change="manufacturerChange"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="型号" prop="model">
+                      <!-- <hite-select v-model="models" enum="system_flag" multiple placeholder="请选择"></hite-select> -->
+                      <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.manufacturer == null || form.manufacturer == ''">
+                  <hite-col :span="12">
+                    <hite-form-item label="资源" prop="resourceIds">
+                      <resource-select v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
                 <hite-row>
-                    <hite-col :span="12">
-                      <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择" @change="manufacturerChange"></hite-select>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item label="型号" prop="model">
-                        <!-- <hite-select v-model="models" enum="system_flag" multiple placeholder="请选择"></hite-select> -->
-                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
-                  <hite-row>
-                    <hite-col :span="12">
-                      <hite-form-item label="资源" prop="resourceIds">
-                        <resource-select v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-select>
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
-                  <hite-row>
-                    <hite-col>
-                      <hite-form-item label="备注" prop="remark">
-                        <hite-input
-                          v-model="form.remark"
-                          type="textarea"
-                          :rows="3"
-                          maxlength="255"
-                          placeholder="请输入"
-                        ></hite-input>
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
+                  <hite-col>
+                    <hite-form-item label="备注" prop="remark">
+                      <hite-input
+                        v-model="form.remark"
+                        type="textarea"
+                        :rows="3"
+                        maxlength="255"
+                        placeholder="请输入"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </el-tab-pane>
             <el-tab-pane label="面板设计" name="designer" class="designer-tab">
@@ -135,6 +135,12 @@
                   <span class="item-label">端口标注</span>
                   <div class="item-content">
                     <hite-select v-model="form.showType" :options="showTypeOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                  </div>
+                </div>
+                <div class="bar-item">
+                  <span class="item-label">标注颜色</span>
+                  <div class="item-content">
+                    <hite-select v-model="form.fontColor" :options="fontColorOptions" placeholder="请选择" @change="repaitG6"></hite-select>
                   </div>
                 </div>
                 <div class="bar-item">
@@ -536,7 +542,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="750px" destroy-on-close>
+    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="750px">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <div class="table">

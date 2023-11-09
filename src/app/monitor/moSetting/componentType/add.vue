@@ -138,6 +138,9 @@
             <hite-form-item label="字符长度" prop="length">
               <el-input-number v-model="propForm.length" :min="0" controls-position="right"></el-input-number>
             </hite-form-item>
+            <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
+              <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
+            </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row v-if="propForm.dataType !== 'COMPONENT'">
@@ -222,6 +225,9 @@
           <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
             <hite-form-item label="字符长度" prop="length">
               <el-input-number v-model="propDetailData.length" controls-position="right" disabled></el-input-number>
+            </hite-form-item>
+            <hite-form-item label="字典" prop="meta.relationType" v-if="propDetailData.dataType == 'ENUM'">
+              <enum-select v-model="propDetailData.settings.enum" placeholder="请选择" disabled></enum-select>
             </hite-form-item>
           </hite-col>
         </hite-row>

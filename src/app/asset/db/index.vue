@@ -11,7 +11,7 @@
       <div class="rightsideBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
-            <hite-main-table ref="table" :immediate="false" v-model="tableConfig" :page="page" @load="loadPage">
+            <hite-main-table ref="table" :immediate="false" v-if="tableConfig != null" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
                 <hite-button type="primary" @click="addClick">新增</hite-button>
                 <hite-button type="primary" @click="syncClick">同步</hite-button>
@@ -22,7 +22,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1200px" height="80%" @close="closeSync" destroy-on-close>
+    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1300px" height="80%" :append-to-body="false">
       <div class="dialog-content">
         <div class="sync-left">
           <div class="sync-left-top">
@@ -31,7 +31,7 @@
           </div>
           <div class="sync-body">
             <div class="body-title">待选资源</div>
-            <hite-main-table ref="resourceTable" v-model="resourceTableConfig" :page="resourcePage" @load="getResourceList">
+            <hite-main-table ref="resourceTable" v-model="resourceTableConfig" :pagination-brief="true" :page="resourcePage" @load="getResourceList">
             </hite-main-table>
           </div>
         </div>

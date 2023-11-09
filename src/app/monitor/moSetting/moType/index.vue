@@ -48,7 +48,7 @@
                                   <hite-row>
                                     <hite-form-item label="类型图标">
                                       <div class="avater">
-                                        <img-setting v-model="meta.icon" :category="'meta.' + meta.name">
+                                        <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon" :category="'meta.' + meta.name">
                                           <template #blank>
                                             <svg-icon icon-class="close-white" style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
                                           </template>
@@ -160,8 +160,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%" :show-close="false" :close-on-click-modal="false"
-      @close="dialogAddVisible = false" :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%">
       <hite-form :model="tempForm" :rules="tempAddRules" label-position="right" label-width="120px" ref="form1"
         class="dialog-form">
         <hite-form-item label="类型标识" prop="name">
@@ -176,8 +175,7 @@
         <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000"
-      :close-on-click-modal="false" @close="dialogPropertiesDel" :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000">
       <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2"
         class="dialog-form">
         <hite-row>
@@ -252,8 +250,7 @@
         <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000" :close-on-click-modal="false"
-      :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000">
       <hite-form :model="propDetailData" label-position="right" label-width="120px" ref="form2" class="dialog-form">
         <hite-row>
           <hite-col :span="12">
@@ -330,7 +327,7 @@
         <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" destroy-on-close>
+    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage"

@@ -25,7 +25,7 @@ export default {
         showLabel: '1',
         frequency: 300,
         resourceClass: '',
-        resourceIds: null,
+        resourceIds: '',
         indicator: '',
         indicatorId: null,
         indicatorItem: '',
@@ -92,7 +92,7 @@ export default {
         this.form.showType = this.data.config.showType
         this.form.orderType = this.data.config.orderType
         this.form.graphProps = this.data.config.graphProps? this.data.config.graphProps: []
-        this.resourceIdArr = this.form.resourceIds != null? this.form.resourceIds.split(','): []
+        this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
       } else {
         this.form.id = this.data.config.id
         widgetService.queryWidgetById(this.data.config.id).then(res => {
@@ -186,7 +186,7 @@ export default {
       })
     },
     resourceClassChange() {
-      this.form.resourceIds = null
+      this.form.resourceIds = ''
       this.form.indicator = ''
       this.form.indicatorId = null
       this.form.indicatorItem = ''

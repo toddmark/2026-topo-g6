@@ -119,14 +119,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog 
-      title="查看匹配条件"
-      :visible.sync="filterExpressVisible" 
-      width="880px"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      @close="filterExpressVisible = false"
-      destroy-on-close>
+    <hite-dialog  title="查看匹配条件" :visible.sync="filterExpressVisible" width="880px">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-filter-panel v-model="filterConditions" :columns="columnOptions" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>

@@ -49,7 +49,6 @@ export default {
           width: 60
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
 
       //账户all表
@@ -66,7 +65,6 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       pageAccountAll: [],
       dialogAccountVisible: false,
@@ -90,7 +88,6 @@ export default {
           width: 100
         },
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
 
       //角色all表
@@ -105,7 +102,6 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
-        stripe: false
       },
       pageRoleAll: [],
       dialogRoleVisible: false,

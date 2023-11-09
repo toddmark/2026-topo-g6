@@ -110,7 +110,7 @@
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
                         <hite-checkbox label="showUnit">单位</hite-checkbox>
-                        <hite-checkbox label="showLegend" v-if="form.showType != '5'">图例</hite-checkbox>
+                        <hite-checkbox label="showLegend" v-if="form.showType != '2' && form.showType != '3' && form.showType != '5'">图例</hite-checkbox>
                         <hite-checkbox label="showTag">标签</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>
@@ -122,15 +122,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog 
-      title="性能指标项"
-      :visible.sync="newMetricsVisible" 
-      width="560px"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      @close="newMetricsVisible = false"
-      destroy-on-close
-      append-to-body>
+    <hite-dialog title="性能指标项" :visible.sync="newMetricsVisible" width="560px">
       <div class="dialog-wrapper">
         <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="newMetricsForm" class="dialog-form">
           <hite-row>

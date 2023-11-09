@@ -44,7 +44,6 @@ export default {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
-        stripe: false
       },
       tableConfigCollection: {
         selectMode: false,
@@ -63,7 +62,6 @@ export default {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
         },
         sort: {},
-        stripe: false
       },
       is_counter_options: [{
         label: '直接获取',

@@ -50,23 +50,20 @@
           if(res.status == 200) {
             this.form = res.data[0]
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            const series = []
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
-            levelArr.forEach(l => {
-              series.push({
-                type: 'bar',
+            const series = [{
+              type: 'bar',
+              data: levelArr.map(l => ({
                 name: this.levelEnumOptions[l],
-                data: [{
-                  value: [this.levelEnumOptions[l], this.form[l]], 
-                }],
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                },
+                value: [this.levelEnumOptions[l], this.form[l]],
                 itemStyle: {
                   color: this.leverColor[l]
                 }
-              })
-            })
+              })),
+              label: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              },
+            }]
             this.options = {
               title: {
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
@@ -77,10 +74,10 @@
               toolbox: {
                 show: false
               },
-              legend: {
-                type: 'scroll',
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-              },
+              // legend: {
+              //   type: 'scroll',
+              //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+              // },
               grid: {
                 top: 60,
                 left: 20,
@@ -123,24 +120,20 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            const series = []
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
-            levelArr.forEach(l => {
-              series.push({
-                type: 'bar',
+            const series = [{
+              type: 'bar',
+              data: levelArr.map(l => ({
                 name: this.levelEnumOptions[l],
-                data: [{
-                  value: [this.levelEnumOptions[l], this.form[l]], 
-                }],
-                label: {
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                },
+                value: [this.levelEnumOptions[l], this.form[l]],
                 itemStyle: {
                   color: this.leverColor[l]
                 }
-              })
-
-            })
+              })),
+              label: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+              },
+            }]
             this.options.xAxis.data = levelArr.map(l => this.levelEnumOptions[l])
             this.options.series = series
             this.myChart.setOption(this.options, true)

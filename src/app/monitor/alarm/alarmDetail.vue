@@ -230,7 +230,7 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="确认信息" name="5">
-              <main class="msg-container">
+              <main class="msg-container" v-if="form.confirmDataList && form.confirmDataList.length > 0">
                 <template v-for="(item, index) in form.confirmDataList">
                   <div class="left-msg-container" v-if="index % 2 === 0" :key="item.id">
                     <div class="msg-head">
@@ -246,7 +246,7 @@
                     <div class="msg-body">
                       <div class="confirm-avatar">
                         <img v-if="__getAvatar(item.account) != ''" :src="'ops/api/v1/icon/download/' + __getAvatar(item.account)" style="height: 100%; width: 100%;" />
-                        <!-- <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" /> -->
+                        <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" />
                       </div>
                       <div class="confirm-msg">
                         {{ item.confirmInfo }}
@@ -269,20 +269,22 @@
                         {{ item.confirmInfo }}
                       </div>
                       <div class="confirm-avatar">
-                        <img :src="'ops/api/v1/icon/download/' + item.avatar" v-if="item.avatar" style="height: 100%; width: 100%;" />
+                        <img v-if="__getAvatar(item.account) != ''" :src="'ops/api/v1/icon/download/' + __getAvatar(item.account)" style="height: 100%; width: 100%;" />
                         <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%; border-radius: 50%;" />
                       </div>
                     </div>
                   </div>
                 </template> 
               </main>
+              <div class="no-data" v-else>
+                <p class="no-data-text">暂无数据</p>
+              </div>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" :show-close="false" :close-on-click-modal="false"
-      @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
         <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
@@ -306,7 +308,7 @@
         <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="历史数据" :visible.sync="showRecoverChartVisible" width="1000px" destroy-on-close>
+    <hite-dialog title="历史数据" :visible.sync="showRecoverChartVisible" width="1000px">
       <div class="dialog-wrapper">
         <history-chart v-if="showRecoverChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
       </div>
@@ -314,7 +316,7 @@
         <hite-button type="primary" @click="showRecoverChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="实时数据" :visible.sync="showAlarmChartVisible" width="1000px" destroy-on-close>
+    <hite-dialog title="实时数据" :visible.sync="showAlarmChartVisible" width="1000px">
       <div class="dialog-wrapper">
         <alarm-chart v-if="showAlarmChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
       </div>
@@ -505,6 +507,16 @@
           border-radius: 4px 4px 4px 4px;
         }
       }
+    }
+  }
+
+  .no-data {
+    padding-top: 8px;
+    text-align: center;
+    .no-data-text {
+      height: 40px;
+      line-height: 40px;
+      color: var(--basic-font-color);
     }
   }
 

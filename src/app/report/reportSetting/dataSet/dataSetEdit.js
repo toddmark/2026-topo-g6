@@ -39,7 +39,6 @@ export default {
         selectMode: 'null',
         columns:[
         ],
-        stripe: false
       },
       reportDataSourceName: '',
       config: {
@@ -59,7 +58,6 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-        stripe: false
       },
       page: [],
       selectedDataSource: null,

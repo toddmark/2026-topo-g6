@@ -104,15 +104,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog 
-      title="指标"
-      :visible.sync="newMetricsVisible" 
-      width="560px"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      @close="newMetricsVisible = false"
-      destroy-on-close
-      append-to-body>
+    <hite-dialog title="指标" :visible.sync="newMetricsVisible" width="560px">
       <div class="dialog-wrapper">
         <hite-form :model="newMetricsForm" :rules="newMetricsForm.indicatorType === 'struct'? newMetricsRules: newMetricsCollectionRules" label-position="left" label-width="80px" ref="newMetricsForm" class="dialog-form">
           <hite-row>
@@ -150,15 +142,7 @@
         <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog 
-      title="选择指标" 
-      :visible.sync="dialogIndicatorVisible" 
-      width="1275px" 
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      @close="dialogIndicatorVisible = false"
-      destroy-on-close
-      append-to-body>
+    <hite-dialog title="选择指标" :visible.sync="dialogIndicatorVisible" width="1275px">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="indicatorTable" v-if="dialogIndicatorVisible" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">

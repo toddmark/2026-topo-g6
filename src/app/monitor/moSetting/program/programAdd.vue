@@ -155,14 +155,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog 
-      title="关联指标"
-      :visible.sync="newMetricsVisible" 
-      width="560px"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      @close="newMetricsVisible = false"
-      destroy-on-close>
+    <hite-dialog title="关联指标" :visible.sync="newMetricsVisible" width="560px">
       <div class="dialog-wrapper">
         <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="dialog-form">
           <hite-row>

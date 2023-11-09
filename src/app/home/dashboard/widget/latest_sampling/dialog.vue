@@ -40,7 +40,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="资源" prop="resourceId">
+                    <hite-form-item label="资源">
                       <resource-select v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-select>
                     </hite-form-item>
                   </hite-col>
@@ -67,7 +67,7 @@
       </section>
     </section>
 
-    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%" destroy-on-close append-to-body>
+    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="indicatorTable" v-model="tableConfig" :page="page" @load="getMetricsList" v-if="dialogIndicatorVisible">

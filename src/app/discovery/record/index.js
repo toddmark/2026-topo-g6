@@ -40,7 +40,6 @@ export default {
           ]
         },
         sort: { column: 'startTime', order: 'desc' },
-        stripe: false,
       },
       page: [],
       plan: {

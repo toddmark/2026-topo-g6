@@ -7,6 +7,7 @@
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
+  //  import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',
@@ -51,19 +52,19 @@
             this.form = res.data[0].list != null? res.data[0].list: []
             this.unit = res.data[0].unit
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            const series = []
-            this.form.forEach((item, index) => {
-              series.push({
-                type: 'bar',
+            const series = [{
+              type: 'bar',
+              data: this.form.map((item, index) => ({
                 name: item.label,
-                data: [{
-                  value: [item.label, item.value],
-                  label: {
-                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  }
-                }],
-              })
-            })
+                value: [item.label, item.value],
+                itemStyle: {
+                  color: '#2F8FFF'
+                },
+                label: {
+                  show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                }
+              })),
+            }]
             this.options = {
               title: {
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
@@ -137,19 +138,19 @@
           if(res.status == 200) {
             this.form = res.data[0].list != null? res.data[0].list: []
             this.unit = res.data[0].unit
-            const series = []
-            this.form.forEach((item, index) => {
-              series.push({
-                type: 'bar',
+            const series = [{
+              type: 'bar',
+              data: this.form.map((item, index) => ({
                 name: item.label,
-                data: [{
-                  value: [item.label, item.value], 
-                  label: {
-                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  }
-                }],
-              })
-            })
+                value: [item.label, item.value],
+                itemStyle: {
+                  color: '#2F8FFF'
+                },
+                label: {
+                  show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                }
+              })),
+            }]
             this.options.title.subtext = this.unit
             this.options.xAxis.data = this.form.map(item => item.label)
             this.options.series = series

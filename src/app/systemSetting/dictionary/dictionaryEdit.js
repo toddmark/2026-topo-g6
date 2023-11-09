@@ -70,7 +70,6 @@ export default {
           }]
         },
         sort: {},
-        stripe: false,
       },
       initialData: null
     }

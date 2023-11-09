@@ -1,5 +1,7 @@
 import toolService from '@/api/operation/toolervice.js';
-import websocket from "@/utils/websocket.js";
+import toolExecutor from '@/api/operation/toolExecutor.js';
+import samplingSelect from "@/app/components/sampling-select/index.vue";
+
 const parmsMap = {
   "ping": {
     ipAddress: "",
@@ -11,6 +13,7 @@ const parmsMap = {
 
 export default {
   components: {
+    samplingSelect
   },
   data() {
     return {
@@ -24,12 +27,13 @@ export default {
         label: 'label'
       },
       act:{
-        tool: null,
+        tool: {},
         visible: false,
         params: {},
         started: false,
         result: ""
-      }
+      },
+      samplingId: null
     }
   },
   watch: {
@@ -71,34 +75,39 @@ export default {
     },
     openAct(tool, index){
       this.act.tool = tool;
-      this.buildTopic();
       let params = parmsMap[tool.name];
       this.act.params = JSON.parse(JSON.stringify(params));
       this.act.result = "";
       this.act.visible = true;
     },
-    buildTopic(){
-      if(this.act.topic != null && this.act.topic != ""){
-        websocket.unSubscribe("tool-execute");
-      }
-      this.$nextTick(() => {
-        let topic = "tool_" + this.act.tool.name +"_" + this.$store.getters.userInfo.id + "_" + new Date().getTime();
-        this.act.topic = topic;
-        websocket.subscribe([topic], "tool-execute", this.onMessage);
-      });
-    },
     executeTool(){
-      let params = { executeType: "websocket", socketTopic: this.act.topic, toolName: this.act.tool.name, toolParam: this.act.params }
-      toolService.executeTool(params).then(res => {
-        if (res.status == 200) {
-          this.addMessage("开始执行!");
-          this.act.started = true;
-        } else {
-          this.addMessage("执行失败:" + res.message);
-        }
-      }).catch(err => {
-        this.addMessage("执行失败:" + err);
-      })
+      toolExecutor.connect(this.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg)
+      // .then(res => {
+      //   if (res.status == 200) {
+      //     this.addMessage("开始执行!");
+      //     this.act.started = true;
+      //   } else {
+      //     this.addMessage("执行失败:" + res.message);
+      //   }
+      // }).catch(err => {
+      //   this.addMessage("执行失败:" + err);
+      // })
+    },
+    connected(){
+      this.addMessage("开始执行!");
+      this.act.started = true;
+      
+      // let str = JSON.stringify(this.act.params);
+      // console.log(str);
+      toolExecutor.send(this.act.params);
+    },
+    disconnected(e){
+      this.addMessage("执行完成!");
+      this.act.started = false;      
+    },
+    onMsg(msg){
+      let data = JSON.parse(msg);
+      this.addMessage(data.content);
     },
     addMessage(message){
       this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";
@@ -108,28 +117,11 @@ export default {
       });
     },
     closeTool(){
-      websocket.unSubscribe("tool-execute");
       this.act.visible = false;
-      this.act.tool = null;
-      this.act.topic = "";
+      this.act.tool = {};
       this.act.params = {};
       this.act.started = false;
       this.act.result = "";
     },
-    onMessage(msg){
-      let messages = msg[this.act.topic];
-      if(messages != null){
-        for(let message of messages){
-          if(message == this.act.topic + " finish"){
-            this.buildTopic();
-            this.addMessage("执行结束!");
-            this.act.started = false;
-            break;
-          }else{
-            this.addMessage(message);
-          }
-        }
-      }
-    }
   },
 };

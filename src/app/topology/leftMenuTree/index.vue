@@ -37,14 +37,18 @@
       :filter-node-method="filterNode"
       ref="tree"
       draggable
-      highlight-current
       :allow-drop="allowDrop"
       @node-click="nodeClick"
       @node-drop="nodeDrop"
+      highlight-current
       node-key="treeId"
       :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
     >
-      <div class="custom-tree-node" slot-scope="{ node, data }">
+      <div
+        class="custom-tree-node"
+        :data-treeId="`${data.id}-${data.isLeaf}`"
+        slot-scope="{ data }"
+      >
         <div class="node-icon">
           <svg v-if="!data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-wenjianjia"></use>
@@ -52,11 +56,11 @@
           <svg v-if="data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-tu"></use>
           </svg>
-          <span>{{ node.label }}</span>
+          <span>{{ data.label }}</span>
         </div>
-        <div class="node-operate" v-if="isEdit">
+        <div class="node-operate">
           <span @click.stop="operateClick('add', data)" class="item-ope">
-            <svg v-if="!node.isLeaf" class="hite-iconfont" aria-hidden="true">
+            <svg v-if="!data.isLeaf" class="hite-iconfont" aria-hidden="true">
               <use xlink:href="#icon-xinjian"></use>
             </svg>
           </span>
@@ -78,7 +82,7 @@
                 复制拓扑图
               </li>
               <li @click="operateClick('delete', data)" class="pop-item">
-                删除{{data.isLeaf ? "拓扑图" : "文件夹"}}
+                删除{{ data.isLeaf ? "拓扑图" : "文件夹" }}
               </li>
             </ul>
           </el-popover>
@@ -97,6 +101,7 @@ import {
   addCategory,
   deleteCategory,
   editCategory,
+  categorySort,
   addTopology,
   deleteTopology,
   editTopology,
@@ -128,6 +133,7 @@ export default {
   mounted() {
     this.getCategoryTree();
   },
+  updated() {},
   methods: {
     allowDrop(draggingNode, dropNode, type) {
       // 拓扑图不可作为目录添加子节点
@@ -151,23 +157,18 @@ export default {
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
-          this.treeData = res.data.map((item) => ({
-            ...item,
-            treeId: `${item.id}-${item.isLeaf}`,
-          }));
-
-          function orderBySort(array) {
-            array.sort((a, b) => {
-              return a.sort - b.sort;
-            });
-            array.forEach((item) => {
-              if (item.children.length > 0) {
-                orderBySort(item.children);
+          function resortTree(branch, parentId) {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
               }
+              const { id, isLeaf } = item;
+              item.treeId = `${item.id}-${item.isLeaf}`;
             });
           }
+          resortTree(res.data, 0);
 
-          orderBySort(this.treeData);
+          this.treeData = res.data;
         } else {
           window.localStorage.removeItem("currentTopoNode");
         }
@@ -184,38 +185,44 @@ export default {
       }
       const paramsTreeNode = { ...treeNode };
       // 当前有选中，则以选中节点开始新建子节点
-      if (this.currentNode.id) {
-        if (!this.currentNode.isLeaf) {
-          // 节点为类目时
-          if (type === "类目") {
-            // 添加类目，parentId  为当前选中的 id
-            paramsTreeNode.parentId = this.currentNode.id;
-          } else {
-            // 添加拓扑图, categoryId 为类目 id
-            paramsTreeNode.categoryId = this.currentNode.id || 0;
-          }
-        } else {
-          // 节点为拓扑图时
-          if (type === "类目") {
-            // 添加类目，parentId 为 当前选中的 parentId
-            paramsTreeNode.parentId = this.currentNode.parentId;
-          } else {
-            // 添加拓扑图, categoryId 为节点的 parentId
-            paramsTreeNode.categoryId = this.currentNode.parentId || 0;
-          }
-        }
-        paramsTreeNode.sort = ++this.currentNode.sort;
-      } else {
-        paramsTreeNode.categoryId = 0;
-        paramsTreeNode.sort = 0;
-      }
-
-      if (type === "类目") {
-        if (isEdit) {
+      if (isEdit) {
+        if (type === "类目") {
           editCategory(paramsTreeNode).then((res) => {
             this.getCategoryTree();
           });
         } else {
+          editTopology(paramsTreeNode).then((res) => {
+            this.getCategoryTree();
+          });
+        }
+      } else {
+        if (this.currentNode.id) {
+          if (!this.currentNode.isLeaf) {
+            // 节点为类目时
+            if (type === "类目") {
+              // 添加类目，parentId  为当前选中的 id
+              paramsTreeNode.parentId = this.currentNode.id;
+            } else {
+              // 添加拓扑图, categoryId 为类目 id
+              paramsTreeNode.categoryId = this.currentNode.id || 0;
+            }
+          } else {
+            // 节点为拓扑图时
+            if (type === "类目") {
+              // 添加类目，parentId 为 当前选中的 parentId
+              paramsTreeNode.parentId = this.currentNode.parentId;
+            } else {
+              // 添加拓扑图, categoryId 为节点的 parentId
+              paramsTreeNode.categoryId = this.currentNode.parentId || 0;
+            }
+          }
+          paramsTreeNode.sort = ++this.currentNode.sort;
+        } else {
+          paramsTreeNode.categoryId = 0;
+          paramsTreeNode.sort = 0;
+        }
+
+        if (type === "类目") {
           addCategory({
             label: paramsTreeNode.label,
             parentId: paramsTreeNode.parentId,
@@ -228,13 +235,8 @@ export default {
             this.getCategoryTree();
           });
         }
-      }
-      if (type === "拓扑图") {
-        if (isEdit) {
-          editTopology(paramsTreeNode).then((res) => {
-            this.getCategoryTree();
-          });
-        } else {
+
+        if (type === "拓扑图") {
           addTopology({
             label: paramsTreeNode.label,
             categoryId: paramsTreeNode.categoryId,
@@ -249,6 +251,7 @@ export default {
         }
       }
     },
+
     operateClick(type, data) {
       switch (type) {
         case "add":
@@ -309,6 +312,7 @@ export default {
               type: "success",
               message: "删除成功!",
             });
+            this.$emit("changeCurrentTopo", null);
           });
         } else {
           // 删除类目
@@ -318,12 +322,13 @@ export default {
               type: "success",
               message: "删除成功!",
             });
+            this.$emit("changeCurrentTopo", null);
           });
         }
       });
     },
 
-    nodeClick(data, node, tree) {
+    nodeClick(data) {
       this.currentNode = data;
       // 只写入需要的数据，不要无脑往storage丢东西
       window.localStorage.setItem(
@@ -333,8 +338,10 @@ export default {
           isLeaf: data.isLeaf,
           parentId: data.parentId,
           sort: data.sort,
+          label: data.label,
         })
       );
+      this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
 
       if (data.isLeaf) {
         // 更新拓扑图的逻辑
@@ -353,37 +360,26 @@ export default {
         sort,
       };
 
-      if (type === "before") {
-        params.sort = lastNode.data.sort - 1;
-        if (params.sort < 0) {
-          params.sort = 0;
-        }
-      }
-
-      if (type === "after") {
-        params.sort = lastNode.data.sort + 1;
-      }
-
-      params.parentId = lastNode.data.parentId;
-      if (type === "inner") {
-        params.parentId = lastNode.data.id;
-      }
-
-      if (!isLeaf) {
-        editCategory(params).then((res) => {
-          if (res.status === 200) {
-            this.getCategoryTree();
+      const result = [];
+      function resortTree(branch, parentId) {
+        branch.forEach((item, index) => {
+          if (item.children && item.children.length > 0) {
+            resortTree(item.children, item.id);
           }
-        });
-      } else {
-        params.categoryId = params.parentId;
-        delete params.parentId;
-        editTopology(params).then((res) => {
-          if (res.status === 200) {
-            this.getCategoryTree();
-          }
+          const { id, isLeaf } = item;
+          result.push({
+            id,
+            isLeaf,
+            sort: index,
+            parentId,
+          });
         });
       }
+      resortTree(this.treeData, 0);
+
+      categorySort(result).then((res) => {
+        this.getCategoryTree();
+      });
     },
   },
 };

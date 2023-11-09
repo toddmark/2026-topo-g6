@@ -1,5 +1,5 @@
 <template>
-  <span class="enum-text">
+  <span>
     {{ this.selValue }}
     <slot></slot>
   </span>

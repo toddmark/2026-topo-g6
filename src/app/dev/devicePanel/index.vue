@@ -10,8 +10,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="复制" :visible.sync="dialogCopyVisible" width="30%" :show-close="false" :close-on-click-modal="false"
-      @close="dialogAddVisible = false" :close-on-press-escape="false" destroy-on-close>
+    <hite-dialog title="复制" :visible.sync="dialogCopyVisible" width="30%">
       <hite-form :model="tempForm" :rules="tempCopyRules" label-position="right" label-width="80px" ref="tempForm"
         class="dialog-form">
         <hite-form-item label="面板标识" prop="name">

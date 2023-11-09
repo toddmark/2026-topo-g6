@@ -14,7 +14,7 @@ const tooltip = () => {
       }
       const model = evt.item.getModel();
       if (evt.target.cfg.name === 'node-image-shape' && model.resourceId) {
-        if (model.config.tipInfo.length) {
+        if (model.config.tipInfo?.length) {
           return true;
         }
       }
@@ -24,7 +24,6 @@ const tooltip = () => {
     // custom the tooltip's content
     // 自定义 tooltip 内容
     getContent: (e) => {
-      return 'asfdasdf';
       const { config } = e.item.getModel();
 
       if (!config) {
@@ -44,8 +43,9 @@ const tooltip = () => {
 
         try {
           config.tipInfo.forEach(item => {
-            const itemPanel = JSON.parse(item);
-            liHtml += renderLiItem(itemPanel);
+            if(item.checked) {
+              liHtml += renderLiItem(item);
+            }
           })
         } catch (error) {
 

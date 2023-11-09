@@ -2,27 +2,22 @@
   <hite-form label-width="120px">
     <main class="form-content">
       <hite-row>
-        <hite-col :span="8">
-          <hite-form-item label="同步">
+        <hite-col :span="3">
+          <hite-form-item label="开启同步">
             <hite-switch v-model="currentValue.syncElement"></hite-switch>
           </hite-form-item>
         </hite-col>
-        <hite-col :span="8" v-if="currentValue.syncElement == true">
-          <hite-form-item label="全部同步">
-            <hite-switch v-model="currentValue.syncAll"></hite-switch>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="8" v-if="currentValue.syncElement == true">
-          <hite-form-item label="同步线路">
-            <hite-switch v-model="currentValue.syncLine"></hite-switch>
+        <hite-col :span="12">
+          <hite-form-item label="" v-if="currentValue.syncElement == true">
+            <hite-checkbox v-model="currentValue.syncAll" style="margin-left: 50px;" border>自动同步所有</hite-checkbox>
+            <hite-checkbox v-model="currentValue.syncLine"  v-if="currentValue.syncAll != true" border>线路</hite-checkbox>
           </hite-form-item>
         </hite-col>
       </hite-row>
       <hite-row v-if="currentValue.syncElement == true">
         <hite-col :span="23" v-if="currentValue.syncAll != true">
-          <hite-form-item label="条件">
+          <hite-form-item label="同步条件">
             <hite-button type="primary" @click="addFilter">新增</hite-button>
-  
             <hite-form :model="currentValue" :rules="syncRules" label-position="right" label-width="120px"
               style="max-height: 480px; overflow: auto; margin-top: 8px;">
               <hite-card v-for="(item, index) in currentValue.syncRule" :key="item.id">
@@ -40,7 +35,8 @@
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="资源条件" v-if="item.resourceClass != null && item.resourceClass != ''">
-                      <hite-filter-panel v-model="item.conditions" :mode="'tree'" :columns="Object.values(__getMetaClass(item.resourceClass).properties)"
+                      <hite-filter-panel v-model="item.conditions" :mode="'tree'"
+                        :columns="Object.values(__getMetaClass(item.resourceClass).properties)"
                         :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"
                         v-if="item.resourceClass != null && item.resourceClass != ''"></hite-filter-panel>
                     </hite-form-item>
@@ -99,16 +95,17 @@ export default {
     deleteFilter(index) {
       this.currentValue.syncRule.splice(index, 1);
     },
-    setCache(a,b,c){
+    setCache(a, b, c) {
     }
   },
 };
 </script>
 <style lang="scss" scoped>
-  .form-content {
-    padding: 16px 40px 0 20px;
-    .hite-card:nth-child(n + 2) {
-      margin-top: 8px;
-    }
+.form-content {
+  padding: 16px 40px 0 20px;
+
+  .hite-card:nth-child(n + 2) {
+    margin-top: 8px;
   }
+}
 </style>

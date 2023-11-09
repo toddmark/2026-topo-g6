@@ -285,6 +285,11 @@
       cursor: default;
     }
   }
+  &.el-input--prefix {
+    .el-input__inner {
+      padding-left: 30px;
+    }
+  }
 }
 
 .hite-select {
@@ -682,6 +687,10 @@
       color: var(--basic-font-color);
     }
   }
+}
+
+.el-date-editor--datetimerange.el-input__inner {
+  width: 100%;
 }
 
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
@@ -1140,19 +1149,18 @@
   margin-left: 11px;
 }
 
-//下拉框里10页，20页修改。。。。。看需求修改
 .select_bottom {
-  background: $select-dropdown-background;
-
-  .el-select-dropdown__item.selected {
-    background: $select-dropdown-background;
-    color: #3395FF;
-  }
-
-  .el-select-dropdown__item.hover,
-  .el-select-dropdown__item:hover {
-    background: $select-dropdown-background;
-    color: #fff;
+  position: absolute;
+  background: var(--select-el-input__inner-bg);
+  .el-select-dropdown__item {
+    color: var(--basic-font-color);
+    &.selected {
+      background: var(--select-dropdown__item-hover-bg);
+      color: #39ADFF;
+    }
+    &.hover, &:hover {
+      background: var(--select-dropdown__item-hover-bg);
+    }
   }
 }
 

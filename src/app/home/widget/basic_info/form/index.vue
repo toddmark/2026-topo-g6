@@ -48,26 +48,25 @@ export default {
     &:nth-child(n + 2) {
       border-top: 0 none;
     }
-  }
-  .el-form-item {
-    margin: 0;
-    .el-form-item__label {
-      line-height: 36px;
-      padding-left: 11px;
-    }
-    .el-form-item__content {
-      line-height: 36px;
-      padding-left: 12px;
-      padding-right: 12px;
-      border-left: 1px solid var(--static-table-wrapper-border-color);
-      border-right: 1px solid var(--static-table-wrapper-border-color);
-      > span {
-        display: inline-block;
-        width: 100%;
-        height: 36px;
+    .el-form-item {
+      margin: 0;
+      .el-form-item__label {
         line-height: 36px;
-        color: var(--basic-font-color);
-        text-overflow: ellipsis;
+        padding-left: 11px;
+      }
+      .el-form-item__content {
+        line-height: 36px;
+        padding-left: 12px;
+        padding-right: 12px;
+        border-left: 1px solid var(--static-table-wrapper-border-color);
+        border-right: 1px solid var(--static-table-wrapper-border-color);
+        > span {
+          width: 100%;
+          height: 36px;
+          line-height: 36px;
+          color: var(--basic-font-color);
+          text-overflow: ellipsis;
+        }
       }
     }
   }

@@ -35,7 +35,7 @@ export default {
         showLabel: '1',
         frequency: 300,
         resourceClass: '',
-        resourceIds: null,
+        resourceIds: '',
         indicator: '',
         indicatorId: null,
         indicatorItem: '',
@@ -169,7 +169,7 @@ export default {
       })
     },
     resourceClassChange() {
-      this.form.resourceIds = null
+      this.form.resourceIds = ''
       this.form.indicator = ''
       this.form.indicatorId = null
       this.form.indicatorItem = ''

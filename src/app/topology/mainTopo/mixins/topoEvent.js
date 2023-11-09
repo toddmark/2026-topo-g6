@@ -3,6 +3,7 @@ import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
 import { edgesToServer } from "../../g6Assets/utils";
 
+
 export default {
   methods: {
     aftercreateedge() {
@@ -31,7 +32,6 @@ export default {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           edgesCollect[item][0].type = "line";
           edgesCollect[item][0].shape = "line";
-
           const edge = this.graph.findById(edgesCollect[item][0].id);
           if (edge) {
             edge.update({ type: "line", shape: "line" });
@@ -40,12 +40,13 @@ export default {
       })
     },
 
-    createNode(evt) {
+    createNode(evt, type) {
       const model = {
         ...topoNodeData,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+        label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
       };
       if (this.config.labelColor) {
         model.style = {
@@ -54,6 +55,12 @@ export default {
           }
         }
       }
+
+      if (type === 'subgraph') {
+        model.label = `未命名子图_${new Date().toLocaleTimeString().substring(3)}`;
+        model.config.isSubgraph = true;
+      }
+
       this.graph.addItem("node", model);
     },
 
@@ -64,8 +71,10 @@ export default {
         showLabel: true,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
-        img: "topology_group_default",
-      }
+        config: {
+          showType: "collapse"
+        }
+      };
 
       const currentTopoData = this.graph.save();
       if (!currentTopoData.combos) {
@@ -83,7 +92,8 @@ export default {
         const type = this.$refs["topoTool"].dragElementType;
         switch (type) {
           case "node":
-            this.createNode(evt);
+          case "subgraph":
+            this.createNode(evt, type);
             break;
           case "combo":
             this.createCombo(evt);
@@ -107,27 +117,29 @@ export default {
 
       graph.on("node:mouseenter", (evt) => {
         const { item } = evt;
+        item.toFront();
         graph.setItemState(item, "hover", true);
 
         // 处理 tooltip 中的数据展示
         const { config, resourceId } = item.getModel();
         const mode = graph.getCurrentMode();
-        if (resourceId && mode === 'default') {
+        if (resourceId && mode === 'default' && config.tipInfo) {
           try {
             const params = config.tipInfo.map(item => {
-              return JSON.parse(item).name
+              return item.name
             });
             service.getData(resourceId, params).then(res => {
               const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
               const liItems = tooltipDom.children[0]?.children;
 
-              liItems && liItems.forEach(item => {
-                const name = item.getAttribute('data-attr');
-                const valueDom = item.getElementsByClassName('value')[0];
-                if (name.includes('Usage')) {
-                  // render progressbar
-                  const numValue = parseInt(res.data[name]) || 0;
-                  const progressHTML = `<div style="width: 170px;"
+              if (res.data) {
+                liItems && liItems.forEach(item => {
+                  const name = item.getAttribute('data-attr');
+                  const valueDom = item.getElementsByClassName('value')[0];
+                  if (name.includes('Usage')) {
+                    // render progressbar
+                    const numValue = parseInt(res.data[name]) || 0;
+                    const progressHTML = `<div style="width: 170px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
@@ -140,21 +152,22 @@ export default {
                       </div>
                     </div>
                   </div>`;
-                  valueDom.innerHTML = progressHTML;
-                } else {
-                  valueDom.innerHTML = res.data[name];
-                }
-              })
+                    valueDom.innerHTML = progressHTML;
+                  } else {
+                    valueDom.innerHTML = res.data[name];
+                  }
+                })
+              }
             })
           } catch (error) {
             console.error("node:mouseenter ~ error:", error)
           }
         }
 
-        const edges = item.getEdges();
-        edges.forEach((edge) => {
-          edge.toBack();
-        });
+        // const edges = item.getEdges();
+        // edges.forEach((edge) => {
+        //   edge.toBack();
+        // });
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -162,32 +175,67 @@ export default {
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         tooltipDom.innerHTML = '';
-        graph.setItemState(item, "hover", false);
       });
+
+
+      graph.on("node:dragstart", (evt) => {
+        const { item } = evt;
+        const { id } = item.getModel();
+        if (id === "floatImgNode") {
+          item.toBack();
+          this.graph.getCombos()?.forEach((item) => {
+            item.changeVisibility(false);
+          })
+        }
+
+      })
 
       graph.on("node:dragend", (evt) => {
         const { item } = evt;
         const { id, x, y } = item.getModel();
 
+        // keycode 处理在分组中拖拽不灵敏的情况
+        this.graph.updateCombos();
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
         if (id === "floatImgNode") {
           this.config.backgroundSet.floatImg.x = x;
           this.config.backgroundSet.floatImg.y = y;
           this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
+          if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
+            this.editId = id;
+          }
+          setTimeout(() => {
+            item.toBack();
+          }, 100)
+          this.graph.getCombos()?.forEach(item => {
+            item.changeVisibility(true);
+          })
         } else {
           this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
+          if (this.$refs["rightAttrBox"]?.$refs["nodeEdit"]) {
+            this.editId = id;
+          }
         }
-        this.editId = id;
 
         // 可能是性能陷阱，后续考虑优化
         this.graph.getNodes().forEach(item => {
-          item.toFront();
+          const { id } = item.getModel();
+          if (id === "floatImgNode") {
+            item.toBack();
+          } else {
+            item.toFront();
+          }
         })
+
       });
+
+      // graph.on("node:drop", (evt) => {
+      // })
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
-        const node = evt.item;
+        const { item: node } = evt;
+        console.log("🚀 ~ graph.on ~ node:", node, this.graph)
         if (currentMode === "default") {
           // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
@@ -195,10 +243,21 @@ export default {
 
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
-        const { id } = item.getModel();
+        const { id, config } = item.getModel();
         if (this.$refs["topoTool"].isEdit) {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
+        } else {
+          if (config?.isSubgraph) {
+            const leftTree = this.$attrs.getLeftTree()
+            if (config.subgraph) {
+              const { id, isLeaf } = config.subgraph;
+              leftTree.nodeClick({
+                id,
+                isLeaf,
+              })
+            }
+          }
         }
       });
 
@@ -209,7 +268,9 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
+        console.log("🚀 ~ graph.on ~ item:", item)
         const model = item.getModel();
+
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
             this.$message.warning("分组连线不可编辑");
@@ -223,7 +284,7 @@ export default {
 
       graph.on("combo:click", (evt) => {
         const { item } = evt;
-
+        item.toBack();
         const name = evt.target.get("name");
         const { id } = item.getModel();
         if (name === "edit-text-shape") {
@@ -239,8 +300,9 @@ export default {
 
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
-        // item.setState("collapse", !item.hasState("collapse"));
-        // console.log('item',item.getModel().collapsed);
+        this.sortLayerOrder(() => {
+          this.graph.emit('afterrender');
+        })
       })
 
       graph.on("combo:dragend", (evt) => {
@@ -248,18 +310,20 @@ export default {
         const { x, y, id } = item.getModel();
         item.update({ x: parseInt(x), y: parseInt(y) });
 
-        // stupid 这段代码有朝一日一定要移除
-        // graph.refreshPositions();
-        setTimeout(() => {
-          this.graph.getEdges()?.forEach(item => {
-            item.toBack();
-          })
-        }, 800)
-        //end stupid
+        this.sortLayerOrder();
 
-        this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
-        this.editId = id;
+        if (this.$refs["rightAttrBox"]?.$refs["comboEdit"]) {
+          this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
+          this.editId = id;
+        }
       })
+
+      graph.on("combo:mousemove", (evt) => {
+        // console.log("🚀 ~ graph.on ~ evt:", evt)
+      })
+
+      // graph.on("combo:mouseleave", (evt) => {
+      // })
 
       graph.on("contextmenu", (evt) => {
         this.onContextmenu(evt);
@@ -286,6 +350,33 @@ export default {
         }
       });
 
+
+      window.onresize = () => {
+        if (!graph || graph.get('destroyed')) return;
+        const container = document.getElementById("mountNode");
+        if (!container || !container.scrollWidth || !container.scrollHeight) return;
+        graph.changeSize(container.scrollWidth, container.scrollHeight);
+      };
+
+    },
+
+    sortLayerOrder(fn) {
+      setTimeout(() => {
+        // this.graph.getCombos()?.forEach(item => {
+        //   item.toBack();
+        // })
+        this.graph.getEdges()?.forEach(item => {
+          item.toBack();
+        })
+        const floatImg = this.graph.findById("floatImgNode");
+        if (floatImg) {
+          floatImg.toBack();
+        }
+        if (fn) {
+          fn();
+        }
+      }, 500)
     }
+
   },
 }

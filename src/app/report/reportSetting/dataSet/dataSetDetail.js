@@ -38,7 +38,6 @@ export default {
         selectMode: 'null',
         columns:[
         ],
-        stripe: false
       },
       reportDataSourceName: ''
     }

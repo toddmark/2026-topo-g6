@@ -52,6 +52,11 @@
             </hite-static-table>
           </div>
         </div>
+        <hite-row>
+          <hite-col :span="24">
+            <span class="content-text">授权采集器：{{ form.samplingCount  }} 台</span>          
+          </hite-col>
+        </hite-row>
       </div>
       <div class="content content-footer">
         <div class="content-title"><h2>联系海得</h2></div>

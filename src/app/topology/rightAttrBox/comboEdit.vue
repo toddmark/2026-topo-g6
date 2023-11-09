@@ -27,6 +27,7 @@
             v-model="form.style.fill"
             show-alpha
             @change="updateNodeInfo"
+            popper-class="combo-edit"
           ></el-color-picker>
         </el-form-item>
         <el-form-item label="节点图片">
@@ -72,17 +73,28 @@
           </div>
         </el-form-item>
       </el-collapse-item>
-      <el-collapse-item title="资源信息" name="2"> </el-collapse-item>
+      <el-collapse-item title="资源信息" name="2">
+        <el-form-item label="关联资源">
+          <resource-select
+            :disabled="true"
+            v-model="form.resourceId"
+            @change="resourceChange"
+            meta="network"
+          ></resource-select>
+        </el-form-item>
+      </el-collapse-item>
     </el-collapse>
   </el-form>
 </template>
 
 <script>
 import ImgSetting from "@/app/components/imgSetting";
+import ResourceSelect from "@/app/components/resource/select/index.vue";
 
 export default {
   name: "ComboEdit",
   components: {
+    ResourceSelect,
     ImgSetting,
   },
   data() {
@@ -115,6 +127,7 @@ export default {
       }
       return originUrl;
     },
+
     updateForm(item) {
       if (item) {
         // this.nodeInfo = item;
@@ -133,18 +146,36 @@ export default {
     },
 
     updateNodeInfo() {
-      if (this.form.width) {
-        this.form.height = this.form.width;
-      }
       if (this.form.style.fill) {
-        // 该值在 form 表单中并不存在，但在 g6 画布中是分组的 border
+        // 统一边线和底色样式： 该值在 form 表单中并不存在，但在 g6 画布中是分组的 border
         this.form.style.stroke = this.form.style.fill;
       }
 
       this.form.collapsedSubstituteIcon.img =
-        "ops/api/v1/icon/download/" + this.form.collapsedImgUrl;
+        "ops/api/v1/icon/download/" +
+        (this.form.collapsedImgUrl || "topology_group_default");
+
+      // 由于 updateForm 没有过滤需要的 schema 且编辑面板不控制分组的折叠状态，所以不应该回填到节点状态中
+      if (this.form.collapsed !== undefined) {
+        delete this.form.collapsed;
+      }
+
+      if (this.form.collapsedSubstituteIcon.width) {
+        this.form.collapsedSubstituteIcon.height =
+          this.form.collapsedSubstituteIcon.width;
+      }
 
       this.$emit("updateNodeInfo", this.form);
+    },
+
+    resourceChange(id, val) {
+      if (id === undefined) {
+        this.form.resourceId = null;
+        this.form.resourceClass = "";
+      } else {
+        this.form.resourceClass = val.metaClass;
+      }
+      this.updateNodeInfo();
     },
   },
 };
@@ -154,6 +185,14 @@ export default {
 .pos-input {
   ::v-deep .el-input-number--mini {
     width: 85px;
+  }
+}
+</style>
+
+<style lang="scss">
+.combo-edit {
+  .el-color-dropdown__link-btn {
+    display: none;
   }
 }
 </style>

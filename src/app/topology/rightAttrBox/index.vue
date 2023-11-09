@@ -59,7 +59,7 @@ export default {
         this.drawer = item;
       } else {
         // 节点和链路的判断
-        this.editType = item.type === "topo-node" ? "node" : "edge";
+        this.editType = item.type.includes("topo-node") ? "node" : "edge";
         // 浮动背景（地图）判断
         if (item.id === "floatImgNode") {
           this.editType = "floatImg";
@@ -117,7 +117,8 @@ export default {
   height: calc(100vh - 125px);
   background: var(--basic-bg-color);
   border-left: 1px solid var(--leftside-body-border-color);
-  overflow: hidden;
+  overflow-y: auto;
+  user-select: none;
   .el-drawer__header {
     display: none;
   }

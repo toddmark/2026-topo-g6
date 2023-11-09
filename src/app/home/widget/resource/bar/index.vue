@@ -5,6 +5,8 @@
 </template>
 <script>
 import * as echarts from "echarts";
+import colorboard from "@/utils/colorboard.js"
+
 export default {
   name: "barChart",
   props: {
@@ -90,19 +92,19 @@ export default {
   methods: {
     init() {
       this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-      const series = []
-      this.form.forEach((item, index) => {
-        series.push({
-          type: 'bar',
+      const series = [{
+        type: 'bar',
+        data: this.form.map((item, index) => ({
           name: item.label,
-          data: [{
-            value: [item.label, item.count], 
-          }],
-          label: {
-            show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+          value: [item.label, item.count],
+          itemStyle: {
+            color: colorboard[index]
           }
-        })
-      })
+        })),
+        label: {
+          show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+        }
+      }]
       this.options = {
         title: {
           show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
@@ -113,10 +115,10 @@ export default {
         toolbox: {
           show: false
         },
-        legend: {
-          type: 'scroll',
-          show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-        },
+        // legend: {
+        //   type: 'scroll',
+        //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+        // },
         grid: {
           top: 60,
           left: 20,

@@ -37,7 +37,6 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [],
-        stripe: false
       },
       page: [],
       showTable: true,

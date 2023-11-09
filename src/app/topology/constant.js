@@ -69,7 +69,6 @@ export const layoutOptions = [
 ];
 
 export const topoNodeData = {
-  label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
   type: "topo-node",
   width: 50,
   height: 50,
@@ -81,6 +80,7 @@ export const topoNodeData = {
   labelCfg: {},
   img: "topology_node_default",
   config: {
+    nodeType: "topo-node",
     tipInfo: [],
     contextMenuInfo: [],
     performance: {},

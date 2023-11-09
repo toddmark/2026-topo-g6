@@ -99,7 +99,8 @@
                       <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
                     </el-tooltip>
                     <el-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
-                      <i class="icon-item iconfont" @click="recoverAlarm(item)">&#xe630;</i>
+                      <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
+                      <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
                     </el-tooltip>
                   </div>
                 </div>
@@ -217,8 +218,7 @@
         </div>
       </div>
     </div>
-    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" :show-close="false" :close-on-click-modal="false"
-      @close="dialogConfirmVisible = false" :close-on-press-escape="false" destroy-on-close append-to-body>
+    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
         <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
@@ -817,6 +817,11 @@
                     font-size: 16px;
                     color: #39ADFF;
                     cursor: pointer;
+                    &.icon-item-disabled {
+                      color: #C0C4CC;
+                      opacity: 0.6;
+                      cursor: default;
+                    }
                   }
                   &:nth-child(n + 2) {
                     &::before {

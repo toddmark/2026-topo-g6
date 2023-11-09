@@ -32,28 +32,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="生效范围" prop="includeListArray">
-                      <div class="ips-item" v-for="(item, index) in form.includeListArray" :key="index">
-                        <hite-ip v-model="form.includeListArray[index][0]" @inputChange="params => updateEndIp(form.includeListArray[index], params)"></hite-ip>
-                        <span class="ip-split">-</span>
-                        <hite-ip v-model="form.includeListArray[index][1]" :readonlys="[true, true, false, false]"></hite-ip>
-                        <div class="row-btn">
-                          <i v-if="index === (form.includeListArray.length-1)" class="row-icon el-icon-plus" @click="addIncludeList"></i>
-                          <i v-if="form.includeListArray.length !== 1" class="row-icon el-icon-minus" @click="delIncludeList(index)"></i>
-                        </div>
-                      </div>
+                      <hite-ip-range v-model="form.includeListArray" :multiple="true" :modes="['range']" default-mode="range"></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="排除范围" prop="excludeListArray">
-                      <div class="ips-item" v-for="(item, index) in form.excludeListArray" :key="index">
-                        <hite-ip v-model="form.excludeListArray[index][0]" @inputChange="params => updateEndIp(form.excludeListArray[index], params)"></hite-ip>
-                        <span class="ip-split">-</span>
-                        <hite-ip v-model="form.excludeListArray[index][1]" :readonlys="[true, true, false, false]"></hite-ip>
-                        <div class="row-btn">
-                          <i v-if="index === (form.excludeListArray.length-1)" class="row-icon el-icon-plus" @click="addExcludeList"></i>
-                          <i v-if="form.excludeListArray.length !== 1" class="row-icon el-icon-minus" @click="delExcludeList(index)"></i>
-                        </div>
-                      </div>
+                      <hite-ip-range v-model="form.excludeListArray" :multiple="true" :modes="['range']" default-mode="range"></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

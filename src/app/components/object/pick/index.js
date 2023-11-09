@@ -38,6 +38,7 @@ export default {
       name:"",
       tableConfig:{},
       page: [],
+      frameLoaded: false,
     };
   },
   created() {
@@ -56,6 +57,7 @@ export default {
           let tableConfig = this.__parseTableConfig(res.data.tableConfig, {});
           tableConfig.limit = this.limit;
           this.tableConfig = tableConfig;
+          this.frameLoaded = true;
         }
       }).catch(err => {
         console.log(err);
