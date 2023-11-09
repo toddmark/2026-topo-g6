@@ -106,7 +106,7 @@ export default {
     // 服务端链路 lines 数据转 G6 渲染数据 edgesToG6
     /**
      *  serverEdge: Array<line>;
-     *  const edges = nodesToG6(serverEdge);
+     *  const edges = edgesToG6(serverEdge);
      */
 
     // graph.changeData({nodes, edges})

@@ -187,12 +187,15 @@ export default {
             item.changeVisibility(false);
           })
         }
+
       })
 
       graph.on("node:dragend", (evt) => {
         const { item } = evt;
         const { id, x, y } = item.getModel();
 
+        // keycode 处理在分组中拖拽不灵敏的情况
+        this.graph.updateCombos();
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
         if (id === "floatImgNode") {
           this.config.backgroundSet.floatImg.x = x;
@@ -226,9 +229,8 @@ export default {
 
       });
 
-      graph.on("node:drop", (evt) => {
-        // console.log('evt', evt.item);
-      })
+      // graph.on("node:drop", (evt) => {
+      // })
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
