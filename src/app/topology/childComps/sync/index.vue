@@ -222,6 +222,7 @@ export default {
       graph.changeData({ nodes });
 
       this.closeSync();
+      this.$emit("add", temp);
     },
     closeSync() {
       this.visible = false;

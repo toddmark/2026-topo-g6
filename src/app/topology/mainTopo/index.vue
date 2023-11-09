@@ -21,6 +21,7 @@
       ref="syncDialog"
       :id="currentTopoId"
       :topoKit="{ graph: this.graph, syncSet: this.syncSet }"
+      @add="setDiffCount"
     />
     <BackgroundSetVue
       ref="backgroundSetDialog"
