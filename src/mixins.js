@@ -390,7 +390,7 @@ Vue.mixin({
         return "";
       }
       if (format == null) {
-        format = "yyyy-MM-DD hh:mm:ss";
+        format = "yyyy-MM-DD HH:mm:ss";
       }
       if (typeof time == "bigint" || typeof time == "number") {
         return moment(time).format(format);
