@@ -403,7 +403,7 @@
                   </div>
                 </div>
               </el-tab-pane>
-              <el-tab-pane label="执行结果" v-if="currNode.data.nodeType == 1 || currNode.data.nodeType == 3">
+              <el-tab-pane label="执行结果" v-if="testForm.handlerType == 3 &&(currNode.data.nodeType == 1 || currNode.data.nodeType == 3)">
                 <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
                   <div style="height: 400px; overflow:auto;">
                     <hite-static-table
