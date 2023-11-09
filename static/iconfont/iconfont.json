@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38028391",
+      "name": "搜索",
+      "font_class": "search",
+      "unicode": "e683",
+      "unicode_decimal": 59011
+    },
+    {
       "icon_id": "37964679",
       "name": "导入",
       "font_class": "daoru",

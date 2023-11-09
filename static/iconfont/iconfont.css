@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1699175824220') format('woff2'),
-       url('iconfont.woff?t=1699175824220') format('woff'),
-       url('iconfont.ttf?t=1699175824220') format('truetype'),
-       url('iconfont.svg?t=1699175824220#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1699493340558') format('woff2'),
+       url('iconfont.woff?t=1699493340558') format('woff'),
+       url('iconfont.ttf?t=1699493340558') format('truetype'),
+       url('iconfont.svg?t=1699493340558#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,10 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-search:before {
+  content: "\e683";
 }
 
 .icon-daoru:before {
