@@ -262,31 +262,6 @@
               </hite-form-item>
             </el-col>
           </hite-row>
-          <hite-row v-if="testForm.version == 1 || testForm.version == 2">
-            <el-col :span="12" v-if="testForm.handlerType != 4">
-              <hite-form-item label="共同体名" prop="readCommunity">
-                <hite-input
-                  v-model="testForm.readCommunity"
-                  placeholder="请输入"
-                  maxlength="50"
-                ></hite-input>
-              </hite-form-item>
-            </el-col>
-            <el-col :span="12" v-else>
-              <hite-form-item label="共同体名" prop="writeCommunity">
-                <hite-input
-                  v-model="testForm.writeCommunity"
-                  placeholder="请输入"
-                  maxlength="50"
-                ></hite-input>
-              </hite-form-item>
-            </el-col>
-            <hite-form-item label="采集器">
-              <el-col :span="12">
-                <sampling-select v-model="testForm.appId"/>
-              </el-col>
-            </hite-form-item>
-          </hite-row>
           <hite-row v-if="testForm.version == 3">
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="snmpV3Param.userName">
@@ -388,14 +363,39 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row v-if="testResult[testForm.topic] != null">
+          <hite-row>
+            <el-col :span="12" v-if="(testForm.version == 1 || testForm.version == 2) && testForm.handlerType != 4">
+              <hite-form-item label="共同体名" prop="readCommunity">
+                <hite-input
+                  v-model="testForm.readCommunity"
+                  placeholder="请输入"
+                  maxlength="50"
+                ></hite-input>
+              </hite-form-item>
+            </el-col>
+            <el-col :span="12" v-else-if="testForm.version == 1 || testForm.version == 2">
+              <hite-form-item label="共同体名" prop="writeCommunity">
+                <hite-input
+                  v-model="testForm.writeCommunity"
+                  placeholder="请输入"
+                  maxlength="50"
+                ></hite-input>
+              </hite-form-item>
+            </el-col>
+            <el-col :span="12">
+              <hite-form-item label="采集器" prop="appId">
+                <sampling-select v-model="testForm.appId"/>
+              </hite-form-item>
+            </el-col>
+          </hite-row>
+          <hite-row v-if="testResult != null && testResult.length > 0">
             <el-tabs type="card" class="mib-card" ref="mibCard">
               <el-tab-pane label="执行日志">
                 <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
                   <div style="height: 400px; overflow:auto;">
                     <span style="overflow-wrap: break-word; 
                       font-size: 14px; text-align: left; line-height: 22px;">
-                      <template v-for="(message, index) in testResult[testForm.topic]">
+                      <template v-for="(message, index) in testResult">
                         <span :style="$$theme == 'dark'?{'color': '#FFFFFF'}:{}" :key="index">{{ message}}<br /></span>
                       </template>
                     </span>
@@ -407,7 +407,7 @@
                 <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
                   <div style="height: 400px; overflow:auto;">
                     <hite-static-table
-                      :value="testResultTable[testForm.topic]"
+                      :value="testResultTable"
                       :config="testResultTableConfig"
                     >
                     </hite-static-table>
@@ -479,7 +479,6 @@
         <hite-button type="primary" @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
-    <!-- <hite-beeper type="websocket" :topics="testForm.topic" v-if="listenTest" @beep="receiveResult"></hite-beeper> -->
   </div>
 </template>
 
