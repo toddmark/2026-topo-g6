@@ -63,6 +63,7 @@ export default {
             value: ""
           },
         },
+        started: false,
         testRules: {
           port: [
             { required: true, message: '请输入端口', trigger: 'blur' }
@@ -117,7 +118,7 @@ export default {
         visitKeyPage: [],
         visitKeyItems: null,
         originCategory: null,
-        listenTest: false, // 是否监听测试结果
+        // listenTest: false, // 是否监听测试结果
         testResult: [], // 测试返回结果
         testResultTable: [], // 测试返回结果(表格)
         testResultTableConfig: {
@@ -309,7 +310,7 @@ export default {
         this.$refs.testForm.validate((valid) => {
           if (valid) {
             // this.testForm.topic = 'mib-test' + randomName(12)
-            this.listenTest = true
+            // this.listenTest = true
             this.testResult = []
             this.testResultTable = []
             toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
@@ -335,10 +336,11 @@ export default {
         toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
       },
       connected(){
+        this.started = true;
         toolExecutor.send(this.testForm);
       },
       disconnected(e){
-
+        this.started = false; 
       },
       onMsg(msg){
         let data = JSON.parse(msg);
@@ -348,9 +350,10 @@ export default {
       },      
       closeTestDialog() {
         this.dialogTestVisible = false
+        this.started = false;
         this.testResult = []
         this.testResultTable = []
-        this.listenTest = false
+        // this.listenTest = false
         this.testForm = {
           oid: '',
           port: 161,
@@ -381,7 +384,7 @@ export default {
         const len = finalData.length
         let tableDataStr = null
         if(finalData[len - 1] == 'finish') {
-          this.listenTest = false
+          // this.listenTest = false
           let slice = 1
           if(len > 1 && finalData[len - 2].startsWith('table@')) {
             tableDataStr = finalData[len - 2].substr(6)
@@ -410,7 +413,7 @@ export default {
       handlerTypeChange() {
         this.testResult = []
         this.testResultTable = []
-        this.listenTest = false
+        // this.listenTest = false
       },
       versionChange(version) {
         // if(version == 1 || version == 2) {

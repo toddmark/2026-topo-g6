@@ -199,7 +199,7 @@
     </left-right-template>
     <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false">
       <div class="dialog-wrapper">
-        <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" class="dialog-form">
+        <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" :disabled="started" class="dialog-form">
           <hite-row>
             <el-col :span="12">
               <hite-form-item label="OID" prop="oid">
@@ -420,7 +420,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeTestDialog">取消</hite-button>
-        <hite-button type="primary" @click="test">执行</hite-button>
+        <hite-button type="primary" :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%">
