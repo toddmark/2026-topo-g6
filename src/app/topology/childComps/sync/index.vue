@@ -194,7 +194,7 @@ export default {
         }
       let id = this.randomName();
         let node = {
-          id: id,
+          id: `temp_${id}`,
           config: {},
           height: 50,
           img: this.__getResourceIcon(resource),
