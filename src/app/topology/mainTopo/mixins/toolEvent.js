@@ -121,12 +121,12 @@ export default {
             return;
           }
 
-          if (topoToolVue.eagleEye) {
+          if (topoToolVue.toolConfig.eagleEye) {
             domEagleEye.style.display = "none";
-            topoToolVue.eagleEye = false;
+            topoToolVue.toolConfig.eagleEye = false;
           } else {
             domEagleEye.style.display = "block";
-            topoToolVue.eagleEye = true;
+            topoToolVue.toolConfig.eagleEye = true;
           }
           break;
 
@@ -180,7 +180,7 @@ export default {
           });
           break;
         case "labelColor":
-          this.changeLabelColor(topoToolVue.pickerColor);
+          this.changeLabelColor(topoToolVue.toolConfig.labelColor);
           break;
         case "bgSet":
           this.$refs["backgroundSetDialog"].dialogVisible = true;

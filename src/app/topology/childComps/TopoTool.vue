@@ -62,7 +62,7 @@
         <span
           @click="clickToolItem('eagleEye')"
           class="tools-item"
-          :class="eagleEye && 'border'"
+          :class="toolConfig.eagleEye && 'border'"
         >
           <hite-svg-theme icon="#icon-yingyan" />
         </span>
@@ -167,7 +167,7 @@
         <el-tooltip content="下标颜色" placement="bottom">
           <el-color-picker
             class="color-picker"
-            v-model="pickerColor"
+            v-model="toolConfig.labelColor"
             @change="activeChangeColor"
             show-alpha
           ></el-color-picker>
@@ -307,7 +307,7 @@ import { alignOptions, layoutOptions } from "../constant";
 export default {
   name: "TopoTool",
   props: {
-    labelColor: {},
+    topoConfig: {},
   },
   data() {
     return {
@@ -315,8 +315,7 @@ export default {
       showAddList: false,
       dragElementType: "",
       isEdit: false,
-      eagleEye: true,
-      pickerColor: this.labelColor,
+      toolConfig: this.topoConfig,
       alignType: "",
       alignOptions,
       layoutType: "",
@@ -327,8 +326,8 @@ export default {
   },
 
   watch: {
-    labelColor(newVal) {
-      this.pickerColor = newVal;
+    topoConfig(newVal) {
+      this.toolConfig = newVal;
     },
   },
 
@@ -340,7 +339,8 @@ export default {
       this.$emit("emitToolsClick", this, type);
     },
     activeChangeColor(val) {
-      this.pickerColor = val;
+      console.log("🚀 ~ activeChangeColor ~ val:", val)
+      this.toolConfig.labelColor = val;
       this.clickToolItem("labelColor");
     },
     changeLayoutType(item) {

@@ -6,6 +6,11 @@ import { edgesToServer } from "../../g6Assets/utils";
 
 export default {
   methods: {
+
+    isFloatImgById(id) {
+      return id === "floatImgNode";
+    },
+
     aftercreateedge() {
       // return;
       const graph = this.graph;
@@ -58,12 +63,13 @@ export default {
 
       if (type === 'subgraph') {
         model.label = `未命名子图_${new Date().toLocaleTimeString().substring(3)}`;
-        model.config.isSubgraph = true;
-      } else {
-        model.config.isSubgraph = false;
+        model.config = {
+          ...model.config,
+          isSubgraph: true
+        };
       }
 
-      this.graph.addItem("node", JSON.parse(JSON.stringify(model)));
+      this.graph.addItem("node", model);
     },
 
     createCombo(evt) {
@@ -119,7 +125,10 @@ export default {
 
       graph.on("node:mouseenter", (evt) => {
         const { item } = evt;
-        item.toFront();
+        const { id } = item.getModel();
+        if (!this.isFloatImgById(id)) {
+          item.toFront();
+        }
         graph.setItemState(item, "hover", true);
 
         // 处理 tooltip 中的数据展示
@@ -183,7 +192,7 @@ export default {
       graph.on("node:dragstart", (evt) => {
         const { item } = evt;
         const { id } = item.getModel();
-        if (id === "floatImgNode") {
+        if (this.isFloatImgById(id)) {
           item.toBack();
           this.graph.getCombos()?.forEach((item) => {
             item.changeVisibility(false);
@@ -199,7 +208,7 @@ export default {
         // keycode 处理在分组中拖拽不灵敏的情况
         this.graph.updateCombos();
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
-        if (id === "floatImgNode") {
+        if (this.isFloatImgById(id)) {
           this.config.backgroundSet.floatImg.x = x;
           this.config.backgroundSet.floatImg.y = y;
           this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());

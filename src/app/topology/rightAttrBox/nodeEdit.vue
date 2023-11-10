@@ -1,5 +1,11 @@
 <template>
-  <el-form label-position="left" ref="form" :model="form" label-width="80px">
+  <el-form
+    class="node-edit-form"
+    label-position="left"
+    ref="form"
+    :model="form"
+    label-width="80px"
+  >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
         <el-form-item label="图元名称">
@@ -475,14 +481,19 @@ export default {
 </style>
 
 <style lang="scss">
-.img-cover {
-  display: block;
-}
-.img-noImg {
-  width: 60px;
-  height: 60px;
-}
 .right-attr-box {
+  .node-edit-form {
+    .img-cover {
+      display: block;
+    }
+    .img-noImg {
+      width: 60px;
+      height: 60px;
+    }
+    .el-form-item__label {
+      font-weight: normal;
+    }
+  }
   .el-tree-node {
     position: relative;
   }

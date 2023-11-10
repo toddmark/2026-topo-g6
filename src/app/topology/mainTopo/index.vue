@@ -4,7 +4,7 @@
       ref="topoTool"
       @emitToolsClick="emitToolsClick"
       v-bind="$attrs"
-      :labelColor="config.labelColor"
+      :topoConfig="config"
     />
     <div class="topo-graph">
       <div
@@ -84,6 +84,7 @@ const originConfigInit = {
     floatImg: { img: "" },
   },
   labelColor: "rgba(204, 204, 204, 1)",
+  eagleEye: true,
 };
 
 export default {
@@ -362,7 +363,7 @@ export default {
 
       graph.render(); // 渲染图
 
-      if (this.config) {
+      if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
       }
@@ -375,6 +376,17 @@ export default {
       // floatimg
       if (this.config.backgroundSet.floatImg) {
         this.renderFloatImg(this.config.backgroundSet.floatImg);
+      }
+
+      // minimap
+      if (typeof this.config.eagleEye === "boolean") {
+        const domEagleEye =
+          document.getElementsByClassName("topo-tools-minimap")[0];
+        if (this.config.eagleEye) {
+          domEagleEye.style.display = "block";
+        } else {
+          domEagleEye.style.display = "none";
+        }
       }
 
       // mixins

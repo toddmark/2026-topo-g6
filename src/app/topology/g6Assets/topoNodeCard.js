@@ -71,7 +71,7 @@ const TopoNode = (options) => {
         if (id !== 'floatImgNode' && alarmCount > 0) {
           group.addShape('marker', {
             attrs: {
-              x: width,
+              x: width *2,
               y: 0,
               r: width / 5,
               fill: "#f00",
