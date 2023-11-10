@@ -159,7 +159,7 @@
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn1">
-                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 7 && form.historyAlarmList[6].id == form.id? 'fishbone-top-thorn-current': 'fishbone-bottom-thorn'" style="width: 100%; height: 100%;" />
+                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 7 && form.historyAlarmList[6].id == form.id? 'fishbone-top-thorn-current': 'fishbone-top-thorn'" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 7">
                           <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[6].id == form.id}]" @click="alarmClick(form.historyAlarmList[6])">
                             {{ formatterTime(form.historyAlarmList[6].alarmTime) }}
@@ -177,7 +177,7 @@
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn2">
-                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 5 && form.historyAlarmList[4].id == form.id? 'fishbone-top-thorn-current': 'fishbone-bottom-thorn'"style="width: 100%; height: 100%;" />
+                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 5 && form.historyAlarmList[4].id == form.id? 'fishbone-top-thorn-current': 'fishbone-top-thorn'" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 5">
                           <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[4].id == form.id}]" @click="alarmClick(form.historyAlarmList[4])">
                             {{ formatterTime(form.historyAlarmList[4].alarmTime) }}
@@ -194,7 +194,7 @@
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn3">
-                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 3 && form.historyAlarmList[2].id == form.id? 'fishbone-top-thorn-current': 'fishbone-bottom-thorn'" style="width: 100%; height: 100%;" />
+                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 3 && form.historyAlarmList[2].id == form.id? 'fishbone-top-thorn-current': 'fishbone-top-thorn'" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 3">
                           <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[2].id == form.id}]" @click="alarmClick(form.historyAlarmList[2])">
                             {{ formatterTime(form.historyAlarmList[2].alarmTime) }}
@@ -211,7 +211,7 @@
                         </div>
                       </div>
                       <div class="fishbone-thorn top-thorn top-thorn4">
-                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 1 && form.historyAlarmList[0].id == form.id? 'fishbone-top-thorn-current': 'fishbone-bottom-thorn'" style="width: 100%; height: 100%;" />
+                        <svg-icon :icon-class="form.historyAlarmList && form.historyAlarmList.length >= 1 && form.historyAlarmList[0].id == form.id? 'fishbone-top-thorn-current': 'fishbone-top-thorn'" style="width: 100%; height: 100%;" />
                         <div class="msg-text" v-if="form.historyAlarmList && form.historyAlarmList.length >= 1">
                           <div :class="['msg-text-date', {'current-msg-text-date':form.historyAlarmList[0].id == form.id}]" @click="alarmClick(form.historyAlarmList[0])">
                             {{ formatterTime(form.historyAlarmList[0].alarmTime) }}
