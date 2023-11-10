@@ -100,9 +100,12 @@ export default {
       this.discovery.mode = "resource";
       this.discovery.visible = true;
     },
-    closeDiscovery() {
+    closeDiscovery(id) {
       this.discovery.visible = false;
       this.discovery.plan = {};
+      if(id != null){
+        this.$toPage({name: "discoveryRecordDetail", params :{id:id}});
+      }
     },
     metaChange(data) {
       this.current = data;
