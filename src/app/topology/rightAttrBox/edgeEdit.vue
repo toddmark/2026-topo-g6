@@ -10,7 +10,6 @@
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
-            :disabled="form.shape === 'quadratic'"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -90,9 +89,9 @@ export default {
       name: ["1", "2", "3", "4"],
       shapeOptions: [
         { value: "line", label: "直线" },
-        { value: "arc", label: "弧线" },
+        { value: "quadratic", label: "弧线" },
         { value: "polyline", label: "折线" },
-        { value: "quadratic", label: "平行边", disabled: true, },
+        // { value: "quadratic", label: "平行边", disabled: true, },
         { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [

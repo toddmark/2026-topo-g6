@@ -226,8 +226,25 @@
 
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
-      <el-input
+      <el-autocomplete
         class="tools-search"
+        popper-class="topo-search-suggestion"
+        v-model="searchLabel"
+        :fetch-suggestions="querySearch"
+        placeholder="请输入内容"
+        @select="handleSelect"
+      >
+        <template slot-scope="{ item }">
+          <span class="label">{{ item.label }}</span>
+          <span class="id">({{ item.id }})</span>
+        </template>
+        <el-button
+          @click="clickToolItem('search')"
+          slot="append"
+          icon="el-icon-search"
+        ></el-button>
+      </el-autocomplete>
+      <!-- <el-input
         placeholder="关键词搜索"
         v-model="searchLabel"
         @change="clickToolItem('search')"
@@ -237,7 +254,7 @@
           slot="append"
           icon="el-icon-search"
         ></el-button>
-      </el-input>
+      </el-input> -->
     </div>
 
     <!-- left -->
@@ -304,10 +321,12 @@
 
 <script lang="ts">
 import { alignOptions, layoutOptions } from "../constant";
+import { executeAnimation } from "../g6Assets/utils";
 export default {
   name: "TopoTool",
   props: {
     topoConfig: {},
+    graph: {},
   },
   data() {
     return {
@@ -339,7 +358,7 @@ export default {
       this.$emit("emitToolsClick", this, type);
     },
     activeChangeColor(val) {
-      console.log("🚀 ~ activeChangeColor ~ val:", val)
+      console.log("🚀 ~ activeChangeColor ~ val:", val);
       this.toolConfig.labelColor = val;
       this.clickToolItem("labelColor");
     },
@@ -356,6 +375,41 @@ export default {
     },
     dragEndElement() {
       this.dragElementType = "";
+    },
+
+    querySearch(queryString, cb) {
+      const suggestList = this.graph.getNodes().map((item) => {
+        const model = item.getModel();
+        return { label: model.label, id: model.id };
+      });
+      const results = queryString
+        ? suggestList.filter(this.createFilter(queryString))
+        : suggestList;
+      // 调用 callback 返回建议列表的数据
+      cb(results);
+    },
+
+    createFilter(queryString) {
+      return (restaurant) => {
+        return (
+          restaurant.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0
+        );
+      };
+    },
+    handleSelect(e) {
+      const nodeId = e.id;
+      this.searchLabel = e.label;
+      const item = this.graph.find("node", (node) => {
+        return node.get("model").id === nodeId && node.getModel().showLabel;
+      });
+
+      if (!item) {
+        this.$message.error("没有找到");
+        return;
+      }
+
+      item.setState("selected", true);
+      executeAnimation(item, this.graph);
     },
   },
 };
@@ -528,5 +582,10 @@ export default {
   position: relative;
   top: 2px;
   transform: scale(0.7);
+}
+
+.topo-search-suggestion {
+  border: 1px solid var(--topo-search-suggestion-border);
+  background: var(--topo-search-suggestion-bg);
 }
 </style>

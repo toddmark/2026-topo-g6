@@ -365,6 +365,31 @@ const combosToG6 = (serverCombosData, topoConfig) => {
   return result;
 }
 
+const executeAnimation = (node, graph) => {
+  graph.stopAnimate();
+  let targetImg = node.get('group').findAll(() => true);
+  targetImg.forEach(item => {
+    const { width, height, r, x, y } = item.attrs;
+    item.animate(
+      (ratio) => {
+        const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+        return {
+          width: diff + width,
+          height: diff + height,
+        };
+      },
+      {
+        duration: 2000,
+        easing: 'easeCubic',
+      },
+    );
+  })
+  graph.focusItem(node, true, {
+    easing: 'easeCubic',
+    duration: 400,
+  });
+};
+
 export {
   nodesToServer,
   nodesToG6,
@@ -373,4 +398,5 @@ export {
   combosToServer,
   combosToG6,
   getAlignType,
+  executeAnimation,
 }

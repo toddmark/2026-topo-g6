@@ -5,6 +5,7 @@
       @emitToolsClick="emitToolsClick"
       v-bind="$attrs"
       :topoConfig="config"
+      :graph="graph"
     />
     <div class="topo-graph">
       <div
@@ -228,11 +229,21 @@ export default {
           default: [
             "drag-canvas",
             "zoom-canvas",
-            "drag-node",
-            // {
-            //   type: "drag-node",
-            //   onlyChangeComboSize: true,
-            // },
+            // "drag-node",
+            {
+              type: "drag-node",
+              shouldEnd: function(e, targetItem, self)  {
+                console.log("🚀 ~ initG6 ~ e, targetItem, item, self:", e, targetItem, self)
+                const { target } = e;
+                // console.log("🚀 ~ initG6 ~ target, item:", target, item);
+                // const { id } = item.getModel();
+                let allowDrop = true;
+                // if (id === "floatImgNode") {
+                //   allowDrop = false;
+                // }
+                return allowDrop;
+              },
+            },
             {
               type: "click-select",
               multiple: true,
@@ -265,12 +276,31 @@ export default {
                   stroke: "#5dbc50",
                 },
               },
-              shouldEnd: (e, self) => {
-                const { target } = e;
-                if (target?.cfg?.name === "circle-shape") {
-                  return false;
-                }
+
+              shouldBegin: (e, self) => {
+                setTimeout(() => {
+                  this.graph.getEdges().forEach((item) => {
+                    item.toBack();
+                  });
+                  console.log("!");
+                }, 0);
                 return true;
+              },
+
+              shouldEnd: (e, self) => {
+                const { target, item } = e;
+                const { id } = item.getModel();
+                let allowDrop = true;
+                const condition = ["combo-", "circle-shape"].some((item) =>
+                  target?.cfg?.name.includes(item)
+                );
+                if (condition) {
+                  allowDrop = false;
+                }
+                if (id === "floatImgNode") {
+                  allowDrop = false;
+                }
+                return allowDrop;
               },
             },
           ],

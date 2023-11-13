@@ -194,11 +194,7 @@ export default {
         const { id } = item.getModel();
         if (this.isFloatImgById(id)) {
           item.toBack();
-          this.graph.getCombos()?.forEach((item) => {
-            item.changeVisibility(false);
-          })
         }
-
       })
 
       graph.on("node:dragend", (evt) => {
@@ -218,9 +214,6 @@ export default {
           setTimeout(() => {
             item.toBack();
           }, 100)
-          this.graph.getCombos()?.forEach(item => {
-            item.changeVisibility(true);
-          })
         } else {
           this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(item.getModel());
           if (this.$refs["rightAttrBox"]?.$refs["nodeEdit"]) {

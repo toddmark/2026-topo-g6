@@ -1,4 +1,4 @@
-import { getAlignType } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation } from "../../g6Assets/utils";
 
 export default {
 
@@ -9,30 +9,6 @@ export default {
   mounted() { },
 
   methods: {
-    executeAnimation(node) {
-      this.graph.stopAnimate();
-      let targetImg = node.get('group').findAll(() => true);
-      targetImg.forEach(item => {
-        const { width, height, r, x, y } = item.attrs;
-        item.animate(
-          (ratio) => {
-            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
-            return {
-              width: diff + width,
-              height: diff + height,
-            };
-          },
-          {
-            duration: 2000,
-            easing: 'easeCubic',
-          },
-        );
-      })
-      this.graph.focusItem(node, true, {
-        easing: 'easeCubic',
-        duration: 400,
-      });
-    },
 
     /**
      *
@@ -214,7 +190,7 @@ export default {
           }
           item.setState("selected", true);
           this.lastSearchItem = item;
-          this.executeAnimation(item);
+          executeAnimation(item, this.graph);
           break;
         default:
           break;
