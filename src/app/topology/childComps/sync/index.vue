@@ -5,31 +5,21 @@
         <div class="sync-body">
           <div class="body-title">待选同步资源 {{ resources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table
-              ref="left"
-              :config="resourceTableConfig"
-              :value="resources"
-              :max-height="500"
-            >
+            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
             </hite-static-table>
           </div>
         </div>
       </div>
-      <div class="sync-middle">
-        <el-button type="primary" @click="addSync">&gt;</el-button>
-        <el-button type="primary" style="margin-top: 48px" @click="deletes"
-          >&lt;</el-button
-        >
+      
+      <div class="sync-buttons">
+        <hite-button type="primary" @click="addSync">&gt;</hite-button>
+        <hite-button style="margin-left: 0px; margin-top: 20px;" type="primary" @click="deletes">&lt;</hite-button>
       </div>
       <div class="sync-table">
         <div class="sync-body">
           <div class="body-title">已选资源 {{ syncResources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table
-              ref="right"
-              :config="syncTableConfig"
-              :value="syncResources"
-            >
+            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
             </hite-static-table>
           </div>
         </div>
@@ -37,12 +27,7 @@
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="closeSync">取消</hite-button>
-      <hite-button
-        type="primary"
-        :disabled="syncResources.length == 0"
-        @click="confirmSync"
-        >同步</hite-button
-      >
+      <hite-button type="primary" :disabled="syncResources.length == 0" @click="confirmSync">同步</hite-button>
     </div>
   </hite-dialog>
 </template>
@@ -86,8 +71,8 @@ export default {
       syncResources: [],
     };
   },
-  created() {},
-  mounted() {},
+  created() { },
+  mounted() { },
   updated() {
     // /**
     //  * @params graph: 拓扑图对象;
@@ -259,16 +244,24 @@ export default {
   justify-content: space-between;
   align-items: center;
 
-  .sync-left,
+  .sync-buttons{
+    width: 40px;
+    height: 36px;
+    border-radius: 4px 4px 4px 4px;
+    margin-left: 24px;
+    margin-right: 24px;
+    margin-top: 24px;
+    cursor: pointer;
+    text-align: center;
+  }
+
   .sync-table {
     flex: 1;
     height: 100%;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-  }
 
-  .sync-table {
     .right-table {
       border: 1px solid var(--static-table-wrapper-border-color);
       flex: 1;
@@ -294,22 +287,6 @@ export default {
       color: var(--basic-font-color);
       line-height: 36px;
     }
-
-    .del-div {
-      padding: 5px 11px 5px 11px;
-      border: 1px solid var(--static-table-wrapper-border-color);
-      border-bottom: 0 none;
-    }
-  }
-
-  .sync-middle {
-    width: 40px;
-    height: 36px;
-    border-radius: 4px 4px 4px 4px;
-    margin-left: 24px;
-    margin-right: 24px;
-    cursor: pointer;
-    text-align: center;
   }
 
   .main-table-container {

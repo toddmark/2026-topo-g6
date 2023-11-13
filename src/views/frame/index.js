@@ -63,6 +63,17 @@ export default {
     }
   },
   watch: {
+    "$route": {
+      handler(val){
+        if(val != null && val.matched != null && val.matched.length > 0 && val.matched[0] != null){
+          let rt = val.matched[0].name;
+          if(this.currentTopNav != rt){
+            this.initLeftMenu();
+          }
+        }
+      },
+      immediate: true
+    }
   },
   created() {
     const userInfo = this.$store.getters.userInfo
@@ -144,7 +155,6 @@ export default {
     },
     setLeftMenu(item, index) {
       this.currentTopNav = item.name
-      // this.secondCategories = [];
       this.childrenMenus[item.name] = item;
       this.$store.state.menus.childrenMenus = item;
       this.currentItems.splice(0, this.currentItems.length);
