@@ -159,7 +159,11 @@ export default {
     getMetrics() {
       metricsService.getMetrics(this.form.indicatorId).then(res => {
         if(res.status == 200) {
-          this.columns = res.data.items
+          const metricsItems = res.data.items
+          this.columns = res.data.items.map(item => ({
+            name: item.name,
+            label: item.label + (item.unit != null? '(' + item.unit + ')': ''),
+          }))
           this.showfilterPanel = true
           this.indicatorItemPage = []
           if(this.form.alarmValue) {
@@ -168,7 +172,7 @@ export default {
               const entry = Object.entries(item)[0]
               const indicatorItemName = entry[0]
               const indicatorItemValue = entry[1]
-              const indicatorItem = this.columns.find(c => c.name === indicatorItemName)
+              const indicatorItem = metricsItems.find(c => c.name === indicatorItemName)
 
               this.indicatorItemPage.push({
                 itemName: indicatorItemName,

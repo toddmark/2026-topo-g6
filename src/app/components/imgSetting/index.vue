@@ -138,7 +138,7 @@ export default {
     uploaded(e) {
       const file = e.target.files[0];
       if (file) {
-        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".svg"))){
+        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".png"))){
           this.$message({
             message: "文件格式不正确，请重新上传！",
             type: "warning",

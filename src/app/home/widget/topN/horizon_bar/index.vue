@@ -89,7 +89,8 @@
               color: '#2F8FFF'
             },
             label: {
-              distance: 0,
+              offset: [15, 0],
+              position: 'right',
               show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
             }
           })),
@@ -127,7 +128,7 @@
           grid: {
             top: 60,
             left: 20,
-            right: 20,
+            right: 50,
             bottom: 20,
           },
           xAxis: {

@@ -125,7 +125,7 @@
       >
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="unusedIpsTable" v-model="unusedIpsTableConfig" :page="unusedIpsPage" @load="getUnusedIpsPage">
+          <hite-main-table ref="unusedIpsTable" v-if="unusedIpsVisible" v-model="unusedIpsTableConfig" :page="unusedIpsPage" @load="getUnusedIpsPage">
           </hite-main-table>
         </div>
       </div>

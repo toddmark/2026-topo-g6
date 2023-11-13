@@ -421,4 +421,11 @@
 
     }
   }
+  .widgetDialog-container {
+    .main-collapse-wrapper {
+      .main-content {
+        overflow: visible;
+      }
+    }
+  }
 </style>
