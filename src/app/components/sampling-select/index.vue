@@ -55,7 +55,7 @@ export default {
       handler(v) {
         this.$emit("change", v);
         if(this.items.length == 1){
-          this.$emit("atom", true);
+          // this.$emit("atom", true);
         }
       },
     }
