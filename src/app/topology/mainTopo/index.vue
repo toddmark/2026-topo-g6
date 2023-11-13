@@ -66,6 +66,7 @@ import {
   edgesToServer,
   combosToServer,
   combosToG6,
+  isFloatImgById,
 } from "../g6Assets/utils";
 
 // mixins
@@ -217,7 +218,17 @@ export default {
       if (this.graph) {
         this.graph.destroy();
       }
-
+      const dragNodeShouldEnd = (e, targetItem, self) => {
+        let allowDrop = true;
+        const dragModel = this.nowDrag.getModel();
+        if (e.item) {
+          // 悬浮背景不能拖入分组
+          if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
+            allowDrop = false;
+          }
+        }
+        return allowDrop;
+      };
       this.graph = new G6.Graph({
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: 1420, // Number，必须，图的宽度
@@ -229,20 +240,9 @@ export default {
           default: [
             "drag-canvas",
             "zoom-canvas",
-            // "drag-node",
             {
               type: "drag-node",
-              shouldEnd: function(e, targetItem, self)  {
-                console.log("🚀 ~ initG6 ~ e, targetItem, item, self:", e, targetItem, self)
-                const { target } = e;
-                // console.log("🚀 ~ initG6 ~ target, item:", target, item);
-                // const { id } = item.getModel();
-                let allowDrop = true;
-                // if (id === "floatImgNode") {
-                //   allowDrop = false;
-                // }
-                return allowDrop;
-              },
+              shouldEnd: dragNodeShouldEnd,
             },
             {
               type: "click-select",
@@ -255,7 +255,10 @@ export default {
           editNode: [
             "drag-canvas",
             "zoom-canvas",
-            "drag-node",
+            {
+              type: "drag-node",
+              shouldEnd: dragNodeShouldEnd,
+            },
             "brush-select",
             {
               type: "click-select",
@@ -282,7 +285,7 @@ export default {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                  console.log("!");
+                  // console.log("!");
                 }, 0);
                 return true;
               },
@@ -448,7 +451,7 @@ export default {
       if (!floatImg) {
         topologySaveData.config.backgroundSet.floatImg = {};
       }
-      console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
+      // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
         if (res.status === 200) {
@@ -521,6 +524,7 @@ export default {
         this.getTopologyData(id, () => {});
       }
     },
+
     setDiffCount() {
       this.$refs["topoTool"].diffs = 0;
       if (
@@ -554,6 +558,7 @@ export default {
           });
       }
     },
+
     updateNodeInfo(nodeData) {
       this.unSaveChange = true;
       const item = this.graph.findById(this.editId);
@@ -575,7 +580,7 @@ export default {
       }
 
       if (newModel.resourceId) {
-        console.log("!!!", newModel.resourceId);
+        // console.log("!!!", newModel.resourceId);
       }
 
       this.graph.updateItem(item, newModel);

@@ -390,6 +390,10 @@ const executeAnimation = (node, graph) => {
   });
 };
 
+const isFloatImgById = (id) => {
+  return id === "floatImgNode";
+};
+
 export {
   nodesToServer,
   nodesToG6,
@@ -399,4 +403,5 @@ export {
   combosToG6,
   getAlignType,
   executeAnimation,
+  isFloatImgById,
 }

@@ -1,4 +1,4 @@
-import { getAlignType, executeAnimation } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById } from "../../g6Assets/utils";
 
 export default {
 
@@ -174,7 +174,10 @@ export default {
           break;
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
-            item.update({ type: 'topo-node-card' });
+            const { id } = item.getModel();
+            if (!isFloatImgById(id)) {
+              item.update({ type: 'topo-node-card' });
+            }
           })
           break;
         case "search":
@@ -187,7 +190,12 @@ export default {
           if (!item) {
             this.$message.error("没有找到");
             return;
-          }
+          };
+
+          this.graph.getNodes()?.map(item => {
+            item.setState("selected", false);
+          });
+
           item.setState("selected", true);
           this.lastSearchItem = item;
           executeAnimation(item, this.graph);

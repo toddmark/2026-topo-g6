@@ -408,6 +408,13 @@ export default {
         return;
       }
 
+      const nodes = this.graph.getNodes();
+      if (nodes.length > 0) {
+        nodes.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
       item.setState("selected", true);
       executeAnimation(item, this.graph);
     },

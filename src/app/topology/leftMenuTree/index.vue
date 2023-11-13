@@ -294,6 +294,7 @@ export default {
         this.getCategoryTree();
       });
     },
+
     clickDelete(data) {
       if (data.children.length > 0) {
         this.$message.error("该文件夹下存在拓扑图无法删除");
@@ -313,7 +314,9 @@ export default {
                 type: "success",
                 message: "删除成功!",
               });
-              this.$emit("changeCurrentTopo", null);
+              // this.$emit("changeCurrentTopo", null);
+              const result = this.searchTree(this.treeData);
+              this.nodeClick(result);
             } else {
               this.$error("删除失败", res);
             }
@@ -327,13 +330,28 @@ export default {
                 type: "success",
                 message: "删除成功!",
               });
-              this.$emit("changeCurrentTopo", null);
+              // this.$emit("changeCurrentTopo", null);
+              const result = this.searchTree(this.treeData);
+              this.nodeClick(result);
             } else {
               this.$error("删除失败", res);
             }
           });
         }
       });
+    },
+
+    searchTree(tree) {
+      for (let i = 0; i < tree.length; i++) {
+        const element = tree[i];
+        if (element.isLeaf) {
+          return element;
+        } else if (element.children.length > 0) {
+          const result = this.searchTree(element.children);
+          return result;
+        }
+        return null;
+      }
     },
 
     nodeClick(data) {

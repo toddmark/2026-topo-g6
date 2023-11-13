@@ -41,7 +41,6 @@ const TopoNode = (options) => {
             } else if (val >= max) {
               color = colorList[2];
             }
-            console.info('val min max', val, min, max);
           }
           group.addShape('circle', {
             attrs: {
