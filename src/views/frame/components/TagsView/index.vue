@@ -1,5 +1,5 @@
 <template>
-  <div id="tags-view-container" class="tags-view-container">
+  <div id="tags-view-container" class="tags-view-container" ref="tagsViewContainer">
     <div class="switch-btn pre-btn" :class="{inactive: leftDisabled}" v-show="showSwitch" @click="moveLeft">
       <i class="switch-icon el-icon-arrow-left"></i>
     </div>
@@ -173,7 +173,7 @@ export default {
   mounted() {
     this.addViewTags();
     this.initContextMenu();
-    const container = document.querySelector('.tags-view-container')
+    const container = this.$refs.tagsViewContainer;
     container.addEventListener('mousewheel', this.tabsRoll)
     if (window.addEventListener) {//FF,火狐浏览器会识别该方法
       container.addEventListener('DOMMouseScroll', this.tabsRoll, false);
@@ -183,7 +183,7 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
-    const container = document.querySelector('.tags-view-container')
+    const container = this.$refs.tagsViewContainer;
     container.removeEventListener('mousewheel', this.tabsRoll)
     container.onmousewheel = null
   },

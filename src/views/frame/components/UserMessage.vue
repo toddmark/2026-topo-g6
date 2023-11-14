@@ -95,22 +95,28 @@ export default {
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
-    const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
-        _this.theme = e.newValue
-      }
-    })
-    window.addEventListener('click', function(e) {
-      if(e.target.className === 'msg-wrapper' || e.target.parentNode?.className === 'msg-wrapper' || e.target.parentNode?.parentNode?.className === 'msg-wrapper') {
-        return
-      }
-      if(!_this.$refs.msgCard.$el.contains(e.target)){
-        _this.show = false
-      }
-    })
+    window.addEventListener("setItemEvent", this.setItemEventHandler)
+    window.addEventListener('click', this.windowClickHandler)
+  },
+  beforeDestroy() {
+    window.removeEventListener("setItemEvent", this.setItemEventHandler)
+    window.removeEventListener('click', this.windowClickHandler)
   },
   methods: {
+    setItemEventHandler(e) {
+      if (e.key === "theme") {
+        this.theme = e.newValue
+      }
+    },
+    windowClickHandler(e) {
+      if (e.target.className === 'msg-wrapper' || e.target.parentNode?.className === 'msg-wrapper' || e.target.parentNode?.parentNode?.className === 'msg-wrapper') {
+        return
+      }
+
+      if (!this.$refs.msgCard.$el.contains(e.target)) {
+        this.show = false
+      }
+    },
     setShow() {
       if (this.show) {
         this.show = false;
