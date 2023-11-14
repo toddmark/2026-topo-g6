@@ -265,8 +265,8 @@ export default {
             tempId: lid,
             type: "1",
             labelColor:"#eee",
-            source: nodeMap[link.fromId].id,
-            target: nodeMap[link.toId].id,
+            fromId: nodeMap[link.fromId].id,
+            toId: nodeMap[link.toId].id,
           };
           syncEdges.push(edge);
         }
@@ -277,7 +277,6 @@ export default {
       graph.changeData({ nodes, edges });
 
       this.closeSync();
-      this.$emit("add", temp);
     },
     closeSync() {
       this.visible = false;
