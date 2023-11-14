@@ -185,12 +185,9 @@ export default {
       let x = 0;
       let y = 0;
 
-      let ns = [];
-      let tp = {};
+      let syncNodes = [];
       for (let i = 0; i < this.syncResources.length; i++) {
         let resource = this.syncResources[i];
-
-        tp[resource.id] = resource;
         x += 200;
         if (i % 10 == 0) {
           y += 150;
@@ -221,54 +218,61 @@ export default {
           x: x,
           y: y,
         };
-        ns.push(node);
+        syncNodes.push(node);
       }
-      const temp = nodesToG6(ns);
+      const nodesG6 = nodesToG6(syncNodes);
+      nodes = nodes.concat(nodesG6);
 
+      let nodeMap = {};
       for (let nd of nodes) {
         if (nd.resourceId != null) {
-          tp[nd.resourceId] = nd;
+          nodeMap[nd.resourceId] = nd;
         }
       }
-      let ltp = {};
+      let edgeMap = {};
       if (edges.length != 0) {
         for (let ed of edges) {
           if (ed.resourceId != null) {
-            ltp[ed.resourceId] = ed;
+            edgeMap[ed.resourceId] = ed;
           }
         }
       }
 
-      nodes = nodes.concat(temp);
 
-      let es = [];
+      let syncEdges = [];
 
       if (this.links.length > 0) {
         for (let link of this.links) {
-          if (link.fromId != null && link.toId != null) {
-            if (tp[link.fromId] != null || tp[link.toId] != null) {
-              if (ltp[link.id] == null) {
-                let lid = this.randomName();
-                let edge = {
-                  id: `temp_${lid}`,
-                  config: {
-                  },
-                  label: link.label,
-                  parentId: 0,
-                  resourceClass: link.metaClass,
-                  resourceId: link.id,
-                  style: {},
-                  tempId: lid,
-                  type: "1",
-                };
-                es.push(edge);
-              }
-            }
+          if (link.fromId == null || link.toId == null) {
+            continue;
           }
+          if (nodeMap[link.fromId] == null || nodeMap[link.toId] == null) {
+            continue;
+          }
+          if (edgeMap[link.id] != null) {
+            continue;
+          }
+          let lid = this.randomName();
+          let edge = {
+            id: `temp_${lid}`,
+            config: {
+            },
+            label: link.label,
+            parentId: 0,
+            resourceClass: link.metaClass,
+            resourceId: link.id,
+            style: {},
+            tempId: lid,
+            type: "1",
+            labelColor:"#eee",
+            source: nodeMap[link.fromId].id,
+            target: nodeMap[link.toId].id,
+          };
+          syncEdges.push(edge);
         }
       }
-      const ltemp = edgesToG6(es);
-      edges = edges.concat(ltemp);
+      const edgesG6 = edgesToG6(syncEdges);
+      edges = edges.concat(edgesG6);
 
       graph.changeData({ nodes, edges });
 
