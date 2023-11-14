@@ -79,7 +79,8 @@
             :disabled="true"
             v-model="form.resourceId"
             @change="resourceChange"
-            meta="network"
+            meta="Resource"
+              ignore="Subnet,Link"
           ></resource-select>
         </el-form-item>
       </el-collapse-item>

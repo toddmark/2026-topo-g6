@@ -216,13 +216,7 @@ export default {
     loadPage(config) {
       let model = JSON.parse(JSON.stringify(config));
       if(this.ignore != null && this.ignore.length > 0){
-        let igs = [];
-        if(Array.isArray(this.ignore)){
-          igs = this.ignore;
-        }else{
-          igs = [this.ignore];
-        }
-        let filters = [this.__newFilter("metaClass", "N_I", igs)];
+        let filters = [this.__newFilter("metaClass", "N_I", this.ignore)];
         model.filters = this.__andFilters(model.filters, filters);
       }
 

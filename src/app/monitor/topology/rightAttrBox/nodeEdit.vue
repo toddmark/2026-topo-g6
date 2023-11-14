@@ -75,7 +75,8 @@
             <resource-select
               v-model="form.resourceId"
               @change="resourceChange"
-              meta="network"
+              meta="Resource"
+              ignore="Subnet,Link"
             ></resource-select>
           </el-form-item>
           <el-form-item v-if="form.resourceId" label="显示光圈">
