@@ -200,7 +200,7 @@ import service from "@/api/display/indicator.js";
 
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
-import IndicatorConfig from "@/app/topology/childComps/indicatorConfig.vue";
+import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
 
 export default {
@@ -319,6 +319,7 @@ export default {
         } else {
           config.subgraph = {};
         }
+
         if (config?.contextMenuInfo.length > 0) {
           this.rightMenuDefaultCheckedKeys = config.contextMenuInfo
             .filter((item) => item.checked)
@@ -334,12 +335,7 @@ export default {
           this.tipInfoDefaultCheckedKeys = config.tipInfo
             .filter((item) => item.checked)
             .map((item) => item.id);
-          this.tipInfoTreeData = config.tipInfo.map((item) => ({
-            id: item.id,
-            label: item.label,
-            checked: item.checked,
-            name: item.name,
-          }));
+          this.tipInfoTreeData = config.tipInfo;
         } else {
           this.tipInfoDefaultCheckedKeys = [];
           // 注意 el-tree 的default checked keys 刷新时机

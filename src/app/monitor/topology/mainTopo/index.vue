@@ -220,10 +220,11 @@ export default {
       }
       const dragNodeShouldEnd = (e, targetItem, self) => {
         let allowDrop = true;
-        const dragModel = this.nowDrag.getModel();
+        const dragModel = this.nowDrag?.getModel();
         if (e.item) {
           // 悬浮背景不能拖入分组
           if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
+            this.$message.error("悬浮背景不能拖入分组!");
             allowDrop = false;
           }
         }

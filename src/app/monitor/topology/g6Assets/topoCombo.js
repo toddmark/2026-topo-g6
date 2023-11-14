@@ -40,7 +40,7 @@ const TopoCombo = (options) => {
         x: style.width / 2 + 4,
         y: 0
       }
-      // 在该 Combo 的图形分组根据 name 找到右侧圆图形
+      // 在该 Combo 的图形分组根据 name 找到编辑按钮
       const editText = group.find((ele) => ele.get('name') === 'edit-text-shape');
       // Update the position of the right circle
       if (cfg.collapsed || !toolRef.isEdit) {

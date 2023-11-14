@@ -1,6 +1,6 @@
 import service from "@/api/display/indicator.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
-import indicatorConfig from "@/app/topology/childComps/indicatorConfig.vue";
+import indicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 
 export default {
   props: {
