@@ -15,6 +15,9 @@ export default {
   },
   data() {
     let types = [{value: "0", label:'TIP'},{value: "1", label:'性能'}];
+    let optionColumns = [
+      { name: "value", label: "选项值", width: 40, type: 'input', sortable: false },
+      { name: "color", label: "颜色", width: 40, type: 'template', sortable: false },];
     return {
       types: types,
       configTypes: [{value: "range", label:'范围'},{value: "options", label:'选项'}],
@@ -30,17 +33,13 @@ export default {
         { name: "delete", label: "删除", icon: "delete", act: this.del }]},
         sort: { column: 'updatedTime', order: 'desc' }
       },
-      optionConfig: {
-        selectMode: false,
-        columns: [
-          { name: "value", label: "选项值", width: 40, type: 'input', sortable: false },
-          { name: "color", label: "颜色", width: 40, type: 'template', sortable: false },],
-        operation: {
-          width: 60,
-          actions: [
-            { name: "delete", label: "删除", icon: "delete", act: this.delOption }]
-        },
-        sort: {},
+      addOptionConfig: {
+        selectMode: false, columns:optionColumns,
+        operation: { actions: [ { name: "delete", label: "删除", icon: "delete", act: (row,index)=>{ this.deleteOption(index, 'add') } }]}
+      },
+      editOptionConfig: {
+        selectMode: false, columns:optionColumns,
+        operation: { actions: [ { name: "delete", label: "删除", icon: "delete", act: (row,index)=>{ this.deleteOption(index, 'edit') } }]}
       },
       page: [],
       add: {
@@ -150,7 +149,20 @@ export default {
         })
       })
     },
-    addOption(){}
+    addOption(action){
+      if(action == "add"){
+        this.add.data.config.options.push({value:"", color:"rgba(186, 38, 38, 1)"});
+      }else if (action == "edit"){
+        this.edit.data.config.options.push({value:"", color:"rgba(186, 38, 38, 1)"});
+      }
+    },
+    deleteOption(index, action){
+      if(action == "add"){
+        this.add.data.config.options.splice(index, 1);
+      }else if (action == "edit"){
+        this.edit.data.config.options.splice(index, 1);
+      }
+    }
   },
   watch: {
     type: {

@@ -67,18 +67,20 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
-            <hite-row v-if="add.data.config.type == 'options'">
-
-              <a @click="addOption('add')" style="margin-left: 12px; color: #39adff">
-                <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
-                  style="margin-left: 4px">新增</span></a>
-              <hite-static-table ref="table" :value="add.data.config.rangeMax.options" :config="optionConfig">
-                <template slot-scope="scope" slot="row">
-                  <div v-if="scope.column.name == 'color'">
-                  </div>
-                </template>
-              </hite-static-table>
-            </hite-row>
+            <hite-form-item label="选项" v-if="add.data.config.type == 'options'">
+              <hite-row style="margin-right: 60px;">
+                <a @click="addOption('add')" style="margin-left: 12px; color: #39adff">
+                  <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
+                    style="margin-left: 4px">新增</span></a>
+                <hite-static-table :value="add.data.config.options" :config="addOptionConfig">
+                  <template slot-scope="scope" slot="row">
+                    <div v-if="scope.column.name == 'color'">
+                      <el-color-picker v-model="scope.row.color" show-alpha></el-color-picker>
+                    </div>
+                  </template>
+                </hite-static-table>
+              </hite-row>
+            </hite-form-item>
           </hite-row>
         </hite-form>
       </div>
@@ -108,12 +110,12 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="类型">
-                <hite-radio-group v-model="edit.data.type" :options="configTypes"></hite-radio-group>
+                <hite-radio-group v-model="edit.data.config.type" :options="configTypes"></hite-radio-group>
               </hite-form-item>
             </hite-col>
           </hite-row>
           <hite-row v-if="edit.data.type == 1">
-            <hite-row v-if="add.data.config.type == 'range'">
+            <hite-row v-if="edit.data.config.type == 'range'">
               <hite-col :span="12">
                 <hite-form-item label="最小值">
                   <el-input-number v-model="edit.data.config.rangeMin" controls-position="right"></el-input-number>
@@ -125,6 +127,20 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
+            <hite-form-item label="选项" v-if="edit.data.config.type == 'options'">
+              <hite-row style="margin-right: 60px;">
+                <a @click="addOption('edit')" style="margin-left: 12px; color: #39adff">
+                  <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
+                    style="margin-left: 4px">新增</span></a>
+                <hite-static-table :value="edit.data.config.options" :config="editOptionConfig">
+                  <template slot-scope="scope" slot="row">
+                    <div v-if="scope.column.name == 'color'">
+                      <el-color-picker v-model="scope.row.color" show-alpha></el-color-picker>
+                    </div>
+                  </template>
+                </hite-static-table>
+              </hite-row>
+            </hite-form-item>
           </hite-row>
         </hite-form>
       </div>
