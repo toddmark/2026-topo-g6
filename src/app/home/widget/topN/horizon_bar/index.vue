@@ -89,7 +89,7 @@
               color: '#2F8FFF'
             },
             label: {
-              offset: [15, 0],
+              offset: [25, 0],
               position: 'right',
               show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
             }
