@@ -17,6 +17,7 @@ export default {
     let types = [{value: "0", label:'TIP'},{value: "1", label:'性能'}];
     return {
       types: types,
+      configTypes: [{value: "range", label:'范围'},{value: "options", label:'选项'}],
       type: "0",
       tableConfig: {
         columns: [{ name: "name", label: "标识", width: 100, type:"template"},
@@ -25,13 +26,30 @@ export default {
         { name: "type", label: "类型", width: 80, type:"enum", options: types, widthFixed: true},
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
-        operation: { actions: [{ name: "delete", label: "删除", icon: "delete", act: this.del }]},
+        operation: { actions: [{ name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
+        { name: "delete", label: "删除", icon: "delete", act: this.del }]},
         sort: { column: 'updatedTime', order: 'desc' }
+      },
+      optionConfig: {
+        selectMode: false,
+        columns: [
+          { name: "value", label: "选项值", width: 40, type: 'input', sortable: false },
+          { name: "color", label: "颜色", width: 40, type: 'template', sortable: false },],
+        operation: {
+          width: 60,
+          actions: [
+            { name: "delete", label: "删除", icon: "delete", act: this.delOption }]
+        },
+        sort: {},
       },
       page: [],
       add: {
         visible: false,
-        data:{type: "0", rangeMin:0, rangeMax: 0}
+        data:{type: "0", config:{type:"range", options: [], rangeMin: 0, rangeMax: 100 }}
+      },
+      edit: {
+        visible: false,
+        data:{}
       },
       view: {
         visible: false,
@@ -75,7 +93,23 @@ export default {
     },
     closeAdd(){
       this.add.visible = false;
-      this.add.data = {type:"0", rangeMin:0, rangeMax: 0};
+      this.add.data = {type: "0", config:{type:"range", options: [], rangeMin: 0, rangeMax: 100 }}
+    },
+    openEdit(row) {
+      service.get(row.id).then( res =>{
+        if(res.status == 200){
+          this.edit.data = res.data;
+          this.edit.visible = true;
+        }else{
+          this.$error("读取失败", res);
+        }
+      }).catch(err =>{
+        this.$error("读取失败", err);
+      })
+    },
+    closeEdit(){
+      this.edit.visible = false;
+      this.edit.data = {};
     },
     openView(id) {
       service.get(id).then( res =>{
@@ -115,7 +149,8 @@ export default {
           message: '已取消操作'
         })
       })
-    }
+    },
+    addOption(){}
   },
   watch: {
     type: {

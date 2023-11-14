@@ -289,6 +289,9 @@ Vue.mixin({
         }
       }
     },
+    __newFilter(column, condition, params){
+      return {column: column, condition: condition, params: params};
+    },
     __andFilters(source, target) {
       let result = [];
 

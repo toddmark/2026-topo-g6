@@ -14,6 +14,8 @@ export default {
       type: String,
       require: true
     },
+    ignore:{
+    },
     multiple: {
       type: Boolean,
       require: false,
@@ -212,7 +214,19 @@ export default {
       this.select.visible = true;
     },
     loadPage(config) {
-      formDataService.page(this.formName, config, this.meta).then(res => {
+      let model = JSON.parse(JSON.stringify(config));
+      if(this.ignore != null && this.ignore.length > 0){
+        let igs = [];
+        if(Array.isArray(this.ignore)){
+          igs = this.ignore;
+        }else{
+          igs = [this.ignore];
+        }
+        let filters = [this.__newFilter("metaClass", "N_I", igs)];
+        model.filters = this.__andFilters(model.filters, filters);
+      }
+
+      formDataService.page(this.formName, model, this.meta).then(res => {
         if (res.status == 200) {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;

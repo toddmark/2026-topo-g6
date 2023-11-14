@@ -1,111 +1,336 @@
 <template>
-  <hite-form label-width="120px">
-    <main class="form-content">
-      <hite-row>
-        <hite-col :span="3">
-          <hite-form-item label="开启同步">
-            <hite-switch v-model="currentValue.syncElement"></hite-switch>
-          </hite-form-item>
-        </hite-col>
-        <hite-col :span="12">
-          <hite-form-item label="" v-if="currentValue.syncElement == true">
-            <hite-checkbox v-model="currentValue.syncAll" style="margin-left: 50px;" border>自动同步所有</hite-checkbox>
-            <hite-checkbox v-model="currentValue.syncLine"  v-if="currentValue.syncAll != true" border>线路</hite-checkbox>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-      <hite-row v-if="currentValue.syncElement == true">
-        <hite-col :span="23" v-if="currentValue.syncAll != true">
-          <hite-form-item label="同步条件">
-            <hite-button type="primary" @click="addFilter">新增</hite-button>
-            <hite-form :model="currentValue" :rules="syncRules" label-position="right" label-width="120px"
-              style="max-height: 480px; overflow: auto; margin-top: 8px;">
-              <hite-card v-for="(item, index) in currentValue.syncRule" :key="item.id">
-                <!-- <div slot="header">标题</div> -->
-                <el-row>
-                  <el-col :span="12">
-                    <hite-form-item label="资源类型">
-                      <resource-meta v-model="item.resourceClass" :root="'Resource'" placeholder="请选择"></resource-meta>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12" style="padding-left: 16px;">
-                    <hite-button type="text" @click="() => deleteFilter(index, item)">删除</hite-button>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="24">
-                    <hite-form-item label="资源条件" v-if="item.resourceClass != null && item.resourceClass != ''">
-                      <hite-filter-panel v-model="item.conditions" :mode="'tree'"
-                        :columns="Object.values(__getMetaClass(item.resourceClass).properties)"
-                        :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"
-                        v-if="item.resourceClass != null && item.resourceClass != ''"></hite-filter-panel>
-                    </hite-form-item>
-                  </el-col>
-                </el-row>
-              </hite-card>
-            </hite-form>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-    </main>
-  </hite-form>
+  <hite-dialog title="同步" :visible.sync="visible" width="1300px" height="80%">
+    <div class="dialog-content">
+      <div class="sync-table">
+        <div class="sync-body">
+          <div class="body-title">待选同步资源 {{ resources.length }} 条</div>
+          <div class="right-table">
+            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
+            </hite-static-table>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sync-buttons">
+        <hite-button type="primary" @click="addSync">&gt;</hite-button>
+        <hite-button style="margin-left: 0px; margin-top: 20px;" type="primary" @click="deletes">&lt;</hite-button>
+      </div>
+      <div class="sync-table">
+        <div class="sync-body">
+          <div class="body-title">已选资源 {{ syncResources.length }} 条</div>
+          <div class="right-table">
+            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
+            </hite-static-table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div slot="footer" class="dialog-footer">
+      <hite-button @click="closeSync">取消</hite-button>
+      <hite-button type="primary" :disabled="syncResources.length == 0"  @click="confirmSync">同步</hite-button>
+    </div>
+  </hite-dialog>
 </template>
 
 <script>
-import resourceMeta from '@/app/components/meta/resource/index.vue'
+import { getDiff } from "@/api/topology/index.js";
+import { edgesToG6, nodesToG6 } from "../../g6Assets/utils";
 export default {
-  name: "TopoSyncConfig",
-  components: {
-    resourceMeta
-  },
-  model: {
-    prop: "value",
-    event: "change",
-  },
+  components: {},
   props: {
-    value: {}
+    id: {},
+    topoKit: Object,
   },
   data() {
     return {
-      syncRules: {},
-      currentValue: this.value
+      // data: null,
+      visible: false,
+      resourceTableConfig: {
+        selectMode: "multi",
+        columns: [
+          { name: "label", label: "资源名称", width: 120 },
+          { name: "metaClass", label: "资源类型", type: "meta", width: 80 },
+          { name: "ip", label: "IP地址", type: "ip", width: 100 },
+          { name: "description", label: "描述", width: 120 },
+        ],
+        sort: { column: "updateTime", order: "desc" },
+        height: 480,
+      },
+      resources: [],
+      syncTableConfig: {
+        selectMode: "multi",
+        columns: [
+          { name: "label", label: "资源名称", width: 120 },
+          { name: "metaClass", label: "资源类型", type: "meta", width: 80 },
+          { name: "ip", label: "IP地址", type: "ip", width: 100 },
+          { name: "description", label: "描述", width: 120 },
+        ],
+        sort: { column: "updateTime", order: "desc" },
+        height: 480,
+      },
+      syncResources: [],
+      syncSet: {},
     };
   },
+  created() { },
+  mounted() { },
+  updated() {
+    // /**
+    //  * @params graph: 拓扑图对象;
+    //  * @params sncSet: 同步设置的表单数据;
+    //  */
+    // const { graph, syncSet } = this.topoKit;
+    // console.log("🚀 ~ updated ~ graph, syncSet:", graph, syncSet);
+    // // 获取拓扑图现有数据
+    // const { nodes, edges } = graph.save();
+    // console.log("🚀 ~ updated ~ nodes:", nodes)
+    // // 渲染指定数据
+    // graph.changeData({ nodes });
+    // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
+    // 服务端节点 elements 数据转 G6 渲染数据 nodesToG6
+    /**
+     *  serverNode: Array<element>;
+     *  const nodes = nodesToG6(serverNode);
+     *
+     */
+    // 服务端链路 lines 数据转 G6 渲染数据 edgesToG6
+    /**
+     *  serverEdge: Array<line>;
+     *  const edges = edgesToG6(serverEdge);
+     */
+    // graph.changeData({nodes, edges})
+  },
   watch: {
-    value: {
-      handler(val) {
-        this.currentValue = val;
-      },
-      deep: true
+    visible(val) {
+      if (val) {
+        this.loadSync();
+      }
     },
-    currentValue: {
-      handler(val) {
-        this.$emit("change", val);
-      },
-      deep: true
-    }
   },
   methods: {
-    addFilter() {
-      if (this.currentValue.syncRule == null) {
-        this.$set(this.currentValue, "syncRule", []);
+    loadSync() {
+      const { graph, syncSet } = this.topoKit;
+      this.syncSet = syncSet;
+      this.resources.splice(0, this.resources.length);
+      let { nodes, edges } = graph.save();
+      let ids = [];
+      for (let node of nodes) {
+        if (node.resourceId != null) {
+          ids.push(node.resourceId);
+        }
       }
-      this.currentValue.syncRule.push({});
+      getDiff(this.id, this.syncSet.syncRule, ids).then((res) => {
+        if (res.status == 200) {
+          if (res.data != null && res.data.resourceList != null) {
+            this.resources = res.data.resourceList;
+          }
+        } else {
+          this.$error("读取失败", res);
+        }
+      });
     },
-    deleteFilter(index) {
-      this.currentValue.syncRule.splice(index, 1);
+    addSync() {
+      let selection = this.$refs.left.getSelection();
+      if (selection.length > 0) {
+        let ids = [];
+        for (let s of selection) {
+          this.syncResources.push(s);
+          ids.push(s.id);
+        }
+
+        for (let id of ids) {
+          let d = null;
+          for (let i = 0; i < this.resources.length; i++) {
+            let r = this.resources[i];
+            if (r.id == id) {
+              d = i;
+              break;
+            }
+          }
+          if (d != null) {
+            this.resources.splice(d, 1);
+          }
+        }
+      }
     },
-    setCache(a, b, c) {
-    }
+    deletes() {
+      let selection = this.$refs.right.getSelection();
+      if (selection.length > 0) {
+        let ids = [];
+        for (let s of selection) {
+          this.resources.push(s);
+          ids.push(s.id);
+        }
+
+        for (let id of ids) {
+          let d = null;
+          for (let i = 0; i < this.syncResources.length; i++) {
+            let r = this.syncResources[i];
+            if (r.id == id) {
+              d = i;
+              break;
+            }
+          }
+          if (d != null) {
+            this.syncResources.splice(d, 1);
+          }
+        }
+      }
+    },
+    confirmSync() {
+      const { graph , syncRule} = this.topoKit;
+      let { nodes, edges } = graph.save();
+      let x = 0;
+      let y = 0;
+
+      let arr = [];
+      for (let i = 0; i < this.syncResources.length; i++) {
+        let resource = this.syncResources[i];
+
+        x += 200;
+        if (i % 10 == 0) {
+          y += 150;
+          x = 200;
+        }
+        let id = this.randomName();
+        let node = {
+          id: `temp_${id}`,
+          config: {
+            nodeType: "topo-node",
+            tipInfo: [],
+            contextMenuInfo: [],
+            performance: {},
+            isSubgraph: false,
+          },
+          height: 50,
+          img: this.__getResourceIcon(resource),
+          label: resource.label,
+          // name: resource.name,
+          parentId: 0,
+          resourceClass: resource.metaClass,
+          resourceId: resource.id,
+          resourceType: "2",
+          style: {},
+          tempId: id,
+          type: "node",
+          width: 50,
+          x: x,
+          y: y,
+        };
+        arr.push(node);
+      }
+      const temp = nodesToG6(arr);
+      nodes = nodes.concat(temp);
+
+      console.log(nodes);
+      // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
+
+      graph.changeData({ nodes });
+
+      this.closeSync();
+      this.$emit("add", temp);
+    },
+    closeSync() {
+      this.visible = false;
+      this.syncResources.splice(0, this.syncResources.length);
+    },
   },
+  computed: {
+  }
 };
 </script>
-<style lang="scss" scoped>
-.form-content {
-  padding: 16px 40px 0 20px;
 
-  .hite-card:nth-child(n + 2) {
-    margin-top: 8px;
+<style lang="scss" scoped>
+.dialog-content {
+  height: 557px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .sync-buttons{
+    width: 40px;
+    height: 36px;
+    border-radius: 4px 4px 4px 4px;
+    margin-left: 24px;
+    margin-right: 24px;
+    margin-top: 24px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .sync-table {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .right-table {
+      border: 1px solid var(--static-table-wrapper-border-color);
+      flex: 1;
+      overflow: hidden;
+    }
+  }
+
+  .sync-body {
+    padding-top: 8px;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .body-title {
+      height: 36px;
+      border: 1px solid var(--static-table-wrapper-border-color);
+      border-bottom: 0 none;
+      padding-left: 12px;
+      padding-right: 12px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      line-height: 36px;
+    }
+  }
+
+  .main-table-container {
+    flex: 1;
+    overflow: auto;
+    border: 0 none;
+
+    ::v-deep {
+      .btn-group {
+        margin: 0;
+        padding: 5px 11px 5px 11px;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        border-bottom: 0 none;
+      }
+
+      .input-with-select {
+        width: 360px;
+      }
+
+      .table-content {
+        border: 1px solid var(--static-table-wrapper-border-color);
+        overflow-x: hidden;
+      }
+    }
+  }
+
+  ::v-deep .static-table-container {
+    .table-wrapper {
+      margin-right: -1px;
+
+      .static-table-wrapper {
+        border: 0 none;
+
+        &::after {
+          width: 0;
+          height: 0;
+          display: none;
+        }
+      }
+    }
   }
 }
 </style>
