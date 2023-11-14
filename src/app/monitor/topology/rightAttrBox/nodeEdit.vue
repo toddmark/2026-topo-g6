@@ -99,53 +99,18 @@
           </el-form-item>
         </el-collapse-item>
         <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
-          <!-- 这两颗树，总感觉需要优化一下 -->
-          <el-tree
-            ref="tipInfoTree"
-            :data="tipInfoTreeData"
-            show-checkbox
-            default-expand-all
-            draggable
-            :allow-drop="allowDrop"
-            @check="tipInfoTreeCheck"
-            @node-drop="tipInfoTreeNodeDrop"
-            node-key="id"
-            :default-checked-keys="tipInfoDefaultCheckedKeys"
-          >
-            <span class="custom-tree-node" slot-scope="{ node, data }">
-              <span>{{ node.label }}</span>
-              <span class="custom-tree-node-icon">
-                <svg-icon
-                  icon-class="three-dot"
-                  style="width: 16px; height: 16px"
-                />
-              </span>
-            </span>
-          </el-tree>
+          <DragCheckListVue
+            :listData="tipInfoTreeData"
+            ref="tipInfoList"
+            @check="tipInfoCheck"
+          />
         </el-collapse-item>
         <el-collapse-item title="右键菜单信息" name="4">
-          <el-tree
-            ref="rightMenuTree"
-            :data="rightMenuTreeData"
-            show-checkbox
-            default-expand-all
-            draggable
-            :allow-drop="allowDrop"
-            @check="rightMenuTreeCheck"
-            @node-drop="rightMenuTreeNodeDrop"
-            node-key="id"
-            :default-checked-keys="rightMenuDefaultCheckedKeys"
-          >
-            <span class="custom-tree-node" slot-scope="{ node, data }">
-              <span>{{ node.label }}</span>
-              <span class="custom-tree-node-icon">
-                <svg-icon
-                  icon-class="three-dot"
-                  style="width: 16px; height: 16px"
-                />
-              </span>
-            </span>
-          </el-tree>
+          <DragCheckListVue
+            :listData="rightMenuTreeData"
+            ref="rightMenuList"
+            @check="rightMenuCheck"
+          />
         </el-collapse-item>
       </fragment>
 
@@ -202,6 +167,7 @@ import ResourceSelect from "@/app/components/resource/select/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
+import DragCheckListVue from "../childComps/DragCheckList.vue";
 
 export default {
   name: "TopoNodeEdit",
@@ -210,6 +176,7 @@ export default {
     ResourceSelect,
     ImgSetting,
     IndicatorConfig,
+    DragCheckListVue,
   },
 
   data() {
@@ -267,32 +234,7 @@ export default {
     "form.resourceClass": {
       handler(val) {
         if (val) {
-          service.list(val).then((res) => {
-            if (res.data) {
-              const { config } = this.form;
-              const serverData = res.data.map((item) => ({
-                id: item.id,
-                label: item.label,
-                name: item.name,
-              }));
-              if (config.tipInfo.length > 0) {
-                this.tipInfoTreeData = config.tipInfo;
-                const existedIds = config.tipInfo.map((item) => item.id);
-                serverData.forEach((item) => {
-                  if (!existedIds.includes(item.id)) {
-                    this.tipInfoTreeData.push({
-                      id: item.id,
-                      label: item.label,
-                      name: item.name,
-                      checked: false,
-                    });
-                  }
-                });
-              } else {
-                this.tipInfoTreeData = serverData;
-              }
-            }
-          });
+          this.updateTipInfo(val);
         }
       },
     },
@@ -302,7 +244,7 @@ export default {
 
   methods: {
     updateForm(item) {
-      console.log("🚀 ~ updateForm ~ item:", item);
+      // console.log("🚀 ~ updateForm ~ item:", item);
       if (item) {
         // this.nodeInfo = item;
         this.form = {
@@ -320,26 +262,8 @@ export default {
           config.subgraph = {};
         }
 
-        if (config?.contextMenuInfo.length > 0) {
-          this.rightMenuDefaultCheckedKeys = config.contextMenuInfo
-            .filter((item) => item.checked)
-            .map((item) => item.id);
-          this.rightMenuTreeData = config.contextMenuInfo;
-        } else {
-          this.rightMenuDefaultCheckedKeys = [];
-          // 注意 el-tree 的default checked keys 刷新时机
-          this.$refs.rightMenuTree?.setCheckedKeys([]);
-        }
-
-        if (config.tipInfo.length > 0) {
-          this.tipInfoDefaultCheckedKeys = config.tipInfo
-            .filter((item) => item.checked)
-            .map((item) => item.id);
-          this.tipInfoTreeData = config.tipInfo;
-        } else {
-          this.tipInfoDefaultCheckedKeys = [];
-          // 注意 el-tree 的default checked keys 刷新时机
-          this.$refs.tipInfoTree?.setCheckedKeys([]);
+        if (config.contextMenuInfo.length > 0) {
+          this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
 
         if (config.isSubgraph) {
@@ -361,6 +285,7 @@ export default {
     },
     resourceChange(id, val) {
       const { metaClass, icon, label } = val;
+      this.updateTipInfo(metaClass);
       if (id === undefined) {
         this.form.resourceId = null;
         this.form.resourceClass = "";
@@ -422,42 +347,44 @@ export default {
       this.$emit("updateNodeInfo", this.form);
     },
 
-    allowDrop(draggingNode, dropNode, type) {
-      if (type === "inner") {
-        return false;
-      }
-      return true;
-    },
-
-    rightMenuTreeCheck(data, { checkedNodes, checkedKeys }) {
-      const wantedMenus = this.rightMenuTreeData.map((item) => ({
-        id: item.id,
-        label: item.label,
-        checked: checkedKeys.includes(item.id),
-      }));
-      this.form.config.contextMenuInfo = wantedMenus;
-      this.rightMenuDefaultCheckedKeys = checkedKeys;
+    rightMenuCheck(data) {
+      this.form.config.contextMenuInfo = data;
       this.$emit("updateNodeInfo", this.form);
     },
 
-    rightMenuTreeNodeDrop() {
-      this.$refs.rightMenuTree.setCheckedKeys(this.rightMenuDefaultCheckedKeys);
+    updateTipInfo(resourceClass) {
+      const val = resourceClass;
+      service.list(val).then((res) => {
+        if (res.data) {
+          const { config } = this.form;
+          const serverData = res.data.map((item) => ({
+            id: item.id,
+            label: item.label,
+            name: item.name,
+          }));
+          if (config.tipInfo.length > 0) {
+            this.tipInfoTreeData = config.tipInfo;
+            const existedIds = config.tipInfo.map((item) => item.id);
+            serverData.forEach((item) => {
+              if (!existedIds.includes(item.id)) {
+                this.tipInfoTreeData.push({
+                  id: item.id,
+                  label: item.label,
+                  name: item.name,
+                  checked: false,
+                });
+              }
+            });
+          } else {
+            this.tipInfoTreeData = serverData;
+          }
+          this.$refs.tipInfoList.setCheckedKeys(this.tipInfoTreeData);
+        }
+      });
     },
-
-    tipInfoTreeCheck(data, { checkedNodes, checkedKeys }) {
-      const wantedMenus = this.tipInfoTreeData.map((item) => ({
-        id: item.id,
-        label: item.label,
-        name: item.name,
-        checked: checkedKeys.includes(item.id),
-      }));
-      this.form.config.tipInfo = wantedMenus;
-      this.tipInfoDefaultCheckedKeys = checkedKeys;
+    tipInfoCheck(data) {
+      this.form.config.tipInfo = data;
       this.$emit("updateNodeInfo", this.form);
-    },
-
-    tipInfoTreeNodeDrop() {
-      this.$refs.tipInfoTree.setCheckedKeys(this.tipInfoDefaultCheckedKeys);
     },
   },
 };

@@ -1,7 +1,7 @@
 <template>
   <el-tree
     ref="dragCheckList"
-    :data="listData"
+    :data="treeData"
     show-checkbox
     default-expand-all
     draggable
@@ -24,11 +24,12 @@
 export default {
   name: "HportalDragCheckList",
   props: {
-    listData: Object,
+    listData: Array,
   },
   data() {
     return {
-      tipInfoDefaultCheckedKeys: [],
+      defaultCheckedKeys: [],
+      treeData: this.listData,
     };
   },
 
@@ -43,23 +44,42 @@ export default {
     },
 
     check(data, { checkedNodes, checkedKeys }) {
-      const wantedMenus = this.tipInfoTreeData.map((item) => ({
+      const wantedMenus = this.listData.map((item) => ({
         id: item.id,
         label: item.label,
         name: item.name,
         checked: checkedKeys.includes(item.id),
       }));
-      this.form.config.tipInfo = wantedMenus;
-      this.tipInfoDefaultCheckedKeys = checkedKeys;
-      this.$emit("updateNodeInfo", this.form);
+      this.treeData = wantedMenus;
+      this.defaultCheckedKeys = checkedKeys;
+      this.$emit("check", this.treeData);
     },
 
     nodeDrop() {
       this.$refs.dragCheckList.setCheckedKeys(this.defaultCheckedKeys);
+    },
+
+    setCheckedKeys(updateList) {
+      if (updateList.length > 0) {
+        this.defaultCheckedKeys = updateList
+          .filter((item) => item.checked)
+          .map((item) => item.id);
+        this.treeData = updateList;
+        console.log("!", this.treeData, this.listData);
+      } else {
+        this.defaultCheckedKeys = [];
+        // 注意 el-tree 的default checked keys 刷新时机
+        this.$refs.dragCheckList?.setCheckedKeys([]);
+      }
     },
   },
 };
 </script>
 
 <style lang="scss" scoped>
+.custom-tree-node-icon {
+  position: absolute;
+  left: 0;
+  top: 4px;
+}
 </style>
