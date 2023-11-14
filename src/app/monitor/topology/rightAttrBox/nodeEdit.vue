@@ -89,7 +89,7 @@
             >
             </el-switch>
           </el-form-item>
-          <el-form-item v-if="form.resourceId" label="性能指标">
+          <el-form-item v-if="form.resourceId && form.showHalo" label="性能指标">
             <indicator-config
               v-if="form.resourceId"
               :value="form.config.performance"
@@ -224,9 +224,7 @@ export default {
           label: "Ping",
         },
       ],
-      rightMenuDefaultCheckedKeys: [],
       tipInfoTreeData: [],
-      tipInfoDefaultCheckedKeys: [],
     };
   },
 

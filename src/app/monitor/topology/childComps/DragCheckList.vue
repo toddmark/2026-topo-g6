@@ -65,7 +65,6 @@ export default {
           .filter((item) => item.checked)
           .map((item) => item.id);
         this.treeData = updateList;
-        console.log("!", this.treeData, this.listData);
       } else {
         this.defaultCheckedKeys = [];
         // 注意 el-tree 的default checked keys 刷新时机

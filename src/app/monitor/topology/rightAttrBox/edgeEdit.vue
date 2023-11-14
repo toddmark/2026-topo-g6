@@ -1,7 +1,7 @@
 <template>
   <el-form label-position="left" ref="form" :model="form" label-width="80px">
-    <hite-collapse class="collapse" @change="handleChange">
-      <hite-collapse-item title="基本信息" name="1">
+    <el-collapse class="collapse" @change="handleChange" v-model="name">
+      <el-collapse-item title="基本信息" name="1">
         <el-form-item label="链路名称">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </el-form-item>
@@ -60,28 +60,66 @@
             :max="4"
           ></el-slider>
         </el-form-item>
-      </hite-collapse-item>
-      <hite-collapse-item title="资源信息" name="2">
+      </el-collapse-item>
+      <el-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
           <resource-select
-            meta="Link"
             v-model="form.resourceId"
             @change="resourceChange"
+            meta="Link"
           ></resource-select>
         </el-form-item>
-      </hite-collapse-item>
-    </hite-collapse>
+        <el-form-item v-if="form.resourceId" label="颜色变化">
+          <el-switch
+            v-model="form.showHalo"
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </el-switch>
+        </el-form-item>
+        <el-form-item v-if="form.resourceId && form.showHalo" label="性能指标">
+          <indicator-config
+            v-if="form.resourceId"
+            :value="form.config.performance"
+            :meta="form.resourceClass"
+            @change="performanceSet"
+          ></indicator-config>
+        </el-form-item>
+      </el-collapse-item>
+      <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
+        <DragCheckListVue
+          :listData="tipInfoTreeData"
+          ref="tipInfoList"
+          @check="tipInfoCheck"
+        />
+      </el-collapse-item>
+      <el-collapse-item title="右键菜单信息" name="4">
+        <DragCheckListVue
+          :listData="rightMenuTreeData"
+          ref="rightMenuList"
+          @check="rightMenuCheck"
+        />
+      </el-collapse-item>
+    </el-collapse>
   </el-form>
 </template>
 
 <script>
 import ResourceSelect from "@/app/components/resource/select/index.vue";
 import { edgesToG6 } from "../g6Assets/utils";
+import service from "@/api/display/indicator.js";
+import DragCheckListVue from "../childComps/DragCheckList.vue";
+import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 
 export default {
   name: "TopoEdgeEdit",
   components: {
     ResourceSelect,
+    IndicatorConfig,
+    DragCheckListVue,
   },
 
   data() {
@@ -109,13 +147,38 @@ export default {
         shape: "",
         config: {
           arrow: "",
+          tipInfo: [],
+          contextMenuInfo: [],
+          performance: {},
         },
         style: {
           lineWidth: 1,
           lineDash: 1,
         },
+        showHalo: false,
+        resourceId: null,
+        resourceClass: "topology.default",
       },
       topoConfig: {},
+      rightMenuTreeData: [
+        {
+          id: 1,
+          label: "实时告警",
+        },
+        {
+          id: 2,
+          label: "性能详情",
+        },
+        {
+          id: 3,
+          label: "配置详情",
+        },
+        {
+          id: 4,
+          label: "Ping",
+        },
+      ],
+      tipInfoTreeData: [],
     };
   },
 
@@ -124,26 +187,87 @@ export default {
   methods: {
     updateForm(item, topoConfig) {
       this.topoConfig = topoConfig;
+      const { config } = item;
       if (item) {
-        this.form = { ...item };
-        if (!this.form.config) {
+        this.form = {
+          ...this.form,
+          ...item,
+        };
+        if (!config) {
           this.form.config = {
             arrow: "",
+            tipInfo: [],
+            contextMenuInfo: [],
+            performance: {},
           };
+        }
+        if (config.contextMenuInfo.length > 0) {
+          this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
     },
+
     handleChange(val) {},
     updateNodeInfo() {
       // 更新单个节点的画布信息
       const result = edgesToG6([this.form], this.topoConfig)[0];
       this.$emit("updateNodeInfo", result);
     },
+
     resourceChange(id, val) {
-      this.form.resourceClass = val.metaClass;
+      const { metaClass } = val;
+      this.form.resourceClass = metaClass;
+      this.updateTipInfo(metaClass);
       this.updateNodeInfo();
+    },
+    performanceSet(val) {
+      if (val) {
+        this.form.config.performance.reverse = val.reverse;
+        this.updateNodeInfo();
+      }
+    },
+
+    rightMenuCheck(data) {
+      this.form.config.contextMenuInfo = data;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    updateTipInfo(resourceClass) {
+      const val = resourceClass;
+      service.list(val).then((res) => {
+        if (res.data) {
+          const { config } = this.form;
+          const serverData = res.data.map((item) => ({
+            id: item.id,
+            label: item.label,
+            name: item.name,
+          }));
+          if (config.tipInfo.length > 0) {
+            this.tipInfoTreeData = config.tipInfo;
+            const existedIds = config.tipInfo.map((item) => item.id);
+            serverData.forEach((item) => {
+              if (!existedIds.includes(item.id)) {
+                this.tipInfoTreeData.push({
+                  id: item.id,
+                  label: item.label,
+                  name: item.name,
+                  checked: false,
+                });
+              }
+            });
+          } else {
+            this.tipInfoTreeData = serverData;
+          }
+          this.$refs.tipInfoList.setCheckedKeys(this.tipInfoTreeData);
+        }
+      });
+    },
+
+    tipInfoCheck(data) {
+      this.form.config.tipInfo = data;
+      this.$emit("updateNodeInfo", this.form);
     },
   },
 };
