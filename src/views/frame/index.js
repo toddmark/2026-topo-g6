@@ -2,6 +2,7 @@ import { Userbar, LeftMenu, AppMain, TagsView } from "./components";
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
+import * as echarts from 'echarts';
 
 const homePageMenu = {
   name: 'pandect',
@@ -92,6 +93,7 @@ export default {
         _this.theme = e.newValue
       }
     })
+    this.registerTheme()
   },
   methods: {
     initLeftMenu() {
@@ -190,6 +192,132 @@ export default {
       await this.$store.dispatch('user/userLogout')
       this.accountChangeVisible = false;
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+    },
+    registerTheme() {
+      echarts.registerTheme('hiteTheme', {
+        color: this.$$colors,
+        "line": {
+          animation: false,
+          "symbolSize": 0,
+          "smooth": false,
+          emphasis: {
+            focus: 'series'
+          },
+        },
+        "bar": {
+          barMaxWidth: 100,
+          label: {
+            align: 'center',
+            position: 'top'
+          }
+        },
+        "pie": {
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)'
+            }
+          },
+          label: {
+            position: 'inside'
+          }
+        },
+        "categoryAxis": {
+          "axisLine": {
+            "show": true,
+            "lineStyle": {
+              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+            }
+          },
+          "axisLabel": {
+            "show": true,
+            "hideOverlap": true,
+          },
+          "splitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": [
+                this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              ]
+            }
+          },
+        },
+        "valueAxis": {
+          alignTicks: true,
+          "axisLabel": {
+            "show": true,
+          },
+          "splitLine": {
+            "show": true,
+            lineStyle: {
+              type: 'dashed',
+              color: [
+                this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              ],
+            }
+          },
+          "axisTick": {
+            "show": true,
+            "lineStyle": {
+              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+            }
+          },
+        },
+        "timeAxis": {
+          "axisLine": {
+            "show": true,
+            "lineStyle": {
+              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+            }
+          },
+          "axisTick": {
+            "show": true,
+            "lineStyle": {
+              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+            }
+          },
+          "axisLabel": {
+            "show": true,
+            "hideOverlap": true,
+          },
+          "splitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": [
+                "#DEDEDE"
+              ]
+            }
+          },
+        },
+        "title": {
+          padding: [2, 15],
+          left: 8,
+          top: 2
+        },
+        "legend": {
+          type: 'scroll',
+          padding: [2, 50],
+          top: 9,
+          "textStyle": {
+            color: []
+          }
+        },
+        "tooltip": {
+          trigger: 'item',
+          axisPointer: {
+            show: false,
+            snap: true
+          },
+        },
+        "grid": {
+          top: 55,
+          left: 20,
+          right: 20,
+          bottom: 60,
+          containLabel: true
+        },
+      });
     }
   },
   beforeCreate() {

@@ -359,7 +359,7 @@
     padding-right: 8px;
     padding-top: 8px;
     margin: 0 auto;
-    background: #2C303B;
+    background: var(--dashboard-chart-bg);
     .timer-wrapper {
       height: 32px;
       margin-top: 8px;

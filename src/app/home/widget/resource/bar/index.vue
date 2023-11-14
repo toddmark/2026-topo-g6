@@ -5,7 +5,6 @@
 </template>
 <script>
 import * as echarts from "echarts";
-import colorboard from "@/utils/colorboard.js"
 
 export default {
   name: "barChart",
@@ -98,7 +97,7 @@ export default {
           name: item.label,
           value: [item.label, item.count],
           itemStyle: {
-            color: colorboard[index]
+            color: this.$$colors[index]
           }
         })),
         label: {

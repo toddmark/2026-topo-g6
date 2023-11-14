@@ -22,11 +22,8 @@ export default {
   },
   created() {
     if(this.params != null && this.params != '') {
-      if(this.params.resourceClass != null && this.params.resourceClass != '') {
-        this.settingData.resourceClass = this.params.resourceClass
-      }
-      if(this.params.resourceId != null && this.params.resourceId != '') {
-        this.settingData.resourceId = this.params.resourceId
+      if(this.params.graphProps != null && this.params.graphProps != '') {
+        this.settingData.graphProps = this.params.graphProps
       }
       if(this.params.timeRange != null && this.params.timeRange != '') {
         this.settingData.timeRange = this.params.timeRange

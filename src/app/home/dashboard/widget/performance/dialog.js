@@ -1,13 +1,15 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import metricsService from '@/api/monitor/metricsService.js';
-import resourceSelect from "@/app/components/resource/select/index.vue";
+import formDataService from "@/api/form/formDataService.js";
+import formService from "@/api/form/formService";
+import enumSelect from '@/app/components/enum/select';
 
 export default {
   name: 'widgetDialog',
   components: {
     resourceMeta,
-    resourceSelect
+    enumSelect
   },
   props: {
     data: {
@@ -34,6 +36,34 @@ export default {
         callback();
       }
     }
+    const checkIndicatorPageSelected = (rule, value, callback) => {
+      if (value === null || value.length == 0) {
+        callback(new Error('请添加性能指标'));
+      } else  {
+        for(let i = 0; i < value.length; i++) {
+          const valueItem = value[i]
+          console.log('valueItem:', valueItem);
+          if(valueItem.resourceClass == null || valueItem.resourceClass == '') {
+            callback(new Error('有资源类型漏选！'));
+            break;
+          } else if(valueItem.resourceId == null) {
+            callback(new Error('有资源漏选！'));
+            break;
+          } else if(valueItem.indicatorId == null) {
+            callback(new Error('有指标漏选！'));
+            break;
+          } else if(valueItem.itemName == null || valueItem.itemName == '') {
+            callback(new Error('有指标项漏选！'));
+            break;
+          } else if(valueItem.config.indicatorType == 'collection' && (valueItem.key == null || valueItem.key == '' )) {
+            callback(new Error('有键值未填写！'));
+            break;
+          }
+        }
+        callback();
+      }
+    }
+
     return {
       id: null,
       root: "",
@@ -43,8 +73,7 @@ export default {
         label: "",
         showLabel: '1',
         frequency: 300,
-        resourceClass: '',
-        resourceId: null,
+        graphProps: ['showUnit', 'showLegend'],
         timeRange: '1',
         fewHours: 1,
         dateTimeRange: null,
@@ -54,88 +83,52 @@ export default {
         label: [
           { required: true, message: '请输入面板名称', trigger: 'blur' }
         ],
-        resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
-        ],
-        resourceId: [
-          // { required: true, message: '请选择实例', trigger: 'change' }
-        ],
         indicatorPageSelected: [
-          { required: true, message: '请选择指标', trigger: 'change' }
+          { required: true, validator: checkIndicatorPageSelected, trigger: 'change' }
         ],
         timeRange: [
           { required: true, validator: checkTimeRange, trigger: 'change' }
         ]
       },
-      dialogIndicatorVisible: false,
       timeRangeOptions: [
         { value: '1', label: '近24小时'},
         { value: '3', label: '近3天'},
         { value: '7', label: '近7天'},
         { value: '30', label: '近30天'},
-        { value: 'custom', label: '自定义时间段'},
-        { value: 'few', label: '小时计算器'},
+        { value: 'custom', label: '自定义'},
+        { value: 'few', label: '最近'},
       ],
       indicatorSelectedConfig: {
-        selectMode: null,
+        selectMode: false,
         columns: [
-          { name: "indicatorLabel", label: "指标", width:150, sortable:false}, 
-          { name: "itemLabel", label: "指标项", width:150, sortable:false}, 
-          { name: "keyValue", label: "键值", width:150, sortable:false}, 
-          { name: "alias", label: "别名", width:150, sortable:false}, 
+          { name: "resourceId", label: "资源", type:"template", width:180, sortable:false}, 
+          { name: "itemName", label: "指标项", type:"template", width:150, sortable:false}, 
+          { name: "key", label: "键值", width:100, type:"template", sortable:false}, 
+          { name: "alias", label: "别名", width:180, type:"input", sortable:false}, 
         ],
-      },
-      indicatorTableConfig: {
-        selectMode: "single",
-        columns: [
-          { name: "name", label: "指标标识", width:100},
-          { name: "label", label: "指标名称", width:120, type:"template" }, 
-          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80}, 
-          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false }, 
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
-        ],
-        sort: { column: 'updatedTime', order: 'desc' },
+        operation: {
+          width: 60,
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delRow }]
+        },
       },
       indicatorPage: [],
       newMetricsVisible: false,
+      resourceForm: {
+        resourceClass: '',
+        resourceId: null
+      },
       newMetricsForm: {
         indicatorId: null,
-        indicatorName: '',
-        indicatorLabel: '',
-        indicatorType: '',
-        itemName: '',
-        itemLabel: '',
-        unit: '',
-        keyValue: '',
-        alias: '--',
-        aliasNames: '--'
+        nameType: '',
+        itemName: "",
       },
       newMetricsRules: {
-        indicatorName: [
+        indicatorId: [
           { required: true, message: '请选择指标', trigger: 'change' }
         ],
-        itemName: [
-          { required: true, message: '请选择指标项', trigger: 'change' }
-        ],
-        alias: [
-          { required: true, message: '请输入别名', trigger: 'blur' }
-        ]
-      },
-      newMetricsCollectionRules: {
-        indicatorName: [
-          { required: true, message: '请选择指标', trigger: 'change' }
-        ],
-        itemName: [
-          { required: true, message: '请选择指标项', trigger: 'change' }
-        ],
-        keyValue: [
-          { required: true, message: '请输入键值', trigger: 'blur' }
-        ],
-        indicatorName: [
-          { required: true, message: '请输入别名', trigger: 'blur' }
-        ]
+        // itemName: [
+        //   { required: true, message: '请选择指标项', trigger: 'change' }
+        // ],
       },
       metricsItemsColumns: [],
       pickerOptions: {
@@ -143,6 +136,48 @@ export default {
           return time.getTime() > Date.now();
         },
       },
+      resource: {
+        config: {},
+        page: [],
+      },
+      currIndicatorRow: null,
+      indicatorItemTableConfig: {
+        selectMode: 'single',
+        columns: [
+          { name: "name", label: "指标项标识", width: 100, sortable: false },
+          { name: "label", label: "指标项名称", width: 100, sortable: false },
+          { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'enum', enum: "monitor_indicator_data_type", sortable: false },
+          { name: "isCounter", label: "计算类型", width: 100, type: 'enum', options: this.is_counter_options, sortable: false },
+          { name: "unit", label: "单位", width: 120, widthFixed:true, sortable: false },
+          { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
+          { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
+          { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
+        ],
+        sort: {},
+      },
+      indicatorItemTableConfigCollection: {
+        selectMode: 'single',
+        columns: [
+          { name: "name", label: "指标项标识", width: 100, sortable: false },
+          { name: "label", label: "指标项名称", width: 100, sortable: false },
+          { name: "isKey", label: "唯一", width: 60, widthFixed:true, type: 'template', sortable: false },
+          { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'enum', enum: "monitor_indicator_data_type", sortable: false },
+          { name: "isCounter", label: "计算类型", width: 100, type: 'enum', options: this.is_counter_options, sortable: false },
+          { name: "unit", label: "单位", width: 120, widthFixed:true, sortable: false },
+          { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
+          { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
+          { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false }
+        ],
+        sort: {},
+      },
+      is_counter_options: [{
+        label: '直接获取',
+        value: false
+      }, {
+        label: '运算',
+        value: true
+      }],
+      resourceFormVisible: false,
     }
   },
   created() {
@@ -152,92 +187,23 @@ export default {
     data(val) {
       this.getData()
     },
-    'newMetricsForm.indicatorId': {
-      handler(val) {
-        if(val == null || val == '') {
-          this.metricsItemsColumns = []
-        } else {
-          this.getMetricsItems(val)
-        }
-      }
-    },
-    'newMetricsForm.indicatorLabel': {
-      handler(val) {
-        const as = this.newMetricsForm.alias.split('-')
-        as[0] = val
-        if(this.newMetricsForm.indicatorType === 'struct') {
-          this.newMetricsForm.alias = as[0] + '-' + as[1]
-        } else {
-          this.newMetricsForm.alias = as.join('-')
-        }
-      }
-    },
-    'newMetricsForm.indicatorName': {
-      handler(val) {
-        const asNames = this.newMetricsForm.aliasNames.split('-')
-        asNames[0] = val
-        if(this.newMetricsForm.indicatorType === 'struct') {
-          this.newMetricsForm.aliasNames = asNames[0] + '-' + asNames[1]
-        } else {
-          this.newMetricsForm.aliasNames = asNames.join('-')
-        }
-      }
-    },
-    'newMetricsForm.itemLabel': {
-      handler(val) {
-        const as = this.newMetricsForm.alias.split('-')
-        as[1] = val
-        if(this.newMetricsForm.indicatorType === 'struct') {
-          this.newMetricsForm.alias = as[0] + '-' + as[1]
-        } else {
-          this.newMetricsForm.alias = as.join('-')
-        }
-      }
-    },
-    'newMetricsForm.itemName': {
-      handler(val) {
-        const asNames = this.newMetricsForm.aliasNames.split('-')
-        asNames[1] = val
-        if(this.newMetricsForm.indicatorType === 'struct') {
-          this.newMetricsForm.aliasNames = asNames[0] + '-' + asNames[1]
-        } else {
-          this.newMetricsForm.aliasNames = asNames.join('-')
-        }
-      }
-    },
-    'newMetricsForm.keyValue': {
-      handler(val) {
-        if(this.newMetricsForm.indicatorType === 'collection') {
-          const as = this.newMetricsForm.alias.split('-')
-          const asNames = this.newMetricsForm.aliasNames.split('-')
-          as[2] = val
-          asNames[2] = val
-          this.newMetricsForm.alias = as.join('-')
-          this.newMetricsForm.aliasNames = asNames.join('-')
-        }
-      }
-    }
   },
   methods: {
-    popMetricsDialog() {
-      this.newMetricsVisible = true
-      this.newMetricsForm = {
+    addIndicatorItem() {
+      this.form.indicatorPageSelected.push({
+        resourceClass: "",
+        resourceId: null,
         indicatorId: null,
-        indicatorName: '',
-        indicatorLabel: '',
-        indicatorType: '',
-        itemName: '',
-        itemLabel: '',
-        unit: '',
-        keyValue: '',
-        alias: '--',
-        aliasNames: '--'
-      }
-    },
-    openDialogIndicator() {
-      this.dialogIndicatorVisible=true
-      this.$nextTick(() => {
-        this.$refs.indicatorTable.reloadData()
+        itemName: "",
+        key: "",
+        unit: "",
+        alias: "",
+        config: {
+          resourceLabel: '',
+          nameLabel: '',
+          indicatorType: '',
+          itemNameLabel: ''
+        }
       })
     },
     getData() {
@@ -246,8 +212,7 @@ export default {
         this.form.label = this.data.label
         this.form.showLabel = this.data.showLabel
         this.form.frequency = this.data.frequency
-        this.form.resourceClass = this.data.config.resourceClass
-        this.form.resourceId = this.data.config.resourceId
+        this.form.graphProps = this.data.config.graphProps? this.data.config.graphProps: []
         this.form.timeRange = this.data.config.timeRange
         this.form.fewHours = this.data.config.fewHours
         this.form.dateTimeRange = this.data.config.dateTimeRange
@@ -262,32 +227,6 @@ export default {
           }
         })
       }
-    },
-    confirmIndicator() {
-      let selection = this.$refs.indicatorTable.getSelection();
-      if(selection == null || selection.length == 0) {
-        this.$message({
-          message: '请选择指标',
-          type: 'warning'
-        });
-        return
-      }
-      this.newMetricsForm.indicatorId = selection.id
-      this.newMetricsForm.indicatorLabel = selection.label
-      this.newMetricsForm.indicatorName = selection.name
-      this.newMetricsForm.indicatorType = selection.type
-      this.newMetricsForm.itemName = ''
-      this.newMetricsForm.itemLabel = ''
-      this.newMetricsForm.unit = ''
-      this.newMetricsForm.keyValue = ''
-      if(this.newMetricsForm.indicatorType === 'struct') {
-        this.newMetricsForm.alias = this.newMetricsForm.indicatorLabel + '-'
-        this.newMetricsForm.aliasNames = this.newMetricsForm.indicatorName + '-'
-      } else {
-        this.newMetricsForm.alias = this.newMetricsForm.indicatorLabel + '--'
-        this.newMetricsForm.aliasNames = this.newMetricsForm.indicatorName + '--'
-      }
-      this.dialogIndicatorVisible = false
     },
     getForm(callback) {
       this.$refs.form.validate((valid) => {
@@ -305,69 +244,189 @@ export default {
         this.form.fewHours = 1
       }
     },
-    getIndicatorList(config) {
-      if(!config) {
-        config = {filters: []}
+    popMetricsDialog(row) {
+      if(row.resourceClass == null || row.resourceClass == '' || row.resourceId == null) {
+        this.$message({
+          message: '请选择资源',
+          type: 'warning'
+        });
+        return
       }
-      config['selectClass'] = this.form.resourceClass
+
+      this.newMetricsForm.indicatorId = row.indicatorId
+      this.newMetricsForm.nameType = row.config.indicatorType
+      this.newMetricsForm.itemName = row.itemName
+      this.currIndicatorRow = row
+      if(this.newMetricsForm.indicatorId != null) {
+        this.indicatorMetricsChange(this.newMetricsForm.indicatorId)
+      }
+
+      const config = {
+        filters: [],
+        selectClass: row.resourceClass,
+        pageNum: 1,
+        pageSize: 10000
+      }
       metricsService.queryMetricsList(config).then(res => {
         if(res.status == 200) {
           this.indicatorPage = res.data.rows
-          this.indicatorTableConfig.total = res.data.total
+          this.newMetricsVisible = true
         } else {
           this.$message.error(res.message);
         }
       })
+      
     },
-    getMetricsItems(indicatorId) {
-      metricsService.getMetrics(indicatorId).then(res => {
-        if(res.status == 200) {
-          this.metricsItemsColumns = res.data.items.filter(item => item.isPerformance)
-        } else {
-          this.$message.error(res.message);
-        }
-      })
+    indicatorMetricsChange(val) {
+      if(val != null && val != '') {
+        metricsService.getMetrics(val).then(res => {
+          if(res.status == 200) {
+            this.newMetricsForm.nameType = res.data.type
+            this.metricsItemsColumns = res.data.items.filter(item => item.isPerformance)
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      } else {
+        this.metricsItemsColumns = []
+      }
+    },
+    closeMetricsDialog() {
+      this.newMetricsVisible = false
+      this.currIndicatorRow = null
     },
     confirmNewMetrics() {
+      let selection = this.$refs.metricsItemsTable.getSelection();
+      console.log('confirmNewMetrics selection:', selection);
+      if (selection == null) {
+        this.$message({
+          message: '请选择指标项',
+          type: 'warning'
+        });
+        return
+      }
       this.$refs.newMetricsForm.validate((valid) => {
         if (valid) {
-          if(this.form.indicatorPageSelected.findIndex(item => item.aliasNames === this.newMetricsForm.aliasNames) >= 0) {
+          if(this.form.indicatorPageSelected.findIndex(item => {
+              if(this.currIndicatorRow.resourceId == item.resourceId && this.newMetricsForm.indicatorId == item.indicatorId && selection.name == item.itemName) {
+                return true
+              }
+              return false
+            }) >= 0) {
             this.$message({
-              message: '指标项【' + this.newMetricsForm.itemLabel + '】已经存在，不能添加！',
+              message: '指标项【' + selection.label + '】已经存在，不能添加！',
               type: 'warning'
             });
             return
           }
-          this.form.indicatorPageSelected.push({
-            indicatorId: this.newMetricsForm.indicatorId,
-            indicatorName: this.newMetricsForm.indicatorName,
-            indicatorLabel: this.newMetricsForm.indicatorLabel,
-            indicatorType: this.newMetricsForm.indicatorType,
-            itemName: this.newMetricsForm.itemName,
-            itemLabel: this.newMetricsForm.itemLabel,
-            unit: this.newMetricsForm.unit,
-            keyValue: this.newMetricsForm.keyValue,
-            alias: this.newMetricsForm.alias,
-            aliasNames: this.newMetricsForm.aliasNames,
-          })
+
+          this.currIndicatorRow.indicatorId = this.newMetricsForm.indicatorId
+          this.currIndicatorRow.itemName = selection.name
+        
+          const indicator = this.indicatorPage.find(item => item.id == this.newMetricsForm.indicatorId)
+
+          this.currIndicatorRow.config.nameLabel = indicator.label
+          this.currIndicatorRow.config.indicatorType = indicator.type
+          this.currIndicatorRow.config.itemNameLabel = selection.label
+
           this.newMetricsVisible = false
         } else {
           return false;
         }
       })
     },
-    metricsItemChange(val) {
-      if(val != null && val != '') {
-        const ret = this.metricsItemsColumns.find(item => item.name === val)
-        if(ret) {
-          this.newMetricsForm.itemLabel = ret.label
-          this.newMetricsForm.unit = ret.unit
-        }
-      }
+    keyChange(row) {
+      // row.alias = row.config.resourceLabel + '-' + row.config.nameLabel + '-' + row.config.itemNameLabel + '-' + row.key
     },
-    resourceClassChange() {
-      this.form.resourceId = null
-      this.form.indicatorPageSelected = []
+    closeIndicatorItemName(row) {
+      row.indicatorId = null
+      row.itemName =  ""
+      row.key = ""
+      row.unit = ""
+      row.alias = ""
+      row.config.nameLabel = ''
+      row.config.indicatorType = ''
+      row.config.itemNameLabel = ''
+    },
+    openResourceDialog(row) {
+      this.resourceForm.resourceClass = row.resourceClass
+      this.resourceForm.resourceId = row.resourceId
+      this.currIndicatorRow = row
+      if(this.resourceForm.resourceClass != null && this.resourceForm.resourceClass != '') {
+        this.indicatorResourceClassChange(this.resourceForm.resourceClass)
+      }
+      this.resourceFormVisible = true
+    },
+    closeResourceDialog() {
+      this.resourceFormVisible = false
+      this.currIndicatorRow = null
+    },
+    confirmResource() {
+      let selection = this.$refs.resourceTable.getSelection();
+      if (selection == null) {
+        this.$message({
+          message: '请选择资源',
+          type: 'warning'
+        });
+        return
+      }
+      this.currIndicatorRow.resourceClass = this.resourceForm.resourceClass
+      this.currIndicatorRow.resourceId = selection.id
+      this.resourceForm.resourceId = selection.id
+      this.currIndicatorRow.config.resourceLabel = selection.label
+      this.resourceFormVisible = false
+    },
+    closeIndicatorResource(row) {
+      row.resourceClass = ''
+      row.resourceId = null
+      row.config.resourceLabel = ''
+    },
+    indicatorResourceClassChange(val) {
+      this.resourceForm.resourceId = null
+      if (val == null || val == "") {
+        this.resource.config = {}
+        this.resource.page = []
+        return;
+      }
+      let meta = val
+      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      if (formName == null || formName == "") {
+        return;
+      }
+      formService.get(formName).then(res => {
+        if (res.status == 200) {
+          this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
+          this.resource.config.selectMode = 'single'
+          this.$refs.resourceTable.reloadData()
+        } else {
+          this.$error("加载表单失败", res);
+        }
+      }).catch(err => {
+        this.$error("加载表单失败", err);
+      });
+    },
+    loadResourcePage(config) {
+      let meta = this.resourceForm.resourceClass
+      if (meta == null || meta == "") {
+        this.resource.config = {}
+        this.resource.page = []
+        return;
+      }
+      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      if (formName == null || formName == "") {
+        return;
+      }
+      formDataService.page(formName, config, this.resourceForm.resourceClass).then(res => {
+        if (res.status == 200) {
+          this.resource.page = res.data.rows;
+          this.resource.config.total = res.data.total;
+        } else {
+          this.$error("读取失败", res.message);
+        }
+      })
+    },
+    delRow(row, index) {
+      this.form.indicatorPageSelected.splice(index, 1)
     }
   },
 };

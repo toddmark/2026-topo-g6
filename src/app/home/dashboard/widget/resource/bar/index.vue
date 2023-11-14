@@ -7,7 +7,6 @@
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
-   import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',
@@ -48,7 +47,7 @@
                 name: item.label,
                 value: [item.label, item.count],
                 itemStyle: {
-                  color: colorboard[index]
+                  color: this.$$colors[index]
                 }
               })),
               label: {
@@ -115,7 +114,7 @@
                 name: item.label,
                 value: [item.label, item.count],
                 itemStyle: {
-                  color: colorboard[index]
+                  color: this.$$colors[index]
                 }
               })),
               label: {

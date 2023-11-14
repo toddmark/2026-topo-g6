@@ -7,7 +7,6 @@
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
-  //  import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',
