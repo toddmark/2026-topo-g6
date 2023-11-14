@@ -10,7 +10,7 @@
           </div>
         </div>
       </div>
-      
+
       <div class="sync-buttons">
         <hite-button type="primary" @click="addSync">&gt;</hite-button>
         <hite-button style="margin-left: 0px; margin-top: 20px;" type="primary" @click="deletes">&lt;</hite-button>
@@ -27,7 +27,7 @@
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="closeSync">取消</hite-button>
-      <hite-button type="primary" :disabled="syncResources.length == 0"  @click="confirmSync">同步</hite-button>
+      <hite-button type="primary" :disabled="syncResources.length == 0" @click="confirmSync">同步</hite-button>
     </div>
   </hite-dialog>
 </template>
@@ -57,6 +57,7 @@ export default {
         height: 480,
       },
       resources: [],
+      links: [],
       syncTableConfig: {
         selectMode: "multi",
         columns: [
@@ -123,6 +124,7 @@ export default {
         if (res.status == 200) {
           if (res.data != null && res.data.resourceList != null) {
             this.resources = res.data.resourceList;
+            this.links = res.data.lineList;
           }
         } else {
           this.$error("读取失败", res);
@@ -178,15 +180,17 @@ export default {
       }
     },
     confirmSync() {
-      const { graph , syncRule} = this.topoKit;
+      const { graph, syncRule } = this.topoKit;
       let { nodes, edges } = graph.save();
       let x = 0;
       let y = 0;
 
-      let arr = [];
+      let ns = [];
+      let tp = {};
       for (let i = 0; i < this.syncResources.length; i++) {
         let resource = this.syncResources[i];
 
+        tp[resource.id] = resource;
         x += 200;
         if (i % 10 == 0) {
           y += 150;
@@ -217,15 +221,56 @@ export default {
           x: x,
           y: y,
         };
-        arr.push(node);
+        ns.push(node);
       }
-      const temp = nodesToG6(arr);
+      const temp = nodesToG6(ns);
+
+      for (let nd of nodes) {
+        if (nd.resourceId != null) {
+          tp[nd.resourceId] = nd;
+        }
+      }
+      let ltp = {};
+      if (edges.length != 0) {
+        for (let ed of edges) {
+          if (ed.resourceId != null) {
+            ltp[ed.resourceId] = ed;
+          }
+        }
+      }
+
       nodes = nodes.concat(temp);
 
-      console.log(nodes);
-      // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
+      let es = [];
 
-      graph.changeData({ nodes });
+      if (this.links.length > 0) {
+        for (let link of this.links) {
+          if (link.fromId != null && link.toId != null) {
+            if (tp[link.fromId] != null || tp[link.toId] != null) {
+              if (ltp[link.id] == null) {
+                let lid = this.randomName();
+                let edge = {
+                  id: `temp_${lid}`,
+                  config: {
+                  },
+                  label: link.label,
+                  parentId: 0,
+                  resourceClass: link.metaClass,
+                  resourceId: link.id,
+                  style: {},
+                  tempId: lid,
+                  type: "1",
+                };
+                es.push(edge);
+              }
+            }
+          }
+        }
+      }
+      const ltemp = edgesToG6(es);
+      edges = edges.concat(ltemp);
+
+      graph.changeData({ nodes, edges });
 
       this.closeSync();
       this.$emit("add", temp);
@@ -248,7 +293,7 @@ export default {
   justify-content: space-between;
   align-items: center;
 
-  .sync-buttons{
+  .sync-buttons {
     width: 40px;
     height: 36px;
     border-radius: 4px 4px 4px 4px;

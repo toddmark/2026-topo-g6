@@ -20,7 +20,7 @@
           <hite-col :span="23" v-if="data.syncAll != true">
             <hite-form-item label="同步条件">
               <hite-button type="primary" @click="addFilter">新增</hite-button>
-              <hite-form :model="data" :rules="syncRules" label-position="right" label-width="120px"
+              <hite-form :model="data" label-position="right" label-width="120px"
                 style="max-height: 480px; overflow: auto; margin-top: 8px;">
                 <hite-card v-for="(item, index) in data.syncRule" :key="item.id">
                   <!-- <div slot="header">标题</div> -->
