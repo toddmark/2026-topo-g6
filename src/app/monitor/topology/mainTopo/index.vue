@@ -49,7 +49,7 @@ import G6 from "@antv/g6";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import SyncSetVue from "../childComps/sync/config.vue";
-import SyncVue from "../childComps/sync/index.vue";
+import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
