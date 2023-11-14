@@ -180,7 +180,7 @@ export default {
       }
     },
     confirmSync() {
-      const { graph, syncRule } = this.topoKit;
+      const { graph, syncRule, topoConfig } = this.topoKit;
       let { nodes, edges } = graph.save();
       let x = 0;
       let y = 0;
@@ -271,7 +271,7 @@ export default {
           syncEdges.push(edge);
         }
       }
-      const edgesG6 = edgesToG6(syncEdges);
+      const edgesG6 = edgesToG6(syncEdges, topoConfig);
       edges = edges.concat(edgesG6);
 
       graph.changeData({ nodes, edges });

@@ -21,7 +21,7 @@
     <SyncVue
       ref="syncDialog"
       :id="currentTopoId"
-      :topoKit="{ graph: this.graph, syncSet: this.syncSet }"
+      :topoKit="{ graph: this.graph, syncSet: this.syncSet , topoConfig: this.config }"
       @add="setDiffCount"
     />
     <BackgroundSetVue
@@ -221,7 +221,7 @@ export default {
       const dragNodeShouldEnd = (e, targetItem, self) => {
         let allowDrop = true;
         const dragModel = this.nowDrag?.getModel();
-        if (e.item) {
+        if (e.item && dragModel) {
           // 悬浮背景不能拖入分组
           if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
             this.$message.error("悬浮背景不能拖入分组!");

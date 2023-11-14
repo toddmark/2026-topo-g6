@@ -201,7 +201,7 @@ export default {
             performance: {},
           };
         }
-        if (config.contextMenuInfo.length > 0) {
+        if (this.form.config.contextMenuInfo.length > 0) {
           this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
       } else {

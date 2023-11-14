@@ -2,6 +2,7 @@ import { topoNodeData } from "../constant";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
+  console.log("🚀 ~ nodesToServer ~ g6NodesData:", g6NodesData)
   const result = [];
   g6NodesData.forEach((item) => {
     const notTrueNodeIds = ["floatImgNode"];
@@ -315,9 +316,12 @@ const combosToServer = (g6CombosData) => {
     if (tempItem.parentId) {
       if (tempItem.parentId.includes("temp")) {
         tempItem.tempParentId = tempItem.parentId;
+        delete tempItem.parentId;
       } else {
         tempItem.parentId = parseInt(tempItem.parentId);
       }
+    } else if (tempItem.parentId === undefined || tempItem.parentId === null) {
+      tempItem.parentId = 0;
     }
 
     result.push(tempItem);
