@@ -11,21 +11,21 @@
         <tbody class="table-body">
           <tr class="tr">
             <th>资源名称</th>
-            <el-tooltip effect="dark" :content="form.label" :disabled="form.label == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.label" :disabled="form.label == null || form.label == ''" placement="top-start">
               <td>{{ form.label }}</td>
             </el-tooltip>
             <th>资源类型</th>
-            <el-tooltip effect="dark" :content="__getMetaLabel(settingData.resourceClass)"  :disabled="__getMetaLabel(settingData.resourceClass) == null" placement="top-start">
+            <el-tooltip effect="dark" :content="__getMetaLabel(settingData.resourceClass)"  :disabled="__getMetaLabel(settingData.resourceClass) == null || __getMetaLabel(settingData.resourceClass) == ''" placement="top-start">
               <td>{{ __getMetaLabel(settingData.resourceClass) }}</td>
             </el-tooltip>
           </tr>
           <tr class="tr">
             <th>管理IP</th>
-            <el-tooltip effect="dark" :content="form.ip" :disabled="form.ip == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.ip" :disabled="form.ip == null || form.ip == ''" placement="top-start">
               <td>{{ form.ip }}</td>
             </el-tooltip>
             <th>厂商</th>
-            <el-tooltip effect="dark" :disabled="form.manufacturer == null" placement="top-start">
+            <el-tooltip effect="dark" :disabled="form.manufacturer == null || form.manufacturer == ''" placement="top-start">
               <span slot="content">
                 {{ $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer)!=null? $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer).label: form.manufacturer }}
               </span>
@@ -36,21 +36,21 @@
           </tr>
           <tr class="tr">
             <th>操作系统</th>
-            <el-tooltip effect="dark" :content="form.os" :disabled="form.os == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.os" :disabled="form.os == null || form.os == ''" placement="top-start">
               <td>{{ form.os }}</td>
             </el-tooltip>
             <th>型号</th>
-            <el-tooltip effect="dark" :content="form.model" :disabled="form.model == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.model" :disabled="form.model == null || form.model == ''" placement="top-start">
               <td>{{ form.model }}</td>
             </el-tooltip>
           </tr>
           <tr class="tr">
             <th>运行时长</th>
-            <el-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
               <td>{{ form.upTime }}</td>
             </el-tooltip>
             <th>序列号</th>
-            <el-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null || form.serialNumber == ''" placement="top-start">
               <td>{{ form.serialNumber }}</td>
             </el-tooltip>
           </tr>
@@ -89,13 +89,13 @@
           </tr>
           <tr class="tr">
             <th>MAC地址</th>
-            <el-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null || form.mac == ''" placement="top-start">
               <td colspan="3">{{ form.mac }}</td>
             </el-tooltip>
           </tr>
           <tr class="tr">
             <th>系统描述</th>
-            <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null" placement="top-start">
+            <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0;">
                 <textarea v-model="form.systemDesc" readonly class="mul-line-textarea">
                 </textarea>
