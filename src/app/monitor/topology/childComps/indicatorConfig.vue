@@ -1,9 +1,13 @@
 <template>
   <hite-row>
     <hite-col :span="24">
-      <hite-select v-model="currentValue.name" :options="options"></hite-select>
+      <hite-select
+        v-model="currentValue.name"
+        :options="options"
+        @change="changeCurrentType"
+      ></hite-select>
     </hite-col>
-    <fragment v-if="config != null">
+    <fragment v-if="config != null && config.type === 'range'">
       <hite-col :span="19" class="slider">
         <span class="label">阈值范围</span>
         <el-slider
@@ -22,10 +26,24 @@
           </svg>
         </div>
       </hite-col>
-      <div class="scale">
-        <span class="start">{{ config.rangeMin }}</span>
-        <span class="end">{{ config.rangeMax }}</span>
-      </div>
+    </fragment>
+    <fragment v-else-if="config != null && config.type === 'options'">
+      <hite-col :span="24" class="options">
+        <span class="label">指标类型</span>
+        <hite-select v-model="currentValue.option" @change="changeCurrentColor">
+          <el-option
+            v-for="option in config.options"
+            :value="option"
+            :label="option.value"
+          >
+            <span
+              class="label-color"
+              :style="`background: ${option.color}`"
+            ></span>
+            <span>{{ option.value }}</span>
+          </el-option>
+        </hite-select>
+      </hite-col>
     </fragment>
   </hite-row>
 </template>
@@ -103,7 +121,7 @@ export default {
         if (this.data != null) {
           for (let item of this.data) {
             if (item.name == this.currentValue.name) {
-              return item;
+              return item.config;
             }
           }
         }
@@ -158,6 +176,7 @@ export default {
       this.reverseSliderColor();
       this.$emit("change", this.currentValue);
     },
+
     reverseSliderColor() {
       const sliderDom = this.$refs["topo-edit-slider"].$el;
       const container =
@@ -168,12 +187,28 @@ export default {
       leftDom.style.background = rightDom.style.background;
       rightDom.style.background = tempBg;
     },
+
+    changeCurrentType(val) {
+      const typeObj = this.data.filter((item) => item.name === val)[0];
+      if (typeObj) {
+        this.currentValue.color = typeObj.components;
+      }
+    },
+
+    changeCurrentColor(val) {
+      console.log("🚀 ~ changeCurrentColor ~ val:", val)
+      // const typeObj = this.data.filter((item) => item.name === val)[0];
+      // if (typeObj) {
+      //   this.currentValue.color = typeObj.components;
+      // }
+    },
   },
 };
 </script>
 
 <style lang="scss" scoped>
-.slider {
+.slider,
+.options {
   margin-top: 10px;
 }
 .label {
@@ -184,6 +219,12 @@ export default {
   color: #606266;
   font-size: 14px;
 }
+.label-color {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
 .reverse-btn {
   display: inline-block;
   padding: 2px;
@@ -193,7 +234,7 @@ export default {
   top: 14px;
   z-index: 1;
   border-radius: 2px;
-  border: 1px solid #D9D9D9;
+  border: 1px solid #d9d9d9;
   transform: scale(0.7);
   cursor: pointer;
 }

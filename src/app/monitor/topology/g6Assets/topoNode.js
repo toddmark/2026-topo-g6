@@ -27,20 +27,29 @@ const TopoNode = (options) => {
         height = height || 50;
         img = img || 'topology_node_default';
         if (showHalo && resourceId) {
-          const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
-          let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
-          if (config.performance.reverse) {
-            colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
-          }
-          const val = Number(performanceValue);
-          let color = colorList[0];
-          if (config.performance.range) {
-            const [min, max] = config.performance.range;
-            if (val > min && val < max) {
-              color = colorList[1];
-            } else if (val >= max) {
-              color = colorList[2];
+          const { type, option } = config.performance;
+          console.log("🚀 ~ draw ~ config:", config.performance)
+          let color = "";
+          if (type === 'range') {
+            const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
+            let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
+            if (config.performance.reverse) {
+              colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
             }
+
+            const val = Number(performanceValue);
+            color = colorList[0];
+            if (config.performance.range) {
+              const [min, max] = config.performance.range;
+              if (val > min && val < max) {
+                color = colorList[1];
+              } else if (val >= max) {
+                color = colorList[2];
+              }
+            }
+          }
+          if (type === 'options') {
+            color = option.color;
           }
           group.addShape('circle', {
             attrs: {
