@@ -43,18 +43,21 @@
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import HistoryChart from "./historyChart.vue";
    import RealTimeChart from "./realTimeChart.vue";
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
     components: {
       HistoryChart,
-      RealTimeChart
+      RealTimeChart,
+      errNotice
     },
     props: {
       settingData: {
@@ -220,7 +223,7 @@
             })
             this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },

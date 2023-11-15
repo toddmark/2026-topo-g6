@@ -41,16 +41,21 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
    import utils from '@/utils/utils.js'
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'lineChart',
+    components: {
+      errNotice
+    },
     props: {
       settingData: {
         type: Object
@@ -507,7 +512,7 @@
             this.myChart.setOption(this.options, true)
             this.isBeeper = true
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -857,7 +862,7 @@
             this.options.seriesData = seriesData
             this.myChart.setOption(this.options, true)
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -896,9 +901,16 @@
             const list = res.data[0].list
             this.genTableData(list)
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
+      },
+      beeperRepait() {
+        if(this.lineTable == 'line') {
+          this.repaitChart()
+        } else {
+          this.repaitTable()
+        }
       },
       genTableData(list) {
         this.showTable = false
@@ -919,7 +931,6 @@
             this.pageCopy = JSON.parse(JSON.stringify(this.page))
             this.tableConfig.columns[1].label = (item.unit != null && item.unit != '')? '值(' + item.unit + ')': '值'
             this.tableConfig.total = this.page.length
-            console.log('this.tableConfig.total:', this.tableConfig.total);
             this.orderPage('value', 'asc')
             break
           }

@@ -2,14 +2,19 @@
   <div class="pieChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'pieChart',
+    components: {
+      errNotice
+    },
     props: {
       settingData: {
         type: Object
@@ -93,7 +98,7 @@
             this.myChart.setOption(this.options, true)
             this.isBeeper = true
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -114,7 +119,7 @@
             this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.value, name: item.label})))
             this.myChart.setOption(this.options, true)
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },

@@ -107,18 +107,21 @@
     </main>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
     <hite-beeper type="websocket" topics="alarm_change" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </hite-form>
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
+import errNotice from "@/app/home/components/err-notice/index.vue"
 
 export default {
   name: "serverForm",
   components: {
     resourcePicker,
     resourceMeta,
+    errNotice,
   },
   props: {
     settingData: {
@@ -182,7 +185,7 @@ export default {
             })
             this.isBeeper = true
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       })
@@ -215,7 +218,7 @@ export default {
             }
           })
         } else {
-          this.$message.error(res.message);
+          this.$refs.errNotice.open(res.message)
         }
       })
     },

@@ -20,15 +20,18 @@
       </div>
     </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
   
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
+import errNotice from "@/app/home/components/err-notice/index.vue"
 
 export default {
   name: "disk",
   components: {
+    errNotice
   },
   props: {
     settingData: {
@@ -59,7 +62,7 @@ export default {
             this.translateStatusLabel(this.form)
             this.isBeeper = true
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       })
@@ -75,7 +78,7 @@ export default {
           this.form = res.data
           this.translateStatusLabel(this.form)
         } else {
-          this.$message.error(res.message);
+          this.$refs.errNotice.open(res.message)
         }
       })
     },

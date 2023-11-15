@@ -29,13 +29,18 @@
       </div>
     </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
+    components: {
+      errNotice
+    },
     props: {
       settingData: {
         type: Object
@@ -96,7 +101,7 @@
             this.page = !res.data[0]? []: res.data[0].objectList
             this.pageDataGroup(this.orderColName, this.orderRank)
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
