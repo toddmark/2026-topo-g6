@@ -326,8 +326,11 @@ Vue.mixin({
         }
       }
     },
-    __newFilter(column, comparison, params){
-      return {column: column, comparison: comparison, params: params};
+    __newFilter(column, comparison, params, condition){
+      if(condition == null){
+        condition = "AND";
+      }
+      return {column: column, comparison: comparison, params: params, condition: condition};
     },
     __andFilters(source, target) {
       let result = [];

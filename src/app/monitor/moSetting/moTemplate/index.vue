@@ -75,7 +75,8 @@
                     </hite-form-item>
                   </hite-row>
                   <hite-row>
-                    <hite-form-item label="资源">
+                    <hite-form-item label="已关联资源" v-if="form.id != null">
+                      <resource-count :template="form"></resource-count>
                     </hite-form-item>
                   </hite-row>
                 </main> 

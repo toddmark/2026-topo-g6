@@ -19,7 +19,16 @@ const page = (config) => {
   })
 }
 
+const update = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/' + data.id,
+    method: 'put',
+    data: data
+  })
+}
+
 export default {
   tree,
-  page
+  page,
+  update,
 }

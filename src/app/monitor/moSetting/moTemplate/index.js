@@ -1,6 +1,7 @@
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
+import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 
@@ -9,6 +10,7 @@ export default {
   components: {
     ResourceTree,
     resourceMeta,
+    resourceCount
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
