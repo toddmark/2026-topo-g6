@@ -32,6 +32,7 @@ Vue.mixin({
   data() {
     return {
       $pageDirty: false,
+      $$banMessage: false,
       dirtyInfo: "页面有未保存的更改，确定要离开么?"
     }
   },
@@ -266,12 +267,18 @@ Vue.mixin({
       return server.getServer();
     },
     $success(msg) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (msg == null || msg == "") {
         msg = "成功";
       }
       this.$message.success(msg);
     },
     $error(msg, err) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (err == null || err == "") {
         this.$message.error(msg);
       } else {
@@ -288,6 +295,9 @@ Vue.mixin({
       }
     },
     $warn(msg) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (msg == null || msg == "") {
         msg = "警告";
       }
@@ -297,6 +307,9 @@ Vue.mixin({
       });
     },
     $deleteInfo(data) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (data == null) {
         return;
       }

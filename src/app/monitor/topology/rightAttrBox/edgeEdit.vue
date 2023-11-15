@@ -63,11 +63,11 @@
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
-          <resource-select
+          <resource-picker
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Link"
-          ></resource-select>
+          ></resource-picker>
         </el-form-item>
         <el-form-item v-if="form.resourceId" label="颜色变化">
           <el-switch
@@ -108,7 +108,7 @@
 </template>
 
 <script>
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import { edgesToG6 } from "../g6Assets/utils";
 import service from "@/api/display/indicator.js";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
@@ -117,7 +117,7 @@ import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.v
 export default {
   name: "TopoEdgeEdit",
   components: {
-    ResourceSelect,
+    resourcePicker,
     IndicatorConfig,
     DragCheckListVue,
   },

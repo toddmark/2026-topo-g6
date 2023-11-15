@@ -1,13 +1,13 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import utils from '@/utils/utils.js'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 
 export default {
   name: 'trapDetail',
   components: {
     resourceMeta,
-    ResourceSelect
+    resourcePicker
   },
   data() {
     return {

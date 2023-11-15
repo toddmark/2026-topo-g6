@@ -1,7 +1,7 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import alarmService from '@/api/monitor/alarmService.js'
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
@@ -11,7 +11,7 @@ import trapSettingService from '@/api/monitor/trapSettingService.js';
 export default {
   name: 'alarmDetail',
   components: {
-    ResourceSelect,
+    resourcePicker,
     AlarmChart,
     HistoryChart
   },

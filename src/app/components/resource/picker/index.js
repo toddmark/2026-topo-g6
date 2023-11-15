@@ -35,6 +35,7 @@ export default {
       mode: { type: "view" },
       data: data,
       ids: {},
+      // $$banMessage:true,
       formName: "",
       form: null,
       select: {

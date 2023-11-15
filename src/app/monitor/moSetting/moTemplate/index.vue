@@ -74,6 +74,10 @@
                       </hite-input>
                     </hite-form-item>
                   </hite-row>
+                  <hite-row>
+                    <hite-form-item label="资源">
+                    </hite-form-item>
+                  </hite-row>
                 </main> 
               </hite-collapse-item>
               <hite-collapse-item title="指标信息" name="2">

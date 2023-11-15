@@ -1,5 +1,5 @@
 <template>
-  <div class="resource-select">
+  <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
       :placeholder="!readonly? '请选择': ''"  :readonly="readonly" :multiple="multiple" :validate="validate">
       <div class="append-icon" @click="openSelect" v-if="!readonly">
@@ -35,7 +35,7 @@
 </script>
 
 <style lang="scss" scoped>
-.resource-select {
+.resource-picker {
   min-height: 32px;
   background: var(--basic-bg-color);
 }

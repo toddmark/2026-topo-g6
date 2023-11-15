@@ -32,7 +32,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="选择资源" prop="resourceId">
-                      <resource-select v-model="form.resourceId" :meta="resourceClass"></resource-select>
+                      <resource-picker v-model="form.resourceId" :meta="resourceClass"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

@@ -2,7 +2,7 @@ import devicePanelService from "@/api/dev/devicePanelService.js";
 import iconService from "@/api/icon/iconService.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
-import resourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
@@ -12,7 +12,7 @@ import { randomName } from "@/utils";
 export default {
   name: "devicePanelDetail",
   mixins: [portEvent],
-  components: {metaResource, metaSelect, resourceSelect, ImgSetting, ResourceModel},
+  components: {metaResource, metaSelect, resourcePicker, ImgSetting, ResourceModel},
   data() {
     return {
       formName: null,

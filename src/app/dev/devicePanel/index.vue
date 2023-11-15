@@ -27,7 +27,7 @@
         </hite-form-item>
 
         <hite-form-item label="资源" prop="resourceIds">
-          <resource-select v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-select>
+          <resource-picker v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-picker>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">

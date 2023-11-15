@@ -1,14 +1,14 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import ListChart from './list/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 
 export default {
   name: 'widgetDetail',
   components: {
     ListChart,
     resourceMeta,
-    ResourceSelect
+    resourcePicker
   },
   props: {
     previewId: {

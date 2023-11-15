@@ -72,12 +72,12 @@
       <fragment v-if="!form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
           <el-form-item label="关联资源">
-            <resource-select
+            <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"
               meta="Resource"
               ignore="Subnet,Link"
-            ></resource-select>
+            ></resource-picker>
           </el-form-item>
           <el-form-item v-if="form.resourceId" label="显示光圈">
             <el-switch
@@ -164,7 +164,7 @@
 <script>
 import service from "@/api/display/indicator.js";
 
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
@@ -174,7 +174,7 @@ export default {
   name: "TopoNodeEdit",
 
   components: {
-    ResourceSelect,
+    resourcePicker,
     ImgSetting,
     IndicatorConfig,
     DragCheckListVue,

@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
 import FloatImgVue from "./floatImg.vue";
@@ -37,7 +37,7 @@ import ComboEditVue from "./comboEdit.vue";
 export default {
   name: "RightAttrBoxIndex",
   components: {
-    ResourceSelect,
+    resourcePicker,
     NodeEditVue,
     EdgeEditVue,
     FloatImgVue,

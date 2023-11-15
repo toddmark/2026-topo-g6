@@ -75,13 +75,13 @@
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
         <el-form-item label="关联资源">
-          <resource-select
+          <resource-picker
             :disabled="true"
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Resource"
               ignore="Subnet,Link"
-          ></resource-select>
+          ></resource-picker>
         </el-form-item>
       </el-collapse-item>
     </el-collapse>
@@ -90,12 +90,12 @@
 
 <script>
 import ImgSetting from "@/app/components/imgSetting";
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 
 export default {
   name: "ComboEdit",
   components: {
-    ResourceSelect,
+    resourcePicker,
     ImgSetting,
   },
   data() {
