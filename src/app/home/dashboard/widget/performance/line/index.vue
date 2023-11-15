@@ -14,7 +14,7 @@
             <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
             <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
           </div>
-          <img src="static/images/wd-performance-line.svg" style="width: 24px; height: 24px; margin-left: 4px; cursor: pointer;" alt="折线图" @click="changeToChart">
+          <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线图" @click="changeToChart">
         </div>
       </div>
       <div class="wd-table-content">
@@ -392,7 +392,7 @@
             this.options = {
               toolbox: {
                 itemGap: 0,
-                itemSize: 24,
+                itemSize: 32,
                 feature: {
                   my24h: {
                     show: true,
@@ -1082,16 +1082,20 @@
             justify-content: flex-start;
             span {
               font-size: 14px;
-              width: 36px;
+              width: 32px;
               height: 24px;
               text-align: center;
               line-height: 22px;
               color: var(--basic-font-color);
               border: 1px solid var(--dashboard-widget-item-border);
+              &:nth-child(n + 2) {
+                margin-left: -1px;
+              }
               cursor: pointer;
               &.active {
                 color: #39ADFF;
                 border: 1px solid #39ADFF;
+                z-index: 1;
               }
             }
           }
