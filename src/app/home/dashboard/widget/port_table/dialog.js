@@ -11,6 +11,9 @@ export default {
   props: {
     data: {
       type: Object
+    },
+    dashboardType: {
+      type: String
     }
   },
   data() {
