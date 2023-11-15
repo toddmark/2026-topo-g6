@@ -295,7 +295,7 @@ export default {
       this.$refs.newMetricsForm.validate((valid) => {
         if (valid) {
           if(this.form.indicatorPageSelected.findIndex(item => {
-              if(this.currIndicatorRow.resourceId == item.resourceId && this.newMetricsForm.indicatorId == item.indicatorId && selection.name == item.itemName) {
+              if(this.newMetricsForm.nameType == 'struct' && this.currIndicatorRow.resourceId == item.resourceId && this.newMetricsForm.indicatorId == item.indicatorId && selection.name == item.itemName) {
                 return true
               }
               return false

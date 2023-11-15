@@ -1,6 +1,46 @@
 <template>
   <div class="lineChart-container">
-    <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <div ref="chart" style="width: 100%; height: 100%;" v-show="lineTable == 'line'" key="line"></div>
+    <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
+      <div class="table-header">
+        <div class="front-sec">
+          <hite-select v-model="itemId" :options="itemOptions" style="width: 320px;"></hite-select>
+          <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;"></hite-radio-group>
+        </div>
+        <div class="behind-sec">
+          <div class="time-selected">
+            <span :class="{active: timeSelected == '24h'}" @click="tableTimeChange(1)">24h</span>
+            <span :class="{active: timeSelected == '3d'}" @click="tableTimeChange(3)">3d</span>
+            <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
+            <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
+          </div>
+          <img src="static/images/wd-performance-line.svg" style="width: 24px; height: 24px; margin-left: 4px; cursor: pointer;" alt="折线图" @click="changeToChart">
+        </div>
+      </div>
+      <div class="wd-table-content">
+        <hite-static-table
+          ref="multiTable"
+          :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+          :config="tableConfig"
+          @sortChange="sortChange"
+          v-if="showTable"
+        >
+        </hite-static-table>
+      </div>
+      <div class="pagination">
+        <el-pagination
+          @size-change="multiHandleSizeChange"
+          @current-change="multiHandleCurrentChange"
+          :current-page.sync="tableConfig.pageNum"
+          :page-sizes="[15, 30, 50, 100]"
+          :page-size="tableConfig.pageSize"
+          layout="total, sizes, prev, pager, next"
+          :total="tableConfig.total"
+          popper-class="select_bottom"
+        >
+        </el-pagination>
+      </div>
+    </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
@@ -24,6 +64,26 @@
         beginTime: null,
         endTime: null,
         timeSelected: '',
+        lineTable: 'line',
+        lineTableLock: false,
+        itemId: null,
+        itemOptions: [],
+        tableType: '1',
+        tableConfig: {
+          selectMode: false,
+          columns: [
+            { name: "time", label: "时间", type: Date, width:100}, 
+            { name: "value", label: "值", width:100},
+          ],
+          tableHeight: undefined,
+          sort: { column: 'time', order: 'asc' },
+          showIndex: true,
+          pageNum: 1,
+          pageSize: 15,
+        },
+        page: [],
+        pageCopy: [],
+        showTable: true,
         isBeeper: false,
         theme: 'dark'
       }
@@ -82,7 +142,13 @@
 
             const unitIndxObj = {}
             let unitIndx = 0
+            this.itemOptions = []
             this.form.forEach((item, index) => {
+              this.$set(item, 'itemId', index)
+              this.itemOptions.push({
+                label: item.label,
+                value: item.itemId
+              })
               if(item.unit === '%') {
                 leftYAxisIndexs.push(index)
                 if(unitIndxObj['%'] == null) {
@@ -98,7 +164,7 @@
                 xAxisArr.push(im.time)
               })
             })
-            
+            this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
             if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
               const unit = this.form[0].unit
               leftYAxisIndexs.push(0)
@@ -179,6 +245,7 @@
                 itemStyle: {
                   color: this.$$colors[i]
                 },
+                connectNulls: false,
                 areaStyle: {
                   color: {
                     type: 'linear',
@@ -295,6 +362,7 @@
                     itemStyle: {
                       color: this.$$colors[index]
                     },
+                    connectNulls: false,
                     areaStyle: {
                       color: {
                       type: 'linear',
@@ -328,42 +396,42 @@
                 feature: {
                   my24h: {
                     show: true,
-                    title: '24h',
-                    icon: this.timeSelected == '24h'? 'image://static/images/wd-performance-24h-active.svg': 'image://static/images/wd-performance-24h.svg',
+                    title: '近24小时',
+                    icon: this.timeSelected == '24h'? 'image://static/images/wd-performance-24h-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-24h-dark.svg': 'image://static/images/wd-performance-24h-light.svg',
                     onclick: () => {
                       this.timeSelected = '24h'
                       this.getTimeRangeTime({ timeRange: '1'})
-                      this.init()
+                      this.repaitChart()
                     }
                   },
                   my3d: {
                     show: true,
-                    title: '3d',
-                    icon: this.timeSelected == '3d'? 'image://static/images/wd-performance-3d-active.svg': 'image://static/images/wd-performance-3d.svg',
+                    title: '近3天',
+                    icon: this.timeSelected == '3d'? 'image://static/images/wd-performance-3d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-3d-dark.svg': 'image://static/images/wd-performance-3d-light.svg',
                     onclick: () => {
                       this.timeSelected = '3d'
                       this.getTimeRangeTime({ timeRange: '3'})
-                      this.init()
+                      this.repaitChart()
                     }
                   },
                   my7d: {
                     show: true,
-                    title: '7d',
-                    icon: this.timeSelected == '7d'? 'image://static/images/wd-performance-7d-active.svg': 'image://static/images/wd-performance-7d.svg',
+                    title: '近7天',
+                    icon: this.timeSelected == '7d'? 'image://static/images/wd-performance-7d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-7d-dark.svg': 'image://static/images/wd-performance-7d-light.svg',
                     onclick: () => {
                       this.timeSelected = '7d'
                       this.getTimeRangeTime({ timeRange: '7'})
-                      this.init()
+                      this.repaitChart()
                     }
                   },
                   my30d: {
                     show: true,
-                    title: '30d',
-                    icon: this.timeSelected == '30d'? 'image://static/images/wd-performance-30d-active.svg': 'image://static/images/wd-performance-30d.svg',
+                    title: '近30天',
+                    icon: this.timeSelected == '30d'? 'image://static/images/wd-performance-30d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-30d-dark.svg': 'image://static/images/wd-performance-30d-light.svg',
                     onclick: () => {
                       this.timeSelected = '30d'
                       this.getTimeRangeTime({ timeRange: '30'})
-                      this.init()
+                      this.repaitChart()
                     }
                   },
                   myTableLine: {
@@ -371,7 +439,17 @@
                       title: '表格',
                       icon: 'image://static/images/wd-performance-table.svg',
                       onclick: () => {
-                        this.timeSelected = 'tableLine'
+                        if(this.lineTableLock) {
+                          return
+                        }
+                        this.lineTableLock = true
+                        this.genTableData(this.form)
+                        this.lineTable = 'table'
+                        this.$nextTick(() => {
+                          const tableHeight = document.querySelector('.wd-table-content').clientHeight
+                          this.tableConfig.tableHeight = tableHeight
+                          this.lineTableLock = false
+                        })
                       }
                   }
                 }
@@ -399,6 +477,10 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
+                labelFormatter: params => {
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  return str
+                }
               }],
               grid: {
                 left: 20,
@@ -430,7 +512,7 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName('performance', {
+        return widgetService.queryWidgetByName('performance', {
           "beginTime": this.beginTime,
           "endTime": this.endTime,
           "config": this.settingData,
@@ -459,7 +541,13 @@
 
             const unitIndxObj = {}
             let unitIndx = 0
+            this.itemOptions = []
             this.form.forEach((item, index) => {
+              this.$set(item, 'itemId', index)
+              this.itemOptions.push({
+                label: item.label,
+                value: item.itemId
+              })
               if(item.unit === '%') {
                 leftYAxisIndexs.push(index)
                 if(unitIndxObj['%'] == null) {
@@ -475,6 +563,7 @@
                 xAxisArr.push(im.time)
               })
             })
+            this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
             if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
               const unit = this.form[0].unit
               leftYAxisIndexs.push(0)
@@ -555,6 +644,7 @@
                 itemStyle: {
                   color: this.$$colors[i]
                 },
+                connectNulls: false,
                 areaStyle: {
                   color: {
                     type: 'linear',
@@ -672,6 +762,7 @@
                     itemStyle: {
                       color: this.$$colors[index]
                     },
+                    connectNulls: false,
                     areaStyle: {
                       color: {
                       type: 'linear',
@@ -698,7 +789,66 @@
                 }
               })
             }
-
+            this.options.toolbox.feature = {
+              my24h: {
+                show: true,
+                title: '近24小时',
+                icon: this.timeSelected == '24h'? 'image://static/images/wd-performance-24h-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-24h-dark.svg': 'image://static/images/wd-performance-24h-light.svg',
+                onclick: () => {
+                  this.timeSelected = '24h'
+                  this.getTimeRangeTime({ timeRange: '1'})
+                  this.repaitChart()
+                }
+              },
+              my3d: {
+                show: true,
+                title: '近3天',
+                icon: this.timeSelected == '3d'? 'image://static/images/wd-performance-3d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-3d-dark.svg': 'image://static/images/wd-performance-3d-light.svg',
+                onclick: () => {
+                  this.timeSelected = '3d'
+                  this.getTimeRangeTime({ timeRange: '3'})
+                  this.repaitChart()
+                }
+              },
+              my7d: {
+                show: true,
+                title: '近7天',
+                icon: this.timeSelected == '7d'? 'image://static/images/wd-performance-7d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-7d-dark.svg': 'image://static/images/wd-performance-7d-light.svg',
+                onclick: () => {
+                  this.timeSelected = '7d'
+                  this.getTimeRangeTime({ timeRange: '7'})
+                  this.repaitChart()
+                }
+              },
+              my30d: {
+                show: true,
+                title: '近30天',
+                icon: this.timeSelected == '30d'? 'image://static/images/wd-performance-30d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-30d-dark.svg': 'image://static/images/wd-performance-30d-light.svg',
+                onclick: () => {
+                  this.timeSelected = '30d'
+                  this.getTimeRangeTime({ timeRange: '30'})
+                  this.repaitChart()
+                }
+              },
+              myTableLine: {
+                  show: true,
+                  title: '表格',
+                  icon: 'image://static/images/wd-performance-table.svg',
+                  onclick: () => {
+                    if(this.lineTableLock) {
+                      return
+                    }
+                    this.lineTableLock = true
+                    this.genTableData(this.form)
+                    this.lineTable = 'table'
+                    this.$nextTick(() => {
+                      const tableHeight = document.querySelector('.wd-table-content').clientHeight
+                      this.tableConfig.tableHeight = tableHeight
+                      this.lineTableLock = false
+                    })
+                  }
+              }
+            }
             this.options.legend.data = legendData
             this.options.xAxis.min = this.beginTime
             this.options.xAxis.max = this.endTime
@@ -710,6 +860,121 @@
             this.$message.error(res.message);
           }
         })
+      },
+      changeToChart() {
+        if(this.lineTableLock) {
+          return
+        }
+        this.lineTableLock = true
+        this.lineTable = 'line'
+        // this.myChart.clear()
+        // this.myChart.setOption(this.options, true)
+        this.repaitChart().then(() => {
+          this.lineTableLock = false
+        }).catch(err => {
+          this.lineTableLock = false
+        })
+      },
+      repaitTable() {
+        widgetService.queryWidgetByName('performance', {
+          "beginTime": this.beginTime,
+          "endTime": this.endTime,
+          "config": this.settingData,
+          "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
+            "resourceClass": item.resourceClass,
+            "resourceId": item.resourceId,
+            "indicatorId": item.indicatorId,
+            "itemName": item.itemName,
+            "alias": item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            "unit": item.unit,
+            "key": item.keyValue,
+            "config": item.config
+            })
+          )
+        }).then(res => {
+          if(res.status == 200) {
+            const list = res.data[0].list
+            this.genTableData(list)
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+      },
+      genTableData(list) {
+        this.showTable = false
+        if(!list || list.length === 0 || this.itemId == null) {
+          this.page = []
+          this.pageCopy = []
+          this.tableConfig.columns[1].label = "值"
+          this.tableConfig.total = 0
+          this.tableConfig.sort = {}
+          return
+        }
+        list.forEach((item, index) => {
+          this.$set(item, 'itemId', index)
+        })
+        for(let item of list) {
+          if(item.itemId == this.itemId) {
+            this.page = item.data
+            this.pageCopy = JSON.parse(JSON.stringify(this.page))
+            this.tableConfig.columns[1].label = (item.unit != null && item.unit != '')? '值(' + item.unit + ')': '值'
+            this.tableConfig.total = this.page.length
+            console.log('this.tableConfig.total:', this.tableConfig.total);
+            this.orderPage('value', 'asc')
+            break
+          }
+        }
+        this.$nextTick(() => {
+          this.showTable = true
+        })
+      },
+      sortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.orderPage(sort.column, sort.order)
+      },
+      orderPage(orderColName, orderRank) {
+        if(this.pageCopy.length > 0) {
+          this.pageCopy.sort((a, b) => {
+            if(orderRank === 'desc') {
+              if(Number.isNaN(b[orderColName])) {
+                return b[orderColName] - a[orderColName]
+              } else {
+                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+              }
+            } else {
+              if(Number.isNaN(a[orderColName])) {
+                return a[orderColName] - b[orderColName]
+              } else {
+                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              }
+            }
+          })
+        } 
+      },
+      multiHandleSizeChange(val) {
+        this.tableConfig.pageSize = val;
+        this.tableConfig.pageNum = 1;
+      },
+      multiHandleCurrentChange(val) {
+        this.tableConfig.pageNum = val
+      },
+      tableTimeChange(v) {
+        if(v == 1) {
+          this.timeSelected = '24h'
+          this.getTimeRangeTime({ timeRange: '1'})
+        } else if(v == 3) {
+          this.timeSelected = '3d'
+          this.getTimeRangeTime({ timeRange: '3'})
+        } else if(v == 7) {
+          this.timeSelected = '7d'
+          this.getTimeRangeTime({ timeRange: '17'})
+        } else {
+          this.timeSelected = '30d'
+          this.getTimeRangeTime({ timeRange: '30'})
+        }
+        this.repaitTable()
       },
       toColorRgba(color, opacity) {
         // 16进制颜色值的正则
@@ -790,8 +1055,62 @@
     height: 100%;
     padding-left: 8px;
     padding-right: 8px;
-    padding-top: 8px;
+    padding-top: 3px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
+    .wd-table-wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      height: 100%;
+      .table-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 3px;
+        .front-sec {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+        }
+        .behind-sec {
+          display: flex;
+          align-items: center;
+          .time-selected {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            span {
+              font-size: 14px;
+              width: 36px;
+              height: 24px;
+              text-align: center;
+              line-height: 22px;
+              color: var(--basic-font-color);
+              border: 1px solid var(--dashboard-widget-item-border);
+              cursor: pointer;
+              &.active {
+                color: #39ADFF;
+                border: 1px solid #39ADFF;
+              }
+            }
+          }
+        }
+      }
+      .wd-table-content {
+        flex: 1;
+        overflow: auto;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container .static-table-wrapper{
+          border: 0 none;
+          &::before {
+            height: 0;
+          }
+          &::after {
+            width: 0;
+          }
+        }
+      }
+    }
   }
 </style>

@@ -126,7 +126,7 @@
       </hite-static-table>
     </div>
     <div class="pagination">
-      <el-pagination :key="$$random" ref="pagination" :page-sizes="[15, 30, 50, 100]" :layout="'total, sizes, prev, pager, next'"
+      <el-pagination :key="$$random" ref="pagination" :page-sizes="[15, 30, 50, 100]" :layout="paginationBrief?'total, sizes, prev, pager, next':'total, sizes, prev, pager, next, jumper'"
             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
           @size-change="onSizeChange" @current-change="onPageNumChange" style="position: absolute;" popper-class="select_bottom">
       </el-pagination>
