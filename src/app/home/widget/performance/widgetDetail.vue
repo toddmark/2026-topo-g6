@@ -14,7 +14,6 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="显示标题">
-                      <!-- <hite-checkbox v-model="form.showLabel"></hite-checkbox> -->
                       <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>

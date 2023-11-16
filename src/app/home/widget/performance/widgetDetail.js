@@ -284,7 +284,6 @@ export default {
     },
     confirmNewMetrics() {
       let selection = this.$refs.metricsItemsTable.getSelection();
-      console.log('confirmNewMetrics selection:', selection);
       if (selection == null) {
         this.$message({
           message: '请选择指标项',

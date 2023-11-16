@@ -9,7 +9,7 @@
           v-if="showTable"
         >
           <template v-slot:row="data">
-            <el-progress v-if="unit === '%'" :text-inside="true" :stroke-width="14" :percentage="data.row.value" status="success"></el-progress>
+            <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
             <span v-else>{{ data.row.value }}</span>
           </template>
         </hite-static-table>
@@ -116,10 +116,6 @@
           border: 0 none;
           &::before, &::after {
             height: 0;
-          }
-          .el-progress-bar__innerText {
-            vertical-align: baseline;
-            color: #262626;
           }
         }
       }
