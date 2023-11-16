@@ -63,6 +63,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: '个',
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               toolbox: {

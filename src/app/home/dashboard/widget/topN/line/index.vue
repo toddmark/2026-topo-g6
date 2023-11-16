@@ -62,6 +62,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: this.unit,
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               tooltip: {
@@ -93,15 +94,36 @@
                 type: 'category',
                 data: this.form.map(item => item.label),
                 axisLine: {
-                  show: false
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 }
               },
               yAxis: {
                 type: 'value',
                 axisLine: {
                   show: true,
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
                 },
                 axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   // formatter: function (value) {
                   //   if(parseFloat(value).toString() === "NaN") {
                   //     return value
@@ -114,6 +136,9 @@
                 type: 'line',
                 symbolSize: 4,
                 areaStyle: {},
+                label: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                },
                 data: this.form.map(im => ({
                   value: [im.label, im.value],
                   label: {

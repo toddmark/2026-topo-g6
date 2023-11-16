@@ -37,6 +37,7 @@
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
           _this.theme = e.newValue
+          _this.init()
         }
       })
     },
@@ -56,6 +57,7 @@
                 }
               })),
               label: {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
               }
             }]
@@ -64,6 +66,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: '个',
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               toolbox: {
@@ -83,14 +86,32 @@
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),
+                axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                },
                 axisLine: {
-                  show: false
-                }
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
               },
               yAxis: {
                 type: 'value',
                 minInterval: 1,
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value) {
                     if(parseFloat(value).toString() === "NaN") {
                       return value
@@ -123,6 +144,7 @@
                 }
               })),
               label: {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
               }
             }]

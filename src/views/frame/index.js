@@ -200,6 +200,9 @@ export default {
           animation: false,
           "symbolSize": 0,
           "smooth": false,
+          label: {
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+          },
           emphasis: {
             focus: 'series'
           },
@@ -207,6 +210,7 @@ export default {
         "bar": {
           barMaxWidth: 100,
           label: {
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
             align: 'center',
             position: 'top'
           }
@@ -220,6 +224,7 @@ export default {
             }
           },
           label: {
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
             position: 'inside'
           }
         },
@@ -233,6 +238,7 @@ export default {
           "axisLabel": {
             "show": true,
             "hideOverlap": true,
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
           },
           "splitLine": {
             "show": false,
@@ -247,6 +253,7 @@ export default {
           alignTicks: true,
           "axisLabel": {
             "show": true,
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
           },
           "splitLine": {
             "show": true,
@@ -280,6 +287,7 @@ export default {
           "axisLabel": {
             "show": true,
             "hideOverlap": true,
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
           },
           "splitLine": {
             "show": false,
@@ -293,7 +301,10 @@ export default {
         "title": {
           padding: [2, 15],
           left: 8,
-          top: 2
+          top: 2,
+          subtextStyle: {
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+          },
         },
         "legend": {
           type: 'scroll',

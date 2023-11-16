@@ -52,6 +52,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: '个',
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               toolbox: {
@@ -72,13 +73,37 @@
                 type: 'category',
                 data: this.form.map(item => item.label),
                 axisLine: {
-                  show: false
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 }
               },
               yAxis: {
                 type: 'value',
                 minInterval: 1,
+                axisLine: {
+                  show: true,
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value) {
                     if(parseFloat(value).toString() === "NaN") {
                       return value
@@ -90,6 +115,7 @@
               series: {
                 type: 'line',
                 label: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 },
                 data: this.form.map(item => item.count)

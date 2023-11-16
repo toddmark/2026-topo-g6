@@ -112,7 +112,7 @@
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
           _this.theme = e.newValue
-          _this.repaitChart()
+          _this.init()
         }
       })
     },
@@ -210,7 +210,8 @@
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
-                padding: [0, 10, 0, 0]
+                padding: [0, 10, 0, 0],
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               },
               nameGap: 15,
               position: 'left',
@@ -233,6 +234,7 @@
                 }
               },
               axisLabel: {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 formatter: value => {
                   if(parseFloat(value).toString() === "NaN") {
                     return value
@@ -247,6 +249,7 @@
               seriesData.push({
                 type: 'line',
                 name: JSON.parse(this.form[i].config).alias,
+                smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
                   color: this.$$colors[i]
@@ -286,6 +289,9 @@
                         // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
                         position: 'right',
                         offset : 50 * (unitIndx - 1),
                         axisLine: {
@@ -307,6 +313,7 @@
                           }
                         },
                         axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                           formatter: value => {
                             if(parseFloat(value).toString() === "NaN") {
                               return value
@@ -327,6 +334,9 @@
                         // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
                         position: 'right',
                         offset : 50 * (unitIndx - 1),
                         axisLine: {
@@ -348,6 +358,7 @@
                           }
                         },
                         axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                           formatter: value => {
                             if(parseFloat(value).toString() === "NaN") {
                               return value
@@ -362,8 +373,9 @@
                     }
                   }
                   seriesData.push({
-                    name: JSON.parse(item.config).alias,
                     type: 'line',
+                    name: JSON.parse(item.config).alias,
+                    smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
                       color: this.$$colors[index]
@@ -501,8 +513,13 @@
                 data: xAxisArr,
                 min: this.beginTime,
                 max: this.endTime,
+                axisLine: {
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
-                  // formatter: '{MM}-{dd} {hh}:{mm}'
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value, index) {
                       return utils.timestampToString(value, 'MM-dd HH:mm')
                   }
@@ -610,7 +627,8 @@
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
-                padding: [0, 10, 0, 0]
+                padding: [0, 10, 0, 0],
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               },
               nameGap: 15,
               position: 'left',
@@ -633,6 +651,7 @@
                 }
               },
               axisLabel: {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 formatter: value => {
                   if(parseFloat(value).toString() === "NaN") {
                     return value
@@ -645,8 +664,9 @@
             })
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
-                name: JSON.parse(this.form[i].config).alias,
                 type: 'line',
+                name: JSON.parse(this.form[i].config).alias,
+                smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
                   color: this.$$colors[i]
@@ -687,6 +707,9 @@
                         // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
                         position: 'right',
                         offset : 50 * (unitIndx - 1),
                         axisLine: {
@@ -708,6 +731,7 @@
                           }
                         },
                         axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                           formatter: value => {
                             if(parseFloat(value).toString() === "NaN") {
                               return value
@@ -728,6 +752,9 @@
                         // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
                         position: 'right',
                         offset : 50 * (unitIndx - 1),
                         axisLine: {
@@ -749,6 +776,7 @@
                           }
                         },
                         axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                           formatter: value => {
                             if(parseFloat(value).toString() === "NaN") {
                               return value
@@ -763,8 +791,9 @@
                     }
                   }
                   seriesData.push({
-                    name: JSON.parse(item.config).alias,
                     type: 'line',
+                    name: JSON.parse(item.config).alias,
+                    smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
                       color: this.$$colors[index]

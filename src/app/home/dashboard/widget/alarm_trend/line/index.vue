@@ -73,6 +73,7 @@
                 data: this.form[l].map(d => ({
                   value: [d.time, d.value],
                   label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                     show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   },
                 })),
@@ -91,6 +92,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: '个',
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               tooltip: {
@@ -122,8 +124,13 @@
                 boundaryGap: false,
                 min: this.beginTime,
                 max: this.endTime,
+                axisLine: {
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
-                  // formatter: '{MM}-{dd} {hh}:{mm}'
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value, index) {
                       return utils.timestampToString(value, 'MM-dd HH:mm')
                   }
@@ -132,7 +139,20 @@
               yAxis: {
                 type: 'value',
                 minInterval: 1,
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value) {
                     if(parseFloat(value).toString() === "NaN") {
                       return value
@@ -140,11 +160,6 @@
                     return Math.floor(100 * parseFloat(value)) / 100
                   }
                 },
-                splitLine: {
-                  lineStyle: {
-                    type: 'dashed'
-                  }
-                }
               },
               series: series
             }
@@ -176,6 +191,7 @@
                 data: this.form[l].map(d => ({
                   value: [d.time, d.value],
                   label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                     show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   },
                 })),

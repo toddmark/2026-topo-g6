@@ -60,6 +60,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: '个',
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               toolbox: {
@@ -80,13 +81,31 @@
                 type: 'category',
                 data: levelArr.map(l => this.levelEnumOptions[l]),
                 axisLine: {
-                  show: false
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 }
               },
               yAxis: {
                 type: 'value',
                 minInterval: 1,
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value) {
                     if(parseFloat(value).toString() === "NaN") {
                       return value
@@ -98,7 +117,11 @@
               series: {
                 type: 'line',
                 label: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                },
+                lineStyle: {
+                  color: '#F84040'
                 },
                 data: levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
               }

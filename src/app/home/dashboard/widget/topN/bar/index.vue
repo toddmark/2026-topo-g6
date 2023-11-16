@@ -38,6 +38,7 @@
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
           _this.theme = e.newValue
+          _this.init()
         }
       })
     },
@@ -65,6 +66,7 @@
                   color: '#2F8FFF'
                 },
                 label: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 }
               })),
@@ -74,6 +76,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: this.unit,
                 subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 },
               },
               tooltip: {
@@ -104,19 +107,35 @@
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),
+                axisLabel: {
+                  rotate: 50,
+                  width: 70,
+                  overflow: 'truncate',
+                  ellipsis: '...',
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                },
                 axisLine: {
-                  show: false
-                }
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
               },
               yAxis: {
                 type: 'value',
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
-                  // formatter: function (value) {
-                  //   if(parseFloat(value).toString() === "NaN") {
-                  //     return value
-                  //   }
-                  //   return Math.floor(100 * parseFloat(value)) / 100
-                  // }
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 }
               },
               series: series
@@ -151,6 +170,7 @@
                   color: '#2F8FFF'
                 },
                 label: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 }
               })),

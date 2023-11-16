@@ -174,6 +174,11 @@
                 data: xAxisArr,
                 min: this.form.beginTime,
                 max: this.form.endTime,
+                axisLine: {
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
                   // formatter: '{MM}-{dd} {hh}:{mm}'
                   formatter: function (value, index) {
