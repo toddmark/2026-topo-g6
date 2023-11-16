@@ -47,31 +47,42 @@ export default {
           let usedCount = 0
           this.form?.metaCount?.children?.length > 0 && this.form.metaCount.children.forEach(firstItem => {
             usedCount += firstItem.count
-            tableRowSpan.push({
-              rowIndex: currIndex,
-              rowspan: firstItem.children && firstItem.children.length > 0? firstItem.children.length: 1,
-              colspan: 1
-            })
             if(firstItem.children && firstItem.children.length > 0) {
               let firstChild = true
               firstItem.children && firstItem.children.forEach(secondItem => {
-                if(!firstChild) {
-                  tableRowSpan.push({
-                    rowIndex: currIndex,
-                    rowspan: 0,
-                    colspan: 0
+                // 如果已用节点数据不为0
+                if (secondItem.count !== 0) {
+                  // 设置第一行的跨行
+                  if(firstChild) {
+                    const filterLength = firstItem.children.filter((item) => item.count !== 0).length;
+                    tableRowSpan.push({
+                      rowIndex: currIndex,
+                      rowspan: filterLength > 0 ? filterLength : 1,
+                      colspan: 1
+                    })
+                  } else {
+                    tableRowSpan.push({
+                      rowIndex: currIndex,
+                      rowspan: 0,
+                      colspan: 0
+                    })
+                  }
+                  this.usedTable.push({
+                    resourceClass: firstItem.name,
+                    subResourceClass: secondItem.name,
+                    used: secondItem.count,
+                    sumTotal: firstItem.count
                   })
+                  currIndex++
+                  firstChild = false
                 }
-                this.usedTable.push({
-                  resourceClass: firstItem.name,
-                  subResourceClass: secondItem.name,
-                  used: secondItem.count,
-                  sumTotal: firstItem.count
-                })
-                currIndex++
-                firstChild = false
               })
             } else {
+              tableRowSpan.push({
+                rowIndex: currIndex,
+                rowspan: 1,
+                colspan: 1
+              })
               this.usedTable.push({
                 resourceClass: firstItem.name,
                 subResourceClass: null,
