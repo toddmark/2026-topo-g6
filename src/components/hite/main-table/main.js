@@ -191,13 +191,13 @@ export default {
                 }
                 ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
               } else if (col.options != undefined && col.options.length > 0) {
-                const ks = []
+                let arr = [];
                 for (let option of col.options) {
                   if (option.label.includes(this.search.keywords)) {
-                    ks.push(option.value)
+                    arr.push(option.value)
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
+                arr && arr.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: arr, condition: "or" })
               } else if (col.meta) {
                 const ks = []
                 for (let entry of Object.entries(this.resourceNameLabelMap)) {

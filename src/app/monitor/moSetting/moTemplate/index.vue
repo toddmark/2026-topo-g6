@@ -393,7 +393,8 @@
     .select-template {
       display: flex;
       justify-content: flex-start;
-      padding-right: 8px;
+      padding-right: 18px;
+      padding-left: 18px;
       label {
         white-space: nowrap;
         font-size: 14px;
