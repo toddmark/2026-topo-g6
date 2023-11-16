@@ -113,6 +113,11 @@ body.dark {
   --el-dialog__footer-bg: #363A43;
   --el-dialog__footer-border-top: #20242F;
 
+  //* progress-bar
+  --el-progress-bar__outer-bg: #4E525E;
+  --el-progress-bar__outer-border: 0 none;
+  --el-progress-bar__inner-border-radius: 100px;
+
   //* 滚动条
   --scrollbar-track-bg: #3B3F4B;
   --scrollbar-thumb-bg: #565D6F;

@@ -111,6 +111,11 @@ body.light {
   --el-dialog__footer-bg: #FFFFFF;
   --el-dialog__footer-border-top: #D9D9D9;
 
+  //* progress-bar
+  --el-progress-bar__outer-bg: #F0F3FB;
+  --el-progress-bar__outer-border: 1px solid #E2E6EF;
+  --el-progress-bar__inner-border-radius: 100px 100px 160px 100px;
+
   //* 滚动条
   --scrollbar-track-bg: #F2F2F2;
   --scrollbar-thumb-bg: #DCDCDC;
