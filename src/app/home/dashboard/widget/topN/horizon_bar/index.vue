@@ -105,7 +105,7 @@
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
               },
               grid: {
-                top: 60,
+                top: 40,
                 left: 20,
                 right: 50,
                 bottom: 20,
