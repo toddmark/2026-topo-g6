@@ -17,7 +17,7 @@ export default {
           { name: "ip", label: "IP", width:120, type:"router", router: {name: "trapDetail", params: "id"}}, 
           { name: "version", label: "版本", width: 80}, 
           { name: "type", label: "类型", type: "enum", enum: "generic_trap", width: 120 },
-          { name: "time", label: "接收时间", type: Date, width:180, widthFixed: true},
+          { name: "collectTime", label: "接收时间", type: Date, width:180, widthFixed: true},
         ],
         operation:{
           width: 60,
