@@ -45,7 +45,6 @@ export default {
       } else  {
         for(let i = 0; i < value.length; i++) {
           const valueItem = value[i]
-          console.log('valueItem:', valueItem);
           if(valueItem.resourceClass == null || valueItem.resourceClass == '') {
             callback(new Error('有资源类型漏选！'));
             break;

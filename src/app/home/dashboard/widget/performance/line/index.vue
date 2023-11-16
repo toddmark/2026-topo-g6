@@ -4,8 +4,8 @@
     <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
       <div class="table-header">
         <div class="front-sec">
-          <hite-select v-model="itemId" :options="itemOptions" style="width: 320px;"></hite-select>
-          <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;"></hite-radio-group>
+          <hite-select v-model="itemId" :options="itemOptions" style="width: 320px;" @change="itemIdChange"></hite-select>
+          <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group>
         </div>
         <div class="behind-sec">
           <div class="time-selected">
@@ -86,6 +86,7 @@
           pageNum: 1,
           pageSize: 15,
         },
+        tableList: [],
         page: [],
         pageCopy: [],
         showTable: true,
@@ -128,7 +129,7 @@
             "itemName": item.itemName,
             "alias": item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
             "unit": item.unit,
-            "key": item.keyValue,
+            "key": item.key,
             "config": item.config
             })
           )
@@ -448,7 +449,9 @@
                           return
                         }
                         this.lineTableLock = true
-                        this.genTableData(this.form)
+                        this.tableType = '1'
+                        this.tableList = this.form
+                        this.genTableData()
                         this.lineTable = 'table'
                         this.$nextTick(() => {
                           const tableHeight = document.querySelector('.wd-table-content').clientHeight
@@ -461,7 +464,6 @@
               },
               tooltip: {
                 formatter: function(params) {
-                  console.log('params:', params);
                   if(params == null) {
                     return ''
                   }
@@ -528,7 +530,7 @@
             "itemName": item.itemName,
             "alias": item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
             "unit": item.unit,
-            "key": item.keyValue,
+            "key": item.key,
             "config": item.config
             })
           )
@@ -844,7 +846,9 @@
                       return
                     }
                     this.lineTableLock = true
-                    this.genTableData(this.form)
+                    this.tableType = '1'
+                    this.tableList = this.form
+                    this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
                       const tableHeight = document.querySelector('.wd-table-content').clientHeight
@@ -874,14 +878,16 @@
         this.lineTable = 'line'
         // this.myChart.clear()
         // this.myChart.setOption(this.options, true)
-        this.repaitChart().then(() => {
-          this.lineTableLock = false
-        }).catch(err => {
-          this.lineTableLock = false
+        this.$nextTick(() => {
+          this.repaitChart().then(() => {
+            this.lineTableLock = false
+          }).catch(err => {
+            this.lineTableLock = false
+          })
         })
       },
       repaitTable() {
-        widgetService.queryWidgetByName('performance', {
+        widgetService.queryWidgetByName(this.tableType == '2'? 'performance_actual':'performance', {
           "beginTime": this.beginTime,
           "endTime": this.endTime,
           "config": this.settingData,
@@ -898,12 +904,18 @@
           )
         }).then(res => {
           if(res.status == 200) {
-            const list = res.data[0].list
-            this.genTableData(list)
+            this.tableList = res.data[0].list
+            this.genTableData()
           } else {
             this.$refs.errNotice.open(res.message)
           }
         })
+      },
+      tableTypeChange(type) {
+        this.repaitTable()
+      },
+      itemIdChange() {
+        this.genTableData()
       },
       beeperRepait() {
         if(this.lineTable == 'line') {
@@ -912,9 +924,9 @@
           this.repaitTable()
         }
       },
-      genTableData(list) {
+      genTableData() {
         this.showTable = false
-        if(!list || list.length === 0 || this.itemId == null) {
+        if(!this.tableList || this.tableList.length === 0 || this.itemId == null) {
           this.page = []
           this.pageCopy = []
           this.tableConfig.columns[1].label = "值"
@@ -922,16 +934,16 @@
           this.tableConfig.sort = {}
           return
         }
-        list.forEach((item, index) => {
+        this.tableList.forEach((item, index) => {
           this.$set(item, 'itemId', index)
         })
-        for(let item of list) {
+        for(let item of this.tableList) {
           if(item.itemId == this.itemId) {
             this.page = item.data
             this.pageCopy = JSON.parse(JSON.stringify(this.page))
             this.tableConfig.columns[1].label = (item.unit != null && item.unit != '')? '值(' + item.unit + ')': '值'
             this.tableConfig.total = this.page.length
-            this.orderPage('value', 'asc')
+            // this.orderPage('value', 'asc')
             break
           }
         }
@@ -980,7 +992,7 @@
           this.getTimeRangeTime({ timeRange: '3'})
         } else if(v == 7) {
           this.timeSelected = '7d'
-          this.getTimeRangeTime({ timeRange: '17'})
+          this.getTimeRangeTime({ timeRange: '7'})
         } else {
           this.timeSelected = '30d'
           this.getTimeRangeTime({ timeRange: '30'})
