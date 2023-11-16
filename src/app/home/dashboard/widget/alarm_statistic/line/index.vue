@@ -123,6 +123,21 @@
                 lineStyle: {
                   color: '#F84040'
                 },
+                areaStyle: {
+                  color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: this.toColorRgba('#F84040', 0.3) // 0% 处的颜色
+                    }, {
+                        offset: 1, color: this.toColorRgba('#F84040', 0) // 100% 处的颜色
+                    }],
+                    global: false // 缺省为 false
+                  }
+                },
                 data: levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
               }
             }
@@ -148,6 +163,31 @@
             this.$refs.errNotice.open(res.message)
           }
         })
+      },
+      toColorRgba(color, opacity) {
+        // 16进制颜色值的正则
+        const reg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/;
+        // 把颜色变成小写
+        let lColor = color.toLowerCase();
+        if (reg.test(lColor)) {
+            // 如果只有三位的值，需要转换成六位 #fff => #ffffff
+            if (lColor.length == 4) {
+                var colorNew = '#';
+                for (var i = 1; i < 4; i += 1) {
+                    colorNew += lColor.slice(i, i + 1).concat(lColor.slice(i, i + 1));
+                }
+                lColor = colorNew;
+            }
+            // 处理六位的颜色值，转为RGB格式
+            var colorChange = [];
+            for (var i = 1; i < 7; i += 2) {
+                colorChange.push(parseInt('0x' + lColor.slice(i, i + 2)));
+            }
+            var rgbaStr = 'rgba(' + colorChange.join(',') + ',' + opacity + ')';
+            return rgbaStr;
+        } else {
+            return lColor;
+        }
       },
       resize() {
         this.$nextTick(() => {
