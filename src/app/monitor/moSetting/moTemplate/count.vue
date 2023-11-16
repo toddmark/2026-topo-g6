@@ -1,6 +1,6 @@
 <template>
   <a v-show="count != '' && all != ''" @click="openSetting" style="color: #39adff">
-    <span style="margin-left: 4px">{{ count + ' / ' + all }}</span>
+    <span style="margin-left: 100px">已关联资源 {{ count + ' / ' + all }}</span>
     <svg-icon icon-class="setting" style="margin-left: 4px; width: 16px; height: 16px" class-name="setting" />
 
     <hite-dialog title="设置资源模板" :visible.sync="visible" width="1300px" height="70%">
