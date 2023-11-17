@@ -69,7 +69,10 @@ Vue.mixin({
     },
     $$random() {
       return this.randomName();
-    }
+    },
+    $$pageSize(){
+
+    },
   },
   methods: {
     $toPage(to, close) {

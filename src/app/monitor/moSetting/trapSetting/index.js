@@ -19,7 +19,7 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "trapSettingDetail", params: "id"}},
           { name: "version", label: "版本", width:80}, 
           { name: "enable", label: "状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:80}, 
-          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80},
+          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80}, 
         ],
         operation:{
           width: 150,

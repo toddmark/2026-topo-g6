@@ -73,7 +73,7 @@ export default {
           </span>
         </span>
       );
-      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')) {
+      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'device')) {
         res = (
           <span class="custom-tree-node">
             <span>{data.label} ({data.count})</span>
@@ -188,7 +188,7 @@ export default {
       })
     },
     validateDiscovery(data){
-      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'Device')) {
+      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'device')) {
         return true;
       }else{
         return false;
