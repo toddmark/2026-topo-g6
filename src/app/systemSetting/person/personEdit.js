@@ -36,6 +36,9 @@ export default {
         idCard: [
           { validator: validateIdCard, trigger: 'blur' }
         ],
+        departmentId: [
+          { required: true, message: '请选择部门', trigger: 'blur' }
+        ],
       },
       accountItems: null,
       dialogAccountVisible: false,
