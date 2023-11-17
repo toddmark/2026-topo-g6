@@ -13,7 +13,7 @@ export default {
         { name: "loginTime", label: "登录时间", type: Date},
         { name: "loginDuration", label: "登录时长", type: "template", search: false }],
         operation: {
-          actions: [{ name: "delete", label: "退出", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
+          actions: [{ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
           width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
