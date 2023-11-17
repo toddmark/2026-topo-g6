@@ -2,7 +2,6 @@ import { topoNodeData } from "../constant";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
-  console.log("🚀 ~ nodesToServer ~ g6NodesData:", g6NodesData)
   const result = [];
   g6NodesData.forEach((item) => {
     const notTrueNodeIds = ["floatImgNode"];
@@ -282,7 +281,9 @@ const combosToServer = (g6CombosData) => {
     const { x, y, width, height, img, label, type, id } = item.getModel();
 
     let tempItem = {
-      ...item.getModel()
+      ...item.getModel(),
+      x: parseInt(x),
+      y: parseInt(y),
     };
 
     if (id.includes("temp")) {
@@ -323,7 +324,7 @@ const combosToServer = (g6CombosData) => {
     } else if (tempItem.parentId === undefined || tempItem.parentId === null) {
       tempItem.parentId = 0;
     }
-
+    console.log('combosToServer', tempItem.id, tempItem.x, tempItem.y);
     result.push(tempItem);
   })
 
@@ -336,7 +337,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     if (item.type !== "group") {
       return;
     }
-    const { id, collapsed, config, showLabel } = item;
+    const { id, collapsed, config, showLabel, x, y } = item;
 
     let combo = {
       ...item,
@@ -363,6 +364,12 @@ const combosToG6 = (serverCombosData, topoConfig) => {
       combo.parentId = combo.parentId.toString();
     }
 
+    // 非常重要的偏移修复，不要乱动！
+    // http://192.168.7.24:8585/browse/NMS2-720
+    if (combo.parentId === 0) {
+      combo.x += 15;
+      combo.y -= 60;
+    }
     result.push(combo);
   });
 

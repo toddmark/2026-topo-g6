@@ -13,8 +13,8 @@ const tooltip = () => {
         return false;
       }
       const model = evt.item.getModel();
-      if (evt.target.cfg.name === 'node-image-shape' && model.resourceId) {
-        if (model.config.tipInfo?.length) {
+      if (['node-image-shape', 'edge-shape'].includes(evt.target.cfg.name) && model.resourceId) {
+        if (model.config?.tipInfo?.length) {
           return true;
         }
       }
@@ -43,7 +43,7 @@ const tooltip = () => {
 
         try {
           config.tipInfo.forEach(item => {
-            if(item.checked) {
+            if (item.checked) {
               liHtml += renderLiItem(item);
             }
           })

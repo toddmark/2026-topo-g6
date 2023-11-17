@@ -99,7 +99,8 @@ export const editCategory = (params) => {
 
 // 监控中心--拓扑图 读取区别数
 export const countDiff = (id, rules, ids) => {
-  let params = { resourceIdList: ids,
+  let params = {
+    resourceIdList: ids,
     syncRule: rules
   }
   return monitorRequest({
@@ -111,11 +112,21 @@ export const countDiff = (id, rules, ids) => {
 
 // 监控中心--拓扑图 读取区别
 export const getDiff = (id, rules, ids) => {
-  let params = { resourceIdList: ids,
+  let params = {
+    resourceIdList: ids,
     syncRule: rules
   }
   return monitorRequest({
     url: '/api/v1/monitor/topology/getSyncResourceList/' + id,
+    method: 'POST',
+    data: params
+  })
+}
+
+//通过资源ID查询关联的链路
+export const getLineListByResourceId = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/getLineListByResourceId',
     method: 'POST',
     data: params
   })

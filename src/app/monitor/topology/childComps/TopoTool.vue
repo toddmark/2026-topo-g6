@@ -235,8 +235,7 @@
         @select="handleSelect"
       >
         <template slot-scope="{ item }">
-          <span class="label">{{ item.label }}</span>
-          <span class="id">({{ item.id }})</span>
+          <span :title="`${item.label}`" class="label">{{ item.label }}</span>
         </template>
         <el-button
           @click="clickToolItem('search')"
@@ -358,7 +357,6 @@ export default {
       this.$emit("emitToolsClick", this, type);
     },
     activeChangeColor(val) {
-      console.log("🚀 ~ activeChangeColor ~ val:", val);
       this.toolConfig.labelColor = val;
       this.clickToolItem("labelColor");
     },
@@ -380,8 +378,13 @@ export default {
     querySearch(queryString, cb) {
       const suggestList = this.graph.getNodes().map((item) => {
         const model = item.getModel();
-        return { label: model.label, id: model.id };
+        return { label: model.label, id: model.id, type: item.getType() };
       });
+      const suggestListEdges = this.graph.getEdges().map((item) => {
+        const model = item.getModel();
+        return { label: model.label, id: model.id, type: item.getType() };
+      });
+      suggestList.push(...suggestListEdges);
       const results = queryString
         ? suggestList.filter(this.createFilter(queryString))
         : suggestList;
@@ -399,9 +402,15 @@ export default {
     handleSelect(e) {
       const nodeId = e.id;
       this.searchLabel = e.label;
-      const item = this.graph.find("node", (node) => {
+      let item = this.graph.find("node", (node) => {
         return node.get("model").id === nodeId && node.getModel().showLabel;
       });
+
+      if (!item) {
+        item = this.graph.find("edge", (edge) => {
+          return edge.get("model").label === this.searchLabel;
+        });
+      }
 
       if (!item) {
         this.$message.error("没有找到");
@@ -411,6 +420,13 @@ export default {
       const nodes = this.graph.getNodes();
       if (nodes.length > 0) {
         nodes.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const edges = this.graph.getEdges();
+      if (edges.length > 0) {
+        edges.forEach((item) => {
           item.setState("selected", false);
         });
       }

@@ -28,7 +28,7 @@ const TopoNode = (options) => {
         img = img || 'topology_node_default';
         if (showHalo && resourceId) {
           const { type, option } = config.performance;
-          console.log("🚀 ~ draw ~ config:", config.performance)
+
           let color = "";
           if (type === 'range') {
             const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];

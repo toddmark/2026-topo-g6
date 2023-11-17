@@ -6,7 +6,7 @@ export default {
   components: { formBody },
   model: {
     prop: ["value"],
-    event: ["change"],
+    event: ["change", "confirm"],
   },
   props: {
     value: {},
@@ -245,6 +245,7 @@ export default {
         this.data = JSON.parse(JSON.stringify(this.select.item));
       }
       this.closeSelect();
+      this.$emit("confirm", this.data.id, this.data);
     },
     closeSelect() {
       this.select.item = null;

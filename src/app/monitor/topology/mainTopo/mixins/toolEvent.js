@@ -184,9 +184,14 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
-          const item = this.graph.find('node', (node) => {
+          let item = this.graph.find('node', (node) => {
             return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
           });
+          if(!item) {
+            item = this.graph.find('edge', (edge) => {
+              return edge.get('model').label === topoToolVue.searchLabel;
+            })
+          }
           if (!item) {
             this.$message.error("没有找到");
             return;

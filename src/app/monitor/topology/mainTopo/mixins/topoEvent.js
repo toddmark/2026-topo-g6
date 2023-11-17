@@ -7,6 +7,53 @@ import { edgesToServer, isFloatImgById } from "../../g6Assets/utils";
 export default {
   methods: {
 
+    getTipInfo(evt) {
+      const { item } = evt;
+      const { id } = item.getModel();
+
+      const { config, resourceId } = item.getModel();
+      const mode = this.graph.getCurrentMode();
+      if (resourceId && mode === 'default' && config?.tipInfo) {
+        try {
+          const params = config.tipInfo.map(item => {
+            return item.name
+          });
+          service.getData(resourceId, params).then(res => {
+            const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+            const liItems = tooltipDom.children[0]?.children;
+
+            if (res.data) {
+              liItems && liItems.forEach(item => {
+                const name = item.getAttribute('data-attr');
+                const valueDom = item.getElementsByClassName('value')[0];
+                if (name.includes('Usage')) {
+                  // render progressbar
+                  const numValue = parseInt(res.data[name]) || 0;
+                  const progressHTML = `<div style="width: 170px;"
+                    class="el-progress el-progress--line is-success el-progress--text-inside"
+                  >
+                    <div class="el-progress-bar">
+                      <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
+                        <div class="el-progress-bar__inner" style="width: ${numValue}%;">
+                          <div class="el-progress-bar__innerText" style="color: #fff;">
+                            ${numValue}%
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>`;
+                  valueDom.innerHTML = progressHTML;
+                } else {
+                  valueDom.innerHTML = res.data[name];
+                }
+              })
+            }
+          })
+        } catch (error) {
+          console.error("node:mouseenter ~ error:", error)
+        }
+      }
+    },
 
     aftercreateedge() {
       // return;
@@ -129,48 +176,7 @@ export default {
         graph.setItemState(item, "hover", true);
 
         // 处理 tooltip 中的数据展示
-        const { config, resourceId } = item.getModel();
-        const mode = graph.getCurrentMode();
-        if (resourceId && mode === 'default' && config.tipInfo) {
-          try {
-            const params = config.tipInfo.map(item => {
-              return item.name
-            });
-            service.getData(resourceId, params).then(res => {
-              const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-              const liItems = tooltipDom.children[0]?.children;
-
-              if (res.data) {
-                liItems && liItems.forEach(item => {
-                  const name = item.getAttribute('data-attr');
-                  const valueDom = item.getElementsByClassName('value')[0];
-                  if (name.includes('Usage')) {
-                    // render progressbar
-                    const numValue = parseInt(res.data[name]) || 0;
-                    const progressHTML = `<div style="width: 170px;"
-                    class="el-progress el-progress--line is-success el-progress--text-inside"
-                  >
-                    <div class="el-progress-bar">
-                      <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
-                        <div class="el-progress-bar__inner" style="width: ${numValue}%;">
-                          <div class="el-progress-bar__innerText" style="color: #fff;">
-                            ${numValue}%
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>`;
-                    valueDom.innerHTML = progressHTML;
-                  } else {
-                    valueDom.innerHTML = res.data[name];
-                  }
-                })
-              }
-            })
-          } catch (error) {
-            console.error("node:mouseenter ~ error:", error)
-          }
-        }
+        this.getTipInfo(evt);
 
         // const edges = item.getEdges();
         // edges.forEach((edge) => {
@@ -228,7 +234,6 @@ export default {
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
         const { item: node } = evt;
-        console.log("🚀 ~ graph.on ~ node:", node, this.graph)
         if (currentMode === "default") {
           // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
@@ -273,6 +278,17 @@ export default {
           this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
         }
+      });
+
+      graph.on("edge:mouseenter", (evt) => {
+        this.getTipInfo(evt);
+      })
+
+      graph.on("edge:mouseleave", (evt) => {
+        const { item } = evt;
+        const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+        // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
+        tooltipDom.innerHTML = '';
       });
 
       graph.on("combo:click", (evt) => {

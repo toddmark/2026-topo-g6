@@ -14,14 +14,22 @@
         :style="renderBackgroundImg()"
       ></div>
     </div>
-    <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" />
+    <RightAttrBox
+      ref="rightAttrBox"
+      @updateNodeInfo="updateNodeInfo"
+      :autoConnectEdge="autoConnectEdge"
+    />
 
     <!-- 弹窗组件 -->
     <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
     <SyncVue
       ref="syncDialog"
       :id="currentTopoId"
-      :topoKit="{ graph: this.graph, syncSet: this.syncSet , topoConfig: this.config }"
+      :topoKit="{
+        graph: this.graph,
+        syncSet: this.syncSet,
+        topoConfig: this.config,
+      }"
       @add="setDiffCount"
     />
     <BackgroundSetVue
@@ -73,7 +81,12 @@ import {
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
-import { getTopology, topologySave, countDiff } from "@/api/topology";
+import {
+  getTopology,
+  topologySave,
+  countDiff,
+  getLineListByResourceId,
+} from "@/api/topology";
 
 const originConfigInit = {
   canvasX: 0,
@@ -464,7 +477,6 @@ export default {
           this.loading = false;
         }
       });
-      // after save
     },
 
     addEdge(value) {
@@ -716,6 +728,64 @@ export default {
           }
         });
       }
+    },
+
+    autoConnectEdge(resourceId, nodeId) {
+      const currentResource = this.graph
+        .getNodes()
+        ?.filter((item) => item.getModel().resourceId)
+        .reduce((acc, cur, i) => {
+          const model = cur.getModel();
+          acc[model.resourceId] = model.id;
+          return acc;
+        }, {});
+      getLineListByResourceId({
+        resourceId,
+      }).then((res) => {
+        const trulyLines = res.data;
+        trulyLines?.forEach((item) => {
+          let needCreateEdge = false;
+          let newEdge = {
+            id: `temp_${(Math.random() + 1)
+              .toString(36)
+              .substring(7)}_${new Date().getSeconds()}`,
+            type: "line",
+            style: {
+              lineWidth: 1,
+              stroke: "#5dbc50",
+            },
+            label: item.label,
+            labelCfg: {
+              style: {
+                fill: this.config.labelColor,
+              },
+            },
+            resourceId: item.id,
+            resourceClass: item.metaClass,
+          };
+
+          if (Object.keys(currentResource).includes(item.fromId.toString())) {
+            needCreateEdge = true;
+            newEdge.source = currentResource[item.fromId.toString()];
+            newEdge.target = nodeId;
+          }
+
+          if (Object.keys(currentResource).includes(item.toId.toString())) {
+            needCreateEdge = true;
+            newEdge.source = nodeId;
+            newEdge.target = currentResource[item.toId.toString()];
+          }
+
+          const nodeItem = this.graph.findById(nodeId);
+          const existedIds = nodeItem
+            .getEdges()
+            .map((item) => item.getModel().resourceId);
+
+          if (needCreateEdge && !existedIds.includes(item.id)) {
+            this.graph.addItem("edge", newEdge);
+          }
+        });
+      });
     },
   },
   watch: {

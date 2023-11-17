@@ -32,7 +32,8 @@
         <span class="label">指标类型</span>
         <hite-select v-model="currentValue.option" @change="changeCurrentColor">
           <el-option
-            v-for="option in config.options"
+            v-for="(option, index) in config.options"
+            :key="index + option.value"
             :value="option"
             :label="option.value"
           >
@@ -196,7 +197,7 @@ export default {
     },
 
     changeCurrentColor(val) {
-      console.log("🚀 ~ changeCurrentColor ~ val:", val)
+      console.log("🚀 ~ changeCurrentColor ~ val:", val);
       // const typeObj = this.data.filter((item) => item.name === val)[0];
       // if (typeObj) {
       //   this.currentValue.color = typeObj.components;

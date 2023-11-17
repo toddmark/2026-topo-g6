@@ -20,7 +20,7 @@ export default {
           items = items.concat(nodes)
         }
         if (type === 'edge') {
-          const edges = getEdges(this);
+          const edges = getEdges(this, event.item);
           items = items.concat(edges)
         }
         if (items.length === 0) {

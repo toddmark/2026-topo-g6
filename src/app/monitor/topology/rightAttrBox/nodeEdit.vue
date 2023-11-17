@@ -75,6 +75,7 @@
             <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"
+              @confirm="resourceConfirm"
               meta="Resource"
               ignore="Subnet,Link"
             ></resource-picker>
@@ -90,7 +91,10 @@
             >
             </el-switch>
           </el-form-item>
-          <el-form-item v-if="form.resourceId && form.showHalo" label="性能指标">
+          <el-form-item
+            v-if="form.resourceId && form.showHalo"
+            label="性能指标"
+          >
             <indicator-config
               v-if="form.resourceId"
               :value="form.config.performance"
@@ -167,7 +171,7 @@ import service from "@/api/display/indicator.js";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
-import { getCategoryTree } from "@/api/topology";
+import { getCategoryTree,  } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 
 export default {
@@ -283,6 +287,7 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
+      console.log("🚀 ~ resourceChange ~ id, val:", id, val)
       const { metaClass, icon, label } = val;
       this.updateTipInfo(metaClass);
       if (id === undefined) {
@@ -290,6 +295,7 @@ export default {
         this.form.resourceClass = "";
       } else {
         this.form.resourceClass = metaClass;
+        this.form.resourceId = id;
       }
 
       if (this.form.label.includes("未命名")) {
@@ -301,8 +307,10 @@ export default {
           this.form.label = label;
         }
       }
-
       this.updateNodeInfo();
+    },
+    resourceConfirm(id, val) {
+      this.$attrs.autoConnectEdge(id, this.form.id);
     },
     performanceSet(val) {
       if (val) {
@@ -377,7 +385,7 @@ export default {
           } else {
             this.tipInfoTreeData = serverData;
           }
-          this.$refs.tipInfoList.setCheckedKeys(this.tipInfoTreeData);
+          this.$refs.tipInfoList?.setCheckedKeys(this.tipInfoTreeData);
         }
       });
     },

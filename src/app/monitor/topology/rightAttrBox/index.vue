@@ -5,6 +5,7 @@
         v-if="editType === 'node'"
         ref="nodeEdit"
         @updateNodeInfo="updateNodeInfo"
+        v-bind="$attrs"
       />
       <EdgeEditVue
         v-if="editType === 'edge'"
