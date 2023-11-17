@@ -22,7 +22,7 @@
                 type="primary"
                 permission="sso:session:del"
                 @click="sessionExitAll"
-                >强制退出</hite-permission-button
+                >强退</hite-permission-button
               >
             </div>
           </div>
