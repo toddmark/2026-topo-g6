@@ -1,5 +1,6 @@
 import orgService from '@/api/systemSetting/org/orgService';
 import personService from '@/api/systemSetting/person/personService.js';
+import { markNodeLevel } from "@/utils/tree";
 
 export default {
     name: "org",
@@ -68,7 +69,7 @@ export default {
       init() {
         orgService.queryOrgTree().then(res => {
           if(res.status === 200) {
-            this.treeData = res.data
+            this.treeData = markNodeLevel({ root: res.data });
             if(this.treeData && this.treeData.length > 0) {
               this.currId = this.treeData[0].id
               orgService.queryOrgInfo(this.currId).then(res => {
@@ -143,7 +144,7 @@ export default {
       getData() {
         return orgService.queryOrgTree().then(res => {
           if(res.status === 200) {
-            this.treeData = res.data
+            this.treeData = markNodeLevel({ root: res.data });
           } else {
             this.$message.error(res.message);
           }
@@ -361,7 +362,7 @@ export default {
               this.edite && (
                 <span class="node-btns">
                   <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />
-                  <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />
+                  {data.level > 1 && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />}
                 </span>
               )
             }
