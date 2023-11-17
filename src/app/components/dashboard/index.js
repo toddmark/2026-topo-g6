@@ -33,6 +33,7 @@ import LldpDialog from '@/app/home/dashboard/widget/lldp/dialog.vue'
 import LldpChart from '@/app/home/dashboard/widget/lldp/chart.vue'
 import Port_panelDialog from '@/app/home/dashboard/widget/port_panel/dialog.vue'
 import Port_panelChart from '@/app/home/dashboard/widget/port_panel/chart.vue'
+
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -89,7 +90,7 @@ export default {
   },
   computed: {
   },
-  data(){
+  data() {
     return {
       currItem: null,
       rowHeight: 50,
@@ -103,7 +104,7 @@ export default {
     this.init()
   },
   mounted() {
-    const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
+    const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
     const scaleRatio = contextWidth / 1400
     this.rowHeight = Math.floor(scaleRatio * 50)
     window.addEventListener('resize', this.resize)
@@ -117,7 +118,7 @@ export default {
   activated() {
     this.showWdList = true
     this.$nextTick(() => {
-      const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
+      const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
       const scaleRatio = contextWidth / 1400
       this.rowHeight = Math.floor(scaleRatio * 50)
       window.addEventListener('resize', this.resize)
@@ -129,18 +130,18 @@ export default {
   },
   methods: {
     init() {
-      if(this.boardName != null && this.boardName != '') {
+      if (this.boardName != null && this.boardName != '') {
         this.handleItem(this.boardName)
       }
     },
     handleItem(name) {
       dashboardService.queryDashboardByName(name).then(res => {
-        if(res.status == 200) {
-          if(res.data) {
+        if (res.status == 200) {
+          if (res.data) {
             this.currItem = res.data
-            if(this.currItem && this.currItem.widgets) {
+            if (this.currItem && this.currItem.widgets) {
               this.widgets = this.currItem.widgets
-              for(let w of this.widgets){
+              for (let w of this.widgets) {
                 Object.assign(w.config, this.config)
                 w.i = w.name + randomName(16);
                 this.$set(w, 'w', w.width)
@@ -164,7 +165,7 @@ export default {
     },
     resize() {
       this.$nextTick(() => {
-        const contextWidth = document.querySelector('#dm'+this.dashboardMetaId).offsetWidth
+        const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })

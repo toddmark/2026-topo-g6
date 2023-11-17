@@ -1,5 +1,5 @@
 <template>
-  <div class="main-topo-container">
+  <div class="main-topo-container" ref="topoContainer">
     <TopoTool
       ref="topoTool"
       @emitToolsClick="emitToolsClick"
@@ -105,6 +105,12 @@ const originConfigInit = {
 export default {
   name: "MainTopoIndex",
   mixins: [emitToolsClick, topoEvent, contextmenu],
+  props: {
+    mode: {
+      type: String,
+      default: "",
+    },
+  },
   components: {
     TopoTool,
     RightAttrBox,
@@ -225,7 +231,7 @@ export default {
         size: [200, 150],
         className: "topo-tools-minimap",
       });
-
+console.log('mode',this.mode);
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
       if (this.graph) {
@@ -243,10 +249,14 @@ export default {
         }
         return allowDrop;
       };
+      const adjustSize = {
+        width: this.$refs.topoContainer.clientWidth,
+        height: this.$refs.topoContainer.clientHeight - 40,
+      };
       this.graph = new G6.Graph({
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-        width: 1420, // Number，必须，图的宽度
-        height: 820, // Number，必须，图的高度
+        width: adjustSize.width, // Number，必须，图的宽度
+        height: adjustSize.height, // Number，必须，图的高度
 
         groupByTypes: false,
         linkCenter: true,
@@ -802,6 +812,7 @@ export default {
 .main-topo-container {
   position: relative;
   width: 100%;
+  height: 100%;
   overflow: hidden;
   .topo-graph {
     width: 100%;

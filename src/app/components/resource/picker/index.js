@@ -6,7 +6,7 @@ export default {
   components: { formBody },
   model: {
     prop: ["value"],
-    event: ["change", "confirm"],
+    event: ["change"],
   },
   props: {
     value: {},

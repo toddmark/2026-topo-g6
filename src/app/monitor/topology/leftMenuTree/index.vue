@@ -297,7 +297,7 @@ export default {
 
     clickDelete(data) {
       if (data.children.length > 0) {
-        this.$message.error("该文件夹下存在拓扑图无法删除");
+        this.$message.error("当前文件夹下存在子级无法删除！");
         return;
       }
       this.$confirm("此操作将永久删除, 是否继续?", "提示", {

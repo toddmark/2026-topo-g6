@@ -34,6 +34,8 @@ import LldpDialog from './widget/lldp/dialog.vue'
 import LldpChart from './widget/lldp/chart.vue'
 import Port_panelDialog from './widget/port_panel/dialog.vue'
 import Port_panelChart from './widget/port_panel/chart.vue'
+import TopologyDialog from './widget/topology/dialog.vue'
+import TopologyChart from './widget/topology/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -76,6 +78,8 @@ export default {
     LldpChart,
     Port_panelDialog,
     Port_panelChart,
+    TopologyChart,
+    TopologyDialog,
   },
   props:{
     type: {}
@@ -106,9 +110,9 @@ export default {
       widgetTableConfig: {
         selectMode: "single",
         columns:[
-          { name: "label", label: "面板名称", width:120}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
-          { name: "version", label: "版本", width:80}, 
+          { name: "label", label: "面板名称", width:120},
+          { name: "description", label: "描述", width:150, sortable:false},
+          { name: "version", label: "版本", width:80},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -390,7 +394,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => {    
+      }).then(() => {
         dashboardService.delDashboard([item.id]).then(res => {
           if(res.status === 200) {
             this.$message({
@@ -417,7 +421,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     dialogDel() {
@@ -677,7 +681,21 @@ export default {
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
+      } else if(this.currWidget.name === 'topology') {
+        this.$refs.topologyDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
       }
+
       this.beChanged = true
     },
     delWidget(item) {
