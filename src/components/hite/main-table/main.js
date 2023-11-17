@@ -80,7 +80,7 @@ export default {
         this.config.pageNum = 1;
       }
       if (this.config.pageSize == null) {
-        this.$set(this.config, "pageSize", 15);
+        this.$set(this.config, "pageSize", this.$$pageSizes[0]);
       }
       this.sort = this.config.sort;
     },
@@ -109,7 +109,7 @@ export default {
     reloadData() {
       // this.config.pageNum = 1
       if (this.config.pageSize == null) {
-        this.$set(this.config, "pageSize", 15);
+        this.$set(this.config, "pageSize", this.$$pageSizes[0]);
       }
       this.loadPage();
     },
@@ -171,7 +171,7 @@ export default {
     loadPage() {
       let config = {
         pageNum: this.config.pageNum || 1,
-        pageSize: this.config.pageSize || 15,
+        pageSize: this.config.pageSize || this.$$pageSizes[0],
         filters: [],
         order: "",
       }
