@@ -322,10 +322,8 @@ export default {
           }
 
           this.currIndicatorRow.indicatorId = this.newMetricsForm.indicatorId
-          this.currIndicatorRow.itemName = selection.name
-        
+          this.currIndicatorRow.itemName = selection.name 
           const indicator = this.indicatorPage.find(item => item.id == this.newMetricsForm.indicatorId)
-
           this.currIndicatorRow.config.nameLabel = indicator.label
           this.currIndicatorRow.config.indicatorType = indicator.type
           this.currIndicatorRow.config.itemNameLabel = selection.label

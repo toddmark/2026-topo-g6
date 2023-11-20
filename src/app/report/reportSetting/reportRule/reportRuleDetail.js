@@ -30,7 +30,7 @@ export default {
         nextTime: "",
         num: 0,
         reportTemplateId: null,
-        reportType: "",
+        reportType: "HTML",
         status: "",
         exportType: [],
         description: "",

@@ -4,11 +4,11 @@
       <div class="left-content">
         <slot name="leftside"></slot>
       </div>
-      <div class="switch-div" @click="closeLeft">
+      <div class="switch-div" @mouseover="switchEnter" @mouseout="switchLeave"  @click="closeLeft">
         <svg-icon
           :icon-class="switchIcon"
           :key="switchIcon"
-          style="width: 10px; height: 120px;"
+          style="width: 10px; height: 120px; margin-left: -1px;"
         />
       </div>
     </div>
@@ -38,7 +38,7 @@ export default {
     return {
       $pageDirty: false,
       isUnfold: true, // 是否展开状态
-      switchIcon: 'to-left',
+      switchIcon: this.$$theme == 'dark'? 'to-left-dark': 'to-left-light',
     }
   },
   created() { },
@@ -48,8 +48,14 @@ export default {
   methods: {
     closeLeft() {
       this.isUnfold = !this.isUnfold
-      this.switchIcon = this.isUnfold? 'to-left': 'to-right'
+      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'): (this.$$theme == 'dark'? 'to-right-dark': 'to-right-light')
     },
+    switchEnter() {
+      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-hover-dark': 'to-left-hover-light'): (this.$$theme == 'dark'? 'to-right-hover-dark': 'to-right-hover-light')
+    },
+    switchLeave() {
+      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'): (this.$$theme == 'dark'? 'to-right-dark': 'to-right-light')
+    }
   },
 }
 </script>

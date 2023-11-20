@@ -153,7 +153,7 @@ export default {
             portType: 1,
             data: {}
           }
-          devicePanelService.getPortData(this.settingData.resourceId, model.portData.ifIndex).then(res => {
+          devicePanelService.getPortData(this.settingData.resourceId, model.portData.index).then(res => {
             if(res.status == 200) {
               const data = res.data
               let portData = {}
@@ -165,6 +165,7 @@ export default {
               const liHtml = this.fetchTooltipMenu(model.portType, portData);
               const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
               if(tooltipDoms && tooltipDoms.length > 0) {
+                const tooltipDomsLen = tooltipDoms.length
                 let tooltipDom = null
                 for(let i = tooltipDomsLen-1; i >= 0; i--) {
                   const ul = tooltipDoms[i].getElementsByTagName("ul")[0]

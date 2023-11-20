@@ -9,7 +9,7 @@
           v-if="showTable"
         >
           <template v-slot:row="data">
-            <span v-if="data.column.name == 'bandWidth'">{{ parseInt(data.row.bandWidth * 100 / 1048576) / 100  }}</span>
+            <span v-if="data.column.name == 'bandWidth'">{{ parseInt(data.row.bandWidth * 100 / 1000000) / 100  }}</span>
           </template>
         </hite-static-table>
       </div>
