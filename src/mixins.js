@@ -596,6 +596,18 @@ Vue.mixin({
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);
     },
+    __formatUnit(value, unit, defalutValue){
+      //echo todo 没写完
+      if(unit == null || unit == ""){
+        return value;
+      }else{
+        let str = "";
+        if(value == null){
+        }else{
+        }
+        return str;
+      }
+    },
     randomName(length, chars) {
       if (!length) {
         length = 8;
