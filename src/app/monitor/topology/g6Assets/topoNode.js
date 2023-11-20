@@ -49,7 +49,7 @@ const TopoNode = (options) => {
             }
           }
           if (type === 'options') {
-            color = option.color;
+            color = option?.color || '#66bc57';
           }
           console.log('color',color, type, config);
           group.addShape('circle', {
