@@ -144,7 +144,6 @@ export default {
     batchSetThis() {
       let selection = this.$refs.table.getSelection();
       if (selection != null && selection.length > 0) {
-        debugger;
         this.update(this.template.id, selection);
       } else {
         this.$warn("请选择资源!");
