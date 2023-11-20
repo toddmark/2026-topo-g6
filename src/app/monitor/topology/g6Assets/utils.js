@@ -122,6 +122,7 @@ const edgesToServer = (g6EdgesData) => {
     } else if (source.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempFromId = source;
+      delete tempLine.fromId;
     }
 
     // target
@@ -130,6 +131,7 @@ const edgesToServer = (g6EdgesData) => {
     } else if (target.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempToId = target;
+      delete tempLine.toId;
     }
 
     // id

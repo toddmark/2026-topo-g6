@@ -30,7 +30,7 @@
           </el-table-column>
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column show-overflow-tooltip v-if="column.hidden != true" :key="index"
+          <el-table-column :show-overflow-tooltip="column.type != 'template' && column.type != 'input'" v-if="column.hidden != true" :key="index"
             :sortable="column.sortable == 'auto'? true : ( column.sortable == false ? false: 'custom')" :prop="column.name" :fixed="column.fixed"
             :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
             :type="column.type == 'expand' ? 'expand' : null" :class-name="column.type === 'router'? 'router-tool-tip-color': ''">

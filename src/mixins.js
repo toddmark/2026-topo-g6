@@ -508,6 +508,7 @@ Vue.mixin({
         time2 = parseInt(new Date().getTime());
       }
       let now = Math.floor((time2 - time1) / 1000);
+      let d = 0;
       let h = 0;
       let m = 0;
       let s = 0;
@@ -516,12 +517,23 @@ Vue.mixin({
       } else if (3600 > now && now >= 60) {
         m = Math.floor(now / 60)
         s = (now - m * 60)
-      } else if (now >= 3600) {
+      } else if (86400 > now && now >= 3600) {
         h = Math.floor(now / 3600)
         m = Math.floor((now - h * 3600) / 60)
         s = now - h * 3600 - m * 60
+      } else if (now >= (86400)) {
+        d = Math.floor(now / 86400)
+        h = Math.floor((now - d * 86400 )/ 3600)
+        m = Math.floor((now - d * 86400 - h * 3600) / 60)
+        s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
+      if (d > 0) {
+        res += (d + "天");
+      }
+      if (h > 0) {
+        res += (h + "时");
+      }
       if (h > 0) {
         res += (h + "时");
       }
@@ -583,6 +595,18 @@ Vue.mixin({
     },
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);
+    },
+    __formatUnit(value, unit, defalutValue){
+      //echo todo 没写完
+      if(unit == null || unit == ""){
+        return value;
+      }else{
+        let str = "";
+        if(value == null){
+        }else{
+        }
+        return str;
+      }
     },
     randomName(length, chars) {
       if (!length) {
