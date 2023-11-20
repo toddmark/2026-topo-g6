@@ -3,9 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px">
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
-          </hite-input>
+          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px" />
           <div class="btn-wrapper" title="保存" v-if="!isReadonly && visible" @click="saveMenu">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
