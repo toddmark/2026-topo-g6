@@ -50,7 +50,7 @@ export default {
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "edit", label: "设为缺省", icon: "sheweiquesheng", act: this.setDefault, hide: true, validate: this.showDefault },
-          { name: "delete", label: "设为当前", icon: "shezhidangqian", act: this.setThis }]
+          { name: "delete", label: "设为当前", icon: "shezhidangqian", act: this.setThis, validate: this.showThis  }]
         },
         sort: { column: 'updatedTime', order: 'desc' }
       },
@@ -133,6 +133,9 @@ export default {
     },
     showDefault(row) {
       return row.monitorTemplate != null;
+    },
+    showThis(row) {
+      return row.monitorTemplate != this.template.id;
     },
     openSetting() {
       this.visible = true;
