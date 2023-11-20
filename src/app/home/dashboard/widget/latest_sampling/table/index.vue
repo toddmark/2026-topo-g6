@@ -28,7 +28,7 @@
     </div>
     <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px">
       <div class="dialog-wrapper">
-        <history-chart v-if="showHistoryChartVisible" :indicatorName="indicatorItemsChartForm.indicatorName" :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" :alias="indicatorItemsChartForm.alias"/>
+        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
@@ -43,18 +43,21 @@
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import HistoryChart from "./historyChart.vue";
    import RealTimeChart from "./realTimeChart.vue";
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
     components: {
       HistoryChart,
-      RealTimeChart
+      RealTimeChart,
+      errNotice
     },
     props: {
       settingData: {
@@ -164,9 +167,11 @@
                         }
                       }
                       return {
-                        indicatorName: pageItem.name,
+                        resourceClass: this.settingData.resourceClass,
+                        resourceId: this.settingData.resourceId,
+                        indicatorId: pageItem.id,
                         indicatorLabel: pageItem.label,
-                        name: i.name,
+                        itemName: i.name,
                         label: i.label,
                         unit: i.unit,
                         keyValue: currValue?.componentId ,
@@ -199,9 +204,11 @@
                         }
                       }
                       return  {
-                        indicatorName: pageItem.name,
+                        resourceClass: this.settingData.resourceClass,
+                        resourceId: this.settingData.resourceId,
+                        indicatorId: pageItem.id,
                         indicatorLabel: pageItem.label,
-                        name: i.name,
+                        itemName: i.name,
                         label: i.label,
                         unit: i.unit,
                         preValue: preValue,
@@ -220,7 +227,7 @@
             })
             this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -273,9 +280,11 @@
             }
           }
           return {
-            indicatorName: pageItem.name,
+            resourceClass: this.settingData.resourceClass,
+            resourceId: this.settingData.resourceId,
+            indicatorId: pageItem.id,
             indicatorLabel: pageItem.label,
-            name: i.name,
+            itemName: i.name,
             label: i.label,
             unit: i.unit,
             keyValue: currValue?.componentId ,
@@ -285,21 +294,23 @@
         }))
       },
       showHistoryChart(row) {
-        this.indicatorItemsChartForm.indicatorName = row.indicatorName
-        this.indicatorItemsChartForm.itemName = row.name
-        this.indicatorItemsChartForm.itemLabel = row.label
+        this.indicatorItemsChartForm.resourceClass = row.resourceClass
+        this.indicatorItemsChartForm.resourceId = row.resourceId
+        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.itemName = row.itemName
+        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
         this.indicatorItemsChartForm.keyValue = row.keyValue
-        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.showHistoryChartVisible = true
       },
       showRealTimeChart(row) {
-        this.indicatorItemsChartForm.indicatorName = row.indicatorName
-        this.indicatorItemsChartForm.itemName = row.name
-        this.indicatorItemsChartForm.itemLabel = row.label
+        this.indicatorItemsChartForm.resourceClass = row.resourceClass
+        this.indicatorItemsChartForm.resourceId = row.resourceId
+        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.itemName = row.itemName
+        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
         this.indicatorItemsChartForm.keyValue = row.keyValue
-        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.showRealTimeChartVisible = true
       },
       changeType(val, enumValue) {

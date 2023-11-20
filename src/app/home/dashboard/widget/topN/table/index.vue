@@ -9,22 +9,24 @@
           v-if="showTable"
         >
           <template v-slot:row="data">
-            <el-progress v-if="unit === '%'" :text-inside="true" :stroke-width="14" :percentage="data.row.value" status="success"></el-progress>
+            <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
             <span v-else>{{ data.row.value }}</span>
           </template>
         </hite-static-table>
       </div>
     </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
-   import metricsService from '@/api/monitor/metricsService.js';
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
     components: {
+      errNotice
     },
     props: {
       settingData: {
@@ -82,7 +84,7 @@
               this.showTable = true
             })
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -114,10 +116,6 @@
           border: 0 none;
           &::before, &::after {
             height: 0;
-          }
-          .el-progress-bar__innerText {
-            vertical-align: baseline;
-            color: #262626;
           }
         }
       }

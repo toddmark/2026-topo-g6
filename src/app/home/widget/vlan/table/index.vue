@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <!-- <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select> -->
+    <!-- <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-picker> -->
     <div class="wd-table-wrapper">
       <div class="wd-table-content">
         <hite-static-table

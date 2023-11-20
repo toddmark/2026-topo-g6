@@ -15,7 +15,7 @@
           <hite-static-table ref="table" :config="config" v-model="data">
             <template #headers>
               <hite-button type="primary" @click="openAdd()">新增</hite-button>
-              <resource-select v-model="xx" :meta="'Resource'" :multiple="true"></resource-select>
+              <resource-picker v-model="xx" :meta="'Resource'" :multiple="true"></resource-picker>
               <span>{{ yy }}</span>
               <resource-model v-model="yy" :meta="'Resource'" :multiple="true" :manufacturer="mm"></resource-model>
               <hite-ip-range v-model="zz" :multiple="true"></hite-ip-range>

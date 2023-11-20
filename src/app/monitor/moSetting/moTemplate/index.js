@@ -1,6 +1,7 @@
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
+import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 
@@ -9,6 +10,7 @@ export default {
   components: {
     ResourceTree,
     resourceMeta,
+    resourceCount
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -501,8 +503,12 @@ export default {
           this.templateList = res.data.rows
           this.templateOptions = []
           this.templateList && this.templateList.length > 0 && this.templateList.forEach(item => {
+            let label = item.label;
+            if(item.isDefault == true){
+              label = label + "(缺省)";
+            }
             this.templateOptions.push({
-              label: item.label,
+              label: label,
               value: item.id
             })
           })
@@ -657,6 +663,7 @@ export default {
             type: 'success'
           })
           this.templateChange(this.form.id)
+          this.getNodeTemplateList()
         } else {
           this.$message.error(res.message)
         }

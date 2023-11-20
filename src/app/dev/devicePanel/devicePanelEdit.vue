@@ -59,7 +59,7 @@
                 <hite-row v-if="form.manufacturer == null || form.manufacturer == ''">
                   <hite-col :span="12">
                     <hite-form-item label="资源" prop="resourceIds">
-                      <resource-select v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-select>
+                      <resource-picker v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

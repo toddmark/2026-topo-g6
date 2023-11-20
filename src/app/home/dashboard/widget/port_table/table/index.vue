@@ -72,15 +72,17 @@
       </div>
     </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
-   import metricsService from '@/api/monitor/metricsService.js';
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
     components: {
+      errNotice
     },
     props: {
       settingData: {
@@ -249,7 +251,7 @@
               this.activeName = ''
             }
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },

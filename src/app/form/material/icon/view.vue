@@ -1,9 +1,9 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
-    <el-form-item prop="currentValue" :label="element.label">
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
+    <hite-form-item prop="currentValue" :label="element.label">
       <hite-icon v-model="shell.currentValue" :category="element.parameters.category" @finish="uploadFinish" :style="localStyle"></hite-icon>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

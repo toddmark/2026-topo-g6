@@ -24,10 +24,10 @@
         <div class="content-title" style="align-self: flex-start;"><h2>授权信息</h2></div>
         <hite-row>
           <hite-col :span="12">
-            <span class="content-text">授权形式：{{ form.type === 'official'? '正式': form.type === 'trial'? '试用': ''  }}</span>          
+            <span class="content-text">许可类型：{{ form.type === 'official'? '正式': form.type === 'trial'? '试用': ''  }}</span>          
           </hite-col>
           <hite-col :span="12">
-            <span class="content-text">授权时效：{{ form.endDate }} 到期</span>          
+            <span class="content-text">截至日期：{{ form.endDate }}</span>          
           </hite-col>
         </hite-row>
         <div class="table-row authorized-row">

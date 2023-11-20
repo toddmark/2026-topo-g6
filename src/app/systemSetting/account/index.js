@@ -28,7 +28,7 @@ export default {
         columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
         { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 110 },
-        { name: "userName", label: "人员", search: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
+        { name: "userName", label: "人员", search: false, sortable: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
@@ -36,12 +36,20 @@ export default {
             return row.status == "1";
           } },
           {
-            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
+              // 如果当前已锁定，那么不需要展示锁定按钮，而应该展示解锁按钮
+              if (row.status == "2") {
+                action.hide = true;
+              }
               return row.status == "1" && row.id !== this.$store.getters.userInfo.id;
             }
           },
           {
-            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
+              // 如果当前没有锁定，那么不需要展示解锁按钮，而应该展示锁定按钮
+              if (row.status == "1") {
+                action.hide = true;
+              }
               return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
             }
           },

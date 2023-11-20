@@ -1,11 +1,11 @@
 import devicePanelService from "@/api/dev/devicePanelService.js";
-import resourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 
 export default {
   name: 'devicePanel',
   components: {
-    resourceSelect,
+    resourcePicker,
     ResourceModel
   },
   computed: {

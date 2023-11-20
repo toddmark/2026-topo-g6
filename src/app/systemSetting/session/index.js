@@ -1,5 +1,9 @@
 import sessionService from "@/api/systemSetting/session/sessionService";
 import moment from 'moment';
+import { mapGetters } from 'vuex'
+
+import { getArray } from "@/utils/index";
+
 export default {
   name: 'session',
   data() {
@@ -7,13 +11,13 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
-        columns: [{ name: "sessionId", label: "会话ID", sortable: false },
-        { name: "name", label: "账户" },
-        { name: "loginTime", label: "登录时间", type: Date},
-        { name: "ip", label: "登录IP" },
+        columns: [{ name: "sessionId", label: "会话ID", sortable: 'auto' },
+        { name: "name", label: "账户", sortable: 'auto' },
+        { name: "ip", label: "登录IP", sortable: 'auto' },
+        { name: "loginTime", label: "登录时间", type: Date, sortable: 'auto'},
         { name: "loginDuration", label: "登录时长", type: "template", search: false }],
         operation: {
-          actions: [{ name: "delete", label: "退出", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
+          actions: [],
           width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
@@ -33,6 +37,16 @@ export default {
       isUpdate: false,
 
     }
+  },
+  computed: {
+    ...mapGetters([
+      'userInfo'
+    ]),
+    // 判断是否是系统管理员
+    ifAdministrator() {
+      const roles = getArray(this.userInfo?.roles);
+      return roles.includes("administrator");
+    },
   },
   created() {
     if (this.config.columns != null && this.config.columns.length > 0) {
@@ -152,6 +166,9 @@ export default {
     getData() {
       sessionService.querySession().then(res => {
         if (res.status == 200) {
+          res.data = res.data.filter((item) => {
+            return item.type !== "app";
+          });
           this.page = res.data
           for (let i = 0; i < this.page.length; i++)
             this.$set(this.page, i, { ...this.page[i], loginDuration: this.loginDuration(this.page[i].loginTime) })
@@ -313,6 +330,26 @@ export default {
           this.search.keywords = "";
         }
       }
+    },
+    ifAdministrator: {
+      handler(val) {
+        const actions = getArray(this.config.operation.actions);
+        const findDeleteIndex = actions.findIndex((item) => item.name === "delete");
+        const hasDeleteBtn = findDeleteIndex > -1;
+        // 如果是系统管理员
+        if (val) {
+          // 如果没有强退按钮，那么添加强退按钮
+          if (!hasDeleteBtn) {
+            this.config.operation.actions.push({ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit });
+          }
+        } else {
+          // 如果不是系统管理员，且存在强退按钮，那么删除强退按钮
+          if (hasDeleteBtn) {
+            this.config.operation.actions.splice(findDeleteIndex, 1);
+          }
+        }
+      },
+      immediate: true
     }
   },
   // ####### HITE-MAIN-TABLE ##########

@@ -643,6 +643,33 @@
 
 // ####### element 输入框，下拉框等基本组件样式结束 ##########
 
+// ####### element progress组件样式开始 ##########
+.hite-progress {
+  .el-progress-bar {
+    padding-right: 0;
+    .el-progress-bar__outer {
+      background: var(--el-progress-bar__outer-bg);
+      border: var(--el-progress-bar__outer-border);
+      height: 12px !important;
+      .el-progress-bar__inner {
+        background: #52BC47;
+        height: 12px;
+        border-radius: var(--el-progress-bar__inner-border-radius);
+      }
+    }
+  }
+  .el-progress__text {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 0;
+    font-size: 12px !important;
+    color: var(--basic-font-color);
+  }
+}
+// ####### element progress组件样式结束 ##########
+
 // ####### element tab组件样式开始 ##########
 .el-tabs {
   &.el-tabs--left {
@@ -983,7 +1010,7 @@
           width: 16px;
           height: 16px;
           line-height: 16px;
-    
+
           &.text-title {
             font-size: 14px;
             margin-left: 8px;
@@ -1234,9 +1261,9 @@
 }
 
 .el-popper[x-placement^=bottom] .popper__arrow {
-  border-bottom-color: var(--basic-bg-color);
+  border-bottom-color: var(--topo-search-suggestion-bg);
   &::after {
-    border-bottom-color: var(--basic-bg-color);
+    border-bottom-color: var(--topo-search-suggestion-bg);
   }
 
 }

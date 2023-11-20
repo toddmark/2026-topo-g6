@@ -19,7 +19,50 @@ const page = (config) => {
   })
 }
 
+const update = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/' + data.id,
+    method: 'put',
+    data: data
+  })
+}
+
+const updateTemplate = (template, instances) => {
+  let data = [];
+  if(Array.isArray(instances)){
+    for(let instance of instances){
+      data.push({id: instance.id, column: "monitorTemplate", value: template});
+    }
+  }else{
+    data.push({id: instances.id, column: "monitorTemplate", value: template});
+  }
+  return cmdbRequest({
+    url: '/api/v1/resource/object/updateColumn',
+    method: 'put',
+    data: data
+  });
+}
+
+const updateStatus = (status, instances) => {
+  let data = [];
+  if(Array.isArray(instances)){
+    for(let instance of instances){
+      data.push({id: instance.id, column: "monitorState", value: status});
+    }
+  }else{
+    data.push({id: instances.id, column: "monitorState", value: status});
+  }
+  return cmdbRequest({
+    url: '/api/v1/resource/object/updateColumn',
+    method: 'put',
+    data: data
+  });
+}
+
 export default {
   tree,
-  page
+  page,
+  update,
+  updateTemplate,
+  updateStatus
 }

@@ -1,19 +1,19 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label" prop="currentValue">
-        <resource-select v-model="shell.currentValue" :readonly="localReadonly" @change="onChange"></resource-select>
-    </el-form-item>
-  </el-form>
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label" prop="currentValue">
+        <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange"></resource-picker>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
-import resourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 
 export default {
   mixins: [mixins, viewMixins],
-  components: {resourceSelect},
+  components: {resourcePicker},
   model: {
     prop: "value",
     event: ["change"],

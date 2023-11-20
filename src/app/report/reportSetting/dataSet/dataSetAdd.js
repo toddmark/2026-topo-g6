@@ -135,6 +135,22 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
+          var numReg = /^[a-zA-Z0-9_]+$/
+          var numRe = new RegExp(numReg)
+          if (this.form.alias != '' && !numRe.test(this.form.alias)) {
+            this.$message({
+              message: '标识必须为英文、下划线或数字',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.form.alias != '' && /^\d/.test(this.form.alias)) {
+            this.$message({
+              message: '标识不能以数字开头',
+              type: 'warning',
+            })
+            return false
+          }
           if(!this.form.name) {
             this.form.name = this.form.alias
           }

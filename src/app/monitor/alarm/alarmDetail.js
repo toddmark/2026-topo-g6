@@ -1,7 +1,7 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import alarmService from '@/api/monitor/alarmService.js'
-import ResourceSelect from "@/app/components/resource/select/index.vue";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
@@ -11,7 +11,7 @@ import trapSettingService from '@/api/monitor/trapSettingService.js';
 export default {
   name: 'alarmDetail',
   components: {
-    ResourceSelect,
+    resourcePicker,
     AlarmChart,
     HistoryChart
   },
@@ -42,11 +42,13 @@ export default {
         updatedBy: ""
       },
       newMetricsForm: {
+        resourceClass: '',
+        resourceId: null,
+        indicatorId: null,
         itemName: '',
-        itemLabel: '',
+        alias: '',
         unit: '',
         keyValue: '',
-        alias: ''
       },
       columns: [],
       rules: {
@@ -75,8 +77,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "历史数据", icon: "&#xe633;", permission: "monitor:program:edit", act: this.showRecoverChart },
-            { label: "实时数据", icon: "&#xe632;", permission: "monitor:program:del", act: this.showAlarmChart }
+            { label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart },
+            { label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart }
           ]
         },
         sort: { column: 'value', order: 'desc' },
@@ -159,7 +161,11 @@ export default {
     getMetrics() {
       metricsService.getMetrics(this.form.indicatorId).then(res => {
         if(res.status == 200) {
-          this.columns = res.data.items
+          const metricsItems = res.data.items
+          this.columns = res.data.items.map(item => ({
+            name: item.name,
+            label: item.label + (item.unit != null? '(' + item.unit + ')': ''),
+          }))
           this.showfilterPanel = true
           this.indicatorItemPage = []
           if(this.form.alarmValue) {
@@ -168,9 +174,13 @@ export default {
               const entry = Object.entries(item)[0]
               const indicatorItemName = entry[0]
               const indicatorItemValue = entry[1]
-              const indicatorItem = this.columns.find(c => c.name === indicatorItemName)
+              const indicatorItem = metricsItems.find(c => c.name === indicatorItemName)
 
               this.indicatorItemPage.push({
+                resourceClass: this.form.resourceClass,
+                resourceId: this.form.resourceId,
+                indicatorId: indicatorItem.indicatorId,
+                indicatorLabel: res.data.label,
                 itemName: indicatorItemName,
                 itemLabel: indicatorItem.label,
                 value: indicatorItemValue,
@@ -290,19 +300,23 @@ export default {
       }
     },
     showRecoverChart(row) {
+      this.newMetricsForm.resourceClass = row.resourceClass
+      this.newMetricsForm.resourceId = row.resourceId
+      this.newMetricsForm.indicatorId = row.indicatorId
       this.newMetricsForm.itemName = row.itemName
-      this.newMetricsForm.itemLabel = row.itemLabel
+      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: row.indicatorLabel + '-' + row.itemLabel
       this.newMetricsForm.unit = row.unit
       this.newMetricsForm.keyValue = row.keyValue
-      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? this.form.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: this.form.indicatorLabel + '-' + row.itemLabel
       this.showRecoverChartVisible = true
     },
     showAlarmChart(row) {
+      this.newMetricsForm.resourceClass = row.resourceClass
+      this.newMetricsForm.resourceId = row.resourceId
+      this.newMetricsForm.indicatorId = row.indicatorId
       this.newMetricsForm.itemName = row.itemName
-      this.newMetricsForm.itemLabel = row.itemLabel
+      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: row.indicatorLabel + '-' + row.itemLabel
       this.newMetricsForm.unit = row.unit
       this.newMetricsForm.keyValue = row.keyValue
-      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? this.form.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: this.form.indicatorLabel + '-' + row.itemLabel
       this.showAlarmChartVisible = true
     },
     formatterTime(time) {

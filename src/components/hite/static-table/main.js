@@ -167,7 +167,7 @@ export default {
         }
         let v = true;
         if (raw.validate != null && typeof (raw.validate) === 'function') {
-          v = raw.validate(row, index);
+          v = raw.validate(row, index, action);
         }
         if (v == true) {
           res.push(action);

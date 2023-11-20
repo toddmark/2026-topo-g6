@@ -241,4 +241,14 @@
     flex-direction: column;
   }
 
+  ::v-deep {
+    .el-input {
+      .el-input__inner[disabled] {
+        background: #ffffff;
+      }
+      .el-input__inner[readonly] {
+        background: #ffffff;
+      }
+    }
+  }
 </style>

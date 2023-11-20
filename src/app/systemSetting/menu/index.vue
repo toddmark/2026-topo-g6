@@ -3,16 +3,14 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px">
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
-          </hite-input>
+          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px" />
           <div class="btn-wrapper" title="保存" v-if="!isReadonly && visible" @click="saveMenu">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
           <div class="btn-wrapper" title="编辑" v-if="isReadonly && visible" @click="canEditor">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
           </div>
-          <div class="btn-wrapper" title="刷新" v-else-if="!isReadonly && visible" @click="getData">
+          <div class="btn-wrapper" title="刷新" v-else-if="!isReadonly && visible" @click="refresh">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
           </div>
         </div>
@@ -138,7 +136,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="预览" :visible.sync="dialogReviewVisible" width="80%" height="80%">
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper preview-dialog-wrapper">
         <div class="dialog-table">
           <iframe :src="form.path" style="height: 100%; width: 100%" />
         </div>
@@ -357,6 +355,32 @@
     margin-right: 24px;
     flex: 1;
     overflow: auto;
+  }
+}
+
+.preview-dialog-wrapper {
+  height: 50vh;
+  .dialog-table {
+    height: 100%;
+  }
+}
+</style>
+<style lang="scss" scoped>
+::v-deep {
+  .img-cover-box {
+    .img-container {
+      border: 1px solid #55617d;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .img-noImg {
+      overflow: hidden;
+    }
+    img {
+      color: var(--basic-font-color);
+      transform: translateX(-200px);
+      filter: drop-shadow(rgb(38, 38, 38) 200px 0px);
+    }
   }
 }
 </style>

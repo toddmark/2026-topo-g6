@@ -21,7 +21,7 @@
       <slot name="label"></slot>
     </template>
     <template v-slot:error="{error}">
-      <i style="position: absolute; top: 50%; transform: translateY(-50%); right: -40px; width: 32px;height: 32px;" class="iconfont" :title="error">&#xe681;</i>
+      <i style="position: absolute; top: 50%; transform: translateY(-50%); right: -40px; width: 32px;height: 32px; color:red" class="iconfont" :title="error">&#xe681;</i>
     </template>
   </el-form-item>
 </template>

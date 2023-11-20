@@ -54,6 +54,12 @@
             </hite-collapse-item>
 
             <hite-collapse-item title="账户信息" name="2">
+              <div v-show="showAccountWarning" class="validate-account-warning">
+                <div class="validate-account-warning-text">
+                  <i class="el-icon-info"></i>
+                  <div class="validate-account-warning-word">保存时需确保账户、角色中至少有一条选中的信息</div>
+                </div>
+              </div>
               <main class="content">
                 <hite-form-item label="账户" prop="account">
                   <div>
@@ -251,6 +257,38 @@
     margin-right: 24px;
     display: flex;
     justify-content: flex-end;
+  }
+}
+
+.validate-account-warning {
+  margin: 24px 80px 0 120px;
+  padding: 13px 17px;
+  background: rgba(20,137,244,0.4);
+  border-radius: 4px;
+  opacity: 1;
+  .validate-account-warning-text {
+    font-size: 0;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 22px;
+    .el-icon-info {
+      color: #39ADFF;
+      font-size: 14px;
+      margin-top: 4px;
+      margin-right: 9px;
+      float: left;
+    }
+    .validate-account-warning-word {
+      font-size: 14px;
+    }
+  }
+}
+
+body.light {
+  .validate-account-warning {
+    .validate-account-warning-text {
+      color: #262626;
+    }
   }
 }
 </style>

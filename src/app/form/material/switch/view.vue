@@ -1,10 +1,10 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label" prop="currentValue">
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label" prop="currentValue">
       <el-switch v-if="localParameters.type == 'switch'" v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-switch>
       <el-checkbox v-else v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-checkbox>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

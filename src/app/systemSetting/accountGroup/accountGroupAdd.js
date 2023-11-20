@@ -23,10 +23,9 @@ export default {
         flag: null,
         roleIdList: null
       },
+      showAccountWarning: false,
       rules: {
         name: [{ required: true, message: '请输入账户组名称', trigger: 'blur'  }],
-        role: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }],
-        account: [{ required: true, message: '请选择至少一个账户或角色', trigger: 'blur'   }]
       },
 
       //账户selected表      
@@ -106,6 +105,18 @@ export default {
       pageRoleAll: [],
       dialogRoleVisible: false,
       initialData: null
+    }
+  },
+  watch: {
+    totalCountAccount: {
+      handler() {
+        this.changeShowAccountWarning();
+      }
+    },
+    totalCountRole: {
+      handler() {
+        this.changeShowAccountWarning();
+      }
     }
   },
   mounted() {
@@ -257,6 +268,11 @@ export default {
       this.dialogRoleVisible = false
     },
 
+    // 更新账户信息提示是否显示
+    changeShowAccountWarning () {
+      this.showAccountWarning = this.totalCountAccount === 0 && this.totalCountRole === 0;
+    },
+
     saveAccountGroup() {
       this.tableDataBackToAccountGroup["name"] = this.form.name;
       this.tableDataBackToAccountGroup["flag"] = this.form.flag;
@@ -280,10 +296,7 @@ export default {
       }
       if (this.tableDataBackToAccountGroup["accountIdList"].length == 0
         && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
-        this.$message({
-          message: '角色和账户至少选择一项填写',
-          type: 'warning'
-        })
+        this.showAccountWarning = true;
         return false;
       }
       accountGroupService.addAccountGroup(this.tableDataBackToAccountGroup).then(res => {

@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="margin-right: 10px;">
-    <el-form-item :label="label" prop="currentValue">
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="margin-right: 10px;">
+    <hite-form-item :label="label" prop="currentValue">
       <hite-static-table v-if="tableConfig != null" ref="table" :config="tableConfig" :value="shell.currentValue" :readonly="localReadonly">
         <template #headers v-if="!localReadonly">
           <a @click="onSelectClick" style="margin-left: 12px; color: #39adff">
@@ -13,7 +13,7 @@
             <span style="margin-left: 4px">新增</span></a>
         </template>
       </hite-static-table>
-    </el-form-item>
+    </hite-form-item>
     <hite-dialog :visible.sync="add.show" v-if="add.show" title="新增" width="65%" top="9vh">
       <form-body v-if="add.show"  v-model="add.data" ref="add_form" :form="formInstance" :mode="{ type: 'add' }" style="height: 600px"></form-body>
       <span slot="footer" class="dialog-footer">
@@ -43,7 +43,7 @@
         <el-button type="primary" @click="closeView">关闭</el-button>
       </span>
     </hite-dialog>
-  </el-form>
+  </hite-form>
 </template>
 
 <script src="./view.js">

@@ -13,8 +13,8 @@
         <p class="login-title">
           登录
         </p>
-        <hite-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-width="1px" label-position="left">
-          <hite-form-item prop="name" style="margin-bottom: 32px; position: relative;">
+        <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-width="1px" label-position="left">
+          <el-form-item prop="name" style="margin-bottom: 32px; position: relative;">
             <hite-input
               ref="name"
               v-model="loginForm.name"
@@ -26,9 +26,9 @@
               <svg-icon slot="prefix" icon-class="user" />
             </hite-input>
             <div class="login-err" v-if="loginMsg && loginMsg.code === 3000"><span>{{ loginMsg.msg }}</span></div>
-          </hite-form-item>
+          </el-form-item>
           <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-            <hite-form-item prop="password" style="margin-bottom: 24px; position: relative;">
+            <el-form-item prop="password" style="margin-bottom: 24px; position: relative;">
               <hite-input
                 :key="passwordType"
                 ref="password"
@@ -48,7 +48,7 @@
                 </span>
               </hite-input>
               <div class="login-err" v-if="loginMsg && loginMsg.code === 3001"><span>{{ loginMsg.msg }}</span></div>
-            </hite-form-item>
+            </el-form-item>
           </hite-tooltip>
           <hite-row>
             <hite-col :span="12">
@@ -61,7 +61,7 @@
           </hite-row>
     
           <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
-        </hite-form>
+        </el-form>
       </template>
       <template v-else>
         <p class="certificate-title">
@@ -597,43 +597,45 @@ export default {
       }
     }
   }
-  ::v-deep {
-    .account-lock-dialog {
-      .el-dialog__header {
-        background: #FFFFFF;
-        border: 0 none;
-        height: 52px;
-        line-height: 24px;
-        padding-top: 28px;
-        .el-dialog__headerbtn {
-          top: 28px;
-          transform: translateY(0);
-          .el-icon {
-            color: #666666;
-          }
-        }
-        .dialog-title {
-          display: flex;
-          justify-content: flex-start;
-          align-items: center;
-        }
-      }
-      .el-dialog__body {
-        background: #FFFFFF;
-        padding: 16px 24px 16px;
-        .text {
-          font-size: 14px;
-          font-weight: 400;
-          color: rgba(0,0,0,0.6);
-          padding-left: 32px;
-          margin: 0;
-        }
-      }
-      .el-dialog__footer {
-        background: #FFFFFF;
-        border: 0 none;
+}
+
+</style>
+<style lang="scss">
+
+.account-lock-dialog {
+  .el-dialog__header {
+    background: #FFFFFF;
+    border: 0 none;
+    height: 52px;
+    line-height: 24px;
+    padding-top: 28px;
+    .el-dialog__headerbtn {
+      top: 28px;
+      transform: translateY(0);
+      .el-icon {
+        color: #666666;
       }
     }
+    .dialog-title {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+  }
+  .el-dialog__body {
+    background: #FFFFFF;
+    padding: 16px 24px 16px;
+    .text {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(0,0,0,0.6);
+      padding-left: 32px;
+      margin: 0;
+    }
+  }
+  .el-dialog__footer {
+    background: #FFFFFF;
+    border: 0 none;
   }
 }
 </style>

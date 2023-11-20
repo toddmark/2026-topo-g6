@@ -1,6 +1,6 @@
 import service from "@/api/display/indicator.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
-import indicatorConfig from "@/app/topology/childComps/indicatorConfig.vue";
+import indicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 
 export default {
   props: {
@@ -15,8 +15,12 @@ export default {
   },
   data() {
     let types = [{value: "0", label:'TIP'},{value: "1", label:'性能'}];
+    let optionColumns = [
+      { name: "value", label: "选项值", width: 40, type: 'input', sortable: false },
+      { name: "color", label: "颜色", width: 40, type: 'template', sortable: false },];
     return {
       types: types,
+      configTypes: [{value: "range", label:'范围'},{value: "options", label:'选项'}],
       type: "0",
       tableConfig: {
         columns: [{ name: "name", label: "标识", width: 100, type:"template"},
@@ -25,13 +29,26 @@ export default {
         { name: "type", label: "类型", width: 80, type:"enum", options: types, widthFixed: true},
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
-        operation: { actions: [{ name: "delete", label: "删除", icon: "delete", act: this.del }]},
+        operation: { actions: [{ name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
+        { name: "delete", label: "删除", icon: "delete", act: this.del }]},
         sort: { column: 'updatedTime', order: 'desc' }
+      },
+      addOptionConfig: {
+        selectMode: false, columns:optionColumns,
+        operation: { actions: [ { name: "delete", label: "删除", icon: "delete", act: (row,index)=>{ this.deleteOption(index, 'add') } }]}
+      },
+      editOptionConfig: {
+        selectMode: false, columns:optionColumns,
+        operation: { actions: [ { name: "delete", label: "删除", icon: "delete", act: (row,index)=>{ this.deleteOption(index, 'edit') } }]}
       },
       page: [],
       add: {
         visible: false,
-        data:{type: "0", rangeMin:0, rangeMax: 0}
+        data:{type: "0", config:{type:"range", options: [], rangeMin: 0, rangeMax: 100 }}
+      },
+      edit: {
+        visible: false,
+        data:{}
       },
       view: {
         visible: false,
@@ -75,7 +92,23 @@ export default {
     },
     closeAdd(){
       this.add.visible = false;
-      this.add.data = {type:"0", rangeMin:0, rangeMax: 0};
+      this.add.data = {type: "0", config:{type:"range", options: [], rangeMin: 0, rangeMax: 100 }}
+    },
+    openEdit(row) {
+      service.get(row.id).then( res =>{
+        if(res.status == 200){
+          this.edit.data = res.data;
+          this.edit.visible = true;
+        }else{
+          this.$error("读取失败", res);
+        }
+      }).catch(err =>{
+        this.$error("读取失败", err);
+      })
+    },
+    closeEdit(){
+      this.edit.visible = false;
+      this.edit.data = {};
     },
     openView(id) {
       service.get(id).then( res =>{
@@ -115,6 +148,20 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    addOption(action){
+      if(action == "add"){
+        this.add.data.config.options.push({value:"", color:"rgba(186, 38, 38, 1)"});
+      }else if (action == "edit"){
+        this.edit.data.config.options.push({value:"", color:"rgba(186, 38, 38, 1)"});
+      }
+    },
+    deleteOption(index, action){
+      if(action == "add"){
+        this.add.data.config.options.splice(index, 1);
+      }else if (action == "edit"){
+        this.edit.data.config.options.splice(index, 1);
+      }
     }
   },
   watch: {

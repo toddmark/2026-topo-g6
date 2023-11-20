@@ -5,7 +5,6 @@
 </template>
 <script>
    import * as echarts from 'echarts';
-  //  import colorboard from "@/utils/colorboard.js"
 
    export default {
     name: 'barChart',

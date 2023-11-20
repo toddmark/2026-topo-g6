@@ -1,0 +1,420 @@
+import { topoNodeData } from "../constant";
+
+// 节点对象到表结构
+const nodesToServer = (g6NodesData) => {
+  const result = [];
+  g6NodesData.forEach((item) => {
+    const notTrueNodeIds = ["floatImgNode"];
+    const { x, y, width, height, img, label, type, id } = item.getModel();
+
+    // 过滤悬浮背景节点
+    if (notTrueNodeIds.includes(id)) {
+      return;
+    }
+
+    let tempItem = {
+      ...item.getModel()
+    };
+
+    if (id.includes("temp")) {
+      tempItem.tempId = tempItem.id;
+      delete tempItem.id
+    } else {
+      tempItem = { ...tempItem, id };
+    }
+
+    if (tempItem.type.includes('topo-node')) {
+      tempItem.config.nodeType = tempItem.type;
+      tempItem.type = "node";
+    } else {
+      tempItem.type = "";
+    }
+
+    if (tempItem.config.isSubgraph) {
+      tempItem.type = "subgraph";
+    }
+
+    if (tempItem.comboId) {
+      if (tempItem.comboId.includes("temp")) {
+        tempItem.tempParentId = tempItem.comboId;
+      } else {
+        tempItem.parentId = parseInt(tempItem.comboId);
+      }
+    } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
+      tempItem.parentId = 0;
+    }
+
+    result.push(tempItem);
+  });
+  return result;
+}
+
+// 表结构到节点对象
+const nodesToG6 = (serverNodesData) => {
+  const result = [];
+  const allX = [];
+  const allY = [];
+  serverNodesData.forEach((item) => {
+    const { x, y, width, height, img, label, id, config, type } = item;
+    if (type === "group") {
+      // combos 类型需要另外处理
+      return;
+    }
+    allX.push(x);
+    allY.push(y);
+    if (!config) {
+      item.config = topoNodeData.config;
+    }
+    let node = {
+      ...topoNodeData,
+      ...item,
+      id: id.toString()
+    };
+
+    if (['node', 'subgraph'].includes(item.type)) {
+      if (config && config.nodeType) {
+        node.type = config.nodeType;
+      } else {
+        node.type = "topo-node";
+      }
+    }
+
+    node.img = img || topoNodeData.img;
+    if (node.parentId) {
+      node.comboId = node.parentId.toString();
+    }
+    result.push(node);
+  });
+
+  // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
+  const nodesWithoutPos = result.filter(item => item.x === null || item.y === null);
+  if (nodesWithoutPos.length > 0) {
+    const minX = Math.min(...allX);
+    const maxY = Math.max(...allY);
+
+    result.forEach((item, index) => {
+      if (item.x === null || item.y === null) {
+        item.x = index * 100 + minX;
+        item.y = maxY + 200;
+      }
+      // item.width = item.width === null ? 50 : item.width;
+      // item.height = item.height === null ? 50 : item.height;
+    })
+  }
+
+  return result;
+}
+
+
+const TYPES_LINE = ["", "quadratic", "polyline"];
+
+// 链路对象到表结构
+const edgesToServer = (g6EdgesData) => {
+  const result = [];
+  g6EdgesData.forEach(item => {
+    const { id, source, target, type, style } = item.getModel();
+    let tempLine = {
+      ...item.getModel(),
+    }
+    // source
+    if (!isNaN(parseInt(source))) {
+      tempLine.fromId = Number(source);
+    } else if (source.includes('temp')) {
+      // 新建的节点还未入库
+      tempLine.tempFromId = source;
+      delete tempLine.fromId;
+    }
+
+    // target
+    if (!isNaN(parseInt(target))) {
+      tempLine.toId = Number(target);
+    } else if (target.includes('temp')) {
+      // 新建的节点还未入库
+      tempLine.tempToId = target;
+      delete tempLine.toId;
+    }
+
+    // id
+    if (!isNaN(parseInt(id))) {
+      tempLine = {
+        ...tempLine,
+        id: parseInt(id),
+      };
+    } else {
+      delete tempLine.id
+    }
+
+    if (style) {
+      if (style.lineDash instanceof Array) {
+        style.lineDash = style.lineDash[0] || 1;
+      } else {
+        style.lineDash = 1;
+      }
+    }
+
+    if (!tempLine.shape) {
+      tempLine.shape = type;
+    }
+
+    if (type === "quadratic") {
+      tempLine.shape = "quadratic";
+    }
+    result.push(tempLine);
+  })
+  return result;
+}
+
+// 表结构到链路对象
+const edgesToG6 = (serverEdgesData, topoConfig) => {
+  const result = [];
+  serverEdgesData.forEach(item => {
+    const { shape, style, id, fromId, toId, fromResourceId, toResourceId, type } = item;
+
+    let tempId = "";
+    if (id === undefined) {
+      tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
+    } else {
+      tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
+    }
+
+    let edge = {
+      ...item,
+      id: tempId,
+      source: fromId?.toString() || fromResourceId?.toString(),
+      target: toId?.toString() || toResourceId?.toString(),
+      type: shape,
+      style: {
+        ...style,
+        lineWidth: style?.lineWidth || 1,
+        lineDash: style?.lineDash === 1 ? 1 : [style?.lineDash],
+        stroke: "#5dbc50"
+      },
+      labelCfg: {
+        style: {
+          fill: topoConfig.labelColor,
+        },
+      },
+    }
+    result.push(edge);
+  })
+  return result;
+}
+
+const getAlignType = (type, nodeItems) => {
+  const yAxis = ['verticalCenter', 'top', 'bottom', 'verticalAvg'];
+  let sortableX = []
+  let sortableY = []
+  if (yAxis.includes(type)) {
+    sortableY = nodeItems.sort((a, b) => {
+      return a.getModel().y - b.getModel().y;
+    });
+  } else {
+    sortableX = nodeItems.sort((a, b) => {
+      return a.getModel().x - b.getModel().x;
+    });
+  }
+
+  let nodes = nodeItems.map(item => item.getModel());
+  const allX = nodes.map(item => item.x);
+  const allY = nodes.map(item => item.y);
+  const minX = Math.min(...allX);
+  const maxX = Math.max(...allX);
+  const minY = Math.min(...allY);
+  const maxY = Math.max(...allY);
+  const result = [];
+  switch (type) {
+    case "left":
+      sortableX.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: minX } })
+      })
+      break;
+    case "right":
+      sortableX.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: maxX } })
+      })
+      break;
+    case "centerHorizontal":
+      const targetX = (maxX + minX) / 2;
+      sortableX.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: targetX } })
+      })
+      break;
+    case "verticalCenter":
+      const targetY = (maxY + minY) / 2;
+      sortableY.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: targetY } })
+      })
+      break;
+    case "top":
+      sortableY.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: minY } })
+      })
+      break;
+    case "bottom":
+      sortableY.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: maxY } })
+      })
+      break;
+    case "horizontalAvg":
+      const avgX = (maxX - minX) / (nodes.length - 1);
+      sortableX.forEach((item, index) => {
+        const offX = sortableX[0].getModel().x + index * avgX;
+        result.push({ node: item, model: { ...item.getModel(), x: offX } })
+      })
+      break;
+    case "verticalAvg":
+      const avgY = (maxY - minY) / (nodes.length - 1);
+      sortableY.forEach((item, index) => {
+        const offY = sortableY[0].getModel().y + index * avgY;
+        result.push({ node: item, model: { ...item.getModel(), y: offY } })
+      })
+      break;
+
+    default:
+      break;
+  }
+  return result;
+}
+
+
+const combosToServer = (g6CombosData) => {
+  const result = [];
+  g6CombosData.forEach(item => {
+    const { x, y, width, height, img, label, type, id } = item.getModel();
+
+    let tempItem = {
+      ...item.getModel(),
+      x: parseInt(x),
+      y: parseInt(y),
+    };
+
+    if (id.includes("temp")) {
+      tempItem.tempId = tempItem.id;
+      delete tempItem.id
+    } else {
+      tempItem = { ...tempItem, id };
+    }
+
+    if (type === "topo-combo") {
+      tempItem.type = "group";
+    }
+
+    if (tempItem.collapsedSubstituteIcon) {
+      tempItem.style.collapsedSubstituteIcon = tempItem.collapsedSubstituteIcon;
+    }
+
+    const collapsed = tempItem.collapsed ? true : false;
+    if (tempItem.config && typeof tempItem.config === "object") {
+      tempItem.config.collapsed = collapsed;
+    } else {
+      tempItem.config = {
+        collapsed: collapsed
+      }
+    }
+
+    if (!tempItem.img) {
+      tempItem.img = "topology_group_default";
+    }
+
+    if (tempItem.parentId) {
+      if (tempItem.parentId.includes("temp")) {
+        tempItem.tempParentId = tempItem.parentId;
+        delete tempItem.parentId;
+      } else {
+        tempItem.parentId = parseInt(tempItem.parentId);
+      }
+    } else if (tempItem.parentId === undefined || tempItem.parentId === null) {
+      tempItem.parentId = 0;
+    }
+    console.log('combosToServer', tempItem.id, tempItem.x, tempItem.y);
+    result.push(tempItem);
+  })
+
+  return result;
+}
+
+const combosToG6 = (serverCombosData, topoConfig) => {
+  const result = [];
+  serverCombosData.forEach(item => {
+    if (item.type !== "group") {
+      return;
+    }
+    const { id, collapsed, config, showLabel, x, y } = item;
+
+    let combo = {
+      ...item,
+      // keycode
+      id: id.toString(),
+      labelCfg: {
+        style: {
+          fill: topoConfig.labelColor,
+        },
+      },
+    }
+
+    if (combo.type === "group") {
+      combo.type = "topo-combo";
+    }
+    if (combo.style.collapsedSubstituteIcon) {
+      combo.collapsedSubstituteIcon = combo.style.collapsedSubstituteIcon;
+    }
+    if (config) {
+      combo.collapsed = config.collapsed ? true : false;
+    }
+
+    if (combo.parentId) {
+      combo.parentId = combo.parentId.toString();
+    }
+
+    // 非常重要的偏移修复，不要乱动！
+    // http://192.168.7.24:8585/browse/NMS2-720
+    if (combo.parentId === 0) {
+      combo.x += 15;
+      combo.y -= 60;
+    }
+    result.push(combo);
+  });
+
+  return result;
+}
+
+const executeAnimation = (node, graph) => {
+  graph.stopAnimate();
+  let targetImg = node.get('group').findAll(() => true);
+  targetImg.forEach(item => {
+    const { width, height, r, x, y } = item.attrs;
+    item.animate(
+      (ratio) => {
+        const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+        return {
+          width: diff + width,
+          height: diff + height,
+        };
+      },
+      {
+        duration: 2000,
+        easing: 'easeCubic',
+      },
+    );
+  })
+  graph.focusItem(node, true, {
+    easing: 'easeCubic',
+    duration: 400,
+  });
+};
+
+const isFloatImgById = (id) => {
+  return id === "floatImgNode";
+};
+
+export {
+  nodesToServer,
+  nodesToG6,
+  edgesToServer,
+  edgesToG6,
+  combosToServer,
+  combosToG6,
+  getAlignType,
+  executeAnimation,
+  isFloatImgById,
+}

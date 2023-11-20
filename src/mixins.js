@@ -32,6 +32,7 @@ Vue.mixin({
   data() {
     return {
       $pageDirty: false,
+      $$banMessage: false,
       dirtyInfo: "页面有未保存的更改，确定要离开么?"
     }
   },
@@ -39,12 +40,44 @@ Vue.mixin({
     $$theme() {
       return this.$store.getters.theme;
     },
+    $$colors() {
+      return [
+        '#4BC53F',
+        '#2F8FFF',
+        '#3DB8BF',
+        '#9269B8',
+        '#2D66A7',
+        '#F2A25F',
+        '#7466FB',
+        '#74CCEF', 
+        '#667698', 
+        '#80AAFF', 
+        '#A1A8E8', 
+        '#607FA7', 
+        '#FBA44F', 
+        '#D46965', 
+        '#8BB9B6', 
+        '#72A461', 
+        '#F5E33F', 
+        '#AB83A4', 
+        '#82CDA2', 
+        '#617BD6'
+      ]
+    },
     $$dialogOpen() {
       return this.$store.getters.dialog > 0;
     },
     $$random() {
       return this.randomName();
-    }
+    },
+    $$pageSizes(){
+      let height = window.innerHeight;
+      if(height < 850){
+        return [10, 20, 50, 100];
+      }else{
+        return [15, 30, 50, 100];
+      }
+    },
   },
   methods: {
     $toPage(to, close) {
@@ -242,12 +275,18 @@ Vue.mixin({
       return server.getServer();
     },
     $success(msg) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (msg == null || msg == "") {
         msg = "成功";
       }
       this.$message.success(msg);
     },
     $error(msg, err) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (err == null || err == "") {
         this.$message.error(msg);
       } else {
@@ -264,6 +303,9 @@ Vue.mixin({
       }
     },
     $warn(msg) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (msg == null || msg == "") {
         msg = "警告";
       }
@@ -273,6 +315,9 @@ Vue.mixin({
       });
     },
     $deleteInfo(data) {
+      if(this.$$banMessage == true){
+        return ;
+      }
       if (data == null) {
         return;
       }
@@ -288,6 +333,12 @@ Vue.mixin({
           this.$warn("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
         }
       }
+    },
+    __newFilter(column, comparison, params, condition){
+      if(condition == null){
+        condition = "AND";
+      }
+      return {column: column, comparison: comparison, params: params, condition: condition};
     },
     __andFilters(source, target) {
       let result = [];
@@ -457,6 +508,7 @@ Vue.mixin({
         time2 = parseInt(new Date().getTime());
       }
       let now = Math.floor((time2 - time1) / 1000);
+      let d = 0;
       let h = 0;
       let m = 0;
       let s = 0;
@@ -465,12 +517,23 @@ Vue.mixin({
       } else if (3600 > now && now >= 60) {
         m = Math.floor(now / 60)
         s = (now - m * 60)
-      } else if (now >= 3600) {
+      } else if (86400 > now && now >= 3600) {
         h = Math.floor(now / 3600)
         m = Math.floor((now - h * 3600) / 60)
         s = now - h * 3600 - m * 60
+      } else if (now >= (86400)) {
+        d = Math.floor(now / 86400)
+        h = Math.floor((now - d * 86400 )/ 3600)
+        m = Math.floor((now - d * 86400 - h * 3600) / 60)
+        s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
+      if (d > 0) {
+        res += (d + "天");
+      }
+      if (h > 0) {
+        res += (h + "时");
+      }
       if (h > 0) {
         res += (h + "时");
       }
@@ -532,6 +595,18 @@ Vue.mixin({
     },
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);
+    },
+    __formatUnit(value, unit, defalutValue){
+      //echo todo 没写完
+      if(unit == null || unit == ""){
+        return value;
+      }else{
+        let str = "";
+        if(value == null){
+        }else{
+        }
+        return str;
+      }
     },
     randomName(length, chars) {
       if (!length) {

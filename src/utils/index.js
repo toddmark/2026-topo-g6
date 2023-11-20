@@ -129,6 +129,10 @@ export function byteLength(str) {
   return s
 }
 
+export function getArray(data, defaultValue = []) {
+  return Array.isArray(data) ? data : defaultValue;
+}
+
 /**
  * @param {Array} actual
  * @returns {Array}

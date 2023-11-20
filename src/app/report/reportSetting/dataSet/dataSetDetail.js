@@ -114,24 +114,5 @@ export default {
       this.dialogTestVisible = false
       this.testTableData = []
     },
-    save() {
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          dataSetService.editDataSet(this.form).then(res => {
-            if(res.status === 200) {
-              this.$message({
-                message: '保存成功',
-                type: 'success'
-              });
-              this.$toPage({name: 'dataSet'}, true)
-            }else{
-              this.$message.error(res.message);
-            }
-          })
-        } else {
-          return false;
-        }
-      });
-    },
   },
 };

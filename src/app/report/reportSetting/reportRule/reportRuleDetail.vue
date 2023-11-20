@@ -77,6 +77,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="输出类型" prop="reportType">
                       <hite-checkbox-group v-model="outerExportType" disabled>
+                        <hite-checkbox label="HTML">HTML</hite-checkbox>
                         <hite-checkbox label="WORD">Word</hite-checkbox>
                         <hite-checkbox label="EXCEL">Excel</hite-checkbox>
                         <hite-checkbox label="PDF">PDF</hite-checkbox>

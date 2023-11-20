@@ -147,7 +147,7 @@
           }
         }
       }
-      
+
     }
     .no-config {
       margin: 0;

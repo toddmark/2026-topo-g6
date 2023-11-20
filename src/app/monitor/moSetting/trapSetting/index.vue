@@ -75,7 +75,7 @@
                   >
                 </div>
                 <hite-static-table
-                  ref="table"
+                  ref="receiveTable"
                   :value="oidList"
                   :config="trapReceiveTableConfig"
                 >

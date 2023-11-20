@@ -1,10 +1,10 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label">
+  <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label">
       <el-input-number v-model="value" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" :precision="element.parameters.precision" :controls-position="element.parameters.controlsPosition" 
         :disabled="localReadonly" @click.native="onSelect(element)"> </el-input-number>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

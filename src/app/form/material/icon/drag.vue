@@ -1,9 +1,9 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth">
-    <el-form-item :label="element.label">
+  <hite-form ref="control_view" :label-width="labelWidth">
+    <hite-form-item :label="element.label">
       <hite-icon @finish="uploadFinish" :category="element.parameters.category"></hite-icon>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

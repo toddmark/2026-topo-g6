@@ -1,10 +1,10 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label" prop="currentValue">        
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label" prop="currentValue">        
         <resource-meta v-if="element.parameters.template == 'resource'" v-model="shell.currentValue" :readonly="localReadonly"></resource-meta>
         <meta-select v-else v-model="shell.currentValue" :template="element.parameters.template" :readonly="localReadonly"></meta-select>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

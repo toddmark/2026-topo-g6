@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
+    <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-picker>
     <div class="wd-table-wrapper">
       <div class="wd-table-content">
         <hite-static-table
@@ -29,12 +29,12 @@
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
-   import ResourceSelect from "@/app/components/resource/select/index.vue";
+   import resourcePicker from "@/app/components/resource/picker/index.vue";
 
    export default {
     name: 'tableChart',
     components: {
-      ResourceSelect
+      resourcePicker
     },
     props: {
       settingData: {

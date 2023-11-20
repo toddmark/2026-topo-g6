@@ -1,0 +1,521 @@
+<template>
+  <div class="tree-menu-container">
+    <div class="search-panel">
+      <el-input
+        class="tree-search"
+        placeholder="关键字查询"
+        suffix-icon="el-icon-search"
+        v-model="filterText"
+      >
+      </el-input>
+      <el-popover placement="bottom-start" width="126" trigger="hover">
+        <ul class="popover-menu">
+          <li @click="openNameDialog('类目')" class="menu-item">
+            <svg class="hite-iconfont">
+              <use xlink:href="#icon-wenjianjia"></use>
+            </svg>
+            新建文件夹
+          </li>
+          <li @click="openNameDialog('拓扑图')" class="menu-item">
+            <svg class="hite-iconfont">
+              <use xlink:href="#icon-tu"></use>
+            </svg>
+            新建拓扑图
+          </li>
+        </ul>
+        <span class="add-operate-icon" slot="reference">
+          <hite-svg-theme
+            :icon="{ dark: '#icon-tuoputu1', light: '#icon-tuoputu' }"
+          />
+        </span>
+      </el-popover>
+    </div>
+    <el-tree
+      class="menu-tree"
+      :data="treeData"
+      default-expand-all
+      :filter-node-method="filterNode"
+      ref="tree"
+      draggable
+      :allow-drop="allowDrop"
+      @node-click="nodeClick"
+      @node-drop="nodeDrop"
+      highlight-current
+      node-key="treeId"
+      :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
+    >
+      <div
+        class="custom-tree-node"
+        :data-treeId="`${data.id}-${data.isLeaf}`"
+        slot-scope="{ data }"
+      >
+        <div class="node-icon">
+          <svg v-if="!data.isLeaf" class="hite-iconfont">
+            <use xlink:href="#icon-wenjianjia"></use>
+          </svg>
+          <svg v-if="data.isLeaf" class="hite-iconfont">
+            <use xlink:href="#icon-tu"></use>
+          </svg>
+          <span>{{ data.label }}</span>
+        </div>
+        <div class="node-operate">
+          <span @click.stop="operateClick('add', data)" class="item-ope">
+            <svg v-if="!data.isLeaf" class="hite-iconfont" aria-hidden="true">
+              <use xlink:href="#icon-xinjian"></use>
+            </svg>
+          </span>
+          <el-popover placement="bottom-start" trigger="hover">
+            <span slot="reference" class="item-ope">
+              <svg class="hite-iconfont" aria-hidden="true">
+                <use xlink:href="#icon-gengduo"></use>
+              </svg>
+            </span>
+            <ul class="popover-operate">
+              <li @click="operateClick('rename', data)" class="pop-item">
+                重命名
+              </li>
+              <li
+                v-if="data.isLeaf"
+                @click="operateClick('copy', data)"
+                class="pop-item"
+              >
+                复制拓扑图
+              </li>
+              <li @click="operateClick('delete', data)" class="pop-item">
+                删除{{ data.isLeaf ? "拓扑图" : "文件夹" }}
+              </li>
+            </ul>
+          </el-popover>
+        </div>
+      </div>
+    </el-tree>
+
+    <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" />
+    <!-- <button @click="addNode">Add Node</button> -->
+  </div>
+</template>
+
+<script>
+import {
+  getCategoryTree,
+  addCategory,
+  deleteCategory,
+  editCategory,
+  categorySort,
+  addTopology,
+  deleteTopology,
+  editTopology,
+  copyTopology,
+} from "@/api/topology";
+import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
+
+export default {
+  components: {
+    AddTreeNodeVue,
+  },
+  props: ["isEdit"],
+  data() {
+    return {
+      filterText: "",
+      treeData: [],
+      title: "",
+      // 当前高亮只支持一级节点
+      currentNode: JSON.parse(
+        window.localStorage.getItem("currentTopoNode")
+      ) || { id: null, isLeaf: null },
+    };
+  },
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
+    },
+  },
+  mounted() {
+    this.getCategoryTree();
+  },
+  updated() {},
+  methods: {
+    allowDrop(draggingNode, dropNode, type) {
+      // 拓扑图不可作为目录添加子节点
+      if (type === "inner") {
+        return !dropNode.data.isLeaf;
+      }
+      return true;
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
+    },
+    // addNode() {
+    //   var node = new TreeNode({ name: "new node", isLeaf: false });
+    //   if (!this.treeData.children) {
+    //     this.treeData.children = [];
+    //   }
+    //   this.treeData.addChildren(node);
+    // },
+
+    getCategoryTree() {
+      getCategoryTree().then((res) => {
+        if (res.data.length > 0) {
+          function resortTree(branch, parentId) {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              item.treeId = `${item.id}-${item.isLeaf}`;
+            });
+          }
+          resortTree(res.data, 0);
+
+          this.treeData = res.data;
+        } else {
+          window.localStorage.removeItem("currentTopoNode");
+        }
+      });
+    },
+
+    openNameDialog(type, data = null, isEdit = false) {
+      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit);
+    },
+
+    createTreeNode(treeNode, type, isEdit) {
+      if (!treeNode.parentId) {
+        treeNode.parentId = 0;
+      }
+      const paramsTreeNode = { ...treeNode };
+      // 当前有选中，则以选中节点开始新建子节点
+      if (isEdit) {
+        if (type === "类目") {
+          editCategory(paramsTreeNode).then((res) => {
+            this.getCategoryTree();
+          });
+        } else {
+          editTopology(paramsTreeNode).then((res) => {
+            this.getCategoryTree();
+          });
+        }
+      } else {
+        if (this.currentNode.id) {
+          if (!this.currentNode.isLeaf) {
+            // 节点为类目时
+            if (type === "类目") {
+              // 添加类目，parentId  为当前选中的 id
+              paramsTreeNode.parentId = this.currentNode.id;
+            } else {
+              // 添加拓扑图, categoryId 为类目 id
+              paramsTreeNode.categoryId = this.currentNode.id || 0;
+            }
+          } else {
+            // 节点为拓扑图时
+            if (type === "类目") {
+              // 添加类目，parentId 为 当前选中的 parentId
+              paramsTreeNode.parentId = this.currentNode.parentId;
+            } else {
+              // 添加拓扑图, categoryId 为节点的 parentId
+              paramsTreeNode.categoryId = this.currentNode.parentId || 0;
+            }
+          }
+          paramsTreeNode.sort = ++this.currentNode.sort;
+        } else {
+          paramsTreeNode.categoryId = 0;
+          paramsTreeNode.sort = 0;
+        }
+
+        if (type === "类目") {
+          addCategory({
+            label: paramsTreeNode.label,
+            parentId: paramsTreeNode.parentId,
+            sort: paramsTreeNode.sort + 100,
+          }).then((res) => {
+            if (res.data === null) {
+              this.$message.error(res.message);
+              return;
+            }
+            this.getCategoryTree();
+          });
+        }
+
+        if (type === "拓扑图") {
+          addTopology({
+            label: paramsTreeNode.label,
+            categoryId: paramsTreeNode.categoryId,
+            sort: paramsTreeNode.sort + 100,
+          }).then((res) => {
+            if (res.data === null) {
+              this.$message.error(res.message);
+              return;
+            }
+            this.getCategoryTree();
+          });
+        }
+      }
+    },
+
+    operateClick(type, data) {
+      switch (type) {
+        case "add":
+          this.clickAdd(data);
+          break;
+        case "rename":
+          this.clickRename(data);
+          break;
+        case "copy":
+          this.clickCopy(data);
+          break;
+        case "delete":
+          this.clickDelete(data);
+          break;
+      }
+    },
+    clickAdd(data) {
+      if (data.isLeaf) {
+        this.openNameDialog("拓扑图", data, false);
+      } else {
+        this.openNameDialog("类目", data, false);
+      }
+    },
+    clickRename(data) {
+      if (data.isLeaf) {
+        this.openNameDialog("拓扑图", data, true);
+      } else {
+        this.openNameDialog("类目", data, true);
+      }
+    },
+    clickCopy(data) {
+      const params = {
+        categoryId: data.parentId,
+        id: data.id,
+        label: data.label,
+        sort: data.sort,
+      };
+      copyTopology(params).then((res) => {
+        this.$message.success("复制成功");
+        this.getCategoryTree();
+      });
+    },
+
+    clickDelete(data) {
+      if (data.children.length > 0) {
+        this.$message.error("当前文件夹下存在子级无法删除！");
+        return;
+      }
+      this.$confirm("此操作将永久删除, 是否继续?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        // 删除拓扑图
+        if (data.isLeaf) {
+          deleteTopology([data.id]).then((res) => {
+            this.getCategoryTree();
+            if (res.status === 200) {
+              this.$message({
+                type: "success",
+                message: "删除成功!",
+              });
+              // this.$emit("changeCurrentTopo", null);
+              const result = this.searchTree(this.treeData);
+              this.nodeClick(result);
+            } else {
+              this.$error("删除失败", res);
+            }
+          });
+        } else {
+          // 删除类目
+          deleteCategory([data.id]).then((res) => {
+            this.getCategoryTree();
+            if (res.status === 200) {
+              this.$message({
+                type: "success",
+                message: "删除成功!",
+              });
+              // this.$emit("changeCurrentTopo", null);
+              const result = this.searchTree(this.treeData);
+              this.nodeClick(result);
+            } else {
+              this.$error("删除失败", res);
+            }
+          });
+        }
+      });
+    },
+
+    searchTree(tree) {
+      for (let i = 0; i < tree.length; i++) {
+        const element = tree[i];
+        if (element.isLeaf) {
+          return element;
+        } else if (element.children.length > 0) {
+          const result = this.searchTree(element.children);
+          return result;
+        }
+        return null;
+      }
+    },
+
+    nodeClick(data) {
+      this.currentNode = data;
+      // 只写入需要的数据，不要无脑往storage丢东西
+      window.localStorage.setItem(
+        "currentTopoNode",
+        JSON.stringify({
+          id: data.id,
+          isLeaf: data.isLeaf,
+          parentId: data.parentId,
+          sort: data.sort,
+          label: data.label,
+        })
+      );
+      this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
+
+      if (data.isLeaf) {
+        // 更新拓扑图的逻辑
+        this.$emit("changeCurrentTopo", data.id);
+      }
+    },
+
+    nodeDrop(draggingNode, lastNode, type, event) {
+      const { id, label, parentId, sort, isLeaf, categoryId } =
+        draggingNode.data;
+
+      const params = {
+        id,
+        label,
+        parentId,
+        sort,
+      };
+
+      const result = [];
+      function resortTree(branch, parentId) {
+        branch.forEach((item, index) => {
+          if (item.children && item.children.length > 0) {
+            resortTree(item.children, item.id);
+          }
+          const { id, isLeaf } = item;
+          result.push({
+            id,
+            isLeaf,
+            sort: index,
+            parentId,
+          });
+        });
+      }
+      resortTree(this.treeData, 0);
+
+      categorySort(result).then((res) => {
+        this.getCategoryTree();
+      });
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.tree-menu-container {
+  padding-left: 16px;
+  padding-top: 8px;
+  padding-bottom: 120px;
+  overflow: auto;
+  width: 280px;
+  flex-shrink: 0;
+  // border-right: 1px solid #d9d9d9;
+  border-right: 1px solid var(--leftside-body-border-color);
+  height: 100vh;
+  background-color: var(--basic-bg-color);
+  .search-panel {
+    width: 100%;
+  }
+  .tree-search {
+    width: 212px;
+    margin-bottom: 8px;
+  }
+  .hite-iconfont {
+    width: 18px;
+    height: 18px;
+  }
+  .add-operate-icon {
+    float: right;
+    padding: 2px;
+    border: 1px solid #d9d9d9;
+    margin-right: 8px;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    cursor: pointer;
+    .hite-iconfont {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  .item-ope {
+    display: inline-block;
+    position: relative;
+    top: 2px;
+  }
+  .menu-tree {
+    .custom-tree-node {
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      &:hover {
+        .node-operate {
+          display: block;
+        }
+      }
+    }
+    .node-operate {
+      display: none;
+    }
+  }
+}
+.popover-menu {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  .menu-item {
+    margin: 2px;
+    padding-left: 12px;
+    height: 34px;
+    line-height: 34px;
+    &:hover {
+      // background: #cde2f8;
+      background: rgba(20, 123, 244, 0.2);
+      color: #46a0fc;
+    }
+    .hite-iconfont {
+      width: 18px;
+      height: 18px;
+      vertical-align: text-bottom;
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+.left-tree-list {
+}
+.el-popover {
+  padding: 2px;
+  min-width: 126px;
+}
+.popover-operate {
+  margin: 0;
+  padding: 0;
+  .pop-item {
+    margin: 0;
+    padding: 0;
+    padding-left: 12px;
+    width: 126px;
+    height: 34px;
+    line-height: 34px;
+    cursor: pointer;
+    &:hover {
+      background: rgba(20, 123, 244, 0.2);
+      color: #46a0fc;
+    }
+  }
+}
+</style>

@@ -328,6 +328,7 @@
       </section>
     </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
@@ -335,9 +336,13 @@
    import G6 from "@antv/g6";
    import portEvent from "./g6Assets/portEvent";
    import { randomName } from "@/utils";
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'panelChart',
+    components: {
+      errNotice
+    },
     mixins: [portEvent],
     props: {
       settingData: {
@@ -530,7 +535,7 @@
               this.initG6()
               this.isBeeper = true
             } else {
-              this.$message.error(res.message);
+              this.$refs.errNotice.open(res.message)
             }
           })
         })
@@ -661,7 +666,7 @@
             }
             this.repaitG6WidthData()
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },

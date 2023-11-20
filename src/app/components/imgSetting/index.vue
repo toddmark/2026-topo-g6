@@ -3,8 +3,8 @@
     trigger="click" :disabled="disabled" @hide="hidePopover">
     <div class="title">
       <a @click="openUpload">上传</a>
-      <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']"
-        v-if="codeList && codeList.length > 0">确认</a>
+      <!-- <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']"
+        v-if="codeList && codeList.length > 0">确认</a> -->
     </div>
     <form ref="fileform" style="display: none">
       <input type="file" ref="fileInput" accept=".svg, .png," @change="uploaded" />
@@ -25,9 +25,11 @@
     </div>
     <template slot="reference">
       <slot name="img-cover">
-        <div :class="[{ normal: !disabled }]" :style="{ width: wh + 'px', height: wh + 'px' }">
+        <div class="img-cover-box" :class="[imgCoverBoxCls]" :style="{ width: wh + 'px', height: wh + 'px' }">
           <template v-if="icon != ''">
-            <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
+            <div class="img-container" style="height: 100%; width: 100%;">
+              <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
+            </div>
           </template>
           <template v-else>
             <div class="img-noImg">
@@ -89,6 +91,15 @@ export default {
       default: 400,
     },
   },
+  computed: {
+    imgCoverBoxCls() {
+      const { disabled, icon } = this;
+      const normal = !disabled;
+      const hasIcon = Boolean(icon);
+      
+      return { normal, ["img-cover-box--has-icon"]: hasIcon };
+    }
+  },
   data() {
     return {
       icon: "<init>",
@@ -134,11 +145,13 @@ export default {
   methods: {
     openUpload() {
       this.$refs.fileInput.click();
+      // 点击上传后，隐藏popover
+      this.show = false;
     },
     uploaded(e) {
       const file = e.target.files[0];
       if (file) {
-        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".svg"))){
+        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".png"))){
           this.$message({
             message: "文件格式不正确，请重新上传！",
             type: "warning",
@@ -172,6 +185,7 @@ export default {
     },
     onSelect(code, e) {
       this.select = code;
+      this.confirmSelect();
     },
     confirmSelect() {
       if (this.select === null || this.select === "") {
@@ -186,6 +200,7 @@ export default {
     },
     deleteImg() {
       this.deleteCache(this.icon);
+      this.hidePopover();
       this.icon = "";
       this.$refs.fileform.reset();
     },
@@ -203,6 +218,16 @@ export default {
 };
 </script>
 <style lang="scss">
+.img-cover-box {
+  position: relative;
+}
+.img-cover-box--has-icon {
+  &:hover {
+    .img-cover {
+      display: flex;
+    }
+  }
+}
 .img-cover {
   position: absolute;
   top: -10px;
@@ -210,14 +235,16 @@ export default {
   width: 20px;
   height: 20px;
   display: none;
+  align-items: center;
+  justify-content: center;
   background: #495778;
   border-radius: 50%;
   cursor: pointer;
   text-align: center;
 
   .icon-item {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     vertical-align: 0.105em;
   }
 }

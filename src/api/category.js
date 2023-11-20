@@ -108,7 +108,6 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         children: []
       };
       if(category.type === 'dashboard') {
-        // category.url = "@/app/components/dashboardMeta/index.vue";
         subRoute.component = () => import(`@/app/dashboard/index.vue`);
         if (category.parameters != null) {
           if (category.parameters.props != null) {
@@ -116,6 +115,9 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
             Object.assign(subRoute.props, {name: subRoute.name})
           }
         }
+      } else if(category.type === 'outer') {
+        subRoute.component = () => import(`@/app/outer/index.vue`);
+        subRoute.meta.url = category.path;
       } else if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/developing.vue";
         subRoute.component = () => import(`@/views/frame/components/developing.vue`);

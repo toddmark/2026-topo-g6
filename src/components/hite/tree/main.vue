@@ -129,6 +129,9 @@
       getCurrentKey() {
         return this.$refs.tree.getCurrentKey();
       },
+      getCheckedKeys(...args) {
+        return this.$refs.tree.getCheckedKeys(...args);
+      },
       getCurrentNode() {
         return this.$refs.tree.getCurrentNode();
       },

@@ -34,11 +34,9 @@ import moment from "moment";
 import tools from '@/utils/tools'
 import Fragment from 'vue-fragment'
 import Contextmenu from "vue-contextmenujs"
-import { registerTheme } from "@/utils/colorboard.js"
 
 Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
-registerTheme()
 Vue.use(tools)
 Vue.prototype.$moment = moment;
 

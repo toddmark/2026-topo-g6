@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <resource-select v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-select>
+    <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-picker>
     <div class="wd-table-wrapper">
       <div class="wd-table-content">
         <hite-static-table
@@ -26,17 +26,20 @@
       </div>
     </div>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
-   import ResourceSelect from "@/app/components/resource/select/index.vue";
+   import resourcePicker from "@/app/components/resource/picker/index.vue";
    import metricsService from '@/api/monitor/metricsService.js';
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
     components: {
-      ResourceSelect
+      resourcePicker,
+      errNotice,
     },
     props: {
       settingData: {
@@ -122,7 +125,7 @@
               this.tableConfig.sort = {}
             }
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -131,7 +134,7 @@
           if(res.status == 200) {
             this.metricsItems = res.data.items
           } else {
-            this.$message.error(res.message);
+            this.$refs.errNotice.open(res.message)
           }
         })
       },

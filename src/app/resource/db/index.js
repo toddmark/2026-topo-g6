@@ -73,7 +73,7 @@ export default {
           </span>
         </span>
       );
-      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'Device')) {
+      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'device')) {
         res = (
           <span class="custom-tree-node">
             <span>{data.label} ({data.count})</span>
@@ -100,9 +100,12 @@ export default {
       this.discovery.mode = "resource";
       this.discovery.visible = true;
     },
-    closeDiscovery() {
+    closeDiscovery(id) {
       this.discovery.visible = false;
       this.discovery.plan = {};
+      if(id != null){
+        this.$toPage({name: "discoveryRecordDetail", params :{id:id}});
+      }
     },
     metaChange(data) {
       this.current = data;
@@ -159,8 +162,8 @@ export default {
       }
     },
     start(row){
-      let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
-      formDataService.save(this.formName, data).then(res => {
+      // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
+      resourceService.updateStatus("1", row).then(res => {
         if(res.status == 200){
           this.$refs.table.reloadData();
           this.$success("启用成功");
@@ -172,8 +175,8 @@ export default {
       })
     },
     stop(row){
-      let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
-      formDataService.save(this.formName, data).then(res => {
+      // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
+      resourceService.updateStatus("0", row).then(res => {
         if(res.status == 200){
           this.$refs.table.reloadData();
           this.$success("停用成功");
@@ -185,7 +188,7 @@ export default {
       })
     },
     validateDiscovery(data){
-      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'Device')) {
+      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'device')) {
         return true;
       }else{
         return false;

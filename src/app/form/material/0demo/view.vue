@@ -1,21 +1,21 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules">
-    <el-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
+  <hite-form ref="control_view" :model="shell" :rules="rules">
+    <hite-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue"
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         type="textarea" :autosize="autosize">
       </el-input>
-    </el-form-item>
-    <el-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="element.label">
+    </hite-form-item>
+    <hite-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" 
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
         show-password></el-input>
-    </el-form-item>
-    <el-form-item v-else prop="currentValue" :label="element.label">
+    </hite-form-item>
+    <hite-form-item v-else prop="currentValue" :label="element.label">
       <el-input v-model="shell.currentValue" 
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"></el-input>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

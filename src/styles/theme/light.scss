@@ -111,6 +111,11 @@ body.light {
   --el-dialog__footer-bg: #FFFFFF;
   --el-dialog__footer-border-top: #D9D9D9;
 
+  //* progress-bar
+  --el-progress-bar__outer-bg: #F0F3FB;
+  --el-progress-bar__outer-border: 1px solid #E2E6EF;
+  --el-progress-bar__inner-border-radius: 100px 100px 160px 100px;
+
   //* 滚动条
   --scrollbar-track-bg: #F2F2F2;
   --scrollbar-thumb-bg: #DCDCDC;
@@ -154,6 +159,9 @@ body.light {
    --dashboard-action-box-bg:rgba(255,255,255,0.8);
    --dashboard-action-box-hover-bg:rgba(255,255,255,0.9);
    --dashboard-chart-bg: #FFFFFF;
+   --dashboard-err-notice-bg: rgba(255,255,255,0.9);
+   --dashboard-err-notice-box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
+   --dashboard-err-notice-border: 0 none;
 
    //* 面板
    --memory-progress-outer-bg: #F6F6F6;
@@ -168,4 +176,6 @@ body.light {
   //* color
   --about-content-bg: rgba(237,237,237,0.3);
   --about-footer-p-color: rgba(38,38,38,0.6);
+  --topo-search-suggestion-border: var(--basic-border-color);
+  --topo-search-suggestion-bg: var(--basic-bg-color);
 }

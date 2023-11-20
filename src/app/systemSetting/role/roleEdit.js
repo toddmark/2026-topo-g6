@@ -489,6 +489,16 @@ export default {
     },
 
     saveRole() {
+      const ifSelectMenu = this.$refs.menutree.getCheckedKeys(true).length > 0;
+      // 如果没有选中菜单
+      if (!ifSelectMenu) {
+        this.$message({
+          message: '至少选中一个菜单',
+          type: 'warning',
+        })
+        return false
+      }
+
       if (this.form.label == "")
         this.form.label = this.form.name
       this.tableDataBackToRole["id"] = this.$route.params.id

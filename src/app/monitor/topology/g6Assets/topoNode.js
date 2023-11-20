@@ -1,0 +1,177 @@
+import G6 from "@antv/g6";
+
+const TopoNode = (options) => {
+  const { labelColor } = options;
+  G6.registerNode(
+    'topo-node',
+    {
+      // options: {
+      //   style: {
+      //   },
+      //   stateStyles: {
+      //   },
+      //   // ... 其他状态
+      // },
+      /**
+       * 绘制节点，包含文本
+       * @param  {Object} cfg 节点的配置项
+       * @param  {G.Group} group 图形分组，节点中图形对象的容器
+       * @return {G.Shape} 返回一个绘制的图形作为 keyShape，通过 node.get('keyShape') 可以获取。
+       * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
+       */
+      draw(cfg, group) {
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config } = cfg;
+        width = width || 50;
+        height = height || 50;
+        img = img || 'topology_node_default';
+        if (showHalo && resourceId) {
+          const { type, option } = config.performance;
+
+          let color = "";
+          if (type === 'range') {
+            const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
+            let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
+            if (config.performance.reverse) {
+              colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
+            }
+
+            const val = Number(performanceValue);
+            color = colorList[0];
+            if (config.performance.range) {
+              const [min, max] = config.performance.range;
+              if (val > min && val < max) {
+                color = colorList[1];
+              } else if (val >= max) {
+                color = colorList[2];
+              }
+            }
+          }
+          if (type === 'options') {
+            color = option?.color || '#66bc57';
+          }
+          console.log('color',color, type, config);
+          group.addShape('circle', {
+            attrs: {
+              x: width / 2,
+              y: width / 2,
+              r: width / 10 + width * 0.4,
+              fill: color,
+            },
+            name: 'circle-shape',
+          });
+        }
+
+        group.addShape('image', {
+          attrs: {
+            x: 0.5,
+            y: 0.5,
+            width: width - 1,
+            height: height - 1,
+            img: 'ops/api/v1/icon/download/' + img,
+          },
+          name: 'node-image-shape',
+          draggable: true,
+        });
+
+        if (id !== 'floatImgNode' && alarmCount > 0) {
+          group.addShape('marker', {
+            attrs: {
+              x: width,
+              y: 0,
+              r: width / 5,
+              fill: "#f00",
+              symbol: 'circle',
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-marker-shape',
+          });
+          group.addShape('text', {
+            attrs: {
+              x: width,
+              y: 0 + Math.round(width * 1 / 50),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: Number(alarmCount) > 99 ? 99 : alarmCount,
+              fill: 'white',
+              fontSize: Math.round(width * 12 / 50),
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-text-shape',
+          });
+        }
+
+        const keyShape = group.addShape('rect', {
+          attrs: {
+            // x,
+            // y,
+            width,
+            height,
+          },
+          name: 'node-rect-shape',
+          draggable: true,
+        });
+
+        if (showLabel) {
+          const { text } = style;
+          group.addShape('text', {
+            attrs: {
+              // ...style,
+              x: width / 2,
+              y: Math.round(height + width * 16 / 50),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: label,
+              fontSize: Math.round(width * 14 / 50),
+              fill: text?.color || labelColor || '#eee',
+            },
+            name: 'node-text-shape',
+          });
+        }
+        return keyShape;
+      },
+      /**
+       * 绘制后的附加操作，默认没有任何操作
+       * @param  {Object} cfg 节点的配置项
+       * @param  {G.Group} group 图形分组，节点中图形对象的容器
+       */
+      // afterDraw(cfg, group) { },
+      /**
+       * 更新节点，包含文本
+       * @override
+       * @param  {Object} cfg 节点的配置项
+       * @param  {Node} node 节点
+       */
+      // https://github.com/antvis/G6/issues/2082 百度搜索少见的有用
+      update: undefined,
+      /**
+       * 更新节点后的操作，一般同 afterDraw 配合使用
+       * @override
+       * @param  {Object} cfg 节点的配置项
+       * @param  {Node} node 节点
+       */
+      // afterUpdate(cfg, node) { },
+      /**
+       * 响应节点的状态变化。
+       * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
+       * @param  {String} name 状态名称
+       * @param  {Object} value 状态值
+       * @param  {Node} node 节点
+       */
+      // setState(name, value, node) {
+      // },
+      /**
+       * 获取锚点（相关边的连入点）
+       * @param  {Object} cfg 节点的配置项
+       * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
+       */
+      // getAnchorPoints(cfg) { },
+    },
+    // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
+    // 当不指定该参数则代表不继承任何内置节点类型
+    'image',
+  );
+}
+
+export default TopoNode;

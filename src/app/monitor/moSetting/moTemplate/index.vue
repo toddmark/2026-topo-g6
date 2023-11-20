@@ -28,6 +28,7 @@
             <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
             <hite-button type="primary" v-if="mode == 'review' && form.id != null && !form.isDefault" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
             <hite-button type="primary" v-if="form.id != null && !form.isDefault && form.flag === '1'" permission="monitor:template:add" @click="delMoTemplate">删除</hite-button>
+            <resource-count v-if="form.id != null" :template="form"></resource-count>
           </div>
         </div>
         <section class="right-flexible-wrapper">
@@ -392,7 +393,8 @@
     .select-template {
       display: flex;
       justify-content: flex-start;
-      padding-right: 8px;
+      padding-right: 18px;
+      padding-left: 18px;
       label {
         white-space: nowrap;
         font-size: 14px;
