@@ -24,7 +24,7 @@ const tooltip = () => {
     // custom the tooltip's content
     // 自定义 tooltip 内容
     getContent: (e) => {
-      const { config } = e.item.getModel();
+      const { config } = e.item?.getModel();
 
       if (!config) {
         return '';

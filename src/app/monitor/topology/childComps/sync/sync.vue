@@ -267,6 +267,8 @@ export default {
             labelColor:"#eee",
             fromId: nodeMap[link.fromId].id,
             toId: nodeMap[link.toId].id,
+            fromResourceId: nodeMap[link.fromId].resourceId,
+            toResourceId: nodeMap[link.toId].resourceId,
           };
           syncEdges.push(edge);
         }
