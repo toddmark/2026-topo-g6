@@ -36,12 +36,20 @@ export default {
             return row.status == "1";
           } },
           {
-            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
+              // 如果当前已锁定，那么不需要展示锁定按钮，而应该展示解锁按钮
+              if (row.status == "2") {
+                action.hide = true;
+              }
               return row.status == "1" && row.id !== this.$store.getters.userInfo.id;
             }
           },
           {
-            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, hide: true, validate: (row, index) => {
+            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
+              // 如果当前没有锁定，那么不需要展示解锁按钮，而应该展示锁定按钮
+              if (row.status == "1") {
+                action.hide = true;
+              }
               return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
             }
           },
