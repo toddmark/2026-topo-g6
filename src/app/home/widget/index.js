@@ -16,6 +16,7 @@ import Alarm_statistic from './alarm_statistic/widgetDetail.vue'
 import Alarm_trend from './alarm_trend/widgetDetail.vue'
 import Port_panel from './port_panel/widgetDetail.vue'
 import Lldp from './lldp/widgetDetail.vue'
+import Link_topN from './link_topN/widgetDetail.vue'
 
 export default {
   name: 'widget',
@@ -35,8 +36,9 @@ export default {
     TopN,
     Alarm_statistic,
     Alarm_trend,
+    Port_panel,
     Lldp,
-    Port_panel
+    Link_topN
   },
   computed: {
   },
@@ -122,6 +124,8 @@ export default {
           this.$refs.lldp.showChart()
         } else if(this.chartName === 'port_panel') {
           this.$refs.port_panel.showChart()
+        } else if(this.chartName === 'link_topN') {
+          this.$refs.link_topN.showChart()
         }
       } else {
         this.currStep = 'closeChart'

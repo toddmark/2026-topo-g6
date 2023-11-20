@@ -1,0 +1,53 @@
+
+import TableChart from './table/index.vue'
+
+export default {
+  name: 'widgetChart',
+  components: {
+    TableChart,
+  },
+  props: {
+    settingData: {
+      type: Object
+    },
+    params: {
+      type: Object,
+      default: null
+    }
+  },
+  data() {
+    return {
+      showChart: true
+    }
+  },
+  created() {
+    if(this.params != null && this.params != '') {
+      if(this.params.linkIds != null && this.params.linkIds != '') {
+        this.settingData.linkIds = this.params.linkIds
+      }
+      if(this.params.showItems != null && this.params.showItems != '') {
+        this.settingData.showItems = this.params.showItems
+      }
+      if(this.params.topN != null && this.params.topN != '') {
+        this.settingData.topN = this.params.topN
+      }
+      if(this.params.orderItem != null && this.params.orderItem != '') {
+        this.settingData.orderItem = this.params.orderItem
+      }
+      if(this.params.orderType != null && this.params.orderType != '') {
+        this.settingData.orderType = this.params.orderType
+      }
+
+    }
+  },
+  computed: {
+  },
+  methods: {
+    refreshChart() {
+      this.showChart = false
+      this.$nextTick(() => {
+        this.showChart = true
+      })
+    }
+  },
+};

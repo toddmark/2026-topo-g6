@@ -12,11 +12,8 @@
   </div>
 </template>
 <script>
-   import * as echarts from 'echarts';
-   import widgetService from '@/api/home/widget/widgetService.js';
-
-   export default {
-    name: 'barChart',
+  export default {
+    name: 'errNotice',
     data() {
       return {
         msg: "",

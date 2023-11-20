@@ -36,6 +36,8 @@ import Port_panelDialog from './widget/port_panel/dialog.vue'
 import Port_panelChart from './widget/port_panel/chart.vue'
 import TopologyDialog from './widget/topology/dialog.vue'
 import TopologyChart from './widget/topology/chart.vue'
+import Link_topNDialog from './widget/link_topN/dialog.vue'
+import Link_topNChart from './widget/link_topN/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -80,6 +82,8 @@ export default {
     Port_panelChart,
     TopologyChart,
     TopologyDialog,
+    Link_topNDialog,
+    Link_topNChart,
   },
   props:{
     type: {}
@@ -683,6 +687,19 @@ export default {
         })
       } else if(this.currWidget.name === 'topology') {
         this.$refs.topologyDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'link_topN') {
+        this.$refs.link_topNDialog.getForm(data => {
           if(!data) {
             return
           }
