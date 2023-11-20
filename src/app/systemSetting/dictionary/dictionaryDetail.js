@@ -1,4 +1,5 @@
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
+import { flagMap } from "./config";
 
 export default {
   name: 'dictionaryDetail',
@@ -25,7 +26,8 @@ export default {
         selectMode: false,
         columns: [{ name: "label", label: "选项名称", width: 100, sortable: false },
         { name: "value", label: "选项值", width: 100, sortable: false },
-        { name: "description", label: "描述", width: 100, sortable: false }],
+        { name: "description", label: "描述", width: 100, sortable: false },
+        { name: "_flag", label: "标记", width: 100, sortable: false }],
         sort: {},
       },
     }
@@ -40,8 +42,16 @@ export default {
       dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          if (!this.form.options)
+          if (this.form.options) {
+            this.form.options = this.form.options.map(option => {
+              option = {...option};
+              option._flag = flagMap[option.flag];
+
+              return option;
+            })
+          } else {
             this.form.options = []
+          }
         } else {
           this.$message.error(res.message);
         }
