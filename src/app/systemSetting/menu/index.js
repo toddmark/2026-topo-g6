@@ -136,6 +136,17 @@ export default {
       this.toAdd = false
       this.isSelectNodeLeaf = false
     },
+    refresh() {
+      this.getData().then(() => {
+        this.form = this.treeData[0]
+        if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+          this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
+        }
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(this.form.name);
+        })
+      })
+    },
     iconChange(){
 
     },
