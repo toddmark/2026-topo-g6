@@ -118,15 +118,17 @@ export default {
         this.$refs.testForm.validate((valid) => {
           if (valid) {
             communicationService.testCommunication(this.testForm).then(res => {
-              if(res.status === 200) {
+              if(res.status === 200 && res.data) {
                 this.$message({
                   message: '发送成功',
                   type: 'success'
                 });
                 this.dialogTestVisible = false
               } else {
+                // res.data 是发送成功/失败的标识，status只是代表请求成功
+                const message = res.status === 200 && !res.data ? "发送失败" : `发送失败：${res.message}`
                 this.$message({
-                  message: '发送失败：'+res.message,
+                  message,
                   type: 'error'
                 });
               }
