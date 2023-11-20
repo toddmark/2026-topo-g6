@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
         <hite-permission-button
+          v-if="form.status && form.status !== '2'"
           type="primary"
           permission="sso:account:edit"
           @click="accountEdit"
