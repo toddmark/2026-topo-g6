@@ -164,7 +164,7 @@ export default {
           const metricsItems = res.data.items
           this.columns = res.data.items.map(item => ({
             name: item.name,
-            label: item.label + (item.unit != null? '(' + item.unit + ')': ''),
+            label: item.label + (item.unit != null && item.unit != ''? '(' + item.unit + ')': ''),
           }))
           this.showfilterPanel = true
           this.indicatorItemPage = []
