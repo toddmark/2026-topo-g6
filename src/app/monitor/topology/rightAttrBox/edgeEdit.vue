@@ -201,7 +201,7 @@ export default {
             performance: {},
           };
         }
-        if (this.form.config.contextMenuInfo.length > 0) {
+        if (this.form.config.contextMenuInfo?.length > 0) {
           this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
       } else {
@@ -244,7 +244,7 @@ export default {
             label: item.label,
             name: item.name,
           }));
-          if (config.tipInfo.length > 0) {
+          if (config.tipInfo?.length > 0) {
             this.tipInfoTreeData = config.tipInfo;
             const existedIds = config.tipInfo.map((item) => item.id);
             serverData.forEach((item) => {
