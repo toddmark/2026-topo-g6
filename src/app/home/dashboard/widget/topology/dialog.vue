@@ -45,11 +45,15 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <!-- <hite-form-item
-                      label="资源"
-                      :prop="dashboardType == 'dashboard' ? 'resourceId' : ''"
-                    >
-                    </hite-form-item> -->
+                    <el-tree
+                      ref="topoTree"
+                      :check-strictly="true"
+                      show-checkbox
+                      :data="treeData"
+                      node-key="treeId"
+                      @check="treeCheck"
+                      :default-checked-keys="form.treeCheck"
+                    ></el-tree>
                   </hite-col>
                 </hite-row>
               </main>
@@ -62,8 +66,17 @@
 </template>
 
 <script>
+import { getCategoryTree } from "@/api/topology";
 export default {
   name: "HportalDialog",
+  props: {
+    data: {
+      type: Object,
+    },
+    dashboardType: {
+      type: String,
+    },
+  },
 
   data() {
     return {
@@ -75,6 +88,7 @@ export default {
         label: "",
         showLabel: "1",
         frequency: 300,
+        treeCheck: [],
       },
       rules: {
         label: [{ required: true, message: "请输入面板名称", trigger: "blur" }],
@@ -84,12 +98,44 @@ export default {
       },
       page: [],
       resourceClass: "network",
+      treeData: [],
     };
   },
 
-  mounted() {},
+  created() {
+    this.getData();
+  },
+
+  watch: {
+    data(val) {
+      this.getData();
+    },
+  },
+
+  mounted() {
+    this.getCategoryTree();
+  },
 
   methods: {
+    getData() {
+      if (this.data.config.hasSetting) {
+        this.form.id = this.data.config.id;
+        this.form.label = this.data.label;
+        this.form.showLabel = this.data.showLabel;
+        this.form.frequency = this.data.frequency;
+        this.form.resourceId = this.data.config.resourceId;
+        this.form.treeCheck = this.data.config.treeCheck;
+      } else {
+        this.form.id = this.data.config.id;
+        widgetService.queryWidgetById(this.data.config.id).then((res) => {
+          if (res.status == 200) {
+            this.form.label = res.data ? res.data.label : "";
+          } else {
+            this.$message.error(res.message);
+          }
+        });
+      }
+    },
     getForm(callback) {
       this.$refs.form.validate((valid) => {
         if (valid) {
@@ -98,6 +144,31 @@ export default {
           callback(null);
         }
       });
+    },
+    getCategoryTree() {
+      getCategoryTree().then((res) => {
+        if (res.data.length > 0) {
+          const resortTree = (branch, parentId) => {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              item.treeId = `${item.id}-${item.isLeaf}`;
+              // 相等或者不是拓扑图，均不可选择
+              item.disabled = !isLeaf;
+            });
+          };
+          resortTree(res.data, 0);
+
+          this.treeData = res.data;
+        }
+      });
+    },
+
+    treeCheck(data, { checkedNodes, checkedKeys }) {
+      this.$refs.topoTree.setCheckedNodes([data]);
+      this.form.treeCheck = [data.treeId];
     },
   },
 };

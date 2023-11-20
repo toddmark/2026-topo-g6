@@ -110,6 +110,9 @@ export default {
       type: String,
       default: "",
     },
+    topologyId: {
+      type: String,
+    },
   },
   components: {
     TopoTool,
@@ -141,7 +144,9 @@ export default {
   mounted() {
     try {
       const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
-      if (node && node.isLeaf) {
+      if(this.topologyId) {
+        this.changeCurrentTopo(this.topologyId);
+      }else if (node && node.isLeaf) {
         this.changeCurrentTopo(node.id);
       }
     } catch (error) {
@@ -231,7 +236,6 @@ export default {
         size: [200, 150],
         className: "topo-tools-minimap",
       });
-console.log('mode',this.mode);
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
       if (this.graph) {
@@ -250,9 +254,21 @@ console.log('mode',this.mode);
         return allowDrop;
       };
       const adjustSize = {
-        width: this.$refs.topoContainer.clientWidth,
-        height: this.$refs.topoContainer.clientHeight - 40,
+        width: this.$refs?.topoContainer.clientWidth,
+        height: this.$refs?.topoContainer.clientHeight - 40,
       };
+
+      let plugins = [];
+      if (this.mode === "widget") {
+        plugins = [];
+      } else {
+        plugins = [
+          // grid,
+          minimap,
+          tooltip(),
+        ];
+      }
+
       this.graph = new G6.Graph({
         container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度
@@ -394,11 +410,7 @@ console.log('mode',this.mode);
           },
         },
 
-        plugins: [
-          // grid,
-          minimap,
-          tooltip(),
-        ],
+        plugins,
       });
 
       const graph = this.graph;
@@ -436,13 +448,15 @@ console.log('mode',this.mode);
       }
 
       // minimap
-      if (typeof this.config.eagleEye === "boolean") {
-        const domEagleEye =
-          document.getElementsByClassName("topo-tools-minimap")[0];
-        if (this.config.eagleEye) {
-          domEagleEye.style.display = "block";
-        } else {
-          domEagleEye.style.display = "none";
+      if (this.mode !== "widget") {
+        if (typeof this.config.eagleEye === "boolean") {
+          const domEagleEye =
+            document.getElementsByClassName("topo-tools-minimap")[0];
+          if (this.config.eagleEye) {
+            domEagleEye.style.display = "block";
+          } else {
+            domEagleEye.style.display = "none";
+          }
         }
       }
 
