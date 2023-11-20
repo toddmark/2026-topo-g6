@@ -136,7 +136,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="预览" :visible.sync="dialogReviewVisible" width="80%" height="80%">
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper preview-dialog-wrapper">
         <div class="dialog-table">
           <iframe :src="form.path" style="height: 100%; width: 100%" />
         </div>
@@ -355,6 +355,13 @@
     margin-right: 24px;
     flex: 1;
     overflow: auto;
+  }
+}
+
+.preview-dialog-wrapper {
+  height: 50vh;
+  .dialog-table {
+    height: 100%;
   }
 }
 </style>
