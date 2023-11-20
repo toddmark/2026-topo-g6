@@ -8,10 +8,12 @@
           :config="tableConfig"
           v-if="showTable"
         >
+          <template v-slot:row="data">
+            <span v-if="data.column.name == 'bandWidth'">{{ parseInt(data.row.bandWidth * 100 / 1048576) / 100  }}</span>
+          </template>
         </hite-static-table>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -32,7 +34,6 @@
     data() {
       return {
         form: null,
-        isBeeper: false,
         tableConfig: {
           selectMode: false,
           columns:[
@@ -46,7 +47,7 @@
           { name: "leftPortName", label: "起始端口", width:100 },
           { name: "rightResourceLabel", label: "终点设备", width:150 },
           { name: "rightPortName", label: "终点端口", width:100 },
-          { name: "bandWidth", label: "带宽(M)", width:120 },
+          { name: "bandWidth", label: "带宽(M)", type:"template", width:120 },
         ],
         showTable: true,
       }
@@ -57,7 +58,6 @@
     methods: {
       init() {
         this.repaitTable().then(() => {
-          this.isBeeper = true
           this.$nextTick(() => {
             const tableHeight = document.querySelector('.wd-table-content').clientHeight
             this.tableConfig.tableHeight = tableHeight
@@ -78,7 +78,7 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0].linkData != null? res.data[0].linkData: []
-            this.tableConfig.columns = this.tableConfigColumns
+            this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
             if(res.data[0].extraColumn != null && res.data[0].extraColumn.length > 0) { 
               res.data[0].extraColumn.forEach(p => {
                 this.tableConfig.columns.push({
