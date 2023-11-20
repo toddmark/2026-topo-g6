@@ -10,8 +10,6 @@ export default {
       type: Object,
       required: true
     },
-    visible:{
-    },
     mode:{
       type: String,
       default: "meta"
@@ -41,7 +39,8 @@ export default {
       params: params,
       rules:{
         ipRanges: [{ required: true, message: "IP不能为空", trigger: "blur" }]
-      }
+      },
+      visible: true,
     };
   },
   methods: {
@@ -62,7 +61,9 @@ export default {
     },
     close(id){
       this.visible = false;
-      this.$emit("close", id);
+      this.$nextTick(() => {
+        this.$emit("done", id);
+      });
     },
   },
   watch: {
