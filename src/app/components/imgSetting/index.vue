@@ -27,7 +27,9 @@
       <slot name="img-cover">
         <div class="img-cover-box" :class="[imgCoverBoxCls]" :style="{ width: wh + 'px', height: wh + 'px' }">
           <template v-if="icon != ''">
-            <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
+            <div class="img-container" style="height: 100%; width: 100%;">
+              <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
+            </div>
           </template>
           <template v-else>
             <div class="img-noImg">

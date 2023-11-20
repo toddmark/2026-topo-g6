@@ -365,3 +365,22 @@
   }
 }
 </style>
+<style lang="scss" scoped>
+::v-deep {
+  .img-cover-box {
+    .img-container {
+      border: 1px solid #55617d;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .img-noImg {
+      overflow: hidden;
+    }
+    img {
+      color: var(--basic-font-color);
+      transform: translateX(-200px);
+      filter: drop-shadow(rgb(38, 38, 38) 200px 0px);
+    }
+  }
+}
+</style>
