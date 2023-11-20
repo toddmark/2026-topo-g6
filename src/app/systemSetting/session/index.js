@@ -1,5 +1,9 @@
 import sessionService from "@/api/systemSetting/session/sessionService";
 import moment from 'moment';
+import { mapGetters } from 'vuex'
+
+import { getArray } from "@/utils/index";
+
 export default {
   name: 'session',
   data() {
@@ -13,7 +17,7 @@ export default {
         { name: "loginTime", label: "登录时间", type: Date},
         { name: "loginDuration", label: "登录时长", type: "template", search: false }],
         operation: {
-          actions: [{ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
+          actions: [],
           width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
@@ -33,6 +37,16 @@ export default {
       isUpdate: false,
 
     }
+  },
+  computed: {
+    ...mapGetters([
+      'userInfo'
+    ]),
+    // 判断是否是系统管理员
+    ifAdministrator() {
+      const roles = getArray(this.userInfo?.roles);
+      return roles.includes("administrator");
+    },
   },
   created() {
     if (this.config.columns != null && this.config.columns.length > 0) {
@@ -316,6 +330,26 @@ export default {
           this.search.keywords = "";
         }
       }
+    },
+    ifAdministrator: {
+      handler(val) {
+        const actions = getArray(this.config.operation.actions);
+        const findDeleteIndex = actions.findIndex((item) => item.name === "delete");
+        const hasDeleteBtn = findDeleteIndex > -1;
+        // 如果是系统管理员
+        if (val) {
+          // 如果没有强退按钮，那么添加强退按钮
+          if (!hasDeleteBtn) {
+            this.config.operation.actions.push({ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit });
+          }
+        } else {
+          // 如果不是系统管理员，且存在强退按钮，那么删除强退按钮
+          if (hasDeleteBtn) {
+            this.config.operation.actions.splice(findDeleteIndex, 1);
+          }
+        }
+      },
+      immediate: true
     }
   },
   // ####### HITE-MAIN-TABLE ##########

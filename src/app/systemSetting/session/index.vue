@@ -15,10 +15,11 @@
                   </div>
               </el-input>
             </div>
-            <div class="split-line"></div>
+            <div v-if="ifAdministrator" class="split-line"></div>
             <div class="header-wrapper clearfix">
               <!-- 修改 -->
               <hite-permission-button
+                v-if="ifAdministrator"
                 type="primary"
                 permission="sso:session:del"
                 @click="sessionExitAll"
