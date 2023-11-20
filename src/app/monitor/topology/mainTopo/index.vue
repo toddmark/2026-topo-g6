@@ -144,9 +144,9 @@ export default {
   mounted() {
     try {
       const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
-      if(this.topologyId) {
+      if (this.topologyId) {
         this.changeCurrentTopo(this.topologyId);
-      }else if (node && node.isLeaf) {
+      } else if (node && node.isLeaf) {
         this.changeCurrentTopo(node.id);
       }
     } catch (error) {
@@ -599,28 +599,30 @@ export default {
     updateNodeInfo(nodeData) {
       this.unSaveChange = true;
       const item = this.graph.findById(this.editId);
-      const model = item.getModel();
-      const { x, y, img } = nodeData;
-      const newModel = {
-        ...model,
-        ...nodeData,
-      };
+      if (item) {
+        const model = item.getModel();
+        const { x, y, img } = nodeData;
+        const newModel = {
+          ...model,
+          ...nodeData,
+        };
 
-      // 悬浮背景的特殊处理
-      if (nodeData.id === "floatImgNode") {
-        if (nodeData.isLock) {
-          item.lock();
-        } else {
-          item.unlock();
+        // 悬浮背景的特殊处理
+        if (nodeData.id === "floatImgNode") {
+          if (nodeData.isLock) {
+            item.lock();
+          } else {
+            item.unlock();
+          }
+          this.config.backgroundSet.floatImg = nodeData;
         }
-        this.config.backgroundSet.floatImg = nodeData;
-      }
 
-      if (newModel.resourceId) {
-        // console.log("!!!", newModel.resourceId);
-      }
+        if (newModel.resourceId) {
+          // console.log("!!!", newModel.resourceId);
+        }
 
-      this.graph.updateItem(item, newModel);
+        this.graph.updateItem(item, newModel);
+      }
     },
 
     changeLabelColor(val) {

@@ -6,7 +6,6 @@ export const getNodes = (mainTopo, item) => {
   if (config) {
     config.contextMenuInfo.forEach(item => {
       if (item.checked) {
-        console.log('model',model, model.resourceClass, model.resourceId);
         result.push({
           label: item.label,
           onClick: () => {
