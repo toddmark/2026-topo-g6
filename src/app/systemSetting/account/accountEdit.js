@@ -53,6 +53,9 @@ export default {
         ],
         role: [
           { required: true, message: "角色不能为空", trigger: "blur" }
+        ],
+        email: [
+          { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] }
         ]
       },
       userItems: null,
@@ -324,7 +327,7 @@ export default {
       }
 
       this.$refs.form.validate((valid) => {
-        accountService.editAccount(this.tableDataBackToAccount).then(res => {
+        valid && accountService.editAccount(this.tableDataBackToAccount).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '编辑成功',
