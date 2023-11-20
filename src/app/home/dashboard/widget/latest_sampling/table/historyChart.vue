@@ -9,11 +9,16 @@
           <span style="margin-right: 4px;">自定义</span>
           <el-date-picker
             v-model="timeRangeForm.dateTimeRange"
+            :disabled="form.timeRange != 'custom'"
             type="datetimerange"
             range-separator="至"
             start-placeholder="开始日期"
             end-placeholder="结束日期"
+            :picker-options="pickerOptions"
+            :default-time="['00:00:00', '00:00:00']"
+            format="yyyy-MM-dd HH"
             @change="datePickerChange"
+            popper-class="hidden-minus-date-picker"
             class="date-picker">
           </el-date-picker>
         </el-radio>
@@ -31,23 +36,8 @@
    export default {
     name: 'historyChart',
     props: {
-      indicatorName: {
-        type: String
-      },
-      resourceId: {
-        type: Number
-      },
-      itemName: {
-        type: String
-      },
-      unit: {
-        type: String
-      },
-      keyValue: {
-        type: String
-      },
-      alias: {
-        type: String
+      data: {
+        type: Object
       }
     },
     data() {
@@ -60,6 +50,11 @@
           timeRange: '1',
           beginTime: null,
           endTime: null,
+        },
+        pickerOptions: {
+          disabledDate(time) {
+            return time.getTime() > Date.now();
+          },
         },
         chartData: [],
         options: null,
@@ -82,17 +77,18 @@
         widgetService.queryWidgetByName('performance', {
           "beginTime": this.form.beginTime,
           "endTime": this.form.endTime,
-          "resourceId": this.resourceId,
           "indicatorParams": [{
-            "name": this.indicatorName,
-            "itemName": this.itemName,
-            "alias": this.alias,
-            "unit": this.unit,
-            "key": this.keyValue
+            resourceClass: this.data.resourceClass,
+            resourceId: this.data.resourceId,
+            indicatorId: this.data.indicatorId,
+            itemName: this.data.itemName,
+            alias: this.data.alias,
+            unit: this.data.unit,
+            key: this.data.key
           }]
         }).then(res => {
           if(res.status == 200) {
-            this.chartData = res.data
+            this.chartData = res.data[0].list
             if(!this.chartData || this.chartData.length === 0) {
               return
             }
@@ -103,9 +99,14 @@
             const legendData = []
             const seriesData = []
 
+            const unitIndxObj = {}
+            let unitIndx = 0
             this.chartData.forEach((item, index) => {
               if(item.unit === '%') {
                 leftYAxisIndexs.push(index)
+                if(unitIndxObj['%'] == null) {
+                  unitIndxObj['%'] = unitIndx
+                }
               }
               legendData.push({
                 name: JSON.parse(item.config).alias,
@@ -117,71 +118,241 @@
               })
             })
             if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+              const unit = this.chartData[0].unit
               leftYAxisIndexs.push(0)
+              if(unit == null || unit == '') {
+                unitIndxObj['no-unit'] = 0
+                if(unitIndxObj['no-unit'] == null) {
+                  unitIndxObj['no-unit'] = unitIndx
+                }
+              } else {
+                unitIndxObj[unit] = 0
+                if(unitIndxObj[unit] == null) {
+                  unitIndxObj[unit] = unitIndx
+                }
+              }
+              
+              for(let i = 1; i < this.chartData.length; i++) {
+                if(unit == null || unit == '') {
+                  if(this.chartData[i].unit == null || this.chartData[i].unit == '') {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj['no-unit'] = i
+                  }
+                } else {
+                  if(this.chartData[i].unit == unit) {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj[unit] = i
+                  }
+                }
+              }
             }
+            unitIndx++
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
               name: this.chartData[leftYAxisIndexs[0]].unit,
+              nameLocation: 'end',
+              nameTextStyle: {
+                align: 'right',
+                padding: [0, 10, 0, 0]
+              },
+              nameGap: 15,
               position: 'left',
+              axisLine: {
+                show: true,
+                "lineStyle": {
+                  "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                }
+              },
+              splitLine: {
+                lineStyle: {
+                  color: [
+                    this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  ]
+                }
+              },
+              axisTick: {
+                lineStyle: {
+                  color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                }
+              },
               axisLabel: {
-                formatter: function (value) {
+                formatter: value => {
                   if(parseFloat(value).toString() === "NaN") {
                     return value
                   }
-                  return Math.floor(100 * parseFloat(value)) / 100
+                  let v = Math.floor(100 * parseFloat(value)) / 100
+                  v = this.numUnitTransf(v)
+                  return v
                 }
               }
             })
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
-                name: JSON.parse(this.chartData[i].config).alias,
                 type: 'line',
+                name: JSON.parse(this.chartData[i].config).alias,
                 yAxisIndex: 0,
-                areaStyle: {},
-                data: this.chartData[i].data.map(item => [item.time, item.value, this.chartData[i].unit])
+                itemStyle: {
+                  color: this.$$colors[i]
+                },
+                connectNulls: false,
+                areaStyle: {
+                  color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
+                    }, {
+                        offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
+                    }],
+                    global: false // 缺省为 false
+                  }
+                },
+                data: this.chartData[i].data.map(item => ({
+                  value: [item.time, item.value, this.chartData[i].unit],
+                  label: {
+                    show: false
+                  },
+                }))
               })
             })
             if(this.chartData.length > leftYAxisIndexs.length) {
-              this.chartData.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
-                yAxisOptions.push({
-                  type: 'value',
-                  name: item.unit,
-                  position: 'right',
-                  offset : 40 * index,
-                  axisLabel: {
-                    formatter: function (value) {
-                      if(parseFloat(value).toString() === "NaN") {
-                        return value
-                      }
-                      return Math.floor(100 * parseFloat(value)) / 100
+              this.chartData.forEach((item, index) => {
+                if(!leftYAxisIndexs.includes(index)) {
+                  if((item.unit == null || item.unit == '')) {
+                    if(unitIndxObj['no-unit'] == null) {
+                      unitIndxObj['no-unit'] = unitIndx
+                      yAxisOptions.push({
+                        type: 'value',
+                        name: item.unit,
+                        nameLocation: 'end',
+                        position: 'right',
+                        offset : 50 * (unitIndx - 1),
+                        axisLine: {
+                          show: true,
+                          "lineStyle": {
+                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        splitLine: {
+                          lineStyle: {
+                            color: [
+                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                            ]
+                          }
+                        },
+                        axisTick: {
+                          lineStyle: {
+                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        axisLabel: {
+                          formatter: value => {
+                            if(parseFloat(value).toString() === "NaN") {
+                              return value
+                            }
+                            let v = Math.floor(100 * parseFloat(value)) / 100
+                            v = this.numUnitTransf(v)
+                            return v
+                          }
+                        }
+                      })
+                      unitIndx++
+                    }
+                  } else {
+                    if(unitIndxObj[item.unit] == null) {
+                      unitIndxObj[item.unit] = unitIndx
+                      yAxisOptions.push({
+                        type: 'value',
+                        name: item.unit,
+                        nameLocation: 'end',
+                        position: 'right',
+                        offset : 50 * (unitIndx - 1),
+                        axisLine: {
+                          show: true,
+                          "lineStyle": {
+                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        splitLine: {
+                          lineStyle: {
+                            color: [
+                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                            ]
+                          }
+                        },
+                        axisTick: {
+                          lineStyle: {
+                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        axisLabel: {
+                          formatter: value => {
+                            if(parseFloat(value).toString() === "NaN") {
+                              return value
+                            }
+                            let v = Math.floor(100 * parseFloat(value)) / 100
+                            v = this.numUnitTransf(v)
+                            return v
+                          }
+                        }
+                      })
+                      unitIndx++
                     }
                   }
-                })
-                seriesData.push({
-                  name: JSON.parse(item.config).alias,
-                  type: 'line',
-                  yAxisIndex: index + 1,
-                  areaStyle: {},
-                  data: item.data.map(im => [im.time, im.value, item.unit])
-                })
+                  seriesData.push({
+                    name: JSON.parse(item.config).alias,
+                    type: 'line',
+                    yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
+                    itemStyle: {
+                      color: this.$$colors[index]
+                    },
+                    connectNulls: false,
+                    areaStyle: {
+                      color: {
+                      type: 'linear',
+                      x: 0,
+                      y: 0,
+                      x2: 0,
+                      y2: 1,
+                      colorStops: [{
+                            offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
+                        }, {
+                            offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
+                        }],
+                        global: false // 缺省为 false
+                      }
+                    },
+                    data: item.data.map(im => ({
+                      value: [im.time, im.value, item.unit],
+                      label: {
+                        show: false
+                      },
+                    })),
+                  })
+                }
               })
             }
-
             this.options = {
               tooltip: {
                 formatter: function(params) {
                   if(params == null) {
                     return ''
                   }
-                  let str = utils.timestampToString(params.data[0], 'MM-dd HH:mm') + "<br />";
-                  str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.data[1] + (params.data[2] != null? params.data[2]: '') + "<br />";
+                  let str = utils.timestampToString(params.value[0], 'MM-dd HH:mm') + "<br />";
+                  str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.value[1] + (params.value[2] != null? params.value[2]: '') + "<br />";
                   return str;
                 }
               },
               legend: {
                 type: 'scroll',
+                right: 150,
+                // padding: [2, 50],
+                show: true,
                 data: legendData
               },
               dataZoom: [{
@@ -189,18 +360,23 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
+                labelFormatter: params => {
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  return str
+                }
               }],
+              grid: {
+                left: 20,
+                right: 20,
+                top: 60,
+                bottom: 60,
+              },
               xAxis: {
                 type: 'time',
                 boundaryGap: false,
                 data: xAxisArr,
                 min: this.form.beginTime,
                 max: this.form.endTime,
-                axisLine: {
-                  "lineStyle": {
-                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
                 axisLabel: {
                   // formatter: '{MM}-{dd} {hh}:{mm}'
                   formatter: function (value, index) {
@@ -212,7 +388,6 @@
               series: seriesData
             };
             this.myChart.setOption(this.options, true)
-            this.isBeeper = true
           } else {
             this.$message.error(res.message);
           }
@@ -222,17 +397,18 @@
         widgetService.queryWidgetByName('performance', {
           "beginTime": this.form.beginTime,
           "endTime": this.form.endTime,
-          "resourceId": this.resourceId,
           "indicatorParams": [{
-            "name": this.indicatorName,
-            "itemName": this.itemName,
-            "alias": this.alias,
-            "unit": this.unit,
-            "key": this.keyValue
+            resourceClass: this.data.resourceClass,
+            resourceId: this.data.resourceId,
+            indicatorId: this.data.indicatorId,
+            itemName: this.data.itemName,
+            alias: this.data.alias,
+            unit: this.data.unit,
+            key: this.data.key
           }]
         }).then(res => {
           if(res.status == 200) {
-            this.chartData = res.data
+            this.chartData = res.data[0].list
             if(!this.chartData || this.chartData.length === 0) {
               return
             }
@@ -242,9 +418,14 @@
             const legendData = []
             const seriesData = []
 
+            const unitIndxObj = {}
+            let unitIndx = 0
             this.chartData.forEach((item, index) => {
               if(item.unit === '%') {
                 leftYAxisIndexs.push(index)
+                if(unitIndxObj['%'] == null) {
+                  unitIndxObj['%'] = unitIndx
+                }
               }
               legendData.push({
                 name: JSON.parse(item.config).alias,
@@ -256,64 +437,244 @@
               })
             })
             if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+              const unit = this.chartData[0].unit
               leftYAxisIndexs.push(0)
+              if(unit == null || unit == '') {
+                unitIndxObj['no-unit'] = 0
+                if(unitIndxObj['no-unit'] == null) {
+                  unitIndxObj['no-unit'] = unitIndx
+                }
+              } else {
+                unitIndxObj[unit] = 0
+                if(unitIndxObj[unit] == null) {
+                  unitIndxObj[unit] = unitIndx
+                }
+              }
+              
+              for(let i = 1; i < this.chartData.length; i++) {
+                if(unit == null || unit == '') {
+                  if(this.chartData[i].unit == null || this.chartData[i].unit == '') {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj['no-unit'] = i
+                  }
+                } else {
+                  if(this.chartData[i].unit == unit) {
+                    leftYAxisIndexs.push(i)
+                    unitIndxObj[unit] = i
+                  }
+                }
+              }
             }
+            unitIndx++
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
               name: this.chartData[leftYAxisIndexs[0]].unit,
+              nameLocation: 'end',
+              nameTextStyle: {
+                align: 'right',
+                padding: [0, 10, 0, 0],
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+              },
+              nameGap: 15,
               position: 'left',
+              axisLine: {
+                show: true,
+                "lineStyle": {
+                  "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                }
+              },
+              splitLine: {
+                lineStyle: {
+                  color: [
+                    this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  ]
+                }
+              },
+              axisTick: {
+                lineStyle: {
+                  color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                }
+              },
               axisLabel: {
-                formatter: function (value) {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                formatter: value => {
                   if(parseFloat(value).toString() === "NaN") {
                     return value
                   }
-                  return Math.floor(100 * parseFloat(value)) / 100
+                  let v = Math.floor(100 * parseFloat(value)) / 100
+                  v = this.numUnitTransf(v)
+                  return v
                 }
               }
             })
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
-                name: JSON.parse(this.chartData[i].config).alias,
                 type: 'line',
+                name: JSON.parse(this.chartData[i].config).alias,
+                smooth: true,
                 yAxisIndex: 0,
-                areaStyle: {},
-                data: this.chartData[i].data.map(item => [item.time, item.value, this.chartData[i].unit])
+                itemStyle: {
+                  color: this.$$colors[i]
+                },
+                connectNulls: false,
+                areaStyle: {
+                  color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
+                    }, {
+                        offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
+                    }],
+                    global: false // 缺省为 false
+                  }
+                },
+                data: this.chartData[i].data.map(im => ({
+                  value: [im.time, im.value, im.unit],
+                  label: {
+                    show: false,
+                  },
+                })),
               })
             })
             if(this.chartData.length > leftYAxisIndexs.length) {
-              this.chartData.filter((item, index) => !leftYAxisIndexs.includes(index)).forEach((item, index) => {
-                yAxisOptions.push({
-                  type: 'value',
-                  name: item.unit,
-                  position: 'right',
-                  offset : 40 * index,
-                  axisLabel: {
-                    formatter: function (value) {
-                      if(parseFloat(value).toString() === "NaN") {
-                        return value
-                      }
-                      return Math.floor(100 * parseFloat(value)) / 100
+              this.chartData.forEach((item, index) => {
+                if(!leftYAxisIndexs.includes(index)) {
+                  if((item.unit == null || item.unit == '')) {
+                    if(unitIndxObj['no-unit'] == null) {
+                      unitIndxObj['no-unit'] = unitIndx
+                      yAxisOptions.push({
+                        type: 'value',
+                        name: item.unit,
+                        nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
+                        position: 'right',
+                        offset : 50 * (unitIndx - 1),
+                        axisLine: {
+                          show: true,
+                          "lineStyle": {
+                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        splitLine: {
+                          lineStyle: {
+                            color: [
+                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                            ]
+                          }
+                        },
+                        axisTick: {
+                          lineStyle: {
+                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                          formatter: value => {
+                            if(parseFloat(value).toString() === "NaN") {
+                              return value
+                            }
+                            let v = Math.floor(100 * parseFloat(value)) / 100
+                            v = this.numUnitTransf(v)
+                            return v
+                          }
+                        }
+                      })
+                      unitIndx++
+                    }
+                  } else {
+                    if(unitIndxObj[item.unit] == null) {
+                      unitIndxObj[item.unit] = unitIndx
+                      yAxisOptions.push({
+                        type: 'value',
+                        name: item.unit,
+                        nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
+                        position: 'right',
+                        offset : 50 * (unitIndx - 1),
+                        axisLine: {
+                          show: true,
+                          "lineStyle": {
+                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        splitLine: {
+                          lineStyle: {
+                            color: [
+                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                            ]
+                          }
+                        },
+                        axisTick: {
+                          lineStyle: {
+                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                          }
+                        },
+                        axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                          formatter: value => {
+                            if(parseFloat(value).toString() === "NaN") {
+                              return value
+                            }
+                            let v = Math.floor(100 * parseFloat(value)) / 100
+                            v = this.numUnitTransf(v)
+                            return v
+                          }
+                        }
+                      })
+                      unitIndx++
                     }
                   }
-                })
-                seriesData.push({
-                  name: JSON.parse(item.config).alias,
-                  type: 'line',
-                  yAxisIndex: index + 1,
-                  areaStyle: {},
-                  data: item.data.map(im => [im.time, im.value, item.unit])
-                })
+                  seriesData.push({
+                    type: 'line',
+                    name: JSON.parse(item.config).alias,
+                    smooth: true,
+                    yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
+                    itemStyle: {
+                      color: this.$$colors[index]
+                    },
+                    connectNulls: false,
+                    areaStyle: {
+                      color: {
+                      type: 'linear',
+                      x: 0,
+                      y: 0,
+                      x2: 0,
+                      y2: 1,
+                      colorStops: [{
+                            offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
+                        }, {
+                            offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
+                        }],
+                        global: false // 缺省为 false
+                      }
+                    },
+                    data: item.data.map(im => ({
+                      value: [im.time, im.value, item.unit],
+                      label: {
+                        show: false,
+                      },
+                    })),
+                  })
+                }
               })
             }
-
             this.options.legend.data = legendData
             this.options.xAxis.min = this.form.beginTime
             this.options.xAxis.max = this.form.endTime
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData
+            console.log('repaitChart this.options:', this.options);
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);
@@ -326,8 +687,11 @@
         })
       },
       timeRangeChange(val) {
-        this.computeTime(val)
-        this.repaitChart()
+        if(val != 'custom') {
+          this.timeRangeForm.dateTimeRange = null
+          this.computeTime(val)
+          this.repaitChart()
+        }
       },
       computeTime(val) {
         if(val === '1') {
@@ -345,10 +709,45 @@
         }
       },
       datePickerChange(val) {
-        this.form.beginTime = this.timeRangeForm.dateTimeRange[0]? new Date(this.timeRangeForm.dateTimeRange[0]).getTime(): null
-        this.form.endTime = this.timeRangeForm.dateTimeRange[1]? new Date(this.timeRangeForm.dateTimeRange[1]).getTime(): null
+        this.form.beginTime = this.timeRangeForm.dateTimeRange && this.timeRangeForm.dateTimeRange[0]? new Date(this.timeRangeForm.dateTimeRange[0]).getTime(): null
+        this.form.endTime = this.timeRangeForm.dateTimeRange && this.timeRangeForm.dateTimeRange[1]? new Date(this.timeRangeForm.dateTimeRange[1]).getTime(): null
         this.repaitChart()
-      }
+      },
+      toColorRgba(color, opacity) {
+        // 16进制颜色值的正则
+        const reg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/;
+        // 把颜色变成小写
+        let lColor = color.toLowerCase();
+        if (reg.test(lColor)) {
+            // 如果只有三位的值，需要转换成六位 #fff => #ffffff
+            if (lColor.length == 4) {
+                var colorNew = '#';
+                for (var i = 1; i < 4; i += 1) {
+                    colorNew += lColor.slice(i, i + 1).concat(lColor.slice(i, i + 1));
+                }
+                lColor = colorNew;
+            }
+            // 处理六位的颜色值，转为RGB格式
+            var colorChange = [];
+            for (var i = 1; i < 7; i += 2) {
+                colorChange.push(parseInt('0x' + lColor.slice(i, i + 2)));
+            }
+            var rgbaStr = 'rgba(' + colorChange.join(',') + ',' + opacity + ')';
+            return rgbaStr;
+        } else {
+            return lColor;
+        }
+      },
+      numUnitTransf(v) {
+        if(v >= 10000 && v < 10000000) {
+          v = Math.floor(v / 1000) + 'K'
+        } else if(v >= 10000000 && v < 10000000000) {
+          v = Math.floor(v / 1000000) + 'M'
+        } else if(v >= 10000000000) {
+          v = Math.floor(v / 1000000000) + 'G'
+        }
+        return v
+      },
     },
     beforeDestroy() {
       window.removeEventListener('resize', this.resize)

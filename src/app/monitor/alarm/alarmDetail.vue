@@ -310,7 +310,7 @@
     </hite-dialog>
     <hite-dialog title="历史数据" :visible.sync="showRecoverChartVisible" width="1000px">
       <div class="dialog-wrapper">
-        <history-chart v-if="showRecoverChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
+        <history-chart v-if="showRecoverChartVisible" :data="newMetricsForm"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showRecoverChartVisible = false">确定</hite-button>
@@ -318,7 +318,7 @@
     </hite-dialog>
     <hite-dialog title="实时数据" :visible.sync="showAlarmChartVisible" width="1000px">
       <div class="dialog-wrapper">
-        <alarm-chart v-if="showAlarmChartVisible" :indicatorName="form.indicatorName" :resourceId="form.resourceId" :itemName="newMetricsForm.itemName" :unit="newMetricsForm.unit" :keyValue="newMetricsForm.keyValue" :alias="newMetricsForm.alias"/>
+        <alarm-chart v-if="showAlarmChartVisible" :data="newMetricsForm"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showAlarmChartVisible = false">确定</hite-button>
