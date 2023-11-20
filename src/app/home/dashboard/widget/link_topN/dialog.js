@@ -267,7 +267,7 @@ export default {
     },
     closeLinkIds(param) {
       let linkIds = this.form.linkIds.split(',')
-      let index = linkIds.indexOf(param.id)
+      let index = linkIds.indexOf(param.id + '')
       if(index >= 0) {
         linkIds.splice(index, 1)
       }
