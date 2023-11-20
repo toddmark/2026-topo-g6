@@ -242,16 +242,20 @@ export default {
         this.graph.destroy();
       }
       const dragNodeShouldEnd = (e, targetItem, self) => {
-        let allowDrop = true;
-        const dragModel = this.nowDrag?.getModel();
-        if (e.item && dragModel) {
-          // 悬浮背景不能拖入分组
-          if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
-            this.$message.error("悬浮背景不能拖入分组!");
-            allowDrop = false;
+        try {
+          let allowDrop = true;
+          const dragModel = this.nowDrag?.getModel();
+          if (e.item && dragModel) {
+            // 悬浮背景不能拖入分组
+            if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
+              this.$message.error("悬浮背景不能拖入分组!");
+              allowDrop = false;
+            }
           }
+          return allowDrop;
+        } catch (error) {
+          console.error("what happened", error);
         }
-        return allowDrop;
       };
       const adjustSize = {
         width: this.$refs?.topoContainer.clientWidth,

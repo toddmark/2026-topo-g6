@@ -5,7 +5,12 @@
         <div class="sync-body">
           <div class="body-title">待选同步资源 {{ resources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table ref="left" :config="resourceTableConfig" :value="resources" :max-height="500">
+            <hite-static-table
+              ref="left"
+              :config="resourceTableConfig"
+              :value="resources"
+              :max-height="500"
+            >
             </hite-static-table>
           </div>
         </div>
@@ -13,13 +18,22 @@
 
       <div class="sync-buttons">
         <hite-button type="primary" @click="addSync">&gt;</hite-button>
-        <hite-button style="margin-left: 0px; margin-top: 20px;" type="primary" @click="deletes">&lt;</hite-button>
+        <hite-button
+          style="margin-left: 0px; margin-top: 20px"
+          type="primary"
+          @click="deletes"
+          >&lt;</hite-button
+        >
       </div>
       <div class="sync-table">
         <div class="sync-body">
           <div class="body-title">已选资源 {{ syncResources.length }} 条</div>
           <div class="right-table">
-            <hite-static-table ref="right" :config="syncTableConfig" :value="syncResources">
+            <hite-static-table
+              ref="right"
+              :config="syncTableConfig"
+              :value="syncResources"
+            >
             </hite-static-table>
           </div>
         </div>
@@ -27,7 +41,12 @@
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="closeSync">取消</hite-button>
-      <hite-button type="primary" :disabled="syncResources.length == 0" @click="confirmSync">同步</hite-button>
+      <hite-button
+        type="primary"
+        :disabled="syncResources.length == 0"
+        @click="confirmSync"
+        >同步</hite-button
+      >
     </div>
   </hite-dialog>
 </template>
@@ -73,8 +92,8 @@ export default {
       syncSet: {},
     };
   },
-  created() { },
-  mounted() { },
+  created() {},
+  mounted() {},
   updated() {
     // /**
     //  * @params graph: 拓扑图对象;
@@ -180,7 +199,7 @@ export default {
       }
     },
     confirmSync() {
-      const { graph, syncRule, topoConfig } = this.topoKit;
+      const { graph, syncSet, topoConfig } = this.topoKit;
       let { nodes, edges } = graph.save();
       let x = 0;
       let y = 0;
@@ -238,10 +257,9 @@ export default {
         }
       }
 
-
       let syncEdges = [];
 
-      if (this.links.length > 0) {
+      if (syncSet.syncLine && this.links.length > 0) {
         for (let link of this.links) {
           if (link.fromId == null || link.toId == null) {
             continue;
@@ -255,8 +273,7 @@ export default {
           let lid = this.randomName();
           let edge = {
             id: `temp_${lid}`,
-            config: {
-            },
+            config: {},
             label: link.label,
             parentId: 0,
             resourceClass: link.metaClass,
@@ -264,7 +281,7 @@ export default {
             style: {},
             tempId: lid,
             type: "1",
-            labelColor:"#eee",
+            labelColor: "#eee",
             fromId: nodeMap[link.fromId].id,
             toId: nodeMap[link.toId].id,
             fromResourceId: link.fromId,
@@ -285,8 +302,7 @@ export default {
       this.syncResources.splice(0, this.syncResources.length);
     },
   },
-  computed: {
-  }
+  computed: {},
 };
 </script>
 
