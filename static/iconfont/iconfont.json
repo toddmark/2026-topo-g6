@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38181606",
+      "name": "设置当前",
+      "font_class": "shezhidangqian",
+      "unicode": "e68c",
+      "unicode_decimal": 59020
+    },
+    {
+      "icon_id": "38181378",
+      "name": "设为缺省",
+      "font_class": "sheweiquesheng",
+      "unicode": "e68b",
+      "unicode_decimal": 59019
+    },
+    {
       "icon_id": "38041947",
       "name": "编辑2",
       "font_class": "bianji2",

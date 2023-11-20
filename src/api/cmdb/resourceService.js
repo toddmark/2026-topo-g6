@@ -27,8 +27,25 @@ const update = (data) => {
   })
 }
 
+const updateTemplate = (template, instances) => {
+  let data = [];
+  if(Array.isArray(instances)){
+    for(let instance of instances){
+      data.push({id: instance.id, column: "monitorTemplate", value: template});
+    }
+  }else{
+    data.push({id: instances.id, column: "monitorTemplate", value: template});
+  }
+  return cmdbRequest({
+    url: '/api/v1/resource/object/updateColumn',
+    method: 'put',
+    data: data
+  });
+}
+
 export default {
   tree,
   page,
   update,
+  updateTemplate
 }
