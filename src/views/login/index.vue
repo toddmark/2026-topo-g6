@@ -159,8 +159,10 @@ export default {
       redirect: undefined,
       otherQuery: {},
       version: PRO_VERSION,
-      loginMsg: null,
-      lockAccountVisible: false,
+      loginMsg: {
+        msg: "密码错误锁定3分钟，密码错误锁定3分钟，密码错误锁定3分钟，密码错误锁定3分钟"
+      },
+      lockAccountVisible: true,
       showCertificate: false,
       confirmForm: {
         fileName: ""
@@ -597,43 +599,45 @@ export default {
       }
     }
   }
-  ::v-deep {
-    .account-lock-dialog {
-      .el-dialog__header {
-        background: #FFFFFF;
-        border: 0 none;
-        height: 52px;
-        line-height: 24px;
-        padding-top: 28px;
-        .el-dialog__headerbtn {
-          top: 28px;
-          transform: translateY(0);
-          .el-icon {
-            color: #666666;
-          }
-        }
-        .dialog-title {
-          display: flex;
-          justify-content: flex-start;
-          align-items: center;
-        }
-      }
-      .el-dialog__body {
-        background: #FFFFFF;
-        padding: 16px 24px 16px;
-        .text {
-          font-size: 14px;
-          font-weight: 400;
-          color: rgba(0,0,0,0.6);
-          padding-left: 32px;
-          margin: 0;
-        }
-      }
-      .el-dialog__footer {
-        background: #FFFFFF;
-        border: 0 none;
+}
+
+</style>
+<style lang="scss">
+
+.account-lock-dialog {
+  .el-dialog__header {
+    background: #FFFFFF;
+    border: 0 none;
+    height: 52px;
+    line-height: 24px;
+    padding-top: 28px;
+    .el-dialog__headerbtn {
+      top: 28px;
+      transform: translateY(0);
+      .el-icon {
+        color: #666666;
       }
     }
+    .dialog-title {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+  }
+  .el-dialog__body {
+    background: #FFFFFF;
+    padding: 16px 24px 16px;
+    .text {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(0,0,0,0.6);
+      padding-left: 32px;
+      margin: 0;
+    }
+  }
+  .el-dialog__footer {
+    background: #FFFFFF;
+    border: 0 none;
   }
 }
 </style>
