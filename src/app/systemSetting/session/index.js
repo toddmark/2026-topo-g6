@@ -7,10 +7,10 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
-        columns: [{ name: "sessionId", label: "会话ID", sortable: false },
-        { name: "name", label: "账户" },
-        { name: "ip", label: "登录IP" },
-        { name: "loginTime", label: "登录时间", type: Date},
+        columns: [{ name: "sessionId", label: "会话ID", sortable: 'auto' },
+        { name: "name", label: "账户", sortable: 'auto' },
+        { name: "ip", label: "登录IP", sortable: 'auto' },
+        { name: "loginTime", label: "登录时间", type: Date, sortable: 'auto'},
         { name: "loginDuration", label: "登录时长", type: "template", search: false }],
         operation: {
           actions: [{ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit }],
