@@ -186,7 +186,11 @@ export default {
     },
     batchDelSelIndicatorItems() {
       let selection = this.$refs.selIndicatorItemsTable.getSelection()
-      if(selection.length == 0) {
+      if(!selection || selection.length == 0) {
+        this.$message({
+          message: '请选择指标项',
+          type: 'warning'
+        });
         return
       }
       selection.forEach(sel => {
@@ -195,8 +199,7 @@ export default {
       })
     },
     confirmNewMetrics() {
-      let selection = this.$refs.selIndicatorItemsTable.getSelection()
-      if(!selection || selection.length == 0) {
+      if(!this.form.selIndicatorItemsPage || this.form.selIndicatorItemsPage.length == 0) {
         this.$message({
           message: '请选择指标项',
           type: 'warning'
@@ -204,7 +207,7 @@ export default {
         return
       }
       const itemObj = {}
-      selection.forEach(item => {
+      this.form.selIndicatorItemsPage.forEach(item => {
         if(!itemObj[item.indicatorId]) {
           itemObj[item.indicatorId] = []
         }
