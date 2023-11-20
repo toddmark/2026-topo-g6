@@ -159,10 +159,8 @@ export default {
       redirect: undefined,
       otherQuery: {},
       version: PRO_VERSION,
-      loginMsg: {
-        msg: "密码错误锁定3分钟，密码错误锁定3分钟，密码错误锁定3分钟，密码错误锁定3分钟"
-      },
-      lockAccountVisible: true,
+      loginMsg: null,
+      lockAccountVisible: false,
       showCertificate: false,
       confirmForm: {
         fileName: ""
