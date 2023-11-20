@@ -85,7 +85,7 @@
         indicatorItemsTableConfig: {
           selectMode: false,
           columns: [
-            { name: "name", label: "指标项标识", width: 100 },
+            { name: "itemName", label: "指标项标识", width: 100 },
             { name: "label", label: "指标项名称", width: 100 },
             { name: "unit", label: "单位", width: 60, widthFixed:true },
             { name: "preValue", label: "上一次取值", width: 100 },
