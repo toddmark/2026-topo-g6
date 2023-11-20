@@ -162,8 +162,8 @@ export default {
       }
     },
     start(row){
-      let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
-      formDataService.save(this.formName, data).then(res => {
+      // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
+      resourceService.updateStatus("1", row).then(res => {
         if(res.status == 200){
           this.$refs.table.reloadData();
           this.$success("启用成功");
@@ -175,8 +175,8 @@ export default {
       })
     },
     stop(row){
-      let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
-      formDataService.save(this.formName, data).then(res => {
+      // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
+      resourceService.updateStatus("0", row).then(res => {
         if(res.status == 200){
           this.$refs.table.reloadData();
           this.$success("停用成功");

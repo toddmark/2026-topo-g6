@@ -43,9 +43,26 @@ const updateTemplate = (template, instances) => {
   });
 }
 
+const updateStatus = (status, instances) => {
+  let data = [];
+  if(Array.isArray(instances)){
+    for(let instance of instances){
+      data.push({id: instance.id, column: "monitorState", value: status});
+    }
+  }else{
+    data.push({id: instances.id, column: "monitorState", value: status});
+  }
+  return cmdbRequest({
+    url: '/api/v1/resource/object/updateColumn',
+    method: 'put',
+    data: data
+  });
+}
+
 export default {
   tree,
   page,
   update,
-  updateTemplate
+  updateTemplate,
+  updateStatus
 }
