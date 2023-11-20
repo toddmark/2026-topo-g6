@@ -28,7 +28,7 @@
     </div>
     <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px">
       <div class="dialog-wrapper">
-        <history-chart v-if="showHistoryChartVisible" :indicatorName="indicatorItemsChartForm.indicatorName" :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" :alias="indicatorItemsChartForm.alias"/>
+        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
@@ -42,18 +42,22 @@
         <hite-button type="primary" @click="showRealTimeChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import HistoryChart from "./historyChart.vue";
    import RealTimeChart from "./realTimeChart.vue";
+   import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
     name: 'tableChart',
     components: {
       HistoryChart,
-      RealTimeChart
+      RealTimeChart,
+      errNotice
     },
     props: {
       settingData: {
@@ -63,6 +67,7 @@
     data() {
       return {
         form: null,
+        isBeeper: false,
         indicatorTableConfig: {
           selectMode: false,
           columns:[
@@ -113,89 +118,117 @@
     },
     methods: {
       init() {
-        this.indicatorPage = [
-          {
-              "name": "sw_devPerf",
-              "interval": 300,
-              "id": 75,
-              "label": "设备性能",
-              "type": "struct",
-              "items": [
-                  {
-                      "unit": "%",
-                      "name": "cpuUsage",
-                      "dict": "",
-                      "label": "CPU使用率"
-                  },
-                  {
-                      "unit": "%",
-                      "name": "memUsage",
-                      "dict": "",
-                      "label": "内存使用率"
-                  },
-                  {
-                      "unit": "Byte",
-                      "name": "memTotal",
-                      "dict": "",
-                      "label": "内存总数"
+        this.repaitTable().then(() => {
+          this.isBeeper = true
+          this.$nextTick(() => {
+            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            this.indicatorTableConfig.tableHeight = tableHeight
+          })
+        })
+      },
+      repaitTable() {
+        return widgetService.queryWidgetByName('latest_sampling', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          config: this.settingData,
+          indicator: this.settingData.indicator.map(i => i.id).join(','),
+        }).then(res => {
+          if(res.status == 200) {
+            this.indicatorPage = res.data
+            this.indicatorPage && this.indicatorPage.length > 0 && this.indicatorPage.forEach(pageItem => {
+              if(pageItem.value && pageItem.value.length > 0) {
+                if(pageItem.type === 'collection') { // 多实例
+                  if(pageItem.componentId == null || pageItem.componentId == '') {
+                    this.$set(pageItem, 'componentId', pageItem.value[0].componentId)
                   }
-              ],
-              "value": [
-                  {
-                      "unit": {
-                          "cpuUsage": "%",
-                          "memUsage": "%",
-                          "memTotal": "Byte"
-                      },
-                      "componentId": null,
-                      "data": {
-                          "cpuUsage": "20.2",
-                          "memUsage": "39",
-                          "memTotal": "245240000"
-                      },
-                      "time": 1694574149910,
-                      "preData": {
-                          "cpuUsage": "6.1",
-                          "memUsage": "39",
-                          "memTotal": "245240000"
+                  const currValue = pageItem.value.find(v => v.componentId === pageItem.componentId)
+                  this.$set(pageItem, 'intervalTime', currValue?.time)
+                  if(pageItem.items && pageItem.items.length > 0) {
+                    pageItem.keyOptions = pageItem.value.map(v => ({
+                      label: v.componentId,
+                      value: v.componentId
+                    }))
+                    this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
+                      let preValue = currValue?.preData?.[i.name]
+                      let lastValue = currValue?.data?.[i.name]
+                      if(i.dict != null && i.dict != '') {
+                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
+                          const dictionaryCache = this.$store.getters.dictionaryInfo
+                          const options = dictionaryCache[i.dict].options
+                          for (let val of options) {
+                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                            if (preValue != null && preValue != '' && preValue === enumValue) {
+                              preValue = val.label
+                            }
+                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
+                              lastValue = val.label
+                            }
+                          }
+                        }
                       }
+                      return {
+                        resourceClass: this.settingData.resourceClass,
+                        resourceId: this.settingData.resourceId,
+                        indicatorId: pageItem.id,
+                        indicatorLabel: pageItem.label,
+                        itemName: i.name,
+                        label: i.label,
+                        unit: i.unit,
+                        keyValue: currValue?.componentId ,
+                        preValue: preValue,
+                        lastValue: lastValue,
+                      }
+                    }))
+                  } else {
+                    this.$set(pageItem, 'itemPage', [])
                   }
-              ],
-              "itemPage": [
-                  {
-                      "indicatorName": "sw_devPerf",
-                      "indicatorLabel": "设备性能",
-                      "name": "cpuUsage",
-                      "label": "CPU使用率",
-                      "unit": "%",
-                      "preValue": "6.1",
-                      "lastValue": "20.2"
-                  },
-                  {
-                      "indicatorName": "sw_devPerf",
-                      "indicatorLabel": "设备性能",
-                      "name": "memUsage",
-                      "label": "内存使用率",
-                      "unit": "%",
-                      "preValue": "39",
-                      "lastValue": "39"
-                  },
-                  {
-                      "indicatorName": "sw_devPerf",
-                      "indicatorLabel": "设备性能",
-                      "name": "memTotal",
-                      "label": "内存总数",
-                      "unit": "Byte",
-                      "preValue": "245240000",
-                      "lastValue": "245240000"
+                } else { // 单实例
+                  if(pageItem.items && pageItem.items.length > 0) {
+                    this.$set(pageItem, 'intervalTime', pageItem.value?.[0].time)
+                    this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
+                      let preValue = pageItem.value?.[0].preData?.[i.name]
+                      let lastValue = pageItem.value?.[0].data?.[i.name]
+                      if(i.dict != null && i.dict != '') {
+                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
+                          const dictionaryCache = this.$store.getters.dictionaryInfo
+                          const options = dictionaryCache[i.dict].options
+                          for (let val of options) {
+                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                            if (preValue != null && preValue != '' && preValue === enumValue) {
+                              preValue = val.label
+                            }
+                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
+                              lastValue = val.label
+                            }
+                          }
+                        }
+                      }
+                      return  {
+                        resourceClass: this.settingData.resourceClass,
+                        resourceId: this.settingData.resourceId,
+                        indicatorId: pageItem.id,
+                        indicatorLabel: pageItem.label,
+                        itemName: i.name,
+                        label: i.label,
+                        unit: i.unit,
+                        preValue: preValue,
+                        lastValue: lastValue,
+                      }
+                    }))
+                  } else {
+                    this.$set(pageItem, 'itemPage', [])
                   }
-              ]
+                }
+                
+              } else {
+                this.$set(pageItem, 'intervalTime', null)
+                this.$set(pageItem, 'itemPage', [])
+              }
+            })
+            this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
+          } else {
+            this.$refs.errNotice.open(res.message)
           }
-        ]
-        this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
-        this.$nextTick(() => {
-          const tableHeight = document.querySelector('.wd-table-content').clientHeight
-          this.indicatorTableConfig.tableHeight = tableHeight
         })
       },
       sortChange(sort) {
@@ -225,23 +258,70 @@
           })
         } 
       },
+      keyValueChange(pageItem) {
+        const currValue = pageItem.value.find(v => v.componentId === pageItem.componentId)
+        this.$set(pageItem, 'intervalTime', currValue?.time)
+        this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
+          let preValue = currValue?.preData?.[i.name]
+          let lastValue = currValue?.data?.[i.name]
+          if(i.dict != null && i.dict != '') {
+            if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
+              const dictionaryCache = this.$store.getters.dictionaryInfo
+              const options = dictionaryCache[i.dict].options
+              for (let val of options) {
+                const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                if (preValue != null && preValue != '' && preValue === enumValue) {
+                  preValue = val.label
+                }
+                if (lastValue != null && lastValue != '' && lastValue === enumValue) {
+                  lastValue = val.label
+                }
+              }
+            }
+          }
+          return {
+            resourceClass: this.settingData.resourceClass,
+            resourceId: this.settingData.resourceId,
+            indicatorId: pageItem.id,
+            indicatorLabel: pageItem.label,
+            itemName: i.name,
+            label: i.label,
+            unit: i.unit,
+            keyValue: currValue?.componentId ,
+            preValue: preValue,
+            lastValue: lastValue,
+          }
+        }))
+      },
       showHistoryChart(row) {
-        this.indicatorItemsChartForm.indicatorName = row.indicatorName
-        this.indicatorItemsChartForm.itemName = row.name
-        this.indicatorItemsChartForm.itemLabel = row.label
+        this.indicatorItemsChartForm.resourceClass = row.resourceClass
+        this.indicatorItemsChartForm.resourceId = row.resourceId
+        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.itemName = row.itemName
+        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
         this.indicatorItemsChartForm.keyValue = row.keyValue
-        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.showHistoryChartVisible = true
       },
       showRealTimeChart(row) {
-        this.indicatorItemsChartForm.indicatorName = row.indicatorName
-        this.indicatorItemsChartForm.itemName = row.name
-        this.indicatorItemsChartForm.itemLabel = row.label
+        this.indicatorItemsChartForm.resourceClass = row.resourceClass
+        this.indicatorItemsChartForm.resourceId = row.resourceId
+        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.itemName = row.itemName
+        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
         this.indicatorItemsChartForm.keyValue = row.keyValue
-        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.showRealTimeChartVisible = true
+      },
+      changeType(val, enumValue) {
+        if (val.dataType === "number"){
+          enumValue = +enumValue;
+        } else if (val.dataType === "boolean" && enumValue === "true"){
+          enumValue = true;
+        }else if (val.dataType === "boolean" && enumValue === "false"){
+          enumValue = false;
+        }
+        return enumValue
       },
     },
   }
