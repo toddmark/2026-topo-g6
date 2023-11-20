@@ -1,6 +1,6 @@
 <template>
   <el-col :span="24">
-    <hite-reference :items="form" paramKey="name" paramLabel="label"
+    <hite-reference :items="form" paramKey="name" paramLabel="label" :clickable="false"
       @closeItem="deleteForm" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
         <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />

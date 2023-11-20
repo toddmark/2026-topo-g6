@@ -56,6 +56,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    clickable:{
+      type: Boolean,
+      default: true,
+    },
     validate: {
       type: Function
     },
@@ -193,6 +197,9 @@ export default {
       this.$emit("clickItem", item, event);
     },
     valid(item){
+      if(this.clickable == false){
+        return false;
+      }
       if(this.validate != null){
         return this.validate(item);
       }
