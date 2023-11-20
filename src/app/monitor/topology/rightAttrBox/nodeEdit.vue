@@ -312,9 +312,10 @@ export default {
     resourceConfirm(id, val) {
       this.$attrs.autoConnectEdge(id, this.form.id);
     },
-    performanceSet(val) {
+    performanceSet(val, config) {
       if (val) {
         this.form.config.performance.reverse = val.reverse;
+        this.form.config.performance.type = config.type;
         this.updateNodeInfo();
       }
     },

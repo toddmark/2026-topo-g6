@@ -51,6 +51,7 @@ const TopoNode = (options) => {
           if (type === 'options') {
             color = option.color;
           }
+          console.log('color',color, type, config);
           group.addShape('circle', {
             attrs: {
               x: width / 2,

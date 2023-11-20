@@ -100,7 +100,7 @@ export default {
     },
     currentValue: {
       handler(val) {
-        this.$emit("change", val);
+        this.$emit("change", val, this.config);
       },
       deep: true,
     },
