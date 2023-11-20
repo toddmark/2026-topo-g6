@@ -152,6 +152,9 @@ export default {
     getData() {
       sessionService.querySession().then(res => {
         if (res.status == 200) {
+          res.data = res.data.filter((item) => {
+            return item.type !== "app";
+          });
           this.page = res.data
           for (let i = 0; i < this.page.length; i++)
             this.$set(this.page, i, { ...this.page[i], loginDuration: this.loginDuration(this.page[i].loginTime) })
