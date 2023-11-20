@@ -1,7 +1,7 @@
 <template >
   <div class="container widgetChart-container">
     <template v-if="showChart">
-      <MainTopo mode="widget" />
+      <MainTopo mode="widget" :topologyId="topologyId" />
     </template>
   </div>
 </template>
@@ -13,14 +13,23 @@ export default {
   components: {
     MainTopo,
   },
+  props: {
+    settingData: { type: Object },
+  },
 
   data() {
     return {
       showChart: true,
+      topologyId: "",
     };
   },
 
-  mounted() {},
+  created() {
+    if(this.settingData.treeCheck.length > 0) {
+      const treeCheck = this.settingData.treeCheck[0];
+      this.topologyId = treeCheck.split('-').at(0);
+    }
+  },
 
   methods: {
     refreshChart() {
