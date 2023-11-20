@@ -1,11 +1,11 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label">
+  <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label">
       <div style="height: 160px; width: 100%;background: rgb(49, 53, 65);">
         <div style="height: 100%; width: 100%;text-align:center;">表格</div>
       </div>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

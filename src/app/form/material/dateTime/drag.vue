@@ -1,6 +1,6 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label">
+  <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label">
       <el-date-picker
         v-if="element.parameters.type == 'dateTime'"
         v-model="value"
@@ -19,8 +19,8 @@
         @click.native="onSelect(element)"
       >
       </el-date-picker>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

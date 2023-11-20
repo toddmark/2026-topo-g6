@@ -1,11 +1,11 @@
 <template>
-  <el-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label">
+  <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label">
       <el-switch v-if="element.parameters.type == 'switch'" v-model="value" :disabled="localReadonly" @click.native="onSelect(element)">
       </el-switch>
       <el-checkbox v-else v-model="value" :disabled="localReadonly" @click.native="onSelect(element)"></el-checkbox>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>

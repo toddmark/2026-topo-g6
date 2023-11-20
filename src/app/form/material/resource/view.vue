@@ -1,9 +1,9 @@
 <template>
-  <el-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
-    <el-form-item :label="label" prop="currentValue">
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
+    <hite-form-item :label="label" prop="currentValue">
         <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange"></resource-picker>
-    </el-form-item>
-  </el-form>
+    </hite-form-item>
+  </hite-form>
 </template>
 
 <script>
