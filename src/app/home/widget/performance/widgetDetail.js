@@ -102,7 +102,8 @@ export default {
       indicatorSelectedConfig: {
         selectMode: false,
         columns: [
-          { name: "resourceId", label: "资源", type:"template", width:180, sortable:false}, 
+          { name: "resourceClass", label: "资源类型", type:"template", width:180, sortable:false},
+          { name: "resourceId", label: "资源", type:"template", width:180, sortable:false},
           { name: "itemName", label: "指标项", type:"template", width:150, sortable:false}, 
           { name: "key", label: "键值", width:100, type:"template", sortable:false}, 
           { name: "alias", label: "别名", width:180, type:"input", sortable:false}, 
@@ -192,6 +193,13 @@ export default {
   },
   methods: {
     addIndicatorItem() {
+      if(this.form.indicatorPageSelected && this.form.indicatorPageSelected.length >= 6) {
+        this.$message({
+          message: '最多添加6个指标项',
+          type: 'warning'
+        });
+        return
+      }
       this.form.indicatorPageSelected.push({
         resourceClass: "",
         resourceId: null,
@@ -232,9 +240,9 @@ export default {
       }
     },
     popMetricsDialog(row) {
-      if(row.resourceClass == null || row.resourceClass == '' || row.resourceId == null) {
+      if(row.resourceClass == null || row.resourceClass == '') {
         this.$message({
-          message: '请选择资源',
+          message: '请选择资源类型',
           type: 'warning'
         });
         return
@@ -335,6 +343,13 @@ export default {
       row.config.itemNameLabel = ''
     },
     openResourceDialog(row) {
+      if (row.resourceClass == null || row.resourceClass == '') {
+        this.$message({
+          message: '请选择资源类型',
+          type: 'warning'
+        });
+        return
+      }
       this.resourceForm.resourceClass = row.resourceClass
       this.resourceForm.resourceId = row.resourceId
       this.currIndicatorRow = row
@@ -356,14 +371,12 @@ export default {
         });
         return
       }
-      this.currIndicatorRow.resourceClass = this.resourceForm.resourceClass
       this.currIndicatorRow.resourceId = selection.id
       this.resourceForm.resourceId = selection.id
       this.currIndicatorRow.config.resourceLabel = selection.label
       this.resourceFormVisible = false
     },
     closeIndicatorResource(row) {
-      row.resourceClass = ''
       row.resourceId = null
       row.config.resourceLabel = ''
     },

@@ -33,7 +33,7 @@
                   <hite-col :span="24">
                     <hite-form-item label="性能指标" prop="indicatorPageSelected">
                       <div>
-                        <div class="a-wrapper">
+                        <div class="a-wrapper" v-if="!this.form.indicatorPageSelected || this.form.indicatorPageSelected.length < 6">
                           <a @click="addIndicatorItem" style="margin-left: 12px; color: #39adff">
                             <svg-icon
                               icon-class="add"
@@ -48,6 +48,11 @@
                           :config="indicatorSelectedConfig"
                         >
                         <template v-slot:row="data">
+                          <resource-meta
+                            v-model="data.row.resourceClass"
+                            :root="root"
+                            v-if="data.column.name =='resourceClass'"
+                          ></resource-meta>
                           <hite-reference :items="data.row.config" paramKey="resourceLabel" paramLabel="resourceLabel" @closeItem="closeIndicatorResource(data.row)" placeholder="请选择" v-if="data.column.name =='resourceId'">
                             <div class="append-icon" @click="openResourceDialog(data.row)">
                               <svg-icon
@@ -126,17 +131,6 @@
     <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
       <div class="dialog-wrapper">
         <hite-form :model="resourceForm" label-position="left" label-width="80px" ref="resourceForm" class="dialog-form">
-          <hite-row>
-            <hite-col :span="12">
-              <hite-form-item label="资源类型" prop="resourceClass">
-                <resource-meta
-                  v-model="resourceForm.resourceClass"
-                  :root="root"
-                  @change="indicatorResourceClassChange"
-                ></resource-meta>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
           <hite-row>
             <hite-form-item label="选择资源" prop="resourceId">
               <hite-main-table ref="resourceTable" v-if="resourceFormVisible && resourceForm.resourceClass != null && resourceForm.resourceClass != ''" :searchBar="false" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
