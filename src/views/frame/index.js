@@ -188,9 +188,9 @@ export default {
       }
     },
     async toLogout() {
+      this.accountChangeVisible = false;
       console.log('views/frame/index.js toLogout');
       await this.$store.dispatch('user/userLogout')
-      this.accountChangeVisible = false;
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     },
     registerTheme() {
