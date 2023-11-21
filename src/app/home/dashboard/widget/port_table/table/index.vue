@@ -284,15 +284,15 @@
           page.sort((a, b) => {
             if(orderRank === 'desc') {
               if(Number.isNaN(b[orderColName])) {
-                return b[orderColName] - a[orderColName]
-              } else {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+              } else {
+                return b[orderColName] - a[orderColName]
               }
             } else {
               if(Number.isNaN(a[orderColName])) {
-                return a[orderColName] - b[orderColName]
-              } else {
                 return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              } else {
+                return a[orderColName] - b[orderColName]
               }
             }
           })
