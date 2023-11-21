@@ -10,15 +10,14 @@ export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
     if (!root) return;
 
     const rootIsArray = Array.isArray(root);
-
-    if (rootIsArray) {
-        root = root[0];
-    }
+    const arrayRoot = rootIsArray ? root : [root];
 
     // 队列维护树的每层节点
     const queue = [];
-    // 将根节点和他所对应的层数入队列
-    queue.push({ node: root, level: rootLevel });
+    arrayRoot.forEach((node) => {
+        // 将根节点和他所对应的层数入队列
+        queue.push({ node, level: rootLevel });
+    });
 
     // 循环队列
     while (queue.length) {
@@ -34,9 +33,7 @@ export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
         }
     }
 
-    const result = rootIsArray ? [root] : root;
-
-    return result;
+    return root;
 };
 
 // 标记节点的层级
