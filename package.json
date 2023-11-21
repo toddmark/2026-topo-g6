@@ -11,8 +11,10 @@
     "emma": "cross-env PORT=18060 server=emma config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js",
     "cwt": "cross-env PORT=8081 server=cwt config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
     "lint": "eslint --ext .js,.vue src",
+    "release:time": "sh release.sh",
     "build:dev": "cross-env NODE_ENV=production server=dev config=hite  node build/build.js",
     "build:prod": "cross-env NODE_ENV=production server=test config=hite  node build/build.js",
+    "release": "npm run release:time && npm run build:prod",
     "build:stage": "vue-cli-service build --mode staging",
     "preview": "node build/index.js --preview",
     "svgo": "svgo -f src/icons/svg --config=src/icons/svgo.yml"
