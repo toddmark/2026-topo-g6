@@ -104,6 +104,7 @@
                     <hite-col :span="12">
                       <hite-form-item label="PATH" prop="path" v-if="form.type === 'outer'">
                         <hite-input v-model="form.path" :placeholder="isReadonly ? '' : '请输入'" :readonly="isReadonly">
+                          <template slot="prepend">http://</template>
                           <div class="append-icon" slot="append" @click="toReviewPATH">
                             <svg-icon icon-class="eye-open" style="width: 16px; height: 16px" class-name="eye-open" />
                           </div>

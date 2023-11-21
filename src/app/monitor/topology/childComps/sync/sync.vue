@@ -295,6 +295,7 @@ export default {
 
       graph.changeData({ nodes, edges });
 
+      this.$emit("add");
       this.closeSync();
     },
     closeSync() {
