@@ -326,7 +326,7 @@ const combosToServer = (g6CombosData) => {
     } else if (tempItem.parentId === undefined || tempItem.parentId === null) {
       tempItem.parentId = 0;
     }
-    console.log('combosToServer', tempItem.id, tempItem.x, tempItem.y);
+
     result.push(tempItem);
   })
 
@@ -369,8 +369,12 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     // 非常重要的偏移修复，不要乱动！
     // http://192.168.7.24:8585/browse/NMS2-720
     if (combo.parentId === 0) {
-      combo.x += 15;
-      combo.y -= 60;
+      const parentIds = serverCombosData.map(item => item.parentId);
+      // 有子元素的分组，才需要修正偏移
+      if (parentIds.includes(Number(combo.id))) {
+        combo.x += 15;
+        combo.y -= 60;
+      }
     }
     result.push(combo);
   });
