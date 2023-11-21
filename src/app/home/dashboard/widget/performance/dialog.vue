@@ -62,15 +62,7 @@
                               />
                             </div>
                           </hite-reference>
-                          <hite-reference :items="data.row.config" paramKey="itemNameLabel" paramLabel="itemNameLabel" @closeItem="closeIndicatorItemName(data.row)" placeholder="请选择" v-if="data.column.name =='itemName'">
-                            <div class="append-icon" @click="popMetricsDialog(data.row)">
-                              <svg-icon
-                                icon-class="select"
-                                style="width: 16px; height: 16px"
-                                class-name="icon-search"
-                              />
-                            </div>
-                          </hite-reference>
+                          <indicator-select v-model="data.row.config.indicatorItemArr" :meta="data.row.resourceClass" :disabled="data.row.resourceClass == null || data.row.resourceClass == ''" @change="(params) => indicatorItemChange(data.row, params)" v-if="data.column.name =='itemName'"></indicator-select>
                           <template v-if="data.column.name =='key'">
                             <hite-input v-model="data.row.key" @change="keyChange(data.row)" v-if="data.row.config.indicatorType === 'collection'"/>
                             <span v-else></span>
@@ -142,50 +134,6 @@
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeResourceDialog">取消</hite-button>
         <hite-button type="primary" @click="confirmResource">确定</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="指标" :visible.sync="newMetricsVisible" width="1200px" @close="closeMetricsDialog">
-      <div class="dialog-wrapper">
-        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="newMetricsForm" class="dialog-form">
-          <hite-row>
-            <hite-col :span="12">
-              <hite-form-item label="指标" prop="name">  
-                <el-select v-model="newMetricsForm.indicatorId" filterable placeholder="请选择" clearable @change="indicatorMetricsChange" style="width: 100%;">
-                  <el-option v-for="item in indicatorPage" :key="item.id" :label="item.label" :value="item.id">
-                    <span style="float: left">{{ item.name }}</span>
-                    <span style="float: right;">{{ item.label }}</span>
-                  </el-option>
-                </el-select>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="指标项" prop="itemName">
-              <hite-static-table
-                ref="metricsItemsTable"
-                :value="metricsItemsColumns"
-                :config="newMetricsForm.nameType == 'struct'? indicatorItemTableConfig: indicatorItemTableConfigCollection"
-                v-if="newMetricsForm.indicatorId != null"
-              >
-                <template v-slot:row="scope">
-                  <hite-select
-                    v-if="scope.column.name === 'isCounter'"
-                    v-model="scope.row.isCounter"
-                    :options="is_counter_options"
-                  ></hite-select>
-                  <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict" disabled></enum-select>
-                  <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey" disabled></hite-checkbox>
-                  <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" disabled></hite-checkbox>
-                  <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" disabled></hite-checkbox>
-                </template>
-              </hite-static-table>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeMetricsDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

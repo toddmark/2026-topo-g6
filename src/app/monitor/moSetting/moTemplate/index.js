@@ -4,13 +4,15 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import IndicatorSelect from '@/app/components/indicator/select/index.vue'
 
 export default {
   name: 'moTemplate',
   components: {
     ResourceTree,
     resourceMeta,
-    resourceCount
+    resourceCount,
+    IndicatorSelect
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -199,7 +201,6 @@ export default {
       formJson: '',
       nodeId: null,
       copyVisible: false,
-      onlineOptions: [],
       onlineValues: [],
       onlineComparison: '',
       onlineParams: ''
@@ -339,17 +340,6 @@ export default {
             indicatorId: row.id,
             items: row.items
           }))
-          this.onlineOptions = []
-          if(this.indicatorPage && this.indicatorPage.length > 0) {
-            this.onlineOptions = this.indicatorPage.map(i => ({
-              label: i.label,
-              value: i.indicator,
-              children: i.items.map(item => ({
-                label: item.label,
-                value: item.name
-              }))
-            }))
-          }
           this.indicatorTableConfig.total = res.data.total
         } else {
           this.$message.error(res.message);
@@ -549,6 +539,13 @@ export default {
           indicator: this.onlineValues[0],
           indicatorItem: this.onlineValues[1],
           params: this.onlineParams
+        }
+      } else {
+        this.form.onlineConfig = {
+          comparison: null,
+          indicator: "",
+          indicatorItem: "",
+          params: ""
         }
       }
 
@@ -829,7 +826,7 @@ export default {
     getResourceTreeData() {
       this.$refs.resourceTree.reload()
     },
-    onlineValuesChange(val) {
+    onlineValuesChange(param) {
       this.onlineComparison = ''
       this.onlineParams = ''
     }

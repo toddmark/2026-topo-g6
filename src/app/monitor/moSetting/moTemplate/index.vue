@@ -82,23 +82,7 @@
                   <hite-form-item label="通断配置" prop="onlineConfig">
                     <div class="simple-filter-panel">
                       <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;">
-                        <el-cascader
-                          v-model="onlineValues"
-                          :options="onlineOptions"
-                          :disabled="mode=='review'"
-                          clearable
-                          :readonly="mode=='review'"
-                          :props="{
-                            checkStrictly: false,
-                            emitPath: true,
-                            expandTrigger: 'hover'
-                          }"
-                          :show-all-levels="true"
-                          @change="onlineValuesChange"
-                          popper-class="online-cascader"
-                        >
-                          <slot></slot>
-                        </el-cascader>
+                        <indicator-select v-model="onlineValues" :meta="form.resourceClass" indicatorKey="name" :disabled="mode=='review'" :readonly="mode=='review'" @change="onlineValuesChange"></indicator-select>
                       </div>
                       <div style="width:120px; margin-left: 8px;">
                         <hite-select v-model="onlineComparison" :enum="'system_comparison'" :disabled="mode=='review'"></hite-select>
