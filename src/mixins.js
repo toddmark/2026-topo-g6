@@ -534,9 +534,6 @@ Vue.mixin({
       if (h > 0) {
         res += (h + "时");
       }
-      if (h > 0) {
-        res += (h + "时");
-      }
       if (res == "" && m == 0) {
 
       } else {

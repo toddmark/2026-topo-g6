@@ -124,10 +124,6 @@
 
 <style lang="scss">
 .static-table-container {
-  .no-data-text {
-    color: var(--basic-font-color);
-  }
-  
 
   .el-table__body tr.hover-row>td,
     .el-table__body tr.hover-row.current-row>td,

@@ -68,11 +68,6 @@
                   placeholder="请输入" />
               </hite-form-item>
             </hite-col>
-            <!-- <hite-col :span="12">
-              <hite-form-item label="指定存活时间(毫秒)">
-                <el-input-number v-model="act.params.iParam" :min="1000" controls-position="right" placeholder="请输入" />
-              </hite-form-item>
-            </hite-col> -->
           </hite-row>
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="24">

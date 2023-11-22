@@ -117,7 +117,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         }
       } else if(category.type === 'outer') {
         subRoute.component = () => import(`@/app/outer/index.vue`);
-        subRoute.meta.url = category.path;
+        subRoute.meta.url = "http://" + category.path;
       } else if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/developing.vue";
         subRoute.component = () => import(`@/views/frame/components/developing.vue`);
