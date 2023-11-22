@@ -268,6 +268,7 @@ export default {
           break;
       }
     },
+
     clickAdd(data) {
       if (data.isLeaf) {
         this.openNameDialog("拓扑图", data, false);
@@ -275,6 +276,7 @@ export default {
         this.openNameDialog("类目", data, false);
       }
     },
+
     clickRename(data) {
       if (data.isLeaf) {
         this.openNameDialog("拓扑图", data, true);
@@ -282,7 +284,9 @@ export default {
         this.openNameDialog("类目", data, true);
       }
     },
+
     clickCopy(data) {
+      this.openNameDialog("类目", data, false);
       const params = {
         categoryId: data.parentId,
         id: data.id,
@@ -315,8 +319,10 @@ export default {
                 message: "删除成功!",
               });
               // this.$emit("changeCurrentTopo", null);
-              const result = this.searchTree(this.treeData);
-              this.nodeClick(result);
+              if (data.id === this.currentNode.id) {
+                const result = this.searchTree(this.treeData);
+                this.nodeClick(result);
+              }
             } else {
               this.$error("删除失败", res);
             }
@@ -331,8 +337,10 @@ export default {
                 message: "删除成功!",
               });
               // this.$emit("changeCurrentTopo", null);
-              const result = this.searchTree(this.treeData);
-              this.nodeClick(result);
+              if (data.id === this.currentNode.id) {
+                const result = this.searchTree(this.treeData);
+                this.nodeClick(result);
+              }
             } else {
               this.$error("删除失败", res);
             }
