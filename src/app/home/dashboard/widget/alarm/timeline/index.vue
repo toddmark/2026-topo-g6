@@ -2,21 +2,11 @@
   <div class="timelineChart-container">
     <div class="chart-wrapper">
       <div class="chart-head clearfix">
-        <!-- <div class="alarm-level">
-          <div class="alarm-level-wrapper"  :class="{active: currLevel == 'all' }" @click="filterAlarm('all')">
-            <div class="alarm-level-count">
-              {{ urgencyCount + seniorCount + lurgencyCount + generalCount + hintCount }}
-            </div>
-            <div class="alarm-level-label">
-              总数
-            </div>
-            <i class="level-check iconfont">&#xe63a;</i>
-          </div>
-        </div> -->
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 5}" @click="filterAlarm(5)">
-            <div class="alarm-level-count urgency">
-              {{ urgencyCount < 99? urgencyCount: 99 }}
+            <div class="alarm-level-count">
+              <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#F84040"/>
+              <i class="iconfont more" style="color: #F84040;" v-if="urgencyCount > 99">&#xe623;</i>
             </div>
             <div class="alarm-level-label">
               紧急
@@ -26,8 +16,9 @@
         </div>
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 4}" @click="filterAlarm(4)">
-            <div class="alarm-level-count senior">
-              {{ seniorCount < 99? seniorCount: 99 }}
+            <div class="alarm-level-count">
+              <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#AC2DE9"/>
+              <i class="iconfont more" style="color: #AC2DE9;" v-if="seniorCount > 99">&#xe623;</i>
             </div>
             <div class="alarm-level-label">
               高级
@@ -37,8 +28,9 @@
         </div>
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 3}" @click="filterAlarm(3)">
-            <div class="alarm-level-count lurgency">
-              {{ lurgencyCount < 99? lurgencyCount: 99 }}
+            <div class="alarm-level-count">
+              <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#F88240"/>
+              <i class="iconfont more" style="color: #F88240;" v-if="lurgencyCount > 99">&#xe623;</i>
             </div>
             <div class="alarm-level-label">
               普通
@@ -48,8 +40,9 @@
         </div>
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 2}" @click="filterAlarm(2)">
-            <div class="alarm-level-count general">
-              {{ generalCount < 99? generalCount: 99 }}
+            <div class="alarm-level-count">
+              <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#F2EB40"/>
+              <i class="iconfont more" style="color: #F2EB40;" v-if="generalCount > 99">&#xe623;</i>
             </div>
             <div class="alarm-level-label">
               警告
@@ -59,8 +52,9 @@
         </div>
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === 1}" @click="filterAlarm(1)">  
-            <div class="alarm-level-count hint">
-              {{ hintCount < 99? hintCount: 99 }}
+            <div class="alarm-level-count">
+              <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#44B2FF"/>
+              <i class="iconfont more" style="color: #44B2FF;" v-if="hintCount > 99">&#xe623;</i>
             </div>
             <div class="alarm-level-label">
               提示
@@ -70,8 +64,9 @@
         </div>
         <div class="alarm-level">
           <div class="alarm-level-wrapper" :class="{active: currLevel === -1}" @click="filterAlarm(-1)">  
-            <div class="alarm-level-count normal">
-              {{ normalCount < 99? normalCount: 99 }}
+            <div class="alarm-level-count">
+              <turn-page :left-num="normalCountTip < 10? 0: Math.floor(normalCountTip / 10)" :right-num="normalCountTip % 10" color="#52BC47"/>
+              <i class="iconfont more" style="color: #52BC47;" v-if="normalCount > 99">&#xe623;</i>
             </div>
             <div class="alarm-level-label">
               近2h恢复
@@ -252,9 +247,13 @@
    import alarmService from '@/api/monitor/alarmService.js'
    import utils from '@/utils/utils.js'
    import fileService from "@/api/file/fileService.js";
+   import turnPage from "@/app/home/components/turn-page/index.vue";
 
    export default {
     name: 'timelineChart',
+    components: {
+      turnPage
+    },
     props: {
       settingData: {
         type: Object
@@ -285,17 +284,45 @@
           ],
         },
         fileCategory: 'alarm',
+        leftNum: 2,
+        rightNum: 0
       }
     },
     mounted() {
       this.init()
+      setInterval(() => {
+        if(this.rightNum <= 8) {
+          this.rightNum++
+        }
+      }, 2000) 
+    },
+    computed: {
+      urgencyCountTip() {
+        return this.urgencyCount < 99? this.urgencyCount: 99
+      },
+      seniorCountTip() {
+        return this.seniorCount < 99? this.seniorCount: 99
+      },
+      lurgencyCountTip() {
+        return this.lurgencyCount < 99? this.lurgencyCount: 99
+      },
+      generalCountTip() {
+        return this.generalCount < 99? this.generalCount: 99
+      },
+      hintCountTip() {
+        return this.hintCount < 99? this.hintCount: 99
+      },
+      normalCountTip() {
+        return this.normalCount < 99? this.normalCount: 99
+      },
     },
     methods: {
       init() {
         this.$nextTick(() => {
           widgetService.queryWidgetByName('alarm', {
-            resourceClass: this.settingData.resourceClass,
-            resourceId: this.settingData.resourceId,
+            resourceClass: this.settingData.resourceClass && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
+            // resourceId: this.settingData.resourceId,
+            resourceId: null,
             config: this.settingData,
           }).then(res => {
             if(res.status == 200) {
@@ -336,8 +363,9 @@
       },
       repaitChart() {
         widgetService.queryWidgetByName('alarm', {
-          resourceClass: this.settingData.resourceClass,
-          resourceId: this.settingData.resourceId,
+          resourceClass: this.settingData.resourceClass && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
+          // resourceId: this.settingData.resourceId,
+          resourceId: null,
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
@@ -643,21 +671,19 @@
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
     .chart-wrapper {
-      padding: 17px 16px 0;
       height: 100%;
       display: flex;
       flex-direction: column;
       .chart-head {
-        padding-left: 2px;
-        padding-right: 2px;
-        margin-bottom: 10px;
+        padding: 10px 12px 6px 14px;
+        height: 92px;
+        background: #F7F8F8;
+        margin-bottom: 26px;
         .alarm-level {
           float: left;
-          width: 14.28%;
+          width: 1 / 6 * 100% ;
+          min-width: 66px;;
           .alarm-level-wrapper {
-            padding-top: 6px;
-            padding-bottom: 6px;
-            width: 80px;
             text-align: center;
             margin: 0 auto;
             cursor: pointer;
@@ -678,28 +704,35 @@
             }
           }
           .alarm-level-count {
-            height: 32px;
-            font-size: 24px;
-            font-weight: 600;
-            line-height: 32px;
-            color: var(--basic-font-color);
-            &.urgency {
-              color: #F84040;
-            }
-            &.senior {
-              color: #AC2DE9;
-            }
-            &.lurgency {
-              color: #F88240;
-            }
-            &.general {
-              color: #F2EB40;
-            }
-            &.hint {
-              color: #44B2FF;
-            }
-            &.normal {
-              color: #52BC47;
+            margin: 0 auto;
+            width: 66px;
+            position: relative;
+            .more {
+              font-size: 8px;
+              color: var(--basic-font-color);
+              position: absolute;
+              top: 4px;
+              right: 4px;
+              z-index: 99;
+              &.urgency {
+                color: #F84040;
+              }
+              &.senior {
+                color: #AC2DE9;
+              }
+              &.lurgency {
+                color: #F88240;
+              }
+              &.general {
+                color: #F2EB40;
+              }
+              &.hint {
+                color: #44B2FF;
+              }
+              &.normal {
+                color: #52BC47;
+              }
+
             }
           }
           .alarm-level-label {
@@ -708,6 +741,7 @@
             font-weight: 400;
             color: var(--basic-font-color);
             line-height: 22px;
+            margin-top: 2px;
           }
           &:nth-child(n + 2) {
             &::before {
@@ -726,6 +760,8 @@
       .chart-body {
         flex: 1;
         overflow: auto;
+        padding-left: 16px;
+        padding-right: 16px;
         .alarm-item {
           display: flex;
           
