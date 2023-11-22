@@ -21,14 +21,14 @@
             <hite-select v-model="form.id" :options="templateOptions" placeholder="请选择" @change="templateChange"></hite-select>
           </div>
           <div class="btns-wrapper">
-            <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="goBack">返回</hite-button>
-            <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="saveMoTemplate">保存</hite-button>
-            <hite-button class="to-add-btn" type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toCopy">复制</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' && form.id != null && !form.isDefault" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
-            <hite-button type="primary" v-if="form.id != null && !form.isDefault && form.flag === '1'" permission="monitor:template:add" @click="delMoTemplate">删除</hite-button>
-            <resource-count v-if="form.id != null" :template="form"></resource-count>
+            <hite-button key="goBack" type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="goBack">返回</hite-button>
+            <hite-button key="saveMoTemplate" type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="saveMoTemplate">保存</hite-button>
+            <hite-button key="toAdd" class="to-add-btn" type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
+            <hite-button key="toCopy" type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toCopy">复制</hite-button>
+            <hite-button key="toEdit" type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
+            <hite-button key="setToDefault" type="primary" v-if="mode == 'review' && form.id != null && !form.isDefault" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
+            <hite-button key="delMoTemplate" type="primary" v-if="form.id != null && !form.isDefault && form.flag === '1'" permission="monitor:template:add" @click="delMoTemplate">删除</hite-button>
+            <resource-count key="resourceCount" v-if="form.id != null" :template="form"></resource-count>
           </div>
         </div>
         <section class="right-flexible-wrapper">
