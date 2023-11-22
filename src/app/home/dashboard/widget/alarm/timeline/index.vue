@@ -1,76 +1,76 @@
 <template>
   <div class="timelineChart-container">
     <div class="chart-wrapper">
-      <div class="chart-head clearfix">
-        <div class="alarm-level">
-          <div class="alarm-level-wrapper" :class="{active: currLevel === 5}" @click="filterAlarm(5)">
-            <div class="alarm-level-count">
-              <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#F84040"/>
-              <i class="iconfont more" style="color: #F84040;" v-if="urgencyCount > 99">&#xe623;</i>
-            </div>
-            <div class="alarm-level-label">
-              紧急
-            </div>
+      <div class="chart-head">
+        <div class="alarm-level" :class="{active: currLevel === 5}" @click="filterAlarm(5)">
+          <div class="alarm-level-count">
+            <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#F84040"/>
+            <i class="iconfont more" style="color: #F84040;" v-if="urgencyCount > 99">&#xe623;</i>
+          </div>
+          <div class="alarm-level-label">
+            <el-tooltip effect="dark" content="紧急" placement="top-start">
+              <span>紧急</span>
+            </el-tooltip>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level">
-          <div class="alarm-level-wrapper" :class="{active: currLevel === 4}" @click="filterAlarm(4)">
-            <div class="alarm-level-count">
-              <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#AC2DE9"/>
-              <i class="iconfont more" style="color: #AC2DE9;" v-if="seniorCount > 99">&#xe623;</i>
-            </div>
-            <div class="alarm-level-label">
-              高级
-            </div>
+        <div class="alarm-level" :class="{active: currLevel === 4}" @click="filterAlarm(4)">
+          <div class="alarm-level-count">
+            <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#AC2DE9"/>
+            <i class="iconfont more" style="color: #AC2DE9;" v-if="seniorCount > 99">&#xe623;</i>
+          </div>
+          <div class="alarm-level-label">
+            <el-tooltip effect="dark" content="高级" placement="top-start">
+              <span>高级</span>
+            </el-tooltip>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level">
-          <div class="alarm-level-wrapper" :class="{active: currLevel === 3}" @click="filterAlarm(3)">
-            <div class="alarm-level-count">
-              <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#F88240"/>
-              <i class="iconfont more" style="color: #F88240;" v-if="lurgencyCount > 99">&#xe623;</i>
-            </div>
-            <div class="alarm-level-label">
-              普通
-            </div>
+        <div class="alarm-level" :class="{active: currLevel === 3}" @click="filterAlarm(3)">
+          <div class="alarm-level-count">
+            <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#F88240"/>
+            <i class="iconfont more" style="color: #F88240;" v-if="lurgencyCount > 99">&#xe623;</i>
+          </div>
+          <div class="alarm-level-label">
+            <el-tooltip effect="dark" content="普通" placement="top-start">
+              <span>普通</span>
+            </el-tooltip>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level">
-          <div class="alarm-level-wrapper" :class="{active: currLevel === 2}" @click="filterAlarm(2)">
-            <div class="alarm-level-count">
-              <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#F2EB40"/>
-              <i class="iconfont more" style="color: #F2EB40;" v-if="generalCount > 99">&#xe623;</i>
-            </div>
-            <div class="alarm-level-label">
-              警告
-            </div>
+        <div class="alarm-level" :class="{active: currLevel === 2}" @click="filterAlarm(2)">
+          <div class="alarm-level-count">
+            <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#F2EB40"/>
+            <i class="iconfont more" style="color: #F2EB40;" v-if="generalCount > 99">&#xe623;</i>
+          </div>
+          <div class="alarm-level-label">
+            <el-tooltip effect="dark" content="警告" placement="top-start">
+              <span>警告</span>
+            </el-tooltip>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level">
-          <div class="alarm-level-wrapper" :class="{active: currLevel === 1}" @click="filterAlarm(1)">  
-            <div class="alarm-level-count">
-              <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#44B2FF"/>
-              <i class="iconfont more" style="color: #44B2FF;" v-if="hintCount > 99">&#xe623;</i>
-            </div>
-            <div class="alarm-level-label">
-              提示
-            </div>
+        <div class="alarm-level" :class="{active: currLevel === 1}" @click="filterAlarm(1)">
+          <div class="alarm-level-count">
+            <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#44B2FF"/>
+            <i class="iconfont more" style="color: #44B2FF;" v-if="hintCount > 99">&#xe623;</i>
+          </div>
+          <div class="alarm-level-label">
+            <el-tooltip effect="dark" content="提示" placement="top-start">
+              <span>提示</span>
+            </el-tooltip>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level">
-          <div class="alarm-level-wrapper" :class="{active: currLevel === -1}" @click="filterAlarm(-1)">  
-            <div class="alarm-level-count">
-              <turn-page :left-num="normalCountTip < 10? 0: Math.floor(normalCountTip / 10)" :right-num="normalCountTip % 10" color="#52BC47"/>
-              <i class="iconfont more" style="color: #52BC47;" v-if="normalCount > 99">&#xe623;</i>
-            </div>
-            <div class="alarm-level-label">
-              近2h恢复
-            </div>
+        <div class="alarm-level" :class="{active: currLevel === -1}" @click="filterAlarm(-1)">
+          <div class="alarm-level-count">
+            <turn-page :left-num="normalCountTip < 10? 0: Math.floor(normalCountTip / 10)" :right-num="normalCountTip % 10" color="#52BC47"/>
+            <i class="iconfont more" style="color: #52BC47;" v-if="normalCount > 99">&#xe623;</i>
+          </div>
+          <div class="alarm-level-label">
+            <el-tooltip effect="dark" content="近2h恢复" placement="top-start">
+              <span>近2h恢复</span>
+            </el-tooltip>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -675,32 +675,31 @@
       display: flex;
       flex-direction: column;
       .chart-head {
-        padding: 10px 12px 6px 14px;
+        padding: 5px 12px 6px 14px;
         height: 92px;
         background: #F7F8F8;
-        margin-bottom: 26px;
+        display: flex;
+        align-items: center;
         .alarm-level {
-          float: left;
-          width: 1 / 6 * 100% ;
-          min-width: 66px;;
-          .alarm-level-wrapper {
-            text-align: center;
-            margin: 0 auto;
-            cursor: pointer;
-            position: relative;
+          // width: 1 / 6 * 100% ;
+          flex: 1;
+          min-width: 66px;
+          padding-top: 5px;
+          text-align: center;
+          cursor: pointer;
+          // position: relative;
+          .level-check {
+            position: absolute;
+            bottom: 0;
+            right: 2px;
+            font-size: 14px;
+            color: #39ADFF;
+            opacity: 0;
+          }
+          &.active {
+            background: rgba(57, 173, 255, 0.1);
             .level-check {
-              display: none;
-              position: absolute;
-              top: 4px;
-              right: 4px;
-              font-size: 14px;
-              color: #39ADFF;
-            }
-            &.active {
-              background: rgba(57, 173, 255, 0.1);
-              .level-check {
-                display: block;
-              }
+              opacity: 1;
             }
           }
           .alarm-level-count {
@@ -742,17 +741,17 @@
             color: var(--basic-font-color);
             line-height: 22px;
             margin-top: 2px;
-          }
-          &:nth-child(n + 2) {
-            &::before {
-              position: absolute;
-              content: '';
-              width: 1px;
-              height: 14px;
-              background: #C3C3C3;
-              left: 0;
-              top: 50%;
-              transform: translateY(-50%);
+            display: inline-block;
+            position: relative;
+            padding-left: 18px;
+            padding-right: 18px;
+            max-width: 100%;
+            span {
+              display: inline-block;
+              width: 100%;
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
             }
           }
         }
@@ -762,6 +761,8 @@
         overflow: auto;
         padding-left: 16px;
         padding-right: 16px;
+        margin-top: 26px;
+        margin-bottom: 3px;
         .alarm-item {
           display: flex;
           
