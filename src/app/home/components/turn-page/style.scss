@@ -1,5 +1,7 @@
 .turn-page-wrapper {
   width: 66px;
+  border: 1px solid #C8C8C8;
+  border-radius: 4px;
   height: 52px;
   display: flex;
   justify-content: flex-start;
@@ -25,11 +27,11 @@
   .digit_set {
     width: 50%;
     height: 100%;
-    border: 2px solid #C8C8C8;
+    border: 1px solid #C8C8C8;
     display: inline-block;
     position: relative;
     &.digit_set_left {
-      border-right-width: 1px;
+      // border-right-width: 1px;
       border-radius: 4px 0 0 4px;
       .digit_top, .shadow_top { 
         border-radius: 4px 0 0 0;
@@ -39,7 +41,7 @@
       }
     }
     &.digit_set_right {
-      border-left-width: 1px;
+      // border-left-width: 1px;
       border-radius: 0 4px 4px 0;
       .digit_top, .shadow_top { 
         border-radius: 0 4px 0 0;
@@ -48,95 +50,96 @@
         border-radius: 0 0 4px 0;
       }
     }
-  }
-
-  .digit {
-    position: absolute;
-    height: 100%;
-    >div {
+    .digit {
       position: absolute;
-      left: 0;
-      overflow: hidden;
-      height: 50%;
-      width: 30px;
-      // padding: 0 5px;
-      &.digit_top, &.shadow_top {
-        background: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
-        border-bottom: 1px solid transparent;
+      height: 100%;
+      width: 100%;
+      >div {
+        position: absolute;
+        left: 0;
+        overflow: hidden;
+        height: 50%;
         width: 30px;
-        box-sizing: border-box;
-        top: 0;
-        z-index: 0;
+        // padding: 0 5px;
+        &.digit_top, &.shadow_top {
+          background: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
+          border-bottom: 1px solid transparent;
+          width: 30px;
+          box-sizing: border-box;
+          top: 0;
+          z-index: 0;
+          
+          &:before{
+            content: "";
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+          }
+        }
         
-        &:before{
-          content: "";
-          height: 100%;
-          width: 100%;
-          position: absolute;
-          left: 0;
-          top: 0;
+        &.shadow_top {
+          opacity: 0;
+          transition: opacity 0.3s ease-in;
+        }
+        
+        &.digit_bottom, &.shadow_bottom {
+          background: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
+          bottom: 0;
+          z-index: 0;
+          .digit_wrap {
+            display: block;
+            margin-top: -79%;
+          }
+          &:before {
+            content: "";
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+          }
+        }
+        
+        &.shadow_bottom {
+          opacity: 0;
+          transition: opacity 0.3s ease-in;
         }
       }
-      
-      &.shadow_top {
-        opacity: 0;
-        transition: opacity 0.3s ease-in;
+  
+      .digit_wrap {
+        display: block;
+        overflow: hidden;
+        line-height: 48px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 400;
       }
-      
-      &.digit_bottom, &.shadow_bottom {
-        background: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
-        bottom: 0;
-        z-index: 0;
-        .digit_wrap {
-          display: block;
-          margin-top: -79%;
-        }
-        &:before {
-          content: "";
-          height: 100%;
-          width: 100%;
-          position: absolute;
-          left: 0;
-          top: 0;
-        }
-      }
-      
-      &.shadow_bottom {
-        opacity: 0;
-        transition: opacity 0.3s ease-in;
-      }
-    }
-
-    .digit_wrap {
-      display: block;
-      overflow: hidden;
-      line-height: 48px;
-      text-align: center;
-      font-size: 32px;
-      font-weight: 400;
-    }
-    &.previous .digit_top, &.previous .shadow_top {
-      opacity: 1;
-      z-index: 2;
-      transform-origin: 50% 100%;
-      animation: flipTop 0.3s ease-in both;
-    }
-    
-    &.previous {
-      .digit_bottom, .shadow_bottom {
-        z-index: 1;
+      &.previous .digit_top, &.previous .shadow_top {
         opacity: 1;
-      }
-    }
-    &.active {
-      .digit_top {
-        z-index: 1;
-      }
-      .digit_bottom {
         z-index: 2;
-        transform-origin: 50% 0%;
-        animation: flipBottom 0.3s 0.3s ease-out both;
+        transform-origin: 50% 100%;
+        animation: flipTop 0.3s ease-in both;
+      }
+      
+      &.previous {
+        .digit_bottom, .shadow_bottom {
+          z-index: 1;
+          opacity: 1;
+        }
+      }
+      &.active {
+        .digit_top {
+          z-index: 1;
+        }
+        .digit_bottom {
+          z-index: 2;
+          transform-origin: 50% 0%;
+          animation: flipBottom 0.3s 0.3s ease-out both;
+        }
       }
     }
   }
+
 }
