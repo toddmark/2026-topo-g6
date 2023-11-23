@@ -23,7 +23,7 @@
           <div class="btns-wrapper">
             <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="saveMoTemplate">保存</hite-button>
-            <hite-button key="3" type="primary" v-show="mode == 'review' || mode == 'edit'" @click="toAdd">新增</hite-button>
+            <hite-button key="3" type="primary" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'" @click="toAdd">新增</hite-button>
             <hite-button key="4" type="primary" v-show="mode == 'review' && form.id != null" @click="toCopy">复制</hite-button>
             <hite-button key="5" type="primary" v-show="mode == 'review' && form.id != null" @click="toEdit">编辑</hite-button>
             <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault" @click="setToDefault">设为缺省</hite-button>
@@ -417,6 +417,9 @@
     }
   }
   .right-flexible-wrapper {
+  }
+  .to-add-btn {
+    z-index: 999;
   }
 }
 .newAlarmRule-container {
