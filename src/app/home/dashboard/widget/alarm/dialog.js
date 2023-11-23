@@ -11,6 +11,9 @@ export default {
   props: {
     data: {
       type: Object
+    },
+    dashboardType: {
+      type: String
     }
   },
   data() {
@@ -80,7 +83,7 @@ export default {
       })
     },
     resourceClassChange() {
-      this.form.resourceId = null
+      this.form.resourceId = ''
     },
   },
 };
