@@ -1,9 +1,10 @@
 <template>
-  <div class="container personAdd-container">
+  <div class="container knowledgeEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-permission-button type="primary" permission="sso:user:add" @click="knowledgeAdd">新增</hite-permission-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -41,14 +42,10 @@
                             </template>
                           </img-setting>
                           <div class="avater-sex">
-                            <!-- <div class="sex-div" :style="{background: form.gender == '1'? '#147BF4': '', color: form.gender == '1'? '': ''}" @click="form.gender = '1'"> -->
                             <div class="sex-div" :style="form.gender == '1'? 'background: #147BF4': 'color:'+ $$theme == 'dark'? '#FFFFFF': '#d9d9d9'" @click="form.gender = '1'">
-                              <!-- <svg-icon icon-class="male"></svg-icon> -->
                               <i class="iconfont" style="width: 12px; height: 12px;">&#xe689;</i>
                             </div>
-                            <!-- <div class="sex-div" :style="{background: form.gender == '2'? '#EC5959': ''}" @click="form.gender = '2'"> -->
                             <div class="sex-div" :style="form.gender == '2'? 'background: #EC5959': 'color:'+ $$theme == 'dark'? '#FFFFFF': '#d9d9d9'" @click="form.gender = '2'">
-                              <!-- <svg-icon icon-class="female"></svg-icon> -->
                               <i class="iconfont" style="width: 12px; height: 12px;">&#xe688;</i>
                             </div>
                           </div>
@@ -73,7 +70,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="身份证号" prop="idCard">
-                      <hite-input v-model="form.idCard" placeholder="请输入"></hite-input>
+                      <hite-input v-model="form.idCard" maxlength="18" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -89,7 +86,7 @@
                     </hite-form-item>
                   </el-col>
                 </el-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
@@ -148,7 +145,7 @@
     </hite-dialog>
     <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%">
       <div class="dialog-wrapper dialog-form">
-        <org-tree 
+        <kb-knowledge-tree
           :nodeClick="getOrgS"
           :nodeId="form.departmentId"
         />
@@ -162,16 +159,16 @@
 
 </template>
 
-<script src="./personAdd.js">
+<script src="./knowledgeEdit.js">
 
 </script>
 
 <style lang="scss" scoped>
-  .personAdd-container {
+  .knowledgeEdit-container {
     .main-collapse-wrapper {
       .main-content {
         .avater-col {
-          // position: relative;
+        // position: relative;
         }
         .avater {
           display: flex;
@@ -222,8 +219,8 @@
           cursor: pointer;
           display: flex;
           .sex-div {
-            width: 20px; 
-            height: 20px; 
+            width: 20px;
+            height: 20px;
             vertical-align: middle;
             text-align: center;
             border-radius: 2px 2px 2px 2px;

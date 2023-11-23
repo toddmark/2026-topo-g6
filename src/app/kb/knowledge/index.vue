@@ -2,7 +2,7 @@
   <div class="container person-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <org-tree 
+        <kb-knowledge-tree 
           :nodeClick="getOrgPersons"
           :nodeId="nodeId"
           ref="orgTree"
@@ -10,7 +10,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList">
+          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="ifFinishFirstRequest">
             <template #headers>
               <hite-permission-button type="primary" permission="sso:user:add" @click="addPerson">新增</hite-permission-button>
               <hite-permission-button type="primary" permission="sso:user:del" @click="batchDelPerson">删除</hite-permission-button>
@@ -28,7 +28,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-beeper type="websocket" topics="department_change" @beep="freshOrgTree"></hite-beeper>
+    <hite-beeper type="websocket" topics="department_change" @beep="freshkbKnowledgeTree"></hite-beeper>
   </div>
 </template>
 

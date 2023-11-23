@@ -421,6 +421,26 @@
       "title": "发现结果详情"
     }
   ],
+  "knowledge": [
+    {
+      "name": "knowledgeAdd",
+      "path": "knowledgeAdd/:departmentId",
+      "url": "kb/knowledge/knowledgeAdd.vue",
+      "title": "新增知识"
+    },
+    {
+      "name": "knowledgeEdit",
+      "path": "knowledgeEdit/:id",
+      "url": "kb/knowledge/knowledgeEdit.vue",
+      "title": "编辑知识"
+    },
+    {
+      "name": "knowledgeDetail",
+      "path": "knowledgeDetail/:id",
+      "url": "kb/knowledge/knowledgeDetail.vue",
+      "title": "知识详情"
+    }
+  ],
   "devicePanel": [
     {
       "name": "devicePanelAdd",

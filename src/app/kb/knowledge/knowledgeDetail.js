@@ -2,7 +2,7 @@
 import personService from "@/api/systemSetting/person/personService.js";
 
 export default {
-  name: 'personDetail',
+  name: 'knowledgeDetail',
   data() {
     return {
       id: null,
@@ -26,12 +26,12 @@ export default {
     },
     goback() {
       this.$toPage({
-        name: 'person'
+        name: 'knowledge'
       }, true)
     },
     goEdit() {
       this.$toPage({
-        name: 'personEdit',
+        name: 'knowledgeEdit',
         params: {
           id: this.id
         }

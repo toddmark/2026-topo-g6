@@ -1,5 +1,5 @@
 <template>
-  <div class="container personDetail-container">
+  <div class="container knowledgeDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
@@ -79,12 +79,12 @@
 
 </template>
 
-<script src="./personDetail.js">
+<script src="./knowledgeDetail.js">
 
 </script>
 
 <style lang="scss" scoped>
-  .personDetail-container {
+  .knowledgeDetail-container {
     .main-collapse-wrapper {
       .main-content {
         .avater-col {

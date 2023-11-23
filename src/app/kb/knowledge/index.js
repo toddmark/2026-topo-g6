@@ -1,11 +1,11 @@
-import orgService from '@/api/systemSetting/org/orgService.js';
-import personService from '@/api/systemSetting/person/personService.js';
-import OrgTree from '@/app/components/orgTree'
+import service from '@/api/kb/kbKnowledge/kbKnowledgeService';
+import kbKnowledgeTree from '@/app/components/kbKnowledgeTree';
+import { getArray } from "@/utils/index";
 
 export default {
-  name: 'person',
+  name: 'kbKnowledge',
     components: {
-      OrgTree
+      kbKnowledgeTree
     },
     computed: {
       nodeId() {
@@ -19,6 +19,10 @@ export default {
     },
     data(){
       return {
+        // 标记是否初始化请求过
+        ifFinishFirstRequest: false,
+        // 需要请求的categoryId
+        categoryIds: [],
         tableData: [],
         config: {
           departmentId: null,
@@ -31,7 +35,7 @@ export default {
             topics: "user_change"
           },
           columns:[
-            { name: "name", label: "姓名", width:120, type:"router", router: {name: "personDetail", params: "id"}}, 
+            { name: "name", label: "姓名", width:120, type:"router", router: {name: "konwledgeDetail", params: "id"}}, 
             { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:80}, 
             { name: "departmentId", label: "部门", type: 'template', search: false, width:150},
             { name: "accountName", label: "账户", width:120, type:"router", search: false, router: {name: "accountInfo", params: {paramKey:"id", key:"accountId"}}}, 
@@ -39,7 +43,7 @@ export default {
             { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
           operation:{
             actions: [
-              {name: "edit", label: "编辑", icon: "edit", permission: "sso:user:edit", act: this.personEdit},
+              {name: "edit", label: "编辑", icon: "edit", permission: "sso:user:edit", act: this.knowledgeEdit},
               {name: "del", label: "删除", icon: "delete", permission: "sso:user:del", act: this.delPerson, validate: (row, index) => {
                 return row.flag == "1" && row.accountId !== this.$store.getters.userInfo.id;
               }}
@@ -52,16 +56,21 @@ export default {
 
     },
     methods: {
-      getOrgPersons(data) {
-        this.config.departmentId = [data.id]
-        this.$refs.table.reloadData();
+      getOrgPersons(data, ids) {
+        this.categoryIds = ids;
+        // 如果不是第一次请求，那么reload table
+        if (this.ifFinishFirstRequest) {
+          this.$refs.table.reloadData();
+        }
+        this.ifFinishFirstRequest = true;
       },
       getPersonList(config) {
         if(!config) {
           config = {filters: []}
         }
         config = {...this.config, ...config}
-        personService.queryPersonList(config).then(res => {
+        config = this.setCategoryIds(config, this.categoryIds);
+        service.queryPersonList(config).then(res => {
           if(res.status == 200) {
             this.page = res.data.rows
             this.tableConfig.total = res.data.total
@@ -72,7 +81,7 @@ export default {
       },
       goDetail(id) {
         this.$toPage({
-          name: 'personDetail',
+          name: 'konwledgeDetail',
           params: {
             id
           }
@@ -80,7 +89,7 @@ export default {
       },
       addPerson() {
         this.$toPage({
-          name: 'personAdd',
+          name: 'knowledgeAdd',
           params: {
             departmentId: this.config.departmentId && this.config.departmentId.length > 0? this.config.departmentId[0]: -1
           }
@@ -109,7 +118,7 @@ export default {
           type: 'warning'
         }).then(() => {
           this.multipleSelection = selection.map(item => item.id);
-          personService.deletePersons(this.multipleSelection).then(res => {
+          service.deletePersons(this.multipleSelection).then(res => {
             if(res.status === 200) {
               // this.$message({
               //   message: '删除成功',
@@ -132,9 +141,9 @@ export default {
           })
         })
       },
-      personEdit({id}) {
+      knowledgeEdit({id}) {
         this.$toPage({
-          name: 'personEdit',
+          name: 'knowledgeEdit',
           params: {
             id
           }
@@ -146,7 +155,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          personService.deletePersons([id]).then(res => {
+          service.deletePersons([id]).then(res => {
             if(res.status === 200) {
               // this.$message({
               //   message: '删除成功',
@@ -169,13 +178,41 @@ export default {
           })
         })
       },
+      setCategoryIds(config, ids) {
+        ids = getArray(ids);
+
+        if (!ids.length) return config;
+
+        const categoryId = "categoryId";
+        const filters = getArray(config.filters);
+        const categoryIdColumnIdx = filters.findIndex((item) => item.column === categoryId);
+        const hasCategoryIdColumn = categoryIdColumnIdx > -1;
+        const params = {
+          column: categoryId,
+          comparison: "IN",
+          condition: "AND",
+          params: ids
+        };
+        
+        // 如果原来有categoryId，那么替换
+        if (hasCategoryIdColumn) {
+          filters.splice(categoryIdColumnIdx, 1, params);
+        } else {
+          // 否则直接push
+          filters.push(params);
+        }
+
+        config.filters = filters;
+
+        return config;
+      },
       importPerson() {
 
       },
       exportPerson() {
 
       },
-      freshOrgTree() {
+      freshkbKnowledgeTree() {
         this.$refs.orgTree.reload()
       }
     },

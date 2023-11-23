@@ -1,13 +1,13 @@
 
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
-import OrgTree from '@/app/components/orgTree'
+import kbKnowledgeTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 
 export default {
-  name: 'personEdit',
+  name: 'knowledgeEdit',
   components: {
-    OrgTree,
+    kbKnowledgeTree,
     imgSetting,
   },
   data() {
@@ -123,7 +123,7 @@ export default {
           type: 'warning'
         }).then(() => {
           this.$toPage({
-            name: 'person'
+            name: 'knowledge'
           }, true)
         }).catch(() => {
           this.$message({
@@ -133,13 +133,13 @@ export default {
         })
       } else {
         this.$toPage({
-          name: 'person'
+          name: 'knowledge'
         }, true)
       }
     },
-    personAdd() {
+    knowledgeAdd() {
       this.$toPage({
-        name: 'personAdd'
+        name: 'knowledgeAdd'
       });
     },
     openDepartmentDialog() {
@@ -169,7 +169,7 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              // this.$toPage({name: 'person'}, true)
+              // this.$toPage({name: 'knowledge'}, true)
               this.getData()
             } else {
               this.$message.error(res.message);

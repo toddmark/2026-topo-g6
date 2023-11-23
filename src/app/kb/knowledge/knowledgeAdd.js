@@ -1,13 +1,13 @@
 
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
-import OrgTree from '@/app/components/orgTree'
+import kbKnowledgeTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 
 export default {
-  name: 'personAdd',
+  name: 'knowledgeAdd',
   components: {
-    OrgTree,
+    kbKnowledgeTree,
     imgSetting,
   },
 
@@ -110,7 +110,7 @@ export default {
           type: 'warning'
         }).then(() => {
           this.$toPage({
-            name: 'person'
+            name: 'knowledge'
           }, true)
         }).catch(() => {
           this.$message({
@@ -120,7 +120,7 @@ export default {
         })
       } else {
         this.$toPage({
-          name: 'person'
+          name: 'knowledge'
         }, true)
       }
     },
@@ -138,7 +138,7 @@ export default {
                 type: 'success'
               });
               this.$toPage({
-                name: 'personEdit',
+                name: 'knowledgeEdit',
                 params: {
                   id: res.data
                 }
