@@ -77,126 +77,144 @@
       </div>
       <div class="chart-body">
         <template v-if="form && form.length > 0">
-          <div class="alarm-item" v-for="item in tempForm" :key="item.id">
-            <div class="alarm-item-line">
-              <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) } ]"></div>
-            </div>
-            <div class="alarm-item-body">
-              <span class="head-top" v-if="item.isFirstToday">今天</span>
-              <span class="head-top" v-else-if="item.isFirstYesterday">昨日</span>
-              <div class="alarm-item-body-head">
-                <div class="head-left">
-                  {{ (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1)? formatterTime(item.createdTime, 'HH:mm:ss'): formatterTime(item.createdTime) }}
-                </div>
-                <div class="head-right">
-                  <div class="head-right-item">
-                    <el-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
-                      <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
-                    </el-tooltip>
-                    <el-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
-                      <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
-                      <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
-                    </el-tooltip>
+          <div class="alarm-item-wrapper">
+            <div class="alarm-item" v-for="item in tempForm" :key="item.id">
+              <div class="alarm-item-line">
+                <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) } ]"></div>
+              </div>
+              <div class="alarm-item-body">
+                <span class="head-top" v-if="item.isFirstToday">今天</span>
+                <span class="head-top" v-else-if="item.isFirstYesterday">昨日</span>
+                <div class="alarm-item-body-head">
+                  <div class="head-left">
+                    {{ (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1)? formatterTime(item.createdTime, 'HH:mm:ss'): formatterTime(item.createdTime) }}
+                  </div>
+                  <div class="head-right">
+                    <div class="head-right-item">
+                      <el-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
+                        <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
+                      </el-tooltip>
+                      <el-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
+                        <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
+                        <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
+                      </el-tooltip>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="alarm-item-body-content">
-                <el-row>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        告警名称：
-                      </span>
-                      <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
-                        {{ item.alarmLabel }}
-                      </span>
-                    </div>
-                  </el-col>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        持续时长：
-                      </span>
-                      <span class="content-item-text">
-                        {{ item.duration }}
-                      </span>
-                    </div>
-                  </el-col>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        确认状态：
-                      </span>
-                      <span class="content-item-text">
-                        <hite-enum
-                          :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
-                          :value="item.confirmStatus"
-                          enum="alarm_confirm_status"
-                        ></hite-enum>
-                      </span>
-                    </div>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        告警规则：
-                      </span>
-                      <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
-                        {{ item.detectorLabel }}
-                      </span>
-                    </div>
-                  </el-col>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        监控模版：
-                      </span>
-                      <span class="content-item-text">
-                        {{ item.templateLabel }}
-                      </span>
-                    </div>
-                  </el-col>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        告警类型：
-                      </span>
-                      <span class="content-item-text">
-                        <hite-enum
-                          :value="item.alarmType"
-                          enum="monitor_detector_type"
-                        ></hite-enum>
-                      </span>
-                    </div>
-                  </el-col>
-                </el-row>
-                <el-row v-if="item.alarmStatus === 'RECOVER'">
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        恢复时间：
-                      </span>
-                      <span class="content-item-text">
-                        {{ formatterTime(item.recoverTime) }}
-                      </span>
-                    </div>
-                  </el-col>
-                  <el-col :span="8">
-                    <div class="content-item">
-                      <span class="content-item-title">
-                        恢复原因：
-                      </span>
-                      <span class="content-item-text">
-                        <hite-enum
-                          :value="item.recoverReason"
-                          enum="alarm_recover_reason"
-                        ></hite-enum>
-                      </span>
-                    </div>
-                  </el-col>
-                </el-row>
+                <div class="alarm-item-body-content">
+                  <el-row>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          告警名称：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
+                          <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
+                            {{ item.alarmLabel }}
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          持续时长：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.duration" :disabled="item.duration == null || item.duration == ''" placement="top-start">
+                          <span class="content-item-text">
+                            {{ item.duration }}
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          确认状态：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.confirmStatus == '1'?'已确认': '未确认'" placement="top-start">
+                          <span class="content-item-text">
+                            <hite-enum
+                              :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
+                              :value="item.confirmStatus"
+                              enum="alarm_confirm_status"
+                            ></hite-enum>
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          告警规则：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.detectorLabel" :disabled="item.detectorLabel == null || item.detectorLabel == ''" placement="top-start">
+                          <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
+                            {{ item.detectorLabel }}
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          监控模版：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.templateLabel" :disabled="item.templateLabel == null || item.templateLabel == ''" placement="top-start">
+                          <span class="content-item-text">
+                            {{ item.templateLabel }}
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          告警类型：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.alarmType == 'perf'?'性能告警': 'Trap告警'" placement="top-start">
+                          <span class="content-item-text">
+                            <hite-enum
+                              :value="item.alarmType"
+                              enum="monitor_detector_type"
+                            ></hite-enum>
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                  </el-row>
+                  <el-row v-if="item.alarmStatus === 'RECOVER'">
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          恢复时间：
+                        </span>
+                        <el-tooltip effect="dark" :content="formatterTime(item.recoverTime)" :disabled="item.recoverTime == null || item.recoverTime == ''" placement="top-start">
+                          <span class="content-item-text">
+                            {{ formatterTime(item.recoverTime) }}
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                    <el-col :span="8">
+                      <div class="content-item">
+                        <span class="content-item-title">
+                          恢复原因：
+                        </span>
+                        <el-tooltip effect="dark" :content="item.recoverReason == 'AUTO_RECOVER'?'自动恢复': item.recoverReason == 'ARTIFICIAL_RECOVER'? '人工恢复': item.recoverReason == 'DETECTOR_UPDATE'? '规则更新':item.recoverReason == 'DETECTOR_DELETED'? '规则删除': item.recoverReason == 'RESOURCE_STOP'? '资源停用':item.recoverReason == 'TEMPLATE_UPDATE'?'模版变更': '资源删除'" placement="top-start">
+                          <span class="content-item-text">
+                            <hite-enum
+                              :value="item.recoverReason"
+                              enum="alarm_recover_reason"
+                            ></hite-enum>
+                          </span>
+                        </el-tooltip>
+                      </div>
+                    </el-col>
+                  </el-row>
+                </div>
               </div>
             </div>
           </div>
@@ -758,11 +776,15 @@
       }
       .chart-body {
         flex: 1;
-        overflow: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
         padding-left: 16px;
         padding-right: 16px;
         margin-top: 26px;
         margin-bottom: 3px;
+        .alarm-item-wrapper {
+          min-width: 470px;
+        }
         .alarm-item {
           display: flex;
           
@@ -886,6 +908,13 @@
                 font-weight: 400;
                 color: var(--basic-font-color);
                 line-height: 30px;
+                display: flex;
+                .content-item-text {
+                  flex: 1;
+                  overflow: hidden;
+                  white-space: nowrap;
+                  text-overflow: ellipsis;
+                }
                 .content-item-label {
                   color: #39ADFF;
                   cursor: pointer;
