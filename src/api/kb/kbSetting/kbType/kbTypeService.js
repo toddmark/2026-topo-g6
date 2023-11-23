@@ -2,7 +2,7 @@
 import { ssoRequest } from '@/api/restful-api'
 
 // 新增知识分类
-const addCategory = (data) => {
+const add = (data) => {
   return ssoRequest({
     url: '/api/v1/knowledge/category',
     method: 'post',
@@ -11,7 +11,7 @@ const addCategory = (data) => {
 }
 
 // 编辑知识分类
-const saveCategory = (data) => {
+const save = (data) => {
   return ssoRequest({
     url: '/api/v1/knowledge/category',
     method: 'put',
@@ -20,7 +20,7 @@ const saveCategory = (data) => {
 }
 
 // 查询分类树结构
-const getCategoryTree = () => {
+const getTree = () => {
   return ssoRequest({
     url: '/api/v1/knowledge/category/tree',
     method: 'get',
@@ -29,7 +29,7 @@ const getCategoryTree = () => {
 }
 
 // 查询节点信息
-const getCategoryInfo = (id) => {
+const getInfo = (id) => {
   return ssoRequest({
     url: '/api/v1/knowledge/category/' + id,
     method: 'get',
@@ -37,7 +37,7 @@ const getCategoryInfo = (id) => {
 }
 
 // 删除节点
-const deleteCategory = (data) => {
+const deleteNode = (data) => {
   return ssoRequest({
     url: '/api/v1/knowledge/category',
     method: 'delete',
@@ -46,9 +46,9 @@ const deleteCategory = (data) => {
 }
 
 export default {
-  addCategory,
-  saveCategory,
-  getCategoryTree,
-  getCategoryInfo,
-  deleteCategory,
+  add,
+  save,
+  getTree,
+  getInfo,
+  deleteNode,
 }

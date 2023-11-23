@@ -1,4 +1,4 @@
-import orgService from '@/api/kb/kbSetting/kbType/kbTypeService';
+import service from '@/api/kb/kbSetting/kbType/kbTypeService';
 import { markNodeLevel } from "@/utils/tree";
 import { flagOptions } from "./config.js";
 
@@ -46,14 +46,8 @@ export default {
       dialogAddVisible: false,
       // 是否有权限
       hasPermission: false,
-      // add form 规则
-      addRules: {
-        label: [
-          { required: true, message: '请输入知识分类名称', trigger: 'blur' }
-        ]
-      },
-      // edit form规则
-      editRules: {
+      // form 规则
+      rules: {
         label: [
           { required: true, message: '请输入知识分类名称', trigger: 'blur' }
         ]
@@ -88,8 +82,10 @@ export default {
     },
     // 判断权限
     setPermission() {
-      const permissions = this.$store.getters.permissions;
-      this.hasPermission = permissions.includes('sso:department:save');
+      // const permissions = this.$store.getters.permissions;
+      // this.hasPermission = permissions.includes('sso:department:save');
+      // 暂时不需要判断权限
+      this.hasPermission = true;
     },
     /**
      * operation area start
@@ -240,6 +236,7 @@ export default {
     beforeGetNodeInfo(data) {
       this.checkIfChange()
         .then(() => {
+          this.$refs.editForm.clearValidate();
           this.getCategoryInfo(data.id);
         }).catch(() => {
           this.$refs.tree.setCurrentKey(this.editForm.id);
@@ -254,7 +251,7 @@ export default {
      */
     // 查询树
     getCategoryTree() {
-      return orgService.getCategoryTree().then(res => {
+      return service.getTree().then(res => {
         if (res.status === 200) {
           this.treeData = markNodeLevel({ root: res.data });
           return this.treeData;
@@ -265,7 +262,7 @@ export default {
     },
     // 查询节点
     getCategoryInfo(id) {
-      return orgService.getCategoryInfo(id).then(res => {
+      return service.getInfo(id).then(res => {
         if (res.status === 200) {
           this.editForm = res.data;
           this.formBeforeEdit = {...this.editForm};
@@ -278,7 +275,7 @@ export default {
     // 新增节点
     addCategory(data) {
       return new Promise((resolve, reject) => {
-        orgService.addCategory(data).then(res => {
+        service.add(data).then(res => {
           if (res.status === 200) {
             resolve(res.data);
           } else {
@@ -291,7 +288,7 @@ export default {
     // 保存节点
     saveCategory(data) {
       return new Promise((resolve, reject) => {
-        orgService.saveCategory(data).then(res => {
+        service.save(data).then(res => {
           if (res.status === 200) {
             resolve(res.data);
           } else {
@@ -304,7 +301,7 @@ export default {
     // 删除节点
     deleteCategory(data) {
       return new Promise((resolve, reject) => {
-        orgService.deleteCategory(data).then(res => {
+        service.deleteNode(data).then(res => {
           if (res.status === 200) {
             resolve(res.data);
           } else {
@@ -353,13 +350,13 @@ export default {
     // 树节点的内容区的渲染
     renderContent(h, { node, data, store }) {
       return (
-        <span class="custom-tree-node">
-          <span>
+        <div class="custom-tree-node">
+          <div class="label-icon">
             <span class="node-icon" style="margin-right: 5px;">
               <svg-icon icon-class="mib-folder" style="width: 14px; height: 14px" />
             </span>
             {node.label}
-          </span>
+          </div>
           {
             this.editable && (
               <span class="node-btns">
@@ -368,7 +365,7 @@ export default {
               </span>
             )
           }
-        </span>
+        </div>
       );
     },
   },

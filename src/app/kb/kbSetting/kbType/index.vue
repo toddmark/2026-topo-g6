@@ -6,7 +6,8 @@
           <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
-          <div class="btn-wrapper btn-wrapper--save" title="保存" v-if="editable && hasPermission" @click="save" v-loading="editLoading">
+          <div class="btn-wrapper btn-wrapper--save" title="保存" v-if="editable && hasPermission" @click="save"
+            v-loading="editLoading">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
           </div>
@@ -33,8 +34,8 @@
       </div>
       <div v-if="formBeforeEdit" class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
-          <hite-form :model="editForm" :rules="editable ? editRules : null" label-position="right" label-width="120px" ref="editForm"
-            class="content-form">
+          <hite-form :model="editForm" :rules="editable ? rules : null" label-position="right" label-width="120px"
+            ref="editForm" class="content-form">
             <hite-collapse>
               <hite-collapse-item title="基本信息" name="1">
                 <main class="content">
@@ -67,10 +68,10 @@
         </section>
       </div>
     </left-right-template>
-    
+
     <!-- 新增时提示必填项 -->
     <hite-dialog title="新增知识分类" :visible.sync="dialogAddVisible" width="30%">
-      <hite-form :model="addForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
+      <hite-form :model="addForm" :rules="rules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="知识分类名称" prop="label">
           <hite-input v-model="addForm.label" maxlength="50" placeholder="请输入"></hite-input>
@@ -79,7 +80,8 @@
           <hite-select v-model="addForm.flag" :options="flagOptions" disabled></hite-select>
         </hite-form-item>
         <hite-form-item label="描述" prop="description">
-          <hite-input type="textarea" :rows="2" v-model="addForm.description" maxlength="500" placeholder="请输入"></hite-input>
+          <hite-input type="textarea" :rows="2" v-model="addForm.description" maxlength="500"
+            placeholder="请输入"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
@@ -148,31 +150,41 @@
   .box-card {
     width: 100px;
   }
-
-  .custom-tree-node {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 14px;
-
-    .node-btns {
-      display: flex;
-      align-items: center;
-      visibility: hidden;
-    }
-
-    &:hover {
-      .node-btns {
-        visibility: visible;
-      }
-    }
-  }
 }
 
 .dialog-wrapper {
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+</style>
+
+<style lang="scss" scoped>
+::v-deep {
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+    .label-icon {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .node-btns {
+      display: none;
+      align-items: center;
+    }
+
+    &:hover {
+      .node-btns {
+        display: flex;
+      }
+    }
+  }
 }
 </style>

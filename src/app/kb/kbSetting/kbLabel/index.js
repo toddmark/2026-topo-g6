@@ -1,390 +1,359 @@
-import orgService from '@/api/systemSetting/org/orgService';
-import personService from '@/api/systemSetting/person/personService.js';
+import service from '@/api/kb/kbSetting/kbLabel/kbLabelService';
 import { markNodeLevel } from "@/utils/tree";
+import { flagOptions } from "./config.js";
+
+const defaultForm = {
+  label: '',
+  flag: '1',
+  description: '',
+};
 
 export default {
-    name: "org",
-    components: {
+  name: "kbType",
+  components: {
+  },
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
     },
-    watch: {
-      filterText(val) {
-        this.$refs.tree.filter(val);
+  },
+  computed: {
+  },
+  data() {
+    return {
+      // 关键字
+      filterText: '',
+      // 左侧树
+      treeData: [],
+      // 默认属性
+      defaultProps: {
+        children: 'children',
+        label: 'label'
       },
-    },
-    computed: {
-    },
-    created() {
-      this.init();
-    },
-    data(){
-      return {
-        filterText: '',
-        treeData: [],
-        defaultProps: {
-          children: 'children',
-          label: 'name'
-        },
-        form: {
-          category: '',
-          description: '',
-          name: '',
-          userId: -1,
-          userName: '',
-          id: '',
-          parentId: '',
-        },
-        seq: 1,
-        edite: false,
-        visible: false,
-        toAdd: false,
-        currId: null,
-        rules: {
-          name: [
-            { required: true, message: '请输入组织名称', trigger: 'blur' }
-          ],
-          category: [
-            { required: true, message: '请选择组织分类', trigger: 'change' }
-          ],
-        },
-        dialogPersonVisible: false,
-        tableConfig: {
-          selectMode: "single",
-          columns:[
-            { name: "name", label: "姓名", width:120}, 
-            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:100}, 
-            { name: "departmentId", label: "部门", type: 'template', search: false, width:100}, 
-            { name: "accountName", label: "账户", width:120}, 
-            { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-            { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
-          ],
-          sort: { column: 'updatedTime',order: 'desc'},
-        },
-        page: [],
-        selectedPerson: null,
-        initialData: null
-      }
+      // 缓存点击编辑之前的数据，用于对比是否更改
+      formBeforeEdit: null,
+      // 右侧编辑form
+      editForm: { ...defaultForm },
+      // 新增form
+      addForm: { ...defaultForm },
+      // 未命名时自增数字
+      seq: 1,
+      // 是否可编辑
+      editable: false,
+      // 新增弹窗显隐
+      dialogAddVisible: false,
+      // 是否有权限
+      hasPermission: false,
+      // add form 规则
+      addRules: {
+        label: [
+          { required: true, message: '请输入标签名称', trigger: 'blur' }
+        ]
+      },
+      // edit form规则
+      editRules: {
+        label: [
+          { required: true, message: '请输入标签名称', trigger: 'blur' }
+        ]
+      },
+      // 新增loading
+      addLoading: false,
+      // 编辑loading
+      editLoading: false,
+      // "标记"选项
+      flagOptions,
+    }
+  },
+  created() {
+    this.init();
+  },
+  methods: {
+    // 初始化
+    init() {
+      // 查询初始数据
+      this.getCategoryTree()
+        .then((treeData) => {
+          if (treeData && treeData.length > 0) {
+            const selectId = this.treeData[0].id;
 
+            // 展示第一个节点的信息
+            this.getCategoryInfoAndSelect(selectId);
+          }
+        });
+
+      // 设置权限
+      this.setPermission();
     },
-    methods: {
-      init() {
-        orgService.queryOrgTree().then(res => {
-          if(res.status === 200) {
-            this.treeData = markNodeLevel({ root: res.data });
-            if(this.treeData && this.treeData.length > 0) {
-              this.currId = this.treeData[0].id
-              orgService.queryOrgInfo(this.currId).then(res => {
-                if(res.status === 200) {
-                  this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
-                  this.form.category = res.data.category
-                  this.form.description = res.data.description
-                  this.form.name = res.data.name
-                  this.form.userId = res.data.userId
-                  this.form.userName = res.data.userName
-                  this.form.id = res.data.id
-                  this.form.parentId = res.data.parentId
-                  this.$nextTick(() => {
-                    this.initialData = JSON.stringify(this.form)
-                  })
-                } else {
-                  this.$message.error(res.message);
-                }
-              })
-              this.$nextTick(() => {
-                this.$refs.tree.setCurrentKey(this.currId);
-              })
-            }
-          } else {
-            this.$message.error(res.message);
-          }
-        })
-        const permissions = this.$store.getters.permissions
-        if(permissions.includes('sso:department:save')) {
-          this.visible = true
-        }
-      },
-      getPersonList(config) {
-        personService.queryPersonList(config).then(res => {
-          if(res.status == 200){
-            this.page = res.data.rows
-            this.tableConfig.total = res.data.total
-          }else{
-            this.$message.error(res.message);
-          }
-        })
-      },
-      canEditor() {
-        this.edite = true
-      },
-      refreshOrgTree() {
-        this.getData().then(() => {
-          if(this.toAdd || (typeof this.currId === 'string' && this.currId.startsWith('SEQ_'))) {
-            this.init()
-          } else if(this.currId != null) {
-            orgService.queryOrgInfo(this.currId).then(res => {
-              if(res.status === 200) {
-                this.searchNodeData(this.treeData, this.currId)
-                this.form.category = res.data.category
-                this.form.description = res.data.description
-                this.form.name = res.data.name
-                this.form.userId = res.data.userId
-                this.form.userName = res.data.userName
-                this.form.id = res.data.id
-                this.form.parentId = res.data.parentId
-                this.$nextTick(() => {
-                  this.$refs.tree.setCurrentKey(this.currId);
-                  this.initialData = JSON.stringify(this.form)
-                })
-              } else {
-                this.$message.error(res.message);
-              }
+    // 判断权限
+    setPermission() {
+      // const permissions = this.$store.getters.permissions;
+      // this.hasPermission = permissions.includes('sso:department:save');
+      // 暂时不需要判断权限
+      this.hasPermission = true;
+    },
+    /**
+     * operation area start
+     */
+    // 编辑
+    edit() {
+      this.editable = true;
+    },
+    // 返回
+    exitEditing() {
+      this.checkIfChange()
+        .then(() => {
+          this.editable = false;
+          this.editForm = { ...this.formBeforeEdit };
+        }).catch(() => {
+          console.log("cancel");
+        });
+    },
+    // 保存
+    save() {
+      if (this.editLoading) return;
+      this.$refs.editForm.validate((valid) => {
+        // 验证通过
+        if (valid) {
+          this.editLoading = true;
+          // 发起请求
+          this.saveCategory(this.editForm)
+            .then(() => {
+              this.editLoading = false;
+              // 成功关闭编辑态
+              this.editable = false;
+              // 刷新左侧树
+              return this.getCategoryTree();
             })
+            .then(() => {
+              // 重新获取节点的信息
+              this.getCategoryInfoAndSelect(this.editForm.id);
+            })
+            .catch(() => {
+              this.editLoading = false;
+            });
+        } else {
+          return false;
+        }
+      })
+    },
+    // 新增根节点
+    addRootNode() {
+      // 检查是否需要保存
+      this.checkIfChange()
+        .then(() => {
+          this.addForm = {
+            parentId: 0,
+            label: '',
+            flag: '1',
+            description: '',
+          };
+          this.dialogAddVisible = true;
+        }).catch(() => {
+          console.log("cancel");
+        });
+    },
+    // 删除节点
+    deleteNode(e, node, data) {
+      e.stopPropagation();
+      e.preventDefault();
+
+      this.$confirm('确定删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        return this.deleteCategory([data.id]);
+      })
+        .then(() => {
+          // 刷新左侧树
+          return this.getCategoryTree();
+        })
+        .then(() => {
+          // 如果删除的是自己，那么选中列表里的第一个
+          if (data.id === this.formBeforeEdit.id) {
+            this.getCategoryInfoAndSelect(this.treeData[0].id);
+          } else {
+            // 删除的不是自己，选中自己即可
+            this.$refs.tree.setCurrentKey(this.editForm.id);
           }
         })
-      },
-      getData() {
-        return orgService.queryOrgTree().then(res => {
-          if(res.status === 200) {
-            this.treeData = markNodeLevel({ root: res.data });
+        .catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          });
+        });
+    },
+    // 新增弹窗取消
+    cancelDialogAdd() {
+      this.addForm = { ...defaultForm };
+      this.dialogAddVisible = false;
+    },
+    // 新增弹窗保存
+    saveDialogAdd() {
+      this.$refs.addForm.validate((valid) => {
+        // 验证通过
+        if (valid) {
+          let addId;
+
+          this.addLoading = true;
+          // 发起新增请求
+          this.addCategory(this.addForm)
+            .then((_addId) => {
+              addId = _addId;
+              this.addLoading = false;
+
+              // 新增成功关闭弹窗
+              this.cancelDialogAdd();
+              // 刷新左侧树
+              return this.getCategoryTree();
+            })
+            .then(() => {
+              // 展示新增节点的信息
+              this.getCategoryInfoAndSelect(addId);
+            })
+            .catch(() => {
+              this.addLoading = false;
+            });
+        } else {
+          return false;
+        }
+      })
+    },
+    // 在获取节点信息之前做些判断
+    beforeGetNodeInfo(data) {
+      this.checkIfChange()
+        .then(() => {
+          this.$refs.editForm.clearValidate();
+          this.getCategoryInfo(data.id);
+        }).catch(() => {
+          this.$refs.tree.setCurrentKey(this.editForm.id);
+          console.log("cancel");
+        });
+    },
+    /**
+     * operation area end
+     */
+    /**
+     * request area start
+     */
+    // 查询树
+    getCategoryTree() {
+      return service.getTree().then(res => {
+        if (res.status === 200) {
+          this.treeData = res.data;
+          return this.treeData;
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    // 查询节点
+    getCategoryInfo(id) {
+      return service.getInfo(id).then(res => {
+        if (res.status === 200) {
+          this.editForm = res.data;
+          this.formBeforeEdit = { ...this.editForm };
+          return res.data;
+        } else {
+          this.$message.error(res.message);
+        }
+      })
+    },
+    // 新增节点
+    addCategory(data) {
+      return new Promise((resolve, reject) => {
+        service.add(data).then(res => {
+          if (res.status === 200) {
+            resolve(res.data);
           } else {
             this.$message.error(res.message);
+            reject();
           }
-        })
-      },
-      getOrgInfo(data) {
-        if(this.initialData !== JSON.stringify(this.form)) {
-          this.$confirm('有数据未保存，要返回吗?', '提示', {
+        }).catch(reject);
+      });
+    },
+    // 保存节点
+    saveCategory(data) {
+      return new Promise((resolve, reject) => {
+        service.save(data).then(res => {
+          if (res.status === 200) {
+            resolve(res.data);
+          } else {
+            this.$message.error(res.message);
+            reject();
+          }
+        }).catch(reject);
+      });
+    },
+    // 删除节点
+    deleteCategory(data) {
+      return new Promise((resolve, reject) => {
+        service.deleteNode(data).then(res => {
+          if (res.status === 200) {
+            resolve(res.data);
+          } else {
+            this.$message.error(res.message);
+            reject();
+          }
+        }).catch(reject);
+      });
+    },
+    /**
+     * request area end
+     */
+    // 获取节点信息，并选中节点
+    getCategoryInfoAndSelect(id) {
+      this.getCategoryInfo(id);
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(id);
+      })
+    },
+    // 过滤显示树节点
+    filterNode(value, data) {
+      if (!value) return true;
+      return data[this.defaultProps.label].indexOf(value) !== -1;
+    },
+    // 检查是否未保存
+    checkIfChange() {
+      return new Promise((resolve, reject) => {
+        // 判断是否有修改
+        if (this.formBeforeEdit === null || JSON.stringify(this.formBeforeEdit) === JSON.stringify(this.editForm)) {
+          resolve();
+        } else {
+          this.$confirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
-          }).then(() => {
-            this.toAdd = false
-            this.currId = data.id
-            if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
-              orgService.queryOrgInfo(this.currId).then(res => {
-                if(res.status === 200) {
-                  this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
-                  this.form.category = res.data.category
-                  this.form.description = res.data.description
-                  this.form.name = res.data.name
-                  this.form.userId = res.data.userId
-                  this.form.userName = res.data.userName
-                  this.form.id = res.data.id
-                  this.form.parentId = res.data.parentId
-                  this.$nextTick(() => {
-                    this.initialData = JSON.stringify(this.form)
-                  })
-                } else {
-                  this.$message.error(res.message);
-                }
-              })
-            } else {
-              this.toAdd = true
-              this.form = JSON.parse(JSON.stringify(data))
-            }
-          }).catch(() => {
+          }).then(resolve).catch(() => {
             this.$message({
               type: 'info',
               message: '已取消操作'
-            })
-            this.$nextTick(() => {
-              this.$refs.resourceTree.setCurrentKey(this.nodeId);
-            })  
-          })
-        } else {
-          this.toAdd = false
-          this.currId = data.id
-          if(typeof this.currId !== 'string' || !this.currId.startsWith('SEQ_')) {
-            orgService.queryOrgInfo(this.currId).then(res => {
-              if(res.status === 200) {
-                this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
-                this.form.category = res.data.category
-                this.form.description = res.data.description
-                this.form.name = res.data.name
-                this.form.userId = res.data.userId
-                this.form.userName = res.data.userName
-                this.form.id = res.data.id
-                this.form.parentId = res.data.parentId
-                this.$nextTick(() => {
-                  this.initialData = JSON.stringify(this.form)
-                })
-              } else {
-                this.$message.error(res.message);
-              }
-            })
-          } else {
-            this.toAdd = true
-            this.form = JSON.parse(JSON.stringify(data))
-          }
-        }
-      },
-      filterNode(value, data) {
-        if (!value) return true;
-        return data.name.indexOf(value) !== -1;
-      },
-      newOrg(e, data) {
-        e.cancelBubble = true
-        this.toAdd = true
-        if(!data.children) {
-          data.children = []
-        }
-        this.$refs.tree.setCurrentKey()
-        this.form = {
-          name: '未命名组织' + this.seq++,
-          parentId: data.id,
-          category: '1',
-          description: '',
-          userId: null,
-          userName: '',
-          children: [],
-          id: 'SEQ_'+this.seq
-        }
-        data.children.push(this.form)
-        this.currId = this.form.id
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(this.form.id)
-        })
-      },
-      delFlagIds(datas) {
-        for(let i = 0; i < datas.length; i++) {
-          const data = datas[i]
-          if(typeof data.id == 'string' && data.id.startsWith('SEQ_')) {
-            data.id = null
-          }
-          if(typeof data.parentId == 'string' && data.parentId.startsWith('SEQ_')) {
-            data.parentId = null
-          }
-          if(data.children && data.children.length > 0) {
-            this.delFlagIds(data.children)
-          }
-        }
-      },
-      searchNodeData(datas, id) {
-        for(let i = 0; i < datas.length; i++) {
-          const data = datas[i]
-          if(data.id === id) {
-            return data
-          }else if(data.children && data.children.length > 0) {
-            const ret = this.searchNodeData(data.children, id)
-            if(ret) {
-              return ret
-            }
-          }
-        }
-      },
-      saveOrgTree() {
-        this.$refs.form.validate(async (valid) => {
-          if (valid) {
-            if(this.treeData.length === 0 && this.form) {
-              this.toAdd = true
-              this.treeData.push(this.form)
-            } else if(this.treeData.length > 0 && this.form) {
-              let nodeData = this.searchNodeData(this.treeData, this.currId)
-              nodeData.category = this.form.category
-              nodeData.description = this.form.description
-              nodeData.name = this.form.name
-              nodeData.userId = this.form.userId
-              nodeData.userName = this.form.userName
-              nodeData.id = this.form.id
-              nodeData.parentId = this.form.parentId
-            }
-            const newTreeData = JSON.parse(JSON.stringify(this.treeData))
-            this.delFlagIds(newTreeData)
-            orgService.saveOrgTree(newTreeData).then(res => {
-              if(res.status === 200) {
-                this.$message({
-                  message: '保存成功',
-                  type: 'success'
-                });
-                this.toAdd = false
-                this.edite = false
-                this.refreshOrgTree()
-              } else {
-                this.$message.error(res.message);
-              } 
-            })
-          } else {
-            return false;
-          }
-        }) 
-      },
-      delOrg(e, node, data) {
-        e.cancelBubble = true
-        if(typeof data.id == 'string' && data.id.startsWith('SEQ_')) {
-          if(node.level == 1 && this.treeData.length === 1) {
-            this.$message({
-              message: '根节点至少要有一个',
-              type: 'warning'
             });
-            return
-          }
-          this.$refs.tree.remove(data)
-          if(this.currId === data.id) { 
-            this.form = JSON.parse(JSON.stringify(this.treeData[0]))
-            this.currId = this.treeData[0].id
-            this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(this.currId);
-            })
-          }
-        } else {
-          if(node.level == 1 && this.treeData.length === 1) {
-            this.$message({
-              message: '根节点至少要有一个',
-              type: 'warning'
-            });
-            return
-          }
-          this.$confirm('确认删除吗?', '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }).then(() => {
-            this.$refs.tree.remove(data)
-            if(this.currId === data.id) { 
-              this.form = JSON.parse(JSON.stringify(this.treeData[0]))
-              this.currId = this.treeData[0].id
-              this.$nextTick(() => {
-                this.$refs.tree.setCurrentKey(this.currId);
-              })
-            }
-          }).catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消操作'
-            })        
+            reject();
           })
         }
-      },
-      renderContent(h, { node, data, store }) {
-        return (
-          <span class="custom-tree-node">
-            <span>{node.label}</span>
-            {
-              this.edite && (
-                <span class="node-btns">
-                  <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />
-                  {data.level > 1 && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />}
-                </span>
-              )
-            }
-          </span>
-        );
-      },
-      openPersonDialog() {
-        this.dialogPersonVisible = true
-      },
-      confirmAccount() {
-        this.selectedPerson = this.$refs.table.getSelection()
-        if (this.selectedPerson == null) {
-          this.$message({
-            message: '请选择人员',
-            type: 'warning'
-          });
-          return
-        }
-        this.form.userId = this.selectedPerson.id
-        this.form.userName = this.selectedPerson.name
-        this.dialogPersonVisible = false
-        // this.$refs.table.setCurrentRow()
-      },
+      });
     },
-  };
+    // 树节点的内容区的渲染
+    renderContent(h, { node, data, store }) {
+      return (
+        <div class="custom-tree-node">
+          <div class="label-icon">
+            <span class="node-icon" style="margin-right: 5px;">
+              <svg-icon icon-class="mib-folder" style="width: 14px; height: 14px" />
+            </span>
+            {node.label}
+          </div>
+          {
+            this.editable && (
+              <span class="node-btns">
+                <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />
+              </span>
+            )
+          }
+        </div>
+      );
+    },
+  },
+};
