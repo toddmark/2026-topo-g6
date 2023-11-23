@@ -38,12 +38,19 @@ export default {
     return {
       $pageDirty: false,
       isUnfold: true, // 是否展开状态
-      switchIcon: this.$$theme == 'dark'? 'to-left-dark': 'to-left-light',
+      switchIcon: 'to-left-dark'
     }
   },
-  created() { },
+  created() { 
+    this.switchIcon = this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'
+    const _this = this
+    window.addEventListener("setItemEvent",function(e){
+      if(e.key === "theme"){
+        _this.switchIcon = this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'
+      }
+    })
+  },
   mounted() {
-    
   },
   methods: {
     closeLeft() {

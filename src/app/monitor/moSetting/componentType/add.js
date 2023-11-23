@@ -9,6 +9,12 @@ export default {
     enumSelect,
   },
   data() {
+    const validateProperties = (rule, value, callback) => {
+      // if (Object.keys(value).length === 0) {
+      //   callback(new Error('属性至少配置一条'));
+      // }
+      callback();
+    };
     return {
       root: "",
       form: {
@@ -24,6 +30,9 @@ export default {
         name: [
           { required: true, message: '请输入标识', trigger: 'blur' }
         ],
+        properties: [
+          { required: true, validator: validateProperties, trigger: 'change' }
+        ]
       },
       propRules: {
         name: [

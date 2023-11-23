@@ -196,7 +196,6 @@ export default {
         ],
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
-      dialogNewRuleVisible: false,
       oriId: null,
       formJson: '',
       nodeId: null,
