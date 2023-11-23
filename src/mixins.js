@@ -528,18 +528,18 @@ Vue.mixin({
         s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
-      if (d > 0) {
-        res += (d + "天");
+      if(s > 0){
+        res = s + "秒";
+      }
+      if (m > 0) {
+        res = m + "分" + res;
       }
       if (h > 0) {
-        res += (h + "时");
+        res = h + "时" + res;
       }
-      if (res == "" && m == 0) {
-
-      } else {
-        res = res + m + "分";
+      if (d > 0) {
+        res = d + "天" + res;
       }
-      res = res + s + "秒";
       return res;
     },
     __getAvatar(account) {

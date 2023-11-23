@@ -6,7 +6,6 @@ function parseTableConfig(val, operation){
     columns: [],
     sort: { },
     operation: operation,
-    pageSize: 15,
     pageNum: 1,
     total: 0
   };
