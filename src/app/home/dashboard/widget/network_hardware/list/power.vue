@@ -14,11 +14,15 @@
           </div>
           <div class="hardware-info-item" v-if="item.status != null && item.status != ''">
             <span class="info-title">状态：</span>
-            <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel }}</span>
+            <el-tooltip effect="dark" :content="item.statusLabel" placement="top-start">
+              <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel }}</span>
+            </el-tooltip>
           </div>
           <div class="hardware-info-item" v-if="item.value != null && item.value != ''">
             <span class="info-title">功率：</span>
-            <span class="info-text">{{ item.value + item.unit }}</span>
+            <el-tooltip effect="dark" :content="item.value + item.unit" placement="top-start">
+              <span class="info-text">{{ item.value + item.unit }}</span>
+            </el-tooltip>
           </div>
         </div>
       </div>

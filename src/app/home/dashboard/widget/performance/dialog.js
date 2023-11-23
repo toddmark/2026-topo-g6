@@ -49,7 +49,7 @@ export default {
           if(valueItem.resourceClass == null || valueItem.resourceClass == '') {
             callback(new Error('有资源类型漏选！'));
             break;
-          } else if(valueItem.resourceId == null) {
+          } else if(valueItem.resourceId == null && this.dashboardType == 'dashboard') {
             callback(new Error('有资源漏选！'));
             break;
           } else if(valueItem.indicatorId == null) {

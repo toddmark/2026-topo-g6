@@ -37,6 +37,11 @@ export default {
       if(this.params.indicatorPageSelected != null) {
         this.settingData.indicatorPageSelected = this.params.indicatorPageSelected
       }
+      if(this.settingData.indicatorPageSelected != null && this.params.resourceId != null) {
+        this.settingData.indicatorPageSelected.forEach(item => {
+          item.resourceId = this.params.resourceId
+        })
+      }
 
     }
   },

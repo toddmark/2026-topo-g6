@@ -61,7 +61,7 @@ export default {
         float: left;
         width: 50%;
         min-height: 86px;
-        padding-left: 52px;
+        padding-left: 30px;
         padding-right: 13px;
         overflow: hidden;
         display: flex;
@@ -73,7 +73,7 @@ export default {
         }
         .hardware-info {
           flex: 1;
-          padding-left: 33px;
+          padding-left: 20px;
           overflow: hidden;
           .hardware-info-item {
             display: flex;
