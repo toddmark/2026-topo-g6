@@ -15,10 +15,10 @@
 
   @keyframes flipBottom {
     0% {
-      transform: perspective(100px) rotateX(90deg);
+      transform: perspective(100px) rotateX(90deg) translate(0);
     }
     100% {
-      transform: perspective(100px) rotateX(0deg);
+      transform: perspective(100px) rotateX(0deg) translateX(0.3px);
     }
   }
 
