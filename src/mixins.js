@@ -606,9 +606,38 @@ Vue.mixin({
             str = defalutValue + unit;
           }
         }else{
-          str = value + unit;
+          str = this.__tFormat(value, unit);
+
         }
         return str;
+      }
+    },
+    __tFormat(value, unit){
+      if(value <= 1000){
+        return value + unit;
+      }
+      let u = "";
+      let v = value;
+      let s = unit[0];
+      if(s == "k"){
+        u = "m";
+      } else if (s  == "K"){
+        u = "M";
+      } else if (s  == "m"){
+        u = "t";
+      } else if (s  == "M"){
+        u = "T";
+      } else if (s  == "t"){
+        u = "p";
+      } else if (s  == "T"){
+        u = "P";
+      }
+      if(u != ""){
+       u = u + unit.slice(1);
+       v = (v / 1000).toFixed(2) ;
+       return this.__tFormat(v, u);
+      }else{
+        return v + unit;
       }
     },
     randomName(length, chars) {
