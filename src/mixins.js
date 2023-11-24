@@ -593,14 +593,20 @@ Vue.mixin({
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);
     },
-    __formatUnit(value, unit, defalutValue){
-      //echo todo 没写完
+    //数据千进制
+    __tFormatUnit(value, unit, defalutValue){
       if(unit == null || unit == ""){
         return value;
       }else{
         let str = "";
         if(value == null){
+          if(defalutValue == null){
+            str = unit;
+          }else{
+            str = defalutValue + unit;
+          }
         }else{
+          str = value + unit;
         }
         return str;
       }

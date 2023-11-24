@@ -1,33 +1,29 @@
-import toolService from '@/api/operation/toolervice.js';
 import toolExecutor from '@/api/operation/toolExecutor.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
-
-const parmsMap = {
-  "ping": {
-    ipAddress: "",
-    packageTimeout: 1,
-    packageSize: 50,
-    packageCount: 5
-  }
-}
+import screen from "./screen.vue";
 
 export default {
   components: {
-    samplingSelect
+    samplingSelect,
+    screen
+  },
+  model: {
+    prop: ["params"],
+    event: ["change"],
   },
   props:{
-    act: {
+    params: {
       type: Object,
       require: true
     }
   },
   data() {
     return {
+      started: false,
       act:{
         tool: {},
         visible: false,
         params: {},
-        started: false,
         result: ""
       },
       samplingId: null
