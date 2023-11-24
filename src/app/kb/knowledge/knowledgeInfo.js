@@ -4,7 +4,7 @@ import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbKnowledgeTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
-import { getArray, getObject } from "@/utils/index";
+import { getObject } from "@/utils/index";
 
 export default {
   name: 'knowledgeAdd',
@@ -89,7 +89,8 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             const data = getObject(res.data);
-            const tags = getArray(data.tags);
+            // tags为string，逗号拼接tag name
+            const tags = typeof data.tags === "string" && data.tags.length ? data.tags.split(",") : [];
 
             // 格式化“更新时间”
             if (data.updatedTime) {
@@ -98,7 +99,7 @@ export default {
 
             // 展示tag名称
             if (tags.length) {
-              data.tags = tags.map((tag) => tag.label);
+              data.tags = tags;
             }
 
             this.form = { ...this.form, ...data };
@@ -173,8 +174,10 @@ export default {
           const { ifAddMode } = this;
           // 新增、编辑使用不同方法
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
+          const form = { ...this.form };
+          form.tags = form.tags.join(",");
           
-          request(this.form).then(res => {
+          request(form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: '保存成功',
