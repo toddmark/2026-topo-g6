@@ -166,6 +166,15 @@ export default {
         }
       })
     },
+    getForm(callback) {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          callback(this.form)
+        } else {
+          callback(null);
+        }
+      })
+    },
     getData() {
       widgetService.queryWidgetById(this.form.id).then(res => {
         if(res.status == 200) {

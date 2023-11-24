@@ -81,6 +81,15 @@ export default {
         }
       })
     },
+    getForm(callback) {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          callback(this.form)
+        } else {
+          callback(null);
+        }
+      })
+    },
     resourceClassChange() {
       this.form.resourceId = null
       this.form.indicator = null
@@ -128,15 +137,6 @@ export default {
       }
       this.form.indicator = selection
       this.dialogIndicatorVisible = false
-    },
-    getForm(callback) {
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          callback(this.form)
-        } else {
-          callback(null);
-        }
-      })
     },
     showChart() {
       this.step = 2

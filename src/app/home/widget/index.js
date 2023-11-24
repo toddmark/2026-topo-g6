@@ -89,43 +89,150 @@ export default {
     },
     showChart() {
       if(this.currStep === 'showChart') {
-        this.currStep = 'closeChart'
         if(this.chartName === 'resource') {
-          this.$refs.resource.showChart()
+          this.$refs.resource.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.resource.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'device_status') {
-          this.$refs.device_status.showChart()
+          this.$refs.device_status.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.device_status.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'performance') {
-          this.$refs.performance.showChart()
+          this.$refs.performance.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.performance.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'concerned_indicators') {
-          this.$refs.concerned_indicators.showChart()
+          this.$refs.concerned_indicators.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.concerned_indicators.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'alarm') {
-          this.$refs.alarm.showChart()
+          this.$refs.alarm.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.alarm.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'memory') {
-          this.$refs.memory.showChart()
+          this.$refs.memory.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.memory.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'basic_info') {
-          this.$refs.basic_info.showChart()
+          this.$refs.basic_info.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.basic_info.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'host_hardware') {
-          this.$refs.host_hardware.showChart()
+          this.$refs.host_hardware.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.host_hardware.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'network_hardware') {
-          this.$refs.network_hardware.showChart()
+          this.$refs.network_hardware.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.network_hardware.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'vlan') {
-          this.$refs.vlan.showChart()
+          this.$refs.vlan.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.vlan.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'latest_sampling') {
-          this.$refs.latest_sampling.showChart()
+          this.$refs.latest_sampling.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.latest_sampling.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'port_table') {
-          this.$refs.port_table.showChart()
+          this.$refs.port_table.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.port_table.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'topN') {
-          this.$refs.topN.showChart()
+          this.$refs.topN.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.topN.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'alarm_statistic') {
-          this.$refs.alarm_statistic.showChart()
+          this.$refs.alarm_statistic.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.alarm_statistic.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'alarm_trend') {
-          this.$refs.alarm_trend.showChart()
+          this.$refs.alarm_trend.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.alarm_trend.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'lldp') {
-          this.$refs.lldp.showChart()
+          this.$refs.lldp.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.lldp.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'port_panel') {
-          this.$refs.port_panel.showChart()
+          this.$refs.port_panel.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.port_panel.showChart()
+            this.currStep = 'closeChart'
+          })
         } else if(this.chartName === 'link_topN') {
-          this.$refs.link_topN.showChart()
+          this.$refs.link_topN.getForm(data => {
+            if(!data) {
+              return
+            }
+            this.$refs.link_topN.showChart()
+            this.currStep = 'closeChart'
+          })
         }
       } else {
         this.currStep = 'closeChart'
