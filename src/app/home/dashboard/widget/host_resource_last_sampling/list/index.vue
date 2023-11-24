@@ -52,7 +52,7 @@ export default {
       padding-top: 10px;
       padding-bottom: 12px;
       border-radius: 4px;
-      background: #F7F8F8;
+      background: var(--host_resource_last_sampling-hardware-row-bg);
       overflow: hidden;
       display: flex;
       justify-content: flex-start;
@@ -116,10 +116,7 @@ export default {
           .info-title-icon {
             width: 40px;
             height: 40px;
-            text-align: center;
-            line-height: 40px;
             background: #EAECEF;
-            border: 1px solid var(--basic-border-color);
             border-radius: 4px 4px 4px 4px;
           }
           .info-text-area {

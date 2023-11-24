@@ -24,7 +24,7 @@
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <div class="info-title-icon">
-              <i class="iconfont" style="font-size: 28px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe682;</i>
+              <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
             </div>
             <div class="info-text-area">
               <el-tooltip effect="dark" :content="(item.ifHCInOctets.value == null || item.ifHCInOctets.value == ''? 0: item.ifHCInOctets.value) + item.ifHCInOctets.unit" placement="top-start">
@@ -35,7 +35,7 @@
           </div>
           <div class="hardware-info-item">
             <div class="info-title-icon">
-              <i class="iconfont" style="font-size: 28px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe682;</i>
+              <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
             </div>
             <div class="info-text-area">
               <el-tooltip effect="dark" :content="(item.ifHCOutOctets.value == null || item.ifHCOutOctets.value == ''? 0: item.ifHCOutOctets.value) + item.ifHCOutOctets.unit" placement="top-start">

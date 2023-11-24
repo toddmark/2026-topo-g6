@@ -16,40 +16,48 @@
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <span class="info-title">读速度：</span>
-            <el-tooltip effect="dark" :content="item.read" :disabled="item.read == null || item.read == ''" placement="top-start">
-              <span class="info-text">{{ item.read }}</span>
+            <el-tooltip effect="dark" :content="Number.isNaN(item.read)? 0: item.read" placement="top-start">
+              <span class="info-text">
+                {{ Number.isNaN(item.read)? 0: item.read }}
+              </span>
             </el-tooltip>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">写速度：</span>
-            <el-tooltip effect="dark" :content="item.write" :disabled="item.write == null || item.write == ''" placement="top-start">
-              <span class="info-text">{{ item.write }}</span>
+            <el-tooltip effect="dark" :content="Number.isNaN(item.write)? 0: item.write" placement="top-start">
+              <span class="info-text">
+                {{ Number.isNaN(item.write)? 0: item.write }}
+              </span>
             </el-tooltip>
           </div>
         </div>
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <span class="info-title">总容量：</span>
-            <el-tooltip effect="dark" :content="item.total.value +  item.total.unit" :disabled="item.total.value == null || item.total.value == ''" placement="top-start">
-              <span class="info-text">{{ item.total.value +  item.total.unit}}</span>
+            <el-tooltip effect="dark" :content="(Number.isNaN(item.total.value)? 0: item.total.value) + item.total.unit" placement="top-start">
+              <span class="info-text">
+                {{ (Number.isNaN(item.total.value)? 0: item.total.value) + item.total.unit }}
+              </span>
             </el-tooltip>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">已用：</span>
-            <el-tooltip effect="dark" :content="item.used.value +  item.used.unit" :disabled="item.used.value == null || item.used.value == ''" placement="top-start">
-              <span class="info-text">{{ item.used.value +  item.used.unit}}</span>
+            <el-tooltip effect="dark" :content="(Number.isNaN(item.used.value)? 0: item.used.value) + item.used.unit" placement="top-start">
+              <span class="info-text">
+                {{ (Number.isNaN(item.used.value)? 0: item.used.value) + item.used.unit }}
+              </span>
             </el-tooltip>
           </div>
           <div class="hardware-info-item">
             <span class="info-title">剩余：</span>
-            <el-tooltip effect="dark" :content="(item.total.value - item.used.value) +  item.used.unit" :disabled="item.total.value == null || item.total.value == '' || item.used.value == null || item.used.value == ''" placement="top-start">
-              <span class="info-text">{{ (item.total.value - item.used.value) +  item.used.unit }}</span>
+            <el-tooltip effect="dark" :content="((Number.isNaN(item.total.value)? 0: item.total.value) - (Number.isNaN(item.used.value)? 0: item.used.value)) +  item.used.unit"  placement="top-start">
+              <span class="info-text">{{ ((Number.isNaN(item.total.value)? 0: item.total.value) - (Number.isNaN(item.used.value)? 0: item.used.value)) +  item.used.unit }}</span>
             </el-tooltip>
           </div>
         </div>
         <div class="hardware-info-row">
           <div class="hardware-info-item">
-            <hite-progress :stroke-width="14" :percentage="parseInt(item.used.value * 10000 / item.total.value) / 100" class="used-progress" style="margin-top: 4px;"></hite-progress>
+            <hite-progress :stroke-width="14" :percentage="Number.isNaN(parseInt(item.used.value * 10000 / item.total.value) / 100)? 0: parseInt(item.used.value * 10000 / item.total.value) / 100" class="used-progress" style="margin-top: 4px;"></hite-progress>
           </div>
         </div>
       </div>

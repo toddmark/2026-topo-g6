@@ -565,6 +565,11 @@ aside {
         &:nth-child(2) {
           margin-left: 4px;
         }
+        &.is-active {
+          .el-radio-button__inner {
+            border: 0 none;
+          }
+        }
       }
     }
     .split-line {
