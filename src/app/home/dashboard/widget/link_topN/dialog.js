@@ -18,6 +18,7 @@ export default {
   data() {
     return {
       id: null,
+      localData: JSON.parse(JSON.stringify(this.data)),
       root: "PhysicalLink",
       form: {
         id: 0,
@@ -71,6 +72,7 @@ export default {
   },
   watch: {
     data(val) {
+      this.localData = JSON.parse(JSON.stringify(this.data))
       this.getData()
     },
     'form.showItemsArray'(val) {
@@ -90,22 +92,22 @@ export default {
   },
   methods: {
     getData() {
-      if(this.data.config.hasSetting) {
-        this.form.id = this.data.config.id
-        this.form.label = this.data.label
-        this.form.showLabel = this.data.showLabel
-        this.form.frequency = this.data.frequency
-        this.form.linkIds = this.data.config.linkIds
-        this.form.linkLabels = this.data.config.linkLabels
-        this.form.showItems = this.data.config.showItems
-        this.form.showItemsArray = this.data.config.showItemsArray
-        this.form.selIndicatorItemsPage = this.data.config.selIndicatorItemsPage
-        this.form.orderItem = this.data.config.orderItem
-        this.form.topN = this.data.config.topN
-        this.form.orderType = this.data.config.orderType
+      if(this.localData.config.hasSetting) {
+        this.form.id = this.localData.config.id
+        this.form.label = this.localData.label
+        this.form.showLabel = this.localData.showLabel
+        this.form.frequency = this.localData.frequency
+        this.form.linkIds = this.localData.config.linkIds
+        this.form.linkLabels = this.localData.config.linkLabels
+        this.form.showItems = this.localData.config.showItems
+        this.form.showItemsArray = this.localData.config.showItemsArray
+        this.form.selIndicatorItemsPage = this.localData.config.selIndicatorItemsPage
+        this.form.orderItem = this.localData.config.orderItem
+        this.form.topN = this.localData.config.topN
+        this.form.orderType = this.localData.config.orderType
       } else {
-        this.form.id = this.data.config.id
-        widgetService.queryWidgetById(this.data.config.id).then(res => {
+        this.form.id = this.localData.config.id
+        widgetService.queryWidgetById(this.localData.config.id).then(res => {
           if(res.status == 200) {
             this.form.label = res.data? res.data.label: ''
           } else {

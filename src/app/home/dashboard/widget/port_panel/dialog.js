@@ -19,6 +19,7 @@ export default {
   data() {
     return {
       id: null,
+      localData: JSON.parse(JSON.stringify(this.data)),
       root: "",
       form: {
         id: 0,
@@ -47,20 +48,21 @@ export default {
   },
   watch: {
     data(val) {
+      this.localData = JSON.parse(JSON.stringify(this.data))
       this.getData()
     },
   },
   methods: {
     getData() {
-      if(this.data.config.hasSetting) {
-        this.form.id = this.data.config.id
-        this.form.label = this.data.label
-        this.form.showLabel = this.data.showLabel
-        this.form.frequency = this.data.frequency
-        this.form.resourceId = this.data.config.resourceId
+      if(this.localData.config.hasSetting) {
+        this.form.id = this.localData.config.id
+        this.form.label = this.localData.label
+        this.form.showLabel = this.localData.showLabel
+        this.form.frequency = this.localData.frequency
+        this.form.resourceId = this.localData.config.resourceId
       } else {
-        this.form.id = this.data.config.id
-        widgetService.queryWidgetById(this.data.config.id).then(res => {
+        this.form.id = this.localData.config.id
+        widgetService.queryWidgetById(this.localData.config.id).then(res => {
           if(res.status == 200) {
             this.form.label = res.data? res.data.label: ''
           } else {

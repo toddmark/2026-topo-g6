@@ -20,6 +20,7 @@ export default {
   data() {
     return {
       id: null,
+      localData: JSON.parse(JSON.stringify(this.data)),
       root: "",
       form: {
         id: 0,
@@ -75,30 +76,31 @@ export default {
   },
   watch: {
     data(val) {
+      this.localData = JSON.parse(JSON.stringify(this.data))
       this.getData()
     },
   },
   methods: {
     getData() {
-      if(this.data.config.hasSetting) {
-        this.form.id = this.data.config.id
-        this.form.label = this.data.label
-        this.form.showLabel = this.data.showLabel
-        this.form.frequency = this.data.frequency
-        this.form.resourceClass = this.data.config.resourceClass
-        this.form.resourceIds = this.data.config.resourceIds
-        this.form.indicator = this.data.config.indicator
-        this.form.indicatorId = this.data.config.indicatorId
-        this.form.indicatorItem = this.data.config.indicatorItem
-        this.form.indicatorItemLabel = this.data.config.indicatorItemLabel
-        this.form.topN = this.data.config.topN
-        this.form.showType = this.data.config.showType
-        this.form.orderType = this.data.config.orderType
-        this.form.graphProps = this.data.config.graphProps? this.data.config.graphProps: []
+      if(this.localData.config.hasSetting) {
+        this.form.id = this.localData.config.id
+        this.form.label = this.localData.label
+        this.form.showLabel = this.localData.showLabel
+        this.form.frequency = this.localData.frequency
+        this.form.resourceClass = this.localData.config.resourceClass
+        this.form.resourceIds = this.localData.config.resourceIds
+        this.form.indicator = this.localData.config.indicator
+        this.form.indicatorId = this.localData.config.indicatorId
+        this.form.indicatorItem = this.localData.config.indicatorItem
+        this.form.indicatorItemLabel = this.localData.config.indicatorItemLabel
+        this.form.topN = this.localData.config.topN
+        this.form.showType = this.localData.config.showType
+        this.form.orderType = this.localData.config.orderType
+        this.form.graphProps = this.localData.config.graphProps? this.localData.config.graphProps: []
         this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
       } else {
-        this.form.id = this.data.config.id
-        widgetService.queryWidgetById(this.data.config.id).then(res => {
+        this.form.id = this.localData.config.id
+        widgetService.queryWidgetById(this.localData.config.id).then(res => {
           if(res.status == 200) {
             this.form.label = res.data? res.data.label: ''
           } else {
