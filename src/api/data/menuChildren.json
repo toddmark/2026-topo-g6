@@ -424,20 +424,20 @@
   "knowledge": [
     {
       "name": "knowledgeAdd",
-      "path": "knowledgeAdd/:categoryId",
+      "path": "add/:categoryId",
       "url": "kb/knowledge/knowledgeAdd.vue",
       "title": "新增知识"
     },
     {
       "name": "knowledgeEdit",
-      "path": "knowledgeEdit/:id",
-      "url": "kb/knowledge/knowledgeEdit.vue",
+      "path": "edit/:categoryId/:id",
+      "url": "kb/knowledge/knowledgeAdd.vue",
       "title": "编辑知识"
     },
     {
       "name": "knowledgeDetail",
-      "path": "knowledgeDetail/:id",
-      "url": "kb/knowledge/knowledgeDetail.vue",
+      "path": "detail/:categoryId/:id",
+      "url": "kb/knowledge/knowledgeAdd.vue",
       "title": "知识详情"
     }
   ],

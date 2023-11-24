@@ -4,6 +4,7 @@ import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbKnowledgeTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
+import { getArray, getObject } from "@/utils/index";
 
 export default {
   name: 'knowledgeAdd',
@@ -12,7 +13,6 @@ export default {
     imgSetting,
     Tinymce,
   },
-
   data() {
     return {
       // tinymce加载标识
@@ -33,6 +33,7 @@ export default {
       // 表单数据
       form: {
         categoryId: null,
+        id: null,
         label: "",
         flag: "1",
         tags: [],
@@ -47,11 +48,35 @@ export default {
         ],
       },
       // 缓存编辑之前的数据，用于对比是否更改
-      formBeforeEdit: null
+      formBeforeEdit: null,
+      // 当前路由名称
+      routeName: "",
     }
   },
+  computed: {
+    // 是否是新增模式
+    ifAddMode() {
+      return this.routeName.includes("Add");
+    },
+    // 是否是编辑模式
+    ifEditMode() {
+      return this.routeName.includes("Edit");
+    },
+    // 是否是详情只读模式
+    ifDetailMode() {
+      return this.routeName.includes("Detail");
+    },
+  },
   created() {
+    this.routeName = this.$route.name;
     this.form.categoryId = this.$route.params.categoryId != null && this.$route.params.categoryId >= 0 ? parseInt(this.$route.params.categoryId) : null
+    this.form.id = this.$route.params.id != null && this.$route.params.id >= 0 ? parseInt(this.$route.params.id) : null
+
+    // 如果params中存在知识id，那么回显
+    if (this.form.id) {
+      this.queryDetail(this.form.id);
+    }
+
     // 查询标签选项
     this.queryTags();
   },
@@ -59,6 +84,30 @@ export default {
     this.formBeforeEdit = JSON.stringify(this.form)
   },
   methods: {
+    queryDetail(id) {
+      kbKnowledgeService.detail(id)
+        .then((res) => {
+          if (res.status === 200) {
+            const data = getObject(res.data);
+            const tags = getArray(data.tags);
+
+            // 格式化“更新时间”
+            if (data.updatedTime) {
+              data.updatedTime = this.__formatTime(data.updatedTime, "YYYY-MM-DD HH:mm:ss");
+            }
+
+            // 展示tag名称
+            if (tags.length) {
+              data.tags = tags.map((tag) => tag.label);
+            }
+
+            this.form = { ...this.form, ...data };
+            this.formBeforeEdit = JSON.stringify(this.form)
+          } else {
+            this.$message.error(res.message);
+          }
+        });
+    },
     // 查询标签选项
     queryTags() {
       kbLabelService.getTree()
@@ -98,22 +147,53 @@ export default {
         }, true)
       }
     },
+    // 跳转到编辑页
+    goEdit() {
+      this.$toPage({
+        name: 'knowledgeEdit',
+        params: {
+          categoryId: this.form.categoryId,
+          id: this.form.id
+        }
+      }, true)
+    },
+    // 跳转到添加页
+    goAdd() {
+      this.$toPage({
+        name: 'knowledgeAdd',
+        params: {
+          categoryId: this.form.categoryId
+        }
+      });
+    },
     // 保存
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          kbKnowledgeService.add(this.form).then(res => {
+          const { ifAddMode } = this;
+          // 新增、编辑使用不同方法
+          const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
+          
+          request(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: '保存成功',
                 type: 'success'
               });
-              this.$toPage({
-                name: 'knowledgeEdit',
-                params: {
-                  id: res.data
-                }
-              }, true)
+
+              // 新增成功后，跳转至编辑页
+              if (ifAddMode) {
+                this.$toPage({
+                  name: 'knowledgeEdit',
+                  params: {
+                    categoryId: this.form.categoryId,
+                    id: res.data
+                  }
+                }, true)
+              } else {
+                // 编辑成功后重新请求当前页数据
+                this.queryDetail(this.form.id);
+              }
             } else {
               this.$message.error(res.message);
             }

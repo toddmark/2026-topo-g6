@@ -10,14 +10,7 @@ const queryList = (params) => {
   })
 }
 
-const deletePersons = (idList) => {
-  return ssoRequest({
-    url: '/api/v1/sso/user',
-    method: 'delete',
-    data: idList
-  })
-}
-
+// 新增知识
 const add = (data) => {
   return ssoRequest({
     url: '/api/v1/knowledge/content',
@@ -26,42 +19,35 @@ const add = (data) => {
   })
 }
 
-const save = (params) => {
+// 查询知识详情
+const detail = (id) => {
   return ssoRequest({
-    url: '/api/v1/sso/user',
-    method: 'post',
-    data: params
+    url: '/api/v1/knowledge/content/' + id,
+    method: 'get',
   })
 }
 
-const editPerson = (params) => {
+// 编辑知识
+const edit = (data) => {
   return ssoRequest({
-    url: '/api/v1/sso/user',
+    url: '/api/v1/knowledge/content',
     method: 'put',
-    data: params
+    data
   })
 }
 
-const getPersonById = (id) => {
+const deleteItem = (data) => {
   return ssoRequest({
-    url: '/api/v1/sso/user/'+id,
-    method: 'get',
-  })
-}
-
-const getPersonInfo = () => {
-  return ssoRequest({
-    url: '/api/v1/sso/user/getUserInfo',
-    method: 'get',
+    url: '/api/v1/knowledge/content',
+    method: 'delete',
+    data
   })
 }
 
 export default {
   queryList,
   add,
-  save,
-  deletePersons,
-  editPerson,
-  getPersonById,
-  getPersonInfo
+  detail,
+  edit,
+  deleteItem,
 }

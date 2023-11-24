@@ -4,7 +4,7 @@
       <div class="leftsideBody" slot="leftside">
         <kb-knowledge-tree 
           :nodeClick="getOrgPersons"
-          :nodeId="nodeId"
+          :nodeId="categoryId"
           ref="orgTree"
         />
       </div>

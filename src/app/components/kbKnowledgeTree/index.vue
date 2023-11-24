@@ -45,10 +45,10 @@ export default {
     this.reload()
   },
   methods: {
-    reload() {
+    reload(selectedData) {
       this.getData().then(treeData => {
         if (treeData && treeData.length) {
-          const data = treeData[0];
+          const data = selectedData ? selectedData : treeData[0];
           this.$refs.tree.setCurrentKey(data.id);
           this.handleNodeClick(data);
         }

@@ -8,11 +8,12 @@ export default {
     kbKnowledgeTree
   },
   computed: {
-    nodeId() {
-      return this.categoryIds && this.categoryIds.length > 0 ? this.categoryIds[0] : null
+    categoryId() {
+      return this.selectedData ? this.selectedData.id : null
     }
   },
   activated() {
+    this.$refs.table.reloadData();
   },
   created() {
     // this.init();
@@ -21,6 +22,8 @@ export default {
     return {
       // 标记是否初始化请求过
       ifFinishFirstRequest: false,
+      // 当前选中节点的数据
+      selectedData: null,
       // 需要请求的categoryId
       categoryIds: [],
       // 右侧列表数据
@@ -34,7 +37,7 @@ export default {
           topics: "user_change"
         },
         columns: [
-          { name: "label", label: "知识名称", width: 120, type: "router", router: { name: "knowledgeDetail", params: "id" } },
+          { name: "label", label: "知识名称", width: 120, type: "router", router: { name: "knowledgeDetail", params: ["categoryId", "id"] } },
           { name: "tagsName", label: "标签", search: false, width: 80 },
           { name: "description", label: "描述", width: 150 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -57,6 +60,7 @@ export default {
   },
   methods: {
     getOrgPersons(data, ids) {
+      this.selectedData = data;
       this.categoryIds = ids;
       // 如果不是第一次请求，也就是此次函数执行是由用户点击调用，那么reload table刷新列表
       if (this.ifFinishFirstRequest) {
@@ -83,6 +87,7 @@ export default {
       this.$toPage({
         name: 'konwledgeDetail',
         params: {
+          categoryId: this.categoryId,
           id
         }
       })
@@ -91,7 +96,7 @@ export default {
       this.$toPage({
         name: 'knowledgeAdd',
         params: {
-          categoryId: this.nodeId === null ? -1 : this.nodeId
+          categoryId: this.categoryId
         }
       });
     },
@@ -118,15 +123,14 @@ export default {
         type: 'warning'
       }).then(() => {
         this.multipleSelection = selection.map(item => item.id);
-        service.deletePersons(this.multipleSelection).then(res => {
+        service.deleteItem(this.multipleSelection).then(res => {
           if (res.status === 200) {
             // this.$message({
             //   message: '删除成功',
             //   type: 'success'
             // });
             this.$deleteInfo(res.data);
-            this.$refs.orgTree.reload()
-            this.$refs.table.reloadData();
+            this.$refs.orgTree.reload(this.selectedData);
           } else {
             this.$message({
               message: '删除失败:' + res.message,
@@ -145,6 +149,7 @@ export default {
       this.$toPage({
         name: 'knowledgeEdit',
         params: {
+          categoryId: this.categoryId,
           id
         }
       })
@@ -155,15 +160,14 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        service.deletePersons([id]).then(res => {
+        service.deleteItem([id]).then(res => {
           if (res.status === 200) {
             // this.$message({
             //   message: '删除成功',
             //   type: 'success'
             // });
             this.$deleteInfo(res.data);
-            this.$refs.orgTree.reload()
-            this.$refs.table.reloadData();
+            this.$refs.orgTree.reload(this.selectedData);
           } else {
             this.$message({
               message: '删除失败:' + res.message,
@@ -185,8 +189,11 @@ export default {
       if (!ids.length) return config;
 
       const categoryId = "categoryId";
+      // 获取filters数组
       const filters = getArray(config.filters);
+      // 判断当前filters中是否存在categoryId
       const categoryIdColumnIdx = filters.findIndex((item) => item.column === categoryId);
+      // 是否存在categoryId
       const hasCategoryIdColumn = categoryIdColumnIdx > -1;
       const params = {
         column: categoryId,
@@ -214,7 +221,7 @@ export default {
 
     },
     freshkbKnowledgeTree() {
-      this.$refs.orgTree.reload()
+      this.$refs.orgTree.reload(this.selectedData);
     }
   },
 };
