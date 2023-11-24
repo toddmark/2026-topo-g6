@@ -1,13 +1,15 @@
 'use strict';
 import {ssoRequest} from '@/api/restful-api'
 
-const queryPersonList = (params) => {
+// 查询知识列表
+const queryList = (params) => {
   return ssoRequest({
     url: '/api/v1/knowledge/content/list',
     method: 'post',
     data: params
   })
 }
+
 const deletePersons = (idList) => {
   return ssoRequest({
     url: '/api/v1/sso/user',
@@ -16,8 +18,15 @@ const deletePersons = (idList) => {
   })
 }
 
+const add = (data) => {
+  return ssoRequest({
+    url: '/api/v1/knowledge/content',
+    method: 'post',
+    data
+  })
+}
 
-const savePerson = (params) => {
+const save = (params) => {
   return ssoRequest({
     url: '/api/v1/sso/user',
     method: 'post',
@@ -48,9 +57,10 @@ const getPersonInfo = () => {
 }
 
 export default {
-  queryPersonList,
+  queryList,
+  add,
+  save,
   deletePersons,
-  savePerson,
   editPerson,
   getPersonById,
   getPersonInfo

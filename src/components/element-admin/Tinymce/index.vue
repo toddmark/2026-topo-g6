@@ -110,10 +110,13 @@ export default {
     init() {
       // dynamic load tinymce from cdn
       load(tinymceCDN, (err) => {
+        this.$emit("load-finish");
         if (err) {
+          this.$emit("load-fail");
           this.$message.error(err.message)
           return
         }
+        this.$emit("load-success");
         this.initTinymce()
       })
     },

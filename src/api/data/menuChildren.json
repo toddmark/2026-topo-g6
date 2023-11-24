@@ -424,7 +424,7 @@
   "knowledge": [
     {
       "name": "knowledgeAdd",
-      "path": "knowledgeAdd/:departmentId",
+      "path": "knowledgeAdd/:categoryId",
       "url": "kb/knowledge/knowledgeAdd.vue",
       "title": "新增知识"
     },

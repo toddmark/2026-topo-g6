@@ -30,14 +30,14 @@
                 <el-row>
                   <el-col :span="12">
                     <el-row>
-                      <hite-form-item label="标签" prop="flag">
-                        <hite-select v-model="form.tags" :options="flagOptions" vDomKey="tags" multiple></hite-select>
+                      <hite-form-item label="标签" prop="tags">
+                        <hite-select v-model="form.tags" :options="tagOptions" vDomKey="tags" multiple filterable allow-create default-first-option></hite-select>
                       </hite-form-item>
                     </el-row>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="最近更新时间" prop="idCard">
-                      <hite-input v-model="form.label" placeholder="" disabled></hite-input>
+                      <hite-input v-model="form.updatedTime" placeholder="" disabled></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -55,8 +55,8 @@
               <main class="content">
                 <el-row>
                   <el-col :span="24">
-                    <hite-form-item label="知识" prop="description">
-                      <tinymce :height="533" v-model="form.description" @focus="onFocus" @blur="onBlur" @load-finish="tinymceLoading = false" />
+                    <hite-form-item label="知识" prop="content">
+                      <tinymce :height="533" v-model="form.content" @load-finish="tinymceLoading = false" />
                     </hite-form-item>
                   </el-col>
                 </el-row>

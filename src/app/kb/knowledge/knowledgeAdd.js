@@ -1,6 +1,6 @@
 
-import personService from "@/api/systemSetting/person/personService.js";
-import accountService from "@/api/systemSetting/account/accountService.js";
+import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService.js";
+import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbKnowledgeTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
@@ -14,22 +14,10 @@ export default {
   },
 
   data() {
-    const validateIdCard = (rule, value, callback) => {
-      if (value === null || value === '') {
-        callback();
-        return
-      }
-      const reg = /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}$)/
-      if ((value.length !== 15 && value.length !== 18)) {
-        callback(new Error('身份证号为15位或18位'));
-      } else if (!reg.test(value)) {
-        callback(new Error('请输入正确的身份证号'));
-      } else {
-        callback();
-      }
-    }
     return {
-      tinymceLoading: false,
+      // tinymce加载标识
+      tinymceLoading: true,
+      // “标记”选项
       flagOptions: [
         {
           label: "系统",
@@ -40,50 +28,56 @@ export default {
           value: "1"
         }
       ],
+      // “标签”选项
+      tagOptions: [],
+      // 表单数据
       form: {
-        name: '',
-        flag: '1',
-        accountId: null,
-        accountName: '',
-        avatar: '',
-        gender: '1',
-        departmentId: null,
-        idCard: null,
-        address: '',
-        residence: '',
+        categoryId: null,
+        label: "",
+        flag: "1",
+        tags: [],
+        updatedTime: "",
+        description: "",
+        content: "",
       },
+      // 表单规则
       rules: {
-        name: [
-          { required: true, message: '请输入姓名', trigger: 'blur' }
-        ],
-        idCard: [
-          { validator: validateIdCard, trigger: 'blur' }
-        ],
-        departmentId: [
-          { required: true, message: '请选择部门', trigger: 'blur' }
+        label: [
+          { required: true, message: '请输入知识名称', trigger: 'blur' }
         ],
       },
-      accountItems: null,
-      tempDepartmentId: null,
-
-      selectedAccount: null,
-      page: [],
-      initialData: null
+      // 缓存编辑之前的数据，用于对比是否更改
+      formBeforeEdit: null
     }
   },
   created() {
-    this.form.departmentId = this.$route.params.departmentId != null && this.$route.params.departmentId >= 0 ? parseInt(this.$route.params.departmentId) : null
+    this.form.categoryId = this.$route.params.categoryId != null && this.$route.params.categoryId >= 0 ? parseInt(this.$route.params.categoryId) : null
+    // 查询标签选项
+    this.queryTags();
   },
   mounted() {
-    this.initialData = JSON.stringify(this.form)
+    this.formBeforeEdit = JSON.stringify(this.form)
   },
   methods: {
-    changeStatusColor(status) {
-      if (status == "1") return "green-column";
-      else return "red-column";
+    // 查询标签选项
+    queryTags() {
+      kbLabelService.getTree()
+        .then((res) => {
+          if (res.status === 200) {
+            this.tagOptions = res.data.map((tag) => {
+              return {
+                ...tag,
+                value: tag.label
+              }
+            });
+          } else {
+            this.$message.error(res.message);
+          }
+        })
     },
+    // 返回
     goback() {
-      if (JSON.stringify(this.form) !== this.initialData) {
+      if (JSON.stringify(this.form) !== this.formBeforeEdit) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -104,11 +98,11 @@ export default {
         }, true)
       }
     },
+    // 保存
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          this.$refs.imgSetting.confirm();
-          personService.savePerson(this.form).then(res => {
+          kbKnowledgeService.add(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: '保存成功',
@@ -129,19 +123,5 @@ export default {
         }
       });
     },
-    getOrgS(data) {
-      this.tempDepartmentId = data.id
-    },
-    closeAccount(e) {
-      this.form.accountId = null
-      this.form.accountName = null
-      this.accountItems = null
-    },
-    onFocus(event) {
-      this.$emit("focus", event);
-    },
-    onBlur(event) {
-      this.$emit("blur", event);
-    }
   },
 };
