@@ -341,7 +341,7 @@ export default {
         <div class="custom-tree-node">
           <div class="label-icon">
             <span class="node-icon" style="margin-right: 5px;">
-              <svg-icon icon-class="mib-folder" style="width: 14px; height: 14px" />
+              <svg-icon icon-class="kb-label" style="width: 14px; height: 14px" />
             </span>
             {node.label}
           </div>

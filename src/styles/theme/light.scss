@@ -41,7 +41,10 @@ body.light {
   --select-el-input__inner-disabled-bg: #F5F5F5;
   --select-el-input__inner-disabled-border: #D9D9D9;
   --select-dropdown__item-hover-bg: #F3F6F9;
-
+  --select-el-tag_border: #E9E9EB;
+  --select-el-tag_color: #262626;
+  --select-el-tag_bg: #F4F4F5;
+  
   //* tree
   --el-tree-node__content-active-color: #39ADFF;
   --el-tree-node__content-hover-color: #262626;
@@ -154,6 +157,10 @@ body.light {
    // * page-layout
    --leftside-body-bg: #FAFAFA;
    --leftside-body-border-color: #D9D9D9;
+
+   //* loading
+   --el-loading-mask-bg: #FFFFFF;
+   --el-loading-mask-opacity: 0.9;
 
    //* 仪表盘
    --dashboard-widget-item-header-bg: #F9FAFB;

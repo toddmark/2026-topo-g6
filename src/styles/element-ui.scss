@@ -250,6 +250,9 @@
       line-height: 22px;
       display: flex;
       align-items: center;
+      background: var(--select-el-tag_bg);
+      color: var(--basic-font-color);
+      border-color: var(--select-el-tag_border);
       .el-select__tags-text {
         height: 22px;
         line-height: 22px;
@@ -259,6 +262,8 @@
         height: 16px;
         width: 16px;
         line-height: 16px;
+        background-color: #C1C4CB;
+        color: #3E4C6F;
       }
     }
   }
@@ -1253,6 +1258,13 @@
 
 
 // ####### element级联选择器组件样式结束 ##########
+
+// ####### el-loading组件样式开始 ##########
+.el-loading-mask {
+  background-color: var(--el-loading-mask-bg);
+  opacity: var(--el-loading-mask-opacity);
+}
+// ####### el-loading组件样式结束 ##########
 
 // ####### el-popover组件样式开始 ##########
 .el-popover {

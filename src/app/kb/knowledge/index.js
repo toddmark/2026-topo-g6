@@ -13,7 +13,10 @@ export default {
     }
   },
   activated() {
-    this.$refs.table.reloadData();
+    // 是否在初始化时请求过
+    if (this.ifFinishFirstRequest) {
+      this.$refs.table.reloadData();
+    }
   },
   created() {
     // this.init();
