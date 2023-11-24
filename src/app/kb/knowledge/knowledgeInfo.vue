@@ -73,7 +73,7 @@
   </div>
 </template>
 
-<script src="./knowledgeAdd.js">
+<script src="./knowledgeInfo.js">
 
 </script>
 
