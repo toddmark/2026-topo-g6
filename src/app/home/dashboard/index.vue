@@ -174,7 +174,6 @@
         <concerned_indicators-dialog v-if="currWidget && currWidget.name === 'concerned_indicators'" ref="focusIndicatorDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></concerned_indicators-dialog>
         <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></performance-dialog>
         <alarm-dialog v-if="currWidget && currWidget.name === 'alarm'" ref="alarmdDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm-dialog>
-        <memory-dialog v-if="currWidget && currWidget.name === 'memory'" ref="memoryDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></memory-dialog>
         <basic_info-dialog v-if="currWidget && currWidget.name === 'basic_info'" ref="basicInfoDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></basic_info-dialog>
         <hardware-dialog v-if="currWidget && currWidget.name === 'hardware'" ref="hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></hardware-dialog>
         <host_hardware-dialog v-if="currWidget && currWidget.name === 'host_hardware'" ref="host_hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></host_hardware-dialog>

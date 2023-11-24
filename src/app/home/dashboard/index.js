@@ -10,8 +10,6 @@ import PerformanceDialog from './widget/performance/dialog.vue'
 import PerformanceChart from './widget/performance/chart.vue'
 import AlarmDialog from './widget/alarm/dialog.vue'
 import AlarmChart from './widget/alarm/chart.vue'
-import MemoryDialog from './widget/memory/dialog.vue'
-import MemoryChart from './widget/memory/chart.vue'
 import Basic_infoDialog from './widget/basic_info/dialog.vue'
 import Basic_infoChart from './widget/basic_info/chart.vue'
 import Host_hardwareDialog from './widget/host_hardware/dialog.vue'
@@ -58,8 +56,6 @@ export default {
     PerformanceChart,
     AlarmDialog,
     AlarmChart,
-    MemoryDialog,
-    MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
     Host_hardwareDialog,
@@ -522,19 +518,6 @@ export default {
         })
       } else if(this.currWidget.name === 'alarm') {
         this.$refs.alarmdDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'memory') {
-        this.$refs.memoryDialog.getForm(data => {
           if(!data) {
             return
           }
