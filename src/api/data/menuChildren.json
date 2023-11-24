@@ -425,19 +425,19 @@
     {
       "name": "knowledgeAdd",
       "path": "add/:categoryId",
-      "url": "kb/knowledge/knowledgeAdd.vue",
+      "url": "kb/knowledge/knowledgeInfo.vue",
       "title": "新增知识"
     },
     {
       "name": "knowledgeEdit",
       "path": "edit/:categoryId/:id",
-      "url": "kb/knowledge/knowledgeAdd.vue",
+      "url": "kb/knowledge/knowledgeInfo.vue",
       "title": "编辑知识"
     },
     {
       "name": "knowledgeDetail",
       "path": "detail/:categoryId/:id",
-      "url": "kb/knowledge/knowledgeAdd.vue",
+      "url": "kb/knowledge/knowledgeInfo.vue",
       "title": "知识详情"
     }
   ],
