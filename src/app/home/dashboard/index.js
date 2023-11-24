@@ -38,6 +38,8 @@ import TopologyDialog from './widget/topology/dialog.vue'
 import TopologyChart from './widget/topology/chart.vue'
 import Link_topNDialog from './widget/link_topN/dialog.vue'
 import Link_topNChart from './widget/link_topN/chart.vue'
+import Host_resource_last_samplingDialog from './widget/host_resource_last_sampling/dialog.vue'
+import Host_resource_last_samplingChart from './widget/host_resource_last_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -84,6 +86,8 @@ export default {
     TopologyDialog,
     Link_topNDialog,
     Link_topNChart,
+    Host_resource_last_samplingDialog,
+    Host_resource_last_samplingChart,
   },
   props:{
     type: {}
@@ -700,6 +704,19 @@ export default {
         })
       } else if(this.currWidget.name === 'link_topN') {
         this.$refs.link_topNDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'host_resource_last_sampling') {
+        this.$refs.host_resource_last_samplingDialog.getForm(data => {
           if(!data) {
             return
           }

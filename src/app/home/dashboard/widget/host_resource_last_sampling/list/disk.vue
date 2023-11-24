@@ -1,0 +1,158 @@
+<template>
+  <div class="hardware-list">
+    <div class="hardware-row" v-for="(item, index) in form" :key="index">
+      <div class="hardware-icon">
+        <svg-icon icon-class="disk" style="width: 100%; height: 100%;" />
+      </div>
+      <div class="hardware-info">
+        <div class="hardware-info-row">
+          <div class="hardware-info-item">
+            <span class="info-title">磁盘名称：</span>
+            <el-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
+              <span class="info-text">{{ item.name }}</span>
+            </el-tooltip>
+          </div>
+        </div>
+        <div class="hardware-info-row">
+          <div class="hardware-info-item">
+            <span class="info-title">读速度：</span>
+            <el-tooltip effect="dark" :content="item.read" :disabled="item.read == null || item.read == ''" placement="top-start">
+              <span class="info-text">{{ item.read }}</span>
+            </el-tooltip>
+          </div>
+          <div class="hardware-info-item">
+            <span class="info-title">写速度：</span>
+            <el-tooltip effect="dark" :content="item.write" :disabled="item.write == null || item.write == ''" placement="top-start">
+              <span class="info-text">{{ item.write }}</span>
+            </el-tooltip>
+          </div>
+        </div>
+        <div class="hardware-info-row">
+          <div class="hardware-info-item">
+            <span class="info-title">总容量：</span>
+            <el-tooltip effect="dark" :content="item.total.value +  item.total.unit" :disabled="item.total.value == null || item.total.value == ''" placement="top-start">
+              <span class="info-text">{{ item.total.value +  item.total.unit}}</span>
+            </el-tooltip>
+          </div>
+          <div class="hardware-info-item">
+            <span class="info-title">已用：</span>
+            <el-tooltip effect="dark" :content="item.used.value +  item.used.unit" :disabled="item.used.value == null || item.used.value == ''" placement="top-start">
+              <span class="info-text">{{ item.used.value +  item.used.unit}}</span>
+            </el-tooltip>
+          </div>
+          <div class="hardware-info-item">
+            <span class="info-title">剩余：</span>
+            <el-tooltip effect="dark" :content="(item.total.value - item.used.value) +  item.used.unit" :disabled="item.total.value == null || item.total.value == '' || item.used.value == null || item.used.value == ''" placement="top-start">
+              <span class="info-text">{{ (item.total.value - item.used.value) +  item.used.unit }}</span>
+            </el-tooltip>
+          </div>
+        </div>
+        <div class="hardware-info-row">
+          <div class="hardware-info-item">
+            <hite-progress :stroke-width="14" :percentage="parseInt(item.used.value * 10000 / item.total.value) / 100" class="used-progress" style="margin-top: 4px;"></hite-progress>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
+  </div>
+  
+</template>
+<script>
+import widgetService from '@/api/home/widget/widgetService.js';
+import errNotice from "@/app/home/components/err-notice/index.vue"
+
+export default {
+  name: "disk",
+  components: {
+    errNotice
+  },
+  props: {
+    settingData: {
+      type: Object,
+    },
+  },
+  data() {
+    return {
+      root: "",
+      form: [],
+      isBeeper: false,
+    };
+  },
+  mounted() {
+    this.init();
+  },
+  methods: {
+    init() {
+      this.$nextTick(() => {
+        widgetService.queryWidgetByName('host_resource_last_sampling', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          hardwareType: 'disk',
+          config: this.settingData,
+        }).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            this.isBeeper = true
+          } else {
+            this.$refs.errNotice.open(res.message)
+          }
+        })
+      })
+    },
+    repaitTable() {
+      widgetService.queryWidgetByName('host_resource_last_sampling', {
+        resourceClass: this.settingData.resourceClass,
+        resourceId: this.settingData.resourceId,
+        hardwareType: 'disk',
+        config: this.settingData,
+      }).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+        } else {
+          this.$refs.errNotice.open(res.message)
+        }
+      })
+    },
+    translateStatusLabel(list) {
+      if(list && list.length > 0) {
+        list.forEach(item => {
+          if(item.dict != null && item.dict != '' && item.status != null && item.status != '') {
+            const dictionaryCache = this.$store.getters.dictionaryInfo
+            const options = dictionaryCache[item.dict].options
+            for (let val of options) {
+              const enumValue = this.changeType(dictionaryCache[item.dict], val.value)
+              if (item.status === enumValue) {
+                this.$set(item, 'statusLabel', val.label)
+                break
+              }
+            }
+          }
+        })
+      }
+    },
+    changeType(val, enumValue) {
+      if (val.dataType === "number"){
+        enumValue = +enumValue;
+      } else if (val.dataType === "boolean" && enumValue === "true"){
+        enumValue = true;
+      }else if (val.dataType === "boolean" && enumValue === "false"){
+        enumValue = false;
+      }
+      return enumValue
+    },
+    getStatusColor(status) {
+      if(status == 1) {
+        return 'normal'
+      } else if(status == 2) {
+        return 'exception'
+      } else if(status == 3) {
+        return 'uninstalled'
+      } else {
+        return 'unknown'
+      }
+    }
+  },
+};
+</script>

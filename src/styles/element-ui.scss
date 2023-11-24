@@ -645,22 +645,24 @@
 
 // ####### element progress组件样式开始 ##########
 .hite-progress {
+  width: 100%;
   .el-progress-bar {
     padding-right: 0;
+    display: block;
     .el-progress-bar__outer {
       background: var(--el-progress-bar__outer-bg);
       border: var(--el-progress-bar__outer-border);
-      height: 12px !important;
+      height: 14px !important;
       .el-progress-bar__inner {
         background: #52BC47;
-        height: 12px;
+        height: 14px;
         border-radius: var(--el-progress-bar__inner-border-radius);
       }
     }
   }
   .el-progress__text {
     position: absolute;
-    top: 2px;
+    top: 0px;
     left: 50%;
     transform: translateX(-50%);
     margin-left: 0;

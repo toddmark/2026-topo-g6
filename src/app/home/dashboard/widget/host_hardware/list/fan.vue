@@ -8,22 +8,26 @@
         <div class="hardware-info">
           <div class="hardware-info-item">
             <span class="info-title">名称：</span>
-            <el-tooltip effect="dark" :content="item.name" placement="top-start">
+            <el-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
               <span class="info-text">{{ item.name }}</span>
             </el-tooltip>
           </div>
           <div class="hardware-info-item" v-if="item.status != null && item.status != ''">
             <span class="info-title">状态：</span>
-            <span class="info-text">{{ item.status }}</span>
+            <el-tooltip effect="dark" :content="item.statusLabel" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
+              <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel }}</span>
+            </el-tooltip>
           </div>
           <div class="hardware-info-item" v-if="item.value != null && item.value != ''">
             <span class="info-title">转速：</span>
-            <span class="info-text">{{ item.value + item.unit }}</span>
+            <el-tooltip effect="dark" :content="item.value + item.unit" :disabled="item.value == null || item.value == ''" placement="top-start">
+              <span class="info-text">{{ item.value + item.unit }}</span>
+            </el-tooltip>
           </div>
         </div>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
   
@@ -95,7 +99,7 @@ export default {
             for (let val of options) {
               const enumValue = this.changeType(dictionaryCache[item.dict], val.value)
               if (item.status === enumValue) {
-                item.status = val.label
+                this.$set(item, 'statusLabel', val.label)
                 break
               }
             }
@@ -113,6 +117,17 @@ export default {
       }
       return enumValue
     },
+    getStatusColor(status) {
+      if(status == 1) {
+        return 'normal'
+      } else if(status == 2) {
+        return 'exception'
+      } else if(status == 3) {
+        return 'uninstalled'
+      } else {
+        return 'unknown'
+      }
+    }
   },
 };
 </script>

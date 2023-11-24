@@ -37,7 +37,8 @@ import TopologyDialog from '@/app/home/dashboard/widget/topology/dialog.vue'
 import TopologyChart from '@/app/home/dashboard/widget/topology/chart.vue'
 import Link_topNDialog from '@/app/home/dashboard/widget/link_topN/dialog.vue'
 import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
-
+import Host_resource_last_samplingDialog from '@/app/home/dashboard/widget/host_resource_last_sampling/dialog.vue'
+import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -95,6 +96,8 @@ export default {
     TopologyChart,
     Link_topNDialog,
     Link_topNChart,
+    Host_resource_last_samplingDialog,
+    Host_resource_last_samplingChart,
   },
   computed: {
   },

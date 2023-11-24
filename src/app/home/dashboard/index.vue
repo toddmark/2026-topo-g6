@@ -189,6 +189,7 @@
         <port_panel-dialog v-if="currWidget && currWidget.name === 'port_panel'" ref="port_panelDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></port_panel-dialog>
         <topology-dialog v-if="currWidget && currWidget.name === 'topology'" ref="topologyDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></topology-dialog>
         <link_topN-dialog v-if="currWidget && currWidget.name === 'link_topN'" ref="link_topNDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></link_topN-dialog>
+        <host_resource_last_sampling-dialog v-if="currWidget && currWidget.name === 'host_resource_last_sampling'" ref="host_resource_last_samplingDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></host_resource_last_sampling-dialog>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>

@@ -60,7 +60,7 @@
                         label: '风扇'
                       }, {
                         name: 'disk',
-                        label: '磁盘'
+                        label: '硬盘'
                       }, {
                         name: 'power',
                         label: '电源'

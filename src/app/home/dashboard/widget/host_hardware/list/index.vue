@@ -1,18 +1,18 @@
 <template>
   <div class="hardware-container">
     <cpu :settingData="settingData" v-if="settingData.hardwareType === 'cpu'"/>
+    <disk :settingData="settingData" v-if="settingData.hardwareType === 'disk'"/>
     <memory :settingData="settingData" v-else-if="settingData.hardwareType === 'memory'"/>
     <fan :settingData="settingData" v-else-if="settingData.hardwareType === 'fan'"/>
-    <disk :settingData="settingData" v-else-if="settingData.hardwareType === 'disk'"/>
     <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'"/>
     <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'"/>
   </div>
 </template>
 <script>
 import cpu from "./cpu.vue"
+import disk from "./disk.vue"
 import memory from "./memory.vue"
 import fan from "./fan.vue"
-import disk from "./disk.vue"
 import power from "./power.vue"
 import temperature from "./temperature.vue"
 
@@ -20,9 +20,9 @@ export default {
   name: "formChart",
   components: {
     cpu,
+    disk,
     memory,
     fan,
-    disk,
     power,
     temperature,
   },
@@ -69,7 +69,7 @@ export default {
         float: left;
         width: 50%;
         min-height: 86px;
-        padding-left: 52px;
+        padding-left: 30px;
         padding-right: 13px;
         overflow: hidden;
         display: flex;
@@ -81,7 +81,7 @@ export default {
         }
         .hardware-info {
           flex: 1;
-          padding-left: 33px;
+          padding-left: 20px;
           overflow: hidden;
           .hardware-info-item {
             display: flex;
@@ -100,6 +100,24 @@ export default {
               white-space: nowrap;
               overflow: hidden;
               text-overflow: ellipsis;
+              &.normal {
+                color: #339F28;
+              }
+              &.exception {
+                color: #EC3F3F;
+              }
+              &.uninstalled {
+                color: #489CFF;
+              }
+              &.unknown {
+                color: #D9D9D9;
+              }
+              &.lowtrap {
+                color: #489CFF;
+              }
+              &.hightrap {
+                color: #EC3F3F;
+              }
             }
           }
         }

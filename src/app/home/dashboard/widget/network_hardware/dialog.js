@@ -22,7 +22,7 @@ export default {
       root: "network",
       form: {
         id: 0,
-        name: 'hardware',
+        name: 'network_hardware',
         label: "",
         showLabel: '1',
         frequency: 300,
