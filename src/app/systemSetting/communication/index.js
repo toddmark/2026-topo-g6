@@ -1,4 +1,5 @@
 import communicationService from '@/api/systemSetting/communication/communicationService.js';
+import { getArray } from '@/utils';
 
 export default {
     name: "communication",
@@ -73,6 +74,12 @@ export default {
               this.rules['property.'+index+'.value'] = [
                 { required: true, message: '请输入' + item.label, trigger: 'blur' }
               ]
+            }
+
+            if (item.type === "email") {
+              const rules = getArray(this.rules['property.'+index+'.value']);
+              rules.push({ type: 'email', message: `${item.label}为邮箱地址`, trigger: ['blur'] });
+              this.rules['property.'+index+'.value'] = rules;
             }
           })
           this.testForm.code = this.form.code
