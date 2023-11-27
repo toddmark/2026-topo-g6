@@ -1,7 +1,6 @@
 
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
-import kbKnowledgeTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
 import { getObject } from "@/utils/index";
@@ -9,7 +8,6 @@ import { getObject } from "@/utils/index";
 export default {
   name: 'knowledgeAdd',
   components: {
-    kbKnowledgeTree,
     imgSetting,
     Tinymce,
   },

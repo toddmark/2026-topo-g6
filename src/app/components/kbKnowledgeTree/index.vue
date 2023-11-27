@@ -2,7 +2,6 @@
   <div class="tree-container">
     <div class="search-wrapper">
       <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
-        <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
       </hite-input>
     </div>
     <div class="tree-wrapper">
@@ -79,7 +78,7 @@ export default {
     },
     filterNode(value, data) {
       if (!value) return true;
-      return data.name.indexOf(value) !== -1;
+      return data[this.defaultProps.label].indexOf(value) !== -1;
     },
     remove(data) {
       this.$refs.tree.remove(data)

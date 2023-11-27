@@ -4,7 +4,6 @@
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
           <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
           <div class="btn-wrapper" title="新增" v-if="hasPermission" @click="addRootNode">
             <i class="iconfont" style="width: 16px; height: 16px;"

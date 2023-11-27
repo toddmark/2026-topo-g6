@@ -8,7 +8,6 @@
             v-model="filterText"
             style="flex: 1; height: 32px;"
           >
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
           <div class="btn-wrapper" title="保存" v-if="edite && visible" @click="saveOrgTree">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
