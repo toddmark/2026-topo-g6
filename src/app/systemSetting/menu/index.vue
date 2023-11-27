@@ -372,9 +372,11 @@
     .img-container {
       border: 1px solid #55617d;
       border-radius: 8px;
+      background: #ffffff;
       overflow: hidden;
     }
     .img-noImg {
+      background: #ffffff;
       overflow: hidden;
     }
     img {
