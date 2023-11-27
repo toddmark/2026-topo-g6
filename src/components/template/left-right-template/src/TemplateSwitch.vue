@@ -46,7 +46,7 @@ export default {
     const _this = this
     window.addEventListener("setItemEvent",function(e){
       if(e.key === "theme"){
-        _this.switchIcon = this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'
+        _this.switchIcon = e.newValue == 'dark'? 'to-left-dark': 'to-left-light'
       }
     })
   },

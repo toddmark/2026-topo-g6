@@ -415,7 +415,7 @@ export default {
 .right-attr-box {
   .node-edit-form {
     .img-cover {
-      display: block;
+      display: flex;
     }
     .img-noImg {
       width: 60px;
