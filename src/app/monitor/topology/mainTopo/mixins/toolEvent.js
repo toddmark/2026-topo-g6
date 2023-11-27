@@ -171,6 +171,7 @@ export default {
           this.graph.getNodes().forEach(item => {
             item.update({ type: 'topo-node' });
           })
+          this.rePaint();
           break;
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
@@ -179,6 +180,7 @@ export default {
               item.update({ type: 'topo-node-card' });
             }
           })
+          this.rePaint();
           break;
         case "search":
           if (this.lastSearchItem) {
@@ -187,7 +189,7 @@ export default {
           let item = this.graph.find('node', (node) => {
             return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
           });
-          if(!item) {
+          if (!item) {
             item = this.graph.find('edge', (edge) => {
               return edge.get('model').label === topoToolVue.searchLabel;
             })
@@ -209,5 +211,14 @@ export default {
           break;
       }
     },
+
+    rePaint() {
+      this.graph.changeData();
+      setTimeout(() => {
+        this.graph.getNodes()?.forEach(item => {
+          item.toFront();
+        })
+      },1000)
+    }
   },
 };

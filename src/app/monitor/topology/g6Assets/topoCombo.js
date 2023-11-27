@@ -83,7 +83,8 @@ const TopoCombo = (options) => {
         labelText.attr({
           // 'opacity': showLabel ? 1 : 0,
           visiable: showLabel,
-          fill: labelColor
+          fill: labelColor,
+          x: 100,
         });
       }
 
@@ -101,7 +102,7 @@ const TopoCombo = (options) => {
           // const { width, height } = collapsedIcon.getBBox();
           collapsedIcon.attr({
             x: -width / 2,
-            y: 70 - height,
+            y: 35 - height,
           })
         }
 

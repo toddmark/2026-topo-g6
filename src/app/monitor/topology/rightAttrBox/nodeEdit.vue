@@ -80,7 +80,7 @@
               ignore="Subnet,Link"
             ></resource-picker>
           </el-form-item>
-          <el-form-item v-if="form.resourceId" label="显示光圈">
+          <el-form-item v-if="form.resourceId" label="光圈设置">
             <el-switch
               v-model="form.showHalo"
               active-color="#13ce66"

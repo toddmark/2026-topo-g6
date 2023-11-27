@@ -113,6 +113,7 @@ export default {
     topologyId: {
       type: String,
     },
+    changeLoading: Function,
   },
   components: {
     TopoTool,
@@ -241,6 +242,7 @@ export default {
       if (this.graph) {
         this.graph.destroy();
       }
+
       const dragNodeShouldEnd = (e, targetItem, self) => {
         try {
           let allowDrop = true;
@@ -257,6 +259,7 @@ export default {
           console.error("what happened", error);
         }
       };
+
       const adjustSize = {
         width: this.$refs?.topoContainer.clientWidth,
         height: this.$refs?.topoContainer.clientHeight - 40,
@@ -325,13 +328,19 @@ export default {
               },
 
               shouldBegin: (e, self) => {
+                const item = e.item;
+                const model = item.getModel();
+                let allowDrag = true;
                 setTimeout(() => {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                  // console.log("!");
                 }, 0);
-                return true;
+
+                if (isFloatImgById(model.id)) {
+                  allowDrag = false;
+                }
+                return allowDrag;
               },
 
               shouldEnd: (e, self) => {
@@ -344,7 +353,7 @@ export default {
                 if (condition) {
                   allowDrop = false;
                 }
-                if (id === "floatImgNode") {
+                if (isFloatImgById(id)) {
                   allowDrop = false;
                 }
                 return allowDrop;
@@ -359,6 +368,7 @@ export default {
           type: "line",
           style: {
             lineAppendWidth: 16,
+            stroke: "#66bc57",
             //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
             //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           },
@@ -466,6 +476,7 @@ export default {
 
       // mixins
       this.initTopoEvent();
+      this.changeLoading();
     },
 
     save() {
@@ -840,7 +851,7 @@ export default {
   }
   .mount-node {
     height: 100%;
-    background-size: contain;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
@@ -871,9 +882,15 @@ export default {
       margin-bottom: 10px;
       padding: 0;
       display: flex;
-      justify-content: space-between;
+      // justify-content: space-between;
       font-size: 14px;
       color: #262626;
+      .label {
+        display: inline-block;
+      }
+      .value {
+        word-break: break-word;
+      }
     }
   }
 }

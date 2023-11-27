@@ -106,8 +106,6 @@ const nodesToG6 = (serverNodesData) => {
 }
 
 
-const TYPES_LINE = ["", "quadratic", "polyline"];
-
 // 链路对象到表结构
 const edgesToServer = (g6EdgesData) => {
   const result = [];
