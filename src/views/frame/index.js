@@ -316,6 +316,7 @@ export default {
         },
         "tooltip": {
           trigger: 'item',
+          appendToBody: true,
           axisPointer: {
             show: false,
             snap: true

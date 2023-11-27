@@ -195,8 +195,21 @@ export default {
     dialogPropertiesAdd() {
       this.$refs.form2.validate(async (valid) => {
         if (valid) {
-          if(this.propForm.label === '') {
-            this.propForm.label = this.propForm.name
+          var numReg = /^[a-zA-Z0-9_]+$/
+          var numRe = new RegExp(numReg)
+          if (this.propForm.name != '' && !numRe.test(this.propForm.name)) {
+            this.$message({
+              message: '属性标识必须为英文、下划线或数字',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.propForm.name != '' && /^\d/.test(this.propForm.name)) {
+            this.$message({
+              message: '属性标识不能以数字开头',
+              type: 'warning',
+            })
+            return false
           }
           if(!this.isPropEdit) { // 新增属性
             if(Object.keys(this.form.properties).includes(this.propForm.name)) {
@@ -207,6 +220,9 @@ export default {
               return
             }
             this.propertiesArray.push(this.propForm)
+          }
+          if(this.propForm.label === '') {
+            this.propForm.label = this.propForm.name
           }
           this.form.properties[this.propForm.name] = this.propForm
           this.addPropertiesVisible = false

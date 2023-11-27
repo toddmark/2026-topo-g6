@@ -148,7 +148,7 @@
     </hite-dialog>
     <!-- 新增时提示必填项 -->
     <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%">
-      <hite-form :model="tempForm" :rules="rules" label-position="right" label-width="120px" ref="form1"
+      <hite-form :model="tempForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="菜单标识" prop="name">
           <hite-input v-model="tempForm.name" maxlength="50" placeholder="请输入"></hite-input>

@@ -120,7 +120,24 @@
             config: this.settingData,
           }).then(res => {
             if(res.status == 200) {
-              this.form = res.data[0]
+              this.form = res.data && res.data.length > 0? res.data[0]: {
+                memTotal: {
+                  unit: "",
+                  value: 0
+                },
+                memUsed: {
+                  unit: "",
+                  value: 0
+                },
+                swapTotal: {
+                  unit: "",
+                  value: 0
+                },
+                swapUsed: {
+                  unit: "",
+                  value: 0
+                }
+              }
               this.isBeeper = true
             } else {
               this.$refs.errNotice.open(res.message)
@@ -136,7 +153,24 @@
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
-            this.form = res.data[0]
+            this.form = res.data && res.data.length > 0? res.data[0]: {
+              memTotal: {
+                unit: "",
+                value: 0
+              },
+              memUsed: {
+                unit: "",
+                value: 0
+              },
+              swapTotal: {
+                unit: "",
+                value: 0
+              },
+              swapUsed: {
+                unit: "",
+                value: 0
+              }
+            }
           } else {
             this.$refs.errNotice.open(res.message)
           }
