@@ -79,12 +79,12 @@ export default {
           G6.Util.processParallelEdges(edgesCollect[item]);
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
-          edgesCollect[item][0].type = "line";
-          edgesCollect[item][0].shape = "line";
-          const edge = this.graph.findById(edgesCollect[item][0].id);
-          if (edge) {
-            edge.update({ type: "line", shape: "line" });
-          }
+          // edgesCollect[item][0].type = "line";
+          // edgesCollect[item][0].shape = "line";
+          // const edge = this.graph.findById(edgesCollect[item][0].id);
+          // if (edge) {
+          //   edge.update({ type: "line", shape: "line" });
+          // }
         }
       })
     },

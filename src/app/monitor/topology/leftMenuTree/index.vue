@@ -175,8 +175,8 @@ export default {
       });
     },
 
-    openNameDialog(type, data = null, isEdit = false) {
-      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit);
+    openNameDialog(type, data = null, isEdit = false, confirmFn) {
+      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn);
     },
 
     createTreeNode(treeNode, type, isEdit) {
@@ -286,16 +286,17 @@ export default {
     },
 
     clickCopy(data) {
-      this.openNameDialog("类目", data, false);
-      const params = {
-        categoryId: data.parentId,
-        id: data.id,
-        label: data.label,
-        sort: data.sort,
-      };
-      copyTopology(params).then((res) => {
-        this.$message.success("复制成功");
-        this.getCategoryTree();
+      this.openNameDialog("类目", data, true, (label) => {
+        const params = {
+          categoryId: data.parentId,
+          id: data.id,
+          label: label,
+          sort: data.sort,
+        };
+        copyTopology(params).then((res) => {
+          this.$message.success("复制成功");
+          this.getCategoryTree();
+        });
       });
     },
 
