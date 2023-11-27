@@ -1,6 +1,6 @@
 .turn-page-wrapper {
   width: 66px;
-  border: 1px solid #C8C8C8;
+  border: 1px solid var(--alarm-turn-page-border);
   border-radius: 4px;
   height: 52px;
   display: flex;
@@ -27,7 +27,7 @@
   .digit_set {
     width: 50%;
     height: 100%;
-    border: 1px solid #C8C8C8;
+    border: 1px solid var(--alarm-turn-page-border);
     display: inline-block;
     position: relative;
     &.digit_set_left {
@@ -62,7 +62,7 @@
         width: 30px;
         // padding: 0 5px;
         &.digit_top, &.shadow_top {
-          background: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
+          background: var(--alarm-turn-page-digit-div-bg);
           border-bottom: 1px solid transparent;
           width: 30px;
           box-sizing: border-box;
@@ -85,7 +85,7 @@
         }
         
         &.digit_bottom, &.shadow_bottom {
-          background: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
+          background: var(--alarm-turn-page-digit-div-bg);
           bottom: 0;
           z-index: 0;
           .digit_wrap {

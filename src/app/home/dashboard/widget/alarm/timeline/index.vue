@@ -80,7 +80,9 @@
           <div class="alarm-item-wrapper">
             <div class="alarm-item" v-for="item in tempForm" :key="item.id">
               <div class="alarm-item-line">
-                <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) } ]"></div>
+                <div class="alarm-item-line-ball-outer" :class="[getLevelStatusOuterBorder(item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
+                  <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel) ]">!</div>
+                </div>
               </div>
               <div class="alarm-item-body">
                 <span class="head-top" v-if="item.isFirstToday">今天</span>
@@ -561,6 +563,7 @@
         })
       },
       getLevelStatusColor(level) {
+        
         if (level == "1") {
           return "hint"
         } else if (level == "2") {
@@ -571,6 +574,19 @@
           return "senior"
         } else if (level == "5") {
           return "urgency"
+        }
+      },
+      getLevelStatusOuterBorder(level) {
+        if (level == "1") {
+          return "hint-bd"
+        } else if (level == "2") {
+          return "general-bd"
+        } else if (level == "3") {
+          return "lurgency-bd"
+        } else if (level == "4") {
+          return "senior-bd"
+        } else if (level == "5") {
+          return "urgency-bd"
         }
       },
       formatterTime(time, formatter) {
@@ -695,7 +711,7 @@
       .chart-head {
         padding: 5px 12px 6px 14px;
         height: 92px;
-        background: #F7F8F8;
+        background: var(--alarm-chart-head-bg);
         display: flex;
         align-items: center;
         .alarm-level {
@@ -791,17 +807,46 @@
           align-items: stretch;
           .alarm-item-line {
             position: relative;
-            width: 16px;
+            width: 22px;
             margin-right: 8px;
-            .alarm-item-line-ball {
-              width: 16px;
-              height: 16px;
+            .alarm-item-line-ball-outer {
+              width: 22px;
+              height: 22px;
+              background: var(--dashboard-chart-bg);
               border-radius: 50%;
-              opacity: 1;
               position: absolute;
               top: 3px;
               left: 0;
               z-index: 1;
+              &.urgency-bd {
+                border: 2px solid rgb(247, 64, 64, 0.2);
+              }
+              &.senior-bd {
+                border: 2px solid rgb(174, 47, 233, 0.2)              
+              }
+              &.lurgency-bd {
+                border: 2px solid rgb(248, 131, 63, 0.2)              
+              }
+              &.general-bd {
+                border: 2px solid rgb(242, 236, 64, 0.2)              
+              }
+              &.hint-bd {
+                border: 2px solid rgb(69, 177, 255, 0.2);
+              }
+              &.below-ball {
+                top: 25px;
+              }
+            }
+            .alarm-item-line-ball {
+              position: absolute;
+              top: 1px;
+              left: 1px;
+              width: 16px;
+              height: 16px;
+              border-radius: 50%;
+              font-size: 12px;
+              text-align: center;
+              color: #FFFFFF;
               &.urgency {
                 background: #F84040;
               }
@@ -817,15 +862,13 @@
               &.hint {
                 background: #44B2FF;
               }
-              &.below-ball {
-                top: 25px;
-              }
+              
             }
             &::after {
               position: absolute;
               content: '';
               width: 2px;
-              background: #D9D9D9;
+              background: var(--alarm-alarm-item-line-after-bg);
               top: 0;
               bottom: 0;
               left: 50%;
