@@ -98,9 +98,7 @@ export default {
             }
 
             // 展示tag名称
-            if (tags.length) {
-              data.tags = tags;
-            }
+            data.tags = tags;
 
             this.form = { ...this.form, ...data };
             this.formBeforeEdit = JSON.stringify(this.form)

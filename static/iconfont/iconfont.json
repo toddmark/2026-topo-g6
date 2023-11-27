@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "4251718",
+      "name": "返回",
+      "font_class": "fanhui",
+      "unicode": "e68f",
+      "unicode_decimal": 59023
+    },
+    {
+      "icon_id": "38274198",
+      "name": "知识管理",
+      "font_class": "zhishiguanli",
+      "unicode": "e68d",
+      "unicode_decimal": 59021
+    },
+    {
+      "icon_id": "38274197",
+      "name": "知识设置",
+      "font_class": "zhishishezhi",
+      "unicode": "e68e",
+      "unicode_decimal": 59022
+    },
+    {
       "icon_id": "38181606",
       "name": "设置当前",
       "font_class": "shezhidangqian",

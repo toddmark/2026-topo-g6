@@ -99,7 +99,7 @@ export default {
       this.checkIfChange()
         .then(() => {
           this.editable = false;
-          this.editForm = {...this.formBeforeEdit};
+          this.editForm = { ...this.formBeforeEdit };
         }).catch(() => {
           console.log("cancel");
         });
@@ -168,7 +168,7 @@ export default {
     deleteNode(e, node, data) {
       e.stopPropagation();
       e.preventDefault();
-      
+
       this.$confirm('确定删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -176,25 +176,25 @@ export default {
       }).then(() => {
         return this.deleteCategory([data.id]);
       })
-      .then(() => {
-        // 刷新左侧树
-        return this.getCategoryTree();
-      })
-      .then(() => {
-        // 如果删除的是自己，那么选中列表里的第一个
-        if (data.id === this.formBeforeEdit.id) {
-          this.getCategoryInfoAndSelect(this.treeData[0].id);
-        } else {
-          // 删除的不是自己，选中自己即可
-          this.$refs.tree.setCurrentKey(this.editForm.id);
-        }
-      })
-      .catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
+        .then(() => {
+          // 刷新左侧树
+          return this.getCategoryTree();
+        })
+        .then(() => {
+          // 如果删除的是自己，那么选中列表里的第一个
+          if (data.id === this.formBeforeEdit.id) {
+            this.getCategoryInfoAndSelect(this.treeData[0].id);
+          } else {
+            // 删除的不是自己，选中自己即可
+            this.$refs.tree.setCurrentKey(this.editForm.id);
+          }
+        })
+        .catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          });
         });
-      });
     },
     // 新增弹窗取消
     cancelDialogAdd() {
@@ -265,7 +265,7 @@ export default {
       return service.getInfo(id).then(res => {
         if (res.status === 200) {
           this.editForm = res.data;
-          this.formBeforeEdit = {...this.editForm};
+          this.formBeforeEdit = { ...this.editForm };
           return res.data;
         } else {
           this.$message.error(res.message);
@@ -302,11 +302,18 @@ export default {
     deleteCategory(data) {
       return new Promise((resolve, reject) => {
         service.deleteNode(data).then(res => {
-          if (res.status === 200) {
-            resolve(res.data);
+          const data = getObject(res.data);
+          
+          if (res.status === 200 && data.success === 1) {
+            resolve(data);
           } else {
-            this.$message.error(res.message);
-            reject();
+            let message = res.message;
+
+            if (res.status === 200 && data.success !== 1) {
+              message = data.message;
+            }
+
+            this.$message.error(message);
           }
         }).catch(reject);
       });
@@ -358,12 +365,10 @@ export default {
             {node.label}
           </div>
           {
-            this.editable && (
-              <span class="node-btns">
-                <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.addChildNode(e, node, data)} />
-                <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />
-              </span>
-            )
+            <span class="node-btns">
+              <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.addChildNode(e, node, data)} />
+              <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />
+            </span>
           }
         </div>
       );

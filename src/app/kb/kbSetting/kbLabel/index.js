@@ -1,6 +1,6 @@
 import service from '@/api/kb/kbSetting/kbLabel/kbLabelService';
-import { markNodeLevel } from "@/utils/tree";
 import { flagOptions } from "./config.js";
+import { getObject } from "@/utils/index";
 
 const defaultForm = {
   label: '',
@@ -290,13 +290,20 @@ export default {
     deleteCategory(data) {
       return new Promise((resolve, reject) => {
         service.deleteNode(data).then(res => {
-          if (res.status === 200) {
-            resolve(res.data);
+          const data = getObject(res.data);
+          
+          if (res.status === 200 && data.success === 1) {
+            resolve(data);
           } else {
-            this.$message.error(res.message);
-            reject();
+            let message = res.message;
+
+            if (res.status === 200 && data.success !== 1) {
+              message = data.message;
+            }
+
+            this.$message.error(message);
           }
-        }).catch(reject);
+        });
       });
     },
     /**
@@ -346,11 +353,10 @@ export default {
             {node.label}
           </div>
           {
-            this.editable && (
-              <span class="node-btns">
-                <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />
-              </span>
-            )
+
+            <span class="node-btns">
+              <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />
+            </span>
           }
         </div>
       );

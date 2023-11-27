@@ -6,18 +6,18 @@
           <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
             <i slot="suffix" class="el-input__icon el-icon-search"></i>
           </hite-input>
+          <div class="btn-wrapper" title="新增" v-if="hasPermission" @click="addRootNode">
+            <i class="iconfont" style="width: 16px; height: 16px;"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
+          </div>
           <div class="btn-wrapper btn-wrapper--save" title="保存" v-if="editable && hasPermission" @click="save"
             v-loading="editLoading">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
           </div>
-          <div class="btn-wrapper" title="新增" v-if="editable && hasPermission" @click="addRootNode">
-            <i class="iconfont" style="width: 16px; height: 16px;"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
-          </div>
           <div class="btn-wrapper" title="返回" v-if="editable && hasPermission" @click="exitEditing">
-            <i class="iconfont" style="font-size: 24px;width: 16px; height: 16px;"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe652;</i>
+            <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
           </div>
           <div class="btn-wrapper" title="编辑" v-else-if="hasPermission" @click="edit">
             <i class="iconfont" style="width: 16px; height: 16px;"
@@ -75,13 +75,13 @@
         <hite-form-item label="标签名称" prop="label">
           <hite-input v-model="addForm.label" maxlength="50" placeholder="请输入"></hite-input>
         </hite-form-item>
-        <hite-form-item label="标记" prop="flag">
+        <!-- <hite-form-item label="标记" prop="flag">
           <hite-select v-model="addForm.flag" :options="flagOptions" disabled></hite-select>
         </hite-form-item>
         <hite-form-item label="描述" prop="description">
           <hite-input type="textarea" :rows="2" v-model="addForm.description" maxlength="500"
             placeholder="请输入"></hite-input>
-        </hite-form-item>
+        </hite-form-item> -->
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="cancelDialogAdd">取消</hite-button>
