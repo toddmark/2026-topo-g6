@@ -8,6 +8,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 /**
  * docs:
  * https://panjiachen.github.io/vue-element-admin-site/feature/component/rich-editor.html#tinymce
@@ -16,6 +17,7 @@
 import plugins from './plugins'
 import toolbar from './toolbar'
 import load from './dynamicLoadScript'
+import { body_class, themeMap } from './config'
 
 // why use this cdn, detail see https://github.com/PanJiaChen/tinymce-all-in-one
 // const tinymceCDN = 'https://cdn.jsdelivr.net/npm/tinymce-all-in-one@4.9.3/tinymce.min.js'
@@ -76,6 +78,9 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      theme: state => state.app.theme
+    }),
     containerWidth() {
       const width = this.width
       if (/^[\d]+(\.[\d]+)?$/.test(width)) { // matches `100`, `'100'`
@@ -89,6 +94,11 @@ export default {
       if (!this.hasChange && this.hasInit) {
         this.$nextTick(() =>
           window.tinymce.get(this.tinymceId).setContent(val || ''))
+      }
+    },
+    theme: {
+      handler(val) {
+        this.changeTheme(val);
       }
     }
   },
@@ -122,6 +132,8 @@ export default {
     },
     initTinymce() {
       const _this = this
+      const { theme } = this;
+      const themeCfg = themeMap[theme];
       window.tinymce.init({
         // mode : "specific_textareas",
         // editor_selector : "mceEditor",
@@ -129,7 +141,7 @@ export default {
         language: this.languageTypeList['zh'],
         height: this.height,
         readonly : this.isReadOnly,
-        body_class: 'panel-body ',
+        body_class,
         object_resizing: false,
         toolbar: this.toolbar.length > 0 ? this.toolbar : toolbar,
         menubar: this.menubar,
@@ -162,7 +174,8 @@ export default {
         // it will try to keep these URLs intact
         // https://www.tiny.cloud/docs-3x/reference/configuration/Configuration3x@convert_urls/
         // https://stackoverflow.com/questions/5196205/disable-tinymce-absolute-to-relative-url-conversions
-        convert_urls: false
+        convert_urls: false,
+        ...themeCfg,
         // 整合七牛上传
         // images_dataimg_filter(img) {
         //   setTimeout(() => {
@@ -216,7 +229,14 @@ export default {
     },
     imageSuccessCBK(arr) {
       arr.forEach(v => window.tinymce.get(this.tinymceId).insertContent(`<img class="wscnph" src="${v.url}" >`))
-    }
+    },
+    // 切换主题
+    changeTheme() {
+      // 先销毁
+      this.destroyTinymce();
+      // 再重新初始化，来进行主题设置
+      this.initTinymce();
+    },
   }
 }
 </script>

@@ -17,8 +17,6 @@ export default {
     return {
       // tinymce加载标识
       tinymceLoading: true,
-      // tinymce有bug，需要手动刷新
-      showTinymce: true,
       // “标记”选项
       flagOptions: [
         {
@@ -84,12 +82,6 @@ export default {
   },
   mounted() {
     this.formBeforeEdit = JSON.stringify(this.form)
-  },
-  activated() {
-    this.showTinymce = true;
-  },
-  deactivated() {
-    this.showTinymce = false;
   },
   methods: {
     queryDetail(id) {
