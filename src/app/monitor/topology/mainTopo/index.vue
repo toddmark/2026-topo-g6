@@ -507,6 +507,7 @@ export default {
       // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
+        this.changeLoading();
         if (res.status === 200) {
           this.unSaveChange = false;
           this.$message.success("保存成功");
