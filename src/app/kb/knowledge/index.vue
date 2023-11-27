@@ -35,7 +35,7 @@
 <script src="./index.js">
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   .person-container {
     .node-btns {
       font-size: 16px;
@@ -44,5 +44,13 @@
       }
     }
        
+    ::v-deep {
+      .btn-group {
+        margin: 0;
+        & > div {
+          margin-bottom: 10px;
+        }
+      }
+    }
   }
 </style>
