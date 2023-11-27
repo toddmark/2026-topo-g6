@@ -80,7 +80,7 @@ export default {
       val.forEach(v => {
         this.orderItemOptions.push({
           label: v.label,
-          value: v.indicatorId + '#' + v.name
+          value: v.indicatorName + '#' + v.name
         })
       })
       if(this.orderItemOptions.length > 0 && this.orderItemOptions.findIndex(o => o.value == this.form.orderItem) < 0) {
@@ -166,6 +166,7 @@ export default {
           const metricsItemsColumns = res.data.items.filter(item => item.isPerformance)
           this.indicatorItemsPage = metricsItemsColumns && metricsItemsColumns.length > 0? metricsItemsColumns.map(item => ({
             indicatorId: res.data.id,
+            indicatorName: res.data.name,
             indicatorLabel: res.data.label,
             id: item.id,
             name: item.name,
@@ -210,20 +211,17 @@ export default {
       }
       const itemObj = {}
       this.form.selIndicatorItemsPage.forEach(item => {
-        if(!itemObj[item.indicatorId]) {
-          itemObj[item.indicatorId] = []
+        if(!itemObj[item.indicatorName]) {
+          itemObj[item.indicatorName] = []
         }
-        // if(!itemObj[item.indicatorId].includes(item.name)) {
-        //   itemObj[item.indicatorId].push(item)
-        // }
-        if(itemObj[item.indicatorId].findIndex(io => io.name == item.name) < 0) {
-          itemObj[item.indicatorId].push(item)
+        if(itemObj[item.indicatorName].findIndex(io => io.name == item.name) < 0) {
+          itemObj[item.indicatorName].push(item)
         }
       })
       this.form.showItems = {}
       this.form.showItemsArray = []
-      for(let [indicatorId, indicatorItems] of Object.entries(itemObj)) {
-        this.form.showItems[indicatorId] = indicatorItems.map(e => e.name).join(',')
+      for(let [indicatorName, indicatorItems] of Object.entries(itemObj)) {
+        this.form.showItems[indicatorName] = indicatorItems.map(e => e.name).join(',')
         this.form.showItemsArray.push(...indicatorItems)
       }
       this.newMetricsVisible = false
@@ -287,16 +285,16 @@ export default {
       }
     },
     closeShowItems(param) {
-      for(let [indicatorId, itemNames] of Object.entries(this.form.showItems)) {
-        if(indicatorId == param.indicatorId) {
+      for(let [indicatorName, itemNames] of Object.entries(this.form.showItems)) {
+        if(indicatorName == param.indicatorName) {
           const nameArr = itemNames.split(',')
           const index = nameArr.findIndex(name => name == param.name)
           if(index >= 0) {
             nameArr.splice(index, 1)
             if(nameArr.length == 0) {
-              Reflect.deleteProperty(this.form.showItems, indicatorId)
+              Reflect.deleteProperty(this.form.showItems, indicatorName)
             } else {
-              this.form.showItems[indicatorId] = nameArr.join(',')
+              this.form.showItems[indicatorName] = nameArr.join(',')
             }
           }
           break

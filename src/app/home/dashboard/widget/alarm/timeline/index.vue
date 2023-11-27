@@ -878,6 +878,7 @@
           }
           .alarm-item-body {
             flex: 1;
+            overflow: hidden;
             padding-bottom: 13px;
             .head-top {
               display: inline-block;

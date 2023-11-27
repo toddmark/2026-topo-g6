@@ -44,12 +44,12 @@
           showIndex: true,
         },
         tableConfigColumns: [
-          { name: "linkName", label: "链路名称", width:180 },
-          { name: "leftResourceLabel", label: "起始设备", width:150 },
-          { name: "leftPortName", label: "起始端口", width:100 },
-          { name: "rightResourceLabel", label: "终点设备", width:150 },
-          { name: "rightPortName", label: "终点端口", width:100 },
-          { name: "bandWidth", label: "带宽(M)", type:"template", width:120 },
+          { name: "linkName", label: "链路名称", width:180, sortable:'auto' },
+          { name: "leftResourceLabel", label: "起始设备", width:150, sortable:'auto' },
+          { name: "leftPortName", label: "起始端口", width:100, sortable:'auto' },
+          { name: "rightResourceLabel", label: "终点设备", width:150, sortable:'auto' },
+          { name: "rightPortName", label: "终点端口", width:100, sortable:'auto' },
+          { name: "bandWidth", label: "带宽(M)", type:"template", width:120, sortable:'auto' },
         ],
         showTable: true,
       }
@@ -77,7 +77,7 @@
           topN: this.settingData.topN,
           orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
-          "indicatorId":5
+          name: this.settingData.indicatorName
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0].linkData != null? res.data[0].linkData: []
@@ -88,6 +88,7 @@
                   name: p.name,
                   label: p.label + (p.unit != null && p.unit != ''? '(' + p.unit + ')': ''),
                   width: 120,
+                  sortable: 'auto',
                   type: p.dict != null && p.dict != ''? 'enum': 'text',
                   enum: p.dict != null && p.dict != ''? p.dict: undefined
                 })
