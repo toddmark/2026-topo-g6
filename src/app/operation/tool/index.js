@@ -93,9 +93,7 @@ export default {
       this.act.started = false;      
     },
     onMsg(msg){
-      debugger;
-      let data = JSON.parse(msg);
-      this.addMessage(data.content);
+      this.addMessage(msg);
     },
     addMessage(message){
       this.act.messages.push(message);
@@ -107,7 +105,7 @@ export default {
       this.act.started = false;
       this.act.messages.splice(0, this.act.messages.length);
 
-      toolExecutor.disconnect;
+      toolExecutor.disconnect();
     },
   },
 };
