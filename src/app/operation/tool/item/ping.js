@@ -15,18 +15,14 @@ export default {
       type: Object,
       require: true
     },
+    started:{
+      default: false
+    },
     messages: {
     }
   },
   data() {
     return {
-      started: false,
-      act:{
-        tool: {},
-        visible: false,
-        params: {},
-      },
-      samplingId: null
     }
   },
   watch: {

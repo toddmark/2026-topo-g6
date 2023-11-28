@@ -3,7 +3,7 @@
     <hite-row :span="24" :gutter="20" style="margin-right: 25px">
       <hite-col :span="12">
         <hite-form-item label="采集器">
-          <sampling-select v-model="samplingId"></sampling-select>
+          <sampling-select v-model="params.samplingId"></sampling-select>
         </hite-form-item>
       </hite-col>
     </hite-row>

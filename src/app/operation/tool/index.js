@@ -7,7 +7,8 @@ const parmsMap = {
     ipAddress: "",
     packageTimeout: 1,
     packageSize: 50,
-    packageCount: 5
+    packageCount: 5,
+    samplingId: null
   }
 }
 
@@ -33,7 +34,6 @@ export default {
         started: false,
         messages: []
       },
-      samplingId: null
     }
   },
   watch: {
@@ -81,7 +81,7 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      toolExecutor.connect(this.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
+      toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
     },
     connected(){
       this.addMessage("开始执行!");
