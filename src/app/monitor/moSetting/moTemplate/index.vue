@@ -183,7 +183,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%">
-      <div class="dialog-wrapper" v-if="dialogRulesVisible">
+      <div class="dialog-wrapper rule-select" v-if="dialogRulesVisible">
         <div class="dialog-table">
           <hite-main-table ref="selectRulesTable" v-model="selectRulesTableConfig" :page="selectRulesPage" @load="getRulesPage">
             <template v-slot:row="data">
@@ -417,6 +417,21 @@
     }
   }
   .right-flexible-wrapper {
+    .urgency {
+      color: #F84040;
+    }
+    .senior {
+      color: #AC2DE9;
+    }
+    .lurgency {
+      color: #F88240;
+    }
+    .general {
+      color: #F2EB40;
+    }
+    .hint {
+      color: #44B2FF;
+    }
   }
   .to-add-btn {
     z-index: 999;
@@ -491,6 +506,23 @@
         }
       }
     }
+  }
+}
+.rule-select {
+  .urgency {
+    color: #F84040;
+  }
+  .senior {
+    color: #AC2DE9;
+  }
+  .lurgency {
+    color: #F88240;
+  }
+  .general {
+    color: #F2EB40;
+  }
+  .hint {
+    color: #44B2FF;
   }
 }
 </style>
