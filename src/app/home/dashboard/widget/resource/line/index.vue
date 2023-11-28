@@ -68,7 +68,20 @@
                 right: 20,
                 bottom: 20,
               },
-              tooltip: {},
+              tooltip: {
+                show: true,
+                trigger: 'axis',
+                formatter: function(params) {
+                  if(params == null || params.length == 0) {
+                    return ''
+                  }
+                  let str = ''
+                  params.forEach(param => {
+                    str += param.marker + param.name + " : " + param.value + "<br />";
+                  })
+                  return str;
+                }
+              },
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),
