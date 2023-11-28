@@ -36,7 +36,7 @@
     <hite-dialog :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
       <div style="height: 10px"></div>
       <div>
-        <ping-tool v-if="act.tool.type == 'ping'" :params="act.params"></ping-tool>
+        <ping-tool v-if="act.tool.name == 'ping'" :params="act.params" :messages="act.messages"></ping-tool>
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeTool">关闭</el-button>

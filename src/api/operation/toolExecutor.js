@@ -47,7 +47,11 @@ function connect(samplingId, type, scb, fcb, mcb) {
   });
 }
 
+function disconnect() {
+}
+
 export default {
   connect,
   send,
+  disconnect,
 };
