@@ -22,8 +22,8 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="接收时间" prop="time">
-                      <hite-input :value="formatterTime(form.time)" readonly="readonly"></hite-input>
+                    <hite-form-item label="接收时间" prop="collectTime">
+                      <hite-input :value="formatterTime(form.collectTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
