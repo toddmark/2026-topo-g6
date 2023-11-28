@@ -332,6 +332,7 @@ export default {
         this.receiveResult(msg);
       },      
       closeTestDialog() {
+        toolExecutor.disconnect()
         this.dialogTestVisible = false
         this.started = false;
         this.testResult = []
