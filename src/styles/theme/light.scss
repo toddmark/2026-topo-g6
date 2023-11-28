@@ -68,6 +68,10 @@ body.light {
   --el-radio__inner-disabled-checked-bg:#F5F5F5;
   --el-radio__inner-disabled-checked-border: 1px solid #D9D9D9;
 
+  //* checkbox
+  --el-checkbox__input-is-disabled-checkbox__inner-bg: #F5F5F5;
+  --el-checkbox__input-is-disabled-checkbox__inner-border: #D9D9D9;
+
   //* table
   --pagination-before-border-color: #D9D9D9;
   --pagination-color: rgba(38,38,38,0.6);
