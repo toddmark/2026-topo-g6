@@ -295,12 +295,7 @@ export default {
           if (res.status === 200 && data.success === 1) {
             resolve(data);
           } else {
-            let message = res.message;
-
-            if (res.status === 200 && data.success !== 1) {
-              message = data.message;
-            }
-
+            const message = data.message || res.message;
             this.$message.error(message);
           }
         });
