@@ -40,7 +40,7 @@ export default {
     },
     indicatorKey: {
       type: String,
-      default: "id",
+      default: "name",
     },
     indicatorItemKey: {
       type: String,

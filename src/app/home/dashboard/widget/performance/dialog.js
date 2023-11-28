@@ -52,7 +52,7 @@ export default {
           } else if(valueItem.resourceId == null && this.dashboardType == 'dashboard') {
             callback(new Error('有资源漏选！'));
             break;
-          } else if(valueItem.indicatorId == null) {
+          } else if(valueItem.indicatorName == null) {
             callback(new Error('有指标漏选！'));
             break;
           } else if(valueItem.itemName == null || valueItem.itemName == '') {
@@ -154,7 +154,7 @@ export default {
       this.form.indicatorPageSelected.push({
         resourceClass: "",
         resourceId: null,
-        indicatorId: null,
+        indicatorName: "",
         itemName: "",
         key: "",
         unit: "",
@@ -296,22 +296,22 @@ export default {
     },
     indicatorItemChange(row, params) {
       if(params && params.length > 0) {
-        row.indicatorId = params[0].id
+        row.indicatorName = params[0].name
         if(params.length > 1) {
           row.itemName = params[1].name 
           row.config.nameLabel = params[0].label
           row.config.indicatorType = params[0].type
           row.config.itemNameLabel = params[1].label
-          row.config.indicatorItemArr = [row.indicatorId, row.itemName]
+          row.config.indicatorItemArr = [row.indicatorName, row.itemName]
         } else {
           row.itemName = "" 
           row.config.nameLabel = ""
           row.config.indicatorType = ""
           row.config.itemNameLabel = ""
-          row.config.indicatorItemArr = [row.indicatorId]
+          row.config.indicatorItemArr = [row.indicatorName]
         }
       } else {
-        row.indicatorId = null
+        row.indicatorName = ""
         row.itemName =  ""
         row.config.nameLabel = ''
         row.config.indicatorType = ''

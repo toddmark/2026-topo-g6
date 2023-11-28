@@ -101,6 +101,9 @@
           sort: {},
         },
         indicatorItemsChartForm: {
+          resourceClass: '',
+          resourceId: null,
+          indicatorName: '',
           itemName: '',
           itemLabel: '',
           unit: '',
@@ -131,7 +134,7 @@
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
-          indicator: this.settingData.indicator.map(i => i.id).join(','),
+          indicator: this.settingData.indicator.map(i => i.name).join(','),
         }).then(res => {
           if(res.status == 200) {
             this.indicatorPage = res.data
@@ -170,6 +173,7 @@
                         resourceClass: this.settingData.resourceClass,
                         resourceId: this.settingData.resourceId,
                         indicatorId: pageItem.id,
+                        indicatorName: pageItem.name,
                         indicatorLabel: pageItem.label,
                         itemName: i.name,
                         label: i.label,
@@ -207,6 +211,7 @@
                         resourceClass: this.settingData.resourceClass,
                         resourceId: this.settingData.resourceId,
                         indicatorId: pageItem.id,
+                        indicatorName: pageItem.name,
                         indicatorLabel: pageItem.label,
                         itemName: i.name,
                         label: i.label,
@@ -283,6 +288,7 @@
             resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
             indicatorId: pageItem.id,
+            indicatorName: pageItem.name,
             indicatorLabel: pageItem.label,
             itemName: i.name,
             label: i.label,
@@ -296,7 +302,7 @@
       showHistoryChart(row) {
         this.indicatorItemsChartForm.resourceClass = row.resourceClass
         this.indicatorItemsChartForm.resourceId = row.resourceId
-        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.indicatorName = row.indicatorName
         this.indicatorItemsChartForm.itemName = row.itemName
         this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
@@ -306,7 +312,7 @@
       showRealTimeChart(row) {
         this.indicatorItemsChartForm.resourceClass = row.resourceClass
         this.indicatorItemsChartForm.resourceId = row.resourceId
-        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.indicatorName = row.indicatorName
         this.indicatorItemsChartForm.itemName = row.itemName
         this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
