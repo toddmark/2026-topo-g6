@@ -104,18 +104,18 @@
           pageSize: 15,
         },
         physicalColumns: [
-          { name: "ifIndex", label: "端口索引", width: 100 },
-          { name: "ifDescr", label: "端口名称", width: 100 },
-          { name: "vlan", label: "Vlans", width: 100},
-          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100 },
-          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
-          { name: "ifPromiscuousMode", label: "混杂模式", type: "enum", enum: "port_promiscuous_mode", width: 100 },
-          { name: "ifLinkUpDownTrapEnable", label: "接收Trap开启", type: "enum", enum: "port_trap_enable", width: 130 },
-          { name: "ifSpeed", label: "带宽", width: 80 },
-          { name: "bwUsage", label: "负载", width: 100 },
-          { name: "flowRate", label: "流量速率", width: 100 },
-          { name: "per", label: "丢包率", width: 100 },
-          { name: "ber", label: "误码率", width: 100 },
+          { name: "ifIndex", label: "端口索引", width: 100, sortable:"auto" },
+          { name: "ifDescr", label: "端口名称", width: 100, sortable:"auto" },
+          { name: "vlan", label: "Vlans", width: 100, sortable:"auto" },
+          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100, sortable:"auto" },
+          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100, sortable:"auto" },
+          { name: "ifPromiscuousMode", label: "混杂模式", type: "enum", enum: "port_promiscuous_mode", width: 100, sortable:"auto" },
+          { name: "ifLinkUpDownTrapEnable", label: "接收Trap开启", type: "enum", enum: "port_trap_enable", width: 130, sortable:"auto" },
+          { name: "ifSpeed", label: "带宽", width: 80, sortable:"auto" },
+          { name: "bwUsage", label: "负载", width: 100, sortable:"auto" },
+          { name: "flowRate", label: "流量速率", width: 100, sortable:"auto" },
+          { name: "per", label: "丢包率", width: 100, sortable:"auto" },
+          { name: "ber", label: "误码率", width: 100, sortable:"auto" },
         ],
         physicalPage: [],
         physicalPageCopy: [],
@@ -129,18 +129,18 @@
           pageSize: 15,
         },
         sfpColumns: [
-          { name: "id", label: "标识", width: 80 },
-          { name: "mediaType", label: "介质类型", type: "enum", enum: "sfp_media_type", width: 100 },
-          { name: "connector", label: "连接器类型", type: "enum", enum: "sfp_connector_type", width: 110},
-          { name: "vendorOUI", label: "供应商标识", width: 110 },
-          { name: "vendorName", label: "供应商名称", width: 110 },
-          { name: "pn", label: "原厂部件号", width: 110 },
-          { name: "partRev", label: "原厂修订号", width: 110 },
-          { name: "sn", label: "序列号", width: 100 },
-          { name: "dateCode", label: "日期代码", width: 100 },
-          { name: "infoVersion", label: "版本", width: 80 },
-          { name: "infoPartNumber", label: "部件号", width: 100 },
-          { name: "infoPartId", label: "部件标识", width: 100 },
+          { name: "id", label: "标识", width: 80, sortable:"auto" },
+          { name: "mediaType", label: "介质类型", type: "enum", enum: "sfp_media_type", width: 100, sortable:"auto" },
+          { name: "connector", label: "连接器类型", type: "enum", enum: "sfp_connector_type", width: 110, sortable:"auto" },
+          { name: "vendorOUI", label: "供应商标识", width: 110, sortable:"auto" },
+          { name: "vendorName", label: "供应商名称", width: 110, sortable:"auto" },
+          { name: "pn", label: "原厂部件号", width: 110, sortable:"auto" },
+          { name: "partRev", label: "原厂修订号", width: 110, sortable:"auto" },
+          { name: "sn", label: "序列号", width: 100, sortable:"auto" },
+          { name: "dateCode", label: "日期代码", width: 100, sortable:"auto" },
+          { name: "infoVersion", label: "版本", width: 80, sortable:"auto" },
+          { name: "infoPartNumber", label: "部件号", width: 100, sortable:"auto" },
+          { name: "infoPartId", label: "部件标识", width: 100, sortable:"auto" },
         ],
         sfpPage: [],
         sfpPageCopy: [],
@@ -154,10 +154,10 @@
           pageSize: 15,
         },
         logicColumns: [
-          { name: "ifIndex", label: "索引", width: 80 },
-          { name: "ifDescr", label: "端口名称", width: 120 },
-          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100 },
-          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
+          { name: "ifIndex", label: "索引", width: 80, sortable:"auto" },
+          { name: "ifDescr", label: "端口名称", width: 120, sortable:"auto" },
+          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100, sortable:"auto" },
+          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100, sortable:"auto" },
         ],
         logicPage: [],
         logicPageCopy: [],
@@ -283,13 +283,13 @@
         if(page.length > 0) {
           page.sort((a, b) => {
             if(orderRank === 'desc') {
-              if(Number.isNaN(b[orderColName])) {
+              if(Number.isNaN(Number(b[orderColName]))) {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
               } else {
                 return b[orderColName] - a[orderColName]
               }
             } else {
-              if(Number.isNaN(a[orderColName])) {
+              if(Number.isNaN(Number(a[orderColName]))) {
                 return (a[orderColName] + '').localeCompare(b[orderColName] + '')
               } else {
                 return a[orderColName] - b[orderColName]

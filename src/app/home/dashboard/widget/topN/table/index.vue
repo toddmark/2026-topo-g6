@@ -40,8 +40,8 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "label", label: "名称", width:120 },
-            { name: "value", label: "值", type:"template", width:120 }
+            { name: "label", label: "名称", width:120, sortable:"auto" },
+            { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
           ],
           tableHeight: undefined,
           showIndex: true,

@@ -83,10 +83,10 @@
           pageSize: 15,
         },
         linkColumns: [
-          { name: "leftPortName", label: "本机端口", width: 100 },
-          { name: "rightResourceName", label: "对端设备名称", width: 100 },
-          { name: "rightIp", label: "对端设备IP", width: 100},
-          { name: "rightPortName", label: "对端设备端口", width: 100 },
+          { name: "leftPortName", label: "本机端口", width: 100, sortable:"auto" },
+          { name: "rightResourceName", label: "对端设备名称", width: 100, sortable:"auto" },
+          { name: "rightIp", label: "对端设备IP", width: 100, sortable:"auto" },
+          { name: "rightPortName", label: "对端设备端口", width: 100, sortable:"auto" },
         ],
         linkPage: [],
         sourceTableConfig: {
@@ -99,16 +99,16 @@
           pageSize: 15,
         },
         sourceColumns: [
-          { name: "ifIndex", label: "本地端口", width: 100 },
-          { name: "chassisIdSubtype", label: "设备标识类型", type: "enum", enum: "lldp_chassis_subtype", width: 130 },
-          { name: "chassisId", label: "设备标识", width: 100 },
-          { name: "portIdSubtype", label: "端口标识类型", type: "enum", enum: "lldp_port_subtype", width: 130 },
-          { name: "portId", label: "端口标识", width: 100 },
-          { name: "portDesc", label: "端口描述", width: 100 },
-          { name: "sysName", label: "系统名", width: 100 },
-          { name: "sysDesc", label: "系统描述", width: 100 },
-          { name: "sysCapSupported", label: "系统能力支持", width: 130 },
-          { name: "sysCapEnabled", label: "系统能力使能", width: 130 },
+          { name: "ifIndex", label: "本地端口", width: 100, sortable:"auto" },
+          { name: "chassisIdSubtype", label: "设备标识类型", type: "enum", enum: "lldp_chassis_subtype", width: 130, sortable:"auto" },
+          { name: "chassisId", label: "设备标识", width: 100, sortable:"auto" },
+          { name: "portIdSubtype", label: "端口标识类型", type: "enum", enum: "lldp_port_subtype", width: 130, sortable:"auto" },
+          { name: "portId", label: "端口标识", width: 100, sortable:"auto" },
+          { name: "portDesc", label: "端口描述", width: 100, sortable:"auto" },
+          { name: "sysName", label: "系统名", width: 100, sortable:"auto" },
+          { name: "sysDesc", label: "系统描述", width: 100, sortable:"auto" },
+          { name: "sysCapSupported", label: "系统能力支持", width: 130, sortable:"auto" },
+          { name: "sysCapEnabled", label: "系统能力使能", width: 130, sortable:"auto" },
         ],
         sourcePage: [],
         linkOrderColName: null,
@@ -199,13 +199,13 @@
         if(page.length > 0) {
           page.sort((a, b) => {
             if(orderRank === 'desc') {
-              if(Number.isNaN(b[orderColName])) {
+              if(Number.isNaN(Number(b[orderColName]))) {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
               } else {
                 return b[orderColName] - a[orderColName]
               }
             } else {
-              if(Number.isNaN(a[orderColName])) {
+              if(Number.isNaN(Number(a[orderColName]))) {
                 return (a[orderColName] + '').localeCompare(b[orderColName] + '')
               } else {
                 return a[orderColName] - b[orderColName]

@@ -108,7 +108,8 @@
                   label: metricsItem && metricsItem.unit? item[1] + '('+ metricsItem.unit +')': item[1], 
                   width: 100,
                   type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
-                  enum: metricsItem && metricsItem.dict? metricsItem.dict: ''
+                  enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
+                  sortable:"auto"
                 }
               })
               this.page = res.data[0].objectList
@@ -150,13 +151,13 @@
         if(this.pageCopy.length > 0) {
           this.pageCopy.sort((a, b) => {
             if(orderRank === 'desc') {
-              if(Number.isNaN(b[orderColName])) {
+              if(Number.isNaN(Number(b[orderColName]))) {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
               } else {
                 return b[orderColName] - a[orderColName]
               }
             } else {
-              if(Number.isNaN(a[orderColName])) {
+              if(Number.isNaN(Number(a[orderColName]))) {
                 return (a[orderColName] + '').localeCompare(b[orderColName] + '')
               } else {
                 return a[orderColName] - b[orderColName]

@@ -328,13 +328,13 @@
         })
         orderColName && this.pageObjArr.length > 0 && this.pageObjArr.sort((a, b) => {
           if(orderRank === 'desc') {
-            if(Number.isNaN(b.vlanIdPage[0][orderColName])) {
+            if(Number.isNaN(Number(b.vlanIdPage[0][orderColName]))) {
               return (b.vlanIdPage[0][orderColName] + '').localeCompare(a.vlanIdPage[0][orderColName] + '')
             } else {
               return b.vlanIdPage[0][orderColName] - a.vlanIdPage[0][orderColName]
             }
           } else {
-            if(Number.isNaN(a.vlanIdPage[0][orderColName])) {
+            if(Number.isNaN(Number(a.vlanIdPage[0][orderColName]))) {
               return (a.vlanIdPage[0][orderColName] + '').localeCompare(b.vlanIdPage[0][orderColName] + '')
             } else {
               return a.vlanIdPage[0][orderColName] - b.vlanIdPage[0][orderColName]
