@@ -480,6 +480,11 @@ aside {
         &.el-tooltip {
           width: 100% !important;
         }
+        .col-template {
+          > div {
+            display: contents;
+          }
+        }
       }
     }
 

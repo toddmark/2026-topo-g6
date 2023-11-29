@@ -92,7 +92,7 @@ export default {
         for (let column of columns) {
           if (column.enum != undefined && column.enum != "") {
             this.enumMap[column.name] = column.enum;
-          } else if (column.type === 'enum' && column.options != undefined && column.options.length > 0) {
+          } else if (column.options != undefined && column.options.length > 0) {
             this.optionMap[column.name] = column.options
           }
           if (column.search === false || column.search === "false") {

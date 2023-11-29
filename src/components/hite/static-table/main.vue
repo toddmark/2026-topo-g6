@@ -13,6 +13,7 @@
         :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
         @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" :header-cell-class-name="headerCellClassNameFun"
+        :cell-style="config.cellStyleFun? config.cellStyleFun: null"
         row-class-name="rowClassName" cell-class-name="cellClassName" class="static-table-wrapper"
         :span-method="config.spanMethod"
         v-if="config.columns && config.columns.length > 0">
@@ -30,7 +31,7 @@
           </el-table-column>
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'template' && column.type != 'input'" v-if="column.hidden != true" :key="index"
+          <el-table-column :show-overflow-tooltip="column.type != 'input'" v-if="column.hidden != true" :key="index"
             :sortable="column.sortable == 'auto'? true : ( column.sortable == false ? false: 'custom')" :prop="column.name" :fixed="column.fixed"
             :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
             :type="column.type == 'expand' ? 'expand' : null" :class-name="(column.type === 'router' && !$$dialogOpen)? 'router-tool-tip-color': ''">
@@ -51,7 +52,7 @@
               <span v-else-if="column.type === 'router'">
                 <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</span>
               </span>
-              <span v-else-if="column.type === 'template'">
+              <span v-else-if="column.type === 'template'" class="col-template">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
                   v-bind:cell="getCellValue(scope.row, column.name)" v-bind:index="scope.rowIndex"></slot>
               </span>
