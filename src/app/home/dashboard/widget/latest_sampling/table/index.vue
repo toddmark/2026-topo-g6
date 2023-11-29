@@ -72,11 +72,11 @@
           selectMode: false,
           columns:[
             { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-            { name: "name", label: "采集指标标识", width:100},
-            { name: "label", label: "采集指标名称", width:100, type:"template" },
-            { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:80},
-            { name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width:80},
-            { name: "intervalTime", label: "最近采集时间", type: Date, width:120}
+            { name: "name", label: "采集指标标识", width:100, sortable:"auto"},
+            { name: "label", label: "采集指标名称", width:100, type:"template", sortable:"auto" },
+            { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:80, sortable:"auto"},
+            { name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width:80, sortable:"auto"},
+            { name: "intervalTime", label: "最近采集时间", type: Date, width:120, sortable:"auto"}
           ],
           tableHeight: undefined,
           sort: { column: 'intervalTime',order: 'desc'},
@@ -85,11 +85,11 @@
         indicatorItemsTableConfig: {
           selectMode: false,
           columns: [
-            { name: "itemName", label: "指标项标识", width: 100 },
-            { name: "label", label: "指标项名称", width: 100 },
-            { name: "unit", label: "单位", width: 60, widthFixed:true },
-            { name: "preValue", label: "上一次取值", width: 100 },
-            { name: "lastValue", label: "最近采集值", width: 100 },
+            { name: "itemName", label: "指标项标识", width: 100, sortable:"auto" },
+            { name: "label", label: "指标项名称", width: 100, sortable:"auto" },
+            { name: "unit", label: "单位", width: 70, widthFixed:true, sortable:"auto" },
+            { name: "preValue", label: "上一次取值", width: 100, sortable:"auto" },
+            { name: "lastValue", label: "最近采集值", width: 100, sortable:"auto" },
           ],
           operation: {
             width: 80,
@@ -101,6 +101,9 @@
           sort: {},
         },
         indicatorItemsChartForm: {
+          resourceClass: '',
+          resourceId: null,
+          indicatorName: '',
           itemName: '',
           itemLabel: '',
           unit: '',
@@ -131,7 +134,7 @@
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
-          indicator: this.settingData.indicator.map(i => i.id).join(','),
+          indicator: this.settingData.indicator.map(i => i.name).join(','),
         }).then(res => {
           if(res.status == 200) {
             this.indicatorPage = res.data
@@ -170,6 +173,7 @@
                         resourceClass: this.settingData.resourceClass,
                         resourceId: this.settingData.resourceId,
                         indicatorId: pageItem.id,
+                        indicatorName: pageItem.name,
                         indicatorLabel: pageItem.label,
                         itemName: i.name,
                         label: i.label,
@@ -207,6 +211,7 @@
                         resourceClass: this.settingData.resourceClass,
                         resourceId: this.settingData.resourceId,
                         indicatorId: pageItem.id,
+                        indicatorName: pageItem.name,
                         indicatorLabel: pageItem.label,
                         itemName: i.name,
                         label: i.label,
@@ -243,13 +248,13 @@
         if(this.indicatorPage.length > 0) {
           this.indicatorPage.sort((a, b) => {
             if(orderRank === 'desc') {
-              if(Number.isNaN(b[orderColName])) {
+              if(Number.isNaN(Number(b[orderColName]))) {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
               } else {
                 return b[orderColName] - a[orderColName]
               }
             } else {
-              if(Number.isNaN(a[orderColName])) {
+              if(Number.isNaN(Number(a[orderColName]))) {
                 return (a[orderColName] + '').localeCompare(b[orderColName] + '')
               } else {
                 return a[orderColName] - b[orderColName]
@@ -283,6 +288,7 @@
             resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
             indicatorId: pageItem.id,
+            indicatorName: pageItem.name,
             indicatorLabel: pageItem.label,
             itemName: i.name,
             label: i.label,
@@ -296,7 +302,7 @@
       showHistoryChart(row) {
         this.indicatorItemsChartForm.resourceClass = row.resourceClass
         this.indicatorItemsChartForm.resourceId = row.resourceId
-        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.indicatorName = row.indicatorName
         this.indicatorItemsChartForm.itemName = row.itemName
         this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
@@ -306,7 +312,7 @@
       showRealTimeChart(row) {
         this.indicatorItemsChartForm.resourceClass = row.resourceClass
         this.indicatorItemsChartForm.resourceId = row.resourceId
-        this.indicatorItemsChartForm.indicatorId = row.indicatorId
+        this.indicatorItemsChartForm.indicatorName = row.indicatorName
         this.indicatorItemsChartForm.itemName = row.itemName
         this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit

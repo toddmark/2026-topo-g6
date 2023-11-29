@@ -75,16 +75,16 @@
     methods: {
       init() {
         widgetService.queryWidgetByName('performance', {
-          "beginTime": this.form.beginTime,
-          "endTime": this.form.endTime,
-          "indicatorParams": [{
+          beginTime: this.form.beginTime,
+          endTime: this.form.endTime,
+          indicatorParams: [{
             resourceClass: this.data.resourceClass,
             resourceId: this.data.resourceId,
-            indicatorId: this.data.indicatorId,
+            name: this.data.indicatorName,
             itemName: this.data.itemName,
             alias: this.data.alias,
             unit: this.data.unit,
-            key: this.data.key
+            key: this.data.keyValue
           }]
         }).then(res => {
           if(res.status == 200) {
@@ -155,7 +155,8 @@
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
-                padding: [0, 10, 0, 0]
+                padding: [0, 10, 0, 0],
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               },
               nameGap: 15,
               position: 'left',
@@ -178,6 +179,7 @@
                 }
               },
               axisLabel: {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                 formatter: value => {
                   if(parseFloat(value).toString() === "NaN") {
                     return value
@@ -192,6 +194,7 @@
               seriesData.push({
                 type: 'line',
                 name: JSON.parse(this.chartData[i].config).alias,
+                smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
                   color: this.$$colors[i]
@@ -230,6 +233,9 @@
                         type: 'value',
                         name: item.unit,
                         nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
                         position: 'right',
                         offset : 50 * (unitIndx - 1),
                         axisLine: {
@@ -251,6 +257,7 @@
                           }
                         },
                         axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                           formatter: value => {
                             if(parseFloat(value).toString() === "NaN") {
                               return value
@@ -270,6 +277,9 @@
                         type: 'value',
                         name: item.unit,
                         nameLocation: 'end',
+                        nameTextStyle: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        },
                         position: 'right',
                         offset : 50 * (unitIndx - 1),
                         axisLine: {
@@ -291,6 +301,7 @@
                           }
                         },
                         axisLabel: {
+                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                           formatter: value => {
                             if(parseFloat(value).toString() === "NaN") {
                               return value
@@ -305,8 +316,9 @@
                     }
                   }
                   seriesData.push({
-                    name: JSON.parse(item.config).alias,
                     type: 'line',
+                    name: JSON.parse(item.config).alias,
+                    smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
                       color: this.$$colors[index]
@@ -339,18 +351,22 @@
             }
             this.options = {
               tooltip: {
+                show: true,
+                trigger: 'axis',
                 formatter: function(params) {
-                  if(params == null) {
+                  if(params == null || params.length == 0) {
                     return ''
                   }
-                  let str = utils.timestampToString(params.value[0], 'MM-dd HH:mm') + "<br />";
-                  str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.value[1] + (params.value[2] != null? params.value[2]: '') + "<br />";
+                  let str = ''
+                  str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
+                  params.forEach(param => {
+                    str += param.marker + param.seriesName + " : " + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
+                  })
                   return str;
                 }
               },
               legend: {
                 type: 'scroll',
-                right: 150,
                 // padding: [2, 50],
                 show: true,
                 data: legendData
@@ -377,8 +393,13 @@
                 data: xAxisArr,
                 min: this.form.beginTime,
                 max: this.form.endTime,
+                axisLine: {
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 axisLabel: {
-                  // formatter: '{MM}-{dd} {hh}:{mm}'
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   formatter: function (value, index) {
                       return utils.timestampToString(value, 'MM-dd HH:mm')
                   }
@@ -395,16 +416,16 @@
       },
       repaitChart() {
         widgetService.queryWidgetByName('performance', {
-          "beginTime": this.form.beginTime,
-          "endTime": this.form.endTime,
-          "indicatorParams": [{
+          beginTime: this.form.beginTime,
+          endTime: this.form.endTime,
+          indicatorParams: [{
             resourceClass: this.data.resourceClass,
             resourceId: this.data.resourceId,
-            indicatorId: this.data.indicatorId,
+            name: this.data.indicatorName,
             itemName: this.data.itemName,
             alias: this.data.alias,
             unit: this.data.unit,
-            key: this.data.key
+            key: this.data.keyValue
           }]
         }).then(res => {
           if(res.status == 200) {
@@ -674,7 +695,6 @@
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData
-            console.log('repaitChart this.options:', this.options);
             this.myChart.setOption(this.options, true)
           } else {
             this.$message.error(res.message);
@@ -768,6 +788,7 @@
       height: 32px;
       margin-top: 8px;
       margin-bottom: 8px;
+      padding-left: 20px;
       .date-picker {
         height: 32px;
         line-height: 24px;

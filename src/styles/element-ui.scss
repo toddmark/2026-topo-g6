@@ -450,9 +450,9 @@
 // 常态checkbox
 .el-checkbox {
   .el-checkbox__inner {
-    background: $checkbox-color;
+    background: var(--headerCellClassName-checkbox__inner-bg);
     border-radius: 2px 2px 2px 2px;
-    border: 1px solid $main-border-color;
+    border: 1px solid var(--basic-border-color);
 
     &::after {
       border-color: $checkbox-before-after-color;
@@ -460,13 +460,13 @@
   }
 
   .el-checkbox__input.is-checked .el-checkbox__inner {
-    background-color: $input-active-color;
-    border-color: $input-active-color;
+    background-color: var(--headerCellClassName-is-checked-checkbox__inner-bg);
+    border-color: var(--headerCellClassName-is-checked-checkbox__inner-border);
   }
 
   .el-checkbox__input.is-indeterminate .el-checkbox__inner {
-    background-color: $input-active-color;
-    border-color: $input-active-color;
+    background-color: var(--headerCellClassName-is-checked-checkbox__inner-bg);
+    border-color: var(--headerCellClassName-is-checked-checkbox__inner-border);
 
     &::before {
       background-color: $checkbox-before-after-color;
@@ -474,30 +474,32 @@
     }
   }
 
-  // 禁止态checkbox
-  .el-checkbox__input.is-disabled .el-checkbox__inner {
-    background-color: #C3C3C3;
-    border-color: #7B7B7B;
+  .el-checkbox__input.is-focus .el-checkbox__inner {
+    border-color: var(--input__inner-focus-border);
   }
 
-  .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
-    background-color: $checkbox-disabled-color;
-    border-color: $checkbox-disabled-color;
-
+  // 禁止态checkbox
+  .el-checkbox__input.is-disabled .el-checkbox__inner {
+    background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-bg);
+    border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+  }
+  .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner, .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
+    background-color: var(--el-radio__inner-disabled-checked-bg);
+    border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
     &::after {
       border-color: $checkbox-disabled-before-after-color;
     }
-  }
-
-  .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
-    background-color: $checkbox-disabled-color;
-    border-color: $checkbox-disabled-color;
-
     &::before {
       background-color: $checkbox-disabled-before-after-color;
       border-color: $checkbox-disabled-before-after-color;
     }
   }
+
+  // .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
+  //   background-color: $checkbox-disabled-color;
+  //   border-color: $checkbox-disabled-color;
+
+  // }
 
   .el-checkbox__label {
     padding-left: 4px;

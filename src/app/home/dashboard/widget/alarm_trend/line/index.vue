@@ -54,10 +54,10 @@
       init() {
         this.getTimeRangeTime(this.settingData)
         widgetService.queryWidgetByName('alarm_trend', {
-          "beginTime": this.beginTime,
-          "endTime": this.endTime,
-          "config": this.settingData,
-           alarmLevel: this.settingData.alarmLevel.join(','),
+          beginTime: this.beginTime,
+          endTime: this.endTime,
+          config: this.settingData,
+          alarmLevel: this.settingData.alarmLevel.join(','),
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
@@ -96,12 +96,17 @@
                 },
               },
               tooltip: {
+                show: true,
+                trigger: 'axis',
                 formatter: function(params) {
-                  if(params == null) {
+                  if(params == null || params.length == 0) {
                     return ''
                   }
-                  let str = utils.timestampToString(params.value[0], 'MM-dd HH:mm') + "<br />";
-                  str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.color+'"></span>' + params.seriesName + " : " + params.value[1] + (params.value[2] != null? params.value[2]: '') + "<br />";
+                  let str = ''
+                  str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
+                  params.forEach(param => {
+                    str += param.marker + param.seriesName + " : " + param.value[1] + (param.value[2] != null? param.value[2]: '') + "<br />";
+                  })
                   return str;
                 }
               },
@@ -118,6 +123,10 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
+                labelFormatter: params => {
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  return str
+                }
               }],
               xAxis: {
                 type: 'time',
@@ -174,10 +183,10 @@
       repaitChart() {
         this.getTimeRangeTime(this.settingData)
         widgetService.queryWidgetByName('alarm_trend', {
-          "beginTime": this.beginTime,
-          "endTime": this.endTime,
-          "config": this.settingData,
-           alarmLevel: this.settingData.alarmLevel.join(','),
+          beginTime: this.beginTime,
+          endTime: this.endTime,
+          config: this.settingData,
+          alarmLevel: this.settingData.alarmLevel.join(','),
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]

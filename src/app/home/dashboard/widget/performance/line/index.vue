@@ -119,20 +119,19 @@
     methods: {
       init() {
         widgetService.queryWidgetByName('performance', {
-          "beginTime": this.beginTime,
-          "endTime": this.endTime,
-          "config": this.settingData,
-          "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
-            "resourceClass": item.resourceClass,
-            "resourceId": item.resourceId,
-            "indicatorId": item.indicatorId,
-            "itemName": item.itemName,
-            "alias": item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
-            "unit": item.unit,
-            "key": item.key,
-            "config": item.config
-            })
-          )
+          beginTime: this.beginTime,
+          endTime: this.endTime,
+          config: this.settingData,
+          indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+            resourceClass: item.resourceClass,
+            resourceId: item.resourceId,
+            name: item.indicatorName,
+            itemName: item.itemName,
+            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            unit: item.unit,
+            key: item.key,
+            config: item.config
+          }))
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0].list
@@ -205,7 +204,6 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              // name: this.form[leftYAxisIndexs[0]].unit,
               name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? this.form[leftYAxisIndexs[0]].unit: '',
               nameLocation: 'end',
               nameTextStyle: {
@@ -286,7 +284,6 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
                         nameTextStyle: {
@@ -331,7 +328,6 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
                         nameTextStyle: {
@@ -484,7 +480,7 @@
                   let str = ''
                   str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                   params.forEach(param => {
-                    str += '<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+param.color+'"></span>' + param.seriesName + " : " + param.value[1] + (param.value[2] != null? param.value[2]: '') + "<br />";
+                    str += param.marker + param.seriesName + " : " + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
                   })
                   return str;
                 }
@@ -542,20 +538,19 @@
       },
       repaitChart() {
         return widgetService.queryWidgetByName('performance', {
-          "beginTime": this.beginTime,
-          "endTime": this.endTime,
-          "config": this.settingData,
-          "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
-            "resourceClass": item.resourceClass,
-            "resourceId": item.resourceId,
-            "indicatorId": item.indicatorId,
-            "itemName": item.itemName,
-            "alias": item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
-            "unit": item.unit,
-            "key": item.key,
-            "config": item.config
-            })
-          )
+          beginTime: this.beginTime,
+          endTime: this.endTime,
+          config: this.settingData,
+          indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+            resourceClass: item.resourceClass,
+            resourceId: item.resourceId,
+            name: item.indicatorName,
+            itemName: item.itemName,
+            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            unit: item.unit,
+            key: item.key,
+            config: item.config
+          }))
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0].list
@@ -627,7 +622,6 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              // name: this.form[leftYAxisIndexs[0]].unit,
               name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? this.form[leftYAxisIndexs[0]].unit: '',
               nameLocation: 'end',
               nameTextStyle: {
@@ -709,7 +703,6 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
                         nameTextStyle: {
@@ -754,7 +747,6 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        // name: item.unit,
                         name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
                         nameLocation: 'end',
                         nameTextStyle: {
@@ -910,8 +902,6 @@
         }
         this.lineTableLock = true
         this.lineTable = 'line'
-        // this.myChart.clear()
-        // this.myChart.setOption(this.options, true)
         this.$nextTick(() => {
           this.repaitChart().then(() => {
             this.lineTableLock = false
@@ -922,20 +912,19 @@
       },
       repaitTable() {
         widgetService.queryWidgetByName(this.tableType == '2'? 'performance_actual':'performance', {
-          "beginTime": this.beginTime,
-          "endTime": this.endTime,
-          "config": this.settingData,
-          "indicatorParams": this.settingData.indicatorPageSelected.map(item => ({
-            "resourceClass": item.resourceClass,
-            "resourceId": item.resourceId,
-            "indicatorId": item.indicatorId,
-            "itemName": item.itemName,
-            "alias": item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
-            "unit": item.unit,
-            "key": item.keyValue,
-            "config": item.config
-            })
-          )
+          beginTime: this.beginTime,
+          endTime: this.endTime,
+          config: this.settingData,
+          indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+            resourceClass: item.resourceClass,
+            resourceId: item.resourceId,
+            name: item.indicatorName,
+            itemName: item.itemName,
+            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            unit: item.unit,
+            key: item.keyValue,
+            config: item.config
+          }))
         }).then(res => {
           if(res.status == 200) {
             this.tableList = res.data[0].list
@@ -995,13 +984,13 @@
         if(this.pageCopy.length > 0) {
           this.pageCopy.sort((a, b) => {
             if(orderRank === 'desc') {
-              if(Number.isNaN(b[orderColName])) {
+              if(Number.isNaN(Number(b[orderColName]))) {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
               } else {
                 return b[orderColName] - a[orderColName]
               }
             } else {
-              if(Number.isNaN(a[orderColName])) {
+              if(Number.isNaN(Number(a[orderColName]))) {
                 return (a[orderColName] + '').localeCompare(b[orderColName] + '')
               } else {
                 return a[orderColName] - b[orderColName]

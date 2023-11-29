@@ -53,9 +53,9 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "vlanId", label: "VlanID", width: 70, sortable: true },
-            { name: "vlanLabel", label: "Vlan名称", width: 100, sortable: true },
-            { name: "status", label: "当前状态", width: 80, type: "enum", enum: "vlan_current_status", sortable: true },
+            { name: "vlanId", label: "VlanID", width: 70, sortable:"auto" },
+            { name: "vlanLabel", label: "Vlan名称", width: 100, sortable:"auto" },
+            { name: "status", label: "当前状态", width: 80, type: "enum", enum: "vlan_current_status", sortable:"auto" },
             { name: "egressPorts", label: "当前端口名称", width: 100, sortable: false },
             { name: "untaggedPorts", label: "UnTagged端口", type: 'template', sortable: false, width: 100 },
           ],
@@ -122,13 +122,13 @@
         })
         orderColName && this.pageObjArr.length > 0 && this.pageObjArr.sort((a, b) => {
           if(orderRank === 'desc') {
-            if(Number.isNaN(b.vlanIdPage[0][orderColName])) {
+            if(Number.isNaN(Number(b.vlanIdPage[0][orderColName]))) {
               return (b.vlanIdPage[0][orderColName] + '').localeCompare(a.vlanIdPage[0][orderColName] + '')
             } else {
               return b.vlanIdPage[0][orderColName] - a.vlanIdPage[0][orderColName]
             }
           } else {
-            if(Number.isNaN(a.vlanIdPage[0][orderColName])) {
+            if(Number.isNaN(Number(a.vlanIdPage[0][orderColName]))) {
               return (a.vlanIdPage[0][orderColName] + '').localeCompare(b.vlanIdPage[0][orderColName] + '')
             } else {
               return a.vlanIdPage[0][orderColName] - b.vlanIdPage[0][orderColName]

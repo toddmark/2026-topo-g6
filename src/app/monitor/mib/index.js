@@ -329,12 +329,10 @@ export default {
         this.started = false; 
       },
       onMsg(msg){
-        let data = JSON.parse(msg);
-        if(data.progress == 'processing') {
-          this.receiveResult(data.content)
-        }
+        this.receiveResult(msg);
       },      
       closeTestDialog() {
+        toolExecutor.disconnect()
         this.dialogTestVisible = false
         this.started = false;
         this.testResult = []

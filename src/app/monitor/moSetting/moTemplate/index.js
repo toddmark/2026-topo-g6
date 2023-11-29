@@ -54,19 +54,18 @@ export default {
         selectMode: "multi",
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-          { name: "indicator", label: "采集指标标识", width:100},
-          { name: "label", label: "采集指标名称", width:120, type:"template" },
-          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
+          { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
+          { name: "label", label: "采集指标名称", width:120, type:"template", sortable:"auto" },
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"}
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-          { name: "indicator", label: "采集指标标识", width:100},
-          { name: "label", label: "采集指标名称", width:120, type:"template" },
-          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
+          { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
+          { name: "label", label: "采集指标名称", width:120, type:"template", sortable:"auto" },
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"}
         ],
         operation:{
           width: 60,
@@ -74,7 +73,6 @@ export default {
             {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.indicatorSetting}
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
       },
       indicatorPage: [],
       tempData: {},
@@ -100,10 +98,10 @@ export default {
       alarmRuleTableConfig: {
         selectMode: false,
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
-          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
+          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80, sortable:"auto"},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       },
@@ -111,9 +109,9 @@ export default {
         selectMode: false,
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
-          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
+          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80, sortable:"auto"},
         ],
         operation:{
           width: 80,

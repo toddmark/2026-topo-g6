@@ -1,6 +1,5 @@
 import toolService from '@/api/operation/toolervice.js';
 import toolExecutor from '@/api/operation/toolExecutor.js';
-import samplingSelect from "@/app/components/sampling-select/index.vue";
 import pingTool from "./item/ping.vue";
 
 const parmsMap = {
@@ -8,7 +7,8 @@ const parmsMap = {
     ipAddress: "",
     packageTimeout: 1,
     packageSize: 50,
-    packageCount: 5
+    packageCount: 5,
+    samplingId: null
   }
 }
 
@@ -32,9 +32,8 @@ export default {
         visible: false,
         params: {},
         started: false,
-        result: ""
+        messages: []
       },
-      samplingId: null
     }
   },
   watch: {
@@ -78,28 +77,15 @@ export default {
       this.act.tool = tool;
       let params = parmsMap[tool.name];
       this.act.params = JSON.parse(JSON.stringify(params));
-      this.act.result = "";
+      this.act.messages.splice(0, this.act.messages.length);
       this.act.visible = true;
     },
     executeTool(){
-      toolExecutor.connect(this.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg)
-      // .then(res => {
-      //   if (res.status == 200) {
-      //     this.addMessage("开始执行!");
-      //     this.act.started = true;
-      //   } else {
-      //     this.addMessage("执行失败:" + res.message);
-      //   }
-      // }).catch(err => {
-      //   this.addMessage("执行失败:" + err);
-      // })
+      toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
     },
     connected(){
       this.addMessage("开始执行!");
       this.act.started = true;
-      
-      // let str = JSON.stringify(this.act.params);
-      // console.log(str);
       toolExecutor.send(this.act.params);
     },
     disconnected(e){
@@ -107,22 +93,19 @@ export default {
       this.act.started = false;      
     },
     onMsg(msg){
-      let data = JSON.parse(msg);
-      this.addMessage(data.content);
+      this.addMessage(msg);
     },
     addMessage(message){
-      this.act.result = this.act.result + '<span style="margin: 16px 0 0 16px;">' + message + "</span><br/>";
-      this.$nextTick(() => {
-        var end = document.getElementById('message_end')
-        end.scrollIntoView();
-      });
+      this.act.messages.push(message);
     },
     closeTool(){
       this.act.visible = false;
       this.act.tool = {};
       this.act.params = {};
       this.act.started = false;
-      this.act.result = "";
+      this.act.messages.splice(0, this.act.messages.length);
+
+      toolExecutor.disconnect();
     },
   },
 };

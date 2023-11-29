@@ -123,7 +123,12 @@
                             </div>
                             <div class="content-item">
                               <label>指标</label>
-                              <span class="text">{{ item.indicatorLabel }}</span>
+                              <span class="text"><hite-input
+                                  v-model="item.indicatorLabel"
+                                  maxlength="20"
+                                  :disabled="true"
+                                ></hite-input>
+                              </span>
                             </div>
                           </div>
                         </div>

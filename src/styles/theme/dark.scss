@@ -68,7 +68,9 @@ body.dark {
   --el-radio__inner-disabled-checked-bg:#5485BF;
   --el-radio__inner-disabled-checked-border: none;
 
-
+  //* checkbox
+  --el-checkbox__input-is-disabled-checkbox__inner-bg: #C3C3C3;
+  --el-checkbox__input-is-disabled-checkbox__inner-border: #7B7B7B;
 
   //* table
   --pagination-before-border-color: #3D4355;

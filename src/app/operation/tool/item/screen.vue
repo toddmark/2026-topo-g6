@@ -9,23 +9,34 @@
 
 <script>
 export default {
-  props:{
-    lines: {
+  props: {
+    messages: {
       type: Array
     }
   },
   data() {
     return {
+      html: ""
     }
   },
   watch: {
+    messages(val) {
+      if (val != null && val.length > 0) {
+        let html = "";
+        for (let line of val) {
+          html = html + '<span style="margin: 16px 0 0 16px;">' + line + "</span><br/>";
+        }
+        this.html = html;
+      }
+      this.$nextTick(() => {
+        var end = document.getElementById('message_end')
+        end.scrollIntoView();
+      });
+    }
   },
   created() {
   },
   computed: {
-    html(){
-      return "";
-    }
   },
 };
 </script>

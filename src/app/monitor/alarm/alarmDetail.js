@@ -175,11 +175,10 @@ export default {
               const indicatorItemName = entry[0]
               const indicatorItemValue = entry[1]
               const indicatorItem = metricsItems.find(c => c.name === indicatorItemName)
-
               this.indicatorItemPage.push({
                 resourceClass: this.form.resourceClass,
                 resourceId: this.form.resourceId,
-                indicatorId: indicatorItem.indicatorId,
+                indicatorName: res.data.name,
                 indicatorLabel: res.data.label,
                 itemName: indicatorItemName,
                 itemLabel: indicatorItem.label,
@@ -302,7 +301,7 @@ export default {
     showRecoverChart(row) {
       this.newMetricsForm.resourceClass = row.resourceClass
       this.newMetricsForm.resourceId = row.resourceId
-      this.newMetricsForm.indicatorId = row.indicatorId
+      this.newMetricsForm.indicatorName = row.indicatorName
       this.newMetricsForm.itemName = row.itemName
       this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: row.indicatorLabel + '-' + row.itemLabel
       this.newMetricsForm.unit = row.unit

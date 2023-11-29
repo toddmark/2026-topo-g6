@@ -3,7 +3,7 @@
     <hite-row :span="24" :gutter="20" style="margin-right: 25px">
       <hite-col :span="12">
         <hite-form-item label="采集器">
-          <sampling-select v-model="samplingId"></sampling-select>
+          <sampling-select v-model="params.samplingId"></sampling-select>
         </hite-form-item>
       </hite-col>
     </hite-row>
@@ -35,12 +35,7 @@
     <hite-row :span="24" :gutter="20" style="margin-right: 25px">
       <hite-col :span="24">
         <hite-form-item label="执行结果">
-          <div style="background-color: rgba(23, 23, 23, 1); height: 250px; width: 100%; overflow:auto;">
-            <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
-                    font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
-                    text-align: left; line-height: 22px;" v-html="act.result"></span>
-            <div id="message_end" style="height: 1px;"></div>
-          </div>
+          <screen :messages="messages"></screen>
         </hite-form-item>
       </hite-col>
     </hite-row>
