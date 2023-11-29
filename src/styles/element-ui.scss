@@ -425,8 +425,13 @@
   border-radius: 4px 4px 4px 4px;
   color: var(--el-button--primary-color);
 
-  &:hover,
   &:focus {
+    background: var(--el-button--primary-bg);
+    border: var(--el-button--primary-border);
+    color: var(--el-button--primary-color);
+  }
+
+  &:hover {
     background: var(--el-button--primary-active-bg);
     border: var(--el-button--primary-border);
     color: var(--el-button--primary-color);
