@@ -158,9 +158,38 @@ export default {
               const data = res.data
               let portData = {}
               if(model.portType == 1) { // 电口
-                portData = {...model.portData, ...{ifSpeed: data.ifSpeed}, ...{bwUsage: data.bwUsage}, ...{flowRate: data.flowRate}, ...{per: data.per}, ...{ber: data.ber}}
+                // portData = {...model.portData, ...{ifSpeed: data.ifSpeed}, ...{bwUsage: data.bwUsage}, ...{flowRate: data.flowRate}, ...{per: data.per}, ...{ber: data.ber}}
+                portData = {...model.portData}
+                if(data.ifSpeed != undefined) {
+                  portData.ifSpeed = data.ifSpeed
+                }
+                if(data.bwUsage != undefined) {
+                  portData.bwUsage = data.bwUsage
+                }
+                if(data.flowRate != undefined) {
+                  portData.flowRate = data.flowRate
+                }
+                if(data.per != undefined) {
+                  portData.per = data.per
+                }
+                if(data.ber != undefined) {
+                  portData.ber = data.ber
+                }
               } else if(model.portType == 2) { // 光口
-                portData = {...model.portData, ...{bitRate: data.bitRate}, ...{txPowerBm: data.txPowerBm}, ...{rxPowerBm: data.rxPowerBm}, ...{temperature: data.temperature}}
+                // portData = {...model.portData, ...{bitRate: data.bitRate}, ...{txPowerBm: data.txPowerBm}, ...{rxPowerBm: data.rxPowerBm}, ...{temperature: data.temperature}}
+                portData = {...model.portData}
+                if(data.bitRate != undefined) {
+                  portData.bitRate = data.bitRate
+                }
+                if(data.txPowerBm != undefined) {
+                  portData.txPowerBm = data.txPowerBm
+                }
+                if(data.rxPowerBm != undefined) {
+                  portData.rxPowerBm = data.rxPowerBm
+                }
+                if(data.temperature != undefined) {
+                  portData.temperature = data.temperature
+                }
               }
               const liHtml = this.fetchTooltipMenu(model.portType, portData);
               const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
