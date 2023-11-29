@@ -45,6 +45,11 @@ export default {
       },      
       tableConfig: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#409EFF"}
+          }
+        },
         columns: [
           { name: "name", label: "标识", width: 100, isRequired: true, sortable: false },
           { name: "label", label: "名称", width: 120, type: 'template', sortable: false },

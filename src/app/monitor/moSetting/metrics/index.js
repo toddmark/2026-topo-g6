@@ -23,6 +23,11 @@ export default {
         refresh: {
           topics: "monitor_indicator"
         },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: "name", label: "指标标识", width:100},
           { name: "label", label: "指标名称", width:120, type:"template" }, 

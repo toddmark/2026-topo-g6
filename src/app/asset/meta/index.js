@@ -88,6 +88,11 @@ export default {
       code: '',
       tableConfigBase: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#409EFF"}
+          }
+        },
         columns: [
           { name: "name", label: "属性标识", width: 100, sortable: false},
           { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false},
@@ -102,6 +107,11 @@ export default {
       },
       tableConfig: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#409EFF"}
+          }
+        },
         columns: [
           { name: "name", label: "属性标识", width: 100, sortable: false},
           { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false },

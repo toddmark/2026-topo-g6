@@ -22,6 +22,11 @@ export default {
         refresh: {
           topics: "alarm_change"
         },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'resourceLabel' || column.property == 'detectorLabel') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id"}},

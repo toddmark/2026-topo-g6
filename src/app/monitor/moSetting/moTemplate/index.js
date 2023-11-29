@@ -52,6 +52,11 @@ export default {
       templateOptions: [],
       indicatorTableConfig: {
         selectMode: "multi",
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
@@ -61,6 +66,11 @@ export default {
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
@@ -97,6 +107,21 @@ export default {
       },
       alarmRuleTableConfig: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'level') {
+            if (row.level == "1") {
+              return { color: "#44B2FF"}
+            } else if (row.level == "2") {
+              return { color: "#F2EB40"}
+            } else if (row.level == "3") {
+              return { color: "#F88240"}
+            } else if (row.level == "4") {
+              return { color: "#AC2DE9"}
+            } else if (row.level == "5") {
+              return { color: "#F84040"}
+            }
+          }
+        },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
@@ -107,6 +132,21 @@ export default {
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'level') {
+            if (row.level == "1") {
+              return { color: "#44B2FF"}
+            } else if (row.level == "2") {
+              return { color: "#F2EB40"}
+            } else if (row.level == "3") {
+              return { color: "#F88240"}
+            } else if (row.level == "4") {
+              return { color: "#AC2DE9"}
+            } else if (row.level == "5") {
+              return { color: "#F84040"}
+            }
+          }
+        },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
