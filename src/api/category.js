@@ -107,15 +107,15 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         },
         children: []
       };
-      if(category.type === 'dashboard') {
+      if (category.type === 'dashboard') {
         subRoute.component = () => import(`@/app/dashboard/index.vue`);
         if (category.parameters != null) {
           if (category.parameters.props != null) {
             subRoute.props = category.parameters.props;
-            Object.assign(subRoute.props, {name: subRoute.name})
+            Object.assign(subRoute.props, { name: subRoute.name })
           }
         }
-      } else if(category.type === 'outer') {
+      } else if (category.type === 'outer') {
         subRoute.component = () => import(`@/app/outer/index.vue`);
         subRoute.meta.url = "http://" + category.path;
       } else if (category.url == null || category.url == "") {
@@ -125,22 +125,22 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         //form动态配置submenu
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         subRoute.props = category.parameters.props;
-        Object.assign(subRoute.props, {name: subRoute.name})
-        buildFormChild(route,subRoute, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames);
+        Object.assign(subRoute.props, { name: subRoute.name })
+        buildFormChild(route, subRoute, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames);
       } else {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         if (category.parameters != null) {
           if (category.parameters.props != null) {
             subRoute.props = category.parameters.props;
-            Object.assign(subRoute.props, {name: subRoute.name})
+            Object.assign(subRoute.props, { name: subRoute.name })
           }
         }
       }
       route.push(subRoute);
       let children = menuChildren[category.name];
-      if(children != null && children.length > 0){
+      if (children != null && children.length > 0) {
         children.map(item => {
-        route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames, category.name));
+          route.push(buildChildRoute(item, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames, category.name));
         })
       }
     }
@@ -148,7 +148,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
   }
 }
 
-function buildFormChild(route,subRoute, path, navs, pRouteNames) {
+function buildFormChild(route, subRoute, path, navs, pRouteNames) {
   route.push(buildAdd(subRoute, path, navs, pRouteNames));
   route.push(buildEdit(subRoute, path, navs, pRouteNames));
   route.push(buildDetail(subRoute, path, navs, pRouteNames));

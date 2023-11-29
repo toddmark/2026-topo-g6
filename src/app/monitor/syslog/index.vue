@@ -1,22 +1,161 @@
 <template>
-    <hite-scrollbar style="height:100%;">
-      <div style="height: 2000px;">
-        <h1>Syslog!!</h1>
+  <div class="container trap-container">
+    <div class="main-wrapper">
+      <div class="main-content">
+        <hite-main-table
+          ref="table"
+          v-model="tableConfig"
+          :page="page"
+          @load="queryList"
+        >
+          <template #headers>
+            <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
+          </template>
+          <template v-slot:row="scope">
+            <span v-if="scope.column.name == 'level'">{{
+              syslogLevel[Number(scope.row.level)]
+            }}</span>
+            <span v-if="scope.column.name == 'type'">{{
+              syslogType[Number(scope.row.type)]
+            }}</span>
+          </template>
+        </hite-main-table>
       </div>
-    </hite-scrollbar>
-  </template>
-  
-  <script>
-  
-  export default {
-    name: 'syslog',
-    computed: {
+    </div>
+  </div>
+</template>
+
+<script>
+import syslogSettingService from "@/api/monitor/syslogSettingService.js";
+import { syslogLevel, syslogType } from "../moSetting/syslogSetting/constant";
+
+export default {
+  name: "trap",
+  components: {},
+  computed: {},
+  data() {
+    return {
+      tableConfig: {
+        selectMode: "multi",
+        // refresh: {
+        //   topics: ""
+        // },
+        columns: [
+          {
+            name: "ip",
+            label: "IP",
+            width: 120,
+            type: "router",
+            router: { name: "syslogDetail", params: "id" },
+          },
+          { name: "level", label: "等级", width: 80, type: "template" },
+          {
+            name: "type",
+            label: "类型",
+            width: 120,
+            type: "template",
+          },
+          {
+            name: "collectTime",
+            label: "接收时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+        ],
+        operation: {
+          width: 60,
+          actions: [
+            { name: "del", label: "删除", icon: "delete", act: this.delSyslog },
+          ],
+        },
+        sort: { column: "updatedTime", order: "desc" },
+      },
+      page: [],
+      multipleSelection: [],
+      syslogLevel,
+      syslogType,
+    };
+  },
+  created() {},
+  methods: {
+    queryList(config) {
+      syslogSettingService.syslogList(config).then((res) => {
+        if (res.status == 200) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        } else {
+          this.$message.error(res.message);
+        }
+      });
     },
-    data(){
-      return {};
+    delSyslog(row) {
+      this.$confirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          syslogSettingService.deleteSyslog([row.id]).then((res) => {
+            if (res.status === 200) {
+              this.$deleteInfo(res.data);
+              this.$refs.table.reloadData();
+            } else {
+              this.$message({
+                message: "删除失败:" + res.message,
+                type: "error",
+              });
+            }
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
     },
-    created() { },
-    methods: {
+    batchDelTrap() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条记录，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+      this.$confirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        this.multipleSelection = selection.map((item) => item.id);
+        trapSettingService
+          .deleteTrap(this.multipleSelection)
+          .then((res) => {
+            if (res.status === 200) {
+              this.$deleteInfo(res.data);
+              this.$refs.table.reloadData();
+            } else {
+              this.$message({
+                message: "删除失败:" + res.message,
+                type: "error",
+              });
+            }
+          })
+          .catch(() => {
+            this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+          });
+      });
     },
-  };
-  </script>
+  },
+};
+</script>
+
+<style lang="scss">
+.trap-container {
+}
+</style>

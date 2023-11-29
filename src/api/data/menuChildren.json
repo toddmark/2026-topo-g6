@@ -488,5 +488,33 @@
       "url": "monitor/trap/trapDetail.vue",
       "title": "Trap信息详情"
     }
+  ],
+  "syslogSetting": [
+    {
+      "name": "syslogSettingAdd",
+      "path": "syslogSettingAdd",
+      "url": "monitor/moSetting/syslogSetting/syslogSettingAddOrEdit.vue",
+      "title": "新增Syslog告警规则"
+    },
+    {
+      "name": "syslogSettingEdit",
+      "path": "syslogSettingEdit/:id",
+      "url": "monitor/moSetting/syslogSetting/syslogSettingAddOrEdit.vue",
+      "title": "编辑Syslog告警规则"
+    },
+    {
+      "name": "syslogSettingDetail",
+      "path": "syslogSettingDetail/:id",
+      "url": "monitor/moSetting/syslogSetting/syslogSettingAddOrEdit.vue",
+      "title": "Syslog告警规则详情"
+    }
+  ],
+  "syslog": [
+    {
+      "name": "syslogDetail",
+      "path": "syslogDetail/:id",
+      "url": "monitor/syslog/syslogDetail.vue",
+      "title": "Syslog信息详情"
+    }
   ]
 }

@@ -485,23 +485,23 @@ aside {
 
     .headerCellClassName, .cellClassName {
       .el-checkbox__input{
-        .el-checkbox__inner { 
+        .el-checkbox__inner {
           background: var(--headerCellClassName-checkbox__inner-bg);
           border: 1px solid var(--basic-border-color);
         }
         &.is-checked {
-          .el-checkbox__inner { 
+          .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
             border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
           }
         }
         &.is-indeterminate {
-          .el-checkbox__inner { 
+          .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
             border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
           }
         }
-      } 
+      }
     }
 
     .el-table__expanded-cell[class*=cell] {
@@ -512,7 +512,7 @@ aside {
       }
     }
   }
-  
+
   .no-data {
     // padding: 36px 0px 20px 0px;
     display: flex;
