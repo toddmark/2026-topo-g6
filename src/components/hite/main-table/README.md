@@ -35,7 +35,7 @@
                                     timeout: 60,            -- 自动刷新间隔，单位秒
                                     onActivated:  true      -- 仅在页面activated 时刷新，默认true，两种类型都会生效
                                 },            
-
+        cellStyleFun: -- 单元格的 style 的回调方法。当列类型是template,且是彩色字体时，show-overflow-tooltip三个点的颜色可以通过该属性配置和单元格字体颜色一样
         tableHeight: -- 表格高度，传入该值，则表头固定
         showEmptyImg: false -- 数据为空时，是否显示为空的图标。默认不显示，true则显示
         showIndex: -- 是否显示索引。默认false（不显示），true显示
