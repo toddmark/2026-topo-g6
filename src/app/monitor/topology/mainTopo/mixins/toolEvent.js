@@ -125,7 +125,7 @@ export default {
             },
             "radial": {
               type: "radial",
-              nodeSize: 100,
+              nodeSize: 600,
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
               workerEnabled: true
@@ -133,6 +133,12 @@ export default {
             "circular": {
               type: 'circular',
               radius: this.topoData.nodes.length * 10 + 100,
+            },
+            "dagre": {
+              type: 'dagre'
+            },
+            "grid": {
+              type: 'grid'
             },
           };
           if (!layoutConfig[topoToolVue.layoutType]) {
