@@ -121,7 +121,7 @@
                               /><span style="margin-left: 4px">新增</span></a
                             >
                           </div>
-                          <hite-static-table ref="alarmRuleTable" :config="mode === 'review'? alarmRuleTableConfig: alarmRuleTableConfigOp" v-model="alarmRulePage[expand.row.indicator]">
+                          <hite-static-table ref="alarmRuleTable" :config="mode === 'review'? alarmRuleTableConfig: alarmRuleTableConfigOp" v-model="alarmRulePage[expand.row.indicator]" no-hover>
                             <template v-slot:row="data">
                               <hite-enum
                                 v-if="data.column.name === 'level'"

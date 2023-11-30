@@ -46,6 +46,7 @@
           <div class="content-table resize-table">
             <hite-static-table
                 ref="usedTable"
+                no-hover
                 :value="usedTable"
                 :config="usedTableConfig"
               >

@@ -404,22 +404,31 @@ aside {
       }
     }
 
-    .el-table__body tr:hover>td {
-      background-color: var(--el-table__body-tr-hover-td-bg);
+    &:not(.no-hover) {
+      .el-table__body tr:hover>td {
+        background-color: var(--el-table__body-tr-hover-td-bg);
+      }
+      .el-table__body tr.hover-row>td,
+      .el-table__body tr.hover-row.current-row>td,
+      .el-table__body tr.hover-row.el-table__row--striped>td,
+      .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
+        background-color: var(--el-table__body-tr-hover-td-bg);
+      }
+    }
+    &.no-hover {
+      .el-table__body tr:hover>td {
+        background: var(--basic-bg-color);
+      }
+      .el-table__body tr.el-table__row--striped:hover>td {
+        background: #FAFAFA;
+      }
+
     }
 
     .el-table__body tr.current-row>td {
       background: var(--el-table__body-tr-current-row-bg);
     }
     
-
-    .el-table__body tr.hover-row>td,
-    .el-table__body tr.hover-row.current-row>td,
-    .el-table__body tr.hover-row.el-table__row--striped>td,
-    .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-      background-color: var(--el-table__body-tr-hover-td-bg);
-    }
-
     .el-table__fixed,
     .el-table__fixed-right {
       height: 100% !important;
