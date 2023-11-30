@@ -1,5 +1,5 @@
 <template>
-  <hite-form v-model="params" label-width="120px" :disabled="started">
+  <hite-form ref="form" v-model="params" label-width="120px" :disabled="started" :rules="rules">
     <hite-row :span="24" :gutter="20" style="margin-right: 25px">
       <hite-col :span="12">
         <hite-form-item label="采集器">
@@ -9,7 +9,7 @@
     </hite-row>
     <hite-row :span="24" :gutter="20" style="margin-right: 25px">
       <hite-col :span="12">
-        <hite-form-item label="IP/域名">
+        <hite-form-item label="IP/域名" prop="ipAddress">
           <hite-input v-model="params.ipAddress" maxlength="20" placeholder="请输入" />
         </hite-form-item>
       </hite-col>
@@ -42,7 +42,49 @@
   </hite-form>
 </template>
 
-<script src="./ping.js">
+<script>
+import samplingSelect from "@/app/components/sampling-select/index.vue";
+import screen from "./screen.vue";
+
+export default {
+  components: {
+    samplingSelect,
+    screen
+  },
+  model: {
+    prop: ["params"],
+    event: ["change"],
+  },
+  props:{
+    params: {
+      type: Object,
+      require: true
+    },
+    started:{
+      default: false
+    },
+    messages: {
+    }
+  },
+  data() {
+    return {
+      rules:{
+      ipAddress: [
+          { required: true, message: 'IP地址不能为空', trigger: 'blur' }
+        ]
+      }
+    }
+  },
+  watch: {
+  },
+  created() {
+  },
+  methods: {
+    validate(){
+
+    }
+  },
+};
 </script>
 
 <style lang="scss">
