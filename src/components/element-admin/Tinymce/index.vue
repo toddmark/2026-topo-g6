@@ -65,7 +65,6 @@ export default {
   },
   data() {
     return {
-      hasChange: false,
       hasInit: false,
       tinymceId: this.id,
       fullscreen: false,
@@ -91,9 +90,17 @@ export default {
   },
   watch: {
     value(val) {
-      if (!this.hasChange && this.hasInit) {
-        this.$nextTick(() =>
-          window.tinymce.get(this.tinymceId).setContent(val || ''))
+      // 初始化完成
+      if (this.hasInit) {
+        // 获得tinymceId内部值
+        const innerVal = window.tinymce.get(this.tinymceId).getContent();
+
+        // 判断当前内部的值和外部传入的值是否相等
+        // 相等则value的是由tinymce触发
+        // 不相等则value是由代码触发传入
+        if (innerVal !== val) {
+          this.$nextTick(() => window.tinymce.get(this.tinymceId).setContent(val || ''))
+        }
       }
     },
     theme: {
@@ -162,7 +169,6 @@ export default {
           }
           _this.hasInit = true
           editor.on('NodeChange Change KeyUp SetContent', () => {
-            this.hasChange = true
             this.$emit('input', editor.getContent())
           })
         },
