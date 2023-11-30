@@ -845,6 +845,7 @@
               height: 16px;
               border-radius: 50%;
               font-size: 12px;
+              line-height: 16px;
               text-align: center;
               color: #FFFFFF;
               &.urgency {
