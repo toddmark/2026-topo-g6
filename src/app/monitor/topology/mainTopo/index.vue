@@ -126,7 +126,6 @@ export default {
     return {
       currentTopoId: null,
       graph: null,
-      loading: false,
       graphTitle: " 拓扑图",
       editId: null,
       // topo接口数据，没有放在一个对象里，按功能拆分
@@ -173,7 +172,13 @@ export default {
     //         count: Math.round(Math.random() * 100) + 50,
     //       },
     //     ],
-    //     topology_indicator: [{ elementId: 3, resourceId: 382, pertest: Math.round(Math.random() * 600) + 200 }],
+    //     topology_indicator: [
+    //       {
+    //         elementId: 3,
+    //         resourceId: 80,
+    //         "link_status.ifHCInOctets": 'red',
+    //       },
+    //     ],
     //   };
     //   this.listenWebsocket(mock);
     // }, 2000);
@@ -183,11 +188,10 @@ export default {
 
   methods: {
     async getTopologyData(id, fn) {
-      this.loading = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
-      this.loading = false;
       if (!data) {
+        this.changeLoading();
         console.info(message);
         return;
       }
@@ -498,7 +502,6 @@ export default {
 
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
-      this.loading = true;
 
       const floatImg = this.graph.findById("floatImgNode");
       if (!floatImg) {
@@ -514,7 +517,6 @@ export default {
           this.getTopologyData(this.currentTopoId);
         } else {
           this.$message.error(res.message);
-          this.loading = false;
         }
       });
     },
@@ -756,6 +758,7 @@ export default {
           acc[cur.resourceId] = cur;
           return acc;
         }, {});
+
         this.graph.getNodes()?.forEach((item) => {
           const { resourceId, config } = item.getModel();
           const condition = Object.keys(allPerformance).includes(
@@ -767,6 +770,23 @@ export default {
             if (performance.name && val) {
               item.update({ performanceValue: val });
             }
+          }
+        });
+
+        this.graph.getEdges()?.forEach((item) => {
+          const { style, resourceId, config } = item.getModel();
+          const condition = Object.keys(allPerformance).includes(
+            resourceId?.toString()
+          );
+          if (condition) {
+            const { performance } = config;
+            const val = allPerformance[resourceId][performance.name];
+            item.update({
+              style: {
+                ...style,
+                stroke: val,
+              },
+            });
           }
         });
       }

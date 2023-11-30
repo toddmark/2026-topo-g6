@@ -122,11 +122,11 @@ const TopoNode = (options) => {
             attrs: {
               // ...style,
               x: width / 2,
-              y: Math.round(height + width * 16 / 50),
+              y: (height + 16) || Math.round(height + width * 16 / 50),
               textAlign: 'center',
               textBaseline: 'middle',
               text: label,
-              fontSize: Math.round(width * 14 / 50),
+              fontSize: 14 || Math.round(width * 14 / 50),
               fill: text?.color || labelColor || '#eee',
             },
             name: 'node-text-shape',
