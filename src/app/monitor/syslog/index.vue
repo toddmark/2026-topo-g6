@@ -130,8 +130,8 @@ export default {
         type: "warning",
       }).then(() => {
         this.multipleSelection = selection.map((item) => item.id);
-        trapSettingService
-          .deleteTrap(this.multipleSelection)
+        syslogSettingService
+          .deleteSyslog(this.multipleSelection)
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);

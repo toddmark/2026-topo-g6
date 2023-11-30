@@ -130,7 +130,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="恢复条件" name="3">
+            <hite-collapse-item title="恢复条件" name="3" v-if="form.alarmCondition.length > 0">
               <main class="content">
                 <hite-form-item label="恢复条件" prop="restoreConfig">
                   <conditionTableVue

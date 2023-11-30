@@ -93,17 +93,25 @@
           </hite-row>
           <hite-row>
             <hite-form-item label="等级" prop="level">
-              <el-checkbox label="全选"></el-checkbox>
-              <el-checkbox-group v-model="form.level">
+              <el-checkbox
+                v-model="allLevel"
+                label="全选"
+                @change="chooseAll('level')"
+                :indeterminate="
+                  form.level.length > 0 &&
+                  form.level.length < levelOptions.length
+                "
+              ></el-checkbox>
+              <el-checkbox-group v-model="form.level" @change="checkLevel">
                 <el-row>
                   <el-col
                     :span="6"
                     v-for="(item, index) in levelOptions"
                     :key="item"
                   >
-                    <el-checkbox :label="index.toString()">{{
-                      item
-                    }}</el-checkbox>
+                    <el-checkbox :label="index.toString()"
+                      >{{ item }}
+                    </el-checkbox>
                   </el-col>
                 </el-row>
               </el-checkbox-group>
@@ -111,8 +119,16 @@
           </hite-row>
           <hite-row>
             <hite-form-item label="类型" prop="type">
-              <el-checkbox label="全选"></el-checkbox>
-              <el-checkbox-group v-model="form.type">
+              <el-checkbox
+                v-model="allType"
+                label="全选"
+                @change="chooseAll('type')"
+                :indeterminate="
+                  form.type.length > 0 &&
+                  form.type.length < typeOptions.length
+                "
+              ></el-checkbox>
+              <el-checkbox-group v-model="form.type" @change="checkType">
                 <el-row>
                   <el-col
                     :span="6"
@@ -260,6 +276,8 @@ export default {
       portOptions: [],
       typeOptions: syslogType,
       levelOptions: syslogLevel,
+      allLevel: false,
+      allType: false,
     };
   },
   created() {
@@ -474,6 +492,7 @@ export default {
           });
         });
     },
+
     changePortOptions(param) {
       if (param != null && param.length > 0) {
         param.forEach((p) => {
@@ -487,8 +506,38 @@ export default {
         });
       }
     },
+
     changeCondition(data) {
       this.form.conditions = data;
+    },
+
+    chooseAll(type) {
+      if (type === "level") {
+        if (this.allLevel) {
+          this.form.level = this.levelOptions.map((item, index) =>
+            index.toString()
+          );
+        } else {
+          this.form.level = [];
+        }
+      }
+
+      if (type === "type") {
+        if (this.allType) {
+          this.form.type = this.typeOptions.map((item, index) =>
+            index.toString()
+          );
+        } else {
+          this.form.type = [];
+        }
+      }
+    },
+
+    checkLevel(checked) {
+      this.allLevel = checked.length === this.levelOptions.length;
+    },
+    checkType(checked) {
+      this.allType = checked.length === this.typeOptions.length;
     },
   },
 };
