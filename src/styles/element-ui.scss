@@ -657,6 +657,7 @@
 
 // ####### element progress组件样式开始 ##########
 .hite-progress {
+  display: block !important;
   width: 100%;
   .el-progress-bar {
     padding-right: 0;
@@ -674,7 +675,7 @@
   }
   .el-progress__text {
     position: absolute;
-    top: 0px;
+    top: 1px;
     left: 50%;
     transform: translateX(-50%);
     margin-left: 0;

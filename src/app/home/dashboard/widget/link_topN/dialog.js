@@ -16,6 +16,13 @@ export default {
     }
   },
   data() {
+    const checkShowItems = (rule, value, callback) => {
+      if (value === null || Object.keys(value).length == 0) {
+        callback(new Error('请选择性能指标项'));
+      } else {
+        callback();
+      }
+    }
     return {
       id: null,
       localData: JSON.parse(JSON.stringify(this.data)),
@@ -38,6 +45,9 @@ export default {
       rules: {
         label: [
           { required: true, message: '请输入面板名称', trigger: 'blur' }
+        ],
+        showItems: [
+          { required: true, validator: checkShowItems, trigger: 'change' }
         ],
         orderItem: [
           { required: true, message: '请选择TOPN指标项', trigger: 'change' }

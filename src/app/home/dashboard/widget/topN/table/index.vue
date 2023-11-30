@@ -9,8 +9,10 @@
           v-if="showTable"
         >
           <template v-slot:row="data">
-            <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
-            <span v-else>{{ data.row.value }}</span>
+            <template v-if="data.column.name == 'value'">
+              <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
+              <span v-else>{{ data.row.value }}</span>
+            </template>
           </template>
         </hite-static-table>
       </div>
