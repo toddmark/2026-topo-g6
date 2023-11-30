@@ -191,7 +191,7 @@ export default {
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
       if (!data) {
-        this.changeLoading();
+        this.changeLoading(false);
         console.info(message);
         return;
       }
@@ -480,7 +480,7 @@ export default {
 
       // mixins
       this.initTopoEvent();
-      this.changeLoading();
+      this.changeLoading(false);
     },
 
     save() {
@@ -510,7 +510,7 @@ export default {
       // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
-        this.changeLoading();
+        this.changeLoading(false);
         if (res.status === 200) {
           this.unSaveChange = false;
           this.$message.success("保存成功");

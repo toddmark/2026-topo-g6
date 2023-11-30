@@ -34,7 +34,7 @@ export default {
       lottieOptions: {
         jsonData,
       },
-      loading: true,
+      loading: false,
       time: new Date(),
     };
   },
@@ -53,15 +53,15 @@ export default {
     getLeftTree() {
       return this.$refs.leftTree;
     },
-    changeLoading() {
+    changeLoading(boolean) {
       const interval = new Date() - this.time;
       if (interval < 300) {
         // 免得接口太快什么都看不清像是bug
         setTimeout(() => {
-          this.loading = !this.loading;
+          this.loading = boolean;
         }, 300 - interval);
       } else {
-        this.loading = !this.loading;
+        this.loading = boolean;
       }
     },
   },
