@@ -22,13 +22,11 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="数据源类型" prop="dsType">
-                      <hite-select v-model="form.dsType" enum="report_ds_type" placeholder="请选择"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
+                <hite-col :span="12">
+                  <hite-form-item label="数据源类型" prop="dsType">
+                    <hite-select v-model="form.dsType" enum="report_ds_type" placeholder="请选择"></hite-select>
+                  </hite-form-item>
+                </hite-col>
                 <JDBC v-if="form.dsType === 'JDBC'" ref="JDBC"></JDBC>
                 <PERFORMANCE v-else-if="form.dsType === 'PERFORMANCE'" ref="PERFORMANCE"></PERFORMANCE>
               </main> 
