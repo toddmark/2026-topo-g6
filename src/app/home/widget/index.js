@@ -17,6 +17,7 @@ import Alarm_trend from './alarm_trend/widgetDetail.vue'
 import Port_panel from './port_panel/widgetDetail.vue'
 import Lldp from './lldp/widgetDetail.vue'
 import Link_topN from './link_topN/widgetDetail.vue'
+import Topology from "../dashboard/widget/topology/dialog.vue"
 
 export default {
   name: 'widget',
@@ -38,28 +39,29 @@ export default {
     Alarm_trend,
     Port_panel,
     Lldp,
-    Link_topN
+    Link_topN,
+    Topology
   },
   computed: {
   },
-  data(){
+  data() {
     return {
       tableConfig: {
         selectMode: "null",
-        columns:[
-          { name: "label", label: "面板名称", width:120}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
-          { name: "version", label: "版本", width:80}, 
+        columns: [
+          { name: "label", label: "面板名称", width: 120 },
+          { name: "description", label: "描述", width: 150, sortable: false },
+          { name: "version", label: "版本", width: 80 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },
         ],
-        operation:{
+        operation: {
           width: 60,
           actions: [
-            {name: "preview", label: "预览", icon: "&#xe656;",  permission: "index:widget:view", act: this.widgetPreview}
+            { name: "preview", label: "预览", icon: "&#xe656;", permission: "index:widget:view", act: this.widgetPreview }
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
       dialogPreviewVisible: false,
@@ -73,7 +75,7 @@ export default {
   methods: {
     getWidgetList(config) {
       widgetService.queryWidgetList(config).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
@@ -81,156 +83,164 @@ export default {
         }
       })
     },
-    widgetPreview({id, name}) {
+    widgetPreview({ id, name }) {
       this.previewId = id
       this.chartName = name
       this.currStep = 'showChart'
       this.dialogPreviewVisible = true
     },
     showChart() {
-      if(this.currStep === 'showChart') {
-        if(this.chartName === 'resource') {
+      if (this.currStep === 'showChart') {
+        if (this.chartName === 'resource') {
           this.$refs.resource.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.resource.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'device_status') {
+        } else if (this.chartName === 'device_status') {
           this.$refs.device_status.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.device_status.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'performance') {
+        } else if (this.chartName === 'performance') {
           this.$refs.performance.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.performance.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'concerned_indicators') {
+        } else if (this.chartName === 'concerned_indicators') {
           this.$refs.concerned_indicators.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.concerned_indicators.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'alarm') {
+        } else if (this.chartName === 'alarm') {
           this.$refs.alarm.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.alarm.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'memory') {
+        } else if (this.chartName === 'memory') {
           this.$refs.memory.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.memory.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'basic_info') {
+        } else if (this.chartName === 'basic_info') {
           this.$refs.basic_info.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.basic_info.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'host_hardware') {
+        } else if (this.chartName === 'host_hardware') {
           this.$refs.host_hardware.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.host_hardware.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'network_hardware') {
+        } else if (this.chartName === 'network_hardware') {
           this.$refs.network_hardware.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.network_hardware.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'vlan') {
+        } else if (this.chartName === 'vlan') {
           this.$refs.vlan.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.vlan.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'latest_sampling') {
+        } else if (this.chartName === 'latest_sampling') {
           this.$refs.latest_sampling.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.latest_sampling.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'port_table') {
+        } else if (this.chartName === 'port_table') {
           this.$refs.port_table.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.port_table.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'topN') {
+        } else if (this.chartName === 'topN') {
           this.$refs.topN.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.topN.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'alarm_statistic') {
+        } else if (this.chartName === 'alarm_statistic') {
           this.$refs.alarm_statistic.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.alarm_statistic.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'alarm_trend') {
+        } else if (this.chartName === 'alarm_trend') {
           this.$refs.alarm_trend.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.alarm_trend.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'lldp') {
+        } else if (this.chartName === 'lldp') {
           this.$refs.lldp.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.lldp.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'port_panel') {
+        } else if (this.chartName === 'port_panel') {
           this.$refs.port_panel.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.port_panel.showChart()
             this.currStep = 'closeChart'
           })
-        } else if(this.chartName === 'link_topN') {
+        } else if (this.chartName === 'link_topN') {
           this.$refs.link_topN.getForm(data => {
-            if(!data) {
+            if (!data) {
               return
             }
             this.$refs.link_topN.showChart()
+            this.currStep = 'closeChart'
+          })
+        } else if (this.chartName === 'topology') {
+          this.$refs.topology.getForm(data => {
+            if (!data) {
+              return
+            }
+            this.$refs.topology.showChart()
             this.currStep = 'closeChart'
           })
         }

@@ -97,6 +97,8 @@ export default {
                 break
               }
             }
+          } else {
+            this.$set(item, 'statusLabel', item.status)
           }
         })
       }
@@ -114,7 +116,7 @@ export default {
     getStatusColor(status) {
       if(status == 1) {
         return 'normal'
-      } else if(status == 2) {
+      } else if(status == 0) {
         return 'exception'
       } else if(status == 3) {
         return 'uninstalled'

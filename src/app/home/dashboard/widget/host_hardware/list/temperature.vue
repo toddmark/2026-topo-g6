@@ -103,6 +103,8 @@ export default {
                 break
               }
             }
+          } else {
+            this.$set(item, 'statusLabel', item.status)
           }
         })
       }
@@ -118,12 +120,12 @@ export default {
       return enumValue
     },
     getStatusColor(status) {
-      if(status == 0) {
+      if(status == 1) {
         return 'normal'
-      } else if(status == 1) {
-        return 'lowtrap'
-      } else if(status == 2) {
-        return 'hightrap'
+      } else if(status == 0) {
+        return 'exception'
+      } else if(status == 3) {
+        return 'uninstalled'
       } else {
         return 'unknown'
       }

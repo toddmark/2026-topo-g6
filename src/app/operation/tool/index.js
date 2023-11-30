@@ -1,6 +1,7 @@
 import toolService from '@/api/operation/toolervice.js';
 import toolExecutor from '@/api/operation/toolExecutor.js';
 import pingTool from "./item/ping.vue";
+import snmpTool from "./item/snmp.vue";
 
 const parmsMap = {
   "ping": {
@@ -9,12 +10,27 @@ const parmsMap = {
     packageSize: 50,
     packageCount: 5,
     samplingId: null
-  }
+  },
+  "snmp": {
+    ipAddress:"",
+    port:161,
+    oid:"",
+    version:2,
+
+    readCommunity:"public",
+    writeCommunity:"private",
+    
+    handlerType:1,
+    retryCount: 0,
+    timeout: 5000,
+    samplingId: null
+  },
 }
 
 export default {
   components: {
-    pingTool
+    pingTool,
+    snmpTool
   },
   data() {
     return {
@@ -81,11 +97,14 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
+      this.$refs[this.act.tool.name].validate( res => {
+
+      });
       toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
+      this.act.started = true;
     },
     connected(){
       this.addMessage("开始执行!");
-      this.act.started = true;
       toolExecutor.send(this.act.params);
     },
     disconnected(e){

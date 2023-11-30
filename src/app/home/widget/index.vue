@@ -26,6 +26,7 @@
         <lldp v-if="chartName === 'lldp'" ref="lldp" :previewId="previewId"></lldp>
         <port_panel v-if="chartName === 'port_panel'" ref="port_panel" :previewId="previewId"></port_panel>
         <link_topN v-if="chartName === 'link_topN'" ref="link_topN" :previewId="previewId"></link_topN>
+        <topology v-if="chartName === 'topology'" ref="topology" :previewId="previewId"></topology>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>

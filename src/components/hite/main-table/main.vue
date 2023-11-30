@@ -64,10 +64,13 @@
           </div>
           <div v-else-if="optionMap[filter.column] != undefined && optionMap[filter.column] != ''" >
             <el-col :span="10">
-              <hite-select
+              <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
                 v-model="filter.params"
-                :options="optionMap[filter.column]"
+                :options="optionMap[filter.column]" :multiple="true"
               ></hite-select>
+              <hite-select v-else
+                v-model="filter.params"
+                :options="optionMap[filter.column]"></hite-select>
             </el-col>
           </div>
           <div v-else-if="filter.column && filter.isBoolean" >
