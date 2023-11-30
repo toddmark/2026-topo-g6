@@ -175,8 +175,8 @@ export default {
     //     topology_indicator: [
     //       {
     //         elementId: 3,
-    //         resourceId: 80,
-    //         "link_status.ifHCInOctets": 'red',
+    //         resourceId: 61,
+    //         "link_status.per": 95,
     //       },
     //     ],
     //   };
@@ -775,16 +775,49 @@ export default {
 
         this.graph.getEdges()?.forEach((item) => {
           const { style, resourceId, config } = item.getModel();
+
           const condition = Object.keys(allPerformance).includes(
             resourceId?.toString()
           );
           if (condition) {
             const { performance } = config;
-            const val = allPerformance[resourceId][performance.name];
+            const { type, option } = performance;
+            let val = Number(allPerformance[resourceId][performance.name]);
+
+            let color = "";
+            if (!type || type === "range") {
+              const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
+              let colorList = [
+                defaultColors[0],
+                defaultColors[1],
+                defaultColors[2],
+              ];
+              if (config.performance.reverse) {
+                colorList = [
+                  defaultColors[2],
+                  defaultColors[1],
+                  defaultColors[0],
+                ];
+              }
+
+              color = colorList[0];
+              if (config.performance.range) {
+                const [min, max] = config.performance.range;
+                if (val > min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                }
+              }
+            }
+            if (type === "options") {
+              color = option?.color || "#66bc57";
+            }
+
             item.update({
               style: {
                 ...style,
-                stroke: val,
+                stroke: color,
               },
             });
           }
