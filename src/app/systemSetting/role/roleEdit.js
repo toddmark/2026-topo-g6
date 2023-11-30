@@ -42,6 +42,15 @@ export default {
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'status') {
+            if (row.status == "1") {
+              return { color: "#59E443" }
+            } else {
+              return { color: "#E46043" }
+            }
+          }
+        },
         columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
         { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 110 },

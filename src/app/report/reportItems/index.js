@@ -27,6 +27,19 @@ export default {
         refresh: {
           topics: "report_record_change"
         },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'status') {
+            if (row.status == "0") {
+              return { color: "#67C8FF" }
+            } else if (row.status == "1") {
+              return { color: "#FFF84F" }
+            } else if (row.status == "2") {
+              return { color: "#59E443" }
+            } else if (row.status == "3") {
+              return { color: "#E46043" }
+            }
+          }
+        },
         columns:[{ name: "reportRuleName", label: "报表规则", width:120, search: false},
           { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 

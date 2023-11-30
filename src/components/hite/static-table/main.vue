@@ -9,10 +9,12 @@
 
     <div class="table-wrapper">
       <el-table ref="table" style="width: 100%" :max-height="config.height"
+        :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
-        :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
+        :stripe="$$theme == 'light'? true: false" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
         @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" :header-cell-class-name="headerCellClassNameFun"
+        :cell-style="config.cellStyleFun? config.cellStyleFun: null"
         row-class-name="rowClassName" cell-class-name="cellClassName" class="static-table-wrapper"
         :span-method="config.spanMethod"
         v-if="config.columns && config.columns.length > 0">
@@ -23,14 +25,14 @@
           <el-table-column type="selection" fixed="left" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
           </el-table-column>
-          <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
+          <!-- <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
             <template slot-scope="scope">
               <el-radio v-model="selection" :label="scope.row" :disabled="disabled"><i></i></el-radio>
             </template>
-          </el-table-column>
+          </el-table-column> -->
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'template' && column.type != ''" v-if="column.hidden != true" :key="index"
+          <el-table-column :show-overflow-tooltip="column.type != 'input'" v-if="column.hidden != true" :key="index"
             :sortable="column.sortable == 'auto'? true : ( column.sortable == false ? false: 'custom')" :prop="column.name" :fixed="column.fixed"
             :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
             :type="column.type == 'expand' ? 'expand' : null" :class-name="(column.type === 'router' && !$$dialogOpen)? 'router-tool-tip-color': ''">
@@ -51,7 +53,7 @@
               <span v-else-if="column.type === 'router'">
                 <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</span>
               </span>
-              <span v-else-if="column.type === 'template'">
+              <span v-else-if="column.type === 'template'" class="col-template">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
                   v-bind:cell="getCellValue(scope.row, column.name)" v-bind:index="scope.rowIndex"></slot>
               </span>
@@ -124,10 +126,6 @@
 
 <style lang="scss">
 .static-table-container {
-  .no-data-text {
-    color: var(--basic-font-color);
-  }
-  
 
   .el-table__body tr.hover-row>td,
     .el-table__body tr.hover-row.current-row>td,

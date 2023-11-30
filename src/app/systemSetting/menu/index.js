@@ -87,6 +87,11 @@ export default {
           { required: true, message: '请输入PATH', trigger: 'blur' }
         ],
       },
+      addRules: {
+        name: [
+          { required: true, message: '请输入菜单标识', trigger: 'blur' }
+        ],
+      },
       newAuthData: {
         rolesPrivilsSeq: 0,
         roles: [],
@@ -265,38 +270,46 @@ export default {
     },
     //新增菜单弹窗界面的提交按钮
     dialogAdd() {
-      this.isNameRepeated = false
-      var numReg = /^[a-zA-Z_]+$/
-      var numRe = new RegExp(numReg)
-      if (this.tempForm.name == '') {
-        this.$message({
-          message: '要填必填项标识',
-          type: 'warning',
-        });
-        return
-      } else if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
-        this.$message({
-          message: '标识必须为全英文或下划线',
-          type: 'warning',
-        });
-        return
-      } else if (this.nameIsRepeated(this.treeData)) {
-        this.isNameRepeated = false
-        this.$message({
-          message: '标识有重复',
-          type: 'warning',
-        });
-        return
-      } else {
-        if (this.tempForm.title == '') {
-          this.tempForm.title = this.tempForm.name
+      this.$refs.addForm.validate(async (valid) => {
+        if (valid) {
+          this.isNameRepeated = false
+          var numReg = /^[a-zA-Z0-9_]+$/
+          var numRe = new RegExp(numReg)
+          if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
+            this.$message({
+              message: '菜单标识必须为英文、下划线或数字',
+              type: 'warning',
+            });
+            return
+          } 
+          if (this.tempForm.name != '' && /^\d/.test(this.tempForm.name)) {
+            this.$message({
+              message: '菜单标识不能以数字开头',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.nameIsRepeated(this.treeData)) {
+            this.isNameRepeated = false
+            this.$message({
+              message: '菜单标识有重复',
+              type: 'warning',
+            });
+            return
+          }
+
+          if (this.tempForm.title == '') {
+            this.tempForm.title = this.tempForm.name
+          }
+          this.form = this.tempForm
+          //确定当前新增的node在树中的具体位置是this.tempData的子节点
+          this.tempData.children.push(this.tempForm)
+          this.dialogAddVisible = false
+          this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
+        } else {
+          return false
         }
-        this.form = this.tempForm
-        //确定当前新增的node在树中的具体位置是this.tempData的子节点
-        this.tempData.children.push(this.tempForm)
-        this.dialogAddVisible = false
-        this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
-      }
+      })
     },
     //新增菜单弹窗界面的取消按钮
     dialogDel() {

@@ -113,6 +113,7 @@ export default {
     topologyId: {
       type: String,
     },
+    changeLoading: Function,
   },
   components: {
     TopoTool,
@@ -125,7 +126,6 @@ export default {
     return {
       currentTopoId: null,
       graph: null,
-      loading: false,
       graphTitle: " 拓扑图",
       editId: null,
       // topo接口数据，没有放在一个对象里，按功能拆分
@@ -172,7 +172,13 @@ export default {
     //         count: Math.round(Math.random() * 100) + 50,
     //       },
     //     ],
-    //     topology_indicator: [{ elementId: 3, resourceId: 382, pertest: Math.round(Math.random() * 600) + 200 }],
+    //     topology_indicator: [
+    //       {
+    //         elementId: 3,
+    //         resourceId: 61,
+    //         "link_status.per": 95,
+    //       },
+    //     ],
     //   };
     //   this.listenWebsocket(mock);
     // }, 2000);
@@ -182,11 +188,10 @@ export default {
 
   methods: {
     async getTopologyData(id, fn) {
-      this.loading = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
-      this.loading = false;
       if (!data) {
+        this.changeLoading(false);
         console.info(message);
         return;
       }
@@ -241,6 +246,7 @@ export default {
       if (this.graph) {
         this.graph.destroy();
       }
+
       const dragNodeShouldEnd = (e, targetItem, self) => {
         try {
           let allowDrop = true;
@@ -257,6 +263,7 @@ export default {
           console.error("what happened", error);
         }
       };
+
       const adjustSize = {
         width: this.$refs?.topoContainer.clientWidth,
         height: this.$refs?.topoContainer.clientHeight - 40,
@@ -325,13 +332,19 @@ export default {
               },
 
               shouldBegin: (e, self) => {
+                const item = e.item;
+                const model = item.getModel();
+                let allowDrag = true;
                 setTimeout(() => {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                  // console.log("!");
                 }, 0);
-                return true;
+
+                if (isFloatImgById(model.id)) {
+                  allowDrag = false;
+                }
+                return allowDrag;
               },
 
               shouldEnd: (e, self) => {
@@ -344,7 +357,7 @@ export default {
                 if (condition) {
                   allowDrop = false;
                 }
-                if (id === "floatImgNode") {
+                if (isFloatImgById(id)) {
                   allowDrop = false;
                 }
                 return allowDrop;
@@ -359,6 +372,7 @@ export default {
           type: "line",
           style: {
             lineAppendWidth: 16,
+            stroke: "#66bc57",
             //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
             //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           },
@@ -466,6 +480,7 @@ export default {
 
       // mixins
       this.initTopoEvent();
+      this.changeLoading(false);
     },
 
     save() {
@@ -487,7 +502,6 @@ export default {
 
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
-      this.loading = true;
 
       const floatImg = this.graph.findById("floatImgNode");
       if (!floatImg) {
@@ -496,13 +510,13 @@ export default {
       // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
+        this.changeLoading(false);
         if (res.status === 200) {
           this.unSaveChange = false;
           this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId);
         } else {
           this.$message.error(res.message);
-          this.loading = false;
         }
       });
     },
@@ -744,6 +758,7 @@ export default {
           acc[cur.resourceId] = cur;
           return acc;
         }, {});
+
         this.graph.getNodes()?.forEach((item) => {
           const { resourceId, config } = item.getModel();
           const condition = Object.keys(allPerformance).includes(
@@ -755,6 +770,56 @@ export default {
             if (performance.name && val) {
               item.update({ performanceValue: val });
             }
+          }
+        });
+
+        this.graph.getEdges()?.forEach((item) => {
+          const { style, resourceId, config } = item.getModel();
+
+          const condition = Object.keys(allPerformance).includes(
+            resourceId?.toString()
+          );
+          if (condition) {
+            const { performance } = config;
+            const { type, option } = performance;
+            let val = Number(allPerformance[resourceId][performance.name]);
+
+            let color = "";
+            if (!type || type === "range") {
+              const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
+              let colorList = [
+                defaultColors[0],
+                defaultColors[1],
+                defaultColors[2],
+              ];
+              if (config.performance.reverse) {
+                colorList = [
+                  defaultColors[2],
+                  defaultColors[1],
+                  defaultColors[0],
+                ];
+              }
+
+              color = colorList[0];
+              if (config.performance.range) {
+                const [min, max] = config.performance.range;
+                if (val > min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                }
+              }
+            }
+            if (type === "options") {
+              color = option?.color || "#66bc57";
+            }
+
+            item.update({
+              style: {
+                ...style,
+                stroke: color,
+              },
+            });
           }
         });
       }
@@ -840,7 +905,7 @@ export default {
   }
   .mount-node {
     height: 100%;
-    background-size: contain;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
@@ -871,9 +936,15 @@ export default {
       margin-bottom: 10px;
       padding: 0;
       display: flex;
-      justify-content: space-between;
+      // justify-content: space-between;
       font-size: 14px;
       color: #262626;
+      .label {
+        display: inline-block;
+      }
+      .value {
+        word-break: break-word;
+      }
     }
   }
 }

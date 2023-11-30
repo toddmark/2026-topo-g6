@@ -18,7 +18,6 @@ export default {
           operation: { label: '操作', actions: [] },
           sort: {},
           columns: [],
-          stripe: false,
           showEmptyImg: false
         }
       },

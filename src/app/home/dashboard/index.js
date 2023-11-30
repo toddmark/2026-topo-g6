@@ -10,8 +10,6 @@ import PerformanceDialog from './widget/performance/dialog.vue'
 import PerformanceChart from './widget/performance/chart.vue'
 import AlarmDialog from './widget/alarm/dialog.vue'
 import AlarmChart from './widget/alarm/chart.vue'
-import MemoryDialog from './widget/memory/dialog.vue'
-import MemoryChart from './widget/memory/chart.vue'
 import Basic_infoDialog from './widget/basic_info/dialog.vue'
 import Basic_infoChart from './widget/basic_info/chart.vue'
 import Host_hardwareDialog from './widget/host_hardware/dialog.vue'
@@ -38,6 +36,8 @@ import TopologyDialog from './widget/topology/dialog.vue'
 import TopologyChart from './widget/topology/chart.vue'
 import Link_topNDialog from './widget/link_topN/dialog.vue'
 import Link_topNChart from './widget/link_topN/chart.vue'
+import Host_resource_last_samplingDialog from './widget/host_resource_last_sampling/dialog.vue'
+import Host_resource_last_samplingChart from './widget/host_resource_last_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -56,8 +56,6 @@ export default {
     PerformanceChart,
     AlarmDialog,
     AlarmChart,
-    MemoryDialog,
-    MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
     Host_hardwareDialog,
@@ -84,6 +82,8 @@ export default {
     TopologyDialog,
     Link_topNDialog,
     Link_topNChart,
+    Host_resource_last_samplingDialog,
+    Host_resource_last_samplingChart,
   },
   props:{
     type: {}
@@ -529,19 +529,6 @@ export default {
           this.currWidget.config.hasSetting = true
           this.dialogSettingWidgetVisible = false
         })
-      } else if(this.currWidget.name === 'memory') {
-        this.$refs.memoryDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
       } else if(this.currWidget.name === 'basic_info') {
         this.$refs.basicInfoDialog.getForm(data => {
           if(!data) {
@@ -700,6 +687,19 @@ export default {
         })
       } else if(this.currWidget.name === 'link_topN') {
         this.$refs.link_topNDialog.getForm(data => {
+          if(!data) {
+            return
+          }
+          this.currWidget.showLabel = data.showLabel
+          this.currWidget.label = data.label
+          this.currWidget.frequency = data.frequency
+          this.currWidget.i = data.name + randomName(16),
+          this.currWidget.config = data
+          this.currWidget.config.hasSetting = true
+          this.dialogSettingWidgetVisible = false
+        })
+      } else if(this.currWidget.name === 'host_resource_last_sampling') {
+        this.$refs.host_resource_last_samplingDialog.getForm(data => {
           if(!data) {
             return
           }

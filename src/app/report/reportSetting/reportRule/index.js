@@ -15,6 +15,25 @@ export default {
         refresh: {
           topics: "report_rule_change"
         },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'status') {
+            if (row.status == "0") {
+              return { color: "#67C8FF" }
+            } else if (row.status == "1") {
+              return { color: "#FFF84F" }
+            } else if (row.status == "2") {
+              return { color: "#59E443" }
+            } else if (row.status == "3") {
+              return { color: "#E46043" }
+            }
+          } else if(column.property == 'enable') {
+            if (row.enable == "1") {
+              return { color: "#59E443"}
+            } else {
+              return { color: "#E46043"}
+            }
+          }
+        },
         columns:[
           { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}}, 
           { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80}, 

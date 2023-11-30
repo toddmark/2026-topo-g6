@@ -66,6 +66,7 @@
 </template>
 
 <script>
+import widgetService from '@/api/home/widget/widgetService.js';
 import { getCategoryTree } from "@/api/topology";
 export default {
   name: "HportalDialog",
@@ -76,11 +77,15 @@ export default {
     dashboardType: {
       type: String,
     },
+    previewId: {
+      type: Number
+    }
   },
 
   data() {
     return {
       id: null,
+      localData: JSON.parse(JSON.stringify(this.data || {})),
       root: "",
       form: {
         id: 0,
@@ -103,11 +108,16 @@ export default {
   },
 
   created() {
+    if(this.previewId) {
+      this.localData.config = {};
+      this.localData.config.id = this.previewId;
+    }
     this.getData();
   },
 
   watch: {
     data(val) {
+      this.localData = JSON.parse(JSON.stringify(this.data))
       this.getData();
     },
   },
@@ -118,16 +128,16 @@ export default {
 
   methods: {
     getData() {
-      if (this.data.config.hasSetting) {
-        this.form.id = this.data.config.id;
-        this.form.label = this.data.label;
-        this.form.showLabel = this.data.showLabel;
-        this.form.frequency = this.data.frequency;
-        this.form.resourceId = this.data.config.resourceId;
-        this.form.treeCheck = this.data.config.treeCheck;
+      if (this.localData.config?.hasSetting) {
+        this.form.id = this.localData.config.id;
+        this.form.label = this.localData.label;
+        this.form.showLabel = this.localData.showLabel;
+        this.form.frequency = this.localData.frequency;
+        this.form.resourceId = this.localData.config.resourceId;
+        this.form.treeCheck = this.localData.config.treeCheck;
       } else {
-        this.form.id = this.data.config.id;
-        widgetService.queryWidgetById(this.data.config.id).then((res) => {
+        this.form.id = this.localData.config.id;
+        widgetService.queryWidgetById(this.localData.config.id).then((res) => {
           if (res.status == 200) {
             this.form.label = res.data ? res.data.label : "";
           } else {

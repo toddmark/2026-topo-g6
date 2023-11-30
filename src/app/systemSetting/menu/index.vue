@@ -104,6 +104,7 @@
                     <hite-col :span="12">
                       <hite-form-item label="PATH" prop="path" v-if="form.type === 'outer'">
                         <hite-input v-model="form.path" :placeholder="isReadonly ? '' : '请输入'" :readonly="isReadonly">
+                          <template slot="prepend">http://</template>
                           <div class="append-icon" slot="append" @click="toReviewPATH">
                             <svg-icon icon-class="eye-open" style="width: 16px; height: 16px" class-name="eye-open" />
                           </div>
@@ -147,7 +148,7 @@
     </hite-dialog>
     <!-- 新增时提示必填项 -->
     <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%">
-      <hite-form :model="tempForm" :rules="rules" label-position="right" label-width="120px" ref="form1"
+      <hite-form :model="tempForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="菜单标识" prop="name">
           <hite-input v-model="tempForm.name" maxlength="50" placeholder="请输入"></hite-input>
@@ -371,9 +372,11 @@
     .img-container {
       border: 1px solid #55617d;
       border-radius: 8px;
+      background: #ffffff;
       overflow: hidden;
     }
     .img-noImg {
+      background: #ffffff;
       overflow: hidden;
     }
     img {

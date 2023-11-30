@@ -9,8 +9,6 @@ import PerformanceDialog from '@/app/home/dashboard/widget/performance/dialog.vu
 import PerformanceChart from '@/app/home/dashboard/widget/performance/chart.vue'
 import AlarmDialog from '@/app/home/dashboard/widget/alarm/dialog.vue'
 import AlarmChart from '@/app/home/dashboard/widget/alarm/chart.vue'
-import MemoryDialog from '@/app/home/dashboard/widget/memory/dialog.vue'
-import MemoryChart from '@/app/home/dashboard/widget/memory/chart.vue'
 import Basic_infoDialog from '@/app/home/dashboard/widget/basic_info/dialog.vue'
 import Basic_infoChart from '@/app/home/dashboard/widget/basic_info/chart.vue'
 import Host_hardwareDialog from '@/app/home/dashboard/widget/host_hardware/dialog.vue'
@@ -37,7 +35,8 @@ import TopologyDialog from '@/app/home/dashboard/widget/topology/dialog.vue'
 import TopologyChart from '@/app/home/dashboard/widget/topology/chart.vue'
 import Link_topNDialog from '@/app/home/dashboard/widget/link_topN/dialog.vue'
 import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
-
+import Host_resource_last_samplingDialog from '@/app/home/dashboard/widget/host_resource_last_sampling/dialog.vue'
+import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -67,8 +66,6 @@ export default {
     PerformanceChart,
     AlarmDialog,
     AlarmChart,
-    MemoryDialog,
-    MemoryChart,
     Basic_infoDialog,
     Basic_infoChart,
     Host_hardwareDialog,
@@ -95,6 +92,8 @@ export default {
     TopologyChart,
     Link_topNDialog,
     Link_topNChart,
+    Host_resource_last_samplingDialog,
+    Host_resource_last_samplingChart,
   },
   computed: {
   },

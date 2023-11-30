@@ -2,6 +2,7 @@ import G6 from "@antv/g6";
 
 const TopoCombo = (options) => {
   const { toolRef, labelColor } = options;
+  let lastImgSrc = "";
 
   G6.registerCombo(
     'topo-combo', {
@@ -82,7 +83,8 @@ const TopoCombo = (options) => {
         labelText.attr({
           // 'opacity': showLabel ? 1 : 0,
           visiable: showLabel,
-          fill: labelColor
+          fill: labelColor,
+          x: 100,
         });
       }
 
@@ -100,14 +102,21 @@ const TopoCombo = (options) => {
           // const { width, height } = collapsedIcon.getBBox();
           collapsedIcon.attr({
             x: -width / 2,
-            y: 70 - height,
+            y: 35 - height,
           })
         }
+
         collapsedIcon.attr({
           width,
           height,
-          img,
         })
+
+        if (lastImgSrc !== img) {
+          collapsedIcon.attr({
+            img
+          })
+          lastImgSrc = img;
+        }
       }
     },
 

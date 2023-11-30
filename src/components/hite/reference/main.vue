@@ -263,6 +263,11 @@ export default {
   }
   .input-box {
     display: inline-table;
+    ::v-deep {
+      .el-input__inner[readonly] {
+        background: var(--reference-input-readonly-bg);
+      }
+    }
   }
 }
 </style>

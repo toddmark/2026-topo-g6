@@ -49,18 +49,18 @@ Vue.mixin({
         '#2D66A7',
         '#F2A25F',
         '#7466FB',
-        '#74CCEF', 
-        '#667698', 
-        '#80AAFF', 
-        '#A1A8E8', 
-        '#607FA7', 
-        '#FBA44F', 
-        '#D46965', 
-        '#8BB9B6', 
-        '#72A461', 
-        '#F5E33F', 
-        '#AB83A4', 
-        '#82CDA2', 
+        '#74CCEF',
+        '#667698',
+        '#80AAFF',
+        '#A1A8E8',
+        '#607FA7',
+        '#FBA44F',
+        '#D46965',
+        '#8BB9B6',
+        '#72A461',
+        '#F5E33F',
+        '#AB83A4',
+        '#82CDA2',
         '#617BD6'
       ]
     },
@@ -70,11 +70,11 @@ Vue.mixin({
     $$random() {
       return this.randomName();
     },
-    $$pageSizes(){
+    $$pageSizes() {
       let height = window.innerHeight;
-      if(height < 850){
+      if (height < 850) {
         return [10, 20, 50, 100];
-      }else{
+      } else {
         return [15, 30, 50, 100];
       }
     },
@@ -275,8 +275,8 @@ Vue.mixin({
       return server.getServer();
     },
     $success(msg) {
-      if(this.$$banMessage == true){
-        return ;
+      if (this.$$banMessage == true) {
+        return;
       }
       if (msg == null || msg == "") {
         msg = "成功";
@@ -284,8 +284,8 @@ Vue.mixin({
       this.$message.success(msg);
     },
     $error(msg, err) {
-      if(this.$$banMessage == true){
-        return ;
+      if (this.$$banMessage == true) {
+        return;
       }
       if (err == null || err == "") {
         this.$message.error(msg);
@@ -303,8 +303,8 @@ Vue.mixin({
       }
     },
     $warn(msg) {
-      if(this.$$banMessage == true){
-        return ;
+      if (this.$$banMessage == true) {
+        return;
       }
       if (msg == null || msg == "") {
         msg = "警告";
@@ -315,8 +315,8 @@ Vue.mixin({
       });
     },
     $deleteInfo(data) {
-      if(this.$$banMessage == true){
-        return ;
+      if (this.$$banMessage == true) {
+        return;
       }
       if (data == null) {
         return;
@@ -334,11 +334,11 @@ Vue.mixin({
         }
       }
     },
-    __newFilter(column, comparison, params, condition){
-      if(condition == null){
+    __newFilter(column, comparison, params, condition) {
+      if (condition == null) {
         condition = "AND";
       }
-      return {column: column, comparison: comparison, params: params, condition: condition};
+      return { column: column, comparison: comparison, params: params, condition: condition };
     },
     __andFilters(source, target) {
       let result = [];
@@ -381,23 +381,23 @@ Vue.mixin({
       }
     },
     __getResourceIcon(resource) {
-      let icon  = resource.icon;
-      if(icon == null || icon == ""){
+      let icon = resource.icon;
+      if (icon == null || icon == "") {
         return this.__getMetaIcon(resource.metaClass);
-      }else{
+      } else {
         return icon;
       }
     },
     __getMetaIcon(name) {
-      if(name == null || name == ""){
+      if (name == null || name == "") {
         return "";
       }
       let type = this.__getMetaClass(name);
       if (type != null) {
         let icon = type.icon;
-        if(icon == null || icon == ""){
+        if (icon == null || icon == "") {
           return this.__getMetaIcon(parent);
-        }else{
+        } else {
           return icon;
         }
       } else {
@@ -523,26 +523,23 @@ Vue.mixin({
         s = now - h * 3600 - m * 60
       } else if (now >= (86400)) {
         d = Math.floor(now / 86400)
-        h = Math.floor((now - d * 86400 )/ 3600)
+        h = Math.floor((now - d * 86400) / 3600)
         m = Math.floor((now - d * 86400 - h * 3600) / 60)
         s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
+      if (s > 0) {
+        res = s + "秒";
+      }
+      if (m > 0) {
+        res = m + "分" + res;
+      }
+      if (h > 0) {
+        res = h + "时" + res;
+      }
       if (d > 0) {
-        res += (d + "天");
+        res = d + "天" + res;
       }
-      if (h > 0) {
-        res += (h + "时");
-      }
-      if (h > 0) {
-        res += (h + "时");
-      }
-      if (res == "" && m == 0) {
-
-      } else {
-        res = res + m + "分";
-      }
-      res = res + s + "秒";
       return res;
     },
     __getAvatar(account) {
@@ -596,17 +593,54 @@ Vue.mixin({
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);
     },
-    __formatUnit(value, unit, defalutValue){
-      //echo todo 没写完
-      if(unit == null || unit == ""){
+    //数据千进制
+    __tFormatUnit(value, unit, defalutValue) {
+      if (unit == null || unit == "") {
         return value;
-      }else{
+      } else {
         let str = "";
-        if(value == null){
-        }else{
+        if (value == null) {
+          if (defalutValue == null) {
+            str = unit;
+          } else {
+            str = defalutValue + unit;
+          }
+        } else {
+          str = this.__tFormat(value, unit);
+
         }
         return str;
       }
+    },
+    __tFormat(value, unit) {
+      if (value > 1000) {
+        let u = "";
+        let v = value;
+        let s = unit[0];
+        if (s == "k") {
+          u = "m";
+        } else if (s == "K") {
+          u = "M";
+        } else if (s == "m") {
+          u = "t";
+        } else if (s == "M") {
+          u = "T";
+        } else if (s == "t") {
+          u = "p";
+        } else if (s == "T") {
+          u = "P";
+        }
+        if (u != "") {
+          u = u + unit.slice(1);
+          v = (v / 1000).toFixed(2);
+          return this.__tFormat(v, u);
+        }
+      }
+      let str = value + "";
+      if(str.endsWith(".00")){
+        str = str.substring(0,str.length);
+      }
+      return str + unit;
     },
     randomName(length, chars) {
       if (!length) {

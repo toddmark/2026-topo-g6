@@ -15,7 +15,7 @@ export default {
         { name: "name", label: "账户", sortable: 'auto' },
         { name: "ip", label: "登录IP", sortable: 'auto' },
         { name: "loginTime", label: "登录时间", type: Date, sortable: 'auto'},
-        { name: "loginDuration", label: "登录时长", type: "template", search: false }],
+        { name: "loginDuration", label: "登录时长", type: "template", sortable: 'auto' }],
         operation: {
           actions: [],
           width: 100

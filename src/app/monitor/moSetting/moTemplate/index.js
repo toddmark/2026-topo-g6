@@ -4,13 +4,15 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import IndicatorSelect from '@/app/components/indicator/select/index.vue'
 
 export default {
   name: 'moTemplate',
   components: {
     ResourceTree,
     resourceMeta,
-    resourceCount
+    resourceCount,
+    IndicatorSelect
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -50,21 +52,30 @@ export default {
       templateOptions: [],
       indicatorTableConfig: {
         selectMode: "multi",
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-          { name: "indicator", label: "采集指标标识", width:100},
-          { name: "label", label: "采集指标名称", width:120, type:"template" },
-          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
+          { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
+          { name: "label", label: "采集指标名称", width:120, type:"template", sortable:"auto" },
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"}
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'label') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-          { name: "indicator", label: "采集指标标识", width:100},
-          { name: "label", label: "采集指标名称", width:120, type:"template" },
-          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100}
+          { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
+          { name: "label", label: "采集指标名称", width:120, type:"template", sortable:"auto" },
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"}
         ],
         operation:{
           width: 60,
@@ -72,7 +83,6 @@ export default {
             {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.indicatorSetting}
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
       },
       indicatorPage: [],
       tempData: {},
@@ -97,21 +107,51 @@ export default {
       },
       alarmRuleTableConfig: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'level') {
+            if (row.level == "1") {
+              return { color: "#44B2FF"}
+            } else if (row.level == "2") {
+              return { color: "#F2EB40"}
+            } else if (row.level == "3") {
+              return { color: "#F88240"}
+            } else if (row.level == "4") {
+              return { color: "#AC2DE9"}
+            } else if (row.level == "5") {
+              return { color: "#F84040"}
+            }
+          }
+        },
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
-          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
+          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80, sortable:"auto"},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'level') {
+            if (row.level == "1") {
+              return { color: "#44B2FF"}
+            } else if (row.level == "2") {
+              return { color: "#F2EB40"}
+            } else if (row.level == "3") {
+              return { color: "#F88240"}
+            } else if (row.level == "4") {
+              return { color: "#AC2DE9"}
+            } else if (row.level == "5") {
+              return { color: "#F84040"}
+            }
+          }
+        },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
-          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
+          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80, sortable:"auto"},
         ],
         operation:{
           width: 80,
@@ -194,12 +234,10 @@ export default {
         ],
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
-      dialogNewRuleVisible: false,
       oriId: null,
       formJson: '',
       nodeId: null,
       copyVisible: false,
-      onlineOptions: [],
       onlineValues: [],
       onlineComparison: '',
       onlineParams: ''
@@ -339,17 +377,6 @@ export default {
             indicatorId: row.id,
             items: row.items
           }))
-          this.onlineOptions = []
-          if(this.indicatorPage && this.indicatorPage.length > 0) {
-            this.onlineOptions = this.indicatorPage.map(i => ({
-              label: i.label,
-              value: i.indicator,
-              children: i.items.map(item => ({
-                label: item.label,
-                value: item.name
-              }))
-            }))
-          }
           this.indicatorTableConfig.total = res.data.total
         } else {
           this.$message.error(res.message);
@@ -549,6 +576,13 @@ export default {
           indicator: this.onlineValues[0],
           indicatorItem: this.onlineValues[1],
           params: this.onlineParams
+        }
+      } else {
+        this.form.onlineConfig = {
+          comparison: null,
+          indicator: "",
+          indicatorItem: "",
+          params: ""
         }
       }
 
@@ -829,7 +863,7 @@ export default {
     getResourceTreeData() {
       this.$refs.resourceTree.reload()
     },
-    onlineValuesChange(val) {
+    onlineValuesChange(param) {
       this.onlineComparison = ''
       this.onlineParams = ''
     }

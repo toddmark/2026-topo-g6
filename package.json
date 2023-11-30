@@ -1,6 +1,6 @@
 {
   "name": "hportal",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "releaseTime": "2023-11-20",
   "description": "Nothing to say",
   "license": "nolicense",
@@ -11,8 +11,10 @@
     "emma": "cross-env PORT=18060 server=emma config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js",
     "cwt": "cross-env PORT=8081 server=cwt config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
     "lint": "eslint --ext .js,.vue src",
+    "release:time": "sh release.sh",
     "build:dev": "cross-env NODE_ENV=production server=dev config=hite  node build/build.js",
     "build:prod": "cross-env NODE_ENV=production server=test config=hite  node build/build.js",
+    "release": "npm run release:time && npm run build:prod",
     "build:stage": "vue-cli-service build --mode staging",
     "preview": "node build/index.js --preview",
     "svgo": "svgo -f src/icons/svg --config=src/icons/svgo.yml"
@@ -47,6 +49,7 @@
     "screenfull": "4.2.0",
     "script-loader": "0.7.2",
     "shelljs": "^0.8.5",
+    "sockjs-client": "^1.6.1",
     "sortablejs": "1.8.4",
     "stompjs": "^2.3.3",
     "text-security": "^3.2.1",

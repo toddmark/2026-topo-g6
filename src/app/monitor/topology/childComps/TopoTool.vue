@@ -102,55 +102,54 @@
             />
           </span>
         </el-tooltip>
-        <!-- 排列方式 -->
-        <el-tooltip content="排列方式" placement="bottom">
-          <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
-              <div class="topo-tools-align-type-style">
-                <p
-                  @click="changeLayoutType(item)"
-                  v-for="item in layoutOptions"
-                >
-                  <span class="icon">
-                    <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
-                  </span>
-                  <span class="label"> {{ item.label }} </span>
-                </p>
-              </div>
-              <hite-svg-theme
-                slot="reference"
-                :icon="{
-                  dark: '#icon-bujufangshi2',
-                  light: '#icon-a-ziyuan2',
-                }"
-              />
-            </el-popover>
-          </span>
-        </el-tooltip>
+      </fragment>
+      <!-- 排列方式 -->
+      <el-tooltip content="排列方式" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" trigger="click">
+            <div class="topo-tools-align-type-style">
+              <p @click="changeLayoutType(item)" v-for="item in layoutOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
+            <hite-svg-theme
+              slot="reference"
+              :icon="{
+                dark: '#icon-bujufangshi2',
+                light: '#icon-a-ziyuan2',
+              }"
+            />
+          </el-popover>
+        </span>
+      </el-tooltip>
 
-        <!-- 对齐方式 -->
-        <el-tooltip content="对齐方式" placement="bottom">
-          <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
-              <div class="topo-tools-align-type-style">
-                <p @click="changeAlignType(item)" v-for="item in alignOptions">
-                  <span class="icon">
-                    <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
-                  </span>
-                  <span class="label"> {{ item.label }} </span>
-                </p>
-              </div>
-              <hite-svg-theme
-                slot="reference"
-                :icon="{
-                  dark: '#icon-duiqifangshi2',
-                  light: '#icon-duiqifangshi1',
-                }"
-              />
-            </el-popover>
-          </span>
-        </el-tooltip>
+      <!-- 对齐方式 -->
+      <el-tooltip content="对齐方式" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" trigger="click">
+            <div class="topo-tools-align-type-style">
+              <p @click="changeAlignType(item)" v-for="item in alignOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
+            <hite-svg-theme
+              slot="reference"
+              :icon="{
+                dark: '#icon-duiqifangshi2',
+                light: '#icon-duiqifangshi1',
+              }"
+            />
+          </el-popover>
+        </span>
+      </el-tooltip>
 
+      <fragment v-if="isEdit">
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
@@ -171,30 +170,6 @@
             @change="activeChangeColor"
             show-alpha
           ></el-color-picker>
-        </el-tooltip>
-
-        <!-- 同步设置 -->
-        <el-tooltip content="同步设置" placement="bottom">
-          <span @click="clickToolItem('syncSet')" class="tools-item">
-            <hite-svg-theme
-              :icon="{
-                dark: '#icon-tongbushezhi',
-                light: '#icon-tongbushezhi',
-              }"
-            />
-          </span>
-        </el-tooltip>
-        <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
-          <el-badge :value="diffs" class="item">
-            <span @click="clickToolItem('sync')" class="tools-item">
-              <hite-svg-theme
-                :icon="{
-                  dark: '#icon-tongbu-1',
-                  light: '#icon-tongbu-2',
-                }"
-              />
-            </span>
-          </el-badge>
         </el-tooltip>
 
         <!-- 卡片风格 -->
@@ -222,6 +197,35 @@
               />
             </el-popover>
           </span>
+        </el-tooltip>
+
+        <!-- 同步设置 -->
+        <el-tooltip content="同步设置" placement="bottom">
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <hite-svg-theme
+              :icon="{
+                dark: '#icon-tongbushezhi',
+                light: '#icon-tongbushezhi',
+              }"
+            />
+          </span>
+        </el-tooltip>
+        <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
+          <el-badge
+            :value="diffs"
+            :max="99"
+            class="custom-badge"
+            style="margin-right: 12px"
+          >
+            <span @click="clickToolItem('sync')" class="tools-item">
+              <hite-svg-theme
+                :icon="{
+                  dark: '#icon-tongbu-1',
+                  light: '#icon-tongbu-2',
+                }"
+              />
+            </span>
+          </el-badge>
         </el-tooltip>
 
         <el-divider class="tools-divider" direction="vertical"></el-divider>
@@ -562,6 +566,7 @@ export default {
 <style lang="scss">
 .topo-tools-align-type-style {
   margin: 2px;
+
   p {
     padding-left: 12px;
     width: 140px;
@@ -586,13 +591,16 @@ export default {
       vertical-align: super;
     }
   }
+
   .node-style {
     padding-top: 5px;
     width: 200px;
     height: 60px;
+
     .icon {
       width: 70px;
       height: 50px;
+
       svg {
         width: 100%;
         height: 100%;
@@ -610,5 +618,19 @@ export default {
 .topo-search-suggestion {
   border: 1px solid var(--topo-search-suggestion-border);
   background: var(--topo-search-suggestion-bg);
+}
+
+.custom-badge {
+  .el-badge__content.is-fixed {
+    display: flex;
+    border: 0 none;
+    top: 8px;
+    font-size: 10px;
+    right: 13px;
+    height: 16px;
+    padding-right: 4px;
+    padding-left: 4px;
+    align-items: center;
+  }
 }
 </style>

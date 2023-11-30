@@ -16,8 +16,16 @@ export default {
     }
   },
   data() {
+    const checkShowItems = (rule, value, callback) => {
+      if (value === null || Object.keys(value).length == 0) {
+        callback(new Error('请选择性能指标项'));
+      } else {
+        callback();
+      }
+    }
     return {
       id: null,
+      localData: JSON.parse(JSON.stringify(this.data)),
       root: "PhysicalLink",
       form: {
         id: 0,
@@ -37,6 +45,9 @@ export default {
       rules: {
         label: [
           { required: true, message: '请输入面板名称', trigger: 'blur' }
+        ],
+        showItems: [
+          { required: true, validator: checkShowItems, trigger: 'change' }
         ],
         orderItem: [
           { required: true, message: '请选择TOPN指标项', trigger: 'change' }
@@ -71,6 +82,7 @@ export default {
   },
   watch: {
     data(val) {
+      this.localData = JSON.parse(JSON.stringify(this.data))
       this.getData()
     },
     'form.showItemsArray'(val) {
@@ -78,7 +90,7 @@ export default {
       val.forEach(v => {
         this.orderItemOptions.push({
           label: v.label,
-          value: v.indicatorId + '#' + v.name
+          value: v.indicatorName + '#' + v.name
         })
       })
       if(this.orderItemOptions.length > 0 && this.orderItemOptions.findIndex(o => o.value == this.form.orderItem) < 0) {
@@ -90,22 +102,22 @@ export default {
   },
   methods: {
     getData() {
-      if(this.data.config.hasSetting) {
-        this.form.id = this.data.config.id
-        this.form.label = this.data.label
-        this.form.showLabel = this.data.showLabel
-        this.form.frequency = this.data.frequency
-        this.form.linkIds = this.data.config.linkIds
-        this.form.linkLabels = this.data.config.linkLabels
-        this.form.showItems = this.data.config.showItems
-        this.form.showItemsArray = this.data.config.showItemsArray
-        this.form.selIndicatorItemsPage = this.data.config.selIndicatorItemsPage
-        this.form.orderItem = this.data.config.orderItem
-        this.form.topN = this.data.config.topN
-        this.form.orderType = this.data.config.orderType
+      if(this.localData.config.hasSetting) {
+        this.form.id = this.localData.config.id
+        this.form.label = this.localData.label
+        this.form.showLabel = this.localData.showLabel
+        this.form.frequency = this.localData.frequency
+        this.form.linkIds = this.localData.config.linkIds
+        this.form.linkLabels = this.localData.config.linkLabels
+        this.form.showItems = this.localData.config.showItems
+        this.form.showItemsArray = this.localData.config.showItemsArray
+        this.form.selIndicatorItemsPage = this.localData.config.selIndicatorItemsPage
+        this.form.orderItem = this.localData.config.orderItem
+        this.form.topN = this.localData.config.topN
+        this.form.orderType = this.localData.config.orderType
       } else {
-        this.form.id = this.data.config.id
-        widgetService.queryWidgetById(this.data.config.id).then(res => {
+        this.form.id = this.localData.config.id
+        widgetService.queryWidgetById(this.localData.config.id).then(res => {
           if(res.status == 200) {
             this.form.label = res.data? res.data.label: ''
           } else {
@@ -164,6 +176,7 @@ export default {
           const metricsItemsColumns = res.data.items.filter(item => item.isPerformance)
           this.indicatorItemsPage = metricsItemsColumns && metricsItemsColumns.length > 0? metricsItemsColumns.map(item => ({
             indicatorId: res.data.id,
+            indicatorName: res.data.name,
             indicatorLabel: res.data.label,
             id: item.id,
             name: item.name,
@@ -208,20 +221,17 @@ export default {
       }
       const itemObj = {}
       this.form.selIndicatorItemsPage.forEach(item => {
-        if(!itemObj[item.indicatorId]) {
-          itemObj[item.indicatorId] = []
+        if(!itemObj[item.indicatorName]) {
+          itemObj[item.indicatorName] = []
         }
-        // if(!itemObj[item.indicatorId].includes(item.name)) {
-        //   itemObj[item.indicatorId].push(item)
-        // }
-        if(itemObj[item.indicatorId].findIndex(io => io.name == item.name) < 0) {
-          itemObj[item.indicatorId].push(item)
+        if(itemObj[item.indicatorName].findIndex(io => io.name == item.name) < 0) {
+          itemObj[item.indicatorName].push(item)
         }
       })
       this.form.showItems = {}
       this.form.showItemsArray = []
-      for(let [indicatorId, indicatorItems] of Object.entries(itemObj)) {
-        this.form.showItems[indicatorId] = indicatorItems.map(e => e.name).join(',')
+      for(let [indicatorName, indicatorItems] of Object.entries(itemObj)) {
+        this.form.showItems[indicatorName] = indicatorItems.map(e => e.name).join(',')
         this.form.showItemsArray.push(...indicatorItems)
       }
       this.newMetricsVisible = false
@@ -285,16 +295,16 @@ export default {
       }
     },
     closeShowItems(param) {
-      for(let [indicatorId, itemNames] of Object.entries(this.form.showItems)) {
-        if(indicatorId == param.indicatorId) {
+      for(let [indicatorName, itemNames] of Object.entries(this.form.showItems)) {
+        if(indicatorName == param.indicatorName) {
           const nameArr = itemNames.split(',')
           const index = nameArr.findIndex(name => name == param.name)
           if(index >= 0) {
             nameArr.splice(index, 1)
             if(nameArr.length == 0) {
-              Reflect.deleteProperty(this.form.showItems, indicatorId)
+              Reflect.deleteProperty(this.form.showItems, indicatorName)
             } else {
-              this.form.showItems[indicatorId] = nameArr.join(',')
+              this.form.showItems[indicatorName] = nameArr.join(',')
             }
           }
           break

@@ -40,6 +40,7 @@ export default {
       },
       isEdit: false,
       currentNodeData: null,
+      confirmFn: [],
     };
   },
 
@@ -48,8 +49,9 @@ export default {
   methods: {
     handleClose() {},
     // 这里把弹层的控制与数据处理混在一起，需要注意只处理 dialogVisible 的情况
-    toggleVisible(type, data, isEdit = false) {
+    toggleVisible(type, data, isEdit = false, confirmFn) {
       this.dialogVisible = !this.dialogVisible;
+      this.confirmFn = confirmFn;
       if (this.dialogVisible === false) {
         this.$refs["form"].resetFields();
       } else {
@@ -65,17 +67,22 @@ export default {
       }
     },
     confirm() {
-      this.$refs["form"].validate((valid) => {
-        if (valid) {
-          this.$emit(
-            "createTreeNode",
-            { ...this.currentNodeData, label: this.form.fileName },
-            this.title,
-            this.isEdit
-          );
-          this.toggleVisible();
-        }
-      });
+      if (this.confirmFn) {
+        this.confirmFn(this.form.fileName);
+        this.toggleVisible();
+      } else {
+        this.$refs["form"].validate((valid) => {
+          if (valid) {
+            this.$emit(
+              "createTreeNode",
+              { ...this.currentNodeData, label: this.form.fileName },
+              this.title,
+              this.isEdit
+            );
+            this.toggleVisible();
+          }
+        });
+      }
     },
   },
 };

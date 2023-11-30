@@ -35,13 +35,14 @@
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
+                        multiple
                         @change="resourceClassChange"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="选择资源" prop="resource">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-picker>
+                    <hite-form-item label="选择资源" prop="resourceId">
+                      <!-- <resource-picker v-model="form.resourceId" :meta="form.resourceClass" :readonly="form.resourceClass == null || form.resourceClass == ''"></resource-picker> -->
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

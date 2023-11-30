@@ -25,7 +25,7 @@ export default {
         variable: {},
         version: ""
       },
-      variableList: [],   
+      variableList: [],
       tableConfig: {
         selectMode: false,
         columns: [

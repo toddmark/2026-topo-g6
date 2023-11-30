@@ -59,7 +59,7 @@ export default {
     event: "change",
   },
   props: {
-    value: {},
+    value: { name: "" },
     meta: {
       type: String,
       required: true,
@@ -67,7 +67,7 @@ export default {
   },
   data() {
     return {
-      currentValue: this.value,
+      currentValue: this.value || {},
       data: [],
     };
   },

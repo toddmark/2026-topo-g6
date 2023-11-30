@@ -41,6 +41,15 @@ export default {
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'status') {
+            if (row.status == "1") {
+              return { color: "#59E443" }
+            } else {
+              return { color: "#E46043" }
+            }
+          }
+        },
         columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
         { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 110 },
@@ -407,17 +416,23 @@ export default {
     saveRole() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-
-          var numReg = /^[a-zA-Z_]+$/
+          var numReg = /^[a-zA-Z0-9_]+$/
           var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
-              message: '标识必须为全英文或下划线',
+              message: '角色标识必须为英文、下划线或数字',
               type: 'warning',
             })
             return false
           }
 
+          if (this.form.name != '' && /^\d/.test(this.form.name)) {
+            this.$message({
+              message: '角色标识不能以数字开头',
+              type: 'warning',
+            })
+            return false
+          }
           const ifSelectMenu = this.$refs.menutree.getCheckedKeys(true).length > 0;
           // 如果没有选中菜单
           if (!ifSelectMenu) {

@@ -41,7 +41,10 @@ body.light {
   --select-el-input__inner-disabled-bg: #F5F5F5;
   --select-el-input__inner-disabled-border: #D9D9D9;
   --select-dropdown__item-hover-bg: #F3F6F9;
-
+  --select-el-tag_border: #E9E9EB;
+  --select-el-tag_color: #262626;
+  --select-el-tag_bg: #F4F4F5;
+  
   //* tree
   --el-tree-node__content-active-color: #39ADFF;
   --el-tree-node__content-hover-color: #262626;
@@ -65,11 +68,16 @@ body.light {
   --el-radio__inner-disabled-checked-bg:#F5F5F5;
   --el-radio__inner-disabled-checked-border: 1px solid #D9D9D9;
 
+  //* checkbox
+  --el-checkbox__input-is-disabled-checkbox__inner-bg: #F5F5F5;
+  --el-checkbox__input-is-disabled-checkbox__inner-border: #D9D9D9;
+
   //* table
   --pagination-before-border-color: #D9D9D9;
   --pagination-color: rgba(38,38,38,0.6);
   --static-table-wrapper-border-color: #D9D9D9;
   --el-table__body-tr-hover-td-bg: #F3F6F9;
+  --el-table__body-tr-current-row-bg: rgba(21, 125, 244, 0.2);
   --header-row-class-name-bg: #F1F4F5;
   --header-row-class-name-border-color: #D9D9D9;
   --headerCellClassName-checkbox__inner-bg: #FFFFFF;
@@ -102,6 +110,9 @@ body.light {
   //* filter-panel
   --filter-panel-node-label-bg: #EDEDED;
   --filter-panel-el-tree-node-bg: #FAFAFA;
+
+  //* reference
+  --reference-input-readonly-bg: #FFFFFF;  
 
   //* dialog
   --el-dialog__header-bg: #FFFFFF;
@@ -152,6 +163,10 @@ body.light {
    --leftside-body-bg: #FAFAFA;
    --leftside-body-border-color: #D9D9D9;
 
+   //* loading
+   --el-loading-mask-bg: #FFFFFF;
+   --el-loading-mask-opacity: 0.9;
+
    //* 仪表盘
    --dashboard-widget-item-header-bg: #F9FAFB;
    --dashboard-widget-item-header-hide-bg: rgba(249,250,251,0.8);
@@ -166,6 +181,11 @@ body.light {
    //* 面板
    --memory-progress-outer-bg: #F6F6F6;
    --alarm-alarm-item-body-content-bg: #F6F6F6;
+   --alarm-chart-head-bg: #F7F8F8;
+   --alarm-alarm-item-line-after-bg: #D9D9D9;
+   --alarm-turn-page-border: #C8C8C8;
+   --alarm-turn-page-digit-div-bg: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
+   --host_resource_last_sampling-hardware-row-bg: #F7F8F8;
 
   /*
     页面变量名

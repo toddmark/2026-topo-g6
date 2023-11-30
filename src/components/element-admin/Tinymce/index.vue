@@ -8,6 +8,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 /**
  * docs:
  * https://panjiachen.github.io/vue-element-admin-site/feature/component/rich-editor.html#tinymce
@@ -16,9 +17,11 @@
 import plugins from './plugins'
 import toolbar from './toolbar'
 import load from './dynamicLoadScript'
+import { body_class, themeMap } from './config'
 
 // why use this cdn, detail see https://github.com/PanJiaChen/tinymce-all-in-one
-const tinymceCDN = 'https://cdn.jsdelivr.net/npm/tinymce-all-in-one@4.9.3/tinymce.min.js'
+// const tinymceCDN = 'https://cdn.jsdelivr.net/npm/tinymce-all-in-one@4.9.3/tinymce.min.js'
+const tinymceCDN = '/static/js/tinymce/tinymce.min.js'
 
 export default {
   name: 'Tinymce',
@@ -62,19 +65,21 @@ export default {
   },
   data() {
     return {
-      hasChange: false,
       hasInit: false,
       tinymceId: this.id,
       fullscreen: false,
       languageTypeList: {
         'en': 'en',
-        'zh': 'zh_CN',
+        'zh': 'zh-Hans',
         'es': 'es_MX',
         'ja': 'ja'
       }
     }
   },
   computed: {
+    ...mapState({
+      theme: state => state.app.theme
+    }),
     containerWidth() {
       const width = this.width
       if (/^[\d]+(\.[\d]+)?$/.test(width)) { // matches `100`, `'100'`
@@ -85,9 +90,22 @@ export default {
   },
   watch: {
     value(val) {
-      if (!this.hasChange && this.hasInit) {
-        this.$nextTick(() =>
-          window.tinymce.get(this.tinymceId).setContent(val || ''))
+      // 初始化完成
+      if (this.hasInit) {
+        // 获得tinymceId内部值
+        const innerVal = window.tinymce.get(this.tinymceId).getContent();
+
+        // 判断当前内部的值和外部传入的值是否相等
+        // 相等则value的是由tinymce触发
+        // 不相等则value是由代码触发传入
+        if (innerVal !== val) {
+          this.$nextTick(() => window.tinymce.get(this.tinymceId).setContent(val || ''))
+        }
+      }
+    },
+    theme: {
+      handler(val) {
+        this.changeTheme(val);
       }
     }
   },
@@ -109,15 +127,20 @@ export default {
     init() {
       // dynamic load tinymce from cdn
       load(tinymceCDN, (err) => {
+        this.$emit("load-finish");
         if (err) {
+          this.$emit("load-fail");
           this.$message.error(err.message)
           return
         }
+        this.$emit("load-success");
         this.initTinymce()
       })
     },
     initTinymce() {
       const _this = this
+      const { theme } = this;
+      const themeCfg = themeMap[theme];
       window.tinymce.init({
         // mode : "specific_textareas",
         // editor_selector : "mceEditor",
@@ -125,7 +148,7 @@ export default {
         language: this.languageTypeList['zh'],
         height: this.height,
         readonly : this.isReadOnly,
-        body_class: 'panel-body ',
+        body_class,
         object_resizing: false,
         toolbar: this.toolbar.length > 0 ? this.toolbar : toolbar,
         menubar: this.menubar,
@@ -146,7 +169,6 @@ export default {
           }
           _this.hasInit = true
           editor.on('NodeChange Change KeyUp SetContent', () => {
-            this.hasChange = true
             this.$emit('input', editor.getContent())
           })
         },
@@ -158,7 +180,8 @@ export default {
         // it will try to keep these URLs intact
         // https://www.tiny.cloud/docs-3x/reference/configuration/Configuration3x@convert_urls/
         // https://stackoverflow.com/questions/5196205/disable-tinymce-absolute-to-relative-url-conversions
-        convert_urls: false
+        convert_urls: false,
+        ...themeCfg,
         // 整合七牛上传
         // images_dataimg_filter(img) {
         //   setTimeout(() => {
@@ -212,7 +235,14 @@ export default {
     },
     imageSuccessCBK(arr) {
       arr.forEach(v => window.tinymce.get(this.tinymceId).insertContent(`<img class="wscnph" src="${v.url}" >`))
-    }
+    },
+    // 切换主题
+    changeTheme() {
+      // 先销毁
+      this.destroyTinymce();
+      // 再重新初始化，来进行主题设置
+      this.initTinymce();
+    },
   }
 }
 </script>

@@ -1,0 +1,191 @@
+<template>
+  <div class="container org-container">
+    <left-right-template :leftWidth="260" height="100%">
+      <div class="leftsideBody" slot="leftside">
+        <div class="search-wrapper">
+          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
+          </hite-input>
+          <div class="btn-wrapper" title="新增" v-if="hasPermission" @click="addRootNode">
+            <i class="iconfont" style="width: 16px; height: 16px;"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
+          </div>
+          <div class="btn-wrapper btn-wrapper--save" title="保存" v-if="editable && hasPermission" @click="save"
+            v-loading="editLoading">
+            <i class="iconfont" style="width: 16px; height: 16px;"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
+          </div>
+          <div class="btn-wrapper" title="返回" v-if="editable && hasPermission" @click="exitEditing">
+            <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
+          </div>
+          <div class="btn-wrapper" title="编辑" v-else-if="hasPermission" @click="edit">
+            <i class="iconfont" style="width: 16px; height: 16px;"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68a;</i>
+          </div>
+        </div>
+        <div class="left-flexible-wrapper">
+          <hite-tree class="filter-tree" node-key="id" default-expand-all :data="treeData" :props="defaultProps"
+            :highlight-current="true" :expand-on-click-node="false" :draggable="editable" :filter-node-method="filterNode"
+            :render-content="renderContent" @node-click="beforeGetNodeInfo" ref="tree">
+          </hite-tree>
+        </div>
+
+      </div>
+      <div v-if="formBeforeEdit" class="rightsideCollapseBody" slot="rightside">
+        <section class="right-flexible-wrapper">
+          <hite-form :model="editForm" :rules="editable ? rules : null" label-position="right" label-width="120px"
+            ref="editForm" class="content-form">
+            <hite-collapse>
+              <hite-collapse-item title="基本信息" name="1">
+                <main class="content">
+                  <el-row>
+                    <el-col :span="12">
+                      <hite-form-item label="分类名称" prop="label">
+                        <hite-input v-model="editForm.label" maxlength="50" :placeholder="editable ? '请输入' : ''"
+                          :readonly="!editable"></hite-input>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="标记" prop="flag">
+                        <hite-select v-model="editForm.flag" :options="flagOptions" disabled></hite-select>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="24">
+                      <hite-form-item label="描述">
+                        <hite-input type="textarea" :rows="2" :placeholder="editable ? '请输入' : ''"
+                          v-model="editForm.description" maxlength="500" :readonly="!editable">
+                        </hite-input>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                </main>
+              </hite-collapse-item>
+            </hite-collapse>
+          </hite-form>
+        </section>
+      </div>
+    </left-right-template>
+
+    <!-- 新增时提示必填项 -->
+    <hite-dialog title="新增知识分类" :visible.sync="dialogAddVisible" width="30%">
+      <hite-form :model="addForm" :rules="rules" label-position="right" label-width="120px" ref="addForm"
+        class="dialog-form">
+        <hite-form-item label="分类名称" prop="label">
+          <hite-input v-model="addForm.label" maxlength="50" placeholder="请输入"></hite-input>
+        </hite-form-item>
+        <!-- <hite-form-item label="标记" prop="flag">
+          <hite-select v-model="addForm.flag" :options="flagOptions" disabled></hite-select>
+        </hite-form-item>
+        <hite-form-item label="描述" prop="description">
+          <hite-input type="textarea" :rows="2" v-model="addForm.description" maxlength="500"
+            placeholder="请输入"></hite-input>
+        </hite-form-item> -->
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="cancelDialogAdd">取消</hite-button>
+        <hite-button type="primary" @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-beeper type="websocket" topics="department_change" @beep="getCategoryTree"></hite-beeper>
+  </div>
+</template>
+  
+<script src="./index.js">
+</script>
+  
+<style lang="scss">
+.org-container {
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 11px;
+
+    .el-icon {
+      font-size: 16px;
+      padding: 5px;
+      margin-left: 5px;
+    }
+
+    .btn-wrapper {
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      line-height: 32px;
+      border: 1px solid var(--basic-border-color);
+      background: rgba(199, 208, 229, 0.1);
+      border-radius: 4px 4px 4px 4px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .btn-wrapper--save {
+      .el-loading-spinner {
+        top: 0;
+        margin-top: 0;
+
+        .circular {
+          width: 14px;
+          height: 14px;
+        }
+      }
+    }
+  }
+
+  .left-flexible-wrapper {
+    .filter-tree {
+      background-color: transparent;
+    }
+  }
+
+  .text {
+    font-size: 14px;
+  }
+
+  .item {
+    margin-bottom: 18px;
+  }
+
+  .box-card {
+    width: 100px;
+  }
+}
+
+.dialog-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+</style>
+
+<style lang="scss" scoped>
+::v-deep {
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+
+    .label-icon {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .node-btns {
+      display: none;
+      align-items: center;
+    }
+
+    &:hover {
+      .node-btns {
+        display: flex;
+      }
+    }
+  }
+}
+</style>

@@ -94,6 +94,15 @@ export default {
         }
       })
     },
+    getForm(callback) {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          callback(this.form)
+        } else {
+          callback(null);
+        }
+      })
+    },
     showChart() {
       this.step = 2
     },

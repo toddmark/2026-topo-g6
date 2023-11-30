@@ -36,57 +36,8 @@
     <hite-dialog :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
       <div style="height: 10px"></div>
       <div>
-        <hite-form v-model="act.params" label-width="120px" :disabled="act.started">
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
-            <hite-col :span="12">
-              <hite-form-item label="采集器">
-                <sampling-select v-model="samplingId"></sampling-select>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px" v-if="act.tool.name == 'ping'">
-            <hite-col :span="12">
-              <hite-form-item label="IP/域名">
-                <hite-input v-model="act.params.ipAddress" maxlength="20" placeholder="请输入" />
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="超时时间(秒)">
-                <el-input-number v-model="act.params.packageTimeout" :min="1" :max="5" controls-position="right"
-                  placeholder="请输入" />
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="包数量">
-                <el-input-number v-model="act.params.packageCount" :min="1" :max="100" controls-position="right"
-                  placeholder="请输入" />
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="包大小(字节)">
-                <el-input-number v-model="act.params.packageSize" :min="10" :max="1000" controls-position="right"
-                  placeholder="请输入" />
-              </hite-form-item>
-            </hite-col>
-            <!-- <hite-col :span="12">
-              <hite-form-item label="指定存活时间(毫秒)">
-                <el-input-number v-model="act.params.iParam" :min="1000" controls-position="right" placeholder="请输入" />
-              </hite-form-item>
-            </hite-col> -->
-          </hite-row>
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
-            <hite-col :span="24">
-              <hite-form-item label="执行结果">
-                <div style="background-color: rgba(23, 23, 23, 1); height: 250px; width: 100%; overflow:auto;">
-                  <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
-                    font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
-                    text-align: left; line-height: 22px;" v-html="act.result"></span>
-                  <div id="message_end" style="height: 1px;"></div>
-                </div>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-        </hite-form>
+        <ping-tool ref="ping" v-if="act.tool.name == 'ping'" :params="act.params" :messages="act.messages" :started="act.started"></ping-tool>
+        <snmp-tool ref="snmp" v-else-if="act.tool.name == 'snmp'" :params="act.params" :messages="act.messages" :started="act.started"></snmp-tool>
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeTool">关闭</el-button>

@@ -34,8 +34,13 @@ function connect(samplingId, type, scb, fcb, mcb) {
       console.log('onmessage');
       console.log(message);
       if(message.type == "message"){
-        let data = message.data;
-        mcb(data);
+        let data = JSON.parse(message.data);
+        if(data.progress == "end"){
+        }else if(data.progress == "error"){
+        }else{
+          mcb(data.content);
+          console.log(data.content);
+        }
       }
     }
 
@@ -47,7 +52,14 @@ function connect(samplingId, type, scb, fcb, mcb) {
   });
 }
 
+function disconnect() {
+  if(stomp != null){
+    stomp.disconnect();
+  }
+}
+
 export default {
   connect,
   send,
+  disconnect,
 };

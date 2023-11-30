@@ -95,30 +95,6 @@ export default {
   created() {},
   mounted() {},
   updated() {
-    // /**
-    //  * @params graph: 拓扑图对象;
-    //  * @params sncSet: 同步设置的表单数据;
-    //  */
-    // const { graph, syncSet } = this.topoKit;
-    // console.log("🚀 ~ updated ~ graph, syncSet:", graph, syncSet);
-    // // 获取拓扑图现有数据
-    // const { nodes, edges } = graph.save();
-    // console.log("🚀 ~ updated ~ nodes:", nodes)
-    // // 渲染指定数据
-    // graph.changeData({ nodes });
-    // http://192.168.7.25:8082/swagger-ui.html#/02_%E7%9B%91%E6%8E%A7%E4%B8%AD%E5%BF%83--%E6%8B%93%E6%89%91%E5%9B%BE/saveUsingPOST
-    // 服务端节点 elements 数据转 G6 渲染数据 nodesToG6
-    /**
-     *  serverNode: Array<element>;
-     *  const nodes = nodesToG6(serverNode);
-     *
-     */
-    // 服务端链路 lines 数据转 G6 渲染数据 edgesToG6
-    /**
-     *  serverEdge: Array<line>;
-     *  const edges = edgesToG6(serverEdge);
-     */
-    // graph.changeData({nodes, edges})
   },
   watch: {
     visible(val) {
@@ -295,6 +271,7 @@ export default {
 
       graph.changeData({ nodes, edges });
 
+      this.$emit("add");
       this.closeSync();
     },
     closeSync() {

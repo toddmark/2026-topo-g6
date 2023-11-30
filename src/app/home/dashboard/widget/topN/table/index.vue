@@ -9,8 +9,10 @@
           v-if="showTable"
         >
           <template v-slot:row="data">
-            <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
-            <span v-else>{{ data.row.value }}</span>
+            <template v-if="data.column.name == 'value'">
+              <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
+              <span v-else>{{ data.row.value }}</span>
+            </template>
           </template>
         </hite-static-table>
       </div>
@@ -40,8 +42,8 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "label", label: "名称", width:120 },
-            { name: "value", label: "值", type:"template", width:120 }
+            { name: "label", label: "名称", width:120, sortable:"auto" },
+            { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
           ],
           tableHeight: undefined,
           showIndex: true,

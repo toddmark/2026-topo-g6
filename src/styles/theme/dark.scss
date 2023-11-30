@@ -41,6 +41,9 @@ body.dark {
   --select-el-input__inner-disabled-bg: #323640;
   --select-el-input__inner-disabled-border: #556487;
   --select-dropdown__item-hover-bg: rgba(20,123,244,0.4);
+  --select-el-tag_border: #414654;
+  --select-el-tag_color: #ffffff;
+  --select-el-tag_bg: #414654;
 
   //* tree
   --el-tree-node__content-active-color: #39ADFF;
@@ -65,15 +68,19 @@ body.dark {
   --el-radio__inner-disabled-checked-bg:#5485BF;
   --el-radio__inner-disabled-checked-border: none;
 
-
+  //* checkbox
+  --el-checkbox__input-is-disabled-checkbox__inner-bg: #C3C3C3;
+  --el-checkbox__input-is-disabled-checkbox__inner-border: #7B7B7B;
 
   //* table
   --pagination-before-border-color: #3D4355;
   --pagination-color: rgba(255,255,255,0.6);
   --static-table-wrapper-border-color: #20242F;
   --el-table__body-tr-hover-td-bg: #3B404D;
+  --el-table__body-tr-current-row-bg: rgba(20, 125, 245, 0.4);
   --header-row-class-name-bg: #414654;
   --header-row-class-name-border-color: #20242F;
+
   --headerCellClassName-checkbox__inner-bg: #E4EAEF;
   --headerCellClassName-is-checked-checkbox__inner-bg: #147BF4;
   --headerCellClassName-is-checked-checkbox__inner-border: #147BF4;
@@ -104,6 +111,9 @@ body.dark {
   //* filter-panel
   --filter-panel-node-label-bg: #20232B;
   --filter-panel-el-tree-node-bg: #272B35;
+
+  //* reference
+  --reference-input-readonly-bg: #21242C;
 
   //* dialog
   --el-dialog__header-bg: #363A43;
@@ -154,6 +164,10 @@ body.dark {
   --leftside-body-bg: #2C303B;
   --leftside-body-border-color: #3D4355;
 
+  //* loading
+  --el-loading-mask-bg: #323640;
+  --el-loading-mask-opacity: 0.8;
+
   //* 仪表盘
   --dashboard-widget-item-header-bg: #262A35;
   --dashboard-widget-item-header-hide-bg: rgba(38,42,53,0.7);
@@ -168,6 +182,11 @@ body.dark {
   //* 面板
   --memory-progress-outer-bg: #5B606D;
   --alarm-alarm-item-body-content-bg: #343844;
+  --alarm-chart-head-bg: #3C404B;
+  --alarm-alarm-item-line-after-bg: #3C404B;
+  --alarm-turn-page-border: #2C303B;
+  --alarm-turn-page-digit-div-bg: linear-gradient(180deg, #3C404B 0%, #505560 100%);
+  --host_resource_last_sampling-hardware-row-bg: #343844;
 
   /*
     页面变量名

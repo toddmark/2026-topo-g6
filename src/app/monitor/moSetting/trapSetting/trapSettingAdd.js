@@ -12,7 +12,7 @@ export default {
             return callback(new Error('请填写OID'));
           } else if(filter.params == null || filter.params == '') {
             return callback(new Error('请填写阈值'));
-          } 
+          }
         }
       }
       callback();
@@ -24,7 +24,7 @@ export default {
             return callback(new Error('请填写OID'));
           } else if(filter.params == null || filter.params == '') {
             return callback(new Error('请填写阈值'));
-          } 
+          }
         }
       }
       callback();
@@ -109,7 +109,7 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
               this.$toPage({
                 name: 'trapSettingEdit',

@@ -66,15 +66,17 @@
                 },
               },
               tooltip: {
+                show: true,
+                trigger: 'axis',
                 formatter(params) {
-                  if(params == null) {
+                  if(params == null || params.length == 0) {
                     return ''
                   }
-                  if(params.value != null) {
-                    return params.marker + params.name + ':' + params.value[1]
-                  } else {
-                    return params.marker + params.name
-                  }
+                  let str = ''
+                  params.forEach(param => {
+                    str += param.marker + param.name + " : " + param.value[1] + "<br />";
+                  })
+                  return str;
                 }
               },
               toolbox: {

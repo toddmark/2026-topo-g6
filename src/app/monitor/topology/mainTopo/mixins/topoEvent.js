@@ -79,12 +79,12 @@ export default {
           G6.Util.processParallelEdges(edgesCollect[item]);
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
-          edgesCollect[item][0].type = "line";
-          edgesCollect[item][0].shape = "line";
-          const edge = this.graph.findById(edgesCollect[item][0].id);
-          if (edge) {
-            edge.update({ type: "line", shape: "line" });
-          }
+          // edgesCollect[item][0].type = "line";
+          // edgesCollect[item][0].shape = "line";
+          // const edge = this.graph.findById(edgesCollect[item][0].id);
+          // if (edge) {
+          //   edge.update({ type: "line", shape: "line" });
+          // }
         }
       })
     },
@@ -290,7 +290,9 @@ export default {
         const { item } = evt;
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-        tooltipDom.innerHTML = '';
+        if(tooltipDom) {
+          tooltipDom.innerHTML = '';
+        }
       });
 
       graph.on("combo:click", (evt) => {

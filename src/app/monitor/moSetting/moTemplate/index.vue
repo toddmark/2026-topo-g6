@@ -17,18 +17,18 @@
         </div>
         <div class="right-top">
           <div class="select-template" v-show="mode === 'review'">
-            <label>监控模板</label>
+            <label style="color: var(--basic-font-color);">监控模板</label>
             <hite-select v-model="form.id" :options="templateOptions" placeholder="请选择" @change="templateChange"></hite-select>
           </div>
           <div class="btns-wrapper">
-            <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="goBack">返回</hite-button>
-            <hite-button type="primary" v-if="mode == 'add' || mode == 'edit'" permission="monitor:template:add" @click="saveMoTemplate">保存</hite-button>
-            <hite-button class="to-add-btn" type="primary" v-if="mode == 'review' || mode == 'edit'" permission="monitor:template:add" @click="toAdd">新增</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toCopy">复制</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' && form.id != null" permission="monitor:template:add" @click="toEdit">编辑</hite-button>
-            <hite-button type="primary" v-if="mode == 'review' && form.id != null && !form.isDefault" permission="monitor:template:add" @click="setToDefault">设为缺省</hite-button>
-            <hite-button type="primary" v-if="form.id != null && !form.isDefault && form.flag === '1'" permission="monitor:template:add" @click="delMoTemplate">删除</hite-button>
-            <resource-count v-if="form.id != null" :template="form"></resource-count>
+            <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
+            <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="saveMoTemplate">保存</hite-button>
+            <hite-button key="3" type="primary" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'" @click="toAdd">新增</hite-button>
+            <hite-button key="4" type="primary" v-show="mode == 'review' && form.id != null" @click="toCopy">复制</hite-button>
+            <hite-button key="5" type="primary" v-show="mode == 'review' && form.id != null" @click="toEdit">编辑</hite-button>
+            <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault" @click="setToDefault">设为缺省</hite-button>
+            <hite-button key="7" type="primary" v-show="form.id != null && !form.isDefault && form.flag === '1'" @click="delMoTemplate">删除</hite-button>
+            <resource-count key="8" v-show="form.id != null" :template="form"></resource-count>
           </div>
         </div>
         <section class="right-flexible-wrapper">
@@ -82,23 +82,7 @@
                   <hite-form-item label="通断配置" prop="onlineConfig">
                     <div class="simple-filter-panel">
                       <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;">
-                        <el-cascader
-                          v-model="onlineValues"
-                          :options="onlineOptions"
-                          :disabled="mode=='review'"
-                          clearable
-                          :readonly="mode=='review'"
-                          :props="{
-                            checkStrictly: false,
-                            emitPath: true,
-                            expandTrigger: 'hover'
-                          }"
-                          :show-all-levels="true"
-                          @change="onlineValuesChange"
-                          popper-class="online-cascader"
-                        >
-                          <slot></slot>
-                        </el-cascader>
+                        <indicator-select v-model="onlineValues" :meta="form.resourceClass" indicatorKey="name" :disabled="mode=='review'" :readonly="mode=='review'" @change="onlineValuesChange"></indicator-select>
                       </div>
                       <div style="width:120px; margin-left: 8px;">
                         <hite-select v-model="onlineComparison" :enum="'system_comparison'" :disabled="mode=='review'"></hite-select>
@@ -199,7 +183,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%">
-      <div class="dialog-wrapper" v-if="dialogRulesVisible">
+      <div class="dialog-wrapper rule-select" v-if="dialogRulesVisible">
         <div class="dialog-table">
           <hite-main-table ref="selectRulesTable" v-model="selectRulesTableConfig" :page="selectRulesPage" @load="getRulesPage">
             <template v-slot:row="data">
@@ -433,6 +417,21 @@
     }
   }
   .right-flexible-wrapper {
+    .urgency {
+      color: #F84040;
+    }
+    .senior {
+      color: #AC2DE9;
+    }
+    .lurgency {
+      color: #F88240;
+    }
+    .general {
+      color: #F2EB40;
+    }
+    .hint {
+      color: #44B2FF;
+    }
   }
   .to-add-btn {
     z-index: 999;
@@ -507,6 +506,23 @@
         }
       }
     }
+  }
+}
+.rule-select {
+  .urgency {
+    color: #F84040;
+  }
+  .senior {
+    color: #AC2DE9;
+  }
+  .lurgency {
+    color: #F88240;
+  }
+  .general {
+    color: #F2EB40;
+  }
+  .hint {
+    color: #44B2FF;
   }
 }
 </style>

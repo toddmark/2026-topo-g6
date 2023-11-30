@@ -8,6 +8,7 @@
 <script>
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
+   import utils from '@/utils/utils.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
 
    export default {
@@ -70,7 +71,22 @@
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
               },
-              tooltip: {},
+              tooltip: {
+                show: true,
+                trigger: 'axis',
+                formatter: function(params) {
+                  console.log('tooltip params:', params);
+                  if(params == null || params.length == 0) {
+                    return ''
+                  }
+                  let str = ''
+                  str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
+                  params.forEach(param => {
+                    str += param.marker + param.name + " : " + (param.value[1] != null? param.value[1]: '') + "<br />";
+                  })
+                  return str;
+                }
+              },
               grid: {
                 top: 60,
                 left: 20,

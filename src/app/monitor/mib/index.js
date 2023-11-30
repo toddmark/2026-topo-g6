@@ -114,7 +114,6 @@ export default {
             { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }
           ],
           sort: { column: 'updatedTime', order: 'desc' },
-          stripe: false
         },
         visitKeyPage: [],
         visitKeyItems: null,
@@ -126,7 +125,6 @@ export default {
           selectMode: false,
           columns: [],
           tableHeight: 400,
-          stripe: false
         },
       }
 
@@ -329,12 +327,10 @@ export default {
         this.started = false; 
       },
       onMsg(msg){
-        let data = JSON.parse(msg);
-        if(data.progress == 'processing') {
-          this.receiveResult(data.content)
-        }
+        this.receiveResult(msg);
       },      
       closeTestDialog() {
+        toolExecutor.disconnect()
         this.dialogTestVisible = false
         this.started = false;
         this.testResult = []

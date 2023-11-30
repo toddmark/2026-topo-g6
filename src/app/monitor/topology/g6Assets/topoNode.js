@@ -38,6 +38,7 @@ const TopoNode = (options) => {
             }
 
             const val = Number(performanceValue);
+            console.log("🚀 ~ draw ~ val:", val, typeof performanceValue)
             color = colorList[0];
             if (config.performance.range) {
               const [min, max] = config.performance.range;
@@ -51,16 +52,18 @@ const TopoNode = (options) => {
           if (type === 'options') {
             color = option?.color || '#66bc57';
           }
-          console.log('color',color, type, config);
-          group.addShape('circle', {
-            attrs: {
-              x: width / 2,
-              y: width / 2,
-              r: width / 10 + width * 0.4,
-              fill: color,
-            },
-            name: 'circle-shape',
-          });
+
+          if (performanceValue) {
+            group.addShape('circle', {
+              attrs: {
+                x: width / 2,
+                y: width / 2,
+                r: width / 10 + width * 0.4,
+                fill: color,
+              },
+              name: 'circle-shape',
+            });
+          }
         }
 
         group.addShape('image', {
@@ -119,11 +122,11 @@ const TopoNode = (options) => {
             attrs: {
               // ...style,
               x: width / 2,
-              y: Math.round(height + width * 16 / 50),
+              y: (height + 16) || Math.round(height + width * 16 / 50),
               textAlign: 'center',
               textBaseline: 'middle',
               text: label,
-              fontSize: Math.round(width * 14 / 50),
+              fontSize: 14 || Math.round(width * 14 / 50),
               fill: text?.color || labelColor || '#eee',
             },
             name: 'node-text-shape',

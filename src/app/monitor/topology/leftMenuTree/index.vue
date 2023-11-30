@@ -175,8 +175,8 @@ export default {
       });
     },
 
-    openNameDialog(type, data = null, isEdit = false) {
-      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit);
+    openNameDialog(type, data = null, isEdit = false, confirmFn) {
+      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn);
     },
 
     createTreeNode(treeNode, type, isEdit) {
@@ -268,6 +268,7 @@ export default {
           break;
       }
     },
+
     clickAdd(data) {
       if (data.isLeaf) {
         this.openNameDialog("拓扑图", data, false);
@@ -275,6 +276,7 @@ export default {
         this.openNameDialog("类目", data, false);
       }
     },
+
     clickRename(data) {
       if (data.isLeaf) {
         this.openNameDialog("拓扑图", data, true);
@@ -282,16 +284,19 @@ export default {
         this.openNameDialog("类目", data, true);
       }
     },
+
     clickCopy(data) {
-      const params = {
-        categoryId: data.parentId,
-        id: data.id,
-        label: data.label,
-        sort: data.sort,
-      };
-      copyTopology(params).then((res) => {
-        this.$message.success("复制成功");
-        this.getCategoryTree();
+      this.openNameDialog("类目", data, true, (label) => {
+        const params = {
+          categoryId: data.parentId,
+          id: data.id,
+          label: label,
+          sort: data.sort,
+        };
+        copyTopology(params).then((res) => {
+          this.$message.success("复制成功");
+          this.getCategoryTree();
+        });
       });
     },
 
@@ -315,8 +320,10 @@ export default {
                 message: "删除成功!",
               });
               // this.$emit("changeCurrentTopo", null);
-              const result = this.searchTree(this.treeData);
-              this.nodeClick(result);
+              if (data.id === this.currentNode.id) {
+                const result = this.searchTree(this.treeData);
+                this.nodeClick(result);
+              }
             } else {
               this.$error("删除失败", res);
             }
@@ -331,8 +338,10 @@ export default {
                 message: "删除成功!",
               });
               // this.$emit("changeCurrentTopo", null);
-              const result = this.searchTree(this.treeData);
-              this.nodeClick(result);
+              if (data.id === this.currentNode.id) {
+                const result = this.searchTree(this.treeData);
+                this.nodeClick(result);
+              }
             } else {
               this.$error("删除失败", res);
             }

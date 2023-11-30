@@ -3,7 +3,7 @@ import trapSettingService from '@/api/monitor/trapSettingService.js';
 export default {
   name: 'trapSetting',
   components: {
-    
+
   },
   computed: {
   },
@@ -15,11 +15,32 @@ export default {
         refresh: {
           topics: "monitor_trap_alarm_change"
         },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'level') {
+            if (row.level == "1") {
+              return { color: "#44B2FF"}
+            } else if (row.level == "2") {
+              return { color: "#F2EB40"}
+            } else if (row.level == "3") {
+              return { color: "#F88240"}
+            } else if (row.level == "4") {
+              return { color: "#AC2DE9"}
+            } else if (row.level == "5") {
+              return { color: "#F84040"}
+            }
+          } else if(column.property == 'enable') {
+            if (row.enable) {
+              return { color: "#59E443"}
+            } else {
+              return { color: "#E46043"}
+            }
+          }
+        },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "trapSettingDetail", params: "id"}},
-          { name: "version", label: "版本", width:80}, 
+          { name: "version", label: "版本", width:80},
           { name: "enable", label: "状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:80}, 
-          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80}, 
+          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80},
         ],
         operation:{
           width: 150,
@@ -276,7 +297,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     enDisableReportRule(row) {
@@ -307,7 +328,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => {  
+      }).then(() => {
         trapSettingService.deleteTrapAlarm([row.id]).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
@@ -323,7 +344,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     changePortOptions(param) {

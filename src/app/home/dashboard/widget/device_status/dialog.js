@@ -53,6 +53,7 @@ export default {
     }
     return {
       id: null,
+      localData: JSON.parse(JSON.stringify(this.data)),
       root: "",
       form: {
         id: 0,
@@ -85,17 +86,18 @@ export default {
   },
   watch: {
     data(val) {
+      this.localData = JSON.parse(JSON.stringify(this.data))
       this.getData()
     },
   },
   methods: {
     getData() {
-      if(this.data.config.hasSetting) {
-        this.form.id = this.data.config.id
-        this.form.label = this.data.label
-        this.form.showLabel = this.data.showLabel
-        this.form.frequency = this.data.frequency
-        this.form.includeList = this.data.config.includeList
+      if(this.localData.config.hasSetting) {
+        this.form.id = this.localData.config.id
+        this.form.label = this.localData.label
+        this.form.showLabel = this.localData.showLabel
+        this.form.frequency = this.localData.frequency
+        this.form.includeList = this.localData.config.includeList
         if(this.form.includeList && this.form.includeList.length > 0) {
           this.form.includeListArray = this.form.includeList.map(item => {
             const arr = item.split(',')
@@ -106,7 +108,7 @@ export default {
         } else {
           this.form.includeListArray = []
         }
-        this.form.excludeList = this.data.config.excludeList
+        this.form.excludeList = this.localData.config.excludeList
         if(this.form.excludeList && this.form.excludeList.length > 0) {
           this.form.excludeListArray = this.form.excludeList.map(item => {
             const arr = item.split(',')
@@ -118,8 +120,8 @@ export default {
           this.form.excludeListArray = []
         }
       } else {
-        this.form.id = this.data.config.id
-        widgetService.queryWidgetById(this.data.config.id).then(res => {
+        this.form.id = this.localData.config.id
+        widgetService.queryWidgetById(this.localData.config.id).then(res => {
           if(res.status == 200) {
             this.form.label = res.data? res.data.label: ''
             this.form.includeListArray = []

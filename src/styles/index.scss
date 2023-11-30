@@ -408,6 +408,11 @@ aside {
       background-color: var(--el-table__body-tr-hover-td-bg);
     }
 
+    .el-table__body tr.current-row>td {
+      background: var(--el-table__body-tr-current-row-bg);
+    }
+    
+
     .el-table__body tr.hover-row>td,
     .el-table__body tr.hover-row.current-row>td,
     .el-table__body tr.hover-row.el-table__row--striped>td,
@@ -467,6 +472,9 @@ aside {
       background: var(--basic-bg-color);
       color: var(--basic-font-color);
       font-size: 14px;
+      &.current-row {
+        background: var(--el-table__body-tr-current-row-bg);
+      }
     }
 
     .cellClassName {
@@ -480,28 +488,33 @@ aside {
         &.el-tooltip {
           width: 100% !important;
         }
+        .col-template {
+          > div {
+            display: contents;
+          }
+        }
       }
     }
 
     .headerCellClassName, .cellClassName {
       .el-checkbox__input{
-        .el-checkbox__inner { 
+        .el-checkbox__inner {
           background: var(--headerCellClassName-checkbox__inner-bg);
           border: 1px solid var(--basic-border-color);
         }
         &.is-checked {
-          .el-checkbox__inner { 
+          .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
             border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
           }
         }
         &.is-indeterminate {
-          .el-checkbox__inner { 
+          .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
             border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
           }
         }
-      } 
+      }
     }
 
     .el-table__expanded-cell[class*=cell] {
@@ -512,7 +525,7 @@ aside {
       }
     }
   }
-  
+
   .no-data {
     // padding: 36px 0px 20px 0px;
     display: flex;
@@ -523,7 +536,7 @@ aside {
       font-size: 14px;
       height: 24px;
       line-height: 24px;
-      // margin: 11px auto;
+      color: var(--basic-font-color);
     }
   }
   .no-column {
@@ -564,6 +577,11 @@ aside {
         }
         &:nth-child(2) {
           margin-left: 4px;
+        }
+        &.is-active {
+          .el-radio-button__inner {
+            border: 0 none;
+          }
         }
       }
     }

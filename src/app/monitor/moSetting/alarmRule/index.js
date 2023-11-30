@@ -23,6 +23,23 @@ export default {
         refresh: {
           topics: "monitor_detector"
         },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'level') {
+            if (row.level == "1") {
+              return { color: "#44B2FF"}
+            } else if (row.level == "2") {
+              return { color: "#F2EB40"}
+            } else if (row.level == "3") {
+              return { color: "#F88240"}
+            } else if (row.level == "4") {
+              return { color: "#AC2DE9"}
+            } else if (row.level == "5") {
+              return { color: "#F84040"}
+            }
+          } else if(column.property == 'indicator') {
+            return { color: "#18AFFF"}
+          }
+        },
         columns:[
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
