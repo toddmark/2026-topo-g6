@@ -55,12 +55,12 @@ export default {
     prop: ["params"],
     event: ["change"],
   },
-  props:{
+  props: {
     params: {
       type: Object,
       require: true
     },
-    started:{
+    started: {
       default: false
     },
     messages: {
@@ -68,8 +68,8 @@ export default {
   },
   data() {
     return {
-      rules:{
-      ipAddress: [
+      rules: {
+        ipAddress: [
           { required: true, message: 'IP地址不能为空', trigger: 'blur' }
         ]
       }
@@ -80,12 +80,26 @@ export default {
   created() {
   },
   methods: {
-    validate(){
-
+    validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.form;
+        if (v != null && v.validate != null) {
+          v.validate((valid, info) => {
+            debugger;
+              resolve(valid);
+            })
+            .catch((err) => {
+            debugger;
+              reject(err);
+            });
+        } else {
+            debugger;
+          resolve(true);
+        }
+      });
     }
   },
 };
 </script>
 
-<style lang="scss">
-</style>
+<style lang="scss"></style>

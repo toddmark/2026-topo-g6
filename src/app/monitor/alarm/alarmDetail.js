@@ -7,13 +7,18 @@ import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
 import fileService from "@/api/file/fileService.js";
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import { syslogLevel, syslogType } from '../moSetting/syslogSetting/constant';
+
+import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
+
 
 export default {
   name: 'alarmDetail',
   components: {
     resourcePicker,
     AlarmChart,
-    HistoryChart
+    HistoryChart,
+    conditionTableVue,
   },
   data() {
     return {
@@ -39,7 +44,8 @@ export default {
         updatedTime: null,
         createdTime: null,
         createdBy: "",
-        updatedBy: ""
+        updatedBy: "",
+        syslogExpression: [],
       },
       newMetricsForm: {
         resourceClass: '',
@@ -70,7 +76,7 @@ export default {
       isBeeper: false,
       indicatorItemTableConfig: {
         selectMode: false,
-        columns:[
+        columns: [
           { name: "itemLabel", label: "指标项名称", width: 100 },
           { name: "value", label: "当前值", type: 'template', width: 100 }
         ],
@@ -104,7 +110,9 @@ export default {
         ],
         sort: {},
       },
-      variableList: []
+      variableList: [],
+      syslogLevel,
+      syslogType
     }
   },
   created() {
@@ -115,20 +123,20 @@ export default {
     getAlarm() {
       this.showfilterPanel = false
       alarmService.getAlarm(this.form.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data? res.data: {}
-          if(res.data) {
+        if (res.status == 200) {
+          this.form = res.data ? res.data : {}
+          if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
             this.form.alarmType != 'trap' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
           }
-          if(this.form.alarmStatus == 'ALARM') {
+          if (this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
           } else {
             this.isBeeper = false
           }
-          if(this.form.alarmType == 'trap') {
+          if (this.form.alarmType == 'trap') {
             this.variableList = []
-            if(this.form.trapInfo && this.form.trapInfo.variable != null) {
+            if (this.form.trapInfo && this.form.trapInfo.variable != null) {
               this.form.trapInfo.variable = JSON.parse(this.form.trapInfo.variable)
               for (let [k, v] of Object.entries(this.form.trapInfo.variable)) {
                 this.variableList.push({
@@ -138,10 +146,10 @@ export default {
                 })
               }
               trapSettingService.getTrapSetting().then(res => {
-                if(res.status == 200) {
-                  if(res.data.config != null) {
+                if (res.status == 200) {
+                  if (res.data.config != null) {
                     this.variableList.forEach(v => {
-                      if(Object.hasOwn(res.data.config, v.key)) {
+                      if (Object.hasOwn(res.data.config, v.key)) {
                         v.description = res.data.config[v.key]
                       }
                     })
@@ -153,6 +161,12 @@ export default {
             }
             this.showfilterPanel = true
           }
+          if (this.form.alarmType === 'syslog') {
+            this.form.alarmValue = JSON.parse(res.data.alarmValue);
+            this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
+            console.log("🚀 ~ alarmService.getAlarm ~ this.form.syslogExpression:", this.form.syslogExpression)
+
+          }
         } else {
           this.$message.error(res.message);
         }
@@ -160,15 +174,15 @@ export default {
     },
     getMetrics() {
       metricsService.getMetrics(this.form.indicatorId).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           const metricsItems = res.data.items
           this.columns = res.data.items.map(item => ({
             name: item.name,
-            label: item.label + (item.unit != null && item.unit != ''? '(' + item.unit + ')': ''),
+            label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
           }))
           this.showfilterPanel = true
           this.indicatorItemPage = []
-          if(this.form.alarmValue) {
+          if (this.form.alarmValue) {
             const alarmValue = JSON.parse(this.form.alarmValue)
             alarmValue.forEach(item => {
               const entry = Object.entries(item)[0]
@@ -199,10 +213,10 @@ export default {
       }, true)
     },
     alarmClick(item) {
-      if(item.id === this.form.id) { // 该条历史数据就是本详情页的数据，就不用跳转了
+      if (item.id === this.form.id) { // 该条历史数据就是本详情页的数据，就不用跳转了
         return
       }
-      this.$toPage({name: 'alarmDetail', params: {id: item.id}})
+      this.$toPage({ name: 'alarmDetail', params: { id: item.id } })
     },
     //参数是告警时间，返回的是告警时长
     alarmDuration(time1, time2) {
@@ -241,11 +255,11 @@ export default {
     confirmAlarm() {
       this.$refs.confirmForm.validate(async (valid) => {
         if (valid) {
-          if(this.confirmForm.fileCode) {
+          if (this.confirmForm.fileCode) {
             await fileService.confirmUpload(this.confirmForm.fileCode)
           }
           alarmService.confirmAlarm(this.confirmForm).then(res => {
-            if(res.status === 200) {
+            if (res.status === 200) {
               this.$message({
                 message: '确认成功',
                 type: 'success',
@@ -254,7 +268,7 @@ export default {
               this.dialogConfirmVisible = false
             } else {
               this.$message.error(res.message);
-            } 
+            }
           })
         } else {
           return false
@@ -271,7 +285,7 @@ export default {
         type: 'warning'
       }).then(() => {
         alarmService.recoverAlarm(this.form.id).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$message({
               message: '恢复成功',
               type: 'success',
@@ -279,19 +293,19 @@ export default {
             this.getAlarm()
           } else {
             this.$message.error(res.message);
-          } 
+          }
         })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     refreshDuration() {
-      if(this.form) {
+      if (this.form) {
         this.form.duration = this.__formatDuration(this.form.alarmTime, this.form.recoverTime)
-        if(this.form.alarmStatus == 'ALARM') {
+        if (this.form.alarmStatus == 'ALARM') {
           this.isBeeper = true
         } else {
           this.isBeeper = false
@@ -303,7 +317,7 @@ export default {
       this.newMetricsForm.resourceId = row.resourceId
       this.newMetricsForm.indicatorName = row.indicatorName
       this.newMetricsForm.itemName = row.itemName
-      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: row.indicatorLabel + '-' + row.itemLabel
+      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
       this.newMetricsForm.unit = row.unit
       this.newMetricsForm.keyValue = row.keyValue
       this.showRecoverChartVisible = true
@@ -313,13 +327,13 @@ export default {
       this.newMetricsForm.resourceId = row.resourceId
       this.newMetricsForm.indicatorId = row.indicatorId
       this.newMetricsForm.itemName = row.itemName
-      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue: row.indicatorLabel + '-' + row.itemLabel
+      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
       this.newMetricsForm.unit = row.unit
       this.newMetricsForm.keyValue = row.keyValue
       this.showAlarmChartVisible = true
     },
     formatterTime(time) {
-      if(!time) {
+      if (!time) {
         return ''
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
@@ -345,9 +359,9 @@ export default {
     },
     fileChange(e) {
       const file = e.target.files[0]
-      if(file) {
+      if (file) {
         const mb = file.size / (1024 * 1024)
-        if(mb > 5) {
+        if (mb > 5) {
           this.$message({
             message: '文件不能超过5M，请重新上传！',
             type: 'warning'
@@ -370,6 +384,6 @@ export default {
     removeFile() {
       this.confirmForm.fileCode = ""
       this.confirmForm.fileName = ""
-    }
+    },
   },
 };
