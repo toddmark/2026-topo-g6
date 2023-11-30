@@ -89,6 +89,9 @@ export default {
             color: var(--basic-font-color);
             line-height: 26px;
           }
+          .info-title {
+            white-space: nowrap;
+          }
           .info-text {
             flex: 1;
             white-space: nowrap;

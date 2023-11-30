@@ -2,22 +2,22 @@
   <div class="hardware-list">
     <div class="hardware-row" v-for="(item, index) in form" :key="index">
       <div class="hardware-icon">
-        <svg-icon icon-class="disk" style="width: 100%; height: 100%;" />
+        <svg-icon :icon-class="item.status.value == 1? 'wd-port-status-linked': item.status.value == 2? 'wd-port-status-unlink': 'wd-port-status-unknown'" style="width: 100%; height: 100%;" />
       </div>
       <div class="hardware-info">
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <span class="info-title">网络名称：</span>
-            <el-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
-              <span class="info-text">{{ item.name }}</span>
+            <el-tooltip effect="dark" :content="item.ifName != null? item.ifName.value: ''" :disabled="item.ifName == null || item.ifName.value == null || item.ifName.value == ''" placement="top-start">
+              <span class="info-text">{{ item.ifName != null? item.ifName.value: '' }}</span>
             </el-tooltip>
           </div>
         </div>
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <span class="info-title">速率：</span>
-            <el-tooltip effect="dark" :content="((item.ifHCInOctets.value == null || item.ifHCInOctets.value == ''? 0: item.ifHCInOctets.value) + (item.ifHCOutOctets.value == null || item.ifHCOutOctets.value == ''? 0: item.ifHCOutOctets.value)) + item.ifHCInOctets.unit" placement="top-start">
-              <span class="info-text">{{ ((item.ifHCInOctets.value == null || item.ifHCInOctets.value == ''? 0: item.ifHCInOctets.value) + (item.ifHCOutOctets.value == null || item.ifHCOutOctets.value == ''? 0: item.ifHCOutOctets.value)) + item.ifHCInOctets.unit }}</span>
+            <el-tooltip effect="dark" :content="((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)) + item.inBytes.unit" placement="top-start">
+              <span class="info-text">{{ ((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)) + item.inBytes.unit }}</span>
             </el-tooltip>
           </div>
         </div>
@@ -27,8 +27,8 @@
               <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
             </div>
             <div class="info-text-area">
-              <el-tooltip effect="dark" :content="(item.ifHCInOctets.value == null || item.ifHCInOctets.value == ''? 0: item.ifHCInOctets.value) + item.ifHCInOctets.unit" placement="top-start">
-                <span class="info-text-area-text">{{ (item.ifHCInOctets.value == null || item.ifHCInOctets.value == ''? 0: item.ifHCInOctets.value) + item.ifHCInOctets.unit }}</span>
+              <el-tooltip effect="dark" :content="Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value + item.inBytes.unit" placement="top-start">
+                <span class="info-text-area-text">{{ Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value + item.inBytes.unit }}</span>
               </el-tooltip>
               <span class="info-text-area-title">输入流量</span>
             </div>
@@ -38,8 +38,8 @@
               <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
             </div>
             <div class="info-text-area">
-              <el-tooltip effect="dark" :content="(item.ifHCOutOctets.value == null || item.ifHCOutOctets.value == ''? 0: item.ifHCOutOctets.value) + item.ifHCOutOctets.unit" placement="top-start">
-                <span class="info-text-area-text">{{ (item.ifHCOutOctets.value == null || item.ifHCOutOctets.value == ''? 0: item.ifHCOutOctets.value) + item.ifHCOutOctets.unit }}</span>
+              <el-tooltip effect="dark" :content="Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value + item.outBytes.unit" placement="top-start">
+                <span class="info-text-area-text">{{ Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value + item.outBytes.unit }}</span>
               </el-tooltip>
               <span class="info-text-area-title">输出流量</span>
             </div>
@@ -107,33 +107,6 @@ export default {
           this.$refs.errNotice.open(res.message)
         }
       })
-    },
-    translateStatusLabel(list) {
-      if(list && list.length > 0) {
-        list.forEach(item => {
-          if(item.dict != null && item.dict != '' && item.status != null && item.status != '') {
-            const dictionaryCache = this.$store.getters.dictionaryInfo
-            const options = dictionaryCache[item.dict].options
-            for (let val of options) {
-              const enumValue = this.changeType(dictionaryCache[item.dict], val.value)
-              if (item.status === enumValue) {
-                this.$set(item, 'statusLabel', val.label)
-                break
-              }
-            }
-          }
-        })
-      }
-    },
-    changeType(val, enumValue) {
-      if (val.dataType === "number"){
-        enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true"){
-        enumValue = true;
-      }else if (val.dataType === "boolean" && enumValue === "false"){
-        enumValue = false;
-      }
-      return enumValue
     },
     getStatusColor(status) {
       if(status == 1) {

@@ -97,6 +97,8 @@ export default {
                 break
               }
             }
+          } else {
+            this.$set(item, 'statusLabel', item.status)
           }
         })
       }
@@ -112,14 +114,10 @@ export default {
       return enumValue
     },
     getStatusColor(status) {
-      if(status == 1) {
+      if(status == 'running') {
         return 'normal'
-      } else if(status == 2) {
-        return 'exception'
-      } else if(status == 3) {
-        return 'uninstalled'
       } else {
-        return 'unknown'
+        return 'exception'
       }
     }
   },

@@ -7,9 +7,9 @@
             <span class="header-label">
               已用物理内存：
             </span>
-            <el-tooltip effect="dark" :content="(Number.isNaN(form.memUsed.value)? 0: form.memUsed.value) + form.memUsed.unit" placement="top-start">
+            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit" placement="top-start">
               <span class="header-value">
-                {{ (Number.isNaN(form.memUsed.value)? 0: form.memUsed.value) + form.memUsed.unit }}
+                {{ Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit }}
               </span>
             </el-tooltip>
           </div>
@@ -17,18 +17,18 @@
             <span class="header-label">
               物理内存总数：
             </span>
-            <el-tooltip effect="dark" :content="(Number.isNaN(form.memTotal.value)? 0: form.memTotal.value) + form.memTotal.unit" placement="top-start">
+            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit" placement="top-start">
               <span class="header-value">
-                {{ (Number.isNaN(form.memTotal.value)? 0: form.memTotal.value) + form.memTotal.unit }}
+                {{ Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit }}
               </span>
             </el-tooltip>
           </div>
         </div>
         <div class="progress-item-body">
           <div class="progress-outer">
-            <div class="progress-inner" :style="{width: Number.isNaN(form.memUsed.value * 10000 / form.memTotal.value)? 0: form.memUsed.value * 100 / form.memTotal.value + '%'}"></div>
+            <div class="progress-inner" :style="{width: (Number.isNaN(parseInt(form.used.value * 10000 / form.total.value))? 0: form.used.value * 100 / form.total.value) + '%'}"></div>
             <p class="percent">
-              <span class="percent-value">{{ Number.isNaN(form.memUsed.value * 10000 / form.memTotal.value)? 0: parseInt(form.memUsed.value * 10000 / form.memTotal.value) / 100 }}</span><span class="percent-symbol">%</span>
+              <span class="percent-value">{{ Number.isNaN(parseInt(form.used.value * 10000 / form.total.value))? 0: parseInt(form.used.value * 10000 / form.total.value) / 100 }}</span><span class="percent-symbol">%</span>
             </p>
           </div>
         </div>
@@ -37,21 +37,21 @@
         <div class="progress-item-header clearfix">
           <div class="header-left">
             <span class="header-label">
-              已用虚拟内存：
+              {{ form.resourceClass == 'windows'? '已用虚拟内存：': '已用SWAP：' }}
             </span>
-            <el-tooltip effect="dark" :content="(Number.isNaN(form.swapUsed.value)? 0: form.swapUsed.value) + form.swapUsed.unit" placement="top-start">
+            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit" placement="top-start">
               <span class="header-value">
-                {{ (Number.isNaN(form.swapUsed.value)? 0: form.swapUsed.value) + form.swapUsed.unit }}
+                {{ Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit }}
               </span>
             </el-tooltip>
           </div>
           <div class="header-right">
             <span class="header-label">
-              虚拟内存总数：
+              {{ form.resourceClass == 'windows'? '虚拟内存总数：': 'SWAP总数：' }}
             </span>
-            <el-tooltip effect="dark" :content="(Number.isNaN(form.swapTotal.value)? 0: form.swapTotal.value) + form.swapTotal.unit" placement="top-start">
+            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit" placement="top-start">
               <span class="header-value">
-                {{ (Number.isNaN(form.swapTotal.value)? 0: form.swapTotal.value) + form.swapTotal.unit }}
+                {{ Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit }}
               </span>
             </el-tooltip>
           </div>
@@ -87,11 +87,11 @@
     data() {
       return {
         form: {
-          memTotal: {
+          total: {
             unit: "",
             value: 0
           },
-          memUsed: {
+          used: {
             unit: "",
             value: 0
           },
@@ -121,11 +121,11 @@
           }).then(res => {
             if(res.status == 200) {
               this.form = res.data && res.data.length > 0? res.data[0]: {
-                memTotal: {
+                total: {
                   unit: "",
                   value: 0
                 },
-                memUsed: {
+                used: {
                   unit: "",
                   value: 0
                 },
@@ -154,11 +154,11 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data && res.data.length > 0? res.data[0]: {
-              memTotal: {
+              total: {
                 unit: "",
                 value: 0
               },
-              memUsed: {
+              used: {
                 unit: "",
                 value: 0
               },

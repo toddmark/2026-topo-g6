@@ -103,6 +103,8 @@ export default {
                 break
               }
             }
+          } else {
+            this.$set(item, 'statusLabel', item.status)
           }
         })
       }
