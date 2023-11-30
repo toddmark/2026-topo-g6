@@ -130,7 +130,7 @@ export default {
           type: 'warning'
         }).then(() => {
           this.$toPage({
-            name: 'knowledge'
+            name: 'kbManagement'
           }, true)
         }).catch(() => {
           this.$message({
@@ -140,7 +140,7 @@ export default {
         })
       } else {
         this.$toPage({
-          name: 'knowledge'
+          name: 'kbManagement'
         }, true)
       }
     },

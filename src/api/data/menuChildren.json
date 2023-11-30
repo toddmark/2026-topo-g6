@@ -421,23 +421,23 @@
       "title": "发现结果详情"
     }
   ],
-  "knowledge": [
+  "kbManagement": [
     {
       "name": "knowledgeAdd",
       "path": "add/:categoryId",
-      "url": "kb/knowledge/knowledgeInfo.vue",
+      "url": "kb/kbManagement/knowledgeInfo.vue",
       "title": "新增知识"
     },
     {
       "name": "knowledgeEdit",
       "path": "edit/:categoryId/:id",
-      "url": "kb/knowledge/knowledgeInfo.vue",
+      "url": "kb/kbManagement/knowledgeInfo.vue",
       "title": "编辑知识"
     },
     {
       "name": "knowledgeDetail",
       "path": "detail/:categoryId/:id",
-      "url": "kb/knowledge/knowledgeInfo.vue",
+      "url": "kb/kbManagement/knowledgeInfo.vue",
       "title": "知识详情"
     }
   ],

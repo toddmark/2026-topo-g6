@@ -12,17 +12,10 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="ifFinishFirstRequest">
             <template #headers>
-              <hite-permission-button type="primary" permission="sso:user:add" @click="addPerson">新增</hite-permission-button>
-              <hite-permission-button type="primary" permission="sso:user:del" @click="batchDelPerson">删除</hite-permission-button>
+              <hite-permission-button type="primary" @click="addPerson">新增</hite-permission-button>
+              <hite-permission-button type="primary" @click="batchDelPerson">删除</hite-permission-button>
               <!-- <hite-button type="primary" @click="importPerson">导入</hite-button>
               <hite-button type="primary" @click="exportPerson">导出</hite-button> -->
-            </template>
-            <template v-slot:row="data">
-              <hite-org-nav
-                v-if="data.column.name =='departmentId'"
-                :orgId="data.row.departmentId"  
-                >
-              </hite-org-nav>
             </template>
           </hite-main-table>
         </div>

@@ -41,7 +41,7 @@ export default {
         },
         columns: [
           { name: "label", label: "知识名称", width: 120, type: "router", router: { name: "knowledgeDetail", params: ["categoryId", "id"] } },
-          { name: "tags", label: "标签", search: false, width: 80 },
+          { name: "tags", label: "标签", width: 80 },
           { name: "description", label: "描述", width: 150 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],

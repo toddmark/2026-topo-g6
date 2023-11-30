@@ -168,6 +168,10 @@ export default {
     deleteNode(e, node, data) {
       e.stopPropagation();
       e.preventDefault();
+      
+      if (data.children && data.children.length) {
+        return this.$error("当前文件夹下存在子级无法删除！");
+      }
 
       this.$confirm('确定删除吗?', '提示', {
         confirmButtonText: '确定',
