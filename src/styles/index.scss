@@ -489,8 +489,8 @@ aside {
           width: 100% !important;
         }
         .col-template {
-          > div {
-            display: contents;
+          > div:not([class]) {
+            display: inline;
           }
         }
       }
