@@ -11,7 +11,7 @@
       <el-table ref="table" style="width: 100%" :max-height="config.height"
         :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
-        :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
+        :stripe="$$theme == 'light'? true: false" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
         @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" :header-cell-class-name="headerCellClassNameFun"
         :cell-style="config.cellStyleFun? config.cellStyleFun: null"
