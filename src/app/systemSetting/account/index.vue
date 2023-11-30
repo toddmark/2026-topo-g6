@@ -25,15 +25,14 @@
             <hite-button type="primary">导出</hite-button> -->
           </template>
           <template slot-scope="scope" slot="row">
-            <div
+            <span
               :class="changeStatusColor(scope.row.status)"
-              style="display: flex; justify-content: left; align-items: center"
             >
               <hite-enum
                 :value="scope.row.status"
                 :enum="'sso_account_status'"
               ></hite-enum>
-            </div>
+            </span>
           </template>
         </hite-main-table>
 
