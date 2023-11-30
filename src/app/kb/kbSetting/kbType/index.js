@@ -183,7 +183,7 @@ export default {
         .then(() => {
           // 如果删除的是自己，那么选中列表里的第一个
           if (data.id === this.formBeforeEdit.id) {
-            this.treeData[0] && this.getCategoryInfoAndSelect(this.treeData[0].id);
+            this.getCategoryInfoAndSelect(this.treeData[0]?.id);
           } else {
             // 删除的不是自己，选中自己即可
             this.$refs.tree.setCurrentKey(this.editForm.id);
@@ -319,10 +319,19 @@ export default {
      */
     // 获取节点信息，并选中节点
     getCategoryInfoAndSelect(id) {
-      this.getCategoryInfo(id);
-      this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(id);
-      })
+      const node = this.$refs.tree.getNode(id);
+      
+      // 存在节点，获取详情
+      if (node) {
+        this.getCategoryInfo(id);
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(id);
+        })
+      } else {
+        // 节点不存在，清空展示区数据
+        this.formBeforeEdit = null;
+        this.editForm = { ...defaultForm };
+      }
     },
     // 过滤显示树节点
     filterNode(value, data) {
