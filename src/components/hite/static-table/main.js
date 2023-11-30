@@ -50,6 +50,12 @@ export default {
         return true;
       }
     },
+    noHover: {
+      type: Boolean,
+      default() {
+        return false;
+      }
+    }
   },
   data() {
     return {

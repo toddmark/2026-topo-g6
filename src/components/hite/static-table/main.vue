@@ -15,7 +15,7 @@
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
         @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" :header-cell-class-name="headerCellClassNameFun"
         :cell-style="config.cellStyleFun? config.cellStyleFun: null"
-        row-class-name="rowClassName" cell-class-name="cellClassName" class="static-table-wrapper"
+        row-class-name="rowClassName" cell-class-name="cellClassName" :class="['static-table-wrapper', {'no-hover': noHover}]"
         :span-method="config.spanMethod"
         v-if="config.columns && config.columns.length > 0">
         <template v-if="config.showIndex">

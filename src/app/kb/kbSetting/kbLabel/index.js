@@ -63,20 +63,36 @@ export default {
       flagOptions,
     }
   },
-  created() {
-    this.init();
+  activated() {
+    this.init(this.editForm.id);
   },
   methods: {
     // 初始化
-    init() {
+    init(selectedId) {
       // 查询初始数据
       this.getCategoryTree()
         .then((treeData) => {
           if (treeData && treeData.length > 0) {
-            const selectId = this.treeData[0].id;
+            // 外部是否传入的selectedId
+            const ifNullSelectedId = selectedId == null || selectedId === "";
 
-            // 展示第一个节点的信息
-            this.getCategoryInfoAndSelect(selectId);
+            // 没传入
+            if (ifNullSelectedId) {
+              // 默认展示第一个节点的信息
+              selectedId = this.treeData[0].id;
+            }
+
+            // 存储当前编辑的信息
+            const editForm = this.editForm;
+
+            // 查询节点信息，并选中
+            this.getCategoryInfoAndSelect(selectedId)
+              .then(() => {
+                // 如果当前传入了selectedId，那么将编辑信息回显
+                if (!ifNullSelectedId) {
+                  this.editForm = { ...editForm }
+                }
+              });
           }
         });
 
@@ -229,9 +245,9 @@ export default {
         .then(() => {
           this.$refs.editForm.clearValidate();
           this.getCategoryInfo(data.id);
-        }).catch(() => {
+        }).catch((err) => {
           this.$refs.tree.setCurrentKey(this.editForm.id);
-          console.log("cancel");
+          console.log("cancel", err);
         });
     },
     /**
@@ -253,15 +269,18 @@ export default {
     },
     // 查询节点
     getCategoryInfo(id) {
-      return service.getInfo(id).then(res => {
-        if (res.status === 200) {
-          this.editForm = res.data;
-          this.formBeforeEdit = { ...this.editForm };
-          return res.data;
-        } else {
-          this.$message.error(res.message);
-        }
-      })
+      return new Promise((resolve, reject) => {
+        service.getInfo(id).then(res => {
+          if (res.status === 200) {
+            this.editForm = res.data;
+            this.formBeforeEdit = { ...res.data };
+            resolve(res);
+          } else {
+            reject();
+            this.$message.error(res.message);
+          }
+        }).catch(reject);
+      });
     },
     // 新增节点
     addCategory(data) {
@@ -306,19 +325,22 @@ export default {
      */
     // 获取节点信息，并选中节点
     getCategoryInfoAndSelect(id) {
-      const node = this.$refs.tree.getNode(id);
-      
-      // 存在节点，获取详情
-      if (node) {
-        this.getCategoryInfo(id);
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(id);
-        })
-      } else {
-        // 节点不存在，清空展示区数据
-        this.formBeforeEdit = null;
-        this.editForm = { ...defaultForm };
-      }
+      return new Promise((resolve, reject) => {
+        const node = this.$refs.tree.getNode(id);
+
+        // 存在节点，获取详情
+        if (node) {
+          this.getCategoryInfo(id)
+            .then(resolve);
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(id);
+          })
+        } else {
+          // 节点不存在，清空展示区数据
+          this.formBeforeEdit = null;
+          this.editForm = { ...defaultForm };
+        }
+      });
     },
     // 过滤显示树节点
     filterNode(value, data) {
