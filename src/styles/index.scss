@@ -487,6 +487,7 @@ aside {
         padding-right: 12px;
         &.el-tooltip {
           width: 100% !important;
+          min-width: 0;
         }
         .col-template {
           > div:not([class]) {
