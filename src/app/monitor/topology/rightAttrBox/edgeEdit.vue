@@ -225,9 +225,10 @@ export default {
       this.updateTipInfo(metaClass);
       this.updateNodeInfo();
     },
-    performanceSet(val) {
+    performanceSet(val, config) {
       if (val) {
         this.form.config.performance.reverse = val.reverse;
+        this.form.config.performance.type = config.type;
         this.updateNodeInfo();
       }
     },
