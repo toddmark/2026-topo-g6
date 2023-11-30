@@ -9,6 +9,7 @@
 
     <div class="table-wrapper">
       <el-table ref="table" style="width: 100%" :max-height="config.height"
+        :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="config.stripe" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
         @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
@@ -24,11 +25,11 @@
           <el-table-column type="selection" fixed="left" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
           </el-table-column>
-          <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
+          <!-- <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
             <template slot-scope="scope">
               <el-radio v-model="selection" :label="scope.row" :disabled="disabled"><i></i></el-radio>
             </template>
-          </el-table-column>
+          </el-table-column> -->
         </template>
         <template v-for="(column, index) in config.columns">
           <el-table-column :show-overflow-tooltip="column.type != 'input'" v-if="column.hidden != true" :key="index"

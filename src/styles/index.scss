@@ -408,6 +408,11 @@ aside {
       background-color: var(--el-table__body-tr-hover-td-bg);
     }
 
+    .el-table__body tr.current-row>td {
+      background: var(--el-table__body-tr-current-row-bg);
+    }
+    
+
     .el-table__body tr.hover-row>td,
     .el-table__body tr.hover-row.current-row>td,
     .el-table__body tr.hover-row.el-table__row--striped>td,
@@ -467,6 +472,9 @@ aside {
       background: var(--basic-bg-color);
       color: var(--basic-font-color);
       font-size: 14px;
+      &.current-row {
+        background: var(--el-table__body-tr-current-row-bg);
+      }
     }
 
     .cellClassName {
