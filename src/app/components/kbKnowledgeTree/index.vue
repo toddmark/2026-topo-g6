@@ -55,7 +55,7 @@ export default {
     },
     handleNodeClick(data) {
       const ids = getTreeIds({ root: data });
-      typeof this.nodeClick === "function" && this.nodeClick(data, ids);
+      typeof this.nodeClick === "function" && this.nodeClick({ data, ids });
     },
     getData() {
       return service.getTree().then(res => {

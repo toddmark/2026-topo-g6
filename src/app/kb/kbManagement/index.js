@@ -15,7 +15,7 @@ export default {
   activated() {
     // 是否在初始化时请求过
     if (this.ifFinishFirstRequest) {
-      this.$refs.table.reloadData();
+      this.$refs.orgTree.reload(this.selectedData);
     }
   },
   created() {
@@ -62,7 +62,7 @@ export default {
 
   },
   methods: {
-    getOrgPersons(data, ids) {
+    getOrgPersons({ data, ids }) {
       this.selectedData = data;
       this.categoryIds = ids;
       // 如果不是第一次请求，也就是此次函数执行是由用户点击调用，那么reload table刷新列表
