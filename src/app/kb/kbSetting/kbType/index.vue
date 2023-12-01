@@ -31,7 +31,7 @@
         </div>
 
       </div>
-      <div v-if="formBeforeEdit" class="rightsideCollapseBody" slot="rightside">
+      <div v-if="showContent" class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <hite-form :model="editForm" :rules="editable ? rules : null" label-position="right" label-width="120px"
             ref="editForm" class="content-form">

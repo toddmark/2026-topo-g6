@@ -1,5 +1,6 @@
 import service from '@/api/kb/kbSetting/kbType/kbTypeService';
-import { markNodeLevel } from "@/utils/tree";
+import { levelOrderTraversal, markNodeLevel } from "@/utils/tree";
+import { getArray, getObject } from "@/utils/index.js";
 import { flagOptions } from "./config.js";
 
 const defaultForm = {
@@ -20,6 +21,12 @@ export default {
     },
   },
   computed: {
+    showContent() {
+      const editForm = getObject(this.editForm);
+      const showContent = editForm.id != null && editForm.id !== "";
+      
+      return showContent;
+    },
   },
   data() {
     return {
@@ -33,7 +40,7 @@ export default {
         label: 'label'
       },
       // 缓存点击编辑之前的数据，用于对比是否更改
-      formBeforeEdit: null,
+      formBeforeEdit: { ...defaultForm },
       // 右侧编辑form
       editForm: { ...defaultForm },
       // 新增form
@@ -45,7 +52,7 @@ export default {
       // 新增弹窗显隐
       dialogAddVisible: false,
       // 是否有权限
-      hasPermission: false,
+      hasPermission: true,
       // form 规则
       rules: {
         label: [
@@ -61,47 +68,17 @@ export default {
     }
   },
   activated() {
-    this.init(this.editForm.id);
+    this.init({ selectedId: this.editForm.id });
   },
   methods: {
     // 初始化
-    init(selectedId) {
+    init({ selectedId } = {}) {
       // 查询初始数据
-      this.getCategoryTree()
-        .then((treeData) => {
-          if (treeData && treeData.length > 0) {
-            // 外部是否传入的selectedId
-            const ifNullSelectedId = selectedId == null || selectedId === "";
-
-            // 没传入
-            if (ifNullSelectedId) {
-              // 默认展示第一个节点的信息
-              selectedId = this.treeData[0].id;
-            }
-
-            // 存储当前编辑的信息
-            const editForm = this.editForm;
-
-            // 查询节点信息，并选中
-            this.getCategoryInfoAndSelect(selectedId)
-              .then(() => {
-                // 如果当前传入了selectedId，那么将编辑信息回显
-                if (!ifNullSelectedId) {
-                  this.editForm = { ...editForm }
-                }
-              });
-          }
+      return this.getCategoryTree()
+        .then(() => {
+          // 查询节点信息，并选中
+          this.getCategoryInfoAndSelect({ selectedId });
         });
-
-      // 设置权限
-      this.setPermission();
-    },
-    // 判断权限
-    setPermission() {
-      // const permissions = this.$store.getters.permissions;
-      // this.hasPermission = permissions.includes('sso:department:save');
-      // 暂时不需要判断权限
-      this.hasPermission = true;
     },
     /**
      * operation area start
@@ -123,6 +100,7 @@ export default {
     // 保存
     save() {
       if (this.editLoading) return;
+      
       this.$refs.editForm.validate((valid) => {
         // 验证通过
         if (valid) {
@@ -134,11 +112,7 @@ export default {
               // 成功关闭编辑态
               this.editable = false;
               // 刷新左侧树
-              return this.getCategoryTree();
-            })
-            .then(() => {
-              // 重新获取节点的信息
-              this.getCategoryInfoAndSelect(this.editForm.id);
+              return this.init({ selectedId: this.editForm.id });
             })
             .catch(() => {
               this.editLoading = false;
@@ -195,30 +169,19 @@ export default {
         type: 'warning'
       }).then(() => {
         return this.deleteCategory([data.id]);
-      })
-        .then(() => {
-          // 刷新左侧树
-          return this.getCategoryTree();
-        })
-        .then(() => {
-          // 如果删除的是自己，那么选中列表里的第一个
-          if (data.id === this.formBeforeEdit.id) {
-            this.getCategoryInfoAndSelect(this.treeData[0]?.id);
-          } else {
-            // 删除的不是自己，选中自己即可
-            this.$refs.tree.setCurrentKey(this.editForm.id);
-          }
-        })
-        .catch((err) => {
-          if (err === "cancel") {
-            this.$message({
-              type: 'info',
-              message: '已取消操作'
-            });
-          } else {
-            console.error(err);
-          }
-        });
+      }).then(() => {
+        // 刷新左侧树
+        return this.init({ selectedId: this.editForm.id })
+      }).catch((err) => {
+        if (err === "cancel") {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          });
+        } else {
+          console.error(err);
+        }
+      });
     },
     // 新增弹窗取消
     cancelDialogAdd() {
@@ -230,23 +193,16 @@ export default {
       this.$refs.addForm.validate((valid) => {
         // 验证通过
         if (valid) {
-          let addId;
 
           this.addLoading = true;
           // 发起新增请求
           this.addCategory(this.addForm)
-            .then((_addId) => {
-              addId = _addId;
+            .then((addId) => {
               this.addLoading = false;
-
               // 新增成功关闭弹窗
               this.cancelDialogAdd();
               // 刷新左侧树
-              return this.getCategoryTree();
-            })
-            .then(() => {
-              // 展示新增节点的信息
-              this.getCategoryInfoAndSelect(addId);
+              return this.init({ selectedId: addId });
             })
             .catch(() => {
               this.addLoading = false;
@@ -263,6 +219,7 @@ export default {
           this.$refs.editForm.clearValidate();
           this.getCategoryInfo(data.id);
         }).catch((err) => {
+          // 仍然选中自己
           this.$refs.tree.setCurrentKey(this.editForm.id);
           console.log("cancel", err);
         });
@@ -277,7 +234,8 @@ export default {
     getCategoryTree() {
       return service.getTree().then(res => {
         if (res.status === 200) {
-          this.treeData = markNodeLevel({ root: res.data });
+          const data = getArray(res.data);
+          this.treeData = markNodeLevel({ root: data });
           return this.treeData;
         } else {
           this.$message.error(res.message);
@@ -285,12 +243,20 @@ export default {
       })
     },
     // 查询节点
-    getCategoryInfo(id) {
+    getCategoryInfo(nodeId) {
       return new Promise((resolve, reject) => {
-        service.getInfo(id).then(res => {
+        service.getInfo(nodeId).then(res => {
           if (res.status === 200) {
-            this.editForm = res.data;
-            this.formBeforeEdit = { ...res.data };
+            const { id, parentId, label, flag, description } = res.data;
+            const data = { id, parentId, label, flag, description };
+            // 如果是编辑态，且选中的节点与当前节点是同一个，那么需要保留当前的编辑内容
+            const ifQuerySameEditedNode = this.editable && this.editForm.id === nodeId;
+            
+            if (!ifQuerySameEditedNode) {
+              this.editForm = { ...data };
+            }
+            
+            this.formBeforeEdit = { ...data };
             resolve(res);
           } else {
             reject();
@@ -332,6 +298,7 @@ export default {
           if (res.status === 200) {
             resolve(res);
           } else {
+            reject();
             this.$message.error(res.message);
           }
         }).catch(reject);
@@ -341,21 +308,38 @@ export default {
      * request area end
      */
     // 获取节点信息，并选中节点
-    getCategoryInfoAndSelect(id) {
+    // selectedId：选中节点的id
+    getCategoryInfoAndSelect({ selectedId } = {}) {
       return new Promise((resolve, reject) => {
-        const node = this.$refs.tree.getNode(id);
+        // id在树中是否存在
+        let ifIdOnTheTree = false;
+        
+        levelOrderTraversal({
+          root: this.treeData,
+          cb: ({ node }) => {
+            const { id } = node;
+            const ifFinded = id === selectedId;
+            
+            ifIdOnTheTree = ifFinded;
+            
+            return ifFinded;
+          }
+        });
+
+        // 如果没有传入selectedId，使用树中的第一个节点
+        selectedId = ifIdOnTheTree ? selectedId : this.treeData[0]?.id;
 
         // 存在节点，获取详情
-        if (node) {
-          this.getCategoryInfo(id)
+        if (selectedId == null || selectedId === "") {
+          // 节点不存在，清空展示区数据
+          this.formBeforeEdit = { ...defaultForm };
+          this.editForm = { ...defaultForm };
+        } else {
+          this.getCategoryInfo(selectedId)
             .then(resolve);
           this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(id);
+            this.$refs.tree.setCurrentKey(selectedId);
           })
-        } else {
-          // 节点不存在，清空展示区数据
-          this.formBeforeEdit = null;
-          this.editForm = { ...defaultForm };
         }
       });
     },
@@ -368,7 +352,7 @@ export default {
     checkIfChange() {
       return new Promise((resolve, reject) => {
         // 判断是否有修改
-        if (this.formBeforeEdit === null || JSON.stringify(this.formBeforeEdit) === JSON.stringify(this.editForm)) {
+        if (JSON.stringify(this.formBeforeEdit) === JSON.stringify(this.editForm)) {
           resolve();
         } else {
           this.$confirm('有数据未保存，要继续吗?', '提示', {

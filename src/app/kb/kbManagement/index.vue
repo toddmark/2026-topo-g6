@@ -10,7 +10,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="ifFinishFirstRequest">
+          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="showContent">
             <template #headers>
               <el-button type="primary" @click="addPerson">新增</el-button>
               <el-button type="primary" @click="batchDelPerson">删除</el-button>
