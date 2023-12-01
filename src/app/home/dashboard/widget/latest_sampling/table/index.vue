@@ -19,7 +19,7 @@
                   <hite-select v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择" @change="keyValueChange(expand.row)"></hite-select>
                 </div>
               </div>
-              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig" v-model="expand.row.itemPage">
+              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig" v-model="expand.row.itemPage" no-hover>
               </hite-static-table>
             </div>
           </template>

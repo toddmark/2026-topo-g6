@@ -423,6 +423,12 @@ aside {
         background: #FAFAFA;
       }
 
+      .el-table__body tr.hover-row>td,
+      .el-table__body tr.hover-row.current-row>td,
+      .el-table__body tr.hover-row.el-table__row--striped>td,
+      .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
+        background-color: var(--basic-bg-color);
+      }
     }
 
     .el-table__body tr.current-row>td {
