@@ -169,26 +169,9 @@
     </hite-dialog>
     <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px">
       <div class="dialog-wrapper">
-        <resource-dialog v-if="currWidget && currWidget.name === 'resource'" ref="resourceDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></resource-dialog>
-        <device_status-dialog v-if="currWidget && currWidget.name === 'device_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></device_status-dialog>
-        <concerned_indicators-dialog v-if="currWidget && currWidget.name === 'concerned_indicators'" ref="focusIndicatorDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></concerned_indicators-dialog>
-        <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></performance-dialog>
-        <alarm-dialog v-if="currWidget && currWidget.name === 'alarm'" ref="alarmdDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm-dialog>
-        <basic_info-dialog v-if="currWidget && currWidget.name === 'basic_info'" ref="basicInfoDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></basic_info-dialog>
-        <hardware-dialog v-if="currWidget && currWidget.name === 'hardware'" ref="hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></hardware-dialog>
-        <host_hardware-dialog v-if="currWidget && currWidget.name === 'host_hardware'" ref="host_hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></host_hardware-dialog>
-        <network_hardware-dialog v-if="currWidget && currWidget.name === 'network_hardware'" ref="network_hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></network_hardware-dialog>
-        <vlan-dialog v-if="currWidget && currWidget.name === 'vlan'" ref="vlanDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></vlan-dialog>
-        <latest_sampling-dialog v-if="currWidget && currWidget.name === 'latest_sampling'" ref="latest_samplingDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></latest_sampling-dialog>
-        <port_table-dialog v-if="currWidget && currWidget.name === 'port_table'" ref="port_tableDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></port_table-dialog>
-        <topN-dialog v-if="currWidget && currWidget.name === 'topN'" ref="topNDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></topN-dialog>
-        <alarm_statistic-dialog v-if="currWidget && currWidget.name === 'alarm_statistic'" ref="alarm_statisticDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm_statistic-dialog>
-        <alarm_trend-dialog v-if="currWidget && currWidget.name === 'alarm_trend'" ref="alarm_trendDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm_trend-dialog>
-        <lldp-dialog v-if="currWidget && currWidget.name === 'lldp'" ref="lldpDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></lldp-dialog>
-        <port_panel-dialog v-if="currWidget && currWidget.name === 'port_panel'" ref="port_panelDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></port_panel-dialog>
-        <topology-dialog v-if="currWidget && currWidget.name === 'topology'" ref="topologyDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></topology-dialog>
-        <link_topN-dialog v-if="currWidget && currWidget.name === 'link_topN'" ref="link_topNDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></link_topN-dialog>
-        <host_resource_last_sampling-dialog v-if="currWidget && currWidget.name === 'host_resource_last_sampling'" ref="host_resource_last_samplingDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></host_resource_last_sampling-dialog>
+        <template v-for="(name, index) in widgetNames">
+          <component :is="name + '-dialog'" v-if="currWidget && currWidget.name === name"  :ref="name + 'Dialog'" :key="name + '#' + index" :data="currWidget" :dashboardType="dashboardType"/>
+        </template>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
