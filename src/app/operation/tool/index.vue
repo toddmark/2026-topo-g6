@@ -33,17 +33,7 @@
         </el-row>
       </div>
     </left-right-template>
-    <hite-dialog :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
-      <div style="height: 10px"></div>
-      <div>
-        <ping-tool ref="ping" v-if="act.tool.name == 'ping'" :params="act.params" :messages="act.messages" :started="act.started"></ping-tool>
-        <snmp-tool ref="snmp" v-else-if="act.tool.name == 'snmp'" :params="act.params" :messages="act.messages" :started="act.started"></snmp-tool>
-      </div>
-      <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeTool">关闭</el-button>
-        <el-button type="primary" :disabled="act.started == true" @click="executeTool">执行</el-button>
-      </span>
-    </hite-dialog>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 

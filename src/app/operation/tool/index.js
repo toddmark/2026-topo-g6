@@ -1,7 +1,5 @@
 import toolService from '@/api/operation/toolervice.js';
-import toolExecutor from '@/api/operation/toolExecutor.js';
-import pingTool from "./item/ping.vue";
-import snmpTool from "./item/snmp.vue";
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 
 const parmsMap = {
   "ping": {
@@ -29,8 +27,7 @@ const parmsMap = {
 
 export default {
   components: {
-    pingTool,
-    snmpTool
+    toolsDialog,
   },
   data() {
     return {
@@ -95,36 +92,6 @@ export default {
       this.act.params = JSON.parse(JSON.stringify(params));
       this.act.messages.splice(0, this.act.messages.length);
       this.act.visible = true;
-    },
-    executeTool(){
-      this.$refs[this.act.tool.name].validate()
-        .then(() => {
-          toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
-          this.act.started = true;
-        });
-    },
-    connected(){
-      this.addMessage("开始执行!");
-      toolExecutor.send(this.act.params);
-    },
-    disconnected(e){
-      this.addMessage("执行完成!");
-      this.act.started = false;      
-    },
-    onMsg(msg){
-      this.addMessage(msg);
-    },
-    addMessage(message){
-      this.act.messages.push(message);
-    },
-    closeTool(){
-      this.act.visible = false;
-      this.act.tool = {};
-      this.act.params = {};
-      this.act.started = false;
-      this.act.messages.splice(0, this.act.messages.length);
-
-      toolExecutor.disconnect();
     },
   },
 };
