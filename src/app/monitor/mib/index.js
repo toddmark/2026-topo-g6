@@ -244,6 +244,7 @@ export default {
             this.currNodeId = null
             this.currNode = null
             this.currNodeType = null
+            this.originCategory = null
           }
         }
       },

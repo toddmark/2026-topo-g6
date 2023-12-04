@@ -73,7 +73,7 @@ export default {
       },
       page: [],
       orderTypeOptions: [{label: '升序', value: 'asc'}, {label: '降序', value: 'desc'}],
-      pageSizeOptions: [{label: '10条/页', value: 10 }, {label: '20条/页', value: 20 }, {label: '50条/页', value: 50 }, {label: '100条/页', value: 100 }],
+      pageSizeOptions: [{label: '15条/页', value: 15 }, {label: '30条/页', value: 30 }, {label: '50条/页', value: 50 }, {label: '100条/页', value: 100 }],
       metricsItemsColumns: []
     }
   },
