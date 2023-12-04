@@ -169,9 +169,7 @@
     </hite-dialog>
     <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px">
       <div class="dialog-wrapper">
-        <template v-for="(name, index) in widgetNames">
-          <component :is="name + '-dialog'" v-if="currWidget && currWidget.name === name"  :ref="name + 'Dialog'" :key="name + '#' + index" :data="currWidget" :dashboardType="dashboardType"/>
-        </template>
+        <component :is="currWidget.name + '-setting'" :ref="currWidget.name + 'Setting'" :data="currWidget" :dashboardType="dashboardType"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
@@ -401,6 +399,9 @@
             font-weight: 400;
             color: var(--basic-font-color);
           }
+        }
+        .widgetChart-container {
+          margin: 0 auto;
         }
       }
 

@@ -36,6 +36,7 @@ export default {
   // padding-top: 4px;
   overflow-y: auto;
   overflow-x: hidden;
+  margin: 0 auto;
   background: var(--dashboard-chart-bg);
   .el-row {
     border: 1px solid var(--static-table-wrapper-border-color);

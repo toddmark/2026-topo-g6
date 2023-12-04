@@ -43,6 +43,7 @@ export default {
   padding-bottom: 14px;
   overflow-y: auto;
   overflow-x: hidden;
+  margin: 0 auto;
   background: var(--dashboard-chart-bg);
   .hardware-list {
     .hardware-row {

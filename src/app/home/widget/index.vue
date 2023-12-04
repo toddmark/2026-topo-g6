@@ -8,25 +8,12 @@
     </div>
     <hite-dialog title="面板配置" :visible.sync="dialogPreviewVisible" width="1000px">
       <div class="dialog-wrapper">
-        <resource v-if="chartName === 'resource'" ref="resource" :previewId="previewId"></resource>
-        <device_status v-if="chartName === 'device_status'" ref="device_status" :previewId="previewId"></device_status>
-        <performance v-if="chartName === 'performance'" ref="performance" :previewId="previewId"></performance>
-        <concerned_indicators v-if="chartName === 'concerned_indicators'" ref="concerned_indicators" :previewId="previewId"></concerned_indicators>
-        <alarm v-if="chartName === 'alarm'" ref="alarm" :previewId="previewId"></alarm>
-        <memory v-if="chartName === 'memory'" ref="memory" :previewId="previewId"></memory>
-        <basic_info v-if="chartName === 'basic_info'" ref="basic_info" :previewId="previewId"></basic_info>
-        <host_hardware v-if="chartName === 'host_hardware'" ref="host_hardware" :previewId="previewId"></host_hardware>
-        <network_hardware v-if="chartName === 'network_hardware'" ref="network_hardware" :previewId="previewId"></network_hardware>
-        <vlan v-if="chartName === 'vlan'" ref="vlan" :previewId="previewId"></vlan>
-        <latest_sampling v-if="chartName === 'latest_sampling'" ref="latest_sampling" :previewId="previewId"></latest_sampling>
-        <port_table v-if="chartName === 'port_table'" ref="port_table" :previewId="previewId"></port_table>
-        <topN v-if="chartName === 'topN'" ref="topN" :previewId="previewId"></topN>
-        <alarm_statistic v-if="chartName === 'alarm_statistic'" ref="alarm_statistic" :previewId="previewId"></alarm_statistic>
-        <alarm_trend v-if="chartName === 'alarm_trend'" ref="alarm_trend" :previewId="previewId"></alarm_trend>
-        <lldp v-if="chartName === 'lldp'" ref="lldp" :previewId="previewId"></lldp>
-        <port_panel v-if="chartName === 'port_panel'" ref="port_panel" :previewId="previewId"></port_panel>
-        <link_topN v-if="chartName === 'link_topN'" ref="link_topN" :previewId="previewId"></link_topN>
-        <topology v-if="chartName === 'topology'" ref="topology" :previewId="previewId"></topology>
+        <template v-if="currStep === 'showSetting'">
+          <component :is="chartName + '-setting'" :ref="chartName + 'Setting'" :data="{config: {id: previewId }}" :dashboardType="dashboardType"/>
+        </template>
+        <template v-else>
+          <component :is="chartName + '-chart'" :ref="chartName + 'Chart'" :settingData="chartData" :dashboardType="dashboardType" style="width: 900px; height: 356px; margin: 0 auto;"/>
+        </template>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">取消</hite-button>
