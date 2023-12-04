@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-picker>
+    <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true" v-if="dashboardType == 'dashboard'"></resource-picker>
     <div class="wd-table-wrapper">
       <div class="wd-table-content">
         <hite-static-table
@@ -44,6 +44,9 @@
     props: {
       settingData: {
         type: Object
+      },
+      dashboardType: {
+        type: String
       }
     },
     data() {

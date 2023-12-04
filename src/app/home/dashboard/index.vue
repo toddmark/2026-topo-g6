@@ -114,7 +114,7 @@
                   </div>
                 </div>
                 <div class="widget-item-body">
-                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" v-if="item.config.hasSetting"/>
+                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" :dashboardType="dashboardType" v-if="item.config.hasSetting"/>
                   <p class="no-setting" v-else>请配置面板</p>
                 </div>
               </div>
