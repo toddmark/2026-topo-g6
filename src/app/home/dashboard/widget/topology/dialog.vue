@@ -11,7 +11,7 @@
           class="content-form"
         >
           <hite-collapse>
-            <hite-collapse-item title="基本配置" name="1">
+            <hite-collapse-item title="基本信息" name="1">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
@@ -23,8 +23,7 @@
                     <hite-form-item label="刷新频率" prop="frequency">
                       <hite-select
                         v-model="form.frequency"
-                        enum="monitor_sampling_interval"
-                        :ignore="[0]"
+                        enum="widget_refresh_rate"
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
@@ -41,7 +40,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="面板配置" name="2">
+            <hite-collapse-item title="配置信息" name="2">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
@@ -92,7 +91,7 @@ export default {
         name: "port_panel",
         label: "",
         showLabel: "1",
-        frequency: 300,
+        frequency: -1,
         treeCheck: [],
       },
       rules: {

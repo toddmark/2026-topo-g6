@@ -167,7 +167,7 @@
         <hite-button type="primary" @click="confirmWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板配置" :visible.sync="dialogSettingWidgetVisible" width="1000px">
+    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px">
       <div class="dialog-wrapper">
         <resource-dialog v-if="currWidget && currWidget.name === 'resource'" ref="resourceDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></resource-dialog>
         <device_status-dialog v-if="currWidget && currWidget.name === 'device_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></device_status-dialog>
