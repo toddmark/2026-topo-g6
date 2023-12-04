@@ -1,5 +1,5 @@
 <template>
-  <hite-form ref="form" v-model="params" label-width="120px" :disabled="started" :rules="rules">
+  <hite-form ref="form" :model="params" label-width="120px" :disabled="started" :rules="rules">
     <hite-row :span="24" :gutter="20" style="margin-right: 25px">
       <hite-col :span="12">
         <hite-form-item label="采集器">
@@ -85,15 +85,13 @@ export default {
         let v = this.$refs.form;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
-            debugger;
+            if (valid) {
               resolve(valid);
-            })
-            .catch((err) => {
-            debugger;
-              reject(err);
-            });
+            } else {
+              reject(info);
+            }
+          });
         } else {
-            debugger;
           resolve(true);
         }
       });

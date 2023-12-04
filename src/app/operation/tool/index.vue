@@ -72,6 +72,7 @@
     width: 287px;
     height: 78px;
     margin: 0 0 38px 24px;
+    user-select: none;
   }
 
   .section_5 {

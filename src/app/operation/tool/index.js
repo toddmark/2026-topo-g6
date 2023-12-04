@@ -97,11 +97,11 @@ export default {
       this.act.visible = true;
     },
     executeTool(){
-      this.$refs[this.act.tool.name].validate( res => {
-
-      });
-      toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
-      this.act.started = true;
+      this.$refs[this.act.tool.name].validate()
+        .then(() => {
+          toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
+          this.act.started = true;
+        });
     },
     connected(){
       this.addMessage("开始执行!");
