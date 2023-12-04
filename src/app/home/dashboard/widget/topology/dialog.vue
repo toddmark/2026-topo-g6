@@ -23,7 +23,7 @@
                     <hite-form-item label="刷新频率" prop="frequency">
                       <hite-select
                         v-model="form.frequency"
-                        enum="widget_refresh_rate"
+                        enum="widget_frequency"
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>

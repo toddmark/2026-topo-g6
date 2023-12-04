@@ -21,7 +21,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="刷新频率" prop="frequency">
-                      <hite-select v-model="form.frequency" enum="widget_refresh_rate"></hite-select>
+                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

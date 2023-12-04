@@ -1,7 +1,7 @@
 <template>
   <div class="lineChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="60" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="60" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
