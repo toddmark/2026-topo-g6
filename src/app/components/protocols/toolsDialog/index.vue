@@ -1,5 +1,5 @@
 <template>
-    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="55%" top="20vh">
+    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh">
         <div style="height: 10px"></div>
         <div>
             <ping-tool ref="ping" v-if="config.tool.name == 'ping'" :params="config.params" :messages="config.messages"

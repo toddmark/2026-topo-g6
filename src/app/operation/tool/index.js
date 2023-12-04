@@ -10,16 +10,25 @@ const parmsMap = {
     samplingId: null
   },
   "snmp": {
-    ipAddress:"",
-    port:161,
-    oid:"",
-    version:2,
-
-    readCommunity:"public",
-    writeCommunity:"private",
-    
-    handlerType:1,
-    retryCount: 0,
+    oid: '',
+    port: 161,
+    ipAddress: '',
+    version: null,
+    handlerType: 1,
+    readCommunity: null,
+    writeCommunity: null,
+    snmpV3Param: {
+      authPass: null,
+      authType: null,
+      privPass: null,
+      privType: null,
+      security: null,
+      userName: null
+    },
+    snmpSetParam: {
+      dataType: "",
+      value: ""
+    },
     timeout: 5000,
     samplingId: null
   },
