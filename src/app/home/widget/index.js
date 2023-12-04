@@ -1,46 +1,84 @@
 import widgetService from '@/api/home/widget/widgetService.js';
-import Resource from './resource/widgetDetail.vue'
-import device_status from './device_status/widgetDetail.vue'
-import Performance from './performance/widgetDetail.vue'
-import Alarm from './alarm/widgetDetail.vue'
-import Concerned_indicators from './concerned_indicators/widgetDetail.vue'
-import Memory from './memory/widgetDetail.vue'
-import Basic_info from './basic_info/widgetDetail.vue'
-import Host_hardware from './host_hardware/widgetDetail.vue'
-import Network_hardware from './network_hardware/widgetDetail.vue'
-import Vlan from './vlan/widgetDetail.vue'
-import Latest_sampling from './latest_sampling/widgetDetail.vue'
-import Port_table from './port_table/widgetDetail.vue'
-import TopN from './topN/widgetDetail.vue'
-import Alarm_statistic from './alarm_statistic/widgetDetail.vue'
-import Alarm_trend from './alarm_trend/widgetDetail.vue'
-import Port_panel from './port_panel/widgetDetail.vue'
-import Lldp from './lldp/widgetDetail.vue'
-import Link_topN from './link_topN/widgetDetail.vue'
-import Topology from "../dashboard/widget/topology/dialog.vue"
+import ResourceSetting from '@/app/home/dashboard/widget/resource/setting.vue'
+import ResourceChart from '@/app/home/dashboard/widget/resource/chart.vue'
+import device_statusSetting from '@/app/home/dashboard/widget/device_status/setting.vue'
+import device_statusChart from '@/app/home/dashboard/widget/device_status/chart.vue'
+import Concerned_indicatorsSetting from '@/app/home/dashboard/widget/concerned_indicators/setting.vue'
+import Concerned_indicatorsChart from '@/app/home/dashboard/widget/concerned_indicators/chart.vue'
+import PerformanceSetting from '@/app/home/dashboard/widget/performance/setting.vue'
+import PerformanceChart from '@/app/home/dashboard/widget/performance/chart.vue'
+import AlarmSetting from '@/app/home/dashboard/widget/alarm/setting.vue'
+import AlarmChart from '@/app/home/dashboard/widget/alarm/chart.vue'
+import Basic_infoSetting from '@/app/home/dashboard/widget/basic_info/setting.vue'
+import Basic_infoChart from '@/app/home/dashboard/widget/basic_info/chart.vue'
+import Host_hardwareSetting from '@/app/home/dashboard/widget/host_hardware/setting.vue'
+import Host_hardwareChart from '@/app/home/dashboard/widget/host_hardware/chart.vue'
+import Network_hardwareSetting from '@/app/home/dashboard/widget/network_hardware/setting.vue'
+import Network_hardwareChart from '@/app/home/dashboard/widget/network_hardware/chart.vue'
+import VlanSetting from '@/app/home/dashboard/widget/vlan/setting.vue'
+import VlanChart from '@/app/home/dashboard/widget/vlan/chart.vue'
+import Latest_samplingSetting from '@/app/home/dashboard/widget/latest_sampling/setting.vue'
+import Latest_samplingChart from '@/app/home/dashboard/widget/latest_sampling/chart.vue'
+import Port_tableSetting from '@/app/home/dashboard/widget/port_table/setting.vue'
+import Port_tableChart from '@/app/home/dashboard/widget/port_table/chart.vue'
+import TopNSetting from '@/app/home/dashboard/widget/topN/setting.vue'
+import TopNChart from '@/app/home/dashboard/widget/topN/chart.vue'
+import Alarm_statisticSetting from '@/app/home/dashboard/widget/alarm_statistic/setting.vue'
+import Alarm_statisticChart from '@/app/home/dashboard/widget/alarm_statistic/chart.vue'
+import Alarm_trendSetting from '@/app/home/dashboard/widget/alarm_trend/setting.vue'
+import Alarm_trendChart from '@/app/home/dashboard/widget/alarm_trend/chart.vue'
+import LldpSetting from '@/app/home/dashboard/widget/lldp/setting.vue'
+import LldpChart from '@/app/home/dashboard/widget/lldp/chart.vue'
+import Port_panelSetting from '@/app/home/dashboard/widget/port_panel/setting.vue'
+import Port_panelChart from '@/app/home/dashboard/widget/port_panel/chart.vue'
+import TopologySetting from '@/app/home/dashboard/widget/topology/setting.vue'
+import TopologyChart from '@/app/home/dashboard/widget/topology/chart.vue'
+import Link_topNSetting from '@/app/home/dashboard/widget/link_topN/setting.vue'
+import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
+import Host_resource_last_samplingSetting from '@/app/home/dashboard/widget/host_resource_last_sampling/setting.vue'
+import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
 
 export default {
   name: 'widget',
   components: {
-    Resource,
-    device_status,
-    Performance,
-    Alarm,
-    Concerned_indicators,
-    Memory,
-    Basic_info,
-    Host_hardware,
-    Network_hardware,
-    Vlan,
-    Latest_sampling,
-    Port_table,
-    TopN,
-    Alarm_statistic,
-    Alarm_trend,
-    Port_panel,
-    Lldp,
-    Link_topN,
-    Topology
+    ResourceSetting,
+    ResourceChart,
+    device_statusSetting,
+    device_statusChart,
+    Concerned_indicatorsSetting,
+    Concerned_indicatorsChart,
+    PerformanceSetting,
+    PerformanceChart,
+    AlarmSetting,
+    AlarmChart,
+    Basic_infoSetting,
+    Basic_infoChart,
+    Host_hardwareSetting,
+    Host_hardwareChart,
+    Network_hardwareSetting,
+    Network_hardwareChart,
+    VlanSetting,
+    VlanChart,
+    Latest_samplingSetting,
+    Latest_samplingChart,
+    Port_tableSetting,
+    Port_tableChart,
+    TopNSetting,
+    TopNChart,
+    Alarm_statisticSetting,
+    Alarm_statisticChart,
+    Alarm_trendSetting,
+    Alarm_trendChart,
+    LldpSetting,
+    LldpChart,
+    Port_panelSetting,
+    Port_panelChart,
+    TopologyChart,
+    TopologySetting,
+    Link_topNSetting,
+    Link_topNChart,
+    Host_resource_last_samplingSetting,
+    Host_resource_last_samplingChart,
   },
   computed: {
   },
@@ -67,7 +105,30 @@ export default {
       dialogPreviewVisible: false,
       chartName: '',
       previewId: '',
-      currStep: 'showChart'
+      currStep: 'showSetting',
+      dashboardType: 'dashboard',
+      widgetNames: [
+        'resource',
+        'device_status',
+        'concerned_indicators',
+        'performance',
+        'alarm',
+        'basic_info',
+        'host_hardware',
+        'network_hardware',
+        'vlan',
+        'latest_sampling',
+        'port_table',
+        'topN',
+        'alarm_statistic',
+        'alarm_trend',
+        'lldp',
+        'port_panel',
+        'topology',
+        'link_topN',
+        'host_resource_last_sampling',
+      ],
+      chartData: null
     }
   },
   created() {
@@ -86,166 +147,19 @@ export default {
     widgetPreview({ id, name }) {
       this.previewId = id
       this.chartName = name
-      this.currStep = 'showChart'
+      this.currStep = 'showSetting'
       this.dialogPreviewVisible = true
     },
     showChart() {
-      if (this.currStep === 'showChart') {
-        if (this.chartName === 'resource') {
-          this.$refs.resource.getForm(data => {
+      if (this.currStep === 'showSetting') {
+          this.$refs[this.chartName + 'Setting'].getForm(data => {
             if (!data) {
               return
             }
-            this.$refs.resource.showChart()
-            this.currStep = 'closeChart'
+            this.chartData = data
+            this.currStep = 'showChart'
           })
-        } else if (this.chartName === 'device_status') {
-          this.$refs.device_status.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.device_status.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'performance') {
-          this.$refs.performance.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.performance.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'concerned_indicators') {
-          this.$refs.concerned_indicators.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.concerned_indicators.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'alarm') {
-          this.$refs.alarm.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.alarm.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'memory') {
-          this.$refs.memory.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.memory.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'basic_info') {
-          this.$refs.basic_info.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.basic_info.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'host_hardware') {
-          this.$refs.host_hardware.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.host_hardware.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'network_hardware') {
-          this.$refs.network_hardware.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.network_hardware.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'vlan') {
-          this.$refs.vlan.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.vlan.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'latest_sampling') {
-          this.$refs.latest_sampling.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.latest_sampling.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'port_table') {
-          this.$refs.port_table.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.port_table.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'topN') {
-          this.$refs.topN.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.topN.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'alarm_statistic') {
-          this.$refs.alarm_statistic.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.alarm_statistic.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'alarm_trend') {
-          this.$refs.alarm_trend.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.alarm_trend.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'lldp') {
-          this.$refs.lldp.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.lldp.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'port_panel') {
-          this.$refs.port_panel.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.port_panel.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'link_topN') {
-          this.$refs.link_topN.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.link_topN.showChart()
-            this.currStep = 'closeChart'
-          })
-        } else if (this.chartName === 'topology') {
-          this.$refs.topology.getForm(data => {
-            if (!data) {
-              return
-            }
-            this.$refs.topology.showChart()
-            this.currStep = 'closeChart'
-          })
-        }
       } else {
-        this.currStep = 'closeChart'
         this.dialogPreviewVisible = false
       }
     }

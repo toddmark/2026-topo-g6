@@ -165,6 +165,9 @@
         color: var(--basic-font-color);
       }
     }
+    .widgetChart-container {
+      margin: 0 auto;
+    }
   }
 }
 </style>

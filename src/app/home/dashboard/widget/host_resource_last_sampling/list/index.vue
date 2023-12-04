@@ -52,6 +52,7 @@ export default {
       padding-top: 10px;
       padding-bottom: 12px;
       border-radius: 4px;
+      margin: 0 auto;
       background: var(--host_resource_last_sampling-hardware-row-bg);
       overflow: hidden;
       display: flex;
