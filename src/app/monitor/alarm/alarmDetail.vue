@@ -109,7 +109,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="版本" prop="protocol">
                       <hite-select
-                        :value="form.trapInfo && form.trapInfo.version"
+                        :value="form.alarmValue && form.alarmValue.version"
                         :options="snmpOptions"
                         disabled
                       ></hite-select>
@@ -118,7 +118,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="共同体名" prop="community">
                       <hite-input
-                        :value="form.trapInfo && form.trapInfo.community"
+                        :value="form.alarmValue && form.alarmValue.community"
                         readonly
                       ></hite-input>
                     </hite-form-item>
@@ -128,7 +128,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="Trap类型" prop="type">
                       <hite-select
-                        :value="form.trapInfo && form.trapInfo.type"
+                        :value="form.alarmValue && form.alarmValue.type"
                         enum="generic_trap"
                         disabled
                       ></hite-select>
@@ -137,7 +137,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="oid">
                       <hite-input
-                        :value="form.trapInfo && form.trapInfo.oid"
+                        :value="form.alarmValue && form.alarmValue.oid"
                         readonly
                       ></hite-input>
                     </hite-form-item>
