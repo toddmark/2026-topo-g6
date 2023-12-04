@@ -60,7 +60,7 @@ export default {
         name: 'device_status',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         includeList: [],
         excludeList: [],
         includeListArray: [],

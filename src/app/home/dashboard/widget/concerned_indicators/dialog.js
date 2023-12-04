@@ -27,7 +27,7 @@ export default {
         name: 'concerned_indicators',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         resourceClass: '',
         resourceId: null,
         indicator: null,

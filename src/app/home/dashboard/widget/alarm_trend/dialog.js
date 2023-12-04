@@ -39,7 +39,7 @@ export default {
         name: 'alarm_trend',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         alarmLevel: ['1', '2', '3', '4', '5'],
         chartType: "bar",
         graphProps: ['showUnit', 'showLegend', 'showTag'],

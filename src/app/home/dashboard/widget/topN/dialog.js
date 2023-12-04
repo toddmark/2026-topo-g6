@@ -27,7 +27,7 @@ export default {
         name: 'topN',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         resourceClass: '',
         resourceIds: '',
         indicator: '',

@@ -145,7 +145,7 @@ export default {
               return false
             }
 
-            var numReg = /^[0-9]+$/
+            var numReg = /^-?[0-9]+$/
             var numRe = new RegExp(numReg)
             if (this.form.dataType == "number" && !numRe.test(val.value)) {
               this.$message({

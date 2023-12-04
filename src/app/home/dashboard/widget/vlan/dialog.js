@@ -26,7 +26,7 @@ export default {
         name: 'vlan',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         resourceClass: '',
         resourceId: null,
       },

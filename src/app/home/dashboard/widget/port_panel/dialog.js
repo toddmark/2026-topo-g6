@@ -26,7 +26,7 @@ export default {
         name: 'port_panel',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         resourceId: null,
       },
       rules: {

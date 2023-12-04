@@ -24,7 +24,7 @@ export default {
         name: 'resource',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         resource: [],
         chartType: "bar",
         graphProps: ['showUnit'],

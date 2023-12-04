@@ -334,7 +334,7 @@ export default {
         name: selectedWidget.name,
         showLabel: '1',
         label: selectedWidget.label,
-        frequency: 300,
+        frequency: -1,
         config: {
           ...selectedWidget,
           hasSetting: false

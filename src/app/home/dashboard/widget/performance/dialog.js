@@ -76,7 +76,7 @@ export default {
         name: 'performance',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         graphProps: ['showUnit', 'showLegend'],
         timeRange: '1',
         fewHours: 1,

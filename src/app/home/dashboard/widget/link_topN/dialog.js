@@ -32,7 +32,7 @@ export default {
         name: 'link_topN',
         label: "",
         showLabel: '1',
-        frequency: 300,
+        frequency: -1,
         linkIds: null,
         linkLabels: null,
         showItems: null,
