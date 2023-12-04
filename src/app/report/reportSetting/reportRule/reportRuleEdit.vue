@@ -75,7 +75,19 @@
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12" v-if="form.mode == 2">
+                  <hite-col :span="12">
+                    <hite-form-item label="输出类型" prop="reportType">
+                      <hite-checkbox-group v-model="outerExportType">
+                        <hite-checkbox label="HTML" disabled>HTML</hite-checkbox>
+                        <hite-checkbox label="WORD">Word</hite-checkbox>
+                        <hite-checkbox label="EXCEL">Excel</hite-checkbox>
+                        <hite-checkbox label="PDF">PDF</hite-checkbox>
+                      </hite-checkbox-group>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.mode == 2">
+                  <hite-col :span="12">
                     <hite-form-item label="定时设置">
                       <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
                         <div class="append-icon" slot="append" @click="cronPopover=true">
@@ -86,18 +98,6 @@
                           />
                         </div>
                       </hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="输出类型" prop="reportType">
-                      <hite-checkbox-group v-model="outerExportType">
-                        <hite-checkbox label="HTML" disabled>HTML</hite-checkbox>
-                        <hite-checkbox label="WORD">Word</hite-checkbox>
-                        <hite-checkbox label="EXCEL">Excel</hite-checkbox>
-                        <hite-checkbox label="PDF">PDF</hite-checkbox>
-                      </hite-checkbox-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

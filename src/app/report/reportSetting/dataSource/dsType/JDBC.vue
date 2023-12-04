@@ -63,7 +63,7 @@ export default {
   data() {
     return {
       form: {
-        dbType: "",
+        dbType: "mysql",
         description: "", 
         url: "",
         username: "",
