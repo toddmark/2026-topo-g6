@@ -1,6 +1,7 @@
 <template>
   <div class="main-topo-container" ref="topoContainer">
     <TopoTool
+      v-show="mode !== 'widget'"
       ref="topoTool"
       @emitToolsClick="emitToolsClick"
       v-bind="$attrs"
@@ -269,15 +270,11 @@ export default {
         height: this.$refs?.topoContainer.clientHeight - 40,
       };
 
-      let plugins = [];
+      let plugins = [tooltip()];
       if (this.mode === "widget") {
-        plugins = [];
+        // plugins = [];
       } else {
-        plugins = [
-          // grid,
-          minimap,
-          tooltip(),
-        ];
+        plugins = plugins.concat(minimap);
       }
 
       this.graph = new G6.Graph({
@@ -301,7 +298,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            "collapse-expand-combo",
+            // "collapse-expand-combo",
           ],
           editNode: [
             "drag-canvas",
@@ -317,7 +314,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            "collapse-expand-combo",
+            // "collapse-expand-combo",
           ],
           editEdge: [
             "drag-canvas",
@@ -334,6 +331,7 @@ export default {
               shouldBegin: (e, self) => {
                 const item = e.item;
                 const model = item.getModel();
+                const type = item.getType();
                 let allowDrag = true;
                 setTimeout(() => {
                   this.graph.getEdges().forEach((item) => {
@@ -341,7 +339,7 @@ export default {
                   });
                 }, 0);
 
-                if (isFloatImgById(model.id)) {
+                if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;
                 }
                 return allowDrag;
@@ -350,10 +348,13 @@ export default {
               shouldEnd: (e, self) => {
                 const { target, item } = e;
                 const { id } = item.getModel();
+                console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
                 let allowDrop = true;
-                const condition = ["combo-", "circle-shape"].some((item) =>
-                  target?.cfg?.name.includes(item)
-                );
+                const condition = [
+                  "combo-",
+                  "circle-shape",
+                  "node-text-shape",
+                ].some((item) => target?.cfg?.name.includes(item));
                 if (condition) {
                   allowDrop = false;
                 }
@@ -476,11 +477,15 @@ export default {
             domEagleEye.style.display = "none";
           }
         }
+      } else {
+        this.graph.fitView(20);
       }
 
       // mixins
       this.initTopoEvent();
-      this.changeLoading(false);
+      if (this.changeLoading) {
+        this.changeLoading(false);
+      }
     },
 
     save() {
@@ -510,7 +515,9 @@ export default {
       // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
-        this.changeLoading(false);
+        if (this.changeLoading) {
+          this.changeLoading(false);
+        }
         if (res.status === 200) {
           this.unSaveChange = false;
           this.$message.success("保存成功");

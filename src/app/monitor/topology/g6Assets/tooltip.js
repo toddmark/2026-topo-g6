@@ -13,7 +13,7 @@ const tooltip = () => {
         return false;
       }
       const model = evt.item.getModel();
-      if (['node-image-shape', 'edge-shape'].includes(evt.target.cfg.name) && model.resourceId) {
+      if (['node-image-shape', 'edge-shape', 'card-node-rect-shape'].includes(evt.target.cfg.name) && model.resourceId) {
         if (model.config?.tipInfo?.length) {
           return true;
         }

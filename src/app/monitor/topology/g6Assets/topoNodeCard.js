@@ -28,6 +28,7 @@ const TopoNode = (options) => {
         height = height || 50;
         img = img || 'topology_node_default';
 
+        let color = '#66bc57';
         if (showHalo && resourceId) {
           const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
           let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
@@ -35,7 +36,6 @@ const TopoNode = (options) => {
             colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
           }
           const val = Number(performanceValue);
-          let color = colorList[0];
           if (config.performance.range) {
             const [min, max] = config.performance.range;
             if (val > min && val < max) {
@@ -45,15 +45,17 @@ const TopoNode = (options) => {
             }
           }
 
-          group.addShape('circle', {
-            attrs: {
-              x: width / 2 + width / 2,
-              y: height / 2 + height / 12,
-              r: width / 10 + width * 0.4,
-              fill: color,
-            },
-            name: 'card-circle-shape',
-          });
+          if (performanceValue) {
+            // group.addShape('circle', {
+            //   attrs: {
+            //     x: width / 2 + width / 2,
+            //     y: height / 2 + height / 12,
+            //     r: width / 10 + width * 0.4,
+            //     fill: color,
+            //   },
+            //   name: 'card-circle-shape',
+            // });
+          }
         }
 
         group.addShape('image', {
@@ -77,7 +79,7 @@ const TopoNode = (options) => {
               y: height + height / 6,
               width: width + width + 2,
               height: height / 3,
-              fill: "#3DB25E",
+              fill: color,
               radius: [0, 0, 4, 4],
             }
           })
@@ -90,7 +92,7 @@ const TopoNode = (options) => {
               textAlign: 'center',
               textBaseline: 'middle',
               text: label,
-              fontSize: Math.round(width * 12 / 50),
+              fontSize: 12 || Math.round(width * 12 / 50),
               fill: text?.color || labelColor || '#eee',
             },
             name: 'card-node-text-shape',
@@ -101,7 +103,7 @@ const TopoNode = (options) => {
           attrs: {
             width: width + width,
             height: height + height / 2,
-            stroke: "#3DB25E",
+            stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
             fill: theme === "dark" ? "#000" : "#fff",

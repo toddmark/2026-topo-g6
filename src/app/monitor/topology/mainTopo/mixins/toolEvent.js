@@ -192,15 +192,17 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
-          let item = this.graph.find('node', (node) => {
-            return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
+          let items = this.graph.findAll('node', (node) => {
+            const model = node.get('model');
+            // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
+            return model.label.includes(topoToolVue.searchLabel) && model.showLabel;
           });
-          if (!item) {
+          if (!items) {
             item = this.graph.find('edge', (edge) => {
               return edge.get('model').label === topoToolVue.searchLabel;
             })
           }
-          if (!item) {
+          if (!items) {
             this.$message.error("没有找到");
             return;
           };
@@ -209,9 +211,13 @@ export default {
             item.setState("selected", false);
           });
 
-          item.setState("selected", true);
-          this.lastSearchItem = item;
-          executeAnimation(item, this.graph);
+          if (items.length >= 1) {
+            items.forEach(item => {
+              item.setState("selected", true);
+            })
+            this.lastSearchItem = items[0];
+            executeAnimation(items[0], this.graph);
+          }
           break;
         default:
           break;
@@ -224,7 +230,7 @@ export default {
         this.graph.getNodes()?.forEach(item => {
           item.toFront();
         })
-      },1000)
+      }, 1000)
     }
   },
 };

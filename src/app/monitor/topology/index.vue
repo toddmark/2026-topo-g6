@@ -39,7 +39,8 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() {
+  },
 
   methods: {
     changeCurrentTopo(id) {

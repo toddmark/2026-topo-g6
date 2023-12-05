@@ -397,9 +397,9 @@ export default {
     },
 
     createFilter(queryString) {
-      return (restaurant) => {
+      return (item) => {
         return (
-          restaurant.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0
+          item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0
         );
       };
     },

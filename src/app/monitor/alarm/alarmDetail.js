@@ -125,8 +125,12 @@ export default {
       alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
-          this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != ''? JSON.parse(res.data.alarmValue): {}
-          this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != ''? JSON.parse(this.form.alarmValue.variable): {}
+          try {
+            this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
+            this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
+          } catch (error) {
+            console.log(error);
+          }
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
             this.form.alarmType != 'trap' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
@@ -162,11 +166,9 @@ export default {
             }
             this.showfilterPanel = true
           }
-          
+
           if (this.form.alarmType === 'syslog') {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
-            console.log("🚀 ~ alarmService.getAlarm ~ this.form.syslogExpression:", this.form.syslogExpression)
-
           }
         } else {
           this.$message.error(res.message);
