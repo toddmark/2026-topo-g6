@@ -64,7 +64,7 @@
               drag-allow-from=".widget-item-header"
               drag-ignore-from=".widget-item-body"
             >
-              <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
+              <div class="widget-item">
                 <div class="widget-item-header">
                   <div class="title">{{ item.label }}</div>
                   <div class="btn-action">
@@ -347,39 +347,6 @@
               text-align: center;
               font-weight: 400;
               color: var(--basic-font-color);
-            }
-          }
-          &.item-header-hide {
-            border-radius: 8px 8px 0 0;
-            .widget-item-header {
-              position: absolute;
-              left: 0;
-              top: 0px;
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              width: 100%;
-              height: 40px;
-              padding: 0 18px 0 20px;
-              background: var(--dashboard-widget-item-header-hide-bg);
-              backdrop-filter: blur(2px);
-              border: 1px solid var(--dashboard-widget-item-border);
-              border-radius: 8px 8px 0 0;
-              z-index: -1;
-              transition: opacity 0.5s ease-in-out;
-            }
-            .widget-item-body {
-              border-radius: 8px;
-              border-top: 1px solid var(--dashboard-widget-item-border);
-            }
-            &:hover {
-              border-radius: 0;
-              .widget-item-header {
-                z-index: 999;
-              }
-              .widget-item-body {
-                border-top: 1px solid transparent;
-              }
             }
           }
 
