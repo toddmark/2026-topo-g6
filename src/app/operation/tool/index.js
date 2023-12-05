@@ -1,38 +1,6 @@
 import toolService from '@/api/operation/toolervice.js';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
-
-const parmsMap = {
-  "ping": {
-    ipAddress: "",
-    packageTimeout: 1,
-    packageSize: 50,
-    packageCount: 5,
-    samplingId: null
-  },
-  "snmp": {
-    oid: '',
-    port: 161,
-    ipAddress: '',
-    version: null,
-    handlerType: 1,
-    readCommunity: null,
-    writeCommunity: null,
-    snmpV3Param: {
-      authPass: null,
-      authType: null,
-      privPass: null,
-      privType: null,
-      security: null,
-      userName: null
-    },
-    snmpSetParam: {
-      dataType: "",
-      value: ""
-    },
-    timeout: 5000,
-    samplingId: null
-  },
-}
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 
 export default {
   components: {
@@ -49,13 +17,7 @@ export default {
         children: 'children',
         label: 'label'
       },
-      act:{
-        tool: {},
-        visible: false,
-        params: {},
-        started: false,
-        messages: []
-      },
+      act: getDefaultConfig(),
     }
   },
   watch: {
@@ -96,11 +58,13 @@ export default {
       this.currentTool = tool;
     },
     openAct(tool, index){
-      this.act.tool = tool;
-      let params = parmsMap[tool.name];
-      this.act.params = JSON.parse(JSON.stringify(params));
-      this.act.messages.splice(0, this.act.messages.length);
-      this.act.visible = true;
+      const config = name2Config(tool.name);
+
+      if (!config) return;
+
+      config.visible = true;
+
+      this.act = config;
     },
   },
 };

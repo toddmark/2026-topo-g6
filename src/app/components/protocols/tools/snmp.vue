@@ -202,7 +202,8 @@ export default {
       default: false
     },
     messages: {
-    }
+      type: Array
+    },
   },
   data() {
     return {

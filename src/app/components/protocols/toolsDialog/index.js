@@ -1,6 +1,7 @@
 import toolExecutor from '@/api/operation/toolExecutor.js';
 import pingTool from "../tools/ping.vue";
 import snmpTool from "../tools/snmp.vue";
+import { getDefaultConfig, resetConfig } from "../utils/config";
 
 export default {
   name: "ToolsDialog",
@@ -11,25 +12,19 @@ export default {
   props: {
     config: {
       type: Object,
-      default: () => ({
-        visible: false,
-        tool: {},
-        params: {},
-        started: false,
-        messages: []
-      })
+      default: () => getDefaultConfig()
     },
   },
   data() {
-    return {};
+    return {
+      started: false
+    };
   },
   methods: {
     closeTool() {
+      resetConfig(this.config);
       this.config.visible = false;
-      this.config.tool = {};
-      this.config.params = {};
-      this.config.started = false;
-      this.config.messages.splice(0, this.config.messages.length);
+      this.started = false;
 
       this.$emit("close");
     },
@@ -37,7 +32,7 @@ export default {
       this.$refs[this.config.tool.name].validate()
         .then(() => {
           toolExecutor.connect(this.config.params.samplingId, this.config.tool.name, this.connected, this.disconnected, this.onMsg);
-          this.config.started = true;
+          this.started = true;
         });
     },
     connected() {
@@ -49,10 +44,10 @@ export default {
     },
     disconnected(e) {
       this.addMessage("执行完成!");
-      this.config.started = false;
+      this.started = false;
     },
     addMessage(message) {
-      this.config.messages.push(message);
+      this.started && this.config.messages.push(message);
     },
   },
 }
