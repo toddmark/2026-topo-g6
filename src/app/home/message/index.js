@@ -32,12 +32,20 @@ export default {
       selectedData: treeData[0],
     };
   },
-  created() {
+  activated() {
     getTreeDataWithCount().then(({ treeData }) => {
       this.treeData = treeData;
       this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(this.treeData[0].id) // 默认选中节点第一个
-      })
+        this.$refs.tree.setCurrentKey(this.selectedData.id); // 默认选中
+      });
+
+      if (this.activatedAgain) {
+        this.$nextTick(() => {
+          this.$refs.table?.reloadData();
+        });
+      }
+
+      this.activatedAgain = true;
     });
   },
   methods: {
