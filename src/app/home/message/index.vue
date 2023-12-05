@@ -4,8 +4,8 @@
       <div slot="leftside" class="leftsideBody">
         <div class="left-flexible-wrapper">
           <ul class="hite-ul">
-            <li :class="type == '1' ? 'usual-li active' : 'usual-li'" @click="typeClick('1')">告警</li>
-            <!-- <li :class="type == '2' ? 'usual-li active' : 'usual-li'" @click="typeClick('2')">通知</li> -->
+            <hite-tree :data="treeData" highlight-current node-key="id" :expand-on-click-node="false" default-expand-all
+              :render-content="renderContent" @node-click="handleNodeClick" ref="tree"></hite-tree>
           </ul>
         </div>
       </div>
@@ -30,3 +30,23 @@
 
 <script src="./index.js">
 </script>
+
+<style lang="scss" scoped>
+::v-deep {
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+
+    .label-icon {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+}
+</style>
