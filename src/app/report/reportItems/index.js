@@ -1,4 +1,5 @@
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
+import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 
 export default {
   name: 'reportItems',
@@ -16,6 +17,7 @@ export default {
         children: 'children',
         label: 'label'
       },
+      currLevel: 1,
       currRuleId: null,
       tableData: [],
       config: {
@@ -53,6 +55,36 @@ export default {
         },
         sort: { column: 'createdTime',order: 'desc'},
       },
+      tableConfigNoRule: {
+        selectMode: "multi",
+        refresh: {
+          topics: "report_record_change"
+        },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'status') {
+            if (row.status == "0") {
+              return { color: "#67C8FF" }
+            } else if (row.status == "1") {
+              return { color: "#FFF84F" }
+            } else if (row.status == "2") {
+              return { color: "#59E443" }
+            } else if (row.status == "3") {
+              return { color: "#E46043" }
+            }
+          }
+        },
+        columns:[{ name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
+          { name: "createdTime", label: "开始时间", type: Date, width:100}, 
+          { name: "endTime", label: "结束时间", type: Date, width:100}, 
+          { name: "duration", label: "总耗时(秒)", width:100}, 
+          { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100}, 
+          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
+          { name: "operator", label: "执行人", width:100}],
+        operation:{
+          actions: [{name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems}]
+        },
+        sort: { column: 'createdTime',order: 'desc'},
+      },
       page: [],
     }
 
@@ -69,11 +101,28 @@ export default {
   },
   methods: {
     loadPage(config){
-      config = {...this.config, ...config}
+      const filters = []
+      if(config.filters && config.filters.length > 0) {
+        config.filters.forEach(f => {
+          filters.push(f)
+        })
+      }
+      if(this.config.filters && this.config.filters.length > 0) {
+        this.config.filters.forEach(f => {
+          if(filters.findIndex(i => i.column == f.column) < 0) {
+            filters.push(f)
+          }
+        })
+      }
+      config = {...this.config, ...config, filters: filters}
       reportItemsService.queryReportItemsList(config).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows
-          this.tableConfig.total = res.data.total
+          if(this.currLevel == 3) {
+            this.tableConfigNoRule.total = res.data.total
+          } else {
+            this.tableConfig.total = res.data.total
+          }
         } else {
           this.$message.error(res.message);
         }
@@ -81,28 +130,54 @@ export default {
     },
     initTree() {
       const dictionaryCache = this.$store.getters.dictionaryInfo
-      reportItemsService.queryByRuleName().then(res => {
+      reportRuleService.queryAllRule().then(res => {
         this.rulesData[0].children = []
         const reportCategoryOptions = {}
         dictionaryCache.report_category.options.forEach(item => {
           reportCategoryOptions[item.value] = item
         })
-        let totalCount = 0 
+        let totalCount = 0
+        const dataCategory = {}
         res.data && res.data.forEach(data => {
+          if(dataCategory[data.category] == null) {
+            dataCategory[data.category] = []
+          }
+          dataCategory[data.category].push(data)
           totalCount += data.count
-          this.rulesData[0].children.push({
-            id: data.category,
-            label: `${reportCategoryOptions[data.category].label}(${data.count})`
-          })
         })
+        for(let [category, value] of Object.entries(reportCategoryOptions)) {
+          const dataArr = dataCategory[category]? dataCategory[category]: []
+          let count = 0
+          dataArr.forEach(item => {
+            count += item.count
+          })
+          this.rulesData[0].children.push({
+            id: category,
+            label: `${value.label}(${count})`,
+            children: dataArr.map(item => ({
+              id: item.id,
+              category: category,
+              label: `${item.name}(${item.count != null? item.count: 0})`
+            }))
+          })
+        }
         this.rulesData[0].label = `所有(${totalCount})`
         this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(this.config.category != null? this.config.category: -1)
+          this.$refs.tree.setCurrentKey(-1)
         })
       })
     },
-    nodeClick(data,node) {
-      this.config.category = data.id == -1? null: data.id
+    nodeClick(data, node) {
+      this.config.filters = []
+      if(node.level == 1) { 
+        this.config.category = null
+      } else if(node.level == 2) {
+        this.config.category = data.id
+      } else if(node.level == 3) {
+        this.config.category = data.category
+        this.config.filters.push({ column: 'reportRuleId', comparison: "EQ", params: data.id, condition: "AND" })
+      }
+      this.currLevel = node.level
       this.$refs.table.reloadData();
     },
     filterNode(value, data) {
