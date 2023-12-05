@@ -178,6 +178,12 @@ body.light {
    --dashboard-err-notice-box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
    --dashboard-err-notice-border: 0 none;
 
+  //* 工具管理
+  --operation-tool-card-bg: #FFFFFF;
+  --operation-tool-card-border: 1px solid #D9D9D9;
+  --operation-tool-card-label-color: #262626;
+  --operation-tool-card-description-color: rgba(38,38,38,0.8);
+
    //* 面板
    --memory-progress-outer-bg: #F6F6F6;
    --alarm-alarm-item-body-content-bg: #F6F6F6;
