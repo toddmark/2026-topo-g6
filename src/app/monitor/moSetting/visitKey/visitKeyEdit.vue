@@ -5,6 +5,7 @@
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
         <hite-permission-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
+        <hite-button type="primary" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form" >
@@ -50,6 +51,7 @@
                         enum="monitor_credential_protocol"
                         @change="protocolChange"
                         first
+                        disabled
                         placeholder="请选择"
                       ></hite-select>
                     </hite-form-item>
@@ -223,6 +225,7 @@
         </hite-form>
       </section>
     </section>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 

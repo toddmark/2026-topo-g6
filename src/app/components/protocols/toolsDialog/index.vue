@@ -2,10 +2,8 @@
     <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh">
         <div style="height: 10px"></div>
         <div>
-            <ping-tool :ref="config.tool.name" v-if="config.tool.name == 'ping'" :params="config.params" :messages="config.messages"
-                :started="started"></ping-tool>
-            <snmp-tool :ref="config.tool.name" v-else-if="config.tool.name == 'snmp'" :params="config.params" :messages="config.messages"
-                :started="started"></snmp-tool>
+            <component :is="componentName" :ref="config.tool.name" :params="config.params" :messages="config.messages"
+                :started="started" :props="config.props"></component>
         </div>
         <span slot="footer" class="dialog-footer">
             <el-button type="primary" @click="closeTool">关闭</el-button>

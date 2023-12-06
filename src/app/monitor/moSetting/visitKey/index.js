@@ -1,8 +1,12 @@
 import visitKeyService from "@/api/monitor/visitKeyService";
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
+import { protocol2Name } from "./utils/config";
 
 export default {
   name: 'visitKey',
   components: {
+    toolsDialog,
   },
   computed: {
   },
@@ -22,12 +26,13 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
         operation: {
-          width: 120,
+          width: 146,
           actions: [
-            { name: "download", label: "导出", icon: "download", act: this.download }, 
-            { label: "编辑", icon: "edit", permission: "monitor:credential:edit", act: this.goEdit },
+            { name: "test", label: "测试", icon: "&#xe690", act: this.handleTest },
+            { name: "download", label: "导出", icon: "&#xe654", act: this.download }, 
+            { label: "编辑", icon: "&#xe692", permission: "monitor:credential:edit", act: this.goEdit },
             {
-              label: "删除", icon: "delete", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
+              label: "删除", icon: "&#xe691", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
                 return row.flag == "1";
               }
           }]
@@ -39,7 +44,8 @@ export default {
         visible: false,
         text: "",
         name: "",
-      }
+      },
+      act: getDefaultConfig(),
     }
   },
   methods: {
@@ -188,6 +194,23 @@ export default {
 
         };
         reader.readAsText(file.raw, 'UTF-8');
+    },
+    handleTest(row) {
+      const name = protocol2Name[row.protocol];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        config.params.oid = "1.3.6.1.2.1.1.2.0";
+        config.params.handlerType = 1;
+        config.params.port = 161;
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(row)),
+        }
+        config.visible = true;
+        this.act = config;
+      }
     },
   },
 };

@@ -54,6 +54,9 @@ export const getSnmpConfig = () => {
       samplingId: null
     },
     messages: [],
+    props: {
+      visitKeyItems: null
+    },
   };
 };
 

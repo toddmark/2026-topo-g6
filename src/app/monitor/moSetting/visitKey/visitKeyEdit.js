@@ -1,12 +1,16 @@
 import visitKeyService from '@/api/monitor/visitKeyService'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
+import { protocol2Name } from "./utils/config";
 
 export default {
   name: 'visitKeyEdit',
   components: {
     resourceMeta,
-    resourceList
+    resourceList,
+    toolsDialog,
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
@@ -77,7 +81,8 @@ export default {
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
       },
-      initialData: null
+      initialData: null,
+      act: getDefaultConfig(),
     }
   },
   created() {
@@ -173,6 +178,23 @@ export default {
       } else {
         this.form.parameters.port = null
       }
-    }
+    },
+    openTest() {
+      const name = protocol2Name[this.form.protocol];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        config.params.oid = "1.3.6.1.2.1.1.2.0";
+        config.params.handlerType = "1";
+        config.params.port = 161;
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(this.form)),
+        }
+        config.visible = true;
+        this.act = config;
+      }
+    },
   },
 };

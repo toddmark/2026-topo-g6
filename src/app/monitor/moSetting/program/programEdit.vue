@@ -60,6 +60,7 @@
                       <hite-select
                         v-model="form.type"
                         enum="monitor_program_type"
+                        disabled
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>

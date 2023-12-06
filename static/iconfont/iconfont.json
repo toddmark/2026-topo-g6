@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38441357",
+      "name": "删除3",
+      "font_class": "shanchu3",
+      "unicode": "e691",
+      "unicode_decimal": 59025
+    },
+    {
+      "icon_id": "38441358",
+      "name": "编辑3",
+      "font_class": "bianji3",
+      "unicode": "e692",
+      "unicode_decimal": 59026
+    },
+    {
+      "icon_id": "38433498",
+      "name": "test",
+      "font_class": "test",
+      "unicode": "e690",
+      "unicode_decimal": 59024
+    },
+    {
       "icon_id": "4251718",
       "name": "返回",
       "font_class": "fanhui",

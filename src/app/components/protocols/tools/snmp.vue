@@ -28,7 +28,7 @@
 
         <el-col :span="12">
           <hite-form-item label="访问凭据" key="visitKey">
-            <hite-reference :items="visitKeyItems" paramKey="id" paramLabel="name" @closeItem="closeVisitKey"
+            <hite-reference :items="props.visitKeyItems" paramKey="id" paramLabel="name" @closeItem="closeVisitKey"
               placeholder="请选择">
               <div class="append-icon" @click="dialogVisitKeyVisible = true">
                 <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
@@ -198,6 +198,12 @@ export default {
       type: Object,
       require: true
     },
+    props: {
+      type: Object,
+      default: () => ({
+        visitKeyItems: null,
+      }),
+    },
     started: {
       default: false
     },
@@ -229,7 +235,6 @@ export default {
           { required: true, message: '请输入值', trigger: 'blur' }
         ],
       },
-      visitKeyItems: null,
       dialogVisitKeyVisible: false,
       visitKeyPage: [],
       visitKeyTableConfig: {
@@ -250,6 +255,14 @@ export default {
     }
   },
   watch: {
+    "props.visitKeyItems": {
+      handler(val) {
+        if (val) {
+          this.handleVisitKeyChange(val);
+        }
+      },
+      immediate: true,
+    }
   },
   created() {
   },
@@ -271,7 +284,7 @@ export default {
       });
     },
     closeVisitKey() {
-      this.visitKeyItems = null
+      this.props.visitKeyItems = null
       this.params.version = null
       this.params.readCommunity = null
       this.params.writeCommunity = null
@@ -291,22 +304,27 @@ export default {
         });
         return
       }
-      this.visitKeyItems = selectedVisitKey
-      if (this.visitKeyItems.protocol == 'snmp') {
-        this.params.version = 2
-        this.params.readCommunity = this.visitKeyItems.parameters.communityRead
-        this.params.writeCommunity = this.visitKeyItems.parameters.communityWrite
-      } else if (this.visitKeyItems.protocol == 'snmpv3') {
-        this.params.version = 3
-        this.params.snmpV3Param.userName = this.visitKeyItems.parameters.username
-        this.params.snmpV3Param.security = this.visitKeyItems.parameters.security
-        this.params.snmpV3Param.authType = this.visitKeyItems.parameters.authType
-        this.params.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
-        this.params.snmpV3Param.privType = this.visitKeyItems.parameters.privType
-        this.params.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
-      }
-      console.log('this.visitKeyItems:', this.visitKeyItems);
+      
+      this.props.visitKeyItems = selectedVisitKey;
+      this.handleVisitKeyChange(selectedVisitKey);
+
       this.dialogVisitKeyVisible = false
+    },
+    handleVisitKeyChange() {
+      if (this.props.visitKeyItems.protocol == 'snmp') {
+        this.params.version = 2
+        this.params.readCommunity = this.props.visitKeyItems.parameters.communityRead
+        this.params.writeCommunity = this.props.visitKeyItems.parameters.communityWrite
+      } else if (this.props.visitKeyItems.protocol == 'snmpv3') {
+        this.params.version = 3
+        this.params.snmpV3Param.userName = this.props.visitKeyItems.parameters.username
+        this.params.snmpV3Param.security = this.props.visitKeyItems.parameters.security
+        this.params.snmpV3Param.authType = this.props.visitKeyItems.parameters.authType
+        this.params.snmpV3Param.authPass = this.props.visitKeyItems.parameters.authPass
+        this.params.snmpV3Param.privType = this.props.visitKeyItems.parameters.privType
+        this.params.snmpV3Param.privPass = this.props.visitKeyItems.parameters.privPass
+      }
+      console.log('this.props.visitKeyItems:', this.props.visitKeyItems);
     },
     visitKeyLoadPage(config) {
       if (!config) {

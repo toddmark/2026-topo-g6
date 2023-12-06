@@ -20,6 +20,16 @@ export default {
       started: false
     };
   },
+  computed: {
+    componentName() {
+      const name2Component = {
+        snmp: "snmp-tool",
+        ping: "ping-tool"
+      };
+      
+      return name2Component[this.config.tool.name];
+    }
+  },
   methods: {
     closeTool() {
       resetConfig(this.config);
