@@ -157,7 +157,7 @@
             </hite-row>
             <hite-row>
               <hite-form-item label="重试频率" prop="retryInterval">
-                <hite-select v-model="tempData.retryInterval" enum="monitor_sampling_interval"></hite-select>
+                <hite-select v-model="tempData.retryInterval" :options="retryIntervalOptions"></hite-select>
               </hite-form-item>
             </hite-row>
         </hite-form>
@@ -172,7 +172,7 @@
         <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form dialog-form">
             <hite-row>
               <hite-form-item label="复检频率" prop="catInterval">
-                <hite-select v-model="tempAlarmRuleData.catInterval" enum="monitor_detector_interval"></hite-select>
+                <hite-select v-model="tempAlarmRuleData.catInterval" :options="catIntervalOptions"></hite-select>
               </hite-form-item>
             </hite-row>
         </hite-form>
