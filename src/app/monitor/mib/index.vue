@@ -387,7 +387,7 @@
             </el-col>
             <el-col :span="12">
               <hite-form-item label="采集器" prop="appId">
-                <sampling-select v-model="testForm.appId"/>
+                <sampling-select v-model="testForm.appId" v-if="dialogTestVisible"/>
               </hite-form-item>
             </el-col>
           </hite-row>
