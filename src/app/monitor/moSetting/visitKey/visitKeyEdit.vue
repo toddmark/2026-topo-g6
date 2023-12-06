@@ -169,11 +169,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="端口" prop="parameters.port">
-                      <hite-input
-                        v-model="form.parameters.port"
-                        placeholder="请输入"
-                        maxlength="20"
-                      ></hite-input>
+                      <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" style="width:100%;" />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.protocol === 'snmp'">
@@ -237,6 +233,9 @@
 </script>
 
 <style lang="scss" scoped>
-.visitKeyEdit-container {
+::v-deep {
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
 }
 </style>
