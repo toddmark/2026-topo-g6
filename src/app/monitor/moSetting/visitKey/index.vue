@@ -47,7 +47,10 @@
 <script src="./index.js">
 </script>
 
-<style lang="scss">
-.credential-container {
+<style lang="scss" scoped>
+::v-deep {
+  .el-button.is-disabled, .el-button.is-disabled:hover, .el-button.is-disabled:focus {
+    color: #409EFF;
+  }
 }
 </style>
