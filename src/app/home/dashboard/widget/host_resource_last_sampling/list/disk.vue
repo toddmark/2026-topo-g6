@@ -95,7 +95,6 @@ export default {
     init() {
       this.$nextTick(() => {
         widgetService.queryWidgetByName('host_resource_last_sampling', {
-          resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           hardwareType: 'disk',
           config: this.settingData,
@@ -111,7 +110,6 @@ export default {
     },
     repaitTable() {
       widgetService.queryWidgetByName('host_resource_last_sampling', {
-        resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
         hardwareType: 'disk',
         config: this.settingData,

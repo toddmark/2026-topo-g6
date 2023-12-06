@@ -31,22 +31,10 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源类型" prop="resourceClass">
-                      <resource-meta
-                        v-model="form.resourceClass"
-                        :root="root"
-                        ref="resourceClass"
-                        @change="resourceClassChange"
-                      ></resource-meta>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="选择资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-picker>
+                      <resource-picker v-model="form.resourceId" :meta="root"></resource-picker>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="硬件类型" prop="hardwareType">
                       <hite-select v-model="form.hardwareType" :options="[{
