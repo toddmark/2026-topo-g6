@@ -4,6 +4,8 @@ import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
 import toolExecutor from '@/api/operation/toolExecutor.js';
 import OidSelect from '@/app/components/oid/select/index.vue'
+import formDataService from "@/api/form/formDataService.js";
+import formService from "@/api/form/formService";
 
 export default {
     name: "mib",
@@ -126,6 +128,11 @@ export default {
           columns: [],
           tableHeight: 400,
         },
+        resource: {
+          config: {},
+          page: [],
+        },
+        resourceFormVisible: false,
       }
 
     },
@@ -321,7 +328,6 @@ export default {
       },
       connected(){
         this.started = true;
-        console.log('connected this.testForm:', this.testForm);
         toolExecutor.send(this.testForm);
       },
       disconnected(e){
@@ -560,7 +566,6 @@ export default {
           this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
           this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
         }
-        console.log('this.visitKeyItems:', this.visitKeyItems);
         this.dialogVisitKeyVisible = false
       },
       visitKeyLoadPage(config) {
@@ -577,5 +582,57 @@ export default {
           }
         })
       },
+      openResourceDialog() {
+        this.indicatorResourceClassChange()
+        this.resourceFormVisible = true
+      },
+      indicatorResourceClassChange() {
+        let meta = 'Resource'
+        let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+        if (formName == null || formName == "") {
+          return;
+        }
+        formService.get(formName).then(res => {
+          if (res.status == 200) {
+            this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
+            this.resource.config.selectMode = 'single'
+            this.$refs.resourceTable.reloadData()
+          } else {
+            this.$error("加载表单失败", res);
+          }
+        }).catch(err => {
+          this.$error("加载表单失败", err);
+        });
+      },
+      loadResourcePage(config) {
+        let meta = 'Resource'
+        let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+        if (formName == null || formName == "") {
+          return;
+        }
+        formDataService.page(formName, config, meta).then(res => {
+          if (res.status == 200) {
+            this.resource.page = res.data.rows;
+            this.resource.config.total = res.data.total;
+          } else {
+            this.$error("读取失败", res.message);
+          }
+        })
+      },
+      closeResourceDialog() {
+        this.resourceFormVisible = false
+      },
+      confirmResource() {
+        let selection = this.$refs.resourceTable.getSelection();
+        if (selection == null) {
+          this.$message({
+            message: '请选择资源',
+            type: 'warning'
+          });
+          return
+        }
+        this.testForm.ipAddress = selection.ip
+        this.resourceFormVisible = false
+      }
     },
   };
