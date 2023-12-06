@@ -25,9 +25,10 @@ export default {
         name: "",
         parameters: {},
         protocol: "",
-        resourceClass: ""
+        resourceClass: "",
       },
       act: getDefaultConfig(),
+        showResource: false,
     }
   },
   computed: {

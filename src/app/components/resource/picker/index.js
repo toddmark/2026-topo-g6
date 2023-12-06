@@ -26,12 +26,14 @@ export default {
       default: false
     }
   },
+  
   data() {
     let data = {};
     if (this.multiple) {
       data = [];
     }
     return {
+      aa:[],
       mode: { type: "view" },
       data: data,
       ids: {},

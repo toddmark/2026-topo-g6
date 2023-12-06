@@ -83,6 +83,7 @@ export default {
       },
       initialData: null,
       act: getDefaultConfig(),
+      showResource: false,
     }
   },
   computed: {

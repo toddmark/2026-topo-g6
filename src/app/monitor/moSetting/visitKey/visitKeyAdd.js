@@ -80,7 +80,8 @@ export default {
         ],
       },
       initialData: null,
-      act: getDefaultConfig()
+      act: getDefaultConfig(),
+      showResource: false,
     }
   },
   computed: {

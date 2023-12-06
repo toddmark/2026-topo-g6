@@ -2,8 +2,11 @@
   <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
       :placeholder="!readonly? '请选择': ''"  :readonly="readonly" :multiple="multiple" :validate="validate">
-      <div class="append-icon" @click="openSelect" v-if="!readonly">
-        <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+      <div class="append-icon" v-if="!readonly">
+        <svg-icon icon-class="select"  @click="openSelect" style="width: 16px; height: 16px; margin-right: 20px;" class-name="icon-search" />
+        <el-checkbox-group v-model="aa" size="mini">
+          <el-checkbox-button>${动态资源}</el-checkbox-button>
+        </el-checkbox-group>
       </div>
     </hite-reference>
     <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">

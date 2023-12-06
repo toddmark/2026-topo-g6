@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-permission-button type="primary" permission="monitor:credential:edit" @click="goEdit">编辑</hite-permission-button>
+        <hite-button type="primary" @click="showResource = true">资源清单</hite-button>
         <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
@@ -206,18 +207,21 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="资源清单" name="3" v-if="form.resourceClass != null && form.resourceClass != ''">
-              <main class="content">
-                <hite-form-item label="资源清单">
-                  <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
-                </hite-form-item>
-              </main>
-            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
     <tools-dialog :config="act"></tools-dialog>
+    <hite-dialog title="资源清单" :visible.sync="showResource" width="75%" height="80%">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="showResource = false">关闭</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
