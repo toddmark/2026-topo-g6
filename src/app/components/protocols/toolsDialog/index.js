@@ -1,4 +1,4 @@
-import toolExecutor from '@/api/operation/toolExecutor.js';
+import ToolExecutor from '@/api/operation/toolExecutor.js';
 import pingTool from "../tools/ping.vue";
 import snmpTool from "../tools/snmp.vue";
 import { getDefaultConfig, resetConfig } from "../utils/config";
@@ -30,6 +30,9 @@ export default {
       return name2Component[this.config.tool.name];
     }
   },
+  created() {
+    this.toolExecutor = new ToolExecutor();
+  },
   methods: {
     closeTool() {
       resetConfig(this.config);
@@ -41,13 +44,13 @@ export default {
     executeTool() {
       this.$refs[this.config.tool.name].validate()
         .then(() => {
-          toolExecutor.connect(this.config.params.samplingId, this.config.tool.name, this.connected, this.disconnected, this.onMsg);
+          this.toolExecutor.connect(this.config.params.samplingId, this.config.tool.name, this.connected, this.disconnected, this.onMsg);
           this.started = true;
         });
     },
     connected() {
       this.addMessage("开始执行!");
-      toolExecutor.send(this.config.params);
+      this.toolExecutor.send(this.config.params);
     },
     onMsg(msg) {
       this.addMessage(msg);

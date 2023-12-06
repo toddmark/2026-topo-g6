@@ -2,7 +2,7 @@ import visitKeyService from "@/api/monitor/visitKeyService";
 import MibTree from '@/app/monitor/mib/components/mibTree.vue'
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
-import toolExecutor from '@/api/operation/toolExecutor.js';
+import ToolExecutor from '@/api/operation/toolExecutor.js';
 import OidSelect from '@/app/components/oid/select/index.vue'
 import formDataService from "@/api/form/formDataService.js";
 import formService from "@/api/form/formService";
@@ -156,6 +156,8 @@ export default {
     },
     methods: {
       init() {
+        this.toolExecutor = new ToolExecutor();
+
         const dictionaryManufacturer = this.$store.getters.dictionaryInfo.network_manufacturer
         this.manufacturerOptions.push({
           label: '公共MIB库',
@@ -320,7 +322,7 @@ export default {
             // this.listenTest = true
             this.testResult = []
             this.testResultTable = []
-            toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
+            this.toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
           } else {
             return false;
           }
@@ -328,7 +330,7 @@ export default {
       },
       connected(){
         this.started = true;
-        toolExecutor.send(this.testForm);
+        this.toolExecutor.send(this.testForm);
       },
       disconnected(e){
         this.started = false; 
@@ -337,7 +339,7 @@ export default {
         this.receiveResult(msg);
       },      
       closeTestDialog() {
-        toolExecutor.disconnect()
+        this.toolExecutor.disconnect()
         this.dialogTestVisible = false
         this.started = false;
         this.testResult = []
