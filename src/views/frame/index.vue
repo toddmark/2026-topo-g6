@@ -37,14 +37,14 @@
             <div class="breadcrumb-nav flex-row">
               <div class="menu-switch" @click="closeLeft">
                 <svg-icon
-                  :icon-class="showLeft? 'menu-drawer-unfold': 'menu-drawer-pinch'"
-                  :key="showLeft? 'menu-drawer-unfold': 'menu-drawer-pinch'"
+                  :icon-class="showLeft? 'menu-drawer-pinch': 'menu-drawer-unfold'"
+                  :key="showLeft? 'menu-drawer-pinch': 'menu-drawer-unfold'"
                   style="width: 16px; height: 16px;"
                   v-if="theme === 'dark'"
                 />
                 <svg-icon
-                  :icon-class="showLeft? 'menu-drawer-unfold-dark': 'menu-drawer-pinch-dark'"
-                  :key="showLeft? 'menu-drawer-unfold-dark': 'menu-drawer-pinch-dark'"
+                  :icon-class="showLeft? 'menu-drawer-pinch-dark': 'menu-drawer-unfold-dark'"
+                  :key="showLeft? 'menu-drawer-pinch-dark': 'menu-drawer-unfold-dark'"
                   style="width: 16px; height: 16px;"
                   v-else
                 />

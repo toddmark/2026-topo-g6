@@ -218,6 +218,8 @@
     }
     .rightsideBody {
       padding: 0;
+      background: var(--dashboard-bg);
+      border-radius: 0;
       .action-box-view-wrapper {
         width: 100%;
         height: 2px;
