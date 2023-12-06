@@ -33,7 +33,6 @@ export default {
       data = [];
     }
     return {
-      aa:[],
       mode: { type: "view" },
       data: data,
       ids: {},

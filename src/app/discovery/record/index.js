@@ -60,12 +60,12 @@ export default {
       })
     },
     showPlan(row){
-      if(row.planId != null){
-        this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
-      }else{
+      // if(row.planId != null){
+      //   this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
+      // }else{
         this.plan.visible = true;
         this.plan.data = row.param;
-      }
+      // }
     },
     closePlan(){
       this.plan.visible = false;
