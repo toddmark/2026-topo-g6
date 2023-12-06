@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
-import { protocol2Name } from "./utils/config";
+import { protocol2Name, isShowTestBtn } from "./utils/config";
 
 export default {
   name: 'visitKeyEdit',
@@ -84,6 +84,11 @@ export default {
       initialData: null,
       act: getDefaultConfig(),
     }
+  },
+  computed: {
+    ifShowTestBtn() {
+      return isShowTestBtn(this.form.protocol);
+    },
   },
   created() {
     this.name = this.$route.params.name
@@ -187,7 +192,7 @@ export default {
 
       if (name === "snmp") {
         config.params.oid = "1.3.6.1.2.1.1.2.0";
-        config.params.handlerType = "1";
+        config.params.handlerType = 1;
         config.params.port = 161;
         config.props = {
           visitKeyItems: JSON.parse(JSON.stringify(this.form)),
