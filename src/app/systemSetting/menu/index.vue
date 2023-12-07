@@ -136,8 +136,8 @@
         <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="预览" :visible.sync="dialogReviewVisible" width="80%" height="80%">
-      <div class="dialog-wrapper preview-dialog-wrapper">
+    <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%">
+      <div class="dialog-wrapper">
         <div class="dialog-table">
           <iframe :src="form.path" style="height: 100%; width: 100%" />
         </div>
@@ -359,10 +359,22 @@
   }
 }
 
-.preview-dialog-wrapper {
-  height: 50vh;
-  .dialog-table {
-    height: 100%;
+.systemSetting-menu-preview-dialog {
+  .el-dialog {
+    margin-top: 15vh !important;
+    height: 70vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .el-dialog__body {
+    flex: 1;
+    .dialog-wrapper {
+      height: 100%;
+      .dialog-table {
+        height: 100%;
+      }
+    }
   }
 }
 </style>
