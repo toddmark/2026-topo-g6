@@ -71,6 +71,9 @@
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                }
               },
               tooltip: {
                 formatter(params) {
@@ -92,7 +95,11 @@
                       return params.value != 0? params.value: ''
                     },
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  }
+                  },
+                  itemStyle: {
+                    borderColor: this.$$theme == 'dark'? "#1E2128": "#F9F9F9",
+                    borderWidth: 1
+                  },
                 }
               ]
             }

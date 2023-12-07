@@ -369,7 +369,10 @@
                 type: 'scroll',
                 // padding: [2, 50],
                 show: true,
-                data: legendData
+                data: legendData,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               dataZoom: [{
                 type: 'slider',

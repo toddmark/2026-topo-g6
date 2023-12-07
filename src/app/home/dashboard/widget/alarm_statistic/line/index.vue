@@ -70,6 +70,9 @@
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               tooltip: {
                 show: true,

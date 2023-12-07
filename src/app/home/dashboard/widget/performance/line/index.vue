@@ -490,7 +490,10 @@
                 right: 150,
                 // padding: [2, 50],
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-                data: legendData
+                data: legendData,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               dataZoom: [{
                 type: 'slider',

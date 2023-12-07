@@ -20,6 +20,12 @@
           this.myChart.resize()
         })
       })
+      const _this = this
+      window.addEventListener("setItemEvent",function(e){
+        if(e.key === "theme"){
+          _this.init()
+        }
+      })
     },
     methods: {
       init() {
@@ -33,6 +39,9 @@
           },
           legend: {
             type: 'scroll',
+            textStyle: {
+              color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+            },
           },
           grid: {
             top: 60,

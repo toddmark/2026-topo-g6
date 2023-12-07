@@ -218,15 +218,15 @@ export default {
         "pie": {
           emphasis: {
             itemStyle: {
-              shadowBlur: 10,
-              shadowOffsetX: 0,
-              shadowColor: 'rgba(0, 0, 0, 0.5)'
+              // shadowBlur: 10,
+              // shadowOffsetX: 0,
+              // shadowColor: 'rgba(0, 0, 0, 0.5)'
             }
           },
           label: {
             color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            position: 'inside'
-          }
+            position: 'inner'
+          },
         },
         "categoryAxis": {
           "axisLine": {
@@ -308,10 +308,14 @@ export default {
         },
         "legend": {
           type: 'scroll',
+          icon: 'circle',
+          itemStyle: {
+            borderWidth: 0
+          },
           padding: [2, 50],
           top: 9,
-          "textStyle": {
-            color: []
+          textStyle: {
+            color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
           }
         },
         "tooltip": {
