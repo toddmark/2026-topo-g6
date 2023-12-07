@@ -65,20 +65,12 @@
                         @click="dialogTableVisible = true"
                         style="margin-left: 12px; color: #39adff"
                       >
-                        <svg-icon
-                          icon-class="select-blue"
-                          style="width: 16px; height: 16px"
-                          class-name="select-blue"
-                        /><span style="margin-left: 4px">选择</span></a
+                        <span style="margin-left: 4px">选择</span></a
                       ><a
                         @click="accountDelAll"
                         style="margin-left: 6px; color: #39adff"
                       >
-                        <svg-icon
-                          icon-class="delete"
-                          style="width: 16px; height: 16px"
-                          class-name="delete"
-                        /><span style="margin-left: 4px">删除</span></a
+                        <span style="margin-left: 4px">删除</span></a
                       >
                     </div>
 

@@ -71,11 +71,7 @@
                         @click="createItems"
                         style="margin-left: 12px; color: #39adff"
                       >
-                        <svg-icon
-                          icon-class="add"
-                          style="width: 16px; height: 16px"
-                          class-name="add"
-                        /><span style="margin-left: 4px">新增</span></a
+                        <span style="margin-left: 4px">新增</span></a
                       >
                     </div>
 
