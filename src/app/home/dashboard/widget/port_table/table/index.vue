@@ -177,7 +177,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.tabs-frame')? (document.querySelector('.tabs-frame').clientHeight - 40): 0
+            const tableHeight = this.$refs['wd-table-content']? (this.$refs['wd-table-content'].clientHeight - 40): 0
             this.physicalTableConfig.tableHeight = tableHeight
             this.sfpTableConfig.tableHeight = tableHeight
             this.logicTableConfig.tableHeight = tableHeight

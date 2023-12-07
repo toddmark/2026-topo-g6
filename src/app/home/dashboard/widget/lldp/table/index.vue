@@ -1,7 +1,7 @@
 <template>
   <div class="table-container">
     <div class="wd-table-wrapper">
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="linkTable"
           :value="linkPage.slice((linkTableConfig.pageNum - 1) * linkTableConfig.pageSize, linkTableConfig.pageNum * linkTableConfig.pageSize)"
@@ -75,8 +75,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.wd-table-content').clientHeight
-            console.log('tableHeight:', tableHeight);
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.linkTableConfig.tableHeight = tableHeight
           })
         })

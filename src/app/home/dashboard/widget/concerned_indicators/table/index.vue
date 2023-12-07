@@ -1,8 +1,11 @@
 <template>
   <div class="table-container">
-    <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true" v-if="dashboardType == 'dashboard'"></resource-picker>
+    <div class="resouce-name" v-if="dashboardType == 'dashboard'">
+      <label class="resouce-name-label">资源名称</label>
+      <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true" class="resouce-name-content"></resource-picker>
+    </div>
     <div class="wd-table-wrapper">
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
           :value="settingData.isPage? pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize): pageCopy"
@@ -78,7 +81,7 @@
           this.repaitTable().then(() => {
             this.isBeeper = true
             this.$nextTick(() => {
-              const tableHeight = document.querySelector('.wd-table-content').clientHeight
+              const tableHeight = this.$refs['wd-table-content'].clientHeight
               this.tableConfig.tableHeight = tableHeight
             })
           })
@@ -86,7 +89,7 @@
           this.repaitTable().then(() => {
             this.isBeeper = true
             this.$nextTick(() => {
-              const tableHeight = document.querySelector('.wd-table-content').clientHeight
+              const tableHeight = this.$refs['wd-table-content'].clientHeight
               this.tableConfig.tableHeight = tableHeight
             })
           })
@@ -190,6 +193,22 @@
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
+    .resouce-name {
+      display: flex;
+      align-items: center;
+      .resouce-name-label {
+        height: 32px;
+        margin-right: 8px;
+        margin-left: 1px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--basic-font-color);
+        line-height: 32px;
+      }
+      .resouce-name-content {
+        flex: 1;
+      }
+    }
     .wd-table-wrapper {
       height: calc(100% - 32px);
       border: 1px solid transparent;
