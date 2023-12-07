@@ -1,6 +1,6 @@
-import pingTool from "../tools/ping.vue";
-import snmpTool from "../tools/snmp.vue";
-import sshTool from "../tools/ssh.vue";
+import pingTool from "../ping/index.vue";
+import snmpTool from "../snmp/index.vue";
+import sshTool from "../ssh/index.vue";
 
 export default {
   name: "ToolsDialog",

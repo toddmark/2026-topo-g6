@@ -1,6 +1,6 @@
 <template>
-  <fragment>
-    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh">
+  <div>
+    <hite-dialog :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -30,8 +30,8 @@
 
             <el-col :span="12">
               <hite-form-item label="访问凭据" key="visitKey">
-                <hite-reference :items="config.props.visitKeyItems" paramKey="id" paramLabel="name" @closeItem="closeVisitKey"
-                  placeholder="请选择">
+                <hite-reference :items="config.props.visitKeyItems" paramKey="id" paramLabel="name"
+                  @closeItem="closeVisitKey" placeholder="请选择">
                   <div class="append-icon" @click="dialogVisitKeyVisible = true">
                     <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
                   </div>
@@ -111,7 +111,8 @@
 
                 <el-col :span="12">
                   <hite-form-item label="加密密码" prop="snmpV3Param.privPass" key="snmpV3Param.privPass">
-                    <hite-input v-model="config.params.snmpV3Param.privPass" placeholder="请输入" maxlength="255"></hite-input>
+                    <hite-input v-model="config.params.snmpV3Param.privPass" placeholder="请输入"
+                      maxlength="255"></hite-input>
                   </hite-form-item>
                 </el-col>
               </template>
@@ -149,8 +150,8 @@
 
             <hite-col :span="12">
               <hite-form-item label="超时时间(毫秒)" prop="timeout" key="timeout">
-                <el-input-number v-model="config.params.timeout" :min="500" :max="30000" :controls="false" placeholder="请输入"
-                  style="width:100%;" />
+                <el-input-number v-model="config.params.timeout" :min="500" :max="30000" :controls="false"
+                  placeholder="请输入" style="width:100%;" />
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -168,7 +169,7 @@
         <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%">
+    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="visitKeyTable" v-model="visitKeyTableConfig" :page="visitKeyPage"
@@ -181,7 +182,7 @@
         <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
-  </fragment>
+  </div>
 </template>
 
 <script>
@@ -189,9 +190,8 @@ import ToolExecutor from '@/api/operation/toolExecutor.js';
 import visitKeyService from "@/api/monitor/visitKeyService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
-import { getDefaultConfig } from "../utils/config";
-import screen from "./screen.vue";
-import { handlerTypeOpts, versionOpts } from "./config";
+import { getDefaultConfig, handlerTypeOpts, versionOpts } from "../utils/config";
+import screen from "../screen/index.vue";
 
 export default {
   components: {
@@ -267,7 +267,7 @@ export default {
     try {
       this.toolExecutor.disconnect();
       this.toolExecutor = null;
-    } catch(err) {
+    } catch (err) {
       console.log(err);
     }
   },
@@ -309,7 +309,7 @@ export default {
         });
         return
       }
-      
+
       this.config.props.visitKeyItems = selectedVisitKey;
       this.handleVisitKeyChange();
 
@@ -358,7 +358,15 @@ export default {
     executeTool() {
       this.validate()
         .then(() => {
-          this.toolExecutor.connect(this.config.params.samplingId, this.config.tool.name, this.connected, this.disconnected, this.onMsg);
+          const { samplingId } = this.config.params;
+          const { name: type } = this.config.tool;
+          this.toolExecutor.connect({
+            samplingId,
+            type,
+            onOpen: this.connected,
+            onClose: this.disconnected,
+            onMessage: this.onMsg,
+          });
           this.started = true;
         });
     },
@@ -380,4 +388,14 @@ export default {
 };
 </script>
 
-<style lang="scss"></style>
+<style lang="scss" scoped>
+.protocols-tools-content {
+  padding: 16px 0 11px;
+}
+
+::v-deep {
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
+}
+</style>

@@ -1,6 +1,7 @@
 import SockJS from "sockjs-client";
 import Stomp from "stompjs";
 import server from '@/api/server.js';
+const defaultFn = () => { };
 
 export default class ToolExecutor {
   sock = null;
@@ -18,8 +19,9 @@ export default class ToolExecutor {
     }
   };
 
-  connect = (samplingId, type, scb, fcb, mcb) => {
+  connect = ({ samplingId, type, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn, onError = defaultFn, onEnd = defaultFn } = {}) => {
     return new Promise((resolve, reject) => {
+      // this.url = `http://192.168.7.25:8082/ws/tool?samplingId=${samplingId}&type=${type}`
       this.url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
       this.sock = new SockJS(this.url, [], {});
       this.stomp = Stomp.over(this.sock);
@@ -29,7 +31,7 @@ export default class ToolExecutor {
 
       this.sock.onopen = () => {
         console.log('onopen');
-        scb();
+        onOpen();
       }
 
       this.sock.onmessage = (message) => {
@@ -38,9 +40,11 @@ export default class ToolExecutor {
         if (message.type == "message") {
           let data = JSON.parse(message.data);
           if (data.progress == "end") {
+            onEnd({ message, data });
           } else if (data.progress == "error") {
+            onError({ message, data, content: data.content });
           } else {
-            mcb(data.content);
+            onMessage(data.content);
             console.log(data.content);
           }
         }
@@ -49,7 +53,7 @@ export default class ToolExecutor {
       this.sock.onclose = (e) => {
         console.log('onclose');
         console.log(e);
-        fcb(e);
+        onClose(e);
       };
     });
   }

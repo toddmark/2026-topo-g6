@@ -54,7 +54,7 @@
 import ToolExecutor from '@/api/operation/toolExecutor.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import { getDefaultConfig } from "../utils/config";
-import screen from "./screen.vue";
+import screen from "../screen/index.vue";
 
 export default {
   components: {
@@ -122,7 +122,15 @@ export default {
     executeTool() {
       this.validate()
         .then(() => {
-          this.toolExecutor.connect(this.config.params.samplingId, this.config.tool.name, this.connected, this.disconnected, this.onMsg);
+          const { samplingId } = this.config.params;
+          const { name: type } = this.config.tool;
+          this.toolExecutor.connect({
+            samplingId,
+            type,
+            onOpen: this.connected,
+            onClose: this.disconnected,
+            onMessage: this.onMsg,
+          });
           this.started = true;
         });
     },
@@ -147,5 +155,11 @@ export default {
 <style lang="scss" scoped>
 .protocols-tools-content {
     padding: 16px 0 11px;
+}
+
+::v-deep {
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
 }
 </style>

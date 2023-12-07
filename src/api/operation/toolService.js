@@ -16,7 +16,18 @@ const executeTool = (params) => {
   })
 }
 
+const checkConnection = ({ params, data }) => {
+  const { appId, type } = params;
+
+  return monitorRequest({
+    url: `/api/v1/tool/${appId}/${type}/checkConnection`,
+    method: 'post',
+    data,
+  })
+};
+
 export default {
   getTools,
-  executeTool
+  executeTool,
+  checkConnection,
 }
