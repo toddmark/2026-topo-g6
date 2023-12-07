@@ -42,6 +42,11 @@
                   <hite-col :span="12">
                     <hite-form-item label="图表类型">
                       <el-radio-group v-model="form.chartType">
+                        <el-radio label="table">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-table" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
                         <el-radio label="bar">
                           <div class="show-type-icon">
                             <svg-icon icon-class="wd-bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
@@ -63,10 +68,18 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
+                    <hite-form-item label="属性设置" prop="propertiesArr">
+                      <hite-checkbox-group v-model="form.propertiesArr">
+                        <hite-checkbox label="resource">资源数量</hite-checkbox>
+                        <hite-checkbox label="workingState">在线数量</hite-checkbox>
+                        <hite-checkbox label="alarm">告警数量</hite-checkbox>
+                      </hite-checkbox-group>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
-                        <hite-checkbox label="showUnit">单位</hite-checkbox>
-                        <hite-checkbox label="showLegend" v-if="form.chartType != 'bar' && form.chartType != 'line'">图例</hite-checkbox>
+                        <hite-checkbox label="showLegend">图例</hite-checkbox>
                         <hite-checkbox label="showTag">标签</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>

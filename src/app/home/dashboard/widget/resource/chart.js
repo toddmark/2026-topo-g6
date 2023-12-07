@@ -2,6 +2,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import BarChart from './bar/index.vue'
 import LineChart from './line/index.vue'
 import PieChart from './pie/index.vue'
+import TableChart from './table/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
@@ -10,6 +11,7 @@ export default {
     BarChart,
     LineChart,
     PieChart,
+    TableChart,
     resourceMeta,
   },
   props: {
@@ -33,6 +35,9 @@ export default {
       }
       if(this.params.chartType != null && this.params.chartType != '') {
         this.settingData.chartType = this.params.chartType
+      }
+      if(this.params.propertiesArr != null && this.params.propertiesArr != '') {
+        this.settingData.propertiesArr = this.params.propertiesArr
       }
       if(this.params.graphProps != null) {
         this.settingData.graphProps = this.params.graphProps

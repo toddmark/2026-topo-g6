@@ -43,27 +43,76 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {
+          resource: this.settingData.resource,
+          properties: this.settingData.propertiesArr.join(',')
+        }).then(res => {
           if(res.status == 200) {
             this.form = res.data
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            this.options = {
-              title: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-                subtext: '个',
-                subtextStyle: {
+            const series = []
+            this.settingData.propertiesArr.forEach(prop => {
+              let seriesData = null
+              if(prop == 'resource') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.count],
+                  itemStyle: {
+                    color: '#2F8FFF'
+                  }
+                }))
+              } else if(prop == 'workingState') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.workingState],
+                  itemStyle: {
+                    color: '#4BC53F'
+                  }
+                }))
+              } else {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.alarm],
+                  itemStyle: {
+                    color: '#D46965'
+                  }
+                }))
+              }
+              series.push({
+                type: 'line',
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                label: {
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 },
-              },
+                areaStyle: {
+                  color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: this.toColorRgba(prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#D46965', 0.3) // 0% 处的颜色
+                    }, {
+                        offset: 1, color: this.toColorRgba(prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#D46965', 0) // 100% 处的颜色
+                    }],
+                    global: false // 缺省为 false
+                  }
+                },
+                data: seriesData,
+              })
+            })
+            this.options = {
               toolbox: {
                 show: false
               },
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               grid: {
-                top: 60,
+                top: 40,
                 left: 20,
                 right: 20,
                 bottom: 20,
@@ -72,12 +121,13 @@
                 show: true,
                 trigger: 'axis',
                 formatter: function(params) {
+                  console.log('params:', params);
                   if(params == null || params.length == 0) {
                     return ''
                   }
-                  let str = ''
+                  let str = params[0].name + '<br />'
                   params.forEach(param => {
-                    str += param.marker + param.name + " : " + param.value + "<br />";
+                    str += param.marker + param.seriesName + ':' + param.value[1] + "<br />";
                   })
                   return str;
                 }
@@ -125,8 +175,51 @@
                   }
                 }
               },
-              series: {
+              series: series
+            }
+            this.myChart.setOption(this.options, true)
+            this.isBeeper = true
+          } else {
+            this.$refs.errNotice.open(res.message)
+          }
+        })
+
+      },
+      repaitChart() {
+        widgetService.queryWidgetByName('resource', {
+          resource: this.settingData.resource,
+          properties: this.settingData.propertiesArr.join(',')
+        }).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            const series = []
+            this.settingData.propertiesArr.forEach(prop => {
+              let seriesData = null
+              if(prop == 'resource') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.count],
+                  itemStyle: {
+                    color: '#2F8FFF'
+                  }
+                }))
+              } else if(prop == 'workingState') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.workingState],
+                  itemStyle: {
+                    color: '#4BC53F'
+                  }
+                }))
+              } else {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.alarm],
+                  itemStyle: {
+                    color: '#D46965'
+                  }
+                }))
+              }
+              series.push({
                 type: 'line',
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
                 label: {
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -139,30 +232,18 @@
                     x2: 0,
                     y2: 1,
                     colorStops: [{
-                        offset: 0, color: this.toColorRgba(this.$$colors[0], 0.3) // 0% 处的颜色
+                        offset: 0, color: this.toColorRgba(prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#D46965', 0.3) // 0% 处的颜色
                     }, {
-                        offset: 1, color: this.toColorRgba(this.$$colors[0], 0) // 100% 处的颜色
+                        offset: 1, color: this.toColorRgba(prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#D46965', 0) // 100% 处的颜色
                     }],
                     global: false // 缺省为 false
                   }
                 },
-                data: this.form.map(item => item.count)
-              }
-            }
-            this.myChart.setOption(this.options, true)
-            this.isBeeper = true
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-
-      },
-      repaitChart() {
-        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
-          if(res.status == 200) {
-            this.form = res.data
+                data: seriesData,
+              })
+            })
             this.options.xAxis.data = this.form.map(item => item.label)
-            this.options.series.data = this.form.map(item => item.count)
+            this.options.series = series
             this.myChart.setOption(this.options, true)
           } else {
             this.$refs.errNotice.open(res.message)
