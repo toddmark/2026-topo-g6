@@ -1,12 +1,12 @@
 <template>
    <div class="ips-wrapper">
-    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" />
+    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter"/>
     <span class="dot">.</span>
-    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input" />
+    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter"/>
     <span class="dot">.</span>
-    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="native-input" />
+    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="native-input"  @keydown.enter="enter"/>
     <span class="dot">.</span>
-    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="native-input" />
+    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="native-input"  @keydown.enter="enter"/>
   </div>
 </template>
 
@@ -120,6 +120,9 @@
         }
         return true;
       },
+      enter(event){
+        this.$emit("enter", event);
+      }
     }
   };
 </script>

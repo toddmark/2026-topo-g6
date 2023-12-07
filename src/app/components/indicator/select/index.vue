@@ -59,7 +59,8 @@ export default {
       metricsService.queryMetricsList(config, true).then(res => {
         if (res.status == 200) {
           for(let ind of res.data){
-            this.options.push({value: ind.name, label: ind.label});
+            this.options.push({value: ind.name, label: ind.label, indicator: ind});
+            this.$emit("load", ind);
           }
         } else {
           this.$error("加载指标失败", res);

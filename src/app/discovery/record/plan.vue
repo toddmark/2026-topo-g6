@@ -27,7 +27,7 @@
       <hite-collapse-item title="发现范围" name="2">
         <main class="content" style="padding:12px 1px 1px 1px;">
           <hite-col :span="11">
-            <hite-form-item label="发现范围">
+            <hite-form-item label="发现方式">
               <hite-radio-group v-model="params.method" :enum="'discovery_method'" disabled />
             </hite-form-item>
           </hite-col>

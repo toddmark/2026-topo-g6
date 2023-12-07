@@ -75,7 +75,7 @@ export default {
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
-        'parameters.community': [
+        'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
       },
