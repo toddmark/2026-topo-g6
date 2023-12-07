@@ -65,6 +65,7 @@ export default {
         excludeList: [],
         includeListArray: [],
         excludeListArray: [],
+        showByType: 0,
       },
       rules: {
         label: [
@@ -98,6 +99,7 @@ export default {
         this.form.showLabel = this.localData.showLabel
         this.form.frequency = this.localData.frequency
         this.form.includeList = this.localData.config.includeList
+        this.form.showByType = this.localData.config.showByType
         if(this.form.includeList && this.form.includeList.length > 0) {
           this.form.includeListArray = this.form.includeList.map(item => {
             const arr = item.split(',')

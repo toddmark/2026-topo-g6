@@ -31,13 +31,20 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="生效范围" prop="includeListArray">
+                    <hite-form-item label="生效IP范围" prop="includeListArray">
                       <hite-ip-range v-model="form.includeListArray" :multiple="true" :modes="['range']" default-mode="range"></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="排除范围" prop="excludeListArray">
+                    <hite-form-item label="排除IP范围" prop="excludeListArray">
                       <hite-ip-range v-model="form.excludeListArray" :multiple="true" :modes="['range']" default-mode="range"></hite-ip-range>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="按类型显示">
+                      <hite-checkbox :value="form.showByType == 1" @change="v => form.showByType = v? 1: 0"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
