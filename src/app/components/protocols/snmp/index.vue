@@ -239,7 +239,7 @@ export default {
           topics: "monitor_credential"
         },
         columns: [
-          { name: "name", label: "访问凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" } },
+          { name: "name", label: "凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" } },
           { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100, search: false },
           { name: "resourceClass", label: "资源类型", type: "meta", width: 120 },
           { name: "description", label: "描述", width: 150, sortable: false },

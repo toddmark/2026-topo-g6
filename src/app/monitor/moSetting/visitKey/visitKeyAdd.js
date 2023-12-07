@@ -61,7 +61,7 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入访问凭据标识', trigger: 'blur' }
+          { required: true, message: '请输入凭据标识', trigger: 'blur' }
         ],
         protocol: [
           { required: true, message: '请输入协议类型', trigger: 'blur' }

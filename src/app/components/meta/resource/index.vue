@@ -1,26 +1,18 @@
 <template>
-  <!-- <div class="cascader"> -->
-    <el-cascader ref="casc" v-model="casValue"
-      :options="options"
-      :disabled="disabled"
-      :root="casroot"
-      :placeholder="placeholder"
-      clearable
-      :readonly="readonly"
-      :props="{
+  <div>
+    <hite-input v-if="disabled == true && value == 'Resource'" :value="'资源'" :readonly="true"></hite-input>
+    <el-cascader v-else ref="casc" v-model="casValue" :options="options" :disabled="disabled" :root="casroot"
+      :placeholder="placeholder" clearable :readonly="readonly" :props="{
         checkStrictly: true,
         emitPath: false,
         expandTrigger: 'hover',
         value: 'name',
         label: 'label',
         multiple: multiple,
-      }"
-      :show-all-levels="false"
-      @change="changeHandle"
-    >
+      }" :show-all-levels="false" @change="changeHandle">
       <slot></slot>
     </el-cascader>
-  <!-- </div> -->
+  </div>
 </template>
 
 
@@ -79,16 +71,16 @@ export default {
   created() {
     this.getData();
   },
-  mounted() {},
+  mounted() { },
   methods: {
     changeHandle(val) {
-      if(!this.multiple) this.$refs.casc.dropDownVisible = false;
+      if (!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
       let meta = this.__getMetaClass(val);
-      this.$emit("change", val, );
+      this.$emit("change", val,);
     },
     getData() {
-      let rt = this.root==""?"Resource": this.root;
+      let rt = this.root == "" ? "Resource" : this.root;
       let res = this.__getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {

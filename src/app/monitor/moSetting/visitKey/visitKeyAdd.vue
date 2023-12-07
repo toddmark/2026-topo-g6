@@ -15,7 +15,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="访问凭据标识" prop="name">
+                    <hite-form-item label="凭据标识" prop="name">
                       <hite-input v-model="form.name" placeholder="请输入" maxlength="20"></hite-input>
                     </hite-form-item>
                   </hite-col>

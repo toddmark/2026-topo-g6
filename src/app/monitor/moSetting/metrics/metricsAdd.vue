@@ -39,7 +39,7 @@
                     <hite-form-item label="来源" prop="resourceClass">
                       <resource-meta
                         v-model="form.resourceClass"
-                        :root="root"
+                        :root="root" :disabled="true"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
