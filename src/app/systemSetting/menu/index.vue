@@ -139,7 +139,7 @@
     <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <iframe :src="form.path" style="height: 100%; width: 100%" />
+          <iframe :src="iframeSrc" style="height: 100%; width: 100%" />
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
