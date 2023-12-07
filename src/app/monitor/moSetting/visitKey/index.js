@@ -1,7 +1,7 @@
 import visitKeyService from "@/api/monitor/visitKeyService";
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
-import { protocol2Name } from "./utils/config";
+import { protocol2Name, isShowTestBtn } from "./utils/config";
 
 export default {
   name: 'visitKey',
@@ -28,14 +28,19 @@ export default {
         operation: {
           width: 146,
           actions: [
-            { name: "test", label: "测试", icon: "&#xe690", act: this.handleTest },
-            { name: "download", label: "导出", icon: "&#xe654", act: this.download }, 
+            {
+              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+                return isShowTestBtn(row.protocol);
+              }
+            },
+            { name: "download", label: "导出", icon: "&#xe654", act: this.download },
             { label: "编辑", icon: "&#xe692", permission: "monitor:credential:edit", act: this.goEdit },
             {
               label: "删除", icon: "&#xe691", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
                 return row.flag == "1";
               }
-          }]
+            }
+          ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },

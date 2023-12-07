@@ -43,41 +43,62 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {
+          resource: this.settingData.resource,
+          properties: this.settingData.propertiesArr.join(',')
+        }).then(res => {
           if(res.status == 200) {
             this.form = res.data
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            const series = [{
-              type: 'bar',
-              data: this.form.map((item, index) => ({
-                name: item.label,
-                value: [item.label, item.count],
-                itemStyle: {
-                  color: this.$$colors[index]
-                }
-              })),
-              label: {
-                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+            const series = []
+            this.settingData.propertiesArr.forEach(prop => {
+              let seriesData = null
+              if(prop == 'resource') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.count],
+                  itemStyle: {
+                    color: '#2F8FFF'
+                  }
+                }))
+              } else if(prop == 'workingState') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.workingState],
+                  itemStyle: {
+                    color: '#4BC53F'
+                  }
+                }))
+              } else {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.alarm],
+                  itemStyle: {
+                    color: '#D46965'
+                  }
+                }))
               }
-            }]
-            this.options = {
-              title: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-                subtext: '个',
-                subtextStyle: {
+              series.push({
+                type: 'bar',
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                data: seriesData,
+                label: {
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                },
-              },
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                }
+              })
+            })
+
+            this.options = {
               toolbox: {
                 show: false
               },
-              // legend: {
-              //   type: 'scroll',
-              //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-              // },
+              legend: {
+                type: 'scroll',
+                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
+              },
               grid: {
-                top: 60,
+                top: 40,
                 left: 20,
                 right: 20,
                 bottom: 20,
@@ -128,26 +149,50 @@
             this.$refs.errNotice.open(res.message)
           }
         })
-        
       },
       repaitChart() {
-        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {
+          resource: this.settingData.resource,
+          properties: this.settingData.propertiesArr.join(',')
+        }).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            const series = [{
-              type: 'bar',
-              data: this.form.map((item, index) => ({
-                name: item.label,
-                value: [item.label, item.count],
-                itemStyle: {
-                  color: this.$$colors[index]
-                }
-              })),
-              label: {
-                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+            const series = []
+            this.settingData.propertiesArr.forEach(prop => {
+              let seriesData = null
+              if(prop == 'resource') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.count],
+                  itemStyle: {
+                    color: '#2F8FFF'
+                  }
+                }))
+              } else if(prop == 'workingState') {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.workingState],
+                  itemStyle: {
+                    color: '#4BC53F'
+                  }
+                }))
+              } else {
+                seriesData = this.form.map((item, index) => ({
+                  value: [item.label, item.alarm],
+                  itemStyle: {
+                    color: '#D46965'
+                  }
+                }))
               }
-            }]
+              series.push({
+                type: 'bar',
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                data: seriesData,
+                label: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                }
+              })
+            })
+
             this.options.xAxis.data = this.form.map(item => item.label)
             this.options.series = series
             this.myChart.setOption(this.options, true)

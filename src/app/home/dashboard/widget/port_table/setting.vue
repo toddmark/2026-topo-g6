@@ -13,15 +13,15 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="显示标题">
-                      <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
+                    <hite-form-item label="刷新频率" prop="frequency">
+                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="刷新频率" prop="frequency">
-                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
+                    <hite-form-item label="显示标题">
+                      <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -31,17 +31,8 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源类型" prop="resourceClass">
-                      <resource-meta
-                        v-model="form.resourceClass"
-                        :root="root"
-                        @change="resourceClassChange"
-                      ></resource-meta>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-picker>
+                      <resource-picker v-model="form.resourceId" :meta="root"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

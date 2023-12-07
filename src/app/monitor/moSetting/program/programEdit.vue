@@ -112,11 +112,7 @@
                         @click="newMetrics"
                         style="margin-left: 12px; color: #39adff"
                        >
-                        <svg-icon
-                          icon-class="add"
-                          style="width: 16px; height: 16px"
-                          class-name="add"
-                        /><span style="margin-left: 4px">新增</span>
+                        <span style="margin-left: 4px">新增</span>
                       </a>
                     </div>
                     <div class="no-data" v-if="!form.programIndicatorDataList || form.programIndicatorDataList.length === 0">
@@ -187,11 +183,7 @@
             <hite-form-item label="指标" prop="indicator">  
               <hite-input :value="newMetricsForm.indicatorLabel" placeholder="请选择">
                 <div class="append-icon" slot="append" @click="openDialogIndicator">
-                  <svg-icon
-                    icon-class="select"
-                    style="width: 16px; height: 16px"
-                    class-name="icon-search"
-                  />
+                  <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                 </div>
               </hite-input>
               <input v-model="newMetricsForm.indicator" type="hidden" />

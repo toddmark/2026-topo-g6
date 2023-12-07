@@ -95,7 +95,7 @@
 <script src="./index.js">
 </script>
   
-<style lang="scss">
+<style lang="scss" scoped>
 .org-container {
   .search-wrapper {
     display: flex;

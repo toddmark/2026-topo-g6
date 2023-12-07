@@ -3,7 +3,6 @@ export const getDefaultConfig = () => {
     tool: {},
     visible: false,
     params: {},
-    messages: [],
   };
 };
 
@@ -53,9 +52,24 @@ export const getSnmpConfig = () => {
       timeout: 5000,
       samplingId: null
     },
-    messages: [],
     props: {
       visitKeyItems: null
+    },
+  };
+};
+
+export const getSSHConfig = () => {
+  return {
+    tool: {
+      name: "ssh",
+      label: "SSH",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      port: 22,
+      samplingId: null
     },
   };
 };
@@ -64,6 +78,7 @@ export const getConfigMap = () => {
   const configMap = {
     "ping": getPingConfig(),
     "snmp": getSnmpConfig(),
+    "ssh": getSSHConfig(),
   }
 
   return configMap;
@@ -73,7 +88,7 @@ export const name2Config = (name) => {
   let config = null;
   const configMap = getConfigMap();
   const targetConfig = configMap[name];
-  
+
   if (targetConfig) {
     config = targetConfig;
   }
@@ -86,3 +101,28 @@ export const resetConfig = (config) => {
   config.params = {};
   config.messages.splice(0, config.messages.length);
 };
+
+export const handlerTypeOpts = [
+  {
+    value: 1,
+    label: '获取'
+  },
+  {
+    value: 2,
+    label: '获取下一个'
+  },
+  {
+    value: 3,
+    label: '获取表'
+  },
+  {
+    value: 4,
+    label: '设置'
+  },
+];
+
+export const versionOpts = [
+  { value: 1, label: 'v1' },
+  { value: 2, label: 'v2c' },
+  { value: 3, label: 'v3' },
+];

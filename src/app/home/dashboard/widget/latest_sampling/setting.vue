@@ -13,15 +13,15 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="显示标题">
-                      <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
+                    <hite-form-item label="刷新频率" prop="frequency">
+                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="刷新频率" prop="frequency">
-                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
+                    <hite-form-item label="显示标题">
+                      <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -50,11 +50,7 @@
                     <hite-form-item label="性能指标" prop="indicator">
                       <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" multiple placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px;"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
                     </hite-form-item>

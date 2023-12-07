@@ -114,7 +114,6 @@
       init() {
         this.$nextTick(() => {
           widgetService.queryWidgetByName('host_resource_last_sampling', {
-            resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
             hardwareType: 'memory',
             config: this.settingData,
@@ -147,7 +146,6 @@
       },
       repaitChart() {
         widgetService.queryWidgetByName('host_resource_last_sampling', {
-          resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           hardwareType: 'memory',
           config: this.settingData,

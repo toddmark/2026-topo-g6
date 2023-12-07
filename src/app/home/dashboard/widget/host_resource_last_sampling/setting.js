@@ -27,16 +27,12 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        resourceClass: '',
         resourceId: null,
         hardwareType: '',
       },
       rules: {
         label: [
           { required: true, message: '请输入面板名称', trigger: 'blur' }
-        ],
-        resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
         ],
         resourceId: [
           { required: true, message: '请选择资源', trigger: 'change' }
@@ -65,7 +61,6 @@ export default {
         this.form.label = this.localData.label
         this.form.showLabel = this.localData.showLabel
         this.form.frequency = this.localData.frequency
-        this.form.resourceClass = this.localData.config.resourceClass
         this.form.resourceId = this.localData.config.resourceId
         this.form.hardwareType = this.localData.config.hardwareType
       } else {

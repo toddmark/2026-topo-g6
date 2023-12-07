@@ -13,15 +13,15 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="显示标题">
-                      <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
+                    <hite-form-item label="刷新频率" prop="frequency">
+                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="刷新频率" prop="frequency">
-                      <hite-select v-model="form.frequency" enum="widget_frequency"></hite-select>
+                    <hite-form-item label="显示标题">
+                      <hite-checkbox :value="form.showLabel === '1'" @change="v => form.showLabel = v? '1': '0'"></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -35,11 +35,7 @@
                       <div>
                         <div class="a-wrapper" v-if="!this.form.indicatorPageSelected || this.form.indicatorPageSelected.length < 6">
                           <a @click="addIndicatorItem" style="margin-left: 12px; color: #39adff">
-                            <svg-icon
-                              icon-class="add"
-                              style="width: 16px; height: 16px"
-                              class-name="add"
-                            /><span style="margin-left: 4px">新增</span>
+                            <span style="margin-left: 4px">新增</span>
                           </a>
                         </div>
                         <hite-static-table
@@ -55,11 +51,7 @@
                           ></resource-meta>
                           <hite-reference :items="data.row.config" paramKey="resourceLabel" paramLabel="resourceLabel" @closeItem="closeIndicatorResource(data.row)" placeholder="请选择" v-if="data.column.name =='resourceId'">
                             <div class="append-icon" @click="openResourceDialog(data.row)">
-                              <svg-icon
-                                icon-class="select"
-                                style="width: 16px; height: 16px"
-                                class-name="icon-search"
-                              />
+                              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                             </div>
                           </hite-reference>
                           <indicator-select v-model="data.row.config.indicatorItemArr" :meta="data.row.resourceClass" :disabled="data.row.resourceClass == null || data.row.resourceClass == ''" @change="(params) => indicatorItemChange(data.row, params)" v-if="data.column.name =='itemName'"></indicator-select>

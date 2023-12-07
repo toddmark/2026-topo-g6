@@ -14,7 +14,7 @@
           登录
         </p>
         <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-width="1px" label-position="left">
-          <el-form-item prop="name" style="margin-bottom: 32px; position: relative;">
+          <el-form-item prop="name" style="margin-bottom: 32px; position: relative;" :error="errorMsg.name">
             <hite-input
               ref="name"
               v-model="loginForm.name"
@@ -25,10 +25,9 @@
               autocomplete="on">
               <svg-icon slot="prefix" icon-class="user" />
             </hite-input>
-            <div class="login-err" v-if="loginMsg && loginMsg.code === 3000"><span>{{ loginMsg.msg }}</span></div>
           </el-form-item>
           <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-            <el-form-item prop="password" style="margin-bottom: 24px; position: relative;">
+            <el-form-item prop="password" style="margin-bottom: 24px; position: relative;" :error="errorMsg.password">
               <hite-input
                 :key="passwordType"
                 ref="password"
@@ -47,7 +46,6 @@
                   <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
                 </span>
               </hite-input>
-              <div class="login-err" v-if="loginMsg && loginMsg.code === 3001"><span>{{ loginMsg.msg }}</span></div>
             </el-form-item>
           </hite-tooltip>
           <hite-row>
@@ -138,6 +136,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import crypt from '@/utils/crypt.js'
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
+import { getDefaultErrorMsg } from "./utils/config";
 
 export default {
   name: 'Login',
@@ -160,6 +159,7 @@ export default {
       otherQuery: {},
       version: PRO_VERSION,
       loginMsg: null,
+      errorMsg: getDefaultErrorMsg(),
       lockAccountVisible: false,
       showCertificate: false,
       confirmForm: {
@@ -233,6 +233,7 @@ export default {
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true
+          this.errorMsg = getDefaultErrorMsg();
           this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
               this.loginMsg = null
@@ -260,8 +261,10 @@ export default {
               this.loading = false
               if(errObj.code === 3000) {
                 this.loginMsg = errObj
+                this.errorMsg.name = errObj.msg;
               } else if(errObj.code === 3001) {
                 this.loginMsg = errObj
+                this.errorMsg.password = errObj.msg;
               } else if(errObj.code === 3002 || errObj.code === 3003) {
                 this.loginMsg = errObj
                 this.lockAccountVisible = true
@@ -270,6 +273,7 @@ export default {
                 this.showCertificate = true
               } else {
                 this.loginMsg = null
+                this.errorMsg = getDefaultErrorMsg();
                 this.$message.error(errObj.msg);
               }
             })

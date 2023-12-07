@@ -120,7 +120,15 @@ export default {
   computed: {
     isReadonly() {
       return !this.toAdd && !this.edite
-    }
+    },
+    iframeSrc() {
+      const { path } = this.form;
+      const reg = /^(https?:|http:)/;
+      const hasProtocol = reg.test(path);
+      const url = hasProtocol ? path : `http://${path}`;
+      
+      return url;
+    },
   },
   created() {
     this.iconList = {}

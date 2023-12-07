@@ -55,11 +55,7 @@
                       <hite-form-item label="负责人">
                         <hite-input v-model="form.userName" readonly="readonly" :placeholder="edite? '请选择':''">
                           <div class="append-icon" slot="append" v-if="edite" @click="openPersonDialog">
-                            <svg-icon                             
-                              icon-class="select"
-                              style="width: 16px; height: 16px"
-                              class-name="icon-search"
-                            />
+                            <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                           </div>
                         </hite-input>
                         <input v-model="form.userId" type="hidden" />

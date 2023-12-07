@@ -1,4 +1,4 @@
-import toolService from '@/api/operation/toolervice.js';
+import toolService from '@/api/operation/toolService.js';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 

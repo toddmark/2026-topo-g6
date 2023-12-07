@@ -3,7 +3,7 @@
     <hite-reference :items="form" paramKey="name" paramLabel="label" :clickable="false"
       @closeItem="deleteForm" placeholder="请选择" v-if="!readonly">
       <div class="append-icon" @click="openSelect">
-        <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+        <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
       </div>
     </hite-reference>
     <hite-input v-model="this.form.label" readonly v-else/>
