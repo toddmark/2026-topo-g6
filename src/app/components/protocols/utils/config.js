@@ -65,9 +65,9 @@ export const getSSHConfig = () => {
       label: "SSH",
     },
     params: {
-      ipAddress: "192.168.7.26",
-      userName: "root",
-      password: "Centos76",
+      ipAddress: "",
+      userName: "",
+      password: "",
       port: 22,
       samplingId: null
     },
