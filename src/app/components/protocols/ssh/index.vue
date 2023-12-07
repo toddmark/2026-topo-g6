@@ -54,7 +54,7 @@
         <v-xterm ref="vxterm" v-if="xtermVisiable" :xtermCmpIP="config.params.ipAddress" :samplingId="config.params.samplingId" :name="config.tool.name" ></v-xterm>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="xtermVisiable = false;">关闭</el-button>
+        <el-button type="primary" @click="handleVxtermClose">关闭</el-button>
       </span>
     </hite-dialog>
   </div>
@@ -143,6 +143,10 @@ export default {
               this.started = false;
             });
         });
+    },
+    handleVxtermClose() {
+      this.xtermVisiable = false;
+      this.closeTool();
     },
   },
 };
