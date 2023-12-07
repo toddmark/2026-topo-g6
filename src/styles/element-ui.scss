@@ -396,8 +396,11 @@
     padding-left: 12px;
     padding-right: 12px;
     height: 30px;
-    line-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    color: #39ADFF;
   }
 }
 

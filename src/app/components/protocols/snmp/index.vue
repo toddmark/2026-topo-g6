@@ -33,7 +33,7 @@
                 <hite-reference :items="config.props.visitKeyItems" paramKey="id" paramLabel="name"
                   @closeItem="closeVisitKey" placeholder="请选择">
                   <div class="append-icon" @click="dialogVisitKeyVisible = true">
-                    <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                   </div>
                 </hite-reference>
               </hite-form-item>

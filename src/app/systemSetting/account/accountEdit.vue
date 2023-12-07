@@ -80,11 +80,7 @@
                           class="append-icon"
                           @click="dialogPersonVisible = true"
                         >
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
                     </hite-form-item>

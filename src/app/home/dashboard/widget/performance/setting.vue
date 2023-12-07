@@ -51,11 +51,7 @@
                           ></resource-meta>
                           <hite-reference :items="data.row.config" paramKey="resourceLabel" paramLabel="resourceLabel" @closeItem="closeIndicatorResource(data.row)" placeholder="请选择" v-if="data.column.name =='resourceId'">
                             <div class="append-icon" @click="openResourceDialog(data.row)">
-                              <svg-icon
-                                icon-class="select"
-                                style="width: 16px; height: 16px"
-                                class-name="icon-search"
-                              />
+                              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                             </div>
                           </hite-reference>
                           <indicator-select v-model="data.row.config.indicatorItemArr" :meta="data.row.resourceClass" :disabled="data.row.resourceClass == null || data.row.resourceClass == ''" @change="(params) => indicatorItemChange(data.row, params)" v-if="data.column.name =='itemName'"></indicator-select>

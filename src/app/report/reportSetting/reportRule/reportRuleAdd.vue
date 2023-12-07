@@ -47,11 +47,7 @@
                     <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" placeholder="请选择">
                         <div class="append-icon" slot="append" @click="openReportTemplateDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-input>
                       <input v-model="form.reportTemplateId" type="hidden" />
@@ -90,11 +86,7 @@
                     <hite-form-item label="定时设置">
                       <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
                         <div class="append-icon" slot="append" @click="cronPopover=true">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-input>
                     </hite-form-item>

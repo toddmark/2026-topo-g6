@@ -34,11 +34,7 @@
                     <hite-form-item label="选择链路" prop="linkIds">
                       <hite-reference :items="form.linkLabels" paramKey="id" paramLabel="label" multiple @closeItem="closeLinkIds" placeholder="请选择">
                         <div class="append-icon" @click="openLinkTableDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px;"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
                     </hite-form-item>
@@ -47,11 +43,7 @@
                     <hite-form-item label="性能指标项" prop="showItems">
                       <hite-reference :items="form.showItemsArray" paramKey="id" paramLabel="label" multiple @closeItem="closeShowItems" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorItemDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px;"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
                     </hite-form-item>

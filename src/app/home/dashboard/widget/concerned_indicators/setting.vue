@@ -50,11 +50,7 @@
                     <hite-form-item label="指标" prop="indicator">
                       <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px;"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
                     </hite-form-item>

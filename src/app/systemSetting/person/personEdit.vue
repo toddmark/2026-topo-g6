@@ -22,11 +22,7 @@
                       <hite-form-item label="账户" prop="accountName">
                         <hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
                           <div class="append-icon" @click="dialogAccountVisible=true">
-                            <svg-icon
-                              icon-class="select"
-                              style="width: 16px; height: 16px"
-                              class-name="icon-search"
-                            />
+                            <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                           </div>
                         </hite-reference>
                       </hite-form-item>
@@ -59,11 +55,7 @@
                     <hite-form-item label="部门" prop="departmentId">
                       <hite-org-input v-model="form.departmentId" placeholder="请选择">
                         <div class="append-icon" slot="append" @click="openDepartmentDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-org-input>
                     </hite-form-item>

@@ -50,11 +50,7 @@
                     <hite-form-item label="性能指标项" prop="indicatorItem">
                       <hite-input :value="form.indicatorItemLabel" placeholder="请选择" readonly>
                         <div class="append-icon" slot="append" @click="openIndicatorItemDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px;"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-input>
                     </hite-form-item>

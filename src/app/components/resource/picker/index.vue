@@ -3,7 +3,7 @@
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
       :placeholder="!readonly? '请选择': ''"  :readonly="readonly" :multiple="multiple" :validate="validate">
       <div class="append-icon" v-if="!readonly">
-        <svg-icon icon-class="select"  @click="openSelect" style="width: 16px; height: 16px; margin-right: 20px;" class-name="icon-search" />
+        <i class="iconfont" style="margin-right: 20px;font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
       </div>
     </hite-reference>
     <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">

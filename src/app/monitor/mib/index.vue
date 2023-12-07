@@ -217,11 +217,7 @@
               <hite-form-item label="IP地址" prop="ipAddress">
                 <hite-input v-model="testForm.ipAddress" placeholder="请输入">
                   <div class="append-icon" slot="append" @click="openResourceDialog">
-                    <svg-icon                             
-                      icon-class="select"
-                      style="width: 16px; height: 16px"
-                      class-name="icon-search"
-                    />
+                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                   </div>
                 </hite-input>
               </hite-form-item>
@@ -244,11 +240,7 @@
                     }]"
                   ></hite-select>
                   <div class="visitKey-btn" @click="dialogVisitKeyVisible=true">
-                    <svg-icon
-                      icon-class="select"
-                      style="width: 16px; height: 16px"
-                      class-name="icon-search"
-                    />
+                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                   </div>
                 </div>
               </hite-form-item>

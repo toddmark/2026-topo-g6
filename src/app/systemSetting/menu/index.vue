@@ -96,7 +96,7 @@
                         </hite-input>
                         <hite-input :value="dashboardLabel" readonly="readonly" placeholder="请选择" v-else>
                           <div class="append-icon" slot="append" @click="openDashBoard">
-                            <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+                            <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                           </div>
                         </hite-input>
                       </hite-form-item>

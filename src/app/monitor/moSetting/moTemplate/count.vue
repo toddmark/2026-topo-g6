@@ -1,7 +1,7 @@
 <template>
   <a v-show="count != '' && all != ''" @click="openSetting" style="color: #39adff">
     <span style="margin-left: 40px; font-size: 14px;">关联资源/资源总数: {{ count + '/' + all }}</span>
-    <svg-icon icon-class="select" style="margin-left: 4px; width: 16px; height: 16px" class-name="select"></svg-icon>
+    <i class="iconfont" style="margin-left: 4px; font-size: 16px; color: #39ADFF;">&#xe693;</i>
     <span style="font-size: 14px;">选择</span>
     <hite-dialog title="设置资源模板" :visible.sync="visible" width="1300px" height="70%">
       <div class="dialog-wrapper">

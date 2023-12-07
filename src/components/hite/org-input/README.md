@@ -16,10 +16,6 @@
 ## demo
 <hite-org-input v-model="form.departmentId">
   <div class="append-icon" slot="append" @click="openDepartmentDialog">
-    <svg-icon
-        icon-class="select"
-        style="width: 16px; height: 16px"
-        class-name="icon-search"
-      />
+    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
   </div>
 </hite-org-input>
