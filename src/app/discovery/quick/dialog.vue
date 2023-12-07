@@ -14,7 +14,7 @@
                     <sampling-select v-model="params.samplingAppId"/>
                   </hite-form-item>
                   <hite-form-item label="发现模式">
-                    <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" disabled />
+                    <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" />
                   </hite-form-item>
                   <hite-form-item label="入库方式">
                     <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'" />

@@ -90,23 +90,6 @@
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-                          <hite-collapse-item title="系统属性" name="3">
-                            <main class="content">
-                              <hite-form-item label="属性">
-                                <div>
-                                  <hite-static-table ref="table" :value="systemPropertiesValues"
-                                    :config="tableConfigBase">
-                                    <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
-                                        disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
-                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                    </template>
-                                  </hite-static-table>
-                                </div>
-                              </hite-form-item>
-                            </main>
-                          </hite-collapse-item>
                           <hite-collapse-item :title="source ? assetList[source].label : ''" :name="(index + 5) + ''"
                             v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
                             <main class="content">
@@ -125,7 +108,23 @@
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-
+                          <hite-collapse-item title="资产" name="10">
+                            <main class="content">
+                              <hite-form-item label="属性">
+                                <div>
+                                  <hite-static-table ref="table" :value="systemPropertiesValues"
+                                    :config="tableConfigBase">
+                                    <template v-slot:row="scope">
+                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
+                                        disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
+                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                    </template>
+                                  </hite-static-table>
+                                </div>
+                              </hite-form-item>
+                            </main>
+                          </hite-collapse-item>
                         </hite-collapse>
                       </div>
                     </el-tab-pane>
