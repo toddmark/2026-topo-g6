@@ -97,7 +97,6 @@
                                     <a @click="createProp" style="margin-left: 12px; color: #39adff">
                                       <span style="margin-left: 4px">新增</span></a>
                                   </div>
-
                                   <hite-static-table ref="table" :value="ownPropertiesValues" :config="tableConfig">
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"

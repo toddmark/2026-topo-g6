@@ -21,6 +21,11 @@ export default {
       require: false,
       default: false
     },
+    showPara: {
+      type: Boolean,
+      require: false,
+      default: false
+    },
     readonly: {
       type: Boolean,
       default: false
@@ -36,7 +41,7 @@ export default {
       mode: { type: "view" },
       data: data,
       ids: {},
-      // $$banMessage:true,
+      para: false,
       formName: "",
       form: null,
       select: {
@@ -123,6 +128,17 @@ export default {
       },
       deep: true
     },
+    para: {
+      handler(val){
+        if(this.multiple == false){
+          if(val){
+            this.data = {id: -1, label: "${资源}"};
+          }else{
+            this.data = {};
+          }
+        }
+      }
+    }
   },
   methods: {
     getResource(val) {
@@ -213,7 +229,9 @@ export default {
       }
     },
     openSelect() {
-      this.select.visible = true;
+      if(this.para != true){
+        this.select.visible = true;
+      }
     },
     loadPage(config) {
       let model = JSON.parse(JSON.stringify(config));
