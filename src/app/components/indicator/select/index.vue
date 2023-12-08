@@ -40,6 +40,7 @@ export default {
       handler(val) {
         this.loadIndicator(val);
       },
+      immediate: true,
     },
     value: {
       handler(val) {
@@ -47,11 +48,11 @@ export default {
       },
       immediate: true,
     },
-    // iValue: {
-    //   handler(val) {
-    //     this.emit("change", val);
-    //   },
-    // },
+    iValue: {
+      handler(val) {
+        this.emitLoad();
+      },
+    },
   },
   methods: {
     loadIndicator(meta) {
@@ -65,8 +66,8 @@ export default {
             this.options.splice(0, this.options.length);
             for (let ind of res.data.rows) {
               this.options.push({ value: ind.name, label: ind.label, indicator: ind });
-              this.$emit("load", ind);
             }
+            this.emitLoad();
           } else {
             this.$error("加载指标失败", res);
           }
@@ -77,6 +78,22 @@ export default {
         this.options.splice(0, this.options.length);
       }
     },
+  },
+  emitLoad(){
+    if(this.iValue != null){
+      if(this.multiple == true){
+      }else{
+        if(this.iValue != ""){
+          let i = null;
+          for(let o of this.options){
+            if(this.iValue == o.name){
+              this.$emit("load", o.ind);
+              break;
+            }
+          }
+        }
+      }
+    }
   }
 }
 </script>
