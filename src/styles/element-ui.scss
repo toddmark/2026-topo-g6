@@ -565,7 +565,6 @@
 
     .el-input-number__decrease {
       line-height: 16px;
-
     }
 
     .el-input-number__increase {
@@ -591,6 +590,11 @@
       color: var(--basic-font-color);
     }
   }
+}
+
+.el-input-number__increase, .el-input-number__decrease {
+  background-color: var(--basic-bg-color);
+  color: var(--basic-font-color);
 }
 
 .el-tooltip__popper,

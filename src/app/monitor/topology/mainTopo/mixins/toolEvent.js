@@ -141,12 +141,17 @@ export default {
               type: 'grid'
             },
           };
+          this.$message.info("布局中...");
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };
             this.graph.updateLayout(layoutConfig);
           } else {
             this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
           }
+          setTimeout(() => {
+            this.$message.success("布局完成！");
+            this.graph.fitView(20);
+          }, 1000);
           this.graph.setMode('editNode');
           break;
         case "alignType":

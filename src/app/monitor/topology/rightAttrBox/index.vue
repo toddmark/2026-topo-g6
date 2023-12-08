@@ -151,6 +151,25 @@ export default {
     }
   }
 }
+.pos-input {
+  display: inline-block;
+  position: relative;
+  .label {
+    position: absolute;
+    top: 2px;
+    left: 10px;
+    color: var(--text-color);
+    z-index: 1;
+  }
+  .el-input-number--mini {
+    width: 85px;
+  }
+
+  // .el-input-number.is-without-controls .el-input__inner {
+  //   padding-left: 5px;
+  //   padding-right: 5px;
+  // }
+}
 </style>
 <style lang="scss">
 .imgUrl-group {
@@ -180,18 +199,6 @@ export default {
     }
     img {
     }
-  }
-}
-.pos-input {
-  display: inline-block;
-  position: relative;
-  width: 86px;
-  .label {
-    position: absolute;
-    top: 0;
-    left: 10px;
-    color: var(--text-color);
-    z-index: 1;
   }
 }
 </style>

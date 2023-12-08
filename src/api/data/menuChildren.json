@@ -516,5 +516,25 @@
       "url": "monitor/syslog/syslogDetail.vue",
       "title": "Syslog信息详情"
     }
+  ],
+  "stormSetting": [
+    {
+      "name": "stormSettingAdd",
+      "path": "stormSettingAdd",
+      "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
+      "title": "新增风暴监测规则"
+    },
+    {
+      "name": "stormSettingEdit",
+      "path": "stormSettingEdit/:id",
+      "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
+      "title": "编辑Syslog告警规则"
+    },
+    {
+      "name": "stormSettingPreview",
+      "path": "stormSettingPreview/:id",
+      "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
+      "title": "Syslog告警规则详情"
+    }
   ]
 }

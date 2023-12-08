@@ -1,5 +1,11 @@
 <template>
-  <el-form label-position="left" ref="form" :model="form" label-width="80px">
+  <el-form
+    label-position="left"
+    ref="form"
+    :model="form"
+    label-width="80px"
+    class="combo-edit"
+  >
     <el-collapse class="collapse" v-model="name">
       <el-collapse-item title="基本信息" name="1">
         <el-form-item label="节点名称">
@@ -27,7 +33,8 @@
             v-model="form.style.fill"
             show-alpha
             @change="updateNodeInfo"
-            popper-class="combo-edit"
+            popper-class="combo-edit-popper"
+            class="combo-edit-picker"
           ></el-color-picker>
         </el-form-item>
         <el-form-item label="节点图片">
@@ -48,7 +55,7 @@
             @change="updateNodeInfo"
             :min="50"
             :max="100"
-          ></el-slider>
+          />
         </el-form-item>
         <el-form-item label="节点坐标">
           <div class="pos-input">
@@ -80,7 +87,7 @@
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Resource"
-              ignore="Subnet,Link"
+            ignore="Subnet,Link"
           ></resource-picker>
         </el-form-item>
       </el-collapse-item>
@@ -183,15 +190,25 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.pos-input {
-  ::v-deep .el-input-number--mini {
-    width: 85px;
+.combo-edit {
+  ::v-deep .el-input-number__increase,
+  ::v-deep .el-input-number__decrease {
+    border: none;
+    line-height: 30px;
+  }
+}
+.combo-edit-picker {
+  ::v-deep .el-color-picker__trigger {
+    width: 180px;
+  }
+  ::v-deep .el-icon-arrow-down {
+    display: none;
   }
 }
 </style>
 
 <style lang="scss">
-.combo-edit {
+.combo-edit-popper {
   .el-color-dropdown__link-btn {
     display: none;
   }

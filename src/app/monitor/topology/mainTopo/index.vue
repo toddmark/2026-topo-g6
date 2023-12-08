@@ -266,8 +266,8 @@ export default {
       };
 
       const adjustSize = {
-        width: this.$refs?.topoContainer.clientWidth,
-        height: this.$refs?.topoContainer.clientHeight - 40,
+        width: this.$refs.topoContainer?.clientWidth,
+        height: this.$refs.topoContainer?.clientHeight - 40,
       };
 
       let plugins = [tooltip()];
@@ -298,7 +298,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            // "collapse-expand-combo",
+            "collapse-expand-combo",
           ],
           editNode: [
             "drag-canvas",
@@ -314,7 +314,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            // "collapse-expand-combo",
+            "collapse-expand-combo",
           ],
           editEdge: [
             "drag-canvas",
@@ -587,8 +587,16 @@ export default {
       }
     },
 
-    setDiffCount() {
+    setDiffCount(relayout) {
       this.$refs["topoTool"].diffs = 0;
+      if (relayout) {
+        this.$message.info("布局中...");
+        this.graph.updateLayout("grid");
+        setTimeout(() => {
+          this.$message.success("布局完成！");
+          this.graph.fitView(20);
+        }, 1000);
+      }
       if (
         this.syncSet != null &&
         this.syncSet.syncElement == true &&
@@ -773,9 +781,16 @@ export default {
           );
           if (condition) {
             const { performance } = config;
+            const { type, option } = performance;
+            const name = performance.name;
             const val = allPerformance[resourceId][performance.name];
             if (performance.name && val) {
-              item.update({ performanceValue: val });
+              if (type === "range") {
+                item.update({ performanceValue: val });
+              }
+              if (type === "options" && Number(option.val) === Number(val)) {
+                item.update({ performanceValue: val });
+              }
             }
           }
         });
@@ -817,7 +832,7 @@ export default {
                 }
               }
             }
-            if (type === "options") {
+            if (type === "options" && Number(option?.value) === val) {
               color = option?.color || "#66bc57";
             }
 

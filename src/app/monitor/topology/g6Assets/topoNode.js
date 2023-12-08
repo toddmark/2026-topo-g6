@@ -38,11 +38,11 @@ const TopoNode = (options) => {
             }
 
             const val = Number(performanceValue);
-            console.log("🚀 ~ draw ~ val:", val, typeof performanceValue)
+            // console.log("🚀 ~ draw ~ val:", val, typeof performanceValue)
             color = colorList[0];
             if (config.performance.range) {
               const [min, max] = config.performance.range;
-              if (val > min && val < max) {
+              if (val >= min && val < max) {
                 color = colorList[1];
               } else if (val >= max) {
                 color = colorList[2];
@@ -105,6 +105,8 @@ const TopoNode = (options) => {
           });
         }
 
+        this.renderBreathShape(cfg, group);
+
         const keyShape = group.addShape('rect', {
           attrs: {
             // x,
@@ -133,6 +135,97 @@ const TopoNode = (options) => {
           });
         }
         return keyShape;
+      },
+      renderBreathShape(cfg, group) {
+        console.log("🚀 ~ renderBreathShape ~ cfg:", cfg)
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config } = cfg;
+        width = width || 50;
+        height = height || 50;
+        x = width / 2;
+        y = height / 2;
+        cfg.color = '#f00';
+        const r = Math.round(width / 4);
+        const back1 = group.addShape('circle', {
+          zIndex: -3,
+          attrs: {
+            x,
+            y,
+            r,
+            fill: cfg.color || (cfg.style && cfg.style.fill),
+            opacity: 0.6,
+          },
+          // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+          name: 'back1-shape',
+        });
+        const back2 = group.addShape('circle', {
+          zIndex: -2,
+          attrs: {
+            x,
+            y,
+            r,
+            fill: cfg.color,
+            // 为了显示清晰，随意设置了颜色
+            opacity: 0.3,
+          },
+          // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+          name: 'back2-shape',
+        });
+        const back3 = group.addShape('circle', {
+          zIndex: -1,
+          attrs: {
+            x,
+            y,
+            r,
+            fill: cfg.color,
+            opacity: 0.3,
+          },
+          // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+          name: 'back3-shape',
+        });
+        group.sort(); // 排序，根据zIndex 排序
+        const delayBase = Math.random() * 2000;
+        back1.animate(
+          {
+            // 逐渐放大，并消失
+            r: r * 4,
+            opacity: 0.3,
+          },
+          {
+            repeat: true, // 循环
+            duration: 3000,
+            easing: 'easeCubic',
+            delay: delayBase, // 无延迟
+          },
+        );
+        back2.animate(
+          {
+            // 逐渐放大，并消失
+            r: r * 4,
+            opacity: 0.5,
+          },
+          {
+            repeat: true, // 循环
+            duration: 3000,
+            easing: 'easeCubic',
+            delay: delayBase + 1000, // 1 秒延迟
+          },
+        );
+        back3.animate(
+          {
+            // 逐渐放大，并消失
+            r: r * 4,
+            opacity: 0.5,
+          },
+          {
+            repeat: true, // 循环
+            duration: 3000,
+            easing: 'easeCubic',
+            delay: delayBase + 2000, // 2 秒延迟
+          },
+        );
+
       },
       /**
        * 绘制后的附加操作，默认没有任何操作

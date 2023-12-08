@@ -271,7 +271,7 @@ export default {
 
       graph.changeData({ nodes, edges });
 
-      this.$emit("add");
+      this.$emit("add", true);
       this.closeSync();
     },
     closeSync() {

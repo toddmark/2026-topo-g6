@@ -227,6 +227,25 @@
             </span>
           </el-badge>
         </el-tooltip>
+        <!--
+
+        <!-- 告警设置 -->
+        <el-tooltip content="告警设置" placement="bottom">
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                123
+              </div>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-a-querengaojing1',
+                  light: '#icon-a-querengaojing1',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
 
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
@@ -398,9 +417,7 @@ export default {
 
     createFilter(queryString) {
       return (item) => {
-        return (
-          item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0
-        );
+        return item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0;
       };
     },
     handleSelect(e) {
