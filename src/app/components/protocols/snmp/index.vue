@@ -134,14 +134,14 @@
             <template v-if="config.params.version == 1 || config.params.version == 2">
               <template v-if="config.params.handlerType == 4">
                 <el-col :span="12">
-                  <hite-form-item label="共同体名" prop="writeCommunity" key="writeCommunity">
+                  <hite-form-item label="写共同体名" prop="writeCommunity" key="writeCommunity">
                     <hite-input v-model="config.params.writeCommunity" placeholder="请输入" maxlength="50"></hite-input>
                   </hite-form-item>
                 </el-col>
               </template>
               <template v-else>
                 <el-col :span="12">
-                  <hite-form-item label="共同体名" prop="readCommunity" key="readCommunity">
+                  <hite-form-item label="读共同体名" prop="readCommunity" key="readCommunity">
                     <hite-input v-model="config.params.readCommunity" placeholder="请输入" maxlength="50"></hite-input>
                   </hite-form-item>
                 </el-col>
@@ -217,10 +217,10 @@ export default {
           { required: true, message: '请输入IP地址', trigger: 'blur' }
         ],
         readCommunity: [
-          { required: true, message: '请输入共同体名', trigger: 'blur' }
+          { required: true, message: '请输入读共同体名', trigger: 'blur' }
         ],
         writeCommunity: [
-          { required: true, message: '请输入共同体名', trigger: 'blur' }
+          { required: true, message: '请输入写共同体名', trigger: 'blur' }
         ],
         'snmpV3Param.userName': [
           { required: true, message: '请输入用户名', trigger: 'blur' }
