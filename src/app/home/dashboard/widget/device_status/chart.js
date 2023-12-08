@@ -31,6 +31,9 @@ export default {
       if(this.params.excludeList != null && this.params.excludeList != '') {
         this.settingData.excludeList = this.params.excludeList
       }
+      if(this.params.showByType != null && this.params.showByType != '') {
+        this.settingData.showByType = this.params.showByType
+      }
     }
   },
   computed: {

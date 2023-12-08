@@ -93,8 +93,8 @@
                         ></hite-select>
                         <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict"></enum-select>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
-                        <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig"></hite-checkbox>
-                        <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance"></hite-checkbox>
+                        <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" :disabled="scope.row.isPerformance == false"></hite-checkbox>
+                        <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" :disabled="scope.row.isConfig == false"></hite-checkbox>
                       </template>
                     </hite-static-table>
                   </div>

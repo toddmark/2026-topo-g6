@@ -1,12 +1,14 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
+import planInfo from "./plan.vue";
 
 export default {
   props: {
   },
   components: {
     resourceMeta,
+    planInfo,
   },
   computed: {
   },
@@ -15,7 +17,7 @@ export default {
   },
   data() {
     return {
-      record: {},
+      record: { param: {}},
       cost: "",
       topic: "monitor_discovery_result_" + this.$route.params.id,
       treeProps: { children: 'children', label: (data) => {
@@ -54,6 +56,7 @@ export default {
     getRecord() {
       recordService.get(this.$route.params.id).then(res => {
         if (res.status == 200) {
+          res.data.param.visible = false;
           this.record = res.data;
           if (this.record.status != "processing") {
             this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);
@@ -178,6 +181,8 @@ export default {
         this.$error("导入失败", err);
       })
     },
+    showPlan(){
+    }
   },
   watch: {
     current(val) {

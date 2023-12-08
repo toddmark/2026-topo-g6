@@ -17,7 +17,7 @@
           <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线图" @click="changeToChart">
         </div>
       </div>
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
           :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
@@ -462,7 +462,7 @@
                         this.genTableData()
                         this.lineTable = 'table'
                         this.$nextTick(() => {
-                          const tableHeight = document.querySelector('.wd-table-content').clientHeight
+                          const tableHeight = this.$refs['wd-table-content'].clientHeight
                           this.tableConfig.tableHeight = tableHeight
                           this.lineTableLock = false
                         })
@@ -880,7 +880,7 @@
                     this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
-                      const tableHeight = document.querySelector('.wd-table-content').clientHeight
+                      const tableHeight = this.$refs['wd-table-content'].clientHeight
                       this.tableConfig.tableHeight = tableHeight
                       this.lineTableLock = false
                     })

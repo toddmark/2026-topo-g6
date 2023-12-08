@@ -46,7 +46,7 @@ export default {
               return row.resourceClass !== this.config.selectClass;
             }},
             {name: "del", label: "删除", icon: "delete", permission: "monitor:indicator:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
-              return row.resourceClass ===this.config.selectClass;
+              return row.resourceClass ===this.config.selectClass && row.flag == "1";
             }}
           ]
         },

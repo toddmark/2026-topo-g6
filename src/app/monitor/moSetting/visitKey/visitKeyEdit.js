@@ -63,7 +63,7 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入访问凭据标识', trigger: 'blur' }
+          { required: true, message: '请输入凭据标识', trigger: 'blur' }
         ],
         protocol: [
           { required: true, message: '请输入协议类型', trigger: 'blur' }
@@ -77,7 +77,7 @@ export default {
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
-        'parameters.community': [
+        'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
       },

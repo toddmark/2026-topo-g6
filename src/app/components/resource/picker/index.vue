@@ -4,6 +4,7 @@
       :placeholder="!readonly? '请选择': ''"  :readonly="readonly" :multiple="multiple" :validate="validate">
       <div class="append-icon" v-if="!readonly">
         <i class="iconfont" style="margin-right: 20px;font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
+        <hite-checkbox v-model="set"></hite-checkbox>
       </div>
     </hite-reference>
     <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">

@@ -1,19 +1,16 @@
 <template>
-  <el-link
-    :type="type"
-    :underline="underline"
-    :disabled="disabled"
-    :href="href"
-    :icon="icon"
-    @click="handleClick"
-  >
-    <template v-slot:icon>
-      <slot name="icon"></slot>
-    </template>
-    <template v-slot:default>
-      <slot></slot>
-    </template>
-  </el-link>
+  <div>
+    <el-link :type="type" :underline="underline" :disabled="disabled" :href="href" :icon="icon" @click="handleClick"
+    style="position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); color:#18AFFF" :style="border?{'margin-left':'12px'}:{}">
+      <template v-slot:icon>
+        <slot name="icon"></slot>
+      </template>
+      <template v-slot:default>
+        <slot></slot>
+      </template>
+    </el-link>
+    <el-input v-if="border" :readonly="true"></el-input>
+  </div>
 </template>
 
 <script>
@@ -22,11 +19,15 @@
     props: {
       type: {
         type: String,
-        default: 'default'
+        default: 'primary'
       },
       underline: {
         type: Boolean,
-        default: true
+        default: false
+      },
+      border: {
+        type: Boolean,
+        default: false
       },
       disabled: Boolean,
       href: String,

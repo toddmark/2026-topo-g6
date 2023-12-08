@@ -35,7 +35,7 @@
             <hite-collapse-item title="发现范围" name="2">
               <main class="content">
                 <hite-col :span="12">
-                  <hite-form-item label="发现范围">
+                  <hite-form-item label="发现方式">
                     <hite-radio-group v-model="plan.method" :enum="'discovery_method'" disabled />
                   </hite-form-item>
                 </hite-col>
@@ -52,14 +52,14 @@
                     <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true" :disabled="true"></hite-ip-range>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="24" :gutter="20">
+                <hite-col :span="6">
                   <hite-form-item label="发现类型">
                     <hite-radio-group v-model="meta" :options="[{value:'all', label:'所有'},{value:'custom', label:'自定义'}]" disabled>
                     </hite-radio-group>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="24" :gutter="20">
-                  <hite-form-item label="资源类型" v-if="meta == 'custom'">
+                <hite-col :span="18">
+                  <hite-form-item label="" label-width="1px" v-if="meta == 'custom'">
                     <meta-resource v-model="plan.metaClasses" :multiple="true" disabled></meta-resource>
                   </hite-form-item>
                 </hite-col>

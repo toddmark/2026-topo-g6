@@ -20,7 +20,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="访问凭据标识" prop="name">
+                    <hite-form-item label="凭据标识" prop="name">
                       <hite-input
                         v-model="form.name"
                         :disabled="true"
@@ -155,10 +155,18 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3'">
-                  <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                  <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community">
                       <hite-input
                         v-model="form.parameters.community"
+                        maxlength="50" readonly="readonly"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col> -->
+                  <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                    <hite-form-item label="读共同体名" prop="parameters.communityRead">
+                      <hite-input
+                        v-model="form.parameters.communityRead"
                         maxlength="50" readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -168,14 +176,6 @@
                       <hite-input
                         v-model="form.parameters.port"
                         readonly="readonly"
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                    <hite-form-item label="读共同体名" prop="parameters.communityRead">
-                      <hite-input
-                        v-model="form.parameters.communityRead"
-                        maxlength="50" readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
