@@ -3,7 +3,7 @@
     <p>
       <el-button type="primary" plain @click="closeSSHInfo">清除</el-button>
       <el-button type="primary" plain @click="exportSSHInfo">导出</el-button>
-      <el-button type="primary" plain @click="openTerminal({ operate: 'connect', deviceIp: deviceIp })">重连</el-button>
+      <el-button type="primary" plain @click="openTerminal()">重连</el-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -24,22 +24,14 @@ export default {
       term: null,
       client: null,
       sshText: null,
-      deviceIp: null,
     };
   },
   props: {
-    xtermCmpIP: {
-      type: String
+    config: {
+      type: Object,
     },
-    samplingId: {
-      type: [String, Number],
-    },
-    name: {
-      type: String,
-    }
   },
   mounted() {
-    this.deviceIp = this.xtermCmpIP;
     this.openTerminal();
   },
   beforeDestroy() {
@@ -66,9 +58,12 @@ export default {
           background: "#060101", //背景色
         },
       });
-      this.term.onData((data) => {
+      this.term.onData((command) => {
         //键盘输入时的回调函数
-        this.client.send(data);
+        this.client.send({
+          operate: "command",
+          command,
+        });
       });
       this.term.open(document.getElementById("terminal"));
 
@@ -78,7 +73,8 @@ export default {
       //在页面上显示连接中...
       this.term.write("Connecting...");
       //执行连接操作
-      const { samplingId, name: type } = this;
+      const { samplingId } = this.config.params;
+      const { name: type } = this.config.tool;
       this.client.connect({
         samplingId,
         type,
@@ -89,9 +85,14 @@ export default {
       });
     },
     connected() {
+      const { ipAddress, userName, password, port } = this.config.params;
+
       this.client.send({
         operate: "connect",
-        deviceIp: this.xtermCmpIP,
+        ipAddress,
+        userName,
+        password,
+        port
       });
     },
     disconnected() {

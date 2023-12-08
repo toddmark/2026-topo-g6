@@ -51,7 +51,7 @@
     <hite-dialog :title="`${config.params.ipAddress}SSH命令下发`" :visible.sync="xtermVisiable" key="visitKey-dialog"
       width="90%" height="80%">
       <div class="dialog-wrapper">
-        <v-xterm ref="vxterm" v-if="xtermVisiable" :xtermCmpIP="config.params.ipAddress" :samplingId="config.params.samplingId" :name="config.tool.name" ></v-xterm>
+        <v-xterm ref="vxterm" v-if="xtermVisiable" :config="config" ></v-xterm>
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="handleVxtermClose">关闭</el-button>
