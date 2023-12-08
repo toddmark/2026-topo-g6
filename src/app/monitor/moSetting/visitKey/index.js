@@ -215,6 +215,14 @@ export default {
         }
         config.visible = true;
         this.act = config;
+      } else if (name === "ssh") {
+        const { username: userName, password, port } = row.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
       }
     },
   },

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="xterm-tool">
     <p>
       <el-button type="primary" plain @click="closeSSHInfo">清除</el-button>
       <el-button type="primary" plain @click="exportSSHInfo">导出</el-button>
@@ -151,7 +151,7 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .window {
   margin-top: 15px;
   border: 4px #ccc outset;
@@ -174,10 +174,15 @@ export default {
 
 .xterm-cmd {
   width: 100%;
-  height: 600px;
   position: relative;
   top: 0px;
   left: 0px;
+}
+
+::v-deep {
+  .xterm .xterm-viewport {
+    overflow: auto;
+  }
 }
 
 .terminal {

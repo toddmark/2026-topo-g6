@@ -703,3 +703,22 @@ aside {
     }
   }
 }
+
+.full-screen-dialog {
+  .el-dialog {
+    margin-top: 15vh !important;
+    height: 70vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .el-dialog__body {
+    flex: 1;
+    .dialog-wrapper {
+      height: 100%;
+      .dialog-table {
+        height: 100%;
+      }
+    }
+  }
+}
