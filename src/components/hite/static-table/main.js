@@ -151,6 +151,10 @@ export default {
       this.selection = val;
       this.$emit('selectionChange', this.selection);
     },
+    onManualSelectChange(selection) {
+      this.selection = selection;
+      this.$emit('onManualSelectChange', this.selection);
+    },
     getSelection() {
       return this.selection;
     },
@@ -358,12 +362,12 @@ export default {
         handle: '.column-drag-row',
         animation: 200,
         easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-        // onEnd: ({ newIndex, oldIndex }) => {
-        //   console.log('newIndex, oldIndex:', newIndex, oldIndex);
-        //   if (newIndex == oldIndex) return
-        //   // const currRow = this.value.splice(oldIndex, 1)[0]
-        //   // this.value.splice(newIndex, 0, currRow)
-        // }
+        onEnd: ({ newIndex, oldIndex }) => {
+          if (newIndex == oldIndex) return
+          const currRow = this.value.splice(oldIndex, 1)[0]
+          this.value.splice(newIndex, 0, currRow)
+          this.$emit('rank-change')
+        }
       })
     }
   },
@@ -423,6 +427,7 @@ export default {
   watch: {
     value: {
       handler(v) {
+        console.log('watch value v:', v);
         if (this.config.selectMode == "multi") {
           this.selection = [];
         } else if (this.config.selectMode == "single") {

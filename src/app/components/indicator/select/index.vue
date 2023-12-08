@@ -1,5 +1,5 @@
 <template>
-  <hite-select v-model="iValue" :options="options" clearable :readonly="readonly" :first="true" :multiple="multiple">
+  <hite-select v-model="iValue" :options="options" clearable :readonly="readonly" :multiple="multiple">
     <slot></slot>
   </hite-select>
 </template>
@@ -9,7 +9,7 @@ import metricsService from '@/api/monitor/metricsService.js';
 export default {
   model: {
     prop: ["value"],
-    event: ["change", "load"],
+    event: ["change"],
   },
   props: {
     value: {},
@@ -31,7 +31,7 @@ export default {
   },
   data() {
     return {
-      iValue: null,
+      iValue: this.value,
       options: []
     }
   },
@@ -50,6 +50,7 @@ export default {
     },
     iValue: {
       handler(val) {
+        this.$emit('change', val)
         this.emitLoad();
       },
     },
@@ -79,19 +80,18 @@ export default {
       }
     },
     emitLoad(){
-      if(this.iValue != null){
+      if(this.iValue != null && this.iValue != ""){
         if(this.multiple == true){
         }else{
-          if(this.iValue != ""){
-            let i = null;
-            for(let o of this.options){
-              if(this.iValue == o.value){
-                this.$emit("load", o.indicator);
-                break;
-              }
+          for(let o of this.options){
+            if(this.iValue == o.value){
+              this.$emit("load", o.indicator);
+              break;
             }
           }
         }
+      } else { // 清空
+        this.$emit("load", null);
       }
     }
   },

@@ -13,6 +13,7 @@
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"
         @sort-change="sortChange" @current-change="onSingleSelect" @selection-change="onSelectionChange"
+        @select="onManualSelectChange"
         @row-click="rowClick" @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName"
         :header-cell-class-name="headerCellClassNameFun" :cell-style="config.cellStyleFun ? config.cellStyleFun : null"
         :row-class-name="config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'"

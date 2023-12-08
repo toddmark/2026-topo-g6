@@ -140,7 +140,7 @@ export default {
             this.finalOptions.push({ label: val, value: val });
           }
         }
-        if (this.first == true && this.selValue == "") {
+        if (this.first == true && (this.selValue == null || this.selValue == "")) {
           this.selValue = this.finalOptions[0].value;
           this.$emit("input", this.selValue); //值回显父组件
           this.$emit("change", this.selValue); // change事件
@@ -167,7 +167,7 @@ export default {
             });
           }
         }
-        if (this.first == true && this.selValue == "") {
+        if (this.first == true && (this.selValue == null || this.selValue == "")) {
           let enumValue = this.changeType(dictionaryCache[this.enum],temp[0].value)
           this.selValue = enumValue;
           this.$emit("input", enumValue); //值回显父组件

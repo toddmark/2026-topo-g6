@@ -49,7 +49,7 @@
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="12">
                     <hite-form-item label="指标" prop="indicator">
-                      <indicator-select v-model="form.indicatorName" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
+                      <indicator-select v-model="form.indicator" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
                       <!-- <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
@@ -61,16 +61,15 @@
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="24">
                     <hite-form-item label="指标项" prop="indicatorItem">
-                      <!-- <hite-select v-model="form.indicatorItem" :options="metricsItemsColumns" multiple @change="indicatorItemChange"></hite-select> -->
+                      <!-- <hite-select v-model="form.indicatorItem" :options="metricsItemsPage" multiple @change="indicatorItemChange"></hite-select> -->
                     
                       <hite-static-table
                           ref="indicatorItemTable"
-                          :value="metricsItemsColumns"
+                          :value="form.metricsItemsPage"
                           :config="indicatorItemTableConfig"
+                          @onManualSelectChange="indicatorItemSelectChange"
+                          @rank-change="rankChange"
                         >
-                        <template v-slot:row="data">
-     
-                        </template>
                       </hite-static-table>
                     </hite-form-item>
                   </hite-col>
@@ -106,22 +105,6 @@
         </hite-form>
       </section>
     </section>
-
-    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%">
-      <div class="dialog-wrapper">
-        <div class="dialog-table">
-          <hite-main-table ref="indicatorTable" v-model="tableConfig" :page="page" @load="getMetricsList" v-if="dialogIndicatorVisible">
-            <template v-slot:row="scope">
-              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: form.resourceClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
-            </template>
-          </hite-main-table>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogIndicatorVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 

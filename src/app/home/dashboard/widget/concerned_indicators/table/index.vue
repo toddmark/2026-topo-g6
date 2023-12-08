@@ -61,13 +61,11 @@
           columns:[],
           tableHeight: undefined,
           sort: {},
-          showIndex: true,
           pageNum: 1,
           pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,
         },
         page: [],
         pageCopy: [],
-        metricsItems: [],
         orderColName: null,
         orderRank: null
       }
@@ -77,41 +75,32 @@
     },
     methods: {
       init() {
-        this.getMetricsItems(this.settingData.indicator.id).then(() => {
-          this.repaitTable().then(() => {
-            this.isBeeper = true
-            this.$nextTick(() => {
-              const tableHeight = this.$refs['wd-table-content'].clientHeight
-              this.tableConfig.tableHeight = tableHeight
-            })
+        this.repaitTable().then(() => {
+          this.isBeeper = true
+          this.$nextTick(() => {
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
+            this.tableConfig.tableHeight = tableHeight
           })
-        }).catch(err => {
-          this.repaitTable().then(() => {
-            this.isBeeper = true
-            this.$nextTick(() => {
-              const tableHeight = this.$refs['wd-table-content'].clientHeight
-              this.tableConfig.tableHeight = tableHeight
-            })
-          })
-        });
+        })
       },
       repaitTable() {
         return widgetService.queryWidgetByName('concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
-          indicator: this.settingData.indicator.name,
+          indicator: this.settingData.indicator,
           indicatorItem: this.settingData.indicatorItem.join(','),
           orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            if(res.data[0].propertyObject != null) { 
-              this.tableConfig.columns = Object.entries(res.data[0].propertyObject).map(item => {
-                const metricsItem = this.metricsItems.find(mi => mi.name === item[0])
+            if(res.data[0].propertyObject != null) {
+              this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
+                const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
                 return {
-                  name: item[0], 
-                  label: metricsItem && metricsItem.unit? item[1] + '('+ metricsItem.unit +')': item[1], 
+                  name: col, 
+                  // label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
+                  label: metricsItem.alias, 
                   width: 100,
                   type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
                   enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
@@ -136,15 +125,15 @@
           }
         })
       },
-      getMetricsItems(indicatorId) {
-        return metricsService.getMetrics(indicatorId).then(res => {
-          if(res.status == 200) {
-            this.metricsItems = res.data.items
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-      },
+      // getMetricsItems(indicatorId) {
+      //   return metricsService.getMetrics(indicatorId).then(res => {
+      //     if(res.status == 200) {
+      //       this.metricsItems = res.data.items
+      //     } else {
+      //       this.$refs.errNotice.open(res.message)
+      //     }
+      //   })
+      // },
       sortChange(sort) {
         if(!sort) {
           return

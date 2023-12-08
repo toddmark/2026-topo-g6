@@ -32,7 +32,9 @@ export default {
         frequency: -1,
         resourceClass: '',
         resourceId: null,
-        indicator: null,
+        indicator: '',
+        indicatorId: null,
+        metricsItemsPage: [],
         indicatorItem: [],
         orderItem: null,
         orderType: 'asc',
@@ -56,7 +58,6 @@ export default {
           { required: true, message: '请选择指标项', trigger: 'change' }
         ],
       },
-      dialogIndicatorVisible: false,
       tableConfig: {
         selectMode: 'single',
         columns:[
@@ -82,8 +83,7 @@ export default {
           { name: "alias", label: "别名", width:150, type:"input", sortable:false},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
-      },
-      metricsItemsColumns: []
+      }
     }
   },
   created() {
@@ -92,9 +92,16 @@ export default {
   computed: {
     orderItemOptions() {
       const metricsItemsColumnsOjb = {}
-      this.metricsItemsColumns.forEach(item => {
-        metricsItemsColumnsOjb[item.value] = item.label
+      this.form.metricsItemsPage.forEach(item => {
+        metricsItemsColumnsOjb[item.name] = item.label
       })
+      if(this.form.orderItem == null && this.form.indicatorItem && this.form.indicatorItem.length > 0) {
+        this.form.orderItem = this.form.indicatorItem[0]
+      } else if(this.form.orderItem != null && this.form.indicatorItem && this.form.indicatorItem.length > 0 && !this.form.indicatorItem.includes(this.form.orderItem)) {
+        this.form.orderItem = this.form.indicatorItem[0]
+      } else if(this.form.indicatorItem == null || this.form.indicatorItem.length == 0) {
+        this.form.orderItem = null
+      }
       return this.form.indicatorItem && this.form.indicatorItem.length > 0? this.form.indicatorItem.map(v => {
         const label = metricsItemsColumnsOjb[v]
         return {
@@ -120,14 +127,25 @@ export default {
         this.form.resourceClass = this.localData.config.resourceClass
         this.form.resourceId = this.localData.config.resourceId
         this.form.indicator = this.localData.config.indicator
+        this.form.indicatorId = this.localData.config.indicatorId
+        this.form.metricsItemsPage = this.localData.config.metricsItemsPage
         this.form.indicatorItem = this.localData.config.indicatorItem
         this.form.orderItem = this.localData.config.orderItem
         this.form.orderType = this.localData.config.orderType
         this.form.isPage = this.localData.config.isPage
         this.form.defaultPageSize = this.localData.config.defaultPageSize
-        if(this.form.indicator != null) {
-          this.getMetricsItems(this.form.indicator.id)
-        }
+        this.$nextTick(() => {
+          this.form.metricsItemsPage.forEach(item => {
+            if(this.form.indicatorItem.includes(item.name)) {
+              this.$refs.indicatorItemTable.toggleRowSelection(item, true)
+            } else {
+              this.$refs.indicatorItemTable.toggleRowSelection(item, false)
+            }
+          })
+        })
+        // if(this.form.indicator != null) {
+        //   this.getMetricsItems(this.form.indicator.id)
+        // }
       } else {
         this.form.id = this.localData.config.id
         widgetService.queryWidgetById(this.localData.config.id).then(res => {
@@ -141,99 +159,65 @@ export default {
     },
     resourceClassChange() {
       // this.form.resourceId = null
-      this.form.indicator = null
-      this.metricsItemsColumns = []
+      this.form.indicator = ''
+      this.form.indicatorId = null
+      this.form.metricsItemsPage = []
       this.form.indicatorItem = []
       this.form.orderItem = null
     },
-    getMetricsList(config) {
-      let tempConfig = JSON.parse(JSON.stringify(config))
-      if(!tempConfig) {
-        tempConfig = {filters: []}
-      }
-      tempConfig['selectClass'] = this.form.resourceClass
-      metricsService.queryMetricsList(tempConfig).then(res => {
-        if(res.status == 200) {
-          this.page = res.data.rows
-          this.tableConfig.total = res.data.total
-        } else {
-          this.$message.error(res.message);
-        }
-      })
+    rankChange() {
+      const originIndexs = JSON.parse(JSON.stringify(this.form.indicatorItem))
+      this.form.indicatorItem = this.form.metricsItemsPage.filter(m => originIndexs.includes(m.name)).map(item => item.name)
     },
-    getMetricsItems(indicatorId) {
-      return metricsService.getMetrics(indicatorId).then(res => {
-        if(res.status == 200) {
-          // this.metricsItemsColumns = res.data.items.map(item => ({
-          //   label: item.label,
-          //   value: item.name
-          // }))
-          this.metricsItemsColumns = res.data.items
-        } else {
-          this.$message.error(res.message);
-        }
-      })
-    },
-    closeIndicator(item) {
-      this.form.indicator = null
-      this.metricsItemsColumns = []
-      this.form.indicatorItem = []
-      this.form.orderItem = null
-    },
-    openIndicatorDialog() {
-      if(this.form.resourceClass == null || this.form.resourceClass == '') {
-        this.$message({
-          message: '请选择资源类型',
-          type: 'warning'
-        });
-        return
-      }
-      this.dialogIndicatorVisible = true
-      this.$nextTick(() => {
-        this.$refs.indicatorTable.reloadData()
-      })
-    },
-    confirmIndicator() {
-      let selection = this.$refs.indicatorTable.getSelection();
-      if(!selection || selection.length == 0) {
-        this.$message({
-          message: '请选择指标',
-          type: 'warning'
-        });
-        return
-      }
-      this.form.indicator = selection
-      if(this.form.indicator == null || this.form.indicator.id == null || this.form.indicator.id == '') {
-        this.metricsItemsColumns = []
-        this.form.indicatorItem = []
-        this.form.orderItem = null
-      } else {
-        this.metricsItemsColumns = []
-        this.form.indicatorItem = []
-        this.form.orderItem = null
-        this.getMetricsItems(this.form.indicator.id)
-      }
-      this.dialogIndicatorVisible = false
-    },
-    indicatorItemChange() {
-      if(this.form.indicatorItem.length <= 0) {
-        this.form.orderItem = null
-      } else {
-        if(this.form.orderItem == null) {
-          this.form.orderItem = this.form.indicatorItem[0]
-        } else {
-          if(this.form.indicatorItem.indexOf(this.form.orderItem) < 0) {
-            this.form.orderItem = this.form.indicatorItem[0]
-          }
-        }
-      }
-    },
+    // getMetricsItems(indicatorId) {
+    //   return metricsService.getMetrics(indicatorId).then(res => {
+    //     if(res.status == 200) {
+    //       // this.metricsItemsPage = res.data.items.map(item => ({
+    //       //   label: item.label,
+    //       //   value: item.name
+    //       // }))
+    //       this.metricsItemsPage = res.data.items
+    //     } else {
+    //       this.$message.error(res.message);
+    //     }
+    //   })
+    // },
+    // closeIndicator(item) {
+    //   this.form.indicator = ''
+    //   this.form.indicatorId = null
+    //   this.metricsItemsPage = []
+    //   this.form.indicatorItem = []
+    //   this.form.orderItem = null
+    // },
+    // indicatorItemChange() {
+    //   if(this.form.indicatorItem.length <= 0) {
+    //     this.form.orderItem = null
+    //   } else {
+    //     if(this.form.orderItem == null) {
+    //       this.form.orderItem = this.form.indicatorItem[0]
+    //     } else {
+    //       if(this.form.indicatorItem.indexOf(this.form.orderItem) < 0) {
+    //         this.form.orderItem = this.form.indicatorItem[0]
+    //       }
+    //     }
+    //   }
+    // },
     resourceChange(id, val) {
       console.log("🚀 ~ resourceChange ~ id, val:", id, val)
       if(id == null) {
         this.form.resourceClass = null
+        this.form.indicator = ''
+        this.form.indicatorId = null
+        this.form.metricsItemsPage = []
+        this.form.indicatorItem = []
+        this.form.orderItem = null
       } else {
         this.form.resourceClass = val.metaClass
+        // this.form.indicator = ''
+        // this.form.indicatorId = null
+        // this.form.metricsItemsPage = []
+        // this.form.indicatorItem = []
+        // this.form.orderItem = null
       }
     },
     getForm(callback) {
@@ -246,8 +230,48 @@ export default {
       })
     },
     loadIndicator(indicator){
-      console.log(indicator);
-      this.metricsItemsColumns = indicator.items
+      console.log('loadIndicator');
+      if(indicator != null) {
+        if(this.form.indicatorId == indicator.id) { // 指标没变
+          const metricsItemsPageCopy = JSON.parse(JSON.stringify(this.form.metricsItemsPage ))
+          this.form.metricsItemsPage = indicator.items
+          this.$nextTick(() => {
+            this.form.metricsItemsPage.forEach(item => {
+              const findItem = metricsItemsPageCopy.find(m => m.name == item.name)
+              if(findItem) {
+                item.alias = findItem.alias
+              } else {
+                item.alias = item.label
+              }
+              if(this.form.indicatorItem.includes(item.name)) {
+                this.$refs.indicatorItemTable.toggleRowSelection(item, true)
+              } else {
+                this.$refs.indicatorItemTable.toggleRowSelection(item, false)
+              }
+            })
+          })
+        } else {
+          this.form.indicatorId = indicator.id
+          this.form.metricsItemsPage = indicator.items
+          this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
+          this.$nextTick(() => {
+            this.form.metricsItemsPage.forEach(item => {
+              item.alias = item.label
+              this.$refs.indicatorItemTable.toggleRowSelection(item, true)
+            })
+          })
+        }
+      } else {
+          this.form.indicator = ''
+          this.form.indicatorId = null
+          this.form.metricsItemsPage = []
+          this.form.indicatorItem = []
+          this.form.orderItem = null
+      }
+    },
+    indicatorItemSelectChange(selection) {
+      console.log('indicatorItemSelectChange selection:', selection);
+      this.form.indicatorItem = selection.map(sel => sel.name)
     }
   },
 };
