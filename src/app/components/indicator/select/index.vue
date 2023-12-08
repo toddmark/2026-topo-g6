@@ -1,6 +1,5 @@
 <template>
-  <hite-select v-model="iValue" :options="options" :disabled="disabled" clearable :readonly="readonly" @change="onChange"
-    :first="true" :multiple="multiple">
+  <hite-select v-model="iValue" :options="options" clearable :readonly="readonly" :first="true" :multiple="multiple">
     <slot></slot>
   </hite-select>
 </template>
@@ -22,6 +21,9 @@ export default {
       type: Boolean,
       default: false,
     },
+    type: {
+      type: String,
+    },
     readonly: {
       type: Boolean,
       default: false
@@ -38,7 +40,6 @@ export default {
       handler(val) {
         this.loadIndicator(val);
       },
-      immediate: true
     },
     value: {
       handler(val) {
@@ -46,28 +47,35 @@ export default {
       },
       immediate: true,
     },
-    iValue: {
-      handler(val) {
-        this.emit("change", val);
-      },
-    },
+    // iValue: {
+    //   handler(val) {
+    //     this.emit("change", val);
+    //   },
+    // },
   },
   methods: {
     loadIndicator(meta) {
-      this.options.splice(0, this.options.length);
-      const config = { pageNum: 1, pageSize: 10000, selectClass: meta }
-      metricsService.queryMetricsList(config, true).then(res => {
-        if (res.status == 200) {
-          for(let ind of res.data){
-            this.options.push({value: ind.name, label: ind.label, indicator: ind});
-            this.$emit("load", ind);
-          }
-        } else {
-          this.$error("加载指标失败", res);
+      if (meta != null && meta != "") {
+        const config = { pageNum: 1, pageSize: 10000, selectClass: meta }
+        if (this.type == "collection" || this.type == "struct") {
+          config.filters = [this.__newFilter("type", "EQ", this.type)];
         }
-      }).catch(err => {
-        this.$error("加载指标失败", err);
-      })
+        metricsService.queryMetricsList(config, true).then(res => {
+          if (res.status == 200) {
+            this.options.splice(0, this.options.length);
+            for (let ind of res.data.rows) {
+              this.options.push({ value: ind.name, label: ind.label, indicator: ind });
+              this.$emit("load", ind);
+            }
+          } else {
+            this.$error("加载指标失败", res);
+          }
+        }).catch(err => {
+          this.$error("加载指标失败", err);
+        })
+      }else{
+        this.options.splice(0, this.options.length);
+      }
     },
   }
 }
