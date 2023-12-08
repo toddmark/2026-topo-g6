@@ -78,23 +78,23 @@ export default {
         this.options.splice(0, this.options.length);
       }
     },
-  },
-  emitLoad(){
-    if(this.iValue != null){
-      if(this.multiple == true){
-      }else{
-        if(this.iValue != ""){
-          let i = null;
-          for(let o of this.options){
-            if(this.iValue == o.name){
-              this.$emit("load", o.ind);
-              break;
+    emitLoad(){
+      if(this.iValue != null){
+        if(this.multiple == true){
+        }else{
+          if(this.iValue != ""){
+            let i = null;
+            for(let o of this.options){
+              if(this.iValue == o.value){
+                this.$emit("load", o.indicator);
+                break;
+              }
             }
           }
         }
       }
     }
-  }
+  },
 }
 </script>
 

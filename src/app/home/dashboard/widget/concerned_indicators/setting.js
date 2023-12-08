@@ -2,12 +2,14 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import metricsService from '@/api/monitor/metricsService.js';
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import indicatorSelect from "@/app/components/indicator/select/index.vue";
 
 export default {
   name: 'widgetSetting',
   components: {
     resourceMeta,
-    resourcePicker
+    resourcePicker,
+    indicatorSelect
   },
   props: {
     data: {
@@ -57,9 +59,6 @@ export default {
       dialogIndicatorVisible: false,
       tableConfig: {
         selectMode: 'single',
-        refresh: {
-          topics: "monitor_indicator"
-        },
         columns:[
           { name: "name", label: "指标标识", width:100},
           { name: "label", label: "指标名称", width:120, type:"template" }, 
@@ -74,6 +73,16 @@ export default {
       page: [],
       orderTypeOptions: [{label: '升序', value: 'asc'}, {label: '降序', value: 'desc'}],
       pageSizeOptions: [{label: '15条/页', value: 15 }, {label: '30条/页', value: 30 }, {label: '50条/页', value: 50 }, {label: '100条/页', value: 100 }],
+      indicatorItemTableConfig: {
+        selectMode: 'multi',
+        dragRow: true,
+        columns:[
+          { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
+          { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
+          { name: "alias", label: "别名", width:150, type:"input", sortable:false},
+        ],
+        sort: { column: 'updatedTime',order: 'desc'},
+      },
       metricsItemsColumns: []
     }
   },
@@ -131,7 +140,7 @@ export default {
       }
     },
     resourceClassChange() {
-      this.form.resourceId = null
+      // this.form.resourceId = null
       this.form.indicator = null
       this.metricsItemsColumns = []
       this.form.indicatorItem = []
@@ -153,12 +162,13 @@ export default {
       })
     },
     getMetricsItems(indicatorId) {
-      metricsService.getMetrics(indicatorId).then(res => {
+      return metricsService.getMetrics(indicatorId).then(res => {
         if(res.status == 200) {
-          this.metricsItemsColumns = res.data.items.map(item => ({
-            label: item.label,
-            value: item.name
-          }))
+          // this.metricsItemsColumns = res.data.items.map(item => ({
+          //   label: item.label,
+          //   value: item.name
+          // }))
+          this.metricsItemsColumns = res.data.items
         } else {
           this.$message.error(res.message);
         }
@@ -218,6 +228,14 @@ export default {
         }
       }
     },
+    resourceChange(id, val) {
+      console.log("🚀 ~ resourceChange ~ id, val:", id, val)
+      if(id == null) {
+        this.form.resourceClass = null
+      } else {
+        this.form.resourceClass = val.metaClass
+      }
+    },
     getForm(callback) {
       this.$refs.form.validate((valid) => {
         if (valid) {
@@ -227,5 +245,9 @@ export default {
         }
       })
     },
+    loadIndicator(indicator){
+      console.log(indicator);
+      this.metricsItemsColumns = indicator.items
+    }
   },
 };

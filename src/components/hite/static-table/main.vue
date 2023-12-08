@@ -18,11 +18,16 @@
         :row-class-name="config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'"
         cell-class-name="cellClassName" :class="['static-table-wrapper', { 'no-hover': noHover }]"
         :span-method="config.spanMethod" v-if="config.columns && config.columns.length > 0">
+        <template v-if="config.dragRow">
+          <el-table-column label="" width="50" align="center">
+            <i class="iconfont column-drag-row">&#xe694;</i>
+          </el-table-column>
+        </template>
         <template v-if="config.showIndex">
           <el-table-column type="index" width="60" label="序号"></el-table-column>
         </template>
         <template v-if="!readonly">
-          <el-table-column type="selection" fixed="left" label width="50" align="center"
+          <el-table-column type="selection" :fixed="config.dragRow? false: 'left'" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
           </el-table-column>
           <!-- <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
@@ -131,7 +136,11 @@
 
 <style lang="scss">
 .static-table-container {
-
+  .column-drag-row {
+    font-size: 16px;
+    color: var(--table-column-drag-row-color);
+    cursor: move;
+  }
   .el-table__body tr.hover-row>td,
   .el-table__body tr.hover-row.current-row>td,
   .el-table__body tr.hover-row.el-table__row--striped>td,

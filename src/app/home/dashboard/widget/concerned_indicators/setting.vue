@@ -31,33 +31,47 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
+                    <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
+                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" @change="resourceChange" :show-para="true"></resource-picker>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.resourceId != null">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
+                        :disabled="form.resourceId != -1"
                         @change="resourceClassChange"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-picker>
-                    </hite-form-item>
-                  </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="12">
                     <hite-form-item label="指标" prop="indicator">
-                      <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
+                      <indicator-select v-model="form.indicatorName" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
+                      <!-- <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
-                      </hite-reference>
+                      </hite-reference> -->
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                </hite-row>
+                <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
+                  <hite-col :span="24">
                     <hite-form-item label="指标项" prop="indicatorItem">
-                      <hite-select v-model="form.indicatorItem" :options="metricsItemsColumns" multiple @change="indicatorItemChange"></hite-select>
+                      <!-- <hite-select v-model="form.indicatorItem" :options="metricsItemsColumns" multiple @change="indicatorItemChange"></hite-select> -->
+                    
+                      <hite-static-table
+                          ref="indicatorItemTable"
+                          :value="metricsItemsColumns"
+                          :config="indicatorItemTableConfig"
+                        >
+                        <template v-slot:row="data">
+     
+                        </template>
+                      </hite-static-table>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

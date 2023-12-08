@@ -1,5 +1,6 @@
 
 import Vue from "vue";
+import Sortable from "sortablejs";
 
 export default {
   name: "HiteStaticTable",
@@ -350,6 +351,20 @@ export default {
         return 'headerCellClassNameDis'
       }
       return 'headerCellClassName'
+    },
+    rowDrag() {
+      const tbody = this.$refs.table.$el.querySelector('.el-table__body-wrapper tbody')
+      new Sortable(tbody, {
+        handle: '.column-drag-row',
+        animation: 200,
+        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        // onEnd: ({ newIndex, oldIndex }) => {
+        //   console.log('newIndex, oldIndex:', newIndex, oldIndex);
+        //   if (newIndex == oldIndex) return
+        //   // const currRow = this.value.splice(oldIndex, 1)[0]
+        //   // this.value.splice(newIndex, 0, currRow)
+        // }
+      })
     }
   },
   computed: {
@@ -401,6 +416,9 @@ export default {
     },
   },
   mounted() {
+    if(this.config.dragRow) {
+      this.rowDrag()
+    }
   },
   watch: {
     value: {
