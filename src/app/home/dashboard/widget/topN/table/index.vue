@@ -8,8 +8,8 @@
           :config="tableConfig"
         >
           <template v-slot:row="data">
-            <template v-if="data.column.name == 'value'">
-              <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
+            <template v-if="data.column.type == 'template'">
+              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
               <span v-else>{{ data.row.value }}</span>
             </template>
           </template>
@@ -49,6 +49,7 @@
         page: [],
         showTable: true,
         unit: '',
+        showType: 'progress'
       }
     },
     mounted() {
@@ -76,13 +77,19 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
+            const orderItem = this.settingData.metricsItemsPage.find(mi => mi.name === this.settingData.orderItem)
+            if(orderItem && orderItem.unit =='%' && this.settingData.showType == 'progress') {
+              this.showType = 'progress'
+            } else {
+              this.showType = 'number'
+            }
             this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
               const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
               return {
                 name: col, 
                 label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
                 width: 100,
-                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
+                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': metricsItem && metricsItem.unit && metricsItem.unit == '%'? 'template': 'String',
                 enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
                 sortable:"auto"
               }
