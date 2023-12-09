@@ -4,9 +4,8 @@
       <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
-          :value="form"
+          :value="page"
           :config="tableConfig"
-          v-if="showTable"
         >
           <template v-slot:row="data">
             <template v-if="data.column.name == 'value'">
@@ -37,17 +36,17 @@
     },
     data() {
       return {
-        form: null,
         isBeeper: false,
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "label", label: "名称", width:120, sortable:"auto" },
-            { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
+            // { name: "label", label: "名称", width:120, sortable:"auto" },
+            // { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
           ],
           tableHeight: undefined,
           showIndex: true,
         },
+        page: [],
         showTable: true,
         unit: '',
       }
@@ -71,20 +70,28 @@
           resourceIds: this.settingData.resourceIds,
           config: this.settingData,
           indicator: this.settingData.indicator,
-          indicatorItem: this.settingData.indicatorItem,
+          indicatorItem: this.settingData.indicatorItem.join(','),
           topN: this.settingData.topN,
+          orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            this.form = res.data[0].list != null? res.data[0].list: []
-            this.unit = res.data[0].unit
-            this.showTable = false
-            if(this.unit != null && this.unit != '' && this.unit != '%') {
-              this.tableConfig.columns[1].label = '值(' + this.unit + ')'
-            }
-            this.$nextTick(() => {
-              this.showTable = true
+            this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
+              const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
+              return {
+                name: col, 
+                label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
+                width: 100,
+                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
+                enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
+                sortable:"auto"
+              }
             })
+            if(res.data[0].objectList != null) {
+              this.page = res.data[0].objectList
+            } else {
+              this.page = []
+            }
           } else {
             this.$refs.errNotice.open(res.message)
           }

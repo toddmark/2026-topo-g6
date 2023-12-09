@@ -39,20 +39,16 @@
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="form.resourceClass != null && form.resourceClass != ''">
                     <hite-form-item label="资源" prop="resourceIds">
-                      <resource-picker v-model="resourceIdArr" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''" :multiple="true" @change="resourceIdArrChange"></resource-picker>
+                      <resource-picker v-model="resourceIdArr" :meta="form.resourceClass" @change="resourceChange" :show-para="false" :multiple="true"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="12">
-                    <hite-form-item label="性能指标项" prop="indicatorItem">
-                      <hite-input :value="form.indicatorItemLabel" placeholder="请选择" readonly>
-                        <div class="append-icon" slot="append" @click="openIndicatorItemDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                        </div>
-                      </hite-input>
+                    <hite-form-item label="指标" prop="indicator">
+                      <indicator-select v-model="form.indicator" :meta="form.resourceClass" @load="loadIndicator" type="struct"></indicator-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -61,53 +57,45 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
+                  <hite-col :span="24">
+                    <hite-form-item label="性能指标项" prop="indicatorItem">
+                      <!-- <hite-input :value="form.indicatorItemLabel" placeholder="请选择" readonly>
+                        <div class="append-icon" slot="append" @click="openIndicatorItemDialog">
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                        </div>
+                      </hite-input> -->
+                      <hite-static-table
+                          ref="indicatorItemTable"
+                          :value="form.metricsItemsPage"
+                          :config="indicatorItemTableConfig"
+                          @onManualSelectChange="indicatorItemSelectChange"
+                          @rank-change="rankChange"
+                        >
+                      </hite-static-table>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="展示类型" prop="showType">
-                      <el-radio-group v-model="form.showType">
-                        <el-radio label="1">
-                          <div class="show-type-icon">
-                            <svg-icon icon-class="wd-table" style="width: 20px; height: 20px; vertical-align: text-top;" />
-                          </div>
-                        </el-radio>
-                        <el-radio label="2">
-                          <div class="show-type-icon">
-                            <svg-icon icon-class="wd-bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
-                          </div>
-                        </el-radio>
-                        <el-radio label="3">
-                          <div class="show-type-icon">
-                            <svg-icon icon-class="wd-horizon_bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
-                          </div>
-                        </el-radio>
-                        <el-radio label="4">
-                          <div class="show-type-icon">
-                            <svg-icon icon-class="wd-pie" style="width: 20px; height: 20px; vertical-align: text-top;" />
-                          </div>
-                        </el-radio>
-                        <el-radio label="5">
-                          <div class="show-type-icon">
-                            <svg-icon icon-class="wd-line" style="width: 20px; height: 20px; vertical-align: text-top;" />
-                          </div>
-                        </el-radio>
-                      </el-radio-group>
+                    <hite-form-item label="默认排序" prop="orderItem">
+                      <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="排列顺序" prop="orderType">
+                    <hite-form-item label="排序方式" prop="orderType">
                       <hite-radio-group v-model="form.orderType" :options="orderTypeOptions">
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.showType === '2' || form.showType === '3' || form.showType === '4' || form.showType === '5'">
+                <hite-row v-if="orderItemUnit">
                   <hite-col :span="12">
-                    <hite-form-item label="图形属性">
-                      <hite-checkbox-group v-model="form.graphProps">
-                        <hite-checkbox label="showUnit">单位</hite-checkbox>
-                        <hite-checkbox label="showLegend" v-if="form.showType != '2' && form.showType != '3' && form.showType != '5'">图例</hite-checkbox>
-                        <hite-checkbox label="showTag">标签</hite-checkbox>
-                      </hite-checkbox-group>
+                    <hite-form-item label="展示效果">
+                      <el-radio-group v-model="form.showType">
+                        <el-radio label="progress">进度条</el-radio>
+                        <el-radio label="number">数值</el-radio>
+                      </el-radio-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -117,26 +105,6 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="性能指标项" :visible.sync="newMetricsVisible" width="560px">
-      <div class="dialog-wrapper">
-        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="newMetricsForm" class="dialog-form">
-          <hite-row>
-            <hite-form-item label="指标" prop="indicator">  
-              <hite-select v-model="newMetricsForm.indicator" :options="indicatorOptions" @change="indicatorChange"></hite-select>
-            </hite-form-item>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="指标项" prop="indicatorItem">
-              <hite-select v-model="newMetricsForm.indicatorItem" :options="metricsItemsColumns"  @change="indicatorItemChange"></hite-select>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="newMetricsVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 
