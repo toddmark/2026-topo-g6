@@ -46,7 +46,6 @@ export default {
       handler(val) {
         this.iValue = val;
       },
-      immediate: true,
     },
     iValue: {
       handler(val) {
@@ -68,7 +67,7 @@ export default {
             for (let ind of res.data.rows) {
               this.options.push({ value: ind.name, label: ind.label, indicator: ind });
             }
-            this.emitLoad();
+            this.emitLoad(true);
           } else {
             this.$error("加载指标失败", res);
           }
@@ -79,19 +78,19 @@ export default {
         this.options.splice(0, this.options.length);
       }
     },
-    emitLoad(){
+    emitLoad(first){
       if(this.iValue != null && this.iValue != ""){
         if(this.multiple == true){
         }else{
           for(let o of this.options){
             if(this.iValue == o.value){
-              this.$emit("load", o.indicator);
+              this.$emit("load", o.indicator, first);
               break;
             }
           }
         }
       } else { // 清空
-        this.$emit("load", null);
+        this.$emit("load", null, first);
       }
     }
   },

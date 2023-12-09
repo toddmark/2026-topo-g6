@@ -50,19 +50,12 @@
                   <hite-col :span="12">
                     <hite-form-item label="指标" prop="indicator">
                       <indicator-select v-model="form.indicator" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
-                      <!-- <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
-                        <div class="append-icon" @click="openIndicatorDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                        </div>
-                      </hite-reference> -->
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="24">
                     <hite-form-item label="指标项" prop="indicatorItem">
-                      <!-- <hite-select v-model="form.indicatorItem" :options="metricsItemsPage" multiple @change="indicatorItemChange"></hite-select> -->
-                    
                       <hite-static-table
                           ref="indicatorItemTable"
                           :value="form.metricsItemsPage"

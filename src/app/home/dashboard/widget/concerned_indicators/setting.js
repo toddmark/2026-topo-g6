@@ -78,8 +78,8 @@ export default {
         selectMode: 'multi',
         dragRow: true,
         columns:[
-          { name: "name", label: "指标项标识", width: 100, type: 'input', sortable: false },
-          { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
+          { name: "name", label: "指标项标识", width: 100, sortable: false },
+          { name: "label", label: "指标项名称", width: 100, sortable: false },
           { name: "alias", label: "别名", width:150, type:"input", sortable:false},
         ],
         sort: { column: 'updatedTime',order: 'desc'},
@@ -148,13 +148,7 @@ export default {
         // }
       } else {
         this.form.id = this.localData.config.id
-        widgetService.queryWidgetById(this.localData.config.id).then(res => {
-          if(res.status == 200) {
-            this.form.label = res.data? res.data.label: ''
-          } else {
-            this.$message.error(res.message);
-          }
-        })
+        this.form.label = this.localData.label
       }
     },
     resourceClassChange() {
@@ -203,7 +197,6 @@ export default {
     //   }
     // },
     resourceChange(id, val) {
-      console.log("🚀 ~ resourceChange ~ id, val:", id, val)
       if(id == null) {
         this.form.resourceClass = null
         this.form.indicator = ''
@@ -229,20 +222,20 @@ export default {
         }
       })
     },
-    loadIndicator(indicator){
-      console.log('loadIndicator');
+    loadIndicator(indicator, first){
+      console.log('loadIndicator indicator, first:',indicator, first );
       if(indicator != null) {
-        if(this.form.indicatorId == indicator.id) { // 指标没变
-          const metricsItemsPageCopy = JSON.parse(JSON.stringify(this.form.metricsItemsPage ))
-          this.form.metricsItemsPage = indicator.items
+        if(this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
+          // const metricsItemsPageCopy = JSON.parse(JSON.stringify(this.form.metricsItemsPage ))
+          // this.form.metricsItemsPage = indicator.items
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
-              const findItem = metricsItemsPageCopy.find(m => m.name == item.name)
-              if(findItem) {
-                item.alias = findItem.alias
-              } else {
-                item.alias = item.label
-              }
+              // const findItem = metricsItemsPageCopy.find(m => m.name == item.name)
+              // if(findItem) {
+              //   item.alias = findItem.alias
+              // } else {
+              //   item.alias = item.label
+              // }
               if(this.form.indicatorItem.includes(item.name)) {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, true)
               } else {
@@ -250,7 +243,7 @@ export default {
               }
             })
           })
-        } else {
+        } else if(this.form.indicatorId != indicator.id) {
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
