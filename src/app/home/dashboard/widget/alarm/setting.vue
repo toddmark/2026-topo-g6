@@ -30,19 +30,20 @@
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-col :span="12">
+                  <hite-col :span="24">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
                         multiple
-                        @change="resourceClassChange"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="选择资源" prop="resourceId">
-                      <!-- <resource-picker v-model="form.resourceId" :meta="form.resourceClass" :readonly="form.resourceClass == null || form.resourceClass == ''"></resource-picker> -->
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
+                    <hite-form-item label="资源" prop="resourceId">
+                      <resource-picker v-model="form.resourceId" :meta="root" multiple></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

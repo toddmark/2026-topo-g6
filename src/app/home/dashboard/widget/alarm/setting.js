@@ -41,7 +41,6 @@ export default {
         //   { required: true, message: '请选择资源', trigger: 'change' }
         // ],
       },
-      page: [],
     }
   },
   created() {
@@ -66,13 +65,7 @@ export default {
         this.form.resourceId = this.localData.config.resourceId
       } else {
         this.form.id = this.localData.config.id
-        widgetService.queryWidgetById(this.localData.config.id).then(res => {
-          if(res.status == 200) {
-            this.form.label = res.data? res.data.label: ''
-          } else {
-            this.$message.error(res.message);
-          }
-        })
+        this.form.label = this.localData.label
       }
     },
     getForm(callback) {
@@ -83,9 +76,6 @@ export default {
           callback(null);
         }
       })
-    },
-    resourceClassChange() {
-      this.form.resourceId = ''
     },
   },
 };

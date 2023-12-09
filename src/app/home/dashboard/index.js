@@ -300,6 +300,10 @@ export default {
     addWidget() {
       this.dialogAddWidgetVisible = true
     },
+    closeDialogAddWidget() {
+      this.dialogAddWidgetVisible = false
+      this.widgetTableConfig.pageNum = 1
+    },
     copyWidget(item) {
       let maxY = 0
       this.widgets.forEach(w => {
@@ -363,6 +367,7 @@ export default {
       }
       this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
+      this.widgetTableConfig.pageNum = 1
       this.beChanged = true
       this.$nextTick(() => {
         this.settingWidget(tempItem)
