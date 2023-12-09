@@ -63,6 +63,7 @@ export default {
       } else {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
+      }
     },
     getForm(callback) {
       this.$refs.form.validate((valid) => {
