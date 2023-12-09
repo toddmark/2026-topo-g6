@@ -22,20 +22,20 @@
         <div class="action-box-view-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <div class="img-icon" title="编辑" @click="editDashboard">
-              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe68a;</i>
+              <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe68a;</i>
             </div>
           </div>
         </div>
         <div class="action-box-edit-wrapper" v-else-if="state === 'edit' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <div class="img-icon" title="返回" @click="goback">
-              <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
+              <svg-icon icon-class="backup" style="width: 22px; height: 22px;" class-name="backup" />
             </div>
             <div class="img-icon" title="保存" @click="save">
-              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe67f;</i>
+              <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe67f;</i>
             </div>
             <div class="img-icon" title="添加面板" @click="addWidget">
-              <svg-icon icon-class="add-widget" style="width: 24px; height: 24px;" class-name="add-widget" />
+              <svg-icon icon-class="add-widget" style="width: 22px; height: 22px;" class-name="add-widget" />
             </div>
           </div>
         </div>
@@ -246,7 +246,7 @@
         }
         .img-icon {
           display: inline-block;
-          line-height: 24px;
+          line-height: 22px;
           width: 24px;
           height: 24px;
           text-align: center;
@@ -279,7 +279,7 @@
           }
           .img-icon {
             display: inline-block;
-            line-height: 24px;
+            line-height: 22px;
             width: 24px;
             height: 24px;
             text-align: center;
