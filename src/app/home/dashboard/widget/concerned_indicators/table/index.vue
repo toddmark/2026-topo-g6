@@ -54,7 +54,6 @@
     },
     data() {
       return {
-        form: null,
         isBeeper: false,
         tableConfig: {
           selectMode: false,
@@ -94,26 +93,22 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            if(res.data[0].propertyObject != null) {
-              this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
-                const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
-                return {
-                  name: col, 
-                  // label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
-                  label: metricsItem.alias, 
-                  width: 100,
-                  type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
-                  enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
-                  sortable:"auto"
-                }
-              })
+            this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
+              const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
+              return {
+                name: col, 
+                // label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
+                label: metricsItem.alias, 
+                width: 100,
+                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
+                enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
+                sortable:"auto"
+              }
+            })
+            if(res.data[0].objectList != null) {
               this.page = res.data[0].objectList
               this.pageCopy = JSON.parse(JSON.stringify(this.page))
               this.tableConfig.total = this.page.length
-              // this.tableConfig.sort = { column: this.settingData.orderItem? this.settingData.orderItem: this.tableConfig.columns[0].name, order: this.settingData.orderType? this.settingData.orderType: 'asc'}
-              // this.orderColName = this.settingData.orderItem? this.settingData.orderItem: this.tableConfig.columns[0].name
-              // this.orderRank = this.settingData.orderType? this.settingData.orderType: 'asc'
-              // this.orderPage(this.orderColName, this.orderRank)
             } else {
               this.page = []
               this.pageCopy = []

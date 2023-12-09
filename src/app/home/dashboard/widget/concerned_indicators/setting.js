@@ -1,6 +1,4 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import metricsService from '@/api/monitor/metricsService.js';
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import indicatorSelect from "@/app/components/indicator/select/index.vue";
 
@@ -149,16 +147,11 @@ export default {
       }
     },
     resourceClassChange() {
-      // this.form.resourceId = null
       this.form.indicator = ''
       this.form.indicatorId = null
       this.form.metricsItemsPage = []
       this.form.indicatorItem = []
       this.form.orderItem = null
-    },
-    rankChange() {
-      const originIndexs = JSON.parse(JSON.stringify(this.form.indicatorItem))
-      this.form.indicatorItem = this.form.metricsItemsPage.filter(m => originIndexs.includes(m.name)).map(item => item.name)
     },
     resourceChange(id, val) {
       if(id == null) {
@@ -184,17 +177,7 @@ export default {
         // this.form.orderItem = null
       }
     },
-    getForm(callback) {
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          callback(this.form)
-        } else {
-          callback(null);
-        }
-      })
-    },
     loadIndicator(indicator, first){
-      console.log('loadIndicator indicator, first:',indicator, first );
       if(indicator != null) {
         if(this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
           this.$nextTick(() => {
@@ -227,6 +210,20 @@ export default {
     },
     indicatorItemSelectChange(selection) {
       this.form.indicatorItem = selection.map(sel => sel.name)
-    }
+    },
+    rankChange() {
+      const originIndexs = JSON.parse(JSON.stringify(this.form.indicatorItem))
+      this.form.indicatorItem = this.form.metricsItemsPage.filter(m => originIndexs.includes(m.name)).map(item => item.name)
+    },
+    getForm(callback) {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          callback(this.form)
+        } else {
+          callback(null);
+        }
+      })
+    },
+    
   },
 };
