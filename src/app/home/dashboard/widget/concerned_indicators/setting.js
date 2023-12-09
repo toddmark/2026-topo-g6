@@ -143,9 +143,6 @@ export default {
             }
           })
         })
-        // if(this.form.indicator != null) {
-        //   this.getMetricsItems(this.form.indicator.id)
-        // }
       } else {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
@@ -163,41 +160,15 @@ export default {
       const originIndexs = JSON.parse(JSON.stringify(this.form.indicatorItem))
       this.form.indicatorItem = this.form.metricsItemsPage.filter(m => originIndexs.includes(m.name)).map(item => item.name)
     },
-    // getMetricsItems(indicatorId) {
-    //   return metricsService.getMetrics(indicatorId).then(res => {
-    //     if(res.status == 200) {
-    //       // this.metricsItemsPage = res.data.items.map(item => ({
-    //       //   label: item.label,
-    //       //   value: item.name
-    //       // }))
-    //       this.metricsItemsPage = res.data.items
-    //     } else {
-    //       this.$message.error(res.message);
-    //     }
-    //   })
-    // },
-    // closeIndicator(item) {
-    //   this.form.indicator = ''
-    //   this.form.indicatorId = null
-    //   this.metricsItemsPage = []
-    //   this.form.indicatorItem = []
-    //   this.form.orderItem = null
-    // },
-    // indicatorItemChange() {
-    //   if(this.form.indicatorItem.length <= 0) {
-    //     this.form.orderItem = null
-    //   } else {
-    //     if(this.form.orderItem == null) {
-    //       this.form.orderItem = this.form.indicatorItem[0]
-    //     } else {
-    //       if(this.form.indicatorItem.indexOf(this.form.orderItem) < 0) {
-    //         this.form.orderItem = this.form.indicatorItem[0]
-    //       }
-    //     }
-    //   }
-    // },
     resourceChange(id, val) {
       if(id == null) {
+        this.form.resourceClass = null
+        this.form.indicator = ''
+        this.form.indicatorId = null
+        this.form.metricsItemsPage = []
+        this.form.indicatorItem = []
+        this.form.orderItem = null
+      } else if(id == -1) {
         this.form.resourceClass = null
         this.form.indicator = ''
         this.form.indicatorId = null
@@ -226,16 +197,8 @@ export default {
       console.log('loadIndicator indicator, first:',indicator, first );
       if(indicator != null) {
         if(this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
-          // const metricsItemsPageCopy = JSON.parse(JSON.stringify(this.form.metricsItemsPage ))
-          // this.form.metricsItemsPage = indicator.items
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
-              // const findItem = metricsItemsPageCopy.find(m => m.name == item.name)
-              // if(findItem) {
-              //   item.alias = findItem.alias
-              // } else {
-              //   item.alias = item.label
-              // }
               if(this.form.indicatorItem.includes(item.name)) {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, true)
               } else {
@@ -263,7 +226,6 @@ export default {
       }
     },
     indicatorItemSelectChange(selection) {
-      console.log('indicatorItemSelectChange selection:', selection);
       this.form.indicatorItem = selection.map(sel => sel.name)
     }
   },
