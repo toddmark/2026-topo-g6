@@ -75,6 +75,7 @@ export default {
       indicatorItemTableConfig: {
         selectMode: 'multi',
         dragRow: true,
+        rowKey: 'name',
         columns:[
           { name: "name", label: "指标项标识", width: 100, sortable: false },
           { name: "label", label: "指标项名称", width: 100, sortable: false },

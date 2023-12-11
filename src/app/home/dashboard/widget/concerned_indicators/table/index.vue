@@ -93,10 +93,9 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
-              const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
+            this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
               return {
-                name: col, 
+                name: metricsItem.name, 
                 // label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
                 label: metricsItem.alias, 
                 width: 100,
@@ -104,6 +103,7 @@
                 enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
                 sortable:"auto"
               }
+
             })
             if(res.data[0].objectList != null) {
               this.page = res.data[0].objectList
@@ -120,15 +120,6 @@
           }
         })
       },
-      // getMetricsItems(indicatorId) {
-      //   return metricsService.getMetrics(indicatorId).then(res => {
-      //     if(res.status == 200) {
-      //       this.metricsItems = res.data.items
-      //     } else {
-      //       this.$refs.errNotice.open(res.message)
-      //     }
-      //   })
-      // },
       sortChange(sort) {
         if(!sort) {
           return

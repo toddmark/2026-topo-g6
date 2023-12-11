@@ -364,15 +364,17 @@ export default {
         easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
         onEnd: ({ newIndex, oldIndex }) => {
           if (newIndex == oldIndex) return
-          let arr = JSON.parse(JSON.stringify(this.value))
-          const currRow = arr.splice(oldIndex, 1)[0]
-          arr.splice(newIndex, 0, currRow)
-          this.$nextTick(() => { // 必须，不然表格展示值和真实数据可能不一致
-            for(let i = 0; i < this.value.length; i++ ) {
-              this.value[i] = arr[i]
-            }
-            this.$emit('rank-change')
-          })
+          // debugger;
+          // let arr = JSON.parse(JSON.stringify(this.value))
+          const currRow = this.value.splice(oldIndex, 1)[0]
+          this.value.splice(newIndex, 0, currRow)
+          // this.$nextTick(() => { // 必须，不然表格展示值和真实数据可能不一致
+          //   for(let i = 0; i < this.value.length; i++ ) {
+          //     this.value[i] = arr[i]
+          //   }
+          //   this.$emit('rank-change')
+          // })
+          console.log('rowDrag this.value:', this.value);
         }
       })
     }
@@ -386,6 +388,9 @@ export default {
     //   });
     //   return v ? ipAdress.join('.') : ''
     // },
+    rowKey(){
+      return this.config.rowKey != null && this.config.rowKey != ''? this.config.rowKey: "id";
+    },
     actionWidth() {
       let res = 80;
       if (this.config.operation != null) {

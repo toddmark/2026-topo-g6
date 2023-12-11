@@ -129,7 +129,6 @@ export default {
             value: r.name,
             label: '[' + r.name + '][' + r.label + ']',
           }))
-          console.log('this.indicatorOptions:', this.indicatorOptions);
         } else {
           this.$message.error(res.message);
         }

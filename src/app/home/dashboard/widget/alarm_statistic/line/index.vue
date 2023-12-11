@@ -78,7 +78,6 @@
                 show: true,
                 trigger: 'axis',
                 formatter: function(params) {
-                  console.log('tooltip params:', params);
                   if(params == null || params.length == 0) {
                     return ''
                   }
