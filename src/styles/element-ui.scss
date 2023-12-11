@@ -45,7 +45,7 @@
 
   .el-collapse-item {
     border: 1px solid var(--el-collapse-item-border-color);
-    border-radius: 8px;
+    border-radius: 4px;
 
     &:not(:first-child) {
       margin-top: 5px;
@@ -53,18 +53,20 @@
   }
 
   .el-collapse-item__header {
-    height: 48px;
+    height: 36px;
+    line-height: 36px;
     background: var(--el-collapse-item__header-bg);
     border: 0 none;
-    border-radius: 8px 8px 0 0;
+    border-radius: 4px 4px 4px 4px;
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--basic-font-color);
     padding-left: 20px;
     position: relative;
 
     &.is-active {
-      border-bottom: 1px solid var(--el-collapse-item__header-border-color);
+      // border-bottom: 1px solid var(--el-collapse-item__header-border-color);
+      border-radius: 4px 4px 0 0;
     }
 
     &::before {
@@ -85,6 +87,7 @@
 
   .el-collapse-item__wrap {
     border-bottom: 0 none;
+    border-top: 1px solid var(--el-collapse-item__header-border-color);
     background: var(--basic-bg-color);
     border-radius: 0 0 8px 8px;
 
