@@ -47,11 +47,7 @@
                     <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" placeholder="请选择">
                         <div class="append-icon" slot="append" @click="openReportTemplateDialog">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-input>
                       <input v-model="form.reportTemplateId" type="hidden" />
@@ -74,21 +70,6 @@
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12" v-if="form.mode == 2">
-                    <hite-form-item label="定时设置">
-                      <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
-                        <div class="append-icon" slot="append" @click="cronPopover=true">
-                          <svg-icon
-                            icon-class="select"
-                            style="width: 16px; height: 16px"
-                            class-name="icon-search"
-                          />
-                        </div>
-                      </hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="输出类型" prop="reportType">
                       <hite-checkbox-group v-model="outerExportType">
@@ -97,6 +78,17 @@
                         <hite-checkbox label="EXCEL">Excel</hite-checkbox>
                         <hite-checkbox label="PDF">PDF</hite-checkbox>
                       </hite-checkbox-group>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.mode == 2">
+                  <hite-col :span="12">
+                    <hite-form-item label="定时设置">
+                      <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
+                        <div class="append-icon" slot="append" @click="cronPopover=true">
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                        </div>
+                      </hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

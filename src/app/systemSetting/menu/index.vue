@@ -96,7 +96,7 @@
                         </hite-input>
                         <hite-input :value="dashboardLabel" readonly="readonly" placeholder="请选择" v-else>
                           <div class="append-icon" slot="append" @click="openDashBoard">
-                            <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+                            <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                           </div>
                         </hite-input>
                       </hite-form-item>
@@ -136,10 +136,10 @@
         <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="预览" :visible.sync="dialogReviewVisible" width="80%" height="80%">
-      <div class="dialog-wrapper preview-dialog-wrapper">
+    <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%">
+      <div class="dialog-wrapper">
         <div class="dialog-table">
-          <iframe :src="form.path" style="height: 100%; width: 100%" />
+          <iframe :src="iframeSrc" style="height: 100%; width: 100%" />
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -359,10 +359,22 @@
   }
 }
 
-.preview-dialog-wrapper {
-  height: 50vh;
-  .dialog-table {
-    height: 100%;
+.systemSetting-menu-preview-dialog {
+  .el-dialog {
+    margin-top: 15vh !important;
+    height: 70vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .el-dialog__body {
+    flex: 1;
+    .dialog-wrapper {
+      height: 100%;
+      .dialog-table {
+        height: 100%;
+      }
+    }
   }
 }
 </style>

@@ -197,7 +197,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false">
+    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false" :append-to-body="false">
       <div class="dialog-wrapper">
         <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" :disabled="started" class="dialog-form">
           <hite-row>
@@ -215,50 +215,34 @@
           <hite-row>
             <el-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress">
-                <hite-ip-range v-model="testForm.ipAddress" modes="ip" default-mode="ip"></hite-ip-range>
-              </hite-form-item>
-            </el-col>
-            <el-col :span="12">
-              <hite-form-item label="访问凭据">
-                <hite-reference :items="visitKeyItems" paramKey="id" paramLabel="name" @closeItem="closeVisitKey" placeholder="请选择">
-                  <div class="append-icon" @click="dialogVisitKeyVisible=true">
-                    <svg-icon
-                      icon-class="select"
-                      style="width: 16px; height: 16px"
-                      class-name="icon-search"
-                    />
+                <hite-input v-model="testForm.ipAddress" placeholder="请输入">
+                  <div class="append-icon" slot="append" @click="openResourceDialog">
+                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                   </div>
-                </hite-reference>
+                </hite-input>
               </hite-form-item>
             </el-col>
-          </hite-row>
-          <hite-row>
             <el-col :span="12">
               <hite-form-item label="协议类型" prop="version">
-                <hite-select
-                  v-model="testForm.version"
-                  @change="versionChange"
-                  :options="[{
-                    label: 'V1',
-                    value: 1
-                  }, {
-                    label: 'V2C',
-                    value: 2
-                  }, {
-                    label: 'V3',
-                    value: 3
-                  }]"
-                ></hite-select>
-              </hite-form-item>
-            </el-col>
-            <el-col :span="12">
-              <hite-form-item label="方式">
-                <hite-radio-group v-model="testForm.handlerType" @change="handlerTypeChange">
-                  <hite-radio :label="1">获取</hite-radio>
-                  <hite-radio :label="2">获取下一个</hite-radio>
-                  <hite-radio :label="3">获取表</hite-radio>
-                  <hite-radio :label="4">设置</hite-radio>
-                </hite-radio-group>
+                <div style="display: flex; justify-content: flex-start; align-items: center;">
+                  <hite-select
+                    v-model="testForm.version"
+                    @change="versionChange"
+                    :options="[{
+                      label: 'V1',
+                      value: 1
+                    }, {
+                      label: 'V2C',
+                      value: 2
+                    }, {
+                      label: 'V3',
+                      value: 3
+                    }]"
+                  ></hite-select>
+                  <div class="visitKey-btn" @click="dialogVisitKeyVisible=true">
+                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                  </div>
+                </div>
               </hite-form-item>
             </el-col>
           </hite-row>
@@ -340,7 +324,6 @@
                 ></hite-select>
               </hite-form-item>
             </hite-col>
-            
             <hite-col :span="12">
               <hite-form-item label="加密密码" prop="snmpV3Param.privPass">
                 <hite-input
@@ -382,9 +365,21 @@
                 ></hite-input>
               </hite-form-item>
             </el-col>
+          </hite-row>
+          <hite-row>
+            <el-col :span="12">
+              <hite-form-item label="执行命令">
+                <hite-radio-group v-model="testForm.handlerType" @change="handlerTypeChange">
+                  <hite-radio :label="1">Get</hite-radio>
+                  <hite-radio :label="2">Get Next</hite-radio>
+                  <hite-radio :label="3">Table View</hite-radio>
+                  <hite-radio :label="4">Set</hite-radio>
+                </hite-radio-group>
+              </hite-form-item>
+            </el-col>
             <el-col :span="12">
               <hite-form-item label="采集器" prop="appId">
-                <sampling-select v-model="testForm.appId"/>
+                <sampling-select v-model="testForm.appId" v-if="dialogTestVisible"/>
               </hite-form-item>
             </el-col>
           </hite-row>
@@ -469,14 +464,32 @@
           >
             <i class="el-icon-document"></i>
             <span>{{ importForm.fileName }}</span>
-            <i class="file-success iconfont">&#xe63a;</i>
-            <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            <div class="file-status clearfix">
+              <i class="file-success iconfont">&#xe63a;</i>
+              <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            </div>
           </div>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogImportVisible = false">取消</hite-button>
         <hite-button type="primary" @click="confirmImport">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
+      <div class="dialog-wrapper">
+        <hite-form :model="resourceForm" label-position="left" label-width="80px" ref="resourceForm" class="dialog-form">
+          <hite-row>
+            <hite-form-item label="选择资源" prop="resourceId">
+              <hite-main-table ref="resourceTable" v-if="resourceFormVisible" :searchBar="false" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
+              </hite-main-table>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeResourceDialog">取消</hite-button>
+        <hite-button type="primary" @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -487,6 +500,14 @@
 
 <style lang="scss">
   .mib-container {
+    .visitKey-btn {
+      width: 32px; 
+      height: 32px; 
+      border: 1px solid var(--basic-border-color); 
+      text-align: center;
+      margin-left: 2px;
+      border-radius: 4px 4px 4px 4px;
+    }
   }
   .el-tabs {
     &.mib-card {
@@ -498,6 +519,36 @@
           border: 1px solid var(--el-collapse-item-border-color);
           border-top: 0 none;
           min-height: 40px;
+        }
+      }
+    }
+  }
+  .file-list {
+    height: 32px;
+    line-height: 32px;
+    margin-right: 5px;
+    .file-status {
+      float: right;
+      .file-success, .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52BC47;
+      }
+      .file-remove {
+        display: none;
+        color: #606266;
+        cursor: pointer;
+      }
+    }
+    &:hover {
+      .file-status {
+        .file-success {
+          display: none;
+        }
+        .file-remove {
+          display: inline-block;
         }
       }
     }

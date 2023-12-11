@@ -24,7 +24,9 @@ export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
         // 出队
         const { node, level } = queue.shift();
         // 调用回调
-        typeof cb === "function" && cb({ node, level });
+        const breakLoop = typeof cb === "function" && cb({ node, level });
+
+        if (breakLoop) break;
 
         if (Array.isArray(node.children) && node.children.length) {
             node.children.forEach((node) => {

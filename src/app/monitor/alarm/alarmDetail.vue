@@ -109,7 +109,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="版本" prop="protocol">
                       <hite-select
-                        :value="form.trapInfo && form.trapInfo.version"
+                        :value="form.alarmValue && form.alarmValue.version"
                         :options="snmpOptions"
                         disabled
                       ></hite-select>
@@ -118,7 +118,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="共同体名" prop="community">
                       <hite-input
-                        :value="form.trapInfo && form.trapInfo.community"
+                        :value="form.alarmValue && form.alarmValue.community"
                         readonly
                       ></hite-input>
                     </hite-form-item>
@@ -128,7 +128,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="Trap类型" prop="type">
                       <hite-select
-                        :value="form.trapInfo && form.trapInfo.type"
+                        :value="form.alarmValue && form.alarmValue.type"
                         enum="generic_trap"
                         disabled
                       ></hite-select>
@@ -137,7 +137,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="oid">
                       <hite-input
-                        :value="form.trapInfo && form.trapInfo.oid"
+                        :value="form.alarmValue && form.alarmValue.oid"
                         readonly
                       ></hite-input>
                     </hite-form-item>
@@ -221,17 +221,31 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="告警规则" name="3">
-              <main class="content" v-if="form.alarmType === 'syslog'">
+            <!-- v-if 不生效，不要修改！！！ -->
+            <hite-collapse-item
+              title="告警规则"
+              name="3"
+              v-show="form.alarmType === 'syslog'"
+            >
+              <main class="content">
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="告警条件">
-                      <conditionTableVue :data="form.syslogExpression" />
+                      <conditionTableVue
+                        :data="form.syslogExpression"
+                        :readonly="true"
+                      />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
               </main>
-              <main class="content" v-else>
+            </hite-collapse-item>
+            <hite-collapse-item
+              title="告警规则"
+              name="3"
+              v-show="form.alarmType !== 'syslog'"
+            >
+              <main class="content">
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="规则名称" prop="detectorLabel">

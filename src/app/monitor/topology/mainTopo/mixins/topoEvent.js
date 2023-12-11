@@ -13,6 +13,7 @@ export default {
 
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
+
       if (resourceId && mode === 'default' && config?.tipInfo) {
         try {
           const params = config.tipInfo.map(item => {
@@ -46,6 +47,11 @@ export default {
                 } else {
                   valueDom.innerHTML = res.data[name];
                 }
+              })
+            } else {
+              liItems && liItems.forEach(item => {
+                const valueDom = item.getElementsByClassName('value')[0];
+                valueDom.innerHTML = '-';
               })
             }
           })
@@ -290,7 +296,7 @@ export default {
         const { item } = evt;
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-        if(tooltipDom) {
+        if (tooltipDom) {
           tooltipDom.innerHTML = '';
         }
       });
@@ -361,6 +367,11 @@ export default {
           this.config.canvasX = matrix[6];
           this.config.canvasY = matrix[7];
         }
+        this.graph.getNodes().forEach(item => {
+          const { maxLevel } = item.getModel();
+          if (maxLevel)
+            item.update({});
+        })
       });
 
 

@@ -1,7 +1,7 @@
 <template>
   <div class="table-container">
     <div class="wd-table-wrapper">
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
           :value="form"
@@ -14,7 +14,7 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -62,7 +62,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.tableConfig.tableHeight = tableHeight
           })
         })
@@ -122,6 +122,7 @@
     padding-right: 8px;
     padding-top: 8px;
     padding-bottom: 8px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;

@@ -1,12 +1,16 @@
 import visitKeyService from '@/api/monitor/visitKeyService'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
+import { protocol2Name, isShowTestBtn } from "./utils/config";
 
 export default {
   name: 'visitKeyEdit',
   components: {
     resourceMeta,
-    resourceList
+    resourceList,
+    toolsDialog,
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
@@ -59,7 +63,7 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入访问凭据标识', trigger: 'blur' }
+          { required: true, message: '请输入凭据标识', trigger: 'blur' }
         ],
         protocol: [
           { required: true, message: '请输入协议类型', trigger: 'blur' }
@@ -73,12 +77,19 @@ export default {
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
-        'parameters.community': [
+        'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
       },
-      initialData: null
+      initialData: null,
+      act: getDefaultConfig(),
+      showResource: false,
     }
+  },
+  computed: {
+    ifShowTestBtn() {
+      return isShowTestBtn(this.form.protocol);
+    },
   },
   created() {
     this.name = this.$route.params.name
@@ -173,6 +184,31 @@ export default {
       } else {
         this.form.parameters.port = null
       }
-    }
+    },
+    openTest() {
+      const name = protocol2Name[this.form.protocol];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        config.params.oid = "1.3.6.1.2.1.1.2.0";
+        config.params.handlerType = 1;
+        config.params.port = 161;
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(this.form)),
+        }
+        config.visible = true;
+        this.act = config;
+      } else if (name === "ssh") {
+        const { username: userName, password, port } = this.form.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      }
+    },
   },
 };

@@ -22,20 +22,20 @@
         <div class="action-box-view-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <div class="img-icon" title="编辑" @click="editDashboard">
-              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe68a;</i>
+              <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe68a;</i>
             </div>
           </div>
         </div>
         <div class="action-box-edit-wrapper" v-else-if="state === 'edit' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <div class="img-icon" title="返回" @click="goback">
-              <svg-icon icon-class="backup" style="width: 24px; height: 24px;" class-name="backup" />
+              <svg-icon icon-class="backup" style="width: 22px; height: 22px;" class-name="backup" />
             </div>
             <div class="img-icon" title="保存" @click="save">
-              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe67f;</i>
+              <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe67f;</i>
             </div>
             <div class="img-icon" title="添加面板" @click="addWidget">
-              <svg-icon icon-class="add-widget" style="width: 24px; height: 24px;" class-name="add-widget" />
+              <svg-icon icon-class="add-widget" style="width: 22px; height: 22px;" class-name="add-widget" />
             </div>
           </div>
         </div>
@@ -64,7 +64,7 @@
               drag-allow-from=".widget-item-header"
               drag-ignore-from=".widget-item-body"
             >
-              <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
+              <div class="widget-item">
                 <div class="widget-item-header">
                   <div class="title">{{ item.label }}</div>
                   <div class="btn-action">
@@ -114,7 +114,7 @@
                   </div>
                 </div>
                 <div class="widget-item-body">
-                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" v-if="item.config.hasSetting"/>
+                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" :dashboardType="dashboardType" v-if="item.config.hasSetting"/>
                   <p class="no-setting" v-else>请配置面板</p>
                 </div>
               </div>
@@ -158,37 +158,18 @@
     <hite-dialog title="添加面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="table" v-model="widgetTableConfig" :page="widgetPage" @load="getWidgetList">
+          <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList">
           </hite-main-table>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogAddWidgetVisible = false">取消</hite-button>
+        <hite-button @click="closeDialogAddWidget">取消</hite-button>
         <hite-button type="primary" @click="confirmWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板配置" :visible.sync="dialogSettingWidgetVisible" width="1000px">
+    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px">
       <div class="dialog-wrapper">
-        <resource-dialog v-if="currWidget && currWidget.name === 'resource'" ref="resourceDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></resource-dialog>
-        <device_status-dialog v-if="currWidget && currWidget.name === 'device_status'" ref="ipStatusDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></device_status-dialog>
-        <concerned_indicators-dialog v-if="currWidget && currWidget.name === 'concerned_indicators'" ref="focusIndicatorDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></concerned_indicators-dialog>
-        <performance-dialog v-if="currWidget && currWidget.name === 'performance'" ref="performanceTrendDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></performance-dialog>
-        <alarm-dialog v-if="currWidget && currWidget.name === 'alarm'" ref="alarmdDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm-dialog>
-        <basic_info-dialog v-if="currWidget && currWidget.name === 'basic_info'" ref="basicInfoDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></basic_info-dialog>
-        <hardware-dialog v-if="currWidget && currWidget.name === 'hardware'" ref="hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></hardware-dialog>
-        <host_hardware-dialog v-if="currWidget && currWidget.name === 'host_hardware'" ref="host_hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></host_hardware-dialog>
-        <network_hardware-dialog v-if="currWidget && currWidget.name === 'network_hardware'" ref="network_hardwareDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></network_hardware-dialog>
-        <vlan-dialog v-if="currWidget && currWidget.name === 'vlan'" ref="vlanDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></vlan-dialog>
-        <latest_sampling-dialog v-if="currWidget && currWidget.name === 'latest_sampling'" ref="latest_samplingDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></latest_sampling-dialog>
-        <port_table-dialog v-if="currWidget && currWidget.name === 'port_table'" ref="port_tableDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></port_table-dialog>
-        <topN-dialog v-if="currWidget && currWidget.name === 'topN'" ref="topNDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></topN-dialog>
-        <alarm_statistic-dialog v-if="currWidget && currWidget.name === 'alarm_statistic'" ref="alarm_statisticDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm_statistic-dialog>
-        <alarm_trend-dialog v-if="currWidget && currWidget.name === 'alarm_trend'" ref="alarm_trendDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></alarm_trend-dialog>
-        <lldp-dialog v-if="currWidget && currWidget.name === 'lldp'" ref="lldpDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></lldp-dialog>
-        <port_panel-dialog v-if="currWidget && currWidget.name === 'port_panel'" ref="port_panelDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></port_panel-dialog>
-        <topology-dialog v-if="currWidget && currWidget.name === 'topology'" ref="topologyDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></topology-dialog>
-        <link_topN-dialog v-if="currWidget && currWidget.name === 'link_topN'" ref="link_topNDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></link_topN-dialog>
-        <host_resource_last_sampling-dialog v-if="currWidget && currWidget.name === 'host_resource_last_sampling'" ref="host_resource_last_samplingDialog" :key="currWidget.i" :data="currWidget" :dashboardType="dashboardType"></host_resource_last_sampling-dialog>
+        <component :is="currWidget.name + '-setting'" v-if="dialogSettingWidgetVisible" :ref="currWidget.name + 'Setting'" :data="currWidget" :dashboardType="dashboardType"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogSettingWidgetVisible = false">取消</hite-button>
@@ -237,6 +218,8 @@
     }
     .rightsideBody {
       padding: 0;
+      background: var(--dashboard-bg);
+      border-radius: 0;
       .action-box-view-wrapper {
         width: 100%;
         height: 2px;
@@ -263,7 +246,7 @@
         }
         .img-icon {
           display: inline-block;
-          line-height: 24px;
+          line-height: 22px;
           width: 24px;
           height: 24px;
           text-align: center;
@@ -296,7 +279,7 @@
           }
           .img-icon {
             display: inline-block;
-            line-height: 24px;
+            line-height: 22px;
             width: 24px;
             height: 24px;
             text-align: center;
@@ -368,39 +351,6 @@
               color: var(--basic-font-color);
             }
           }
-          &.item-header-hide {
-            border-radius: 8px 8px 0 0;
-            .widget-item-header {
-              position: absolute;
-              left: 0;
-              top: 0px;
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              width: 100%;
-              height: 40px;
-              padding: 0 18px 0 20px;
-              background: var(--dashboard-widget-item-header-hide-bg);
-              backdrop-filter: blur(2px);
-              border: 1px solid var(--dashboard-widget-item-border);
-              border-radius: 8px 8px 0 0;
-              z-index: -1;
-              transition: opacity 0.5s ease-in-out;
-            }
-            .widget-item-body {
-              border-radius: 8px;
-              border-top: 1px solid var(--dashboard-widget-item-border);
-            }
-            &:hover {
-              border-radius: 0;
-              .widget-item-header {
-                z-index: 999;
-              }
-              .widget-item-body {
-                border-top: 1px solid transparent;
-              }
-            }
-          }
 
         }
         .no-config {
@@ -418,6 +368,9 @@
             font-weight: 400;
             color: var(--basic-font-color);
           }
+        }
+        .widgetChart-container {
+          margin: 0 auto;
         }
       }
 

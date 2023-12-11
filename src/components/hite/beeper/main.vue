@@ -58,10 +58,12 @@ export default {
             this.tps = tmp;
             websocket.subscribe(this.tps, this.identify, this.onMessage)
         }else if(this.bType == "timer"){
-            this.timer = setInterval(() => {
-                this.ticks ++;
-                this.add({"timer": this.ticks});
-            }, this.timeout * 1000);
+            if(this.timeout >= 1){
+                this.timer = setInterval(() => {
+                    this.ticks ++;
+                    this.add({"timer": this.ticks});
+                }, this.timeout * 1000);
+            }
         }
     },
     activated(){

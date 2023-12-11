@@ -405,7 +405,7 @@ aside {
     }
 
     &:not(.no-hover) {
-      .el-table__body tr:hover>td {
+      .el-table__body tr:not(.current-row):hover>td {
         background-color: var(--el-table__body-tr-hover-td-bg);
       }
       .el-table__body tr.hover-row>td,
@@ -423,6 +423,12 @@ aside {
         background: #FAFAFA;
       }
 
+      .el-table__body tr.hover-row>td,
+      .el-table__body tr.hover-row.current-row>td,
+      .el-table__body tr.hover-row.el-table__row--striped>td,
+      .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
+        background-color: var(--basic-bg-color);
+      }
     }
 
     .el-table__body tr.current-row>td {
@@ -481,6 +487,16 @@ aside {
       background: var(--basic-bg-color);
       color: var(--basic-font-color);
       font-size: 14px;
+      // &.current-row {
+      //   background: var(--el-table__body-tr-current-row-bg);
+      // }
+    }
+
+    .rowClassNameCursorPoint {
+      background: var(--basic-bg-color);
+      color: var(--basic-font-color);
+      font-size: 14px;
+      cursor: pointer;
       &.current-row {
         background: var(--el-table__body-tr-current-row-bg);
       }
@@ -502,6 +518,11 @@ aside {
           > div:not([class]) {
             display: inline;
           }
+        }
+      }
+      .table-action-button {
+        i.el-icon, i.iconfont {
+          color: #39ADFF;
         }
       }
     }
@@ -679,6 +700,25 @@ aside {
       left: 0px;
       right: 0px;
       background: var(--pagination-before-border-color);
+    }
+  }
+}
+
+.full-screen-dialog {
+  .el-dialog {
+    margin-top: 15vh !important;
+    height: 70vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .el-dialog__body {
+    flex: 1;
+    .dialog-wrapper {
+      height: 100%;
+      .dialog-table {
+        height: 100%;
+      }
     }
   }
 }

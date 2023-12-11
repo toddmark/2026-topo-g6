@@ -1,0 +1,33 @@
+'use strict';
+import {monitorRequest} from '@/api/restful-api'
+
+const getTools = (meta) => {
+  return monitorRequest({
+    url: '/api/v1/tool/getByMeta?meta=' + meta,
+    method: 'get'
+  })
+}
+
+const executeTool = (params) => {
+  return monitorRequest({
+    url: '/api/v1/tool/execute',
+    method: 'post',
+    data: params
+  })
+}
+
+const checkConnection = ({ params, data }) => {
+  const { appId, type } = params;
+
+  return monitorRequest({
+    url: `/api/v1/tool/${appId}/${type}/checkConnection`,
+    method: 'post',
+    data,
+  })
+};
+
+export default {
+  getTools,
+  executeTool,
+  checkConnection,
+}

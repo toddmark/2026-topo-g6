@@ -95,28 +95,9 @@
                                 <div>
                                   <div class="a-wrapper">
                                     <a @click="createProp" style="margin-left: 12px; color: #39adff">
-                                      <svg-icon icon-class="add" style="width: 16px; height: 16px"
-                                        class-name="add" /><span style="margin-left: 4px">新增</span></a>
+                                      <span style="margin-left: 4px">新增</span></a>
                                   </div>
-
                                   <hite-static-table ref="table" :value="ownPropertiesValues" :config="tableConfig">
-                                    <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
-                                        disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
-                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                    </template>
-                                  </hite-static-table>
-                                </div>
-                              </hite-form-item>
-                            </main>
-                          </hite-collapse-item>
-                          <hite-collapse-item title="系统属性" name="3">
-                            <main class="content">
-                              <hite-form-item label="属性">
-                                <div>
-                                  <hite-static-table ref="table" :value="systemPropertiesValues"
-                                    :config="tableConfigBase">
                                     <template v-slot:row="scope">
                                       <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
                                         disabled></hite-checkbox>
@@ -146,7 +127,23 @@
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-
+                          <hite-collapse-item title="资源" name="9">
+                            <main class="content">
+                              <hite-form-item label="属性">
+                                <div>
+                                  <hite-static-table ref="table" :value="systemPropertiesValues"
+                                    :config="tableConfigBase">
+                                    <template v-slot:row="scope">
+                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
+                                        disabled></hite-checkbox>
+                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
+                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                    </template>
+                                  </hite-static-table>
+                                </div>
+                              </hite-form-item>
+                            </main>
+                          </hite-collapse-item>
                         </hite-collapse>
                       </div>
                     </el-tab-pane>

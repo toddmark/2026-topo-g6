@@ -1,7 +1,7 @@
 <template>
   <div class="pieChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -72,6 +72,9 @@
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               graphic: {
                   type:"group",
@@ -133,7 +136,11 @@
                       return params.value != 0? params.value: ''
                     },
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  }
+                  },
+                  itemStyle: {
+                    borderColor: this.$$theme == 'dark'? "#1E2128": "#F9F9F9",
+                    borderWidth: 1
+                  },
                 }
               ]
             }

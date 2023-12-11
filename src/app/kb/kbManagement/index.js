@@ -1,6 +1,6 @@
 import service from '@/api/kb/kbKnowledge/kbKnowledgeService';
 import kbKnowledgeTree from '@/app/components/kbKnowledgeTree';
-import { getArray } from "@/utils/index";
+import { getArray, getObject } from "@/utils/index";
 
 export default {
   name: 'kbKnowledge',
@@ -9,17 +9,18 @@ export default {
   },
   computed: {
     categoryId() {
-      return this.selectedData ? this.selectedData.id : null
+      return this.ifHasSelectedId ? this.selectedData.id : null;
+    },
+    ifHasSelectedId() {
+      const selectedData = getObject(this.selectedData);
+      return selectedData.id != null && selectedData.id !== "";
+    },
+    showContent() {
+      return this.ifHasSelectedId;
     }
   },
   activated() {
-    // 是否在初始化时请求过
-    if (this.ifFinishFirstRequest) {
-      this.$refs.orgTree.reload(this.selectedData);
-    }
-  },
-  created() {
-    // this.init();
+    this.$refs.orgTree.reload(this.selectedData);
   },
   data() {
     return {
@@ -65,19 +66,21 @@ export default {
     getOrgPersons({ data, ids }) {
       this.selectedData = data;
       this.categoryIds = ids;
-      // 如果不是第一次请求，也就是此次函数执行是由用户点击调用，那么reload table刷新列表
+
       if (this.ifFinishFirstRequest) {
-        this.$refs.table.reloadData();
+        this.$nextTick(() => {
+          this.$refs.table?.reloadData();
+        });
       }
-      this.ifFinishFirstRequest = true;
+
+      // 没有数据时，需要重置ifFinishFirstRequest为false
+      this.ifFinishFirstRequest = Boolean(data);
     },
     getPersonList(config) {
-      if (!config) {
-        config = { filters: [] }
-      }
-      config = { ...this.config, ...config }
-      config = this.setCategoryIds(config, this.categoryIds);
-      service.queryList(config).then(res => {
+      const model = JSON.parse(JSON.stringify(config));
+      model.filters = this.__andFilter( model.filters, "categoryId", "IN", this.categoryIds);
+
+      service.queryList(model).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total

@@ -75,11 +75,7 @@
                         readonly="readonly"
                         placeholder=""
                       >
-                        <svg-icon
-                          icon-class="select"
-                          style="width: 16px; height: 16px"
-                          class-name="icon-search"
-                        />
+                        <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                       </hite-input>
                     </hite-form-item>
                   </hite-col>

@@ -1,4 +1,5 @@
 import userService from "@/api/userService";
+import { getTreeDataWithCount, getTreeData } from "./util";
 
 export default {
   components: {
@@ -6,6 +7,8 @@ export default {
   computed: {
   },
   data() {
+    const { treeData } = getTreeData();
+
     return {
       type: "1",
       alarmConfig: {
@@ -24,16 +27,35 @@ export default {
         sort: { column: 'time', order: 'desc' },
       },
       page: [],
+      treeData,
+      // 当前选中节点的数据
+      selectedData: treeData[0],
     };
   },
-  created() { },
+  activated() {
+    getTreeDataWithCount().then(({ treeData }) => {
+      this.treeData = treeData;
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(this.selectedData.id); // 默认选中
+      });
+
+      if (this.activatedAgain) {
+        this.$nextTick(() => {
+          this.$refs.table?.reloadData();
+        });
+      }
+
+      this.activatedAgain = true;
+    });
+  },
   methods: {
     typeClick(type) {
       this.type = type;
     },
     loadPage(config) {
       let params = JSON.parse(JSON.stringify(config));
-      params.type = this.type;
+      params.type = this.selectedData.type;
+      params.status = this.selectedData.status;
       userService.pageMessage(params).then(res => {
         if (res.status == 200) {
           for (let row of res.data.rows) {
@@ -46,7 +68,8 @@ export default {
             row.content = content;
           }
           this.page = res.data.rows;
-          this.alarmConfig.total = res.data.total
+          this.alarmConfig.total = res.data.total;
+          this.selectedData.count = res.data.total;
         } else {
           this.$message.error("读取消息失败：" + res.message);
           console.log(res);
@@ -146,6 +169,24 @@ export default {
       } else {
         return ""
       }
+    },
+    handleNodeClick(data) {
+      this.alarmConfig.pageNum = 1;
+      this.selectedData = data;
+      this.$nextTick(() => {
+        this.$refs.table?.reloadData();
+      });
+    },
+    renderContent(h, { node, data }) {
+      return (
+        <div class="custom-tree-node">
+          <div class="label-icon">
+            <span>
+              {data.label}{node.isLeaf && node.level > 1 && <span> ({data.count})</span> }
+            </span>
+          </div>
+        </div>
+      );
     },
   },
 };

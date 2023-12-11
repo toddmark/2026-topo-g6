@@ -104,21 +104,13 @@
                               @click="selectRules(expand.row.indicator)"
                               style="margin-left: 12px; color: #39adff"
                             >
-                              <svg-icon
-                                icon-class="select-blue"
-                                style="width: 16px; height: 16px"
-                                class-name="select-blue"
-                              /><span style="margin-left: 4px">选择</span></a
+                              <span style="margin-left: 4px">选择</span></a
                             >
                             <a
                               @click="newRules(expand.row.indicatorId, expand.row)"
                               style="margin-left: 12px; color: #39adff"
                             >
-                              <svg-icon
-                                icon-class="add"
-                                style="width: 16px; height: 16px"
-                                class-name="add"
-                              /><span style="margin-left: 4px">新增</span></a
+                              <span style="margin-left: 4px">新增</span></a
                             >
                           </div>
                           <hite-static-table ref="alarmRuleTable" :config="mode === 'review'? alarmRuleTableConfig: alarmRuleTableConfigOp" v-model="alarmRulePage[expand.row.indicator]" no-hover>
@@ -157,7 +149,7 @@
             </hite-row>
             <hite-row>
               <hite-form-item label="重试频率" prop="retryInterval">
-                <hite-select v-model="tempData.retryInterval" enum="monitor_sampling_interval"></hite-select>
+                <hite-select v-model="tempData.retryInterval" :options="retryIntervalOptions"></hite-select>
               </hite-form-item>
             </hite-row>
         </hite-form>
@@ -172,7 +164,7 @@
         <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="passwd-content-form dialog-form">
             <hite-row>
               <hite-form-item label="复检频率" prop="catInterval">
-                <hite-select v-model="tempAlarmRuleData.catInterval" enum="monitor_detector_interval"></hite-select>
+                <hite-select v-model="tempAlarmRuleData.catInterval" :options="catIntervalOptions"></hite-select>
               </hite-form-item>
             </hite-row>
         </hite-form>

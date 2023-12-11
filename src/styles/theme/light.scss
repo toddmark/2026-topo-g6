@@ -80,9 +80,11 @@ body.light {
   --el-table__body-tr-current-row-bg: rgba(21, 125, 244, 0.2);
   --header-row-class-name-bg: #F1F4F5;
   --header-row-class-name-border-color: #D9D9D9;
+
   --headerCellClassName-checkbox__inner-bg: #FFFFFF;
   --headerCellClassName-is-checked-checkbox__inner-bg: #46A0FC;
   --headerCellClassName-is-checked-checkbox__inner-border: #46A0FC;
+  --table-column-drag-row-color: #525252;
 
   //* menu
   --head-menu-bg: #002654;
@@ -168,6 +170,7 @@ body.light {
    --el-loading-mask-opacity: 0.9;
 
    //* 仪表盘
+   --dashboard-bg: #F9F9F9;
    --dashboard-widget-item-header-bg: #F9FAFB;
    --dashboard-widget-item-header-hide-bg: rgba(249,250,251,0.8);
    --dashboard-widget-item-border: #D9D9D9;
@@ -177,6 +180,12 @@ body.light {
    --dashboard-err-notice-bg: rgba(255,255,255,0.9);
    --dashboard-err-notice-box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
    --dashboard-err-notice-border: 0 none;
+
+  //* 工具管理
+  --operation-tool-card-bg: #FFFFFF;
+  --operation-tool-card-border: 1px solid #D9D9D9;
+  --operation-tool-card-label-color: #262626;
+  --operation-tool-card-description-color: rgba(38,38,38,0.8);
 
    //* 面板
    --memory-progress-outer-bg: #F6F6F6;

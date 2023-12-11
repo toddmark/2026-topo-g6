@@ -11,10 +11,10 @@ export default {
     let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
       let menu = res.data;
-      localStorage.setItem("menu", JSON.stringify(menu));
       // let permissionObj = {}
       // searchPermissionData(menu, permissionObj)
       // store.dispatch('permission/addPermissions', permissionObj)
+      localStorage.setItem("menu", JSON.stringify(menu));
       this.setRouterData(menu);
     } else {
       Message.error("读取菜单失败：" + res.status + res.message);

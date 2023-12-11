@@ -367,9 +367,10 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     // 非常重要的偏移修复，不要乱动！
     // http://192.168.7.24:8585/browse/NMS2-720
     if (combo.parentId === 0) {
-      const parentIds = serverCombosData.map(item => item.parentId);
+      const parentIds = serverCombosData.filter(item => item.type === 'group').map(item => item.parentId);
       // 有子元素的分组，才需要修正偏移
       if (parentIds.includes(Number(combo.id))) {
+        console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
         combo.x += 15;
         combo.y -= 60;
       }

@@ -47,7 +47,7 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "gen", label: "报表生成", icon: "gen-report", permission: "report:rule:exec", act: this.execReportRule},
+            {name: "gen", label: "执行", icon: "gen-report", permission: "report:rule:exec", act: this.execReportRule},
             {name: "start", label: "启用", icon: "start", permission: "report:rule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "2";
             }},

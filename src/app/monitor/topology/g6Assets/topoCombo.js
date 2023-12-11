@@ -77,6 +77,7 @@ const TopoCombo = (options) => {
     },
 
     updateLabelText(cfg, group) {
+      const style = this.getShapeStyle(cfg);
       const { showLabel } = cfg;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       if (labelText) {
@@ -84,7 +85,8 @@ const TopoCombo = (options) => {
           // 'opacity': showLabel ? 1 : 0,
           visiable: showLabel,
           fill: labelColor,
-          x: 100,
+          // x: 0,
+          y: style.height/2 - 16,
         });
       }
 

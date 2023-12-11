@@ -280,6 +280,9 @@ export default {
         }
       })
     },
+    rankChange() {
+      this.$emit('rank-change')
+    }
   },
   watch: {
     "search.mode": {

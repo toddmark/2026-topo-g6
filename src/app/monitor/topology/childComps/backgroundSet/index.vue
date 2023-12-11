@@ -1,6 +1,45 @@
 <template>
-  <el-dialog title="背景设置" :visible.sync="dialogVisible" width="55%">
+  <el-dialog title="背景设置" :visible.sync="dialogVisible" width="75%">
+    <div class="background-set-content">
+      <hite-form :inline="true">
+        <hite-form-item label="形式">
+          <hite-select class="select" v-model="bgType">
+            <el-option label="图片" value="0"></el-option>
+            <el-option label="纯色" value="1"></el-option>
+          </hite-select>
+        </hite-form-item>
+        <hite-form-item label="模式" v-if="bgType === '0'">
+          <hite-select class="select" v-model="bgStyle">
+            <el-option label="填充" value="0"></el-option>
+            <el-option label="适应" value="1"></el-option>
+            <el-option label="拉伸" value="2"></el-option>
+            <el-option label="平铺" value="3"></el-option>
+            <el-option label="居中" value="4"></el-option>
+          </hite-select>
+        </hite-form-item>
+        <hite-form-item label="上传背景" v-if="bgType === '0'">
+          <el-link type="primary" @click="openUpload">点击上传</el-link
+          >(支持png、jpg、svg格式，建议分辨率：1920*1080)
+        </hite-form-item>
+        <hite-form-item label="颜色" v-if="bgType === '1'">
+          <el-color-picker
+            v-model="backgroundSet.color"
+            show-alpha
+            popper-class="bg-set-popper"
+            class="bg-set-picker"
+          ></el-color-picker>
+        </hite-form-item>
+      </hite-form>
+      <BgImgListVue
+        v-if="bgType === '0'"
+        v-model="backgroundSet.bgImg"
+        :imgList="bgImgList"
+        @change="changeImg"
+        @refresh="getTopologyBg"
+      />
+    </div>
     <el-tabs
+      hidden
       v-model="currentTab"
       class="background-set"
       tab-position="left"
@@ -69,6 +108,7 @@
 <script>
 import iconService from "@/api/icon/iconService.js";
 import BgImgListVue from "./BgImgList.vue";
+import { CLOSING } from "sockjs-client";
 
 export default {
   name: "BackgroundSet",
@@ -89,6 +129,8 @@ export default {
         },
       },
       currentTab: "bg",
+      bgType: "0",
+      bgStyle: "0",
     };
   },
   watch: {
@@ -99,6 +141,37 @@ export default {
       if (newValue) {
         this.getTopologyBg();
       }
+    },
+    bgType(newVal) {
+      this.backgroundSet.usePureColor = newVal === "1";
+    },
+    bgStyle(newVal) {
+      let bgStyle = "";
+
+      switch (newVal) {
+        case "0":
+          // 填充
+          bgStyle = "background-size: cover;";
+          break;
+        case "1":
+          // 适应;
+          bgStyle = "background-size: contain;";
+          break;
+        case "2":
+          // 拉伸;
+          bgStyle = "background-size: 100% 100%;";
+          break;
+        case "3":
+          // 平铺;
+          bgStyle = "background-size: auto;background-repeat: repeat;";
+          break;
+        case "4":
+          // 居中;
+          bgStyle = "background-size: auto;background-position: center;";
+          break;
+      }
+      this.backgroundSet.bgStyle = bgStyle;
+      this.$emit("renderBackgroundImg");
     },
   },
 
@@ -166,6 +239,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.bg-set-picker {
+  ::v-deep .el-color-picker__trigger {
+    width: 180px;
+  }
+  ::v-deep .el-icon-arrow-down {
+    display: none;
+  }
+}
+.background-set-content {
+  padding: 20px;
+  .select {
+    width: 100px;
+  }
+}
 .background-set {
   height: 500px;
 }
@@ -181,5 +268,12 @@ export default {
 }
 .upload-form {
   width: 400px;
+}
+</style>
+<style lang="scss">
+.bg-set-popper {
+  .el-color-dropdown__link-btn {
+    display: none;
+  }
 }
 </style>

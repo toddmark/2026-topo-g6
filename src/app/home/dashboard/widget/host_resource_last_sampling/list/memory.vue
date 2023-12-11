@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -114,7 +114,6 @@
       init() {
         this.$nextTick(() => {
           widgetService.queryWidgetByName('host_resource_last_sampling', {
-            resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
             hardwareType: 'memory',
             config: this.settingData,
@@ -147,7 +146,6 @@
       },
       repaitChart() {
         widgetService.queryWidgetByName('host_resource_last_sampling', {
-          resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           hardwareType: 'memory',
           config: this.settingData,

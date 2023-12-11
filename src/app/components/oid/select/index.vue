@@ -2,12 +2,7 @@
   <div class="mib-select-container">
     <hite-input :value="value" @input="inputChange">
       <div class="append-icon" slot="append">
-        <svg-icon                             
-          icon-class="select"
-          style="width: 16px; height: 16px"
-          class-name="icon-search"
-          @click="openMibDialog"
-        />
+        <i class="iconfont" style="font-size: 16px; color: #39ADFF;" @click="openMibDialog">&#xe693;</i>
       </div>
     </hite-input>
     <hite-dialog :visible.sync="mibDialogVisible" title="选择类型" width="500px" top="9vh">

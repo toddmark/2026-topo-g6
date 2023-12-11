@@ -1,42 +1,42 @@
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
-import ResourceDialog from './widget/resource/dialog.vue'
+import ResourceSetting from './widget/resource/setting.vue'
 import ResourceChart from './widget/resource/chart.vue'
-import device_statusDialog from './widget/device_status/dialog.vue'
+import device_statusSetting from './widget/device_status/setting.vue'
 import device_statusChart from './widget/device_status/chart.vue'
-import Concerned_indicatorsDialog from './widget/concerned_indicators/dialog.vue'
+import Concerned_indicatorsSetting from './widget/concerned_indicators/setting.vue'
 import Concerned_indicatorsChart from './widget/concerned_indicators/chart.vue'
-import PerformanceDialog from './widget/performance/dialog.vue'
+import PerformanceSetting from './widget/performance/setting.vue'
 import PerformanceChart from './widget/performance/chart.vue'
-import AlarmDialog from './widget/alarm/dialog.vue'
+import AlarmSetting from './widget/alarm/setting.vue'
 import AlarmChart from './widget/alarm/chart.vue'
-import Basic_infoDialog from './widget/basic_info/dialog.vue'
+import Basic_infoSetting from './widget/basic_info/setting.vue'
 import Basic_infoChart from './widget/basic_info/chart.vue'
-import Host_hardwareDialog from './widget/host_hardware/dialog.vue'
+import Host_hardwareSetting from './widget/host_hardware/setting.vue'
 import Host_hardwareChart from './widget/host_hardware/chart.vue'
-import Network_hardwareDialog from './widget/network_hardware/dialog.vue'
+import Network_hardwareSetting from './widget/network_hardware/setting.vue'
 import Network_hardwareChart from './widget/network_hardware/chart.vue'
-import VlanDialog from './widget/vlan/dialog.vue'
+import VlanSetting from './widget/vlan/setting.vue'
 import VlanChart from './widget/vlan/chart.vue'
-import Latest_samplingDialog from './widget/latest_sampling/dialog.vue'
+import Latest_samplingSetting from './widget/latest_sampling/setting.vue'
 import Latest_samplingChart from './widget/latest_sampling/chart.vue'
-import Port_tableDialog from './widget/port_table/dialog.vue'
+import Port_tableSetting from './widget/port_table/setting.vue'
 import Port_tableChart from './widget/port_table/chart.vue'
-import TopNDialog from './widget/topN/dialog.vue'
+import TopNSetting from './widget/topN/setting.vue'
 import TopNChart from './widget/topN/chart.vue'
-import Alarm_statisticDialog from './widget/alarm_statistic/dialog.vue'
+import Alarm_statisticSetting from './widget/alarm_statistic/setting.vue'
 import Alarm_statisticChart from './widget/alarm_statistic/chart.vue'
-import Alarm_trendDialog from './widget/alarm_trend/dialog.vue'
+import Alarm_trendSetting from './widget/alarm_trend/setting.vue'
 import Alarm_trendChart from './widget/alarm_trend/chart.vue'
-import LldpDialog from './widget/lldp/dialog.vue'
+import LldpSetting from './widget/lldp/setting.vue'
 import LldpChart from './widget/lldp/chart.vue'
-import Port_panelDialog from './widget/port_panel/dialog.vue'
+import Port_panelSetting from './widget/port_panel/setting.vue'
 import Port_panelChart from './widget/port_panel/chart.vue'
-import TopologyDialog from './widget/topology/dialog.vue'
+import TopologySetting from './widget/topology/setting.vue'
 import TopologyChart from './widget/topology/chart.vue'
-import Link_topNDialog from './widget/link_topN/dialog.vue'
+import Link_topNSetting from './widget/link_topN/setting.vue'
 import Link_topNChart from './widget/link_topN/chart.vue'
-import Host_resource_last_samplingDialog from './widget/host_resource_last_sampling/dialog.vue'
+import Host_resource_last_samplingSetting from './widget/host_resource_last_sampling/setting.vue'
 import Host_resource_last_samplingChart from './widget/host_resource_last_sampling/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
@@ -46,43 +46,43 @@ export default {
   components: {
     GridLayout,
     GridItem,
-    ResourceDialog,
+    ResourceSetting,
     ResourceChart,
-    device_statusDialog,
+    device_statusSetting,
     device_statusChart,
-    Concerned_indicatorsDialog,
+    Concerned_indicatorsSetting,
     Concerned_indicatorsChart,
-    PerformanceDialog,
+    PerformanceSetting,
     PerformanceChart,
-    AlarmDialog,
+    AlarmSetting,
     AlarmChart,
-    Basic_infoDialog,
+    Basic_infoSetting,
     Basic_infoChart,
-    Host_hardwareDialog,
+    Host_hardwareSetting,
     Host_hardwareChart,
-    Network_hardwareDialog,
+    Network_hardwareSetting,
     Network_hardwareChart,
-    VlanDialog,
+    VlanSetting,
     VlanChart,
-    Latest_samplingDialog,
+    Latest_samplingSetting,
     Latest_samplingChart,
-    Port_tableDialog,
+    Port_tableSetting,
     Port_tableChart,
-    TopNDialog,
+    TopNSetting,
     TopNChart,
-    Alarm_statisticDialog,
+    Alarm_statisticSetting,
     Alarm_statisticChart,
-    Alarm_trendDialog,
+    Alarm_trendSetting,
     Alarm_trendChart,
-    LldpDialog,
+    LldpSetting,
     LldpChart,
-    Port_panelDialog,
+    Port_panelSetting,
     Port_panelChart,
     TopologyChart,
-    TopologyDialog,
-    Link_topNDialog,
+    TopologySetting,
+    Link_topNSetting,
     Link_topNChart,
-    Host_resource_last_samplingDialog,
+    Host_resource_last_samplingSetting,
     Host_resource_last_samplingChart,
   },
   props:{
@@ -90,7 +90,7 @@ export default {
   },
   data(){
     return {
-      dashboardType:this.type,
+      dashboardType: this.type,
       dashboardList: [],
       activeId: null,
       currItem: null,
@@ -107,7 +107,7 @@ export default {
       },
       rowHeight: 50,
       widgets: [],
-      currWidget: null,
+      currWidget: {},
       state: 'view',
       renameId: null,
       renameLabel: '',
@@ -129,6 +129,27 @@ export default {
       renameLock: false,
       showWdList: true,
       beChanged: false,
+      widgetNames: [
+        'resource',
+        'device_status',
+        'concerned_indicators',
+        'performance',
+        'alarm',
+        'basic_info',
+        'host_hardware',
+        'network_hardware',
+        'vlan',
+        'latest_sampling',
+        'port_table',
+        'topN',
+        'alarm_statistic',
+        'alarm_trend',
+        'lldp',
+        'port_panel',
+        'topology',
+        'link_topN',
+        'host_resource_last_sampling',
+      ]
     }
   },
   created() {
@@ -279,6 +300,10 @@ export default {
     addWidget() {
       this.dialogAddWidgetVisible = true
     },
+    closeDialogAddWidget() {
+      this.dialogAddWidgetVisible = false
+      this.widgetTableConfig.pageNum = 1
+    },
     copyWidget(item) {
       let maxY = 0
       this.widgets.forEach(w => {
@@ -334,7 +359,7 @@ export default {
         name: selectedWidget.name,
         showLabel: '1',
         label: selectedWidget.label,
-        frequency: 300,
+        frequency: -1,
         config: {
           ...selectedWidget,
           hasSetting: false
@@ -342,6 +367,7 @@ export default {
       }
       this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
+      this.widgetTableConfig.pageNum = 1
       this.beChanged = true
       this.$nextTick(() => {
         this.settingWidget(tempItem)
@@ -464,254 +490,18 @@ export default {
       this.dialogSettingWidgetVisible = true
     },
     confirmSettingWidget() {
-      if(this.currWidget.name === 'resource') {
-        this.$refs.resourceDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'device_status') {
-        this.$refs.ipStatusDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'concerned_indicators') {
-        this.$refs.focusIndicatorDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'performance') {
-        this.$refs.performanceTrendDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'alarm') {
-        this.$refs.alarmdDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'basic_info') {
-        this.$refs.basicInfoDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'host_hardware') {
-        this.$refs.host_hardwareDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'network_hardware') {
-        this.$refs.network_hardwareDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'vlan') {
-        this.$refs.vlanDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'latest_sampling') {
-        this.$refs.latest_samplingDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'port_table') {
-        this.$refs.port_tableDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'topN') {
-        this.$refs.topNDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'alarm_statistic') {
-        this.$refs.alarm_statisticDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'alarm_trend') {
-        this.$refs.alarm_trendDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'lldp') {
-        this.$refs.lldpDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'port_panel') {
-        this.$refs.port_panelDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'topology') {
-        this.$refs.topologyDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'link_topN') {
-        this.$refs.link_topNDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      } else if(this.currWidget.name === 'host_resource_last_sampling') {
-        this.$refs.host_resource_last_samplingDialog.getForm(data => {
-          if(!data) {
-            return
-          }
-          this.currWidget.showLabel = data.showLabel
-          this.currWidget.label = data.label
-          this.currWidget.frequency = data.frequency
-          this.currWidget.i = data.name + randomName(16),
-          this.currWidget.config = data
-          this.currWidget.config.hasSetting = true
-          this.dialogSettingWidgetVisible = false
-        })
-      }
+      this.$refs[this.currWidget.name + 'Setting'].getForm(data => {
+        if(!data) {
+          return
+        }
+        this.currWidget.showLabel = data.showLabel
+        this.currWidget.label = data.label
+        this.currWidget.frequency = data.frequency
+        this.currWidget.i = data.name + randomName(16),
+        this.currWidget.config = data
+        this.currWidget.config.hasSetting = true
+        this.dialogSettingWidgetVisible = false
+      })
 
       this.beChanged = true
     },

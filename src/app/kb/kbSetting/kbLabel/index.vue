@@ -31,7 +31,7 @@
         </div>
 
       </div>
-      <div v-if="formBeforeEdit" class="rightsideCollapseBody" slot="rightside">
+      <div v-if="showContent" class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <hite-form :model="editForm" :rules="editable ? editRules : null" label-position="right" label-width="120px"
             ref="editForm" class="content-form">
@@ -94,7 +94,7 @@
 <script src="./index.js">
 </script>
   
-<style lang="scss">
+<style lang="scss" scoped>
 .org-container {
   .search-wrapper {
     display: flex;

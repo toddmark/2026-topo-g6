@@ -1,7 +1,7 @@
 <template>
   <div class="table-container">
     <div class="wd-table-wrapper">
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="indicatorTable"
           :value="indicatorPage"
@@ -19,7 +19,7 @@
                   <hite-select v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择" @change="keyValueChange(expand.row)"></hite-select>
                 </div>
               </div>
-              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig" v-model="expand.row.itemPage">
+              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig" v-model="expand.row.itemPage" no-hover>
               </hite-static-table>
             </div>
           </template>
@@ -42,7 +42,7 @@
         <hite-button type="primary" @click="showRealTimeChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -124,7 +124,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.indicatorTableConfig.tableHeight = tableHeight
           })
         })
@@ -134,7 +134,7 @@
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
-          indicator: this.settingData.indicator.map(i => i.name).join(','),
+          indicator: this.settingData.indicator.join(','),
         }).then(res => {
           if(res.status == 200) {
             this.indicatorPage = res.data
@@ -340,6 +340,7 @@
     padding-right: 8px;
     padding-top: 8px;
     padding-bottom: 8px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;

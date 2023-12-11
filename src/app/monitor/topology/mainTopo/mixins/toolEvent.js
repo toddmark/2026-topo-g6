@@ -135,18 +135,29 @@ export default {
               radius: this.topoData.nodes.length * 10 + 100,
             },
             "dagre": {
-              type: 'dagre'
+              type: 'dagre',
+              nodesep: 300,
+              ranksep: 1300
             },
             "grid": {
-              type: 'grid'
+              type: 'grid',
+              begin: [ 0, 0 ], 
+              nodeSize: 150,
+              preventOverlap: true,
+              preventOverlapPadding: 600
             },
           };
+          this.$message.info("布局中...");
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };
             this.graph.updateLayout(layoutConfig);
           } else {
             this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
           }
+          setTimeout(() => {
+            this.$message.success("布局完成！");
+            this.graph.fitView(20);
+          }, 1000);
           this.graph.setMode('editNode');
           break;
         case "alignType":
@@ -192,15 +203,17 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
-          let item = this.graph.find('node', (node) => {
-            return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
+          let items = this.graph.findAll('node', (node) => {
+            const model = node.get('model');
+            // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
+            return model.label.includes(topoToolVue.searchLabel) && model.showLabel;
           });
-          if (!item) {
+          if (!items) {
             item = this.graph.find('edge', (edge) => {
               return edge.get('model').label === topoToolVue.searchLabel;
             })
           }
-          if (!item) {
+          if (!items) {
             this.$message.error("没有找到");
             return;
           };
@@ -209,9 +222,13 @@ export default {
             item.setState("selected", false);
           });
 
-          item.setState("selected", true);
-          this.lastSearchItem = item;
-          executeAnimation(item, this.graph);
+          if (items.length >= 1) {
+            items.forEach(item => {
+              item.setState("selected", true);
+            })
+            this.lastSearchItem = items[0];
+            executeAnimation(items[0], this.graph);
+          }
           break;
         default:
           break;
@@ -224,7 +241,7 @@ export default {
         this.graph.getNodes()?.forEach(item => {
           item.toFront();
         })
-      },1000)
+      }, 1000)
     }
   },
 };

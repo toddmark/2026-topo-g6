@@ -17,7 +17,7 @@
           <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线图" @click="changeToChart">
         </div>
       </div>
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
           :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
@@ -41,7 +41,7 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -462,7 +462,7 @@
                         this.genTableData()
                         this.lineTable = 'table'
                         this.$nextTick(() => {
-                          const tableHeight = document.querySelector('.wd-table-content').clientHeight
+                          const tableHeight = this.$refs['wd-table-content'].clientHeight
                           this.tableConfig.tableHeight = tableHeight
                           this.lineTableLock = false
                         })
@@ -490,7 +490,10 @@
                 right: 150,
                 // padding: [2, 50],
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-                data: legendData
+                data: legendData,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               dataZoom: [{
                 type: 'slider',
@@ -877,7 +880,7 @@
                     this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
-                      const tableHeight = document.querySelector('.wd-table-content').clientHeight
+                      const tableHeight = this.$refs['wd-table-content'].clientHeight
                       this.tableConfig.tableHeight = tableHeight
                       this.lineTableLock = false
                     })

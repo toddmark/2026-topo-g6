@@ -25,7 +25,7 @@
       </el-radio-group>
     </div>
     <div ref="chart" style="width: 100%; height: calc(100% - 48px);"></div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="60" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="60" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -369,7 +369,10 @@
                 type: 'scroll',
                 // padding: [2, 50],
                 show: true,
-                data: legendData
+                data: legendData,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
               dataZoom: [{
                 type: 'slider',

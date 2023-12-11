@@ -1,36 +1,10 @@
-import toolService from '@/api/operation/toolervice.js';
-import toolExecutor from '@/api/operation/toolExecutor.js';
-import pingTool from "./item/ping.vue";
-import snmpTool from "./item/snmp.vue";
-
-const parmsMap = {
-  "ping": {
-    ipAddress: "",
-    packageTimeout: 1,
-    packageSize: 50,
-    packageCount: 5,
-    samplingId: null
-  },
-  "snmp": {
-    ipAddress:"",
-    port:161,
-    oid:"",
-    version:2,
-
-    readCommunity:"public",
-    writeCommunity:"private",
-    
-    handlerType:1,
-    retryCount: 0,
-    timeout: 5000,
-    samplingId: null
-  },
-}
+import toolService from '@/api/operation/toolService.js';
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 
 export default {
   components: {
-    pingTool,
-    snmpTool
+    toolsDialog,
   },
   data() {
     return {
@@ -43,13 +17,7 @@ export default {
         children: 'children',
         label: 'label'
       },
-      act:{
-        tool: {},
-        visible: false,
-        params: {},
-        started: false,
-        messages: []
-      },
+      act: getDefaultConfig(),
     }
   },
   watch: {
@@ -90,41 +58,13 @@ export default {
       this.currentTool = tool;
     },
     openAct(tool, index){
-      this.act.tool = tool;
-      let params = parmsMap[tool.name];
-      this.act.params = JSON.parse(JSON.stringify(params));
-      this.act.messages.splice(0, this.act.messages.length);
-      this.act.visible = true;
-    },
-    executeTool(){
-      this.$refs[this.act.tool.name].validate( res => {
+      const config = name2Config(tool.name);
 
-      });
-      toolExecutor.connect(this.act.params.samplingId, this.act.tool.name, this.connected, this.disconnected,this.onMsg);
-      this.act.started = true;
-    },
-    connected(){
-      this.addMessage("开始执行!");
-      toolExecutor.send(this.act.params);
-    },
-    disconnected(e){
-      this.addMessage("执行完成!");
-      this.act.started = false;      
-    },
-    onMsg(msg){
-      this.addMessage(msg);
-    },
-    addMessage(message){
-      this.act.messages.push(message);
-    },
-    closeTool(){
-      this.act.visible = false;
-      this.act.tool = {};
-      this.act.params = {};
-      this.act.started = false;
-      this.act.messages.splice(0, this.act.messages.length);
+      if (!config) return;
 
-      toolExecutor.disconnect();
+      config.visible = true;
+
+      this.act = config;
     },
   },
 };

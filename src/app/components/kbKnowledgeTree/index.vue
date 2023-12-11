@@ -14,6 +14,8 @@
 </template>
 <script>
 import service from '@/api/kb/kbSetting/kbType/kbTypeService';
+import { getArray, getObject } from "@/utils";
+import { levelOrderTraversal } from "@/utils/tree";
 import { getTreeIds } from "./util";
 
 export default {
@@ -40,16 +42,33 @@ export default {
       this.$refs.tree.filter(val);
     },
   },
-  created() {
-    this.reload()
-  },
   methods: {
     reload(selectedData) {
-      this.getData().then(treeData => {
-        if (treeData && treeData.length) {
-          const data = selectedData ? selectedData : treeData[0];
-          this.$refs.tree.setCurrentKey(data.id);
-          this.handleNodeClick(data);
+      this.getData().then(() => {
+        selectedData = getObject(selectedData);
+        // id在树中是否存在
+        let ifIdOnTheTree = false;
+
+        levelOrderTraversal({
+          root: this.treeData,
+          cb: ({ node }) => {
+            const { id } = node;
+            const ifFinded = id === selectedData.id;
+            
+            ifIdOnTheTree = ifFinded;
+            
+            return ifFinded;
+          }
+        });
+
+        // 如果没有传入selectedId，使用树中的第一个节点
+        selectedData = ifIdOnTheTree ? selectedData : this.treeData[0];
+
+        if (selectedData) {
+          this.$refs.tree.setCurrentKey(selectedData.id);
+          this.handleNodeClick(selectedData);
+        } else {
+          this.handleNodeClick(null);
         }
       });
     },
@@ -59,14 +78,15 @@ export default {
     },
     getData() {
       return service.getTree().then(res => {
-        this.treeData = res.data
+        const data = getArray(res.data);
+        this.treeData = data
         localStorage.setItem('treeData', JSON.stringify(this.treeData))
         if (this.treeData && this.treeData.length > 0) {
           const firstLeafId = this.getFirstLeafId(this.treeData[0])
           this.$emit('getFirstLeafId', firstLeafId)
         }
 
-        return res.data;
+        return data;
       })
     },
     getFirstLeafId(data) {

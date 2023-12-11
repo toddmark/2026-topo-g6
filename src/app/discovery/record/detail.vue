@@ -13,12 +13,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="结果名称">
-                      <el-input v-model="record.name" disabled />
+                      <hite-input v-model="record.name" disabled />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称">
-                      <el-input v-model="record.planName" disabled />
+                    <hite-form-item label="发现规则">
+                      <hite-link :border="true" @click="record.param.visible = true">{{ record.planName }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -87,12 +87,15 @@
                   </left-right-template>
                 </el-tab-pane>
                 <el-tab-pane label="执行日志">
-                  <div style="margin-left:8px;margin-right:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
-                    <div style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                  <div style="margin-left:8px;margin-right:8px;"
+                    :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
+                    <div
+                      style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
                       <span style="overflow-wrap: break-word; 
                         font-size: 14px; text-align: left; line-height: 22px;">
                         <template v-for="(message, index) in messages">
-                          <span :style="$$theme == 'dark'?{'color': '#FFFFFF'}:{}" :key="index">{{ __formatTime(message.time) }}: {{ message.message }}<br /></span>
+                          <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
+                            __formatTime(message.time) }}: {{ message.message }}<br /></span>
                         </template>
                       </span>
                       <div id="message_end" style="height: 1px;"></div>
@@ -104,9 +107,21 @@
           </hite-form>
         </hite-collapse>
       </div>
+      <hite-dialog :title="'规则参数'" :visible="record.param.visible" width="1000px" height="80%">
+        <div style="padding:2px 12px 2px 12px;">
+          <main class="content" style="padding:12px 1px 1px 1px;">
+            <plan-info :params="record.param"></plan-info>
+          </main>
+        </div>
+        <div slot="footer" class="dialog-footer">
+          <hite-button @click="record.param.visible = false">关闭</hite-button>
+        </div>
+      </hite-dialog>
     </div>
-    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic" @beep="refresh"></hite-beeper>
-    <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'" :timeout="1" @beep="refreshCost"></hite-beeper>
+    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic"
+      @beep="refresh"></hite-beeper>
+    <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'"
+      :timeout="1" @beep="refreshCost"></hite-beeper>
   </div>
 </template>
 

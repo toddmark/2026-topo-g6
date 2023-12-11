@@ -11,18 +11,25 @@
       <el-table ref="table" style="width: 100%" :max-height="config.height"
         :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
-        :stripe="$$theme == 'light'? true: false" border lazy :data="value" :default-sort="config.sort" @sort-change="sortChange"
-        @current-change="onSingleSelect" @selection-change="onSelectionChange" @row-click="rowClick"
-        @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName" :header-cell-class-name="headerCellClassNameFun"
-        :cell-style="config.cellStyleFun? config.cellStyleFun: null"
-        row-class-name="rowClassName" cell-class-name="cellClassName" :class="['static-table-wrapper', {'no-hover': noHover}]"
-        :span-method="config.spanMethod"
-        v-if="config.columns && config.columns.length > 0">
+        :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"
+        @sort-change="sortChange" @current-change="onSingleSelect" @selection-change="onSelectionChange"
+        @select="onManualSelectChange"
+        :row-key="rowKey"
+        @row-click="rowClick" @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName"
+        :header-cell-class-name="headerCellClassNameFun" :cell-style="config.cellStyleFun ? config.cellStyleFun : null"
+        :row-class-name="config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'"
+        cell-class-name="cellClassName" :class="['static-table-wrapper', { 'no-hover': noHover }]"
+        :span-method="config.spanMethod" v-if="config.columns && config.columns.length > 0">
+        <template v-if="config.dragRow">
+          <el-table-column label="" width="50" align="center">
+            <i class="iconfont column-drag-row">&#xe694;</i>
+          </el-table-column>
+        </template>
         <template v-if="config.showIndex">
           <el-table-column type="index" width="60" label="序号"></el-table-column>
         </template>
         <template v-if="!readonly">
-          <el-table-column type="selection" fixed="left" label width="50" align="center"
+          <el-table-column type="selection" :fixed="config.dragRow? false: 'left'" label width="50" align="center"
             v-if="config.selectMode == 'multi'" :selectable="() => disabled ? false : true">
           </el-table-column>
           <!-- <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
@@ -32,10 +39,12 @@
           </el-table-column> -->
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'input'" v-if="column.hidden != true" :key="index"
-            :sortable="column.sortable == 'auto'? true : ( column.sortable == false ? false: 'custom')" :prop="column.name" :fixed="column.fixed"
-            :width="column.widthFixed ? column.width : null" :min-width="(column.widthFixed ? 100 : column.width)"
-            :type="column.type == 'expand' ? 'expand' : null" :class-name="(column.type === 'router' && !$$dialogOpen)? 'router-tool-tip-color': ''">
+          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template'"
+            v-if="column.hidden != true" :key="index"
+            :sortable="column.sortable == 'auto' ? true : (column.sortable == false ? false : 'custom')"
+            :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
+            :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
+            :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">
             <template slot="header">
               {{ column.label }}<i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
@@ -51,9 +60,10 @@
                   :options="column.options"></hite-enum>
               </span>
               <span v-else-if="column.type === 'router'">
-                <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row, column.name)}}</span>
+                <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row,
+                  column.name) }}</span>
               </span>
-              <span v-else-if="column.type === 'template'" class="col-template">
+              <span v-else-if="column.type === 'template'" class="col-template" style="white-space: nowrap">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
                   v-bind:cell="getCellValue(scope.row, column.name)" v-bind:index="scope.rowIndex"></slot>
               </span>
@@ -76,7 +86,8 @@
                 <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
               </span>
               <span v-else-if="column.type === 'person'">{{ getPersonName(getCellValue(scope.row, column.name)) }}</span>
-              <span v-else-if="column.type === 'meta'">{{ __getMetaLabel(getCellValue(scope.row, column.name), column.metaTemplate)
+              <span v-else-if="column.type === 'meta'">{{ __getMetaLabel(getCellValue(scope.row, column.name),
+                column.metaTemplate)
               }}</span>
               <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
             </template>
@@ -91,12 +102,13 @@
               <hite-permission-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text"
                 :icon="action.icon" :disabled="action.disabled" :label="action.label" :permission="action.permission"
                 v-if="action.permission != null" :timeout="action.immediate ? 0 : 1000"
+                class="table-action-button"
                 @click="onRowAction(scope.row, scope.$index, action.act, action)">
               </hite-permission-button>
               <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
-                v-else
-                :disabled="action.disabled" :label="action.label"
-                :timeout="action.immediate ? 0 : 1000" @click="onRowAction(scope.row, scope.$index, action.act, action)">
+                v-else :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
+                class="table-action-button"
+                @click="onRowAction(scope.row, scope.$index, action.act, action)">
               </hite-button>
             </a>
           </template>
@@ -116,9 +128,9 @@
         </div>
       </div>
     </div>
-    
+
     <el-row class="its_table_checkCount" v-if="limit > -1 && limit != 1">
-      可选{{limit}}项,已选{{selection.length}}项</el-row>
+      可选{{ limit }}项,已选{{ selection.length }}项</el-row>
   </div>
 </template>
 
@@ -126,16 +138,21 @@
 
 <style lang="scss">
 .static-table-container {
-
+  .column-drag-row {
+    font-size: 16px;
+    color: var(--table-column-drag-row-color);
+    cursor: move;
+  }
   .el-table__body tr.hover-row>td,
-    .el-table__body tr.hover-row.current-row>td,
-    .el-table__body tr.hover-row.el-table__row--striped>td,
-    .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-      background-color: var(--el-table__body-tr-hover-td-bg);
-    }
+  .el-table__body tr.hover-row.current-row>td,
+  .el-table__body tr.hover-row.el-table__row--striped>td,
+  .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
+    background-color: var(--el-table__body-tr-hover-td-bg);
+  }
 
   td.router-tool-tip-color {
     color: #18AFFF;
+
     .router-link {
       cursor: pointer;
     }

@@ -1,8 +1,12 @@
 import visitKeyService from "@/api/monitor/visitKeyService";
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
+import { protocol2Name, isShowTestBtn } from "./utils/config";
 
 export default {
   name: 'visitKey',
   components: {
+    toolsDialog,
   },
   computed: {
   },
@@ -15,22 +19,28 @@ export default {
         refresh: {
           topics: "monitor_credential"
         },
-        columns: [{ name: "name", label: "访问凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" }  },
+        columns: [{ name: "name", label: "凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" }  },
         { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100 },
         { name: "resourceClass", label: "资源类型", type: "meta", width: 120},
         { name: "description", label: "描述", width: 150, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
         operation: {
-          width: 120,
+          width: 146,
           actions: [
-            { name: "download", label: "导出", icon: "download", act: this.download }, 
-            { label: "编辑", icon: "edit", permission: "monitor:credential:edit", act: this.goEdit },
             {
-              label: "删除", icon: "delete", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
+              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+                return isShowTestBtn(row.protocol);
+              }
+            },
+            { name: "download", label: "导出", icon: "&#xe654", act: this.download },
+            { label: "编辑", icon: "&#xe692", permission: "monitor:credential:edit", act: this.goEdit },
+            {
+              label: "删除", icon: "&#xe691", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
                 return row.flag == "1";
               }
-          }]
+            }
+          ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },
@@ -39,7 +49,8 @@ export default {
         visible: false,
         text: "",
         name: "",
-      }
+      },
+      act: getDefaultConfig(),
     }
   },
   methods: {
@@ -188,6 +199,31 @@ export default {
 
         };
         reader.readAsText(file.raw, 'UTF-8');
+    },
+    handleTest(row) {
+      const name = protocol2Name[row.protocol];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        config.params.oid = "1.3.6.1.2.1.1.2.0";
+        config.params.handlerType = 1;
+        config.params.port = 161;
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(row)),
+        }
+        config.visible = true;
+        this.act = config;
+      } else if (name === "ssh") {
+        const { username: userName, password, port } = row.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      }
     },
   },
 };

@@ -13,6 +13,9 @@ export default {
     params: {
       type: Object,
       default: null
+    },
+    dashboardType: {
+      type: String
     }
   },
   data() {

@@ -26,7 +26,7 @@ export default {
       },
       propRules: {
         name: [
-          { required: true, message: '请输入属性标识', trigger: 'blur' }
+          { required: true, message: '属性标识不能为空', trigger: 'blur' }
         ],
         dataType: [
           { required: true, message: '请选择数据类型', trigger: 'change' }
@@ -45,7 +45,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', isRequired: true, sortable: false },
           { name: "length", label: "长度", width: 100, sortable: false },
           { name: "decimals", label: "小数位数", width: 100, sortable: false },
-          { name: "notNull", label: "非空", width: 50, type: 'template', sortable: false },
+          { name: "notNull", label: "非空", width: 60, widthFixed: true, type: 'template', sortable: false },
           { name: "defaultValue", label: "默认值", width: 100, sortable: false },
           { name: "description", label: "描述", width: 100, sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, sortable: false },

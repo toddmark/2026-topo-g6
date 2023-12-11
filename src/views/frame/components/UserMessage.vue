@@ -147,7 +147,7 @@ export default {
       })
     },
     loadTotal() {
-      userService.getMessageCount(0).then(res => {
+      userService.getMessageCount().then(res => {
         if (res.status == 200) {
           this.count = res.data;
         } else {

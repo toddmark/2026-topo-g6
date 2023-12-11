@@ -1,17 +1,9 @@
 import widgetService from '@/api/home/widget/widgetService.js';
-import LineChart from './line/index.vue'
-import BarChart from './bar/index.vue'
-import Horizon_barChart from './horizon_bar/index.vue'
-import PieChart from './pie/index.vue'
 import TableChart from './table/index.vue'
 
 export default {
   name: 'widgetChart',
   components: {
-    LineChart,
-    BarChart,
-    Horizon_barChart,
-    PieChart,
     TableChart,
   },
   props: {
@@ -34,25 +26,34 @@ export default {
         this.settingData.resourceClass = this.params.resourceClass
       }
       if(this.params.resourceId != null && this.params.resourceId != '') {
-        this.settingData.resourceId = this.params.resourceId
+        this.settingData.resourceIds = this.params.resourceId + ''
       }
-      if(this.params.timeRange != null && this.params.timeRange != '') {
-        this.settingData.timeRange = this.params.timeRange
+      if(this.params.indicator != null && this.params.indicator != '') {
+        this.settingData.indicator = this.params.indicator
       }
-      if(this.params.beginTime != null && this.params.beginTime != '') {
-        this.settingData.beginTime = this.params.beginTime
+      if(this.params.indicatorId != null && this.params.indicatorId != '') {
+        this.settingData.indicatorId = this.params.indicatorId
       }
-      if(this.params.endTime != null && this.params.endTime != '') {
-        this.settingData.endTime = this.params.endTime
+      if(this.params.metricsItemsPage != null && this.params.metricsItemsPage != '') {
+        this.settingData.metricsItemsPage = this.params.metricsItemsPage
       }
-      if(this.params.fewHours != null && this.params.fewHours != '') {
-        this.settingData.fewHours = this.params.fewHours
+      if(this.params.indicatorItem != null && this.params.indicatorItem != '') {
+        this.settingData.indicatorItem = this.params.indicatorItem
       }
-      if(this.params.dateTimeRange != null && this.params.dateTimeRange != '') {
-        this.settingData.dateTimeRange = this.params.dateTimeRange
+      if(this.params.orderItem != null && this.params.orderItem != '') {
+        this.settingData.orderItem = this.params.orderItem
       }
-      if(this.params.indicatorPageSelected != null) {
-        this.settingData.indicatorPageSelected = this.params.indicatorPageSelected
+      if(this.params.orderType != null && this.params.orderType != '') {
+        this.settingData.orderType = this.params.orderType
+      }
+      if(this.params.topN != null && this.params.topN != '') {
+        this.settingData.topN = this.params.topN
+      }
+      if(this.params.topN != null && this.params.topN != '') {
+        this.settingData.topN = this.params.topN
+      }
+      if(this.params.showType != null && this.params.showType != '') {
+        this.settingData.showType = this.params.showType
       }
 
     }

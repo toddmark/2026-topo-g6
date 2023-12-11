@@ -1,11 +1,17 @@
 <template>
-  <el-form label-position="left" ref="form" :model="form" label-width="80px">
+  <hite-form
+    label-position="left"
+    ref="form"
+    :model="form"
+    label-width="80px"
+    class="combo-edit"
+  >
     <el-collapse class="collapse" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <el-form-item label="节点名称">
+        <hite-form-item label="节点名称">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
-        </el-form-item>
-        <el-form-item label="显示下标">
+        </hite-form-item>
+        <hite-form-item label="显示下标">
           <el-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -15,22 +21,23 @@
             @change="updateNodeInfo"
           >
           </el-switch>
-        </el-form-item>
-        <el-form-item label="形式">
+        </hite-form-item>
+        <!-- <hite-form-item label="形式">
           <el-radio-group v-model="form.config.showType">
             <el-radio label="collapse">展开/收缩</el-radio>
             <el-radio :disabled="true" label="drilldown">下钻</el-radio>
           </el-radio-group>
-        </el-form-item>
-        <el-form-item label="颜色">
+        </hite-form-item> -->
+        <hite-form-item label="颜色">
           <el-color-picker
             v-model="form.style.fill"
             show-alpha
             @change="updateNodeInfo"
-            popper-class="combo-edit"
+            popper-class="combo-edit-popper"
+            class="combo-edit-picker"
           ></el-color-picker>
-        </el-form-item>
-        <el-form-item label="节点图片">
+        </hite-form-item>
+        <hite-form-item label="节点图片">
           <img-setting
             :auto-commit="true"
             @change="updateNodeInfo"
@@ -41,16 +48,16 @@
             :popoverWidth="290"
           >
           </img-setting>
-        </el-form-item>
-        <el-form-item label="图片大小">
+        </hite-form-item>
+        <hite-form-item label="图片大小">
           <el-slider
             v-model="form.collapsedSubstituteIcon.width"
             @change="updateNodeInfo"
             :min="50"
             :max="100"
-          ></el-slider>
-        </el-form-item>
-        <el-form-item label="节点坐标">
+          />
+        </hite-form-item>
+        <hite-form-item label="节点坐标">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -71,21 +78,21 @@
               size="mini"
             ></el-input-number>
           </div>
-        </el-form-item>
+        </hite-form-item>
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
-        <el-form-item label="关联资源">
+        <hite-form-item label="关联资源">
           <resource-picker
             :disabled="true"
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Resource"
-              ignore="Subnet,Link"
+            ignore="Subnet,Link"
           ></resource-picker>
-        </el-form-item>
+        </hite-form-item>
       </el-collapse-item>
     </el-collapse>
-  </el-form>
+  </hite-form>
 </template>
 
 <script>
@@ -183,15 +190,25 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.pos-input {
-  ::v-deep .el-input-number--mini {
-    width: 85px;
+.combo-edit {
+  ::v-deep .el-input-number__increase,
+  ::v-deep .el-input-number__decrease {
+    border: none;
+    line-height: 30px;
+  }
+}
+.combo-edit-picker {
+  ::v-deep .el-color-picker__trigger {
+    width: 180px;
+  }
+  ::v-deep .el-icon-arrow-down {
+    display: none;
   }
 }
 </style>
 
 <style lang="scss">
-.combo-edit {
+.combo-edit-popper {
   .el-color-dropdown__link-btn {
     display: none;
   }

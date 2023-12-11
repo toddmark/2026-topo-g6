@@ -15,7 +15,7 @@
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <el-row :span="24" :gutter="3">
+        <el-row :span="24" :gutter="4">
           <el-col :span="6" v-for="(tool, index) in tools" :key="index" v-on:click.native="() => onClick(tool.name)"
             v-on:dblclick.native="() => openAct(tool, index)">
             <el-card :class="tool.name == currentTool ? 'card_select' : 'card'">
@@ -33,24 +33,14 @@
         </el-row>
       </div>
     </left-right-template>
-    <hite-dialog :visible.sync="act.visible" :title="act.tool.label" width="55%" top="20vh">
-      <div style="height: 10px"></div>
-      <div>
-        <ping-tool ref="ping" v-if="act.tool.name == 'ping'" :params="act.params" :messages="act.messages" :started="act.started"></ping-tool>
-        <snmp-tool ref="snmp" v-else-if="act.tool.name == 'snmp'" :params="act.params" :messages="act.messages" :started="act.started"></snmp-tool>
-      </div>
-      <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeTool">关闭</el-button>
-        <el-button type="primary" :disabled="act.started == true" @click="executeTool">执行</el-button>
-      </span>
-    </hite-dialog>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 
 <script src="./index.js">
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .moType-container {
   .search-wrapper {
     display: flex;
@@ -59,19 +49,21 @@
   }
 
   .card {
-    background: #2C303B;
-    border: 1px solid rgba(74, 82, 97, 1);
+    border-radius: 8px;
+    background: var(--operation-tool-card-bg);
+    border: var(--operation-tool-card-border);
   }
 
   .card_select {
-    background: #2C303B;
-    border: 1px solid rgba(70, 160, 252, 1);
+    background: var(--operation-tool-card-bg);
+    border: 1px solid #46A0FC;
   }
 
   .box_13 {
     width: 287px;
     height: 78px;
     margin: 0 0 38px 24px;
+    user-select: none;
   }
 
   .section_5 {
@@ -121,7 +113,7 @@
     width: 49px;
     height: 28px;
     overflow-wrap: break-word;
-    color: rgba(255, 255, 255, 1);
+    color: var(--operation-tool-card-label-color);
     font-size: 20px;
     font-family: PingFang SC-Semibold;
     font-weight: 600;
@@ -134,7 +126,7 @@
     width: 207px;
     height: 44px;
     overflow-wrap: break-word;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--operation-tool-card-description-color);
     font-size: 14px;
     font-family: PingFang SC-Regular;
     font-weight: NaN;

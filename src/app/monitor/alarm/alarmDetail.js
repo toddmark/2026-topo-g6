@@ -125,6 +125,12 @@ export default {
       alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
+          try {
+            this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
+            this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
+          } catch (error) {
+            console.log(error);
+          }
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
             this.form.alarmType != 'trap' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
@@ -136,9 +142,8 @@ export default {
           }
           if (this.form.alarmType == 'trap') {
             this.variableList = []
-            if (this.form.trapInfo && this.form.trapInfo.variable != null) {
-              this.form.trapInfo.variable = JSON.parse(this.form.trapInfo.variable)
-              for (let [k, v] of Object.entries(this.form.trapInfo.variable)) {
+            if (this.form.alarmValue && this.form.alarmValue.variable != null) {
+              for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
                 this.variableList.push({
                   key: k,
                   value: v,
@@ -161,11 +166,9 @@ export default {
             }
             this.showfilterPanel = true
           }
-          if (this.form.alarmType === 'syslog') {
-            this.form.alarmValue = JSON.parse(res.data.alarmValue);
-            this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
-            console.log("🚀 ~ alarmService.getAlarm ~ this.form.syslogExpression:", this.form.syslogExpression)
 
+          if (this.form.alarmType === 'syslog') {
+            this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
         } else {
           this.$message.error(res.message);
@@ -183,8 +186,8 @@ export default {
           this.showfilterPanel = true
           this.indicatorItemPage = []
           if (this.form.alarmValue) {
-            const alarmValue = JSON.parse(this.form.alarmValue)
-            alarmValue.forEach(item => {
+            // const alarmValue = JSON.parse(this.form.alarmValue)
+            this.form.alarmValue.forEach(item => {
               const entry = Object.entries(item)[0]
               const indicatorItemName = entry[0]
               const indicatorItemValue = entry[1]

@@ -24,9 +24,7 @@
           </li>
         </ul>
         <span class="add-operate-icon" slot="reference">
-          <hite-svg-theme
-            :icon="{ dark: '#icon-tuoputu1', light: '#icon-tuoputu' }"
-          />
+          <hite-svg-theme :icon="'#icon-tuoputu'" />
         </span>
       </el-popover>
     </div>
@@ -446,13 +444,15 @@ export default {
   .add-operate-icon {
     float: right;
     padding: 2px;
-    border: 1px solid #d9d9d9;
+    /* border: 1px solid #d9d9d9; */
     margin-right: 8px;
     width: 32px;
     height: 32px;
     text-align: center;
-    line-height: 32px;
+    line-height: 36px;
     cursor: pointer;
+    background: rgba(199, 208, 229, 0.1);
+    border-radius: 4px;
     .hite-iconfont {
       width: 22px;
       height: 22px;
@@ -469,14 +469,15 @@ export default {
       display: flex;
       justify-content: space-between;
       width: 100%;
-      &:hover {
-        .node-operate {
-          display: block;
-        }
-      }
+      margin-right: 6px;
+      // &:hover {
+      //   .node-operate {
+      //     display: block;
+      //   }
+      // }
     }
     .node-operate {
-      display: none;
+      // display: none;
     }
   }
 }

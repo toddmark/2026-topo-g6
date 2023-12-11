@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 
 const TopoNode = (options) => {
-  const { labelColor } = options;
+  const { labelColor, alarmLevel, ref } = options;
   G6.registerNode(
     'topo-node',
     {
@@ -22,7 +22,7 @@ const TopoNode = (options) => {
       draw(cfg, group) {
         let { id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config } = cfg;
+          alarmCount, performanceValue, config, maxLevel } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -38,11 +38,11 @@ const TopoNode = (options) => {
             }
 
             const val = Number(performanceValue);
-            console.log("🚀 ~ draw ~ val:", val, typeof performanceValue)
+            // console.log("🚀 ~ draw ~ val:", val, typeof performanceValue)
             color = colorList[0];
             if (config.performance.range) {
               const [min, max] = config.performance.range;
-              if (val > min && val < max) {
+              if (val >= min && val < max) {
                 color = colorList[1];
               } else if (val >= max) {
                 color = colorList[2];
@@ -79,31 +79,38 @@ const TopoNode = (options) => {
         });
 
         if (id !== 'floatImgNode' && alarmCount > 0) {
-          group.addShape('marker', {
-            attrs: {
-              x: width,
-              y: 0,
-              r: width / 5,
-              fill: "#f00",
-              symbol: 'circle',
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'alarm-marker-shape',
-          });
-          group.addShape('text', {
-            attrs: {
-              x: width,
-              y: 0 + Math.round(width * 1 / 50),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: Number(alarmCount) > 99 ? 99 : alarmCount,
-              fill: 'white',
-              fontSize: Math.round(width * 12 / 50),
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'alarm-text-shape',
-          });
+          if (alarmLevel) {
+            if (maxLevel >= alarmLevel) {
+              this.renderBreathShape(cfg, group);
+            }
+          } else {
+            group.addShape('marker', {
+              attrs: {
+                x: width,
+                y: 0,
+                r: width / 5,
+                fill: "#f00",
+                symbol: 'circle',
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'alarm-marker-shape',
+            });
+            group.addShape('text', {
+              attrs: {
+                x: width,
+                y: 0 + Math.round(width * 1 / 50),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: Number(alarmCount) > 99 ? 99 : alarmCount,
+                fill: 'white',
+                fontSize: Math.round(width * 12 / 50),
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'alarm-text-shape',
+            });
+          }
         }
+
 
         const keyShape = group.addShape('rect', {
           attrs: {
@@ -133,6 +140,58 @@ const TopoNode = (options) => {
           });
         }
         return keyShape;
+      },
+
+      renderBreathShape(cfg, group) {
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config, maxLevel } = cfg;
+        width = width || 50;
+        height = height || 50;
+        x = width / 2;
+        y = height / 2;
+        const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
+        const r = Math.round(width / 4);
+        const back1 = group.addShape('circle', {
+          zIndex: -3,
+          attrs: {
+            x,
+            y,
+            r: 0,
+            fill: circleBg[maxLevel],
+            opacity: 1,
+          },
+          // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+          name: 'back1-shape',
+        });
+        group.sort(); // 排序，根据zIndex 排序
+        const delayBase = Math.random() * 2000;
+        let zoom = ref?.graph.getZoom();
+        if (zoom < 1) {
+          zoom = 1 / zoom / 4;
+        } else {
+          zoom = 1;
+        }
+        back1.animate(
+          (ratio) => {
+            // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
+            // 先变大、再变小
+            const diff = ratio <= 0.5 ? ratio : (1 - ratio);
+            let radius = r * 4;
+            // 返回这一帧需要变化的参数集，这里只包含了半径
+            return {
+              r: Math.round(radius * diff * 2 * zoom),
+              opacity: 0.5,
+            };
+          },
+          {
+            repeat: true, // 循环
+            duration: 2000,
+            easing: 'easeCubic',
+            delay: delayBase, // 无延迟
+          },
+        );
+
       },
       /**
        * 绘制后的附加操作，默认没有任何操作

@@ -1,19 +1,7 @@
 <template>
-  <div class="indicator-select">
-    <el-cascader
-      v-model="casValue"
-      :options="indicatorOptions"
-      :disabled="disabled"
-      clearable
-      :readonly="readonly"
-      :props="cascaderProps"
-      :show-all-levels="true"
-      @change="valuesChange"
-      popper-class="online-cascader"
-    >
-      <slot></slot>
-    </el-cascader>
-  </div>
+  <hite-select v-model="iValue" :options="options" clearable :readonly="readonly" :multiple="multiple">
+    <slot></slot>
+  </hite-select>
 </template>
 <script>
 import metricsService from '@/api/monitor/metricsService.js';
@@ -21,125 +9,91 @@ import metricsService from '@/api/monitor/metricsService.js';
 export default {
   model: {
     prop: ["value"],
-    event: ["input"],
+    event: ["change"],
   },
   props: {
     value: {},
     meta: {
       type: String,
       require: true,
-      default: 'Resource'
+    },
+    multiple: {
+      type: Boolean,
+      default: false,
+    },
+    type: {
+      type: String,
     },
     readonly: {
       type: Boolean,
       default: false
     },
-    disabled: {
-      type: Boolean,
-      default: false
-    },
-    indicatorKey: {
-      type: String,
-      default: "name",
-    },
-    indicatorItemKey: {
-      type: String,
-      default: "name",
-    },
   },
   data() {
     return {
-      casValue: [],
-      indicatorOptions: [],
-      cascaderProps: {
-        checkStrictly: false,
-        emitPath: true,
-        expandTrigger: 'hover'
-      }
+      iValue: this.value,
+      options: []
     }
   },
-
-  created() {
-    this.getMetricsList()
-  },
   watch: {
-    meta() {
-      this.getMetricsList()
-    },
-    value: {
+    meta: {
       handler(val) {
-        this.casValue = val;
+        this.loadIndicator(val);
       },
       immediate: true,
     },
+    value: {
+      handler(val) {
+        this.iValue = val;
+      },
+    },
+    iValue: {
+      handler(val) {
+        this.$emit('change', val)
+        this.emitLoad();
+      },
+    },
   },
   methods: {
-    getMetricsList() {
-      const config = { filters: [], pageNum: 1, pageSize: 10000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.meta }
-      return metricsService.queryMetricsList(config, true).then(res => {
-        if(res.status == 200) {
-          this.indicatorOptions = []
-          const indicatorList = res.data.rows
-          if(indicatorList && indicatorList.length > 0) {
-            this.indicatorOptions = indicatorList.map(i => ({
-              label: i.label,
-              value: i[this.indicatorKey],
-              params: i,
-              children: i.items && i.items.length > 0? i.items.map(item => ({
-                label: item.label,
-                value: item[this.indicatorItemKey],
-                params: item
-              })): []
-            }))
-          }
-        } else {
-          this.$message.error(res.message);
+    loadIndicator(meta) {
+      if (meta != null && meta != "") {
+        const config = { pageNum: 1, pageSize: 10000, selectClass: meta }
+        if (this.type == "collection" || this.type == "struct") {
+          config.filters = [this.__newFilter("type", "EQ", this.type)];
         }
-      })
+        metricsService.queryMetricsList(config, true).then(res => {
+          if (res.status == 200) {
+            this.options.splice(0, this.options.length);
+            for (let ind of res.data.rows) {
+              this.options.push({ value: ind.name, label: ind.label, indicator: ind });
+            }
+            this.emitLoad(true);
+          } else {
+            this.$error("加载指标失败", res);
+          }
+        }).catch(err => {
+          this.$error("加载指标失败", err);
+        })
+      }else{
+        this.options.splice(0, this.options.length);
+      }
     },
-    valuesChange(val) {
-      this.$emit('input', val)
-      let res = JSON.parse(JSON.stringify(val))
-      if(val && val.length > 0) {
-        const indicator = this.indicatorOptions.find(i => i.value == val[0])
-        if(indicator) {
-          res[0] = indicator.params
-          if(indicator.children != null && indicator.children.length > 0 && val.length > 1) {
-            const indicatorItem = indicator.children.find(c => c.value == val[1])
-            if(indicatorItem) {
-              res[1] = indicatorItem.params
+    emitLoad(first){
+      if(this.iValue != null && this.iValue != ""){
+        if(this.multiple == true){
+        }else{
+          for(let o of this.options){
+            if(this.iValue == o.value){
+              this.$emit("load", o.indicator, first);
+              break;
             }
           }
         }
+      } else { // 清空
+        this.$emit("load", null, first);
       }
-      this.$emit('change', res)
     }
-  }
+  },
 }
 </script>
-
-<style lang="scss" scoped>
-.indicator-select {
-  .online-cascader {
-    ::v-deep {
-      .el-cascader-panel {
-        .el-cascader-menu {
-          .el-cascader-menu__list {
-            .el-cascader-node {
-              padding-left: 20px;
-              padding-right: 20px;
-              .el-cascader-node__prefix {
-                left: 3px;
-              }
-              .el-cascader-node__label {
-                // padding: 0 10px;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-</style>
 

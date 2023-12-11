@@ -126,7 +126,26 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
-          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80, sortable:"auto"},
+          { name: "catInterval", label: "复检频率", type: 'enum', options: [{
+              label: '--',
+              value: 0
+            }, {
+              label: '5秒',
+              value: 5
+            }, {
+              label: '10秒',
+              value: 10
+            }, {
+              label: '15秒',
+              value: 15
+            }, {
+              label: '30秒',
+              value: 30
+            }, {
+              label: '1分钟',
+              value: 60
+            }], width:80, sortable:"auto"
+          },
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       },
@@ -151,7 +170,26 @@ export default {
           { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
-          { name: "catInterval", label: "复检频率", type: 'enum', enum: 'monitor_detector_interval', width:80, sortable:"auto"},
+          { name: "catInterval", label: "复检频率", type: 'enum', options: [{
+              label: '--',
+              value: 0
+            }, {
+              label: '5秒',
+              value: 5
+            }, {
+              label: '10秒',
+              value: 10
+            }, {
+              label: '15秒',
+              value: 15
+            }, {
+              label: '30秒',
+              value: 30
+            }, {
+              label: '1分钟',
+              value: 60
+            }], width:80, sortable:"auto"
+          },
         ],
         operation:{
           width: 80,
@@ -240,7 +278,45 @@ export default {
       copyVisible: false,
       onlineValues: [],
       onlineComparison: '',
-      onlineParams: ''
+      onlineParams: '',
+      catIntervalOptions: [{
+        label: '--',
+        value: 0
+      }, {
+        label: '5秒',
+        value: 5
+      }, {
+        label: '10秒',
+        value: 10
+      }, {
+        label: '15秒',
+        value: 15
+      }, {
+        label: '30秒',
+        value: 30
+      }, {
+        label: '1分钟',
+        value: 60
+      }],
+      retryIntervalOptions: [{
+        label: '--',
+        value: 0
+      }, {
+        label: '1秒',
+        value: 1
+      }, {
+        label: '2秒',
+        value: 2
+      }, {
+        label: '5秒',
+        value: 5
+      }, {
+        label: '10秒',
+        value: 10
+      }, {
+        label: '15秒',
+        value: 15
+      }]
     }
 
   },
@@ -551,6 +627,17 @@ export default {
             this.$refs.indicatorTable.toggleRowSelection(ip, true)
           }
         })
+        for(let ip of this.indicatorPage) {
+          if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
+            if(this.alarmRulePage[ip.indicator].findIndex(item => item.catInterval > ip.interval) >= 0) {
+              this.$message({
+                message: '复检频率不能大于采集频率',
+                type: 'warning'
+              });
+              return
+            }
+          }
+        }
       }
       if(this.$refs.indicatorTable.getSelection().length > 0) {
         this.form.indicators = this.$refs.indicatorTable.getSelection().map(item => ({

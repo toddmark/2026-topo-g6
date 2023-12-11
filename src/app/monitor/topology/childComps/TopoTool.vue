@@ -45,9 +45,7 @@
       <!-- 全屏 -->
       <el-tooltip content="全屏" placement="bottom">
         <span @click="clickToolItem('fullscreen')" class="tools-item">
-          <hite-svg-theme
-            :icon="{ dark: '#icon-quanping-2', light: '#icon-quanping-1' }"
-          />
+          <hite-svg-theme :icon="'#icon-quanping-1'" />
         </span>
       </el-tooltip>
 
@@ -70,9 +68,7 @@
       <!-- 快照 -->
       <el-tooltip content="快照" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
-          <hite-svg-theme
-            :icon="{ dark: '#icon-kuaizhao1', light: '#icon-kuaizhao' }"
-          />
+          <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
       </el-tooltip>
 
@@ -97,9 +93,7 @@
         <!-- 删除 -->
         <el-tooltip content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
-            <hite-svg-theme
-              :icon="{ dark: '#icon-shanchu2', light: '#icon-shanchu' }"
-            />
+            <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
         </el-tooltip>
       </fragment>
@@ -115,13 +109,7 @@
                 <span class="label"> {{ item.label }} </span>
               </p>
             </div>
-            <hite-svg-theme
-              slot="reference"
-              :icon="{
-                dark: '#icon-bujufangshi2',
-                light: '#icon-a-ziyuan2',
-              }"
-            />
+            <hite-svg-theme slot="reference" :icon="'#icon-a-ziyuan2'" />
           </el-popover>
         </span>
       </el-tooltip>
@@ -138,13 +126,7 @@
                 <span class="label"> {{ item.label }} </span>
               </p>
             </div>
-            <hite-svg-theme
-              slot="reference"
-              :icon="{
-                dark: '#icon-duiqifangshi2',
-                light: '#icon-duiqifangshi1',
-              }"
-            />
+            <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
           </el-popover>
         </span>
       </el-tooltip>
@@ -153,12 +135,7 @@
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
-            <hite-svg-theme
-              :icon="{
-                dark: '#icon-beijingshezhi-2',
-                light: '#icon-beijingshezhi',
-              }"
-            />
+            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
 
@@ -227,6 +204,31 @@
             </span>
           </el-badge>
         </el-tooltip>
+        <!--
+
+        <!-- 告警设置 -->
+        <el-tooltip content="告警设置" placement="bottom">
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <hite-select
+                  popper-class="alarmtypes"
+                  v-model="toolConfig.alarmLevel"
+                >
+                  <el-option
+                    v-for="(item, index) in alarmTypes"
+                    :key="item.class"
+                    :class="item.class"
+                    :value="item.level"
+                    :label="item.text"
+                  >
+                  </el-option>
+                </hite-select>
+              </div>
+              <hite-svg-theme slot="reference" :icon="'#icon-gaojingxiaoguo'" />
+            </el-popover>
+          </span>
+        </el-tooltip>
 
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
@@ -270,9 +272,7 @@
             class="add-item"
             draggable="true"
           >
-            <hite-svg-theme
-              :icon="{ dark: '#icon-tuyuan1', light: '#icon-tuyuan' }"
-            />
+            <hite-svg-theme :icon="'#icon-tianjiashiyituyuan'" />
           </span>
         </el-tooltip>
 
@@ -300,23 +300,21 @@
             class="add-item"
             draggable="true"
           >
-            <hite-svg-theme :icon="{ dark: '#icon-zu1', light: '#icon-zu' }" />
+            <hite-svg-theme :icon="'#icon-zu'" />
           </span>
         </el-tooltip>
 
-        <el-divider class="add-item-divider"></el-divider>
-        <el-tooltip content="子图" placement="right">
+        <!-- <el-divider class="add-item-divider"></el-divider> -->
+        <!-- <el-tooltip content="子图" placement="right">
           <span
             @dragstart="dragStartElement('subgraph')"
             @dragend="dragEndElement"
             class="add-item"
             draggable="true"
           >
-            <hite-svg-theme
-              :icon="{ dark: '#icon-jiqun1', light: '#icon-jiqun' }"
-            />
+            <hite-svg-theme :icon="'#icon-jiqun1'" />
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
       </div>
     </transition>
   </div>
@@ -344,6 +342,38 @@ export default {
       layoutOptions,
       searchLabel: "",
       diffs: 0,
+      alarmTypes: [
+        {
+          class: "bubble",
+          text: "气泡",
+          level: 0,
+        },
+        {
+          class: "urgency",
+          text: "紧急",
+          level: 5,
+        },
+        {
+          class: "senior",
+          text: "高级",
+          level: 4,
+        },
+        {
+          class: "lurgency",
+          text: "普通",
+          level: 3,
+        },
+        {
+          class: "general",
+          text: "警告",
+          level: 2,
+        },
+        {
+          class: "hint",
+          text: "提示",
+          level: 1,
+        },
+      ],
     };
   },
 
@@ -397,10 +427,8 @@ export default {
     },
 
     createFilter(queryString) {
-      return (restaurant) => {
-        return (
-          restaurant.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0
-        );
+      return (item) => {
+        return item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0;
       };
     },
     handleSelect(e) {
@@ -631,6 +659,25 @@ export default {
     padding-right: 4px;
     padding-left: 4px;
     align-items: center;
+  }
+}
+.alarmtypes.hite-select-popper.el-popper .el-scrollbar {
+  .bubble {
+  }
+  .urgency {
+    color: #f84040;
+  }
+  .senior {
+    color: #ac2de9;
+  }
+  .lurgency {
+    color: #f88240;
+  }
+  .general {
+    color: #f2eb40;
+  }
+  .hint {
+    color: #44b2ff;
   }
 }
 </style>

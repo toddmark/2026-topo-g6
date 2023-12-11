@@ -38,9 +38,9 @@ const editPassword = (params) => {
   })
 }
 
-const getMessageCount = (type) => {
+const getMessageCount = ({type = 0, status = 2} = {}) => {
   return opsRequest({
-    url: '/api/v1/notice/message/count/' + type,
+    url: `/api/v1/notice/message/count/${type}?status=${status}`,
     method: 'get'
   })
 }

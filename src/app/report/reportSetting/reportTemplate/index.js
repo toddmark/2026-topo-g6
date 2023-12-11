@@ -24,7 +24,7 @@ export default {
           topics: "report_template_change"
         },
         columns:[
-          { name: "name", label: "模板名称", width:120, type:"router", router: {name: "reportTemplateDetail", params: "id"}}, 
+          { name: "name", label: "模板名称", width:120}, 
           { name: "version", label: "模板版本", width:80}, 
           { name: "description", label: "描述", width:150, sortable:false}, 
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -33,7 +33,7 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "preview", label: "预览", icon: "preview", permission: "report:template:preview", act: this.reportTemplatePreview},
+            {name: "preview", label: "预览", icon: "preview", act: this.reportTemplatePreview},
             {name: "edit", label: "编辑", icon: "edit", permission: "report:template:edit", act: this.reportTemplateEdit},
             {name: "del", label: "删除", icon: "delete", permission: "report:template:del", act: this.delReportTemplate, validate:(row, index)=>{
               return row.flag == "1";
@@ -58,22 +58,22 @@ export default {
         columns:[
         ],
       },
+      dialogImportVisible: false,
+      importForm: {
+        fileName: "",
+      },
+      importRules: {
+        fileName: [
+          { required: true, message: '请上传附件', trigger: 'change' }
+        ],
+      },
+      previewCode: '',
     }
 
   },
   created() {
   },
   mounted() {
-    window.addEventListener('resize', () => {
-      if(document.querySelector('.echarts-container')) {
-        const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-        this.colWidth = containerWidth / this.colNum
-        this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
-      }
-    })
   },
   methods: {
     getReportTemplateList(config) {
@@ -86,84 +86,9 @@ export default {
         }
       })
     },
-    addReportTemplate() {
-      this.$toPage({
-        name: 'reportTemplateAdd'
-      });
-    },
-    importReportTemplate() {
-
-    },
-    exportReportTemplate(id) {
-
-    },
-    reportTemplatePreview({id}) {
-      this.layout = []
-      reportTemplateService.previewReportTemplate(id).then(res => {
-        if(res.status == 200) {
-          this.dialogPreviewVisible = true
-          this.$nextTick(() => {
-            let minEx = 0
-            let retJson = JSON.parse(res.data)
-            this.elements = retJson.elements
-            this.elements.forEach((item, index) => {
-              if(index === 0) {
-                this.minEy = item.y + item.height
-                minEx = item.x + item.width
-              }
-              if(this.maxEy < (item.y + item.height)) {
-                this.maxEy = item.y + item.height
-              }
-              if(this.minEy > (item.y + item.height)) {
-                this.minEy = item.y + item.height
-              }
-              if(this.maxEx < (item.x + item.width)) {
-                this.maxEx = item.x + item.width
-              }
-              if(minEx > (item.x + item.width)) {
-                minEx = item.x + item.width
-              }
-              if(item.type == 'table') {
-                const propLabel = []
-                const reg=/\$F{(\w+)}/
-                item.columnList.forEach(col => {
-                  const rets=reg.exec(col.expression)
-                  const prop = rets[1]
-                  propLabel.push({
-                    name: prop,
-                    label: col.text
-                  })
-                })
-                this.testTableConfig.columns = propLabel
-                item.tableConfig = this.testTableConfig
-              }
-            })
-            const originalColWidth = this.maxEx / this.colNum
-            const originalRowHeight = Math.floor(this.minEy / 10)
-            this.elements.forEach((item, index) => {
-              let x = Math.floor(item.x / originalColWidth)
-              let y = Math.floor(item.y / originalRowHeight)
-              let w = Math.floor(item.width / originalColWidth) <=0 ? 1: Math.floor(item.width / originalColWidth)
-              let h = Math.floor(item.height / originalRowHeight) <=0 ? 1: Math.floor(item.height / originalRowHeight)
-              this.layout.push({
-                x,
-                y,
-                w,
-                h,
-                i: index
-              })
-            })
-            const containerWidth = document.querySelector('.echarts-container').offsetWidth
-            this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-            const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-            document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-            this.colWidth = containerWidth / this.colNum
-            this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
-          })
-        } else {
-          this.$message.error(res.message);
-        }
-      })
+    reportTemplatePreview({id, fileCode}) {
+      this.previewCode = fileCode
+      this.dialogPreviewVisible = true
     },
     reportTemplateEdit({id}) {
       this.$toPage({
@@ -252,6 +177,61 @@ export default {
           message: '已取消操作'
         })        
       })
+    },
+    openImport() {
+      this.importForm.fileName = ""
+      this.dialogImportVisible = true;
+    },
+    uploadFile() {
+      this.$refs.fileInput.click();
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        if(!(this.__ends(file.name,".zip") || this.__ends(file.name,".7z") || this.__ends(file.name,".rar"))){
+          this.$message({
+            message: "文件格式不正确，请重新上传！",
+            type: "warning",
+          });
+          return;
+        }
+        const mb = file.size / (1024 * 1024)
+        if(mb > 5) {
+          this.$message({
+            message: '文件不能超过5M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
+        const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+        this.importForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+      }
+    },
+    removeFile() {
+      this.importForm.fileName = ""
+    },
+    confirmImport() {
+      this.$refs.importForm.validate(async (valid) => {
+        if (valid) {
+          const formData = new FormData()
+          formData.append('file', this.$refs.fileInput.files[0])
+          
+          reportTemplateService.uploadReportTemplateFile(formData).then(res => {
+            if(res.status === 200) {
+              this.$message({
+                message: '导入成功',
+                type: 'success',
+              });
+              this.$refs.table.reloadData();
+              this.dialogImportVisible = false
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
     },
   },
 };

@@ -71,7 +71,7 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -177,7 +177,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.tabs-frame')? (document.querySelector('.tabs-frame').clientHeight - 40): 0
+            const tableHeight = this.$refs['wd-table-content']? (this.$refs['wd-table-content'].clientHeight - 40): 0
             this.physicalTableConfig.tableHeight = tableHeight
             this.sfpTableConfig.tableHeight = tableHeight
             this.logicTableConfig.tableHeight = tableHeight
@@ -329,6 +329,7 @@
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 2px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;

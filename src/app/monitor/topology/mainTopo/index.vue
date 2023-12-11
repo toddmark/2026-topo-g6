@@ -1,6 +1,7 @@
 <template>
   <div class="main-topo-container" ref="topoContainer">
     <TopoTool
+      v-show="mode !== 'widget'"
       ref="topoTool"
       @emitToolsClick="emitToolsClick"
       v-bind="$attrs"
@@ -9,6 +10,7 @@
     />
     <div class="topo-graph">
       <div
+        ref="mountNode"
         class="mount-node"
         id="mountNode"
         :style="renderBackgroundImg()"
@@ -36,6 +38,7 @@
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
       @renderFloatImg="renderFloatImg"
+      @renderBackgroundImg="renderBackgroundImg"
     />
     <hite-beeper
       type="websocket"
@@ -97,6 +100,7 @@ const originConfigInit = {
     color: "#eee",
     bgImg: "",
     floatImg: { img: "" },
+    bgStyle: "",
   },
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
@@ -138,6 +142,7 @@ export default {
         syncRule: [],
       },
       unSaveChange: false,
+      renderBackgroundImgStyle: null,
     };
   },
 
@@ -158,18 +163,21 @@ export default {
     //     topology_alarm: [
     //       {
     //         elementId: 357,
-    //         resourceId: 442,
+    //         resourceId: 5723,
     //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 4,
     //       },
     //       {
     //         elementId: 411,
     //         resourceId: 382,
     //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 1,
     //       },
     //       {
     //         elementId: 411,
     //         resourceId: 448,
     //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 1,
     //       },
     //     ],
     //     topology_indicator: [
@@ -181,7 +189,7 @@ export default {
     //     ],
     //   };
     //   this.listenWebsocket(mock);
-    // }, 2000);
+    // }, 4000);
   },
 
   updated() {},
@@ -226,6 +234,8 @@ export default {
     initG6() {
       registryTopoNode({
         labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
+        ref: this,
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
@@ -265,19 +275,15 @@ export default {
       };
 
       const adjustSize = {
-        width: this.$refs?.topoContainer.clientWidth,
-        height: this.$refs?.topoContainer.clientHeight - 40,
+        width: this.$refs.topoContainer?.clientWidth,
+        height: this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [];
+      let plugins = [tooltip()];
       if (this.mode === "widget") {
-        plugins = [];
+        // plugins = [];
       } else {
-        plugins = [
-          // grid,
-          minimap,
-          tooltip(),
-        ];
+        plugins = plugins.concat(minimap);
       }
 
       this.graph = new G6.Graph({
@@ -334,6 +340,7 @@ export default {
               shouldBegin: (e, self) => {
                 const item = e.item;
                 const model = item.getModel();
+                const type = item.getType();
                 let allowDrag = true;
                 setTimeout(() => {
                   this.graph.getEdges().forEach((item) => {
@@ -341,7 +348,7 @@ export default {
                   });
                 }, 0);
 
-                if (isFloatImgById(model.id)) {
+                if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;
                 }
                 return allowDrag;
@@ -350,10 +357,13 @@ export default {
               shouldEnd: (e, self) => {
                 const { target, item } = e;
                 const { id } = item.getModel();
+                console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
                 let allowDrop = true;
-                const condition = ["combo-", "circle-shape"].some((item) =>
-                  target?.cfg?.name.includes(item)
-                );
+                const condition = [
+                  "combo-",
+                  "circle-shape",
+                  "node-text-shape",
+                ].some((item) => target?.cfg?.name.includes(item));
                 if (condition) {
                   allowDrop = false;
                 }
@@ -476,11 +486,15 @@ export default {
             domEagleEye.style.display = "none";
           }
         }
+      } else {
+        this.graph.fitView(20);
       }
 
       // mixins
       this.initTopoEvent();
-      this.changeLoading(false);
+      if (this.changeLoading) {
+        this.changeLoading(false);
+      }
     },
 
     save() {
@@ -510,7 +524,9 @@ export default {
       // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
-        this.changeLoading(false);
+        if (this.changeLoading) {
+          this.changeLoading(false);
+        }
         if (res.status === 200) {
           this.unSaveChange = false;
           this.$message.success("保存成功");
@@ -580,8 +596,16 @@ export default {
       }
     },
 
-    setDiffCount() {
+    setDiffCount(relayout) {
       this.$refs["topoTool"].diffs = 0;
+      if (relayout) {
+        this.$message.info("布局中...");
+        this.graph.updateLayout("grid");
+        setTimeout(() => {
+          this.$message.success("布局完成！");
+          this.graph.fitView(20);
+        }, 1000);
+      }
       if (
         this.syncSet != null &&
         this.syncSet.syncElement == true &&
@@ -717,10 +741,17 @@ export default {
     },
 
     renderBackgroundImg() {
+      const style = this.config.backgroundSet.bgStyle;
       if (this.config.backgroundSet.usePureColor) {
         return `background-color: ${this.config.backgroundSet.color};`;
       } else if (this.config.backgroundSet.bgImg) {
-        return `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg})`;
+        const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
+        if (style) {
+          this.$refs.mountNode.style = imgUrl + style;
+          return imgUrl + style;
+        } else {
+          return imgUrl;
+        }
       }
     },
 
@@ -739,16 +770,20 @@ export default {
 
       if (val.topology_alarm) {
         const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = cur.count;
+          acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
           return acc;
         }, {});
+
         this.graph.getNodes()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
           );
           if (condition) {
-            item.update({ alarmCount: allResource[resourceId] });
+            item.update({
+              alarmCount: allResource[resourceId].count,
+              maxLevel: allResource[resourceId].maxLevel,
+            });
           }
         });
       }
@@ -766,9 +801,16 @@ export default {
           );
           if (condition) {
             const { performance } = config;
+            const { type, option } = performance;
+            const name = performance.name;
             const val = allPerformance[resourceId][performance.name];
             if (performance.name && val) {
-              item.update({ performanceValue: val });
+              if (type === "range") {
+                item.update({ performanceValue: val });
+              }
+              if (type === "options" && Number(option.val) === Number(val)) {
+                item.update({ performanceValue: val });
+              }
             }
           }
         });
@@ -810,7 +852,7 @@ export default {
                 }
               }
             }
-            if (type === "options") {
+            if (type === "options" && Number(option?.value) === val) {
               color = option?.color || "#66bc57";
             }
 
@@ -901,7 +943,7 @@ export default {
   overflow: hidden;
   .topo-graph {
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - 130px);
   }
   .mount-node {
     height: 100%;
@@ -915,8 +957,8 @@ export default {
 .topo-tools-minimap {
   // display: none;
   position: absolute;
-  right: 10px;
-  bottom: 180px;
+  right: 4px;
+  bottom: 40px;
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }

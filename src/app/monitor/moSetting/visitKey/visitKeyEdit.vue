@@ -2,9 +2,11 @@
   <div class="container visitKeyEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
+        <hite-button type="primary" key="back" @click="goback">返回</hite-button>
+        <hite-button type="primary" key="save" @click="save">保存</hite-button>
+        <hite-permission-button key="add" type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
+        <hite-button type="primary" @click="showResource = true">资源清单</hite-button>
+        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form" >
@@ -13,7 +15,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="访问凭据标识" prop="name">
+                    <hite-form-item label="凭据标识" prop="name">
                       <hite-input
                         v-model="form.name"
                         placeholder="请输入"
@@ -49,7 +51,8 @@
                         v-model="form.protocol"
                         enum="monitor_credential_protocol"
                         @change="protocolChange"
-                        first
+                        :first="false"
+                        disabled
                         placeholder="请选择"
                       ></hite-select>
                     </hite-form-item>
@@ -155,7 +158,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3'">
-                  <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                  <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community">
                       <hite-input
                         v-model="form.parameters.community"
@@ -163,16 +166,7 @@
                         maxlength="50"
                       ></hite-input>
                     </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="端口" prop="parameters.port">
-                      <hite-input
-                        v-model="form.parameters.port"
-                        placeholder="请输入"
-                        maxlength="20"
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
+                  </hite-col> -->
                   <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="读共同体名" prop="parameters.communityRead">
                       <hite-input
@@ -180,6 +174,11 @@
                         placeholder="请输入"
                         maxlength="50"
                       ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="端口" prop="parameters.port">
+                      <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" style="width:100%;" />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.protocol === 'snmp'">
@@ -212,17 +211,21 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="资源清单" name="3" v-if="form.resourceClass != null && form.resourceClass != ''">
-              <main class="content">
-                <hite-form-item label="资源清单">
-                  <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
-                </hite-form-item>
-              </main>
-            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
+    <tools-dialog :config="act"></tools-dialog>
+    <hite-dialog title="资源清单" :visible.sync="showResource" width="75%" height="80%">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="showResource = false">关闭</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -230,6 +233,9 @@
 </script>
 
 <style lang="scss" scoped>
-.visitKeyEdit-container {
+::v-deep {
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
 }
 </style>

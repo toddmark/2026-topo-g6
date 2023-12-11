@@ -1,23 +1,22 @@
 <template>
   <div class="table-container">
     <div class="wd-table-wrapper">
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
-          :value="form"
+          :value="page"
           :config="tableConfig"
-          v-if="showTable"
         >
           <template v-slot:row="data">
-            <template v-if="data.column.name == 'value'">
-              <hite-progress v-if="unit === '%'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
+            <template v-if="data.column.type == 'template'">
+              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
               <span v-else>{{ data.row.value }}</span>
             </template>
           </template>
         </hite-static-table>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -37,19 +36,20 @@
     },
     data() {
       return {
-        form: null,
         isBeeper: false,
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "label", label: "名称", width:120, sortable:"auto" },
-            { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
+            // { name: "label", label: "名称", width:120, sortable:"auto" },
+            // { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
           ],
           tableHeight: undefined,
           showIndex: true,
         },
+        page: [],
         showTable: true,
         unit: '',
+        showType: 'progress'
       }
     },
     mounted() {
@@ -60,7 +60,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.tableConfig.tableHeight = tableHeight
           })
         })
@@ -71,20 +71,34 @@
           resourceIds: this.settingData.resourceIds,
           config: this.settingData,
           indicator: this.settingData.indicator,
-          indicatorItem: this.settingData.indicatorItem,
+          indicatorItem: this.settingData.indicatorItem.join(','),
           topN: this.settingData.topN,
+          orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            this.form = res.data[0].list != null? res.data[0].list: []
-            this.unit = res.data[0].unit
-            this.showTable = false
-            if(this.unit != null && this.unit != '' && this.unit != '%') {
-              this.tableConfig.columns[1].label = '值(' + this.unit + ')'
+            const orderItem = this.settingData.metricsItemsPage.find(mi => mi.name === this.settingData.orderItem)
+            if(orderItem && orderItem.unit =='%' && this.settingData.showType == 'progress') {
+              this.showType = 'progress'
+            } else {
+              this.showType = 'number'
             }
-            this.$nextTick(() => {
-              this.showTable = true
+            this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
+              const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
+              return {
+                name: col, 
+                label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
+                width: 100,
+                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': metricsItem && metricsItem.unit && metricsItem.unit == '%'? 'template': 'String',
+                enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
+                sortable:"auto"
+              }
             })
+            if(res.data[0].objectList != null) {
+              this.page = res.data[0].objectList
+            } else {
+              this.page = []
+            }
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -101,6 +115,7 @@
     padding-right: 8px;
     padding-top: 8px;
     padding-bottom: 8px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;

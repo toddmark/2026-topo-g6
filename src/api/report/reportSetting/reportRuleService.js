@@ -52,6 +52,13 @@ const execReportRule = (id) => {
   })
 }
 
+const queryAllRule = () => {
+  return opsRequest({
+    url: 'api/v1/report/rule/queryAll',
+    method: 'get',
+  })
+}
+
 export default {
   queryReportRuleList,
   queryReportRuleById,
@@ -60,4 +67,5 @@ export default {
   addReportRule,
   enDisableReportRule,
   execReportRule,
+  queryAllRule,
 }

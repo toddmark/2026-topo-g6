@@ -1,0 +1,74 @@
+
+'use strict';
+import { monitorRequest } from '@/api/restful-api'
+
+const create = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm',
+    method: 'post',
+    data: params
+  })
+}
+
+const edit = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm',
+    method: 'put',
+    data: params
+  })
+}
+
+
+const deleteItem = (ids) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/${ids}`,
+    method: 'delete',
+  })
+}
+
+const enable = (id) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/enable/config/${id}`,
+    method: 'put',
+  })
+}
+
+const getInfo = (id) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/get/${id}`,
+    method: 'get',
+  })
+}
+
+const getNodeInfo = (id) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/node/data`,
+    method: 'get',
+  })
+}
+
+const page = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/page',
+    method: 'post',
+    data: params
+  })
+}
+
+const test = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/test',
+    method: 'post',
+    data: params
+  })
+}
+export default {
+  create,
+  edit,
+  deleteItem,
+  enable,
+  getInfo,
+  getNodeInfo,
+  page,
+  test,
+}

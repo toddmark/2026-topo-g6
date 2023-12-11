@@ -30,7 +30,7 @@ export default {
       if (res.status == 200) {
         for(let row of res.data.rows){
           if(row.ip !=null && row.ip != "" && row.lastTime != null){
-            this.items.push({value: row.appId, label: row.ip, description: row.description});
+            this.items.push({value: row.appId, label: row.label, description: row.description});
           }
         }
         this.currentValue = this.items[0].value;

@@ -40,13 +40,9 @@
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(false)">导 入</hite-button>
       </div>
     </hite-dialog>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 
 <script src="./index.js">
 </script>
-
-<style lang="scss">
-.credential-container {
-}
-</style>

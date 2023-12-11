@@ -252,7 +252,7 @@ export default {
 .img-noImg {
   width: 80px;
   height: 80px;
-  border: 1px dashed #55617d;
+  border: 1px solid #55617d;
   border-radius: 8px 8px 8px 8px;
   display: flex;
   justify-content: center;

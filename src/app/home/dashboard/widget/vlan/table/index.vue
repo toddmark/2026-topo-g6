@@ -2,7 +2,7 @@
   <div class="table-container">
     <!-- <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true"></resource-picker> -->
     <div class="wd-table-wrapper">
-      <div class="wd-table-content">
+      <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="table"
           :value="pageCopy"
@@ -10,25 +10,12 @@
           @sortChange="sortChange"
         >
           <template v-slot:row="data">
-            <hite-checkbox v-if="data.column.name =='untaggedPorts'" :value="data.row.untaggedPorts === 1? true: false" disabled></hite-checkbox>
+            {{ data.row.untaggedPorts != null && data.row.untaggedPorts != ''? '是': '否' }}
           </template>
         </hite-static-table>
       </div>
-      <div class="pagination">
-        <el-pagination
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-          :current-page.sync="tableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
-          :page-size="tableConfig.pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="tableConfig.total"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
-      </div>
     </div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -61,8 +48,6 @@
           ],
           tableHeight: undefined,
           sort: { column: 'value', order: 'desc' },
-          pageNum: 1,
-          pageSize: 15,
         },
         page: [],
         pageCopy: [],
@@ -79,7 +64,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = document.querySelector('.wd-table-content').clientHeight
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.tableConfig.tableHeight = tableHeight
           })
         })
@@ -135,10 +120,8 @@
             }
           }
         })
-        this.tableConfig.total = this.pageObjArr.length
-        const slicePage = this.pageObjArr.slice((this.tableConfig.pageNum - 1) * this.tableConfig.pageSize, this.tableConfig.pageNum * this.tableConfig.pageSize)
-        if(slicePage && slicePage.length > 0) {
-          slicePage.forEach(outer => {
+        if(this.pageObjArr && this.pageObjArr.length > 0) {
+          this.pageObjArr.forEach(outer => {
             outer.vlanIdPage && outer.vlanIdPage.length > 0 && outer.vlanIdPage.forEach((inner) => {
               this.pageCopy.push(inner)
             })
@@ -195,6 +178,7 @@
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 8px;
+    margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;

@@ -4,8 +4,8 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button type="primary" permission="report:template:add" @click="reportTemplateAdd">新增</hite-permission-button>
         <hite-permission-button type="primary" permission="report:template:view" @click="previewReportTemplate">预览</hite-permission-button>
+        <hite-button type="primary" @click="downloadReportTemplate">导出</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -38,36 +38,14 @@
                 </hite-row>
               </main> 
             </hite-collapse-item>
-            <hite-collapse-item title="模板内容" name="2">
-              <main class="content">
-                <hite-row>
-                  <hite-form-item label="模板内容" prop="file">
-                    <editor v-model="form.file" @init="editorInit" :options="editorOption" lang="xml" theme="chrome" height="400"></editor>
-                  </hite-form-item>
-                </hite-row>
-              </main>
-            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="70%" height="70%">
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="60%">
       <div class="dialog-wrapper">
-        <div class="echarts-container" id="echarts-container">
-          <template v-for="(item, index) in layout">
-            <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: center; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
-              <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; font-size:' + (elements[index].fontSize? elements[index].fontSize : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'center') ">
-                {{ elements[index].dataSource }}
-              </div>
-            </div>
-            <pie-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-            <bar-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-            <line-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-            <div v-if="elements[index].type=='table'" class="wd-table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
-              <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
-              </hite-static-table>
-            </div>
-          </template>
+        <div class="preview-img">
+          <img :src="'ops/api/v1/icon/download/' + this.form.fileCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
         </div>
       </div>
       <div slot="footer" class="dialog-footer">

@@ -1,9 +1,10 @@
 <template>
   <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
-      :placeholder="!readonly? '请选择': ''"  :readonly="readonly" :multiple="multiple" :validate="validate">
-      <div class="append-icon" @click="openSelect" v-if="!readonly">
-        <svg-icon icon-class="select" style="width: 16px; height: 16px" class-name="icon-search" />
+      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate">
+      <div class="append-icon" v-if="!readonly">
+        <i v-if="para == false" class="iconfont" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
+        <hite-checkbox v-if="multiple == false && showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>
       </div>
     </hite-reference>
     <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">

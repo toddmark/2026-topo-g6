@@ -1,5 +1,5 @@
 import discoveryService from "@/api/discovery/discover.js";
-import recordService from "@/api/discovery/recordService.js";3
+import recordService from "@/api/discovery/recordService.js";
 import planInfo from "./plan.vue";
 
 export default {
@@ -30,7 +30,7 @@ export default {
         operation: {
           actions: [
             {
-              name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true,
+              name: "stop", label: "终止发现", icon: "stop", act: this.stop, hide: true,
               validate: (row, index) => { return row.status == 'processing'; }
             },
             {
@@ -60,12 +60,12 @@ export default {
       })
     },
     showPlan(row){
-      if(row.planId != null){
-        this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
-      }else{
+      // if(row.planId != null){
+      //   this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
+      // }else{
         this.plan.visible = true;
         this.plan.data = row.param;
-      }
+      // }
     },
     closePlan(){
       this.plan.visible = false;

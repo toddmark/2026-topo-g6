@@ -124,8 +124,7 @@
                 label="全选"
                 @change="chooseAll('type')"
                 :indeterminate="
-                  form.type.length > 0 &&
-                  form.type.length < typeOptions.length
+                  form.type.length > 0 && form.type.length < typeOptions.length
                 "
               ></el-checkbox>
               <el-checkbox-group v-model="form.type" @change="checkType">
@@ -188,7 +187,6 @@ export default {
             type: "router",
             router: { name: "syslogSettingDetail", params: "id" },
           },
-          { name: "version", label: "版本", width: 80 },
           {
             name: "enable",
             label: "状态",
@@ -428,19 +426,19 @@ export default {
       })
         .then(() => {
           this.multipleSelection = selection.map((item) => item.id);
-          // trapSettingService
-          //   .deleteTrapAlarm(this.multipleSelection)
-          //   .then((res) => {
-          //     if (res.status === 200) {
-          //       this.$deleteInfo(res.data);
-          //       this.$refs.table.reloadData();
-          //     } else {
-          //       this.$message({
-          //         message: "删除失败:" + res.message,
-          //         type: "error",
-          //       });
-          //     }
-          //   });
+          syslogSettingService
+            .deleteSyslogAlarmConfig(this.multipleSelection)
+            .then((res) => {
+              if (res.status === 200) {
+                this.$deleteInfo(res.data);
+                this.$refs.table.reloadData();
+              } else {
+                this.$message({
+                  message: "删除失败:" + res.message,
+                  type: "error",
+                });
+              }
+            });
         })
         .catch(() => {
           this.$message({

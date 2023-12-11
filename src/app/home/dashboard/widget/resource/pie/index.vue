@@ -1,7 +1,7 @@
 <template>
   <div class="pieChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -43,82 +43,90 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('resource', {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName('resource', {
+          resource: this.settingData.resource,
+          properties: this.settingData.propertiesArr.join(',')
+        }).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            let sum = 0
-            this.form.forEach(item => sum += item.count)
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            this.options = {
-              title: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-                subtext: '个',
-                subtextStyle: {
+            const count = this.settingData.propertiesArr.length
+            const series = []
+            this.settingData.propertiesArr.forEach((prop, index) => {
+              let seriesData = null
+              if(prop == 'resource') {
+                seriesData = this.form.map((item, index) => ({
+                  value: item.count,
+                  name: item.label
+                }))
+              } else if(prop == 'workingState') {
+                seriesData = this.form.map((item, index) => ({
+                  value: item.workingState,
+                  name: item.label
+                }))
+              } else {
+                seriesData = this.form.map((item, index) => ({
+                  value: item.alarm,
+                  name: item.label
+                }))
+              }
+              let radius = []
+              if(index == 0) {
+                if(count == 1) {
+                  radius = ['0%', '62%']
+                } else if(count == 2) {
+                  radius = ['0%', '30%']
+                } else {
+                  radius = ['0%', '16%']
+                }
+              } else if(index == 1) {
+                if(count == 2) {
+                  radius = ['32%', '62%']
+                } else {
+                  radius = ['18%', '34%']
+                }
+              } else {
+                radius = ['36%', '62%']
+              }
+              series.push({
+                type: 'pie',
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                radius: radius,
+                data: seriesData,
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                  formatter(params) {
+                    return params.value != 0? params.value: ''
+                  },
                 },
-              },
+                itemStyle: {
+                  borderColor: this.$$theme == 'dark'? "#1E2128": "#F9F9F9",
+                  borderWidth: 1
+                },
+              })
+            })
+
+            this.options = {
               toolbox: {
                 show: false
               },
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                textStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                },
               },
-              graphic: {
-                  type:"group",
-                  left:"center",
-                  top:"center",
-                  children: [
-                    { // 图形中间文字
-                      type:"text",
-                      left:"center",
-                      top:"bottom",
-                      style:{
-                        text: sum,
-                        height: 40,
-                        lineHeight: 40,
-                        fontSize: 32,
-                        fontWeight: 600,
-                        fill: this.theme === 'dark'? 'rgba(255, 255, 255, 1)': 'rgba(38, 38, 38, 1)',
-                      }
-                    },
-                    { // 图形中间文字
-                      type:"text",
-                      left:"center",
-                      top:"top",
-                      style:{
-                        text: '资源总数',
-                        height: 26,
-                        lineHeight: 26,
-                        fontSize: 14,
-                        fontWeight: 400,
-                        fill: this.theme === 'dark'? 'rgba(255, 255, 255, 0.8)': 'rgba(38, 38, 38, 0.8)',
-                      }
-                    }
-                  ]
-              }, 
               tooltip: {
                 formatter(params) {
                   if(params == null) {
                     return ''
                   }
-                  return params.name + '：' + params.value + '(' + params.percent + '%)'
+                  return params.name + '-' + params.seriesName + '：' + params.value + '(' + params.percent + '%)'
                 },
-              },           
-              series: [
-              {
-                  type: 'pie',
-                  center: ['50%', '50%'],
-                  radius: ['30%', '50%'],
-                  data: this.form.map(item => ({value: item.count, name: item.label})),
-                  label: {
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                    formatter(params) {
-                      return params.value != 0? params.value: ''
-                    },
-                  }
-                }
-              ]
+              },   
+              series: series,
             }
             this.myChart.setOption(this.options, true)
             this.isBeeper = true
@@ -128,18 +136,70 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName(this.settingData.name, {resource: this.settingData.resource}).then(res => {
+        widgetService.queryWidgetByName(this.settingData.name, {
+          resource: this.settingData.resource,
+          properties: this.settingData.propertiesArr.join(',')
+        }).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            let sum = 0
-            this.form.forEach(item => sum += item.count)
-            this.options.graphic.children[0].style.text = sum
-            this.options.tooltip = {
-              formatter(params) {
-                return params.name + '：' + params.value + '(' + (sum != 0? (100 * params.value / sum).toFixed(2): 0) + '%)'
+            const count = this.settingData.propertiesArr.length
+            const series = []
+            this.settingData.propertiesArr.forEach((prop, index) => {
+              let seriesData = null
+              if(prop == 'resource') {
+                seriesData = this.form.map((item, index) => ({
+                  value: item.count,
+                  name: item.label
+                }))
+              } else if(prop == 'workingState') {
+                seriesData = this.form.map((item, index) => ({
+                  value: item.workingState,
+                  name: item.label
+                }))
+              } else {
+                seriesData = this.form.map((item, index) => ({
+                  value: item.alarm,
+                  name: item.label
+                }))
               }
-            }
-            this.options.series[0] && (this.options.series[0].data = this.form.map(item => ({value: item.count, name: item.label})))
+              let radius = []
+              if(index == 0) {
+                if(count == 1) {
+                  radius = ['0%', '62%']
+                } else if(count == 2) {
+                  radius = ['0%', '30%']
+                } else {
+                  radius = ['0%', '16%']
+                }
+              } else if(index == 1) {
+                if(count == 2) {
+                  radius = ['32%', '62%']
+                } else {
+                  radius = ['18%', '34%']
+                }
+              } else {
+                radius = ['36%', '62%']
+              }
+              series.push({
+                type: 'pie',
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                radius: radius,
+                data: seriesData,
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                  formatter(params) {
+                    return params.value != 0? params.value: ''
+                  },
+                },
+                itemStyle: {
+                  borderColor: this.$$theme == 'dark'? "#1E2128": "#F9F9F9",
+                  borderWidth: 1
+                },
+              })
+            })
+
+            this.options.series = series
             this.myChart.setOption(this.options, true)
           } else {
             this.$refs.errNotice.open(res.message)

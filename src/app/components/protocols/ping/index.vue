@@ -1,0 +1,165 @@
+<template>
+  <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh">
+    <div class="protocols-tools-content">
+      <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
+        <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+          <hite-col :span="12">
+            <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+              <sampling-select v-model="config.params.samplingId"></sampling-select>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+          <hite-col :span="12">
+            <hite-form-item label="IP/域名" prop="ipAddress" key="ipAddress">
+              <hite-input v-model="config.params.ipAddress" maxlength="20" placeholder="请输入" />
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="超时时间(秒)" prop="packageTimeout" key="packageTimeout">
+              <el-input-number v-model="config.params.packageTimeout" :min="1" :max="5" controls-position="right"
+                placeholder="请输入" />
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="包数量" prop="packageCount" key="packageCount">
+              <el-input-number v-model="config.params.packageCount" :min="1" :max="100" controls-position="right"
+                placeholder="请输入" />
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="包大小(字节)" prop="packageSize" key="packageSize">
+              <el-input-number v-model="config.params.packageSize" :min="10" :max="1000" controls-position="right"
+                placeholder="请输入" />
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+          <hite-col :span="24">
+            <hite-form-item label="执行结果" key="result">
+              <screen :messages="messages"></screen>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+      </hite-form>
+    </div>
+    <span slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="closeTool">关闭</el-button>
+      <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
+    </span>
+  </hite-dialog>
+</template>
+
+<script>
+import ToolExecutor from '@/api/operation/toolExecutor.js';
+import samplingSelect from "@/app/components/sampling-select/index.vue";
+import { getDefaultConfig } from "../utils/config";
+import screen from "../screen/index.vue";
+
+export default {
+  components: {
+    samplingSelect,
+    screen
+  },
+  props: {
+    config: {
+      type: Object,
+      default: () => getDefaultConfig()
+    }
+  },
+  data() {
+    return {
+      rules: {
+        ipAddress: [
+          { required: true, message: '请输入IP地址', trigger: 'blur' }
+        ]
+      },
+      started: false,
+      messages: [],
+    }
+  },
+  watch: {
+  },
+  created() {
+    this.toolExecutor = new ToolExecutor();
+  },
+  beforeDestroy() {
+    try {
+      this.toolExecutor.disconnect();
+      this.toolExecutor = null;
+    } catch(err) {
+      console.log(err);
+    }
+  },
+  methods: {
+    validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.form;
+        if (v != null && v.validate != null) {
+          v.validate((valid, info) => {
+            if (valid) {
+              resolve(valid);
+            } else {
+              reject(info);
+            }
+          });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+    closeTool() {
+      this.config.visible = false;
+      this.$nextTick(() => {
+        this.config.tool = {};
+        this.config.params = {};
+        this.messages = [];
+        this.started = false;
+
+        this.$emit("close");
+      });
+    },
+    executeTool() {
+      this.validate()
+        .then(() => {
+          const { samplingId } = this.config.params;
+          const { name: type } = this.config.tool;
+          this.toolExecutor.connect({
+            samplingId,
+            type,
+            onOpen: this.connected,
+            onClose: this.disconnected,
+            onMessage: this.onMsg,
+          });
+          this.started = true;
+        });
+    },
+    connected() {
+      this.addMessage("开始执行!");
+      this.toolExecutor.send(this.config.params);
+    },
+    onMsg(msg) {
+      this.addMessage(msg);
+    },
+    disconnected(e) {
+      this.addMessage("执行完成!");
+      this.started = false;
+    },
+    addMessage(message) {
+      this.started && this.messages.push(message);
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.protocols-tools-content {
+    padding: 16px 0 11px;
+}
+
+::v-deep {
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
+}
+</style>

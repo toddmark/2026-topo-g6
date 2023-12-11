@@ -26,12 +26,12 @@
                   <hite-button @click="confirmAdd" type="primary" size="mini">确定</hite-button>
                 </div>
                 <div class="dropdown-menu-main-body">
-                  <hite-ip ref="begin" v-model="add.begin"></hite-ip>
+                  <hite-ip ref="begin" v-model="add.begin" @enter="enterClick"></hite-ip>
                   <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
                   <hite-radio-group v-model="add.end" type="button" v-if="add.mode == 'subnet'"
                       :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
                   <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'" @enter="enterClick"></hite-ip>
                 </div>
               </div>
             </el-dropdown-menu>
@@ -153,7 +153,7 @@ export default {
         this.resetInputHeight();
       });
     }
-  },
+      },  
   watch: {
     value: {
       handler(val) {
@@ -281,6 +281,9 @@ export default {
         }
         input.style.height = height
       });
+    },
+    enterClick(event){
+      this.confirmAdd();
     },
   }
 };

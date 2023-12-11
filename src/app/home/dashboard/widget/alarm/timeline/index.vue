@@ -80,8 +80,8 @@
           <div class="alarm-item-wrapper">
             <div class="alarm-item" v-for="item in tempForm" :key="item.id">
               <div class="alarm-item-line">
-                <div class="alarm-item-line-ball-outer" :class="[getLevelStatusOuterBorder(item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
-                  <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmLevel) ]">!</div>
+                <div class="alarm-item-line-ball-outer" :class="[getLevelStatusOuterBorder(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
+                  <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel) ]">!</div>
                 </div>
               </div>
               <div class="alarm-item-body">
@@ -257,7 +257,7 @@
         <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>1
     <hite-beeper type="websocket" topics="alarm_change" @beep="repaitChart"></hite-beeper>
   </div>
@@ -340,9 +340,8 @@
       init() {
         this.$nextTick(() => {
           widgetService.queryWidgetByName('alarm', {
-            resourceClass: this.settingData.resourceClass && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
-            // resourceId: this.settingData.resourceId,
-            resourceId: null,
+            resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
+            resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
             config: this.settingData,
           }).then(res => {
             if(res.status == 200) {
@@ -372,7 +371,7 @@
                   this.normalCount++
                 }
               })
-              this.tempForm = this.form
+              this.filterLevel()
               this.checkFirstToday()
               this.isBeeper = true
             } else {
@@ -414,33 +413,7 @@
                 this.normalCount++
               }
             })
-            if(this.currLevel != null && this.currLevel != 'all' && this.currLevel != -1) {
-              const list = []
-              this.form.forEach(item => {
-                if(item.alarmLevel === this.currLevel && item.alarmStatus === 'ALARM') {
-                  list.push(item)
-                }
-              })
-              this.tempForm = list
-            } else if(this.currLevel === -1) {
-              const list = []
-              this.form.forEach(item => {
-                if(item.alarmStatus === 'RECOVER') {
-                  list.push(item)
-                }
-              })
-              this.tempForm = list
-            } else if(this.currLevel === 'all') {
-              const list = []
-              this.form.forEach(item => {
-                if(item.alarmStatus === 'ALARM') {
-                  list.push(item)
-                }
-              })
-              this.tempForm = list
-            } else {
-              this.tempForm = this.form
-            }
+            this.filterLevel()
             this.checkFirstToday()
           } else {
             this.$message.error(res.message);
@@ -453,6 +426,10 @@
         } else { // 选中
           this.currLevel = level
         }
+        this.filterLevel()
+        this.checkFirstToday()
+      },
+      filterLevel() {
         if(this.currLevel != null && this.currLevel != 'all' && this.currLevel != -1) {
           const list = []
           this.form.forEach(item => {
@@ -480,7 +457,6 @@
         } else {
           this.tempForm = this.form
         }
-        this.checkFirstToday()
       },
       checkFirstToday() {
         let today = false
@@ -563,7 +539,6 @@
         })
       },
       getLevelStatusColor(level) {
-        
         if (level == "1") {
           return "hint"
         } else if (level == "2") {
@@ -574,6 +549,8 @@
           return "senior"
         } else if (level == "5") {
           return "urgency"
+        } else {
+          return "normal"
         }
       },
       getLevelStatusOuterBorder(level) {
@@ -587,6 +564,8 @@
           return "senior-bd"
         } else if (level == "5") {
           return "urgency-bd"
+        } else {
+          return "normal-bd"
         }
       },
       formatterTime(time, formatter) {
@@ -819,19 +798,22 @@
               left: 0;
               z-index: 1;
               &.urgency-bd {
-                border: 2px solid rgb(247, 64, 64, 0.2);
+                border: 2px solid rgba(247, 64, 64, 0.2);
               }
               &.senior-bd {
-                border: 2px solid rgb(174, 47, 233, 0.2)              
+                border: 2px solid rgba(174, 47, 233, 0.2)              
               }
               &.lurgency-bd {
-                border: 2px solid rgb(248, 131, 63, 0.2)              
+                border: 2px solid rgba(248, 131, 63, 0.2)              
               }
               &.general-bd {
-                border: 2px solid rgb(242, 236, 64, 0.2)              
+                border: 2px solid rgba(242, 236, 64, 0.2)              
               }
               &.hint-bd {
-                border: 2px solid rgb(69, 177, 255, 0.2);
+                border: 2px solid rgba(69, 177, 255, 0.2);
+              }
+              &.normal-bd {
+                border: 2px solid rgba(82, 188, 71, 0.2);
               }
               &.below-ball {
                 top: 25px;
@@ -863,7 +845,9 @@
               &.hint {
                 background: #44B2FF;
               }
-              
+              &.normal {
+                background: #52BC47;
+              }
             }
             &::after {
               position: absolute;

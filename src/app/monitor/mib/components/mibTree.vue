@@ -12,7 +12,7 @@
     </div>
     <div class="tree-wrapper">
       <hite-tree
-        class="filter-tree"
+        class="filter-tree mib-tree"
         :props="defaultProps"
         :highlight-current="true"
         :expand-on-click-node="false"
@@ -289,11 +289,16 @@ export default {
   .tree-wrapper {
     flex: 1;
     overflow: auto;
-    .filter-tree {
+    .mib-tree {
       background-color: transparent;
-      ::v-deep .el-tree-node__content {
-        margin-top: 3px;
-        margin-bottom: 3px;
+      ::v-deep {
+        .el-tree-node__content {
+          margin-top: 3px;
+          margin-bottom: 3px;
+        }
+        .el-tree-node__children {
+          overflow: visible;
+        }
       }
     }
     ::v-deep .mib-tree-node {

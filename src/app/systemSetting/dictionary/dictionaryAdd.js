@@ -39,7 +39,8 @@ export default {
         selectMode: false,
         columns: [{ name: "label", label: "选项名称", width: 100, type: 'input', sortable: false },
         { name: "value", label: "选项值", width: 100, type: 'template', sortable: false },
-        { name: "description", label: "描述", width: 100, type: 'input', sortable: false }],
+        { name: "description", label: "描述", width: 100, type: 'input', sortable: false },
+        { name: "flag", type: "enum", label: "标记", width: 100, sortable: false, enum: "system_flag" }],
         operation: {
           width: 200,
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption },
@@ -138,7 +139,7 @@ export default {
               return false
             }
 
-            var numReg = /^[0-9]+$/
+            var numReg = /^-?[0-9]+$/
             var numRe = new RegExp(numReg)
             if (this.form.dataType == "number" && !numRe.test(val.value)) {
               this.$message({
@@ -199,7 +200,9 @@ export default {
       });
     },
     createOption() {
-      this.form.options.push({})
+      this.form.options.push({
+        flag: "1",
+      })
     },
     delOption(row, index) {
       this.form.options.splice(index, 1)

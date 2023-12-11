@@ -14,7 +14,7 @@
           登录
         </p>
         <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-width="1px" label-position="left">
-          <el-form-item prop="name" style="margin-bottom: 32px; position: relative;">
+          <el-form-item prop="name" style="margin-bottom: 32px; position: relative;" :error="errorMsg.name">
             <hite-input
               ref="name"
               v-model="loginForm.name"
@@ -25,10 +25,9 @@
               autocomplete="on">
               <svg-icon slot="prefix" icon-class="user" />
             </hite-input>
-            <div class="login-err" v-if="loginMsg && loginMsg.code === 3000"><span>{{ loginMsg.msg }}</span></div>
           </el-form-item>
           <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-            <el-form-item prop="password" style="margin-bottom: 24px; position: relative;">
+            <el-form-item prop="password" style="margin-bottom: 24px; position: relative;" :error="errorMsg.password">
               <hite-input
                 :key="passwordType"
                 ref="password"
@@ -47,29 +46,29 @@
                   <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
                 </span>
               </hite-input>
-              <div class="login-err" v-if="loginMsg && loginMsg.code === 3001"><span>{{ loginMsg.msg }}</span></div>
             </el-form-item>
           </hite-tooltip>
           <hite-row>
             <hite-col :span="12">
-              <hite-checkbox v-model="remember"></hite-checkbox>
-              <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
+              <hite-checkbox v-model="remember">
+                <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
+              </hite-checkbox>
             </hite-col>
             <hite-col :span="12" style="text-align: right;">
               <!-- <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link> -->
             </hite-col>
           </hite-row>
-    
+
           <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
         </el-form>
       </template>
       <template v-else>
         <p class="certificate-title">
-          License许可证书
+          许可证
         </p>
         <div class="certificate-body">
           <p class="certificate-tip">
-            {{ loginMsg && loginMsg.code === 5000? '首次登录请注册License许可证书': loginMsg && loginMsg.code === 5001? '您的License许可证书无效请更新':  loginMsg && loginMsg.code === 5002? '您的License许可证书已过期请更新': '请注册License许可证书' }}
+            {{ loginMsg && loginMsg.code === 5000? '首次登录请注册许可证': loginMsg && loginMsg.code === 5001? '您的许可证无效请更新':  loginMsg && loginMsg.code === 5002? '您的许可证已过期请更新': '请注册许可证' }}
           </p>
           <div class="certificate-steps">
             <div class="step-item">
@@ -85,7 +84,7 @@
                 <div class="step-item-line-ball">2</div>
               </div>
               <div class="step-item-text">
-                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传License证书</span>
+                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传许可证</span>
                 <form ref="fileform" style="display: none;">
                   <input type="file" ref="fileInput" accept=".lic" @change="fileChange" />
                 </form>
@@ -138,6 +137,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import crypt from '@/utils/crypt.js'
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
+import { getDefaultErrorMsg } from "./utils/config";
 
 export default {
   name: 'Login',
@@ -160,6 +160,7 @@ export default {
       otherQuery: {},
       version: PRO_VERSION,
       loginMsg: null,
+      errorMsg: getDefaultErrorMsg(),
       lockAccountVisible: false,
       showCertificate: false,
       confirmForm: {
@@ -233,6 +234,7 @@ export default {
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true
+          this.errorMsg = getDefaultErrorMsg();
           this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
               this.loginMsg = null
@@ -260,8 +262,10 @@ export default {
               this.loading = false
               if(errObj.code === 3000) {
                 this.loginMsg = errObj
+                this.errorMsg.name = errObj.msg;
               } else if(errObj.code === 3001) {
                 this.loginMsg = errObj
+                this.errorMsg.password = errObj.msg;
               } else if(errObj.code === 3002 || errObj.code === 3003) {
                 this.loginMsg = errObj
                 this.lockAccountVisible = true
@@ -270,6 +274,7 @@ export default {
                 this.showCertificate = true
               } else {
                 this.loginMsg = null
+                this.errorMsg = getDefaultErrorMsg();
                 this.$message.error(errObj.msg);
               }
             })
@@ -324,12 +329,12 @@ export default {
       } else {
         this.showCertificate = true
         this.$message({
-          message: '请完成License许可证书注册！',
+          message: '请完成许可证书注册！',
           type: 'warning'
         });
       }
     }
-    
+
   }
 }
 </script>
@@ -448,7 +453,7 @@ export default {
             right: 8px;
           }
         }
-        
+
         .password {
           &.pshide {
             .el-input__inner {
@@ -472,7 +477,7 @@ export default {
 
             }
           }
-        }   
+        }
       }
       .login-err {
         position: absolute;
@@ -579,7 +584,7 @@ export default {
             margin-right: 5px;
             opacity: 0;
             animation: fadeInAnimation ease .3s;
-            animation-iteration-count: 1; 
+            animation-iteration-count: 1;
             animation-fill-mode: forwards;
             .file-success, .file-remove {
               font-size: 12px;
@@ -590,8 +595,8 @@ export default {
             }
           }
           @keyframes fadeInAnimation {
-             0% { opacity: 0; } 
-             100% { opacity: 1; } 
+             0% { opacity: 0; }
+             100% { opacity: 1; }
           }
         }
       }
