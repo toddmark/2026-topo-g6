@@ -1,4 +1,5 @@
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
+import fileService from '@/api/file/fileService';
 import Editor from 'vue2-ace-editor'
 import BarChart from './chartItems/barChart.vue'
 import LineChart from './chartItems/lineChart.vue'
@@ -144,64 +145,7 @@ export default {
         return { background: "#414654", height: "48px",borderColor:'black'};
     },
     previewReportTemplate() {
-      this.layout = []
-      reportTemplateService.previewReportTemplate(this.id).then(res => {
-        if(res.status == 200) {
-          this.dialogPreviewVisible = true
-          this.$nextTick(() => {
-            let retJson = JSON.parse(res.data)
-            this.elements = retJson.elements
-            this.page = retJson.page
-            this.elements.forEach((item, index) => {
-              if(item.type == 'table') {
-                const propLabel = []
-                const reg=/\$F{(\w+)}/
-                item.columnList.forEach(col => {
-                  const rets=reg.exec(col.expression)
-                  const prop = rets[1]
-                  propLabel.push({
-                    name: prop,
-                    label: col.text
-                  })
-                })
-                this.testTableConfig.columns = propLabel
-                item.tableConfig = this.testTableConfig
-              } else if(item.type == 'text') {
-                let text = ''
-                if(typeof item.data !== 'undefined') {
-                  text = item.data
-                } else {
-                  let textFieldExpression = item.textFieldExpression
-                  text = textFieldExpression
-                }
-                item.dataSource = text
-              }
-            })
-            const containerWidth = document.querySelector('.echarts-container').offsetWidth
-            this.scaleRatio = containerWidth / this.page.width
-            const containerHeight = this.page.height * this.scaleRatio
-            document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-            this.elements.forEach((item, index) => {
-              let x = item.x * this.scaleRatio
-              let y = item.y * this.scaleRatio
-              let w = item.width * this.scaleRatio
-              let h = item.height * this.scaleRatio
-              this.layout.push({
-                x,
-                y,
-                w,
-                h,
-                i: index
-              })
-              if(item.type == 'table') {
-                item.tableConfig.tableHeight = h
-              }
-            })
-          })
-        } else {
-          this.$message.error(res.message);
-        }
-      })
+      this.dialogPreviewVisible = true
     },
     save() {
       this.$refs.form.validate((valid) => {
@@ -223,5 +167,8 @@ export default {
         }
       });
     },
+    downloadReportTemplate() {
+      reportTemplateService.downloadReportTemplateFile(this.id)
+    }
   },
 };

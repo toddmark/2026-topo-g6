@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           <template #headers>     
-            <hite-permission-button type="primary" permission="report:template:add" @click="addReportTemplate">新增</hite-permission-button>
             <hite-permission-button type="primary" permission="report:template:del" @click="batchDelReportTemplate">删除</hite-permission-button>
+            <hite-button type="primary" @click="openImport">导入</hite-button>
           </template>
         </hite-main-table>
       </div>
@@ -46,6 +46,39 @@
         <hite-button @click="dialogPreviewVisible = false">关闭</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%">
+      <hite-form
+        :model="importForm"
+        :rules="importRules"
+        label-position="right"
+        label-width="80px"
+        ref="importForm"
+        class="dialog-form"
+      >
+        <hite-form-item label="附件" prop="fileName">
+          <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
+            >点击上传</a>
+          <form ref="fileform" style="display: none">
+            <input type="file" ref="fileInput" accept=".zip, .7z, .rar" @change="fileChange" />
+          </form>
+          <div
+            class="file-list"
+            v-if="importForm.fileName != null && importForm.fileName != ''"
+          >
+            <i class="el-icon-document"></i>
+            <span>{{ importForm.fileName }}</span>
+            <div class="file-status clearfix">
+              <i class="file-success iconfont">&#xe63a;</i>
+              <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            </div>
+          </div>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogImportVisible = false">取消</hite-button>
+        <hite-button type="primary" @click="confirmImport">确定</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -78,6 +111,36 @@
   .wd-table-wrapper {
     height: 100%;
     overflow: auto;
+  }
+}
+.file-list {
+  height: 32px;
+  line-height: 32px;
+  margin-right: 5px;
+  .file-status {
+    float: right;
+    .file-success, .file-remove {
+      font-size: 12px;
+    }
+    .file-success {
+      display: inline-block;
+      color: #52BC47;
+    }
+    .file-remove {
+      display: none;
+      color: #606266;
+      cursor: pointer;
+    }
+  }
+  &:hover {
+    .file-status {
+      .file-success {
+        display: none;
+      }
+      .file-remove {
+        display: inline-block;
+      }
+    }
   }
 }
 
