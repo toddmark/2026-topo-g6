@@ -121,22 +121,10 @@
   ],
   "reportTemplate": [
     {
-      "name": "reportTemplateAdd",
-      "path": "reportTemplateAdd",
-      "url": "report/reportSetting/reportTemplate/reportTemplateAdd.vue",
-      "title": "新增模板"
-    },
-    {
       "name": "reportTemplateEdit",
       "path": "reportTemplateEdit/:id",
       "url": "report/reportSetting/reportTemplate/reportTemplateEdit.vue",
       "title": "编辑模板"
-    },
-    {
-      "name": "reportTemplateDetail",
-      "path": "reportTemplateDetail/:id",
-      "url": "report/reportSetting/reportTemplate/reportTemplateDetail.vue",
-      "title": "模板详情"
     }
   ],
   "reportRule": [

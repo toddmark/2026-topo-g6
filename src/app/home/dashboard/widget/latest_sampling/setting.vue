@@ -31,28 +31,36 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
+                    <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
+                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" @change="resourceChange" :show-para="true"></resource-picker>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.resourceId != null">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
+                        :disabled="form.resourceId != -1"
                         @change="resourceClassChange"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-picker>
-                    </hite-form-item>
-                  </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="性能指标" prop="indicator">
-                      <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" multiple placeholder="请选择">
+                <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
+                  <hite-col :span="24">
+                    <hite-form-item label="指标" prop="indicator">
+                      <!-- <hite-reference :items="form.indicator" paramKey="name" paramLabel="label" @closeItem="closeIndicator" multiple placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
-                      </hite-reference>
+                      </hite-reference> -->
+                      <div class="checkbox-group-wrapper">
+                        <hite-checkbox-group  v-model="form.indicator">
+                          <hite-checkbox :label="item.value" v-for="item in indicatorOptions" :key="item.value">
+                            <span class="checkbox-label" :title="item.label">{{ item.label }}</span>
+                          </hite-checkbox>
+                        </hite-checkbox-group>
+                      </div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -62,26 +70,28 @@
         </hite-form>
       </section>
     </section>
-
-    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="90%" height="80%">
-      <div class="dialog-wrapper">
-        <div class="dialog-table">
-          <hite-main-table ref="indicatorTable" v-model="tableConfig" :page="page" @load="getMetricsList" v-if="dialogIndicatorVisible">
-            <template v-slot:row="scope">
-              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: form.resourceClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
-            </template>
-          </hite-main-table>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogIndicatorVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 
 <script src="./setting.js"></script>
 
 <style lang="scss" scoped>
+  .widgetDialog-container {
+    .checkbox-group-wrapper {
+      line-height: 22px;
+      background: var(--select-el-tag_bg);
+      padding: 4px 8px;
+      .el-checkbox {
+        ::v-deep {
+          .checkbox-label {
+            display: inline-block;
+            width: 210px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+    }
+  }
 </style>

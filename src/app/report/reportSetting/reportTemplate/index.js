@@ -24,7 +24,7 @@ export default {
           topics: "report_template_change"
         },
         columns:[
-          { name: "name", label: "模板名称", width:120, type:"router", router: {name: "reportTemplateDetail", params: "id"}}, 
+          { name: "name", label: "模板名称", width:120}, 
           { name: "version", label: "模板版本", width:80}, 
           { name: "description", label: "描述", width:150, sortable:false}, 
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -58,6 +58,15 @@ export default {
         columns:[
         ],
       },
+      dialogImportVisible: false,
+      importForm: {
+        fileName: "",
+      },
+      importRules: {
+        fileName: [
+          { required: true, message: '请上传附件', trigger: 'change' }
+        ],
+      },
     }
 
   },
@@ -85,17 +94,6 @@ export default {
           this.$message.error(res.message);
         }
       })
-    },
-    addReportTemplate() {
-      this.$toPage({
-        name: 'reportTemplateAdd'
-      });
-    },
-    importReportTemplate() {
-
-    },
-    exportReportTemplate(id) {
-
     },
     reportTemplatePreview({id}) {
       this.layout = []
@@ -252,6 +250,61 @@ export default {
           message: '已取消操作'
         })        
       })
+    },
+    openImport() {
+      this.importForm.fileName = ""
+      this.dialogImportVisible = true;
+    },
+    uploadFile() {
+      this.$refs.fileInput.click();
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if(file) {
+        if(!(this.__ends(file.name,".zip") || this.__ends(file.name,".7z") || this.__ends(file.name,".rar"))){
+          this.$message({
+            message: "文件格式不正确，请重新上传！",
+            type: "warning",
+          });
+          return;
+        }
+        const mb = file.size / (1024 * 1024)
+        if(mb > 5) {
+          this.$message({
+            message: '文件不能超过5M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
+        const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+        this.importForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+      }
+    },
+    removeFile() {
+      this.importForm.fileName = ""
+    },
+    confirmImport() {
+      this.$refs.importForm.validate(async (valid) => {
+        if (valid) {
+          const formData = new FormData()
+          formData.append('file', this.$refs.fileInput.files[0])
+          
+          reportTemplateService.uploadReportTemplateFile(formData).then(res => {
+            if(res.status === 200) {
+              this.$message({
+                message: '导入成功',
+                type: 'success',
+              });
+              this.$refs.table.reloadData();
+              this.dialogImportVisible = false
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        } else {
+          return false;
+        }
+      });
     },
   },
 };

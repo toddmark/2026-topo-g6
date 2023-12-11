@@ -464,8 +464,10 @@
           >
             <i class="el-icon-document"></i>
             <span>{{ importForm.fileName }}</span>
-            <i class="file-success iconfont">&#xe63a;</i>
-            <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            <div class="file-status clearfix">
+              <i class="file-success iconfont">&#xe63a;</i>
+              <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            </div>
           </div>
         </hite-form-item>
       </hite-form>
@@ -517,6 +519,36 @@
           border: 1px solid var(--el-collapse-item-border-color);
           border-top: 0 none;
           min-height: 40px;
+        }
+      }
+    }
+  }
+  .file-list {
+    height: 32px;
+    line-height: 32px;
+    margin-right: 5px;
+    .file-status {
+      float: right;
+      .file-success, .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52BC47;
+      }
+      .file-remove {
+        display: none;
+        color: #606266;
+        cursor: pointer;
+      }
+    }
+    &:hover {
+      .file-status {
+        .file-success {
+          display: none;
+        }
+        .file-remove {
+          display: inline-block;
         }
       }
     }
