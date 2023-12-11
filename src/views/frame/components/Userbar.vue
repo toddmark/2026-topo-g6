@@ -15,11 +15,11 @@
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">更改密码</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证管理</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
-          <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
+          <el-dropdown-item @click.native="popLogout">注销</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
@@ -115,7 +115,7 @@
         <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="更改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px">
+    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px">
       <div class="dialog-wrapper dialog-form">
         <div class="tip">
           <div class="tip-icon">
@@ -339,7 +339,7 @@ export default {
       this.$router.push(`/login`)
     },
     popLogout() {
-      this.$confirm('确认退出登录吗?', '提示', {
+      this.$confirm('确认注销吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

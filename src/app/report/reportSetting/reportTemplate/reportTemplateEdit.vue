@@ -46,7 +46,7 @@
     <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="70%" height="70%">
       <div class="dialog-wrapper">
         <div class="preview-img">
-          <img :src="'/api/v1/file/download/' + this.form.fileCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
+          <img :src="'ops/api/v1/icon/download/' + this.form.fileCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
         </div>
       </div>
       <div slot="footer" class="dialog-footer">

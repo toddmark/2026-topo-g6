@@ -322,7 +322,13 @@ export default {
             // this.listenTest = true
             this.testResult = []
             this.testResultTable = []
-            this.toolExecutor.connect(this.testForm.appId, "snmp", this.connected, this.disconnected, this.onMsg)
+            this.toolExecutor.connect({
+              samplingId: this.testForm.appId,
+              type: "snmp",
+              onOpen: this.connected,
+              onClose: this.disconnected,
+              onMessage: this.onMsg,
+            });
           } else {
             return false;
           }
