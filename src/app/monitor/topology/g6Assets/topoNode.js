@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 
 const TopoNode = (options) => {
-  const { labelColor, alarmLevel } = options;
+  const { labelColor, alarmLevel, ref } = options;
   G6.registerNode(
     'topo-node',
     {
@@ -79,8 +79,10 @@ const TopoNode = (options) => {
         });
 
         if (id !== 'floatImgNode' && alarmCount > 0) {
-          if (alarmLevel && maxLevel >= alarmLevel) {
-            this.renderBreathShape(cfg, group);
+          if (alarmLevel) {
+            if (maxLevel >= alarmLevel) {
+              this.renderBreathShape(cfg, group);
+            }
           } else {
             group.addShape('marker', {
               attrs: {
@@ -162,33 +164,14 @@ const TopoNode = (options) => {
           // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
           name: 'back1-shape',
         });
-        // const back2 = group.addShape('circle', {
-        //   zIndex: -2,
-        //   attrs: {
-        //     x,
-        //     y,
-        //     r,
-        //     fill: cfg.color,
-        //     // 为了显示清晰，随意设置了颜色
-        //     opacity: 0.3,
-        //   },
-        //   // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-        //   name: 'back2-shape',
-        // });
-        // const back3 = group.addShape('circle', {
-        //   zIndex: -1,
-        //   attrs: {
-        //     x,
-        //     y,
-        //     r,
-        //     fill: cfg.color,
-        //     opacity: 0.3,
-        //   },
-        //   // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-        //   name: 'back3-shape',
-        // });
         group.sort(); // 排序，根据zIndex 排序
         const delayBase = Math.random() * 2000;
+        let zoom = ref?.graph.getZoom();
+        if (zoom < 1) {
+          zoom = 1 / zoom / 2;
+        } else {
+          zoom = 1;
+        }
         back1.animate(
           (ratio) => {
             // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
@@ -197,43 +180,17 @@ const TopoNode = (options) => {
             let radius = r * 4;
             // 返回这一帧需要变化的参数集，这里只包含了半径
             return {
-              r: radius * diff * 2,
+              r: Math.round(radius * diff * 2 * zoom),
               opacity: 0.5,
             };
           },
           {
             repeat: true, // 循环
-            duration: 4000,
+            duration: 2000,
             easing: 'easeCubic',
             delay: delayBase, // 无延迟
           },
         );
-        // back2.animate(
-        //   {
-        //     // 逐渐放大，并消失
-        //     r: r * 4,
-        //     opacity: 0.5,
-        //   },
-        //   {
-        //     repeat: true, // 循环
-        //     duration: 3000,
-        //     easing: 'easeCubic',
-        //     delay: delayBase + 1000, // 1 秒延迟
-        //   },
-        // );
-        // back3.animate(
-        //   {
-        //     // 逐渐放大，并消失
-        //     r: r * 4,
-        //     opacity: 0.5,
-        //   },
-        //   {
-        //     repeat: true, // 循环
-        //     duration: 3000,
-        //     easing: 'easeCubic',
-        //     delay: delayBase + 2000, // 2 秒延迟
-        //   },
-        // );
 
       },
       /**

@@ -367,6 +367,11 @@ export default {
           this.config.canvasX = matrix[6];
           this.config.canvasY = matrix[7];
         }
+        this.graph.getNodes().forEach(item => {
+          const { maxLevel } = item.getModel();
+          if (maxLevel)
+            item.update({});
+        })
       });
 
 

@@ -163,7 +163,7 @@ export default {
     //     topology_alarm: [
     //       {
     //         elementId: 357,
-    //         resourceId: 3249,
+    //         resourceId: 5723,
     //         count: Math.round(Math.random() * 100) + 50,
     //         maxLevel: 4,
     //       },
@@ -189,7 +189,7 @@ export default {
     //     ],
     //   };
     //   this.listenWebsocket(mock);
-    // }, 5000);
+    // }, 4000);
   },
 
   updated() {},
@@ -235,6 +235,7 @@ export default {
       registryTopoNode({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
+        ref: this,
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,

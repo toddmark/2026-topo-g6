@@ -283,7 +283,6 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
-      console.log("🚀 ~ resourceChange ~ id, val:", id, val)
       const { metaClass, icon, label } = val;
       this.updateTipInfo(metaClass);
       if (id === undefined) {
