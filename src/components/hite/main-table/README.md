@@ -39,7 +39,8 @@
         tableHeight: -- 表格高度，传入该值，则表头固定
         showEmptyImg: false -- 数据为空时，是否显示为空的图标。默认不显示，true则显示
         showIndex: -- 是否显示索引。默认false（不显示），true显示
-        dragRow: --是否显示行拖拽。默认false（不显示），true显示
+        dragRow: --是否显示行拖拽，启用此功能，必须配置rowKey，否则拖拽不正常。默认false（不显示），true显示
+        rowKey: --行数据的 Key，用来优化 Table 的渲染
         operation:              --操作列信息，格式如下
                                     {
                                         label: "操作"   -- 操作列标题 非必填
