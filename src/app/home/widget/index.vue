@@ -9,7 +9,7 @@
     <hite-dialog title="面板配置" :visible.sync="dialogPreviewVisible" width="1000px">
       <div class="dialog-wrapper">
         <template v-if="currStep === 'showSetting'">
-          <component :is="chartName + '-setting'" :ref="chartName + 'Setting'" :data="{config: {id: previewId }}" :dashboardType="dashboardType"/>
+          <component :is="chartName + '-setting'" :ref="chartName + 'Setting'" :data="{label: previewLabel,config: {id: previewId }}" :dashboardType="dashboardType"/>
         </template>
         <template v-else>
           <component :is="chartName + '-chart'" :ref="chartName + 'Chart'" :settingData="chartData" :dashboardType="dashboardType" style="width: 900px; height: 356px; margin: 0 auto;"/>

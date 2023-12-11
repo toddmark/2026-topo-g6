@@ -105,6 +105,7 @@ export default {
       dialogPreviewVisible: false,
       chartName: '',
       previewId: '',
+      previewLabel: '',
       currStep: 'showSetting',
       dashboardType: 'dashboard',
       widgetNames: [
@@ -144,8 +145,9 @@ export default {
         }
       })
     },
-    widgetPreview({ id, name }) {
+    widgetPreview({ id, name, label }) {
       this.previewId = id
+      this.previewLabel = label
       this.chartName = name
       this.currStep = 'showSetting'
       this.dialogPreviewVisible = true
