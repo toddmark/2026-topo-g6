@@ -168,7 +168,7 @@ const TopoNode = (options) => {
         const delayBase = Math.random() * 2000;
         let zoom = ref?.graph.getZoom();
         if (zoom < 1) {
-          zoom = 1 / zoom / 2;
+          zoom = 1 / zoom / 4;
         } else {
           zoom = 1;
         }
