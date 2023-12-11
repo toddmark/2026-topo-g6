@@ -53,7 +53,8 @@ export default {
       this.dialogVisible = !this.dialogVisible;
       this.confirmFn = confirmFn;
       if (this.dialogVisible === false) {
-        this.$refs["form"].resetFields();
+        this.$refs["form"]?.resetFields();
+        console.log("🚀 ~ toggleVisible ~ this.$refs[:", this.$refs["form"])
       } else {
         this.form.fileName = "";
         this.title = type;
