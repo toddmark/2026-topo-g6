@@ -138,7 +138,11 @@ export default {
               type: 'dagre'
             },
             "grid": {
-              type: 'grid'
+              type: 'grid',
+              begin: [ 0, 0 ], 
+              nodeSize: 150,
+              preventOverlap: true,
+              preventOverlapPadding: 600
             },
           };
           this.$message.info("布局中...");
