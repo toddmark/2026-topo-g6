@@ -19,7 +19,7 @@
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="dialogLicenseVisible=true">License管理</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
-          <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
+          <el-dropdown-item @click.native="popLogout">注销</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
@@ -339,7 +339,7 @@ export default {
       this.$router.push(`/login`)
     },
     popLogout() {
-      this.$confirm('确认退出登录吗?', '提示', {
+      this.$confirm('确认注销吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
