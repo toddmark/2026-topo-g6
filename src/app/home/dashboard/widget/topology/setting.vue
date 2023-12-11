@@ -22,8 +22,8 @@
                   <hite-col :span="12">
                     <hite-form-item label="显示标题">
                       <hite-checkbox
-                      :value="form.showLabel === '1'"
-                      @change="(v) => (form.showLabel = v ? '1' : '0')"
+                        :value="form.showLabel === '1'"
+                        @change="(v) => (form.showLabel = v ? '1' : '0')"
                       ></hite-checkbox>
                     </hite-form-item>
                   </hite-col>
@@ -44,15 +44,16 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <el-tree
+                    <el-cascader v-model="form.treeCheck" @change="treeCheck" :options="treeData"></el-cascader>
+                    <!-- <el-tree
                       ref="topoTree"
                       :check-strictly="true"
                       show-checkbox
-                      :data="treeData"
+                      :data=""
                       node-key="treeId"
                       @check="treeCheck"
                       :default-checked-keys="form.treeCheck"
-                    ></el-tree>
+                    ></el-tree> -->
                   </hite-col>
                 </hite-row>
               </main>
@@ -65,7 +66,7 @@
 </template>
 
 <script>
-import widgetService from '@/api/home/widget/widgetService.js';
+import widgetService from "@/api/home/widget/widgetService.js";
 import { getCategoryTree } from "@/api/topology";
 export default {
   name: "HportalDialog",
@@ -77,8 +78,8 @@ export default {
       type: String,
     },
     previewId: {
-      type: Number
-    }
+      type: Number,
+    },
   },
 
   data() {
@@ -92,7 +93,7 @@ export default {
         label: "",
         showLabel: "1",
         frequency: -1,
-        treeCheck: [],
+        treeCheck: "",
       },
       rules: {
         label: [{ required: true, message: "请输入面板名称", trigger: "blur" }],
@@ -107,7 +108,7 @@ export default {
   },
 
   created() {
-    if(this.previewId) {
+    if (this.previewId) {
       this.localData.config = {};
       this.localData.config.id = this.previewId;
     }
@@ -116,7 +117,7 @@ export default {
 
   watch: {
     data(val) {
-      this.localData = JSON.parse(JSON.stringify(this.data))
+      this.localData = JSON.parse(JSON.stringify(this.data));
       this.getData();
     },
   },
@@ -135,8 +136,8 @@ export default {
         this.form.resourceId = this.localData.config.resourceId;
         this.form.treeCheck = this.localData.config.treeCheck;
       } else {
-        this.form.id = this.localData.config.id
-        this.form.label = this.localData.label
+        this.form.id = this.localData.config.id;
+        this.form.label = this.localData.label;
       }
     },
     getForm(callback) {
@@ -157,21 +158,33 @@ export default {
                 resortTree(item.children, item.id);
               }
               const { id, isLeaf } = item;
-              item.treeId = `${item.id}-${item.isLeaf}`;
+              item.value = `${item.id}-${item.isLeaf}`;
               // 相等或者不是拓扑图，均不可选择
-              item.disabled = !isLeaf;
+              // item.disabled = !isLeaf;
             });
           };
           resortTree(res.data, 0);
 
           this.treeData = res.data;
+
+          function recombineTree(data) {
+            for (let i = 0; i < data.length; i++) {
+              if (data[i].children && data[i].children.length === 0) {
+                delete data[i].children;
+              } else if (data[i].children && data[i].children.length > 0) {
+                recombineTree(data[i].children);
+              }
+            }
+          }
+
+          recombineTree(this.treeData);
         }
       });
     },
 
-    treeCheck(data, { checkedNodes, checkedKeys }) {
-      this.$refs.topoTree.setCheckedNodes([data]);
-      this.form.treeCheck = [data.treeId];
+    treeCheck(val) {
+      // this.$refs.topoTree.setCheckedNodes([data]);
+      this.form.treeCheck = val;
     },
   },
 };

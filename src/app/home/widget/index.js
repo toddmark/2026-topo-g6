@@ -96,7 +96,7 @@ export default {
         operation: {
           width: 60,
           actions: [
-            { name: "preview", label: "预览", icon: "&#xe656;", permission: "index:widget:view", act: this.widgetPreview }
+            { name: "preview", label: "预览", icon: "&#xe669;", permission: "index:widget:view", act: this.widgetPreview }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
@@ -105,6 +105,7 @@ export default {
       dialogPreviewVisible: false,
       chartName: '',
       previewId: '',
+      previewLabel: '',
       currStep: 'showSetting',
       dashboardType: 'dashboard',
       widgetNames: [
@@ -144,8 +145,9 @@ export default {
         }
       })
     },
-    widgetPreview({ id, name }) {
+    widgetPreview({ id, name, label }) {
       this.previewId = id
+      this.previewLabel = label
       this.chartName = name
       this.currStep = 'showSetting'
       this.dialogPreviewVisible = true
