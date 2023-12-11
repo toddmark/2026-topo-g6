@@ -77,12 +77,10 @@ export default {
       this.ifFinishFirstRequest = Boolean(data);
     },
     getPersonList(config) {
-      if (!config) {
-        config = { filters: [] }
-      }
-      config = { ...this.config, ...config }
-      config = this.setCategoryIds(config, this.categoryIds);
-      service.queryList(config).then(res => {
+      const model = JSON.parse(JSON.stringify(config));
+      model.filters = this.__andFilter( model.filters, "categoryId", "IN", this.categoryIds);
+
+      service.queryList(model).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
