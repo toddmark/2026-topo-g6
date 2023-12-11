@@ -25,7 +25,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
@@ -82,7 +82,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>

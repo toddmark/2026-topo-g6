@@ -6,7 +6,7 @@
     </fragment>
     <fragment v-else>
       <use v-if="theme === 'light'" :xlink:href="icon"></use>
-      <use v-if="theme === 'dark'" :xlink:href="`${icon}1`"></use>
+      <use v-if="theme === 'dark'" :xlink:href="icon"></use>
     </fragment>
   </svg>
 </template>

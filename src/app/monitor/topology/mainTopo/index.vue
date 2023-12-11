@@ -158,38 +158,38 @@ export default {
       console.error("error", error);
     }
 
-    setInterval(() => {
-      const mock = {
-        topology_alarm: [
-          {
-            elementId: 357,
-            resourceId: 442,
-            count: Math.round(Math.random() * 100) + 50,
-            maxLevel: 1,
-          },
-          {
-            elementId: 411,
-            resourceId: 382,
-            count: Math.round(Math.random() * 100) + 50,
-            maxLevel: 1,
-          },
-          {
-            elementId: 411,
-            resourceId: 448,
-            count: Math.round(Math.random() * 100) + 50,
-            maxLevel: 1,
-          },
-        ],
-        topology_indicator: [
-          {
-            elementId: 3,
-            resourceId: 61,
-            "link_status.per": 95,
-          },
-        ],
-      };
-      this.listenWebsocket(mock);
-    }, 2000);
+    // setInterval(() => {
+    //   const mock = {
+    //     topology_alarm: [
+    //       {
+    //         elementId: 357,
+    //         resourceId: 3249,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 4,
+    //       },
+    //       {
+    //         elementId: 411,
+    //         resourceId: 382,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 1,
+    //       },
+    //       {
+    //         elementId: 411,
+    //         resourceId: 448,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 1,
+    //       },
+    //     ],
+    //     topology_indicator: [
+    //       {
+    //         elementId: 3,
+    //         resourceId: 61,
+    //         "link_status.per": 95,
+    //       },
+    //     ],
+    //   };
+    //   this.listenWebsocket(mock);
+    // }, 5000);
   },
 
   updated() {},
@@ -234,6 +234,7 @@ export default {
     initG6() {
       registryTopoNode({
         labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
@@ -768,16 +769,20 @@ export default {
 
       if (val.topology_alarm) {
         const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = cur.count;
+          acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
           return acc;
         }, {});
+
         this.graph.getNodes()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
           );
           if (condition) {
-            item.update({ alarmCount: allResource[resourceId] });
+            item.update({
+              alarmCount: allResource[resourceId].count,
+              maxLevel: allResource[resourceId].maxLevel,
+            });
           }
         });
       }
@@ -951,8 +956,8 @@ export default {
 .topo-tools-minimap {
   // display: none;
   position: absolute;
-  right: 10px;
-  bottom: 180px;
+  right: 4px;
+  bottom: 40px;
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }

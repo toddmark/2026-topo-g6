@@ -14,7 +14,9 @@
     :filterable="filterable"
     :remote="remote"
     class="hite-select"
-    popper-class="hite-select-popper"
+    :popper-class="
+      popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
+    "
   >
     <el-option
       v-for="item in finalOptions"
@@ -77,7 +79,7 @@ export default {
     // el-select的key
     vDomKey: {
       type: String,
-      default: ""
+      default: "",
     },
     ignore: {
       type: Array,
@@ -90,7 +92,11 @@ export default {
     defaultFirstOption: {
       type: Boolean,
       default: false,
-    }
+    },
+    popperClass: {
+      type: String,
+      default: false,
+    },
   },
 
   data() {
@@ -117,7 +123,7 @@ export default {
     },
     ignore(val) {
       this.listDict();
-    }
+    },
   },
   mounted() {
     this.listDict();
@@ -129,7 +135,10 @@ export default {
     },
     listDict() {
       //读不到enum属性，暂时没加key属性
-      if ((this.enum == "failed" || this.enum == "") && this.options.length != 0) {
+      if (
+        (this.enum == "failed" || this.enum == "") &&
+        this.options.length != 0
+      ) {
         this.finalOptions = [];
         for (let val of this.options) {
           if (typeof val === "object" && "value" in val) {
@@ -140,7 +149,10 @@ export default {
             this.finalOptions.push({ label: val, value: val });
           }
         }
-        if (this.first == true && (this.selValue == null || this.selValue == "")) {
+        if (
+          this.first == true &&
+          (this.selValue == null || this.selValue == "")
+        ) {
           this.selValue = this.finalOptions[0].value;
           this.$emit("input", this.selValue); //值回显父组件
           this.$emit("change", this.selValue); // change事件
@@ -159,7 +171,10 @@ export default {
           map.set(ign, true);
         }
         for (let val of temp) {
-          let enumValue = this.changeType(dictionaryCache[this.enum],val.value)
+          let enumValue = this.changeType(
+            dictionaryCache[this.enum],
+            val.value
+          );
           if (!map.get(enumValue)) {
             this.finalOptions.push({
               label: val.label,
@@ -167,8 +182,14 @@ export default {
             });
           }
         }
-        if (this.first == true && (this.selValue == null || this.selValue == "")) {
-          let enumValue = this.changeType(dictionaryCache[this.enum],temp[0].value)
+        if (
+          this.first == true &&
+          (this.selValue == null || this.selValue == "")
+        ) {
+          let enumValue = this.changeType(
+            dictionaryCache[this.enum],
+            temp[0].value
+          );
           this.selValue = enumValue;
           this.$emit("input", enumValue); //值回显父组件
           this.$emit("change", enumValue); // change事件
@@ -186,15 +207,15 @@ export default {
         });
       }
     },
-    changeType(val,enumValue) {
-      if (val.dataType === "number"){
+    changeType(val, enumValue) {
+      if (val.dataType === "number") {
         enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true"){
+      } else if (val.dataType === "boolean" && enumValue === "true") {
         enumValue = true;
-      }else if (val.dataType === "boolean" && enumValue === "false"){
+      } else if (val.dataType === "boolean" && enumValue === "false") {
         enumValue = false;
       }
-      return enumValue
+      return enumValue;
     },
   },
 };

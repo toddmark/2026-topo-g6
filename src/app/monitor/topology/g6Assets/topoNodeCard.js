@@ -91,7 +91,7 @@ const TopoNode = (options) => {
               y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
               textAlign: 'center',
               textBaseline: 'middle',
-              text: label,
+              text: label.length > 10 ? (label.substr(0, 9) + '...') : label,
               fontSize: 12 || Math.round(width * 12 / 50),
               fill: text?.color || labelColor || '#eee',
             },
