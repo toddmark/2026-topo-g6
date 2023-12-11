@@ -1,5 +1,5 @@
 <template>
-  <el-form
+  <hite-form
     class="node-edit-form"
     label-position="left"
     ref="form"
@@ -8,15 +8,15 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <el-form-item label="图元名称">
-          <el-input
+        <hite-form-item label="图元名称">
+          <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.label"
-          ></el-input>
-        </el-form-item>
-        <el-form-item label="图元下标">
-          <el-switch
+          ></hite-input>
+        </hite-form-item>
+        <hite-form-item label="图元下标">
+          <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
             inactive-color="#ff4949"
@@ -24,9 +24,9 @@
             :inactive-value="false"
             @change="updateNodeInfo"
           >
-          </el-switch>
-        </el-form-item>
-        <el-form-item label="图元logo">
+          </hite-switch>
+        </hite-form-item>
+        <hite-form-item label="图元logo">
           <img-setting
             :auto-commit="true"
             @change="updateNodeInfo"
@@ -37,16 +37,16 @@
             :popoverWidth="290"
           >
           </img-setting>
-        </el-form-item>
-        <el-form-item label="图元尺寸">
+        </hite-form-item>
+        <hite-form-item label="图元尺寸">
           <el-slider
             v-model="form.width"
             @change="updateNodeInfo"
             :min="50"
             :max="200"
           ></el-slider>
-        </el-form-item>
-        <el-form-item label="图元位置">
+        </hite-form-item>
+        <hite-form-item label="图元位置">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -67,11 +67,11 @@
               size="mini"
             ></el-input-number>
           </div>
-        </el-form-item>
+        </hite-form-item>
       </el-collapse-item>
       <fragment v-if="!form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
-          <el-form-item label="关联资源">
+          <hite-form-item label="关联资源">
             <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"
@@ -79,8 +79,8 @@
               meta="Resource"
               ignore="Subnet,Link"
             ></resource-picker>
-          </el-form-item>
-          <el-form-item v-if="form.resourceId" label="光圈设置">
+          </hite-form-item>
+          <hite-form-item v-if="form.resourceId" label="光圈设置">
             <el-switch
               v-model="form.showHalo"
               active-color="#13ce66"
@@ -90,8 +90,8 @@
               @change="showHaloChange"
             >
             </el-switch>
-          </el-form-item>
-          <el-form-item
+          </hite-form-item>
+          <hite-form-item
             v-if="form.resourceId && form.showHalo"
             label="性能指标"
           >
@@ -101,7 +101,7 @@
               :meta="form.resourceClass"
               @change="performanceSet"
             ></indicator-config>
-          </el-form-item>
+          </hite-form-item>
         </el-collapse-item>
         <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
           <DragCheckListVue
@@ -122,7 +122,7 @@
       <!-- 子团编辑逻辑 -->
       <fragment v-else-if="form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
-          <el-form-item label="关联子图">
+          <hite-form-item label="关联子图">
             <el-input
               placeholder="请选择"
               readonly
@@ -154,11 +154,11 @@
                 >
               </span>
             </el-dialog>
-          </el-form-item>
+          </hite-form-item>
         </el-collapse-item>
       </fragment>
     </el-collapse>
-  </el-form>
+  </hite-form>
 </template>
 
 <script>

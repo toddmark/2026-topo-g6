@@ -2,10 +2,10 @@
   <el-dialog
     :title="`${isEdit ? '编辑' : '新建'}${title}`"
     :visible.sync="dialogVisible"
-    width="30%"
+    width="40%"
     :before-close="handleClose"
   >
-    <el-form
+    <hite-form
       @submit.native.prevent
       inline
       class="form"
@@ -13,10 +13,10 @@
       ref="form"
       :model="form"
     >
-      <el-form-item :label="`${title}名称`" prop="fileName">
-        <el-input v-model="form.fileName" />
-      </el-form-item>
-    </el-form>
+      <hite-form-item :label="`${title}名称`" prop="fileName">
+        <el-input v-model="form.fileName" class="addnode-input" />
+      </hite-form-item>
+    </hite-form>
     <span slot="footer" class="dialog-footer">
       <el-button @click="dialogVisible = false">取消</el-button>
       <el-button type="primary" @click="confirm">确定</el-button>
@@ -92,5 +92,8 @@ export default {
 .form {
   padding-top: 10px;
   text-align: center;
+}
+.addnode-input {
+  width: 300px;
 }
 </style>

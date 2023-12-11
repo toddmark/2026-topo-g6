@@ -1,12 +1,12 @@
 <template>
-  <el-form label-position="left" ref="form" :model="form" label-width="80px">
+  <hite-form label-position="left" ref="form" :model="form" label-width="80px">
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <el-form-item label="链路名称">
+        <hite-form-item label="链路名称">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
-        </el-form-item>
-        <el-form-item label="线条形状">
-          <el-select
+        </hite-form-item>
+        <hite-form-item label="线条形状">
+          <hite-select
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
@@ -19,10 +19,10 @@
               :disabled="item.disabled"
             >
             </el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="实/虚线">
-          <el-select
+          </hite-select>
+        </hite-form-item>
+        <hite-form-item label="实/虚线">
+          <hite-select
             v-model="form.style.lineDash"
             @change="updateNodeInfo"
             placeholder="请选择"
@@ -34,8 +34,8 @@
               :value="item.value"
             >
             </el-option>
-          </el-select>
-        </el-form-item>
+          </hite-select>
+        </hite-form-item>
         <!-- <el-form-item label="箭头">
           <el-select
             v-model="form.config.arrow"
@@ -51,7 +51,7 @@
             </el-option>
           </el-select>
         </el-form-item> -->
-        <el-form-item label="粗细">
+        <hite-form-item label="粗细">
           <el-slider
             v-model="form.style.lineWidth"
             @change="updateNodeInfo"
@@ -59,17 +59,17 @@
             :min="1"
             :max="4"
           ></el-slider>
-        </el-form-item>
+        </hite-form-item>
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
-        <el-form-item label="关联资源">
+        <hite-form-item label="关联资源">
           <resource-picker
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Link"
           ></resource-picker>
-        </el-form-item>
-        <el-form-item v-if="form.resourceId" label="颜色变化">
+        </hite-form-item>
+        <hite-form-item v-if="form.resourceId" label="颜色变化">
           <el-switch
             v-model="form.showHalo"
             active-color="#13ce66"
@@ -79,15 +79,15 @@
             @change="updateNodeInfo"
           >
           </el-switch>
-        </el-form-item>
-        <el-form-item v-if="form.resourceId && form.showHalo" label="性能指标">
+        </hite-form-item>
+        <hite-form-item v-if="form.resourceId && form.showHalo" label="性能指标">
           <indicator-config
             v-if="form.resourceId"
             :value="form.config.performance"
             :meta="form.resourceClass"
             @change="performanceSet"
           ></indicator-config>
-        </el-form-item>
+        </hite-form-item>
       </el-collapse-item>
       <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
         <DragCheckListVue
@@ -104,7 +104,7 @@
         />
       </el-collapse-item>
     </el-collapse>
-  </el-form>
+  </hite-form>
 </template>
 
 <script>

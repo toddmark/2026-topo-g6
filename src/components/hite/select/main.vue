@@ -95,7 +95,7 @@ export default {
     },
     popperClass: {
       type: String,
-      default: false,
+      default: "",
     },
   },
 
