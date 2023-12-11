@@ -67,22 +67,13 @@ export default {
           { required: true, message: '请上传附件', trigger: 'change' }
         ],
       },
+      previewCode: '',
     }
 
   },
   created() {
   },
   mounted() {
-    window.addEventListener('resize', () => {
-      if(document.querySelector('.echarts-container')) {
-        const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.maxEx // 栅格容器宽度以图表最右侧的坐标为基准，等比缩放
-        const containerHeight = this.maxEy * this.scaleRatio // 横向缩放，纵向也要跟着缩放
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-        this.colWidth = containerWidth / this.colNum
-        this.rowHeight = Math.floor(this.minEy * this.scaleRatio / 10)
-      }
-    })
   },
   methods: {
     getReportTemplateList(config) {
@@ -95,7 +86,8 @@ export default {
         }
       })
     },
-    reportTemplatePreview({id}) {
+    reportTemplatePreview({id, fileCode}) {
+      this.previewCode = fileCode
       this.dialogPreviewVisible = true
     },
     reportTemplateEdit({id}) {

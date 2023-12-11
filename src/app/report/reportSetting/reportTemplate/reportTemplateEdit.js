@@ -65,31 +65,6 @@ export default {
   created() {
     this.id = this.$route.params.id
     this.init()
-    window.addEventListener('resize', () => {
-      if(document.querySelector('.echarts-container')) {
-        const containerWidth = document.querySelector('.echarts-container').offsetWidth
-        this.scaleRatio = containerWidth / this.page.width
-          const containerHeight = this.page.height * this.scaleRatio
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
-        this.layout = []
-        this.elements.forEach((item, index) => {
-          let x = item.x * this.scaleRatio
-          let y = item.y * this.scaleRatio 
-          let w = item.width * this.scaleRatio 
-          let h = item.height * this.scaleRatio 
-          this.layout.push({
-            x,
-            y,
-            w,
-            h,
-            i: index
-          })
-          if(item.type == 'table') {
-            item.tableConfig.tableHeight = h
-          }
-        })
-      }
-    })
   },
   methods: {
     init() {
@@ -134,11 +109,6 @@ export default {
           name: 'reportTemplate'
         }, true)
       }
-    },
-    reportTemplateAdd() {
-      this.$toPage({
-        name: 'reportTemplateAdd'
-      });
     },
     headerrowClass({ rowIndex, columnIndex }) {
       if (rowIndex === 0)

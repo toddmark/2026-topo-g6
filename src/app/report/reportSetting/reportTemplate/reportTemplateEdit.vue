@@ -4,7 +4,6 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button type="primary" permission="report:template:add" @click="reportTemplateAdd">新增</hite-permission-button>
         <hite-permission-button type="primary" permission="report:template:view" @click="previewReportTemplate">预览</hite-permission-button>
         <hite-button type="primary" @click="downloadReportTemplate">导出</hite-button>
       </div>
@@ -43,7 +42,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="70%" height="70%">
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="60%">
       <div class="dialog-wrapper">
         <div class="preview-img">
           <img :src="'ops/api/v1/icon/download/' + this.form.fileCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
