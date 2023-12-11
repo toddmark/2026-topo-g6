@@ -96,7 +96,7 @@ export default {
         operation: {
           width: 60,
           actions: [
-            { name: "preview", label: "预览", icon: "&#xe656;", permission: "index:widget:view", act: this.widgetPreview }
+            { name: "preview", label: "预览", icon: "&#xe669;", permission: "index:widget:view", act: this.widgetPreview }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
