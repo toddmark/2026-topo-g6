@@ -58,11 +58,30 @@
         </div>
         <div class="node-operate">
           <span @click.stop="operateClick('add', data)" class="item-ope">
-            <svg v-if="!data.isLeaf" class="hite-iconfont" aria-hidden="true">
+            <svg v-if="!data.isLeaf" class="hite-iconfont">
               <use xlink:href="#icon-xinjian"></use>
             </svg>
           </span>
-          <el-popover placement="bottom-start" trigger="hover">
+          <span @click.stop="operateClick('rename', data)" class="item-ope">
+            <svg class="hite-iconfont">
+              <use xlink:href="#icon-zhongmingming"></use>
+            </svg>
+          </span>
+          <span
+            v-if="data.isLeaf"
+            @click.stop="operateClick('copy', data)"
+            class="pop-item"
+          >
+            <svg class="hite-iconfont">
+              <use xlink:href="#icon-fuzhituoputu"></use>
+            </svg>
+          </span>
+          <span @click.stop="operateClick('delete', data)" class="pop-item">
+            <svg class="hite-iconfont">
+              <use xlink:href="#icon-shanchutuoputu"></use>
+            </svg>
+          </span>
+          <!-- <el-popover placement="bottom-start" trigger="hover">
             <span slot="reference" class="item-ope">
               <svg class="hite-iconfont" aria-hidden="true">
                 <use xlink:href="#icon-gengduo"></use>
@@ -83,7 +102,7 @@
                 删除{{ data.isLeaf ? "拓扑图" : "文件夹" }}
               </li>
             </ul>
-          </el-popover>
+          </el-popover> -->
         </div>
       </div>
     </el-tree>
@@ -461,7 +480,7 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 2px;
+    top: 0;
   }
   .menu-tree {
     .custom-tree-node {
@@ -470,14 +489,14 @@ export default {
       justify-content: space-between;
       width: 100%;
       margin-right: 6px;
-      // &:hover {
-      //   .node-operate {
-      //     display: block;
-      //   }
-      // }
+      &:hover {
+        .node-operate {
+          display: block;
+        }
+      }
     }
     .node-operate {
-      // display: none;
+      display: none;
     }
   }
 }
