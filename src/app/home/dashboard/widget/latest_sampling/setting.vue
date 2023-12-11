@@ -32,7 +32,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" @change="resourceChange" :show-para="true"></resource-picker>
+                      <resource-picker v-model="form.resourceId" @change="resourceChange" :show-para="true"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.resourceId != null">
