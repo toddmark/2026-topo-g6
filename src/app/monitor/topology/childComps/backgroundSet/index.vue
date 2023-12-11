@@ -108,6 +108,7 @@
 <script>
 import iconService from "@/api/icon/iconService.js";
 import BgImgListVue from "./BgImgList.vue";
+import { CLOSING } from "sockjs-client";
 
 export default {
   name: "BackgroundSet",
@@ -117,7 +118,7 @@ export default {
   },
   data() {
     return {
-      dialogVisible: true || false,
+      dialogVisible: false,
       uploadCategory: "topology.bg",
       bgImgList: [],
       floatImgList: [],
@@ -140,6 +141,37 @@ export default {
       if (newValue) {
         this.getTopologyBg();
       }
+    },
+    bgType(newVal) {
+      this.backgroundSet.usePureColor = newVal === "1";
+    },
+    bgStyle(newVal) {
+      let bgStyle = "";
+
+      switch (newVal) {
+        case "0":
+          // 填充
+          bgStyle = "background-size: cover;";
+          break;
+        case "1":
+          // 适应;
+          bgStyle = "background-size: contain;";
+          break;
+        case "2":
+          // 拉伸;
+          bgStyle = "background-size: 100% 100%;";
+          break;
+        case "3":
+          // 平铺;
+          bgStyle = "background-size: auto;background-repeat: repeat;";
+          break;
+        case "4":
+          // 居中;
+          bgStyle = "background-size: auto;background-position: center;";
+          break;
+      }
+      this.backgroundSet.bgStyle = bgStyle;
+      this.$emit("renderBackgroundImg");
     },
   },
 

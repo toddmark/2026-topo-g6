@@ -50,14 +50,15 @@
           </hite-tooltip>
           <hite-row>
             <hite-col :span="12">
-              <hite-checkbox v-model="remember"></hite-checkbox>
-              <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
+              <hite-checkbox v-model="remember">
+                <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
+              </hite-checkbox>
             </hite-col>
             <hite-col :span="12" style="text-align: right;">
               <!-- <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link> -->
             </hite-col>
           </hite-row>
-    
+
           <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
         </el-form>
       </template>
@@ -333,7 +334,7 @@ export default {
         });
       }
     }
-    
+
   }
 }
 </script>
@@ -452,7 +453,7 @@ export default {
             right: 8px;
           }
         }
-        
+
         .password {
           &.pshide {
             .el-input__inner {
@@ -476,7 +477,7 @@ export default {
 
             }
           }
-        }   
+        }
       }
       .login-err {
         position: absolute;
@@ -583,7 +584,7 @@ export default {
             margin-right: 5px;
             opacity: 0;
             animation: fadeInAnimation ease .3s;
-            animation-iteration-count: 1; 
+            animation-iteration-count: 1;
             animation-fill-mode: forwards;
             .file-success, .file-remove {
               font-size: 12px;
@@ -594,8 +595,8 @@ export default {
             }
           }
           @keyframes fadeInAnimation {
-             0% { opacity: 0; } 
-             100% { opacity: 1; } 
+             0% { opacity: 0; }
+             100% { opacity: 1; }
           }
         }
       }

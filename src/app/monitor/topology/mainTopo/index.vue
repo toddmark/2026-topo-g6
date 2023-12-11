@@ -10,6 +10,7 @@
     />
     <div class="topo-graph">
       <div
+        ref="mountNode"
         class="mount-node"
         id="mountNode"
         :style="renderBackgroundImg()"
@@ -37,6 +38,7 @@
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
       @renderFloatImg="renderFloatImg"
+      @renderBackgroundImg="renderBackgroundImg"
     />
     <hite-beeper
       type="websocket"
@@ -98,6 +100,7 @@ const originConfigInit = {
     color: "#eee",
     bgImg: "",
     floatImg: { img: "" },
+    bgStyle: "",
   },
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
@@ -139,6 +142,7 @@ export default {
         syncRule: [],
       },
       unSaveChange: false,
+      renderBackgroundImgStyle: null,
     };
   },
 
@@ -154,35 +158,38 @@ export default {
       console.error("error", error);
     }
 
-    // setInterval(() => {
-    //   const mock = {
-    //     topology_alarm: [
-    //       {
-    //         elementId: 357,
-    //         resourceId: 442,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 382,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 448,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //       },
-    //     ],
-    //     topology_indicator: [
-    //       {
-    //         elementId: 3,
-    //         resourceId: 61,
-    //         "link_status.per": 95,
-    //       },
-    //     ],
-    //   };
-    //   this.listenWebsocket(mock);
-    // }, 2000);
+    setInterval(() => {
+      const mock = {
+        topology_alarm: [
+          {
+            elementId: 357,
+            resourceId: 442,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+          {
+            elementId: 411,
+            resourceId: 382,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+          {
+            elementId: 411,
+            resourceId: 448,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+        ],
+        topology_indicator: [
+          {
+            elementId: 3,
+            resourceId: 61,
+            "link_status.per": 95,
+          },
+        ],
+      };
+      this.listenWebsocket(mock);
+    }, 2000);
   },
 
   updated() {},
@@ -732,10 +739,17 @@ export default {
     },
 
     renderBackgroundImg() {
+      const style = this.config.backgroundSet.bgStyle;
       if (this.config.backgroundSet.usePureColor) {
         return `background-color: ${this.config.backgroundSet.color};`;
       } else if (this.config.backgroundSet.bgImg) {
-        return `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg})`;
+        const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
+        if (style) {
+          this.$refs.mountNode.style = imgUrl + style;
+          return imgUrl + style;
+        } else {
+          return imgUrl;
+        }
       }
     },
 
@@ -923,7 +937,7 @@ export default {
   overflow: hidden;
   .topo-graph {
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - 130px);
   }
   .mount-node {
     height: 100%;

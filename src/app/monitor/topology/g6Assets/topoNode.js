@@ -136,6 +136,7 @@ const TopoNode = (options) => {
         }
         return keyShape;
       },
+
       renderBreathShape(cfg, group) {
         console.log("🚀 ~ renderBreathShape ~ cfg:", cfg)
         let { id, width, height, img, label,
