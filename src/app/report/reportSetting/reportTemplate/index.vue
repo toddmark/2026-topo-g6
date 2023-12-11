@@ -12,35 +12,7 @@
     </div>
     <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" height="80%">
       <div class="dialog-wrapper">
-        <div class="echarts-container">
-          <grid-layout
-            :layout.sync="layout"
-            :col-num="colNum"
-            :row-height="rowHeight"
-            :vertical-compact="false"
-            :use-css-transforms="true"
-            :is-draggable="false"
-            :is-resizable="false"
-            :margin="[0, 0]"
-            >
-            <grid-item v-for="(item, index) in layout"
-              :x="item.x"
-              :y="item.y"
-              :w="item.w"
-              :h="item.h"
-              :i="item.i"
-              :key="item.i">
-              <span v-if="elements[index].type=='text'">这是文字</span>
-              <pie-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='pieChart'"/>
-              <bar-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='barChart'"/>
-              <line-chart :data="elements[index]" :index="index" :chartHeight="rowHeight * item.h" :chartWidth="colWidth * item.w" v-else-if="elements[index].type=='lineChart'"/>
-              <div v-if="elements[index].type=='table'" class="wd-table-wrapper">
-                <hite-static-table ref="accountTable" :value="[]" :config="elements[index].tableConfig">
-                </hite-static-table>
-              </div>
-            </grid-item>
-          </grid-layout>
-        </div>
+        <img :src="'ops/api/v1/icon/download/' + this.form.fileCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">关闭</hite-button>
