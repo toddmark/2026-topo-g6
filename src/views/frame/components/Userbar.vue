@@ -17,7 +17,7 @@
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">更改密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogLicenseVisible=true">License管理</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证管理</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
           <el-dropdown-item @click.native="popLogout">退出登录</el-dropdown-item>
         </el-dropdown-menu>
@@ -176,7 +176,7 @@
       @confirm="newVal => showThemeChange = newVal"
       @close="newVal => showThemeChange = newVal"
     /> -->
-    <hite-dialog title="License许可证书" :visible.sync="dialogLicenseVisible" width="560px" height="222px">
+    <hite-dialog title="许可证" :visible.sync="dialogLicenseVisible" width="560px" height="222px">
       <div class="dialog-wrapper dialog-form">
         <div class="certificate-steps">
             <div class="step-item">
@@ -192,7 +192,7 @@
                 <div class="step-item-line-ball">2</div>
               </div>
               <div class="step-item-text">
-                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传License证书</span>
+                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传许可证</span>
                 <form ref="fileform" style="display: none;">
                   <input type="file" ref="fileInput" accept=".lic" @change="fileChange" />
                 </form>

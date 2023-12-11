@@ -194,9 +194,7 @@ const TopoNode = (options) => {
             // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
             // 先变大、再变小
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
-            console.log("🚀 ~ renderBreathShape ~ diff:", diff)
             let radius = r * 4;
-            if (isNaN(radius)) radius = radius[0];
             // 返回这一帧需要变化的参数集，这里只包含了半径
             return {
               r: radius * diff * 2,
