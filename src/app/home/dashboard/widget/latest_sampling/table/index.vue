@@ -134,7 +134,7 @@
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
-          indicator: this.settingData.indicator.map(i => i.name).join(','),
+          indicator: this.settingData.indicator.join(','),
         }).then(res => {
           if(res.status == 200) {
             this.indicatorPage = res.data
