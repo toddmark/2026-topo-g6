@@ -82,6 +82,9 @@
       background: var(--select-el-tag_bg);
       padding: 4px 8px;
       .el-checkbox {
+        display: inline-flex;
+        justify-content: flex-start;
+        align-items: center;
         ::v-deep {
           .checkbox-label {
             display: inline-block;
