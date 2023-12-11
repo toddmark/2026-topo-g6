@@ -26,7 +26,7 @@ export default {
 
   created() {
     if(this.settingData.treeCheck.length > 0) {
-      const treeCheck = this.settingData.treeCheck[0];
+      const treeCheck = this.settingData.treeCheck.at(-1);
       this.topologyId = treeCheck.split('-').at(0);
     }
   },
