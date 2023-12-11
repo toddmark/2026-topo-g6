@@ -135,7 +135,9 @@ export default {
               radius: this.topoData.nodes.length * 10 + 100,
             },
             "dagre": {
-              type: 'dagre'
+              type: 'dagre',
+              nodesep: 300,
+              ranksep: 1300
             },
             "grid": {
               type: 'grid',
