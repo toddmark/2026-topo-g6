@@ -15,7 +15,7 @@
         <div class="col column-operation" v-if="!readonly" style="width:80px;">操作</div>
       </div>
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
-        :props="defaultProps" class="filter-panel-tree" :indent="36" ref="tree">
+        :props="defaultProps" :class="['filter-panel-tree', {'liketable-tree': showHeader}]" :indent="36" ref="tree">
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
             <!-- 序号 -->
@@ -210,6 +210,22 @@
           }
         }
       }
+
+      &.liketable-tree {
+        .el-tree-node {
+          margin-top: 0;
+          &:nth-child(n + 2) {
+            border-top: 1px solid var(--header-row-class-name-border-color);
+          }
+        }
+        .custom-tree-node {
+          .node-label {
+            background: transparent;
+          }
+        }
+      }
+
+      
     }
   }
 

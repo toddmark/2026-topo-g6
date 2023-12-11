@@ -25,8 +25,15 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
+                    <hite-form-item label="标记">
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="level">
-                      <el-radio-group v-model="form.level" disabled class="level-radios">
+                      <el-radio-group v-model="form.level" disabled class="level-radios" style="padding-right: 20px;">
                         <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
                         <el-radio :label="4"><span class="senior">高级</span></el-radio>
                         <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
@@ -35,16 +42,9 @@
                       </el-radio-group>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警类型" prop="type">
                       <hite-select v-model="form.type" enum="monitor_detector_type" disabled></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="标记">
-                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

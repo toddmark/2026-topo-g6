@@ -749,7 +749,7 @@ export default {
 
       }
       selection.forEach(item => {
-        item.catInterval = 0
+        item.catInterval = 15
         this.alarmRulePage[this.activeIndicator].push(item)
       })
       this.dialogRulesVisible = false
@@ -876,7 +876,7 @@ export default {
                 description: "",
               }
               // this.templateChange(this.form.id)
-              res.data.catInterval = 0
+              res.data.catInterval = 15
               if(!this.alarmRulePage[this.activeIndicator]) {
                 this.$set(this.alarmRulePage, this.activeIndicator, [])
               }
