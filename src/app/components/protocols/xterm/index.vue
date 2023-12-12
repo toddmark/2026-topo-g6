@@ -3,7 +3,7 @@
     <p>
       <el-button type="primary" plain @click="closeSSHInfo">清除</el-button>
       <el-button type="primary" plain @click="exportSSHInfo">导出</el-button>
-      <el-button type="primary" plain @click="openTerminal()">重连</el-button>
+      <el-button type="primary" plain @click="reconnect()">重连</el-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -35,8 +35,7 @@ export default {
     this.openTerminal();
   },
   beforeDestroy() {
-    this.term.dispose();
-    this.clientClose();
+    this.closeAll();
   },
   methods: {
     // 初始化
@@ -109,6 +108,10 @@ export default {
       this.term.write("\r\nError: " + data);
       console.log("onError", data);
     },
+    termDispose() {
+      this.term?.dispose();
+      this.term = null;
+    },
     // 关闭socket
     clientClose() {
       if (this.client) {
@@ -147,6 +150,14 @@ export default {
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
+    },
+    closeAll() {
+      this.termDispose();
+      this.clientClose();
+    },
+    reconnect() {
+      this.closeAll();
+      this.openTerminal();
     },
   },
 };
