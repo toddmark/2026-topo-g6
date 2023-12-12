@@ -4,7 +4,7 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import IndicatorSelect from '@/app/components/indicator/select/index.vue'
+import IndicatorItem from '@/app/components/indicator/item/index.vue'
 
 export default {
   name: 'moTemplate',
@@ -12,7 +12,7 @@ export default {
     ResourceTree,
     resourceMeta,
     resourceCount,
-    IndicatorSelect
+    IndicatorItem
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
