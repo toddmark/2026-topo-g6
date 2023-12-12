@@ -28,7 +28,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="标记" prop="flag">
+                    <hite-form-item label="标记" prop="flag" key="flag">
                       <hite-select
                         v-model="form.flag"
                         enum="system_flag"
@@ -39,7 +39,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源类型" prop="resourceClass">
+                    <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
@@ -48,7 +48,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="协议类型" prop="protocol">
+                    <hite-form-item label="协议类型" prop="protocol" key="protocol">
                       <hite-select
                         v-model="form.protocol"
                         enum="monitor_credential_protocol"
@@ -59,7 +59,7 @@
                 </hite-row>
                 <hite-row v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3'">
                   <hite-col :span="12">
-                    <hite-form-item label="用户名" prop="parameters.username">
+                    <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                       <hite-input
                         v-model="form.parameters.username"
                         readonly="readonly"
@@ -67,7 +67,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.protocol == 'ssh' || form.protocol == 'jdbc'">
-                    <hite-form-item label="密码" prop="parameters.password">
+                    <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                       <hite-input
                         v-model="form.parameters.password"
                         readonly="readonly"
@@ -75,7 +75,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-else>
-                    <hite-form-item label="安全级别" prop="parameters.security">
+                    <hite-form-item label="安全级别" prop="parameters.security" key="parameters.security">
                       <hite-select
                         v-model="form.parameters.security"
                         :options="[{
@@ -92,7 +92,7 @@
                 </hite-row>
                 <hite-row v-if="form.protocol == 'snmpv3'">
                   <hite-col :span="12">
-                    <hite-form-item label="认证协议" prop="parameters.authType">
+                    <hite-form-item label="认证协议" prop="parameters.authType" key="parameters.authType">
                       <hite-select
                         v-model="form.parameters.authType"
                         :options="[{
@@ -110,7 +110,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="认证密码" prop="parameters.authPass">
+                    <hite-form-item label="认证密码" prop="parameters.authPass" key="parameters.authPass">
                       <hite-input
                         v-model="form.parameters.authPass"
                         maxlength="255"
@@ -121,7 +121,7 @@
                 </hite-row>
                 <hite-row v-if="form.protocol == 'snmpv3' && form.parameters.security == 3">
                   <hite-col :span="12">
-                    <hite-form-item label="加密协议" prop="parameters.privType">
+                    <hite-form-item label="加密协议" prop="parameters.privType" key="parameters.privType">
                       <hite-select
                         v-model="form.parameters.privType"
                         :options="[{
@@ -145,7 +145,7 @@
                     </hite-form-item>
                   </hite-col>        
                   <hite-col :span="12">
-                    <hite-form-item label="加密密码" prop="parameters.privPass">
+                    <hite-form-item label="加密密码" prop="parameters.privPass" key="parameters.privPass">
                       <hite-input
                         v-model="form.parameters.privPass"
                         maxlength="255"
@@ -156,7 +156,7 @@
                 </hite-row>
                 <hite-row v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3'">
                   <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                    <hite-form-item label="共同体名" prop="parameters.community">
+                    <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
                       <hite-input
                         v-model="form.parameters.community"
                         maxlength="50" readonly="readonly"
@@ -164,7 +164,7 @@
                     </hite-form-item>
                   </hite-col> -->
                   <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                    <hite-form-item label="读共同体名" prop="parameters.communityRead">
+                    <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
                       <hite-input
                         v-model="form.parameters.communityRead"
                         maxlength="50" readonly="readonly"
@@ -172,7 +172,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="端口" prop="parameters.port">
+                    <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
                       <hite-input
                         v-model="form.parameters.port"
                         readonly="readonly"
@@ -180,7 +180,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                    <hite-form-item label="写共同体名" prop="parameters.communityWrite">
+                    <hite-form-item label="写共同体名" prop="parameters.communityWrite" key="parameters.communityWrite">
                       <hite-input
                         v-model="form.parameters.communityWrite"
                         maxlength="50" readonly="readonly"
@@ -189,7 +189,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="描述" prop="description">
+                  <hite-form-item label="描述" prop="description" key="description">
                     <hite-input
                       v-model="form.description"
                       type="textarea"
@@ -202,7 +202,7 @@
             </hite-collapse-item>
             <hite-collapse-item title="资源范围" name="2">
               <main class="content">
-                <hite-form-item label="资源条件" prop="conditions" v-if="form.resourceClass !=null && form.resourceClass != ''">
+                <hite-form-item label="资源条件" prop="conditions" key="conditions" v-if="form.resourceClass !=null && form.resourceClass != ''">
                   <hite-filter-panel v-model="form.conditions" :mode="'tree'" :columns="properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                 </hite-form-item>
               </main>
