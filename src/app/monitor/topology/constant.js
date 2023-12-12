@@ -71,26 +71,26 @@ export const layoutOptions = [
     label: "弹力",
     icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
   },
-  {
-    value: "force2",
-    label: "force2",
-    icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  },
-  {
-    value: "forceAtlas2",
-    label: "forceAtlas2",
-    icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  },
-  {
-    value: "gForce",
-    label: "gForce",
-    icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  },
-  {
-    value: "fruchterman",
-    label: "fruchterman",
-    icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  },
+  // {
+  //   value: "force2",
+  //   label: "force2",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+  // {
+  //   value: "forceAtlas2",
+  //   label: "forceAtlas2",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+  // {
+  //   value: "gForce",
+  //   label: "gForce",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+  // {
+  //   value: "fruchterman",
+  //   label: "fruchterman",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
 ];
 
 export const topoNodeData = {
