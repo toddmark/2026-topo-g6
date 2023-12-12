@@ -60,11 +60,6 @@
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="24">
                     <hite-form-item label="性能指标项" prop="indicatorItem">
-                      <!-- <hite-input :value="form.indicatorItemLabel" placeholder="请选择" readonly>
-                        <div class="append-icon" slot="append" @click="openIndicatorItemDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                        </div>
-                      </hite-input> -->
                       <hite-static-table
                           ref="indicatorItemTable"
                           :value="form.metricsItemsPage"
