@@ -8,8 +8,8 @@
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <span class="info-title">网络名称：</span>
-            <el-tooltip effect="dark" :content="item.ifName != null? item.ifName.value: ''" :disabled="item.ifName == null || item.ifName.value == null || item.ifName.value == ''" placement="top-start">
-              <span class="info-text">{{ item.ifName != null? item.ifName.value: '' }}</span>
+            <el-tooltip effect="dark" :content="item.ifName != null? item.ifName.value: '--'" :disabled="item.ifName == null || item.ifName.value == null || item.ifName.value == ''" placement="top-start">
+              <span class="info-text">{{ item.ifName != null? item.ifName.value: '--' }}</span>
             </el-tooltip>
           </div>
         </div>

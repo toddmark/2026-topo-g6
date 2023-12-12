@@ -8,8 +8,8 @@
         <div class="hardware-info-row">
           <div class="hardware-info-item">
             <span class="info-title">磁盘名称：</span>
-            <el-tooltip effect="dark" :content="item.name != null? item.name.value: ''" :disabled="item.name == null || item.name.value == null || item.name.value == ''" placement="top-start">
-              <span class="info-text">{{ item.name != null? item.name.value: '' }}</span>
+            <el-tooltip effect="dark" :content="item.name != null? item.name.value: '--'" :disabled="item.name == null || item.name.value == null || item.name.value == ''" placement="top-start">
+              <span class="info-text">{{ item.name != null? item.name.value: '--' }}</span>
             </el-tooltip>
           </div>
         </div>

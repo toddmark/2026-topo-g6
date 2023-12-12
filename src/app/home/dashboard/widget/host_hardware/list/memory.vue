@@ -12,16 +12,16 @@
               <span class="info-text">{{ item.name }}</span>
             </el-tooltip>
           </div>
-          <div class="hardware-info-item" v-if="item.status != null && item.status != ''">
+          <div class="hardware-info-item">
             <span class="info-title">状态：</span>
-            <el-tooltip effect="dark" :content="item.statusLabel" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
-              <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel }}</span>
+            <el-tooltip effect="dark" :content="item.statusLabel || '--'" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
+              <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel || '--' }}</span>
             </el-tooltip>
           </div>
-          <div class="hardware-info-item" v-if="item.value != null && item.value != ''">
+          <div class="hardware-info-item">
             <span class="info-title">容量：</span>
-            <el-tooltip effect="dark" :content="item.value + item.unit" :disabled="item.value == null || item.value == ''" placement="top-start">
-              <span class="info-text">{{ item.value + item.unit }}</span>
+            <el-tooltip effect="dark" :content="item.value != null && item.value == ''? (item.value + item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
+              <span class="info-text">{{ item.value != null && item.value == ''? (item.value + item.unit) : '--' }}</span>
             </el-tooltip>
           </div>
         </div>
