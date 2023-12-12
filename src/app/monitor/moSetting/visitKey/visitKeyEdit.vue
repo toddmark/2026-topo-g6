@@ -6,7 +6,7 @@
         <hite-button type="primary" key="save" @click="save">保存</hite-button>
         <hite-permission-button key="add" type="primary" permission="monitor:credential:add"
           @click="goAdd">新增</hite-permission-button>
-        <hite-button type="primary" @click="showResource = true">资源清单</hite-button>
+        <hite-button type="primary" @click="showResource = true">命中清单</hite-button>
         <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
@@ -160,7 +160,7 @@
       </section>
     </section>
     <tools-dialog :config="act"></tools-dialog>
-    <hite-dialog title="资源清单" :visible.sync="showResource" width="75%" height="80%">
+    <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
