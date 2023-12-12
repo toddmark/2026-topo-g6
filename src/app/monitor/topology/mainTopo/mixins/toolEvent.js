@@ -136,8 +136,9 @@ export default {
             },
             "dagre": {
               type: 'dagre',
-              nodesep: 300,
-              ranksep: 1300
+              nodesep: 100,
+              ranksep: 2000,
+              controlPoints:true
             },
             "grid": {
               type: 'grid',
@@ -145,6 +146,43 @@ export default {
               nodeSize: 150,
               preventOverlap: true,
               preventOverlapPadding: 600
+            },
+            "force": {
+              type: 'force',
+              linkDistance: 150,
+              nodeStrength: 100,
+              edgeStrength: 1,
+              preventOverlap: true,
+              nodeSize: 600,
+            },
+            "force2": {
+              type: 'force2',
+              linkDistance: 150,
+              nodeStrength: 100,
+              edgeStrength: 1,
+              preventOverlap: true,
+              nodeSize: 600,
+              animate:true,
+              gravity: 100
+            },
+            "forceAtlas2": {
+              type: 'forceAtlas2',
+            },
+            "gForce": {
+              type: 'forceAtlas2',
+            },
+            "mds": {
+              type: 'mds',
+            },
+            "mds": {
+              type: 'mds',
+              linkDistance: 200
+            },
+            "fruchterman": {
+              type: 'fruchterman',
+              gravity: 1,
+              speed: 10,
+              gpuEnabled: true
             },
           };
           this.$message.info("布局中...");

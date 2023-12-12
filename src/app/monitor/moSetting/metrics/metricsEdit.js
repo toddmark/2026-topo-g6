@@ -260,6 +260,7 @@ export default {
         unit: '',
         isConfig: true,
         isPerformance: true,
+        flag: "1",
         description: ''
       })
     },

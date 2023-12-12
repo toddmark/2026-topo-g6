@@ -109,6 +109,11 @@ export default {
             this.data = {};
           }
         }
+        if(val == -1){
+          if(this.showPara == true){
+            this.para = true;
+          }
+        }
       },
       deep: true
     },
@@ -173,18 +178,20 @@ export default {
           });
         }
       } else {
-        formDataService.get(this.formName, val).then(res => {
-          if (res.status == 200) {
-            this.data = res.data;
-          } else if (res.status == 404) {
-            this.data = { id: val, label: "已删除", __deleted: true};
-          } else {
-            this.data = {};
-            this.$error("读取资源失败", res);
-          }
-        }).catch(err => {
-          this.$error("读取资源失败", err);
-        });
+        if(val != -1){
+          formDataService.get(this.formName, val).then(res => {
+            if (res.status == 200) {
+              this.data = res.data;
+            } else if (res.status == 404) {
+              this.data = { id: val, label: "已删除", __deleted: true};
+            } else {
+              this.data = {};
+              this.$error("读取资源失败", res);
+            }
+          }).catch(err => {
+            this.$error("读取资源失败", err);
+          });
+        }
       }
     },
     isSame(val) {

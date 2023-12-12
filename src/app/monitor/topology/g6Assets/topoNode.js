@@ -186,7 +186,7 @@ const TopoNode = (options) => {
           },
           {
             repeat: true, // 循环
-            duration: 2000,
+            duration: 1500,
             easing: 'easeCubic',
             delay: delayBase, // 无延迟
           },

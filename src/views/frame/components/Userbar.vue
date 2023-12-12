@@ -17,7 +17,7 @@
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证管理</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
           <el-dropdown-item @click.native="popLogout">注销</el-dropdown-item>
         </el-dropdown-menu>
