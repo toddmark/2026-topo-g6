@@ -60,7 +60,7 @@ export default {
     },
     wh: {
       type: Number,
-      default: 80,
+      default: 69,
     },
     category: {
       type: String,
@@ -250,8 +250,8 @@ export default {
 }
 
 .img-noImg {
-  width: 80px;
-  height: 80px;
+  width: 69px;
+  height: 69px;
   border: 1px solid #55617d;
   border-radius: 8px 8px 8px 8px;
   display: flex;
