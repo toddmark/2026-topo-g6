@@ -430,108 +430,7 @@
           }).then(res => {
             if(res.status == 200) {
               this.form = res.data[0]
-              this.electricData = this.form.baseInfo.electric? this.form.baseInfo.electric: []
-              this.opticalData = this.form.baseInfo.optical? this.form.baseInfo.optical: []
-              this.hybridData = this.form.baseInfo.hybrid? this.form.baseInfo.hybrid: []
-              let electricIndex = 0
-              let opticalIndex = 0
-              let hybridIndex = 0
-              this.graphData.nodes = []
-              this.form.panel.detailModelList.forEach((dm, index) => {
-                let portData = null
-                if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
-                  portData = this.electricData[electricIndex]
-                  portData.key = portData.id + randomName(6)
-                  this.graphData.nodes.push({
-                    id: dm.id + '',
-                    label: index + 1, 
-                    type: "port-node",
-                    direction: dm.direction,
-                    x: dm.x,
-                    y: dm.y,
-                    portType: dm.type,
-                    portData: portData
-                  })
-                  electricIndex++
-                } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
-                  portData = this.opticalData[opticalIndex]
-                  portData.key = portData.id + randomName(6)
-                  this.graphData.nodes.push({
-                    id: dm.id + '',
-                    label: index + 1, 
-                    type: "port-node",
-                    direction: dm.direction,
-                    x: dm.x,
-                    y: dm.y,
-                    portType: dm.type,
-                    portData: portData
-                  })
-                  opticalIndex++
-                } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
-                  portData = this.hybridData[hybridIndex]
-                  portData.key = portData.id + randomName(6)
-                  this.graphData.nodes.push({
-                    id: dm.id + '',
-                    label: index + 1, 
-                    type: "port-node",
-                    direction: dm.direction,
-                    x: dm.x,
-                    y: dm.y,
-                    portType: dm.type,
-                    portData: portData
-                  })
-                  hybridIndex++
-                }
-              })
-              this.ifAdminStatusOn = 0
-              this.ifAdminStatusOff = 0
-              this.operStatusOn = 0
-              this.operStatusOff = 0
-              if(this.electricData.length > 0) {
-                this.electricData.forEach(e => {
-                  if(e.ifAdminStatus == 1) { // 启用
-                    this.ifAdminStatusOn++
-                  } else if(e.ifAdminStatus == 2) { // 禁用
-                    this.ifAdminStatusOff++
-                  }
-
-                  if(e.ifOperStatus == 1) { // 连接
-                    this.operStatusOn++
-                  } else if(e.ifOperStatus == 2) { // 未连接
-                    this.operStatusOff++
-                  }
-                })
-              }
-              if(this.opticalData.length > 0) {
-                this.opticalData.forEach(e => {
-                  if(e.ifAdminStatus == 1) { // 启用
-                    this.ifAdminStatusOn++
-                  } else if(e.ifAdminStatus == 2) { // 禁用
-                    this.ifAdminStatusOff++
-                  }
-
-                  if(e.ifOperStatus == 1) { // 连接
-                    this.operStatusOn++
-                  } else if(e.ifOperStatus == 2) { // 未连接
-                    this.operStatusOff++
-                  }
-                })
-              }
-              if(this.hybridData.length > 0) {
-                this.hybridData.forEach(e => {
-                  if(e.ifAdminStatus == 1) { // 启用
-                    this.ifAdminStatusOn++
-                  } else if(e.ifAdminStatus == 2) { // 禁用
-                    this.ifAdminStatusOff++
-                  }
-
-                  if(e.ifOperStatus == 1) { // 连接
-                    this.operStatusOn++
-                  } else if(e.ifOperStatus == 2) { // 未连接
-                    this.operStatusOff++
-                  }
-                })
-              }
+              this.processPanelData()
               this.initG6()
               this.isBeeper = true
             } else {
@@ -562,113 +461,128 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            this.electricData = this.form.baseInfo.electric? this.form.baseInfo.electric: []
-            this.opticalData = this.form.baseInfo.optical? this.form.baseInfo.optical: []
-            this.hybridData = this.form.baseInfo.hybrid? this.form.baseInfo.hybrid: []
-            let electricIndex = 0
-            let opticalIndex = 0
-            let hybridIndex = 0
-            this.graphData.nodes = []
-            this.form.panel.detailModelList.forEach((dm, index) => {
-              let portData = null
-              if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
-                portData = this.electricData[electricIndex]
-                portData.key = portData.id + randomName(6)
-                this.graphData.nodes.push({
-                  id: dm.id + '',
-                  label: index + 1, 
-                  type: "port-node",
-                  direction: dm.direction,
-                  x: dm.x,
-                  y: dm.y,
-                  portType: dm.type,
-                  portData: portData
-                })
-                electricIndex++
-              } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
-                portData = this.opticalData[opticalIndex]
-                portData.key = portData.id + randomName(6)
-                this.graphData.nodes.push({
-                  id: dm.id + '',
-                  label: index + 1, 
-                  type: "port-node",
-                  direction: dm.direction,
-                  x: dm.x,
-                  y: dm.y,
-                  portType: dm.type,
-                  portData: portData
-                })
-                opticalIndex++
-              } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
-                portData = this.hybridData[hybridIndex]
-                portData.key = portData.id + randomName(6)
-                this.graphData.nodes.push({
-                  id: dm.id + '',
-                  label: index + 1, 
-                  type: "port-node",
-                  direction: dm.direction,
-                  x: dm.x,
-                  y: dm.y,
-                  portType: dm.type,
-                  portData: portData
-                })
-                hybridIndex++
-              }
-            })
-            this.ifAdminStatusOn = 0
-            this.ifAdminStatusOff = 0
-            this.operStatusOn = 0
-            this.operStatusOff = 0
-            if(this.electricData.length > 0) {
-              this.electricData.forEach(e => {
-                if(e.ifAdminStatus == 1) { // 启用
-                  this.ifAdminStatusOn++
-                } else if(e.ifAdminStatus == 2) { // 禁用
-                  this.ifAdminStatusOff++
-                }
-
-                if(e.ifOperStatus == 1) { // 连接
-                  this.operStatusOn++
-                } else if(e.ifOperStatus == 2) { // 未连接
-                  this.operStatusOff++
-                }
-              })
-            }
-            if(this.opticalData.length > 0) {
-              this.opticalData.forEach(e => {
-                if(e.ifAdminStatus == 1) { // 启用
-                  this.ifAdminStatusOn++
-                } else if(e.ifAdminStatus == 2) { // 禁用
-                  this.ifAdminStatusOff++
-                }
-
-                if(e.ifOperStatus == 1) { // 连接
-                  this.operStatusOn++
-                } else if(e.ifOperStatus == 2) { // 未连接
-                  this.operStatusOff++
-                }
-              })
-            }
-            if(this.hybridData.length > 0) {
-              this.hybridData.forEach(e => {
-                if(e.ifAdminStatus == 1) { // 启用
-                  this.ifAdminStatusOn++
-                } else if(e.ifAdminStatus == 2) { // 禁用
-                  this.ifAdminStatusOff++
-                }
-
-                if(e.ifOperStatus == 1) { // 连接
-                  this.operStatusOn++
-                } else if(e.ifOperStatus == 2) { // 未连接
-                  this.operStatusOff++
-                }
-              })
-            }
+            this.processPanelData()
             this.repaitG6WidthData()
           } else {
             this.$refs.errNotice.open(res.message)
           }
         })
+      },
+      processPanelData() {
+        this.electricData = this.form.baseInfo.electric? this.form.baseInfo.electric: []
+        this.opticalData = this.form.baseInfo.optical? this.form.baseInfo.optical: []
+        this.hybridData = this.form.baseInfo.hybrid? this.form.baseInfo.hybrid: []
+        let electricIndex = 0
+        let opticalIndex = 0
+        let hybridIndex = 0
+        this.graphData.nodes = []
+        this.form.panel.detailModelList.forEach((dm, index) => {
+          let portData = null
+          if(dm.type == 1 && this.electricData && this.electricData.length >= electricIndex + 1) {
+            portData = this.electricData[electricIndex]
+            portData.key = portData.id + randomName(6)
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: index + 1, 
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+              portData: portData
+            })
+            electricIndex++
+          } else if(dm.type == 2 && this.opticalData && this.opticalData.length >= opticalIndex + 1) {
+            portData = this.opticalData[opticalIndex]
+            portData.key = portData.id + randomName(6)
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: index + 1, 
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+              portData: portData
+            })
+            opticalIndex++
+          } else if(dm.type == 3 && this.hybridData && this.hybridData.length >= hybridIndex + 1) {
+            portData = this.hybridData[hybridIndex]
+            portData.key = portData.id + randomName(6)
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: index + 1, 
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+              portData: portData
+            })
+            hybridIndex++
+          } else if(this.settingData.showSpace) {
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: index + 1, 
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              blankNode: true,
+              portType: dm.type,
+              portData: null
+            })
+          }
+        })
+        this.ifAdminStatusOn = 0
+        this.ifAdminStatusOff = 0
+        this.operStatusOn = 0
+        this.operStatusOff = 0
+        if(this.electricData.length > 0) {
+          this.electricData.forEach(e => {
+            if(e.ifAdminStatus == 1) { // 启用
+              this.ifAdminStatusOn++
+            } else if(e.ifAdminStatus == 2) { // 禁用
+              this.ifAdminStatusOff++
+            }
+
+            if(e.ifOperStatus == 1) { // 连接
+              this.operStatusOn++
+            } else if(e.ifOperStatus == 2) { // 未连接
+              this.operStatusOff++
+            }
+          })
+        }
+        if(this.opticalData.length > 0) {
+          this.opticalData.forEach(e => {
+            if(e.ifAdminStatus == 1) { // 启用
+              this.ifAdminStatusOn++
+            } else if(e.ifAdminStatus == 2) { // 禁用
+              this.ifAdminStatusOff++
+            }
+
+            if(e.ifOperStatus == 1) { // 连接
+              this.operStatusOn++
+            } else if(e.ifOperStatus == 2) { // 未连接
+              this.operStatusOff++
+            }
+          })
+        }
+        if(this.hybridData.length > 0) {
+          this.hybridData.forEach(e => {
+            if(e.ifAdminStatus == 1) { // 启用
+              this.ifAdminStatusOn++
+            } else if(e.ifAdminStatus == 2) { // 禁用
+              this.ifAdminStatusOff++
+            }
+
+            if(e.ifOperStatus == 1) { // 连接
+              this.operStatusOn++
+            } else if(e.ifOperStatus == 2) { // 未连接
+              this.operStatusOff++
+            }
+          })
+        }
       },
       repaitG6WidthData() {
         this.graph.data(this.graphData)

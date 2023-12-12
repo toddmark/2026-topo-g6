@@ -24,6 +24,9 @@ export default {
       if(this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = this.params.resourceId
       }
+      if(this.params.showSpace != null && this.params.showSpace != '') {
+        this.settingData.showSpace = this.params.showSpace
+      }
     }
   },
   computed: {

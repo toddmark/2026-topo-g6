@@ -2,7 +2,7 @@
   <div class="container widgetDialog-container">
     <section class="main-collapse-wrapper">
       <section class="main-content">
-        <hite-form :model="form" :rules="rules" label-position="right" label-width="88px" ref="form" class="content-form">
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="92px" ref="form" class="content-form">
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
@@ -31,10 +31,21 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                      <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                        <resource-picker v-model="form.resourceId" :meta="resourceClass"></resource-picker>
-                      </hite-form-item>
-                    </hite-col>
+                    <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
+                      <resource-picker v-model="form.resourceId" :meta="resourceClass"></resource-picker>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="显示空白栏位">
+                      <hite-switch
+                        v-model="form.showSpace"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-text="是"
+                        inactive-text="否">
+                      </hite-switch>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main> 
             </hite-collapse-item>

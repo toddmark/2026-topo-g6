@@ -106,7 +106,7 @@
                 },
               })
             })
-            console.log('series:', series);
+            
             this.options = {
               toolbox: {
                 show: false

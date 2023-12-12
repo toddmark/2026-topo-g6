@@ -28,6 +28,7 @@ export default {
         showLabel: '1',
         frequency: -1,
         resourceId: null,
+        showSpace: false
       },
       rules: {
         label: [
@@ -60,6 +61,7 @@ export default {
         this.form.showLabel = this.localData.showLabel
         this.form.frequency = this.localData.frequency
         this.form.resourceId = this.localData.config.resourceId
+        this.form.showSpace = this.localData.config.showSpace
       } else {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label

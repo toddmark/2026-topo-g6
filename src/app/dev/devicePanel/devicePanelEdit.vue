@@ -542,7 +542,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="750px" :appendToBody="false">
+    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="790px" :appendToBody="false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <div class="table">
@@ -565,6 +565,9 @@
                 </span>
                 <span>
                   关闭
+                </span>
+                <span>
+                  空白
                 </span>
               </div>
             </div>
@@ -599,6 +602,15 @@
                   <img-setting
                     ref="imgSetting"
                     v-model="portSettingForm['electric'].shutDown"
+                    :wh="32"
+                    category="panel.port"
+                  >
+                  </img-setting>
+                </span>
+                <span>
+                  <img-setting
+                    ref="imgSetting"
+                    v-model="portSettingForm['electric'].blank"
                     :wh="32"
                     category="panel.port"
                   >
@@ -640,6 +652,15 @@
                   >
                   </img-setting>
                 </span>
+                <span>
+                  <img-setting
+                    ref="imgSetting"
+                    v-model="portSettingForm['optical'].blank"
+                    :wh="32"
+                    category="panel.port"
+                  >
+                  </img-setting>
+                </span>
               </div>
               <!-- <div class="tr">
                 <span>光电混合</span>
@@ -671,6 +692,15 @@
                   <img-setting
                     ref="imgSetting"
                     v-model="portSettingForm['hybrid'].shutDown"
+                    :wh="32"
+                    category="panel.port"
+                  >
+                  </img-setting>
+                </span>
+                <span>
+                  <img-setting
+                    ref="imgSetting"
+                    v-model="portSettingForm['hybrid'].blank"
                     :wh="32"
                     category="panel.port"
                   >
