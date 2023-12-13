@@ -135,7 +135,6 @@ export default {
     },
     para: {
       handler(val){
-        this.$refs.reference.resetInputWidth()
         if(this.multiple == false){
           if(val){
             this.data = {id: -1, label: "${资源}"};

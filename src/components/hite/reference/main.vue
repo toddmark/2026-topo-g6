@@ -3,7 +3,7 @@
     <div
       class="el-select__tags"
       ref="tags"
-      :style="{ 'max-width': inputWidth + 'px', width: '100%' }"
+      :style="{ width: inputWidth + 'px' }"
     >
       <span>
         <template v-if="getItems.length > 0">
@@ -143,51 +143,39 @@ export default {
     },
   },
   mounted() {
-    // const input = this.$refs.reference.$el.querySelector("input");
-    // this.initialInputHeight = input.getBoundingClientRect().height;
-    // setTimeout(() => {
-    //   // this.inputWidth = this.$refs?.reference?.$el.getBoundingClientRect().width;
-    //   this.inputWidth = input.getBoundingClientRect().width;
-    //   this.resetInputHeight();
-    // }, 0)
     this.resetInputHeight()
-    this.resetInputWidth()
-    window.addEventListener("resize", () => {
-      this.resetInputHeight();
+    
+    const resizeObserver = new ResizeObserver(items=> {
+      items.forEach(() => {
+        this.resetInputHeight()
+      })
     });
+    this.$nextTick(() => {
+      if (!this.$refs.reference) return;
+      let inputChildNodes = this.$refs.reference.$el.childNodes;
+      let input = [].filter.call(inputChildNodes, (item) => item.tagName === "INPUT")[0]
+      resizeObserver.observe(this.$refs.tags);
+      resizeObserver.observe(input);
+    })
   },
   methods: {
     resetInputHeight() {
-      setTimeout(() => {
-        if (!this.$refs.reference) return;
-        let inputChildNodes = this.$refs.reference.$el.childNodes;
-        let input = [].filter.call(
-          inputChildNodes,
-          (item) => item.tagName === "INPUT"
-        )[0];
-        const tags = this.$refs.tags;
-        if(tags && tags.getBoundingClientRect().height == 0) {
-          return
-        }
-        const tagsHeight = tags
-          ? Math.round(tags.getBoundingClientRect().height)
-          : 0;
-        const sizeInMap = this.initialInputHeight || 32;
-        input.style.height =
-          this.items == null || this.items.length === 0
-            ? sizeInMap + "px"
-            : Math.max(
-                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0,
-                sizeInMap
-              ) + "px";
-      }, 0);
-    },
-    resetInputWidth() {
       if (!this.$refs.reference) return;
-      const input = this.$refs.reference.$el.querySelector("input");
-      setTimeout(() => {
-        this.inputWidth = input.getBoundingClientRect().width;
-      }, 0)
+      let inputChildNodes = this.$refs.reference.$el.childNodes;
+      let input = [].filter.call(
+        inputChildNodes,
+        (item) => item.tagName === "INPUT"
+      )[0];
+      const tags = this.$refs.tags;
+      if(tags && tags.getBoundingClientRect().height == 0) {
+        return
+      }
+      const tagsHeight = tags
+        ? Math.round(tags.getBoundingClientRect().height)
+        : 0;
+      const sizeInMap = this.initialInputHeight || 32;
+      input.style.height = this.items == null || this.items.length === 0? sizeInMap + "px": Math.max(tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0, sizeInMap) + "px";
+      this.inputWidth = input.getBoundingClientRect().width;
     },
     deleteTag(event, tag) {
       if (this.multiple) {
