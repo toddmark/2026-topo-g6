@@ -14,6 +14,9 @@
 ## events
 closeItem: 选择关闭事件，参数是选项
 
+## function
+resetInputWidth: 右侧追加的slot内容大小改变时调用。slot内容改变，该组件不进行监听，当内容改变（比如由一个按钮变成两个按钮）时需要手动调用，重置宽度
+
 ## demo
 <hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount">
   <div class="append-icon" @click="dialogProgramVisible=true">

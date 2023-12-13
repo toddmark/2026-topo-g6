@@ -1,7 +1,7 @@
 <template>
   <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
-      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate">
+      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">
       <div class="append-icon" v-if="!readonly">
         <i v-if="para == false" class="iconfont" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
         <hite-checkbox v-if="multiple == false && showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>

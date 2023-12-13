@@ -3,7 +3,7 @@
     <div
       class="el-select__tags"
       ref="tags"
-      :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }"
+      :style="{ 'max-width': inputWidth + 'px', width: '100%' }"
     >
       <span>
         <template v-if="getItems.length > 0">
@@ -143,19 +143,22 @@ export default {
     },
   },
   mounted() {
-    const input = this.$refs.reference.$el.querySelector("input");
-    this.initialInputHeight = input.getBoundingClientRect().height;
-    setTimeout(() => {
-      this.inputWidth = this.$refs?.reference?.$el.getBoundingClientRect().width;
-      this.resetInputHeight();
-    }, 0)
+    // const input = this.$refs.reference.$el.querySelector("input");
+    // this.initialInputHeight = input.getBoundingClientRect().height;
+    // setTimeout(() => {
+    //   // this.inputWidth = this.$refs?.reference?.$el.getBoundingClientRect().width;
+    //   this.inputWidth = input.getBoundingClientRect().width;
+    //   this.resetInputHeight();
+    // }, 0)
+    this.resetInputHeight()
+    this.resetInputWidth()
     window.addEventListener("resize", () => {
       this.resetInputHeight();
     });
   },
   methods: {
     resetInputHeight() {
-      this.$nextTick(() => {
+      setTimeout(() => {
         if (!this.$refs.reference) return;
         let inputChildNodes = this.$refs.reference.$el.childNodes;
         let input = [].filter.call(
@@ -177,7 +180,14 @@ export default {
                 tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0,
                 sizeInMap
               ) + "px";
-      });
+      }, 0);
+    },
+    resetInputWidth() {
+      if (!this.$refs.reference) return;
+      const input = this.$refs.reference.$el.querySelector("input");
+      setTimeout(() => {
+        this.inputWidth = input.getBoundingClientRect().width;
+      }, 0)
     },
     deleteTag(event, tag) {
       if (this.multiple) {
