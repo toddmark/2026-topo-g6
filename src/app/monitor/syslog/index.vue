@@ -48,7 +48,7 @@ export default {
             type: "router",
             router: { name: "syslogDetail", params: "id" },
           },
-          { name: "level", label: "等级", width: 80, type: "template" },
+          { name: "level", label: "等级", width: 80, type: "enum", options: []},
           {
             name: "type",
             label: "类型",
