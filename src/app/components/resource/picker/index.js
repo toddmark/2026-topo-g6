@@ -54,6 +54,7 @@ export default {
         data: {},
         visible: false,
       },
+      first: false
     };
   },
   created() {
@@ -82,7 +83,7 @@ export default {
       this.$error("加载表单失败", err);
     });
     if (this.value != null) {
-      this.getResource(this.value);
+      this.getResource(this.value, true);
     }
   },
   watch: {
@@ -126,9 +127,17 @@ export default {
               res.push(item.id);
             }
           }
-          this.$emit("change", res, val);
+          if(!this.first) {
+            this.$emit("change", res, val);
+          } else {
+            this.first = false
+          }
         } else {
-          this.$emit("change", val.id, val);
+          if(!this.first) {
+            this.$emit("change", val.id, val);
+          } else {
+            this.first = false
+          }
         }
       },
       deep: true
@@ -146,15 +155,17 @@ export default {
     }
   },
   methods: {
-    getResource(val) {
+    getResource(val, first) {
       if (val == null) {
         return;
       }
       if (this.isSame(val)) {
         return;
       }
+      let dataChange = false
       if (this.multiple) {
         if (val != null && val.length > 0) {
+          dataChange = true
           let config = { "pageNum": 1, "pageSize": val.length, "filters": [{ column: "id", comparison: "IN", params: val }] };
           formDataService.page(this.formName, config).then(res => {
             if (res.status == 200) {
@@ -179,6 +190,7 @@ export default {
         }
       } else {
         if(val != -1){
+          dataChange = true
           formDataService.get(this.formName, val).then(res => {
             if (res.status == 200) {
               this.data = res.data;
@@ -192,6 +204,15 @@ export default {
             this.$error("读取资源失败", err);
           });
         }
+      }
+      if(this.value == -1){
+        dataChange = true
+        if(this.showPara == true){
+          this.para = true;
+        }
+      }
+      if(dataChange == true && first) {
+        this.first = true
       }
     },
     isSame(val) {
