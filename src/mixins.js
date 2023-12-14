@@ -513,9 +513,9 @@ Vue.mixin({
       }
       let now = Math.floor((time2 - time1) / 1000);
       let d = 0;
-      let h = 0;
-      let m = 0;
-      let s = 0;
+      let h = -1;
+      let m = -1;
+      let s = -1;
       if (now < 60) {
         s = now
       } else if (3600 > now && now >= 60) {
@@ -532,13 +532,13 @@ Vue.mixin({
         s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
-      if (s > 0) {
+      if (s >= 0) {
         res = s + "秒";
       }
-      if (m > 0) {
+      if (m >= 0) {
         res = m + "分" + res;
       }
-      if (h > 0) {
+      if (h >= 0) {
         res = h + "时" + res;
       }
       if (d > 0) {
