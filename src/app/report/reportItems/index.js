@@ -42,8 +42,9 @@ export default {
             }
           }
         },
-        columns:[{ name: "reportRuleName", label: "报表规则", width:120, search: false},
-          { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
+        columns:[{ name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
+          { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:100},
+          { name: "reportRuleName", label: "报表规则", width:120, search: false},
           { name: "createdTime", label: "开始时间", type: Date, width:100}, 
           { name: "endTime", label: "结束时间", type: Date, width:100}, 
           { name: "duration", label: "总耗时(秒)", width:100}, 
@@ -55,7 +56,38 @@ export default {
         },
         sort: { column: 'createdTime',order: 'desc'},
       },
-      tableConfigNoRule: {
+      typeTableConfig: {
+        selectMode: "multi",
+        refresh: {
+          topics: "report_record_change"
+        },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'status') {
+            if (row.status == "0") {
+              return { color: "#67C8FF" }
+            } else if (row.status == "1") {
+              return { color: "#FFF84F" }
+            } else if (row.status == "2") {
+              return { color: "#59E443" }
+            } else if (row.status == "3") {
+              return { color: "#E46043" }
+            }
+          }
+        },
+        columns:[{ name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
+          { name: "reportRuleName", label: "报表规则", width:120, search: false},
+          { name: "createdTime", label: "开始时间", type: Date, width:100}, 
+          { name: "endTime", label: "结束时间", type: Date, width:100}, 
+          { name: "duration", label: "总耗时(秒)", width:100}, 
+          { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100}, 
+          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
+          { name: "operator", label: "执行人", width:100}],
+        operation:{
+          actions: [{name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems}]
+        },
+        sort: { column: 'createdTime',order: 'desc'},
+      },
+      ruleTableConfig: {
         selectMode: "multi",
         refresh: {
           topics: "report_record_change"
@@ -118,8 +150,10 @@ export default {
       reportItemsService.queryReportItemsList(config).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows
-          if(this.currLevel == 3) {
-            this.tableConfigNoRule.total = res.data.total
+          if(this.currLevel == 2) {
+            this.typeTableConfig.total = res.data.total
+          } else if(this.currLevel == 3) {
+            this.ruleTableConfig.total = res.data.total
           } else {
             this.tableConfig.total = res.data.total
           }

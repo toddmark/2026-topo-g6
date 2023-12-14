@@ -238,6 +238,14 @@
   }
 }
 
+.el-cascader {
+  .el-input {
+    .el-input__inner {
+      padding-right: 30px;
+    }
+  }
+}
+
 .hite-select {
   width: 100%;
 
@@ -289,6 +297,7 @@
       border: 1px solid var(--basic-border-color);
       height: 32px;
       line-height: 30px;
+      padding-right: 30px;
 
       &[readonly] {
         color: var(--basic-font-color);
@@ -361,11 +370,11 @@
 
 .el-input__suffix {
   height: 30px;
-  right: 0;
+  right: 5px;
   border-radius: 0 4px 4px 0;
   top: 1px;
   line-height: 30px;
-  padding-right: 8px;
+  // padding-right: 8px;
 
   .el-input__suffix-inner {
     .svg-icon {

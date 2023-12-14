@@ -28,7 +28,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" :config="currLevel == 3? tableConfigNoRule: tableConfig" :page="page" @load="loadPage">
+          <hite-main-table ref="table" :config="currLevel == 2? typeTableConfig: currLevel == 3? ruleTableConfig: tableConfig" :page="page" @load="loadPage">
             <template #headers>
               <hite-permission-button type="primary" permission="report:record:del" @click="batchDelReportItems">删除</hite-permission-button>
             </template>
@@ -53,15 +53,6 @@
 
 <style lang="scss">
   .reportItems-container {
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-      .el-icon {
-        font-size: 16px;
-        padding: 5px;
-        margin-left: 5px;
-      }
-    }
     .tree-wrapper {
       flex: 1;
       overflow: auto;
