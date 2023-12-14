@@ -80,8 +80,8 @@
           name: this.settingData.indicatorName
         }).then(res => {
           if(res.status == 200) {
-            this.form = res.data[0].linkData != null? res.data[0].linkData: []
             this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
+            this.form = res.data[0].linkData != null? res.data[0].linkData: []
             if(res.data[0].extraColumn != null && res.data[0].extraColumn.length > 0) { 
               res.data[0].extraColumn.forEach(p => {
                 this.tableConfig.columns.push({
