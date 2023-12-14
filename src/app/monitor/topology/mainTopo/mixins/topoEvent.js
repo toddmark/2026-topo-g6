@@ -320,7 +320,8 @@ export default {
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
         this.sortLayerOrder(() => {
-          this.graph.emit('afterrender');
+          // http://192.168.7.24:8585/browse/NMS2-963
+          // this.graph.emit('afterrender');
         })
       })
 

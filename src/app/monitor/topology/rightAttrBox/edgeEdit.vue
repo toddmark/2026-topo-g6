@@ -51,7 +51,7 @@
             </el-option>
           </el-select>
         </el-form-item> -->
-        <hite-form-item label="粗细">
+        <hite-form-item label="线条粗细">
           <el-slider
             v-model="form.style.lineWidth"
             @change="updateNodeInfo"

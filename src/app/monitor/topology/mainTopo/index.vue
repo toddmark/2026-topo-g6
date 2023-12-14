@@ -741,14 +741,14 @@ export default {
     },
 
     renderBackgroundImg() {
-      const style = this.config.backgroundSet.bgStyle;
       if (this.config.backgroundSet.usePureColor) {
         return `background-color: ${this.config.backgroundSet.color};`;
       } else if (this.config.backgroundSet.bgImg) {
         const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
-        if (style) {
-          this.$refs.mountNode.style = imgUrl + style;
-          return imgUrl + style;
+        const { bgStyle, bgImg } = this.config.backgroundSet;
+        if (bgStyle || bgImg) {
+          this.$refs.mountNode.style = imgUrl + bgStyle;
+          return imgUrl + bgStyle;
         } else {
           return imgUrl;
         }
@@ -943,7 +943,7 @@ export default {
   overflow: hidden;
   .topo-graph {
     width: 100%;
-    height: calc(100vh - 130px);
+    height: calc(100vh - 160px);
   }
   .mount-node {
     height: 100%;

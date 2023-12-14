@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38516433",
+      "name": "告警效果-气泡",
+      "font_class": "gaojingxiaoguo-qipao",
+      "unicode": "e66a",
+      "unicode_decimal": 58986
+    },
+    {
       "icon_id": "38510963",
       "name": "预览 ",
       "font_class": "a-yulan1",

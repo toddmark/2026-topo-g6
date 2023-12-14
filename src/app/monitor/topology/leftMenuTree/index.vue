@@ -10,7 +10,7 @@
       </el-input>
       <el-popover placement="bottom-start" width="126" trigger="hover">
         <ul class="popover-menu">
-          <li @click="openNameDialog('类目')" class="menu-item">
+          <li @click="openNameDialog('文件夹')" class="menu-item">
             <svg class="hite-iconfont">
               <use xlink:href="#icon-wenjianjia"></use>
             </svg>
@@ -57,30 +57,38 @@
           <span>{{ data.label }}</span>
         </div>
         <div class="node-operate">
-          <span @click.stop="operateClick('add', data)" class="item-ope">
-            <svg v-if="!data.isLeaf" class="hite-iconfont">
-              <use xlink:href="#icon-xinjian"></use>
-            </svg>
-          </span>
-          <span @click.stop="operateClick('rename', data)" class="item-ope">
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-zhongmingming"></use>
-            </svg>
-          </span>
-          <span
-            v-if="data.isLeaf"
-            @click.stop="operateClick('copy', data)"
-            class="pop-item"
-          >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-fuzhituoputu"></use>
-            </svg>
-          </span>
-          <span @click.stop="operateClick('delete', data)" class="pop-item">
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-shanchutuoputu"></use>
-            </svg>
-          </span>
+          <el-tooltip content="新建" placement="bottom">
+            <span @click.stop="operateClick('add', data)" class="item-ope">
+              <svg v-if="!data.isLeaf" class="hite-iconfont">
+                <use xlink:href="#icon-xinjian"></use>
+              </svg>
+            </span>
+          </el-tooltip>
+          <el-tooltip content="重命名" placement="bottom">
+            <span @click.stop="operateClick('rename', data)" class="item-ope">
+              <svg class="hite-iconfont">
+                <use xlink:href="#icon-zhongmingming"></use>
+              </svg>
+            </span>
+          </el-tooltip>
+          <el-tooltip content="复制" placement="bottom">
+            <span
+              v-if="data.isLeaf"
+              @click.stop="operateClick('copy', data)"
+              class="pop-item"
+            >
+              <svg class="hite-iconfont">
+                <use xlink:href="#icon-fuzhituoputu"></use>
+              </svg>
+            </span>
+          </el-tooltip>
+          <el-tooltip content="删除" placement="bottom">
+            <span @click.stop="operateClick('delete', data)" class="pop-item">
+              <svg class="hite-iconfont">
+                <use xlink:href="#icon-shanchutuoputu"></use>
+              </svg>
+            </span>
+          </el-tooltip>
           <!-- <el-popover placement="bottom-start" trigger="hover">
             <span slot="reference" class="item-ope">
               <svg class="hite-iconfont" aria-hidden="true">
@@ -203,7 +211,7 @@ export default {
       const paramsTreeNode = { ...treeNode };
       // 当前有选中，则以选中节点开始新建子节点
       if (isEdit) {
-        if (type === "类目") {
+        if (type === "文件夹") {
           editCategory(paramsTreeNode).then((res) => {
             this.getCategoryTree();
           });
@@ -215,18 +223,18 @@ export default {
       } else {
         if (this.currentNode.id) {
           if (!this.currentNode.isLeaf) {
-            // 节点为类目时
-            if (type === "类目") {
-              // 添加类目，parentId  为当前选中的 id
+            // 节点为文件夹时
+            if (type === "文件夹") {
+              // 添加文件夹，parentId  为当前选中的 id
               paramsTreeNode.parentId = this.currentNode.id;
             } else {
-              // 添加拓扑图, categoryId 为类目 id
+              // 添加拓扑图, categoryId 为文件夹 id
               paramsTreeNode.categoryId = this.currentNode.id || 0;
             }
           } else {
             // 节点为拓扑图时
-            if (type === "类目") {
-              // 添加类目，parentId 为 当前选中的 parentId
+            if (type === "文件夹") {
+              // 添加文件夹，parentId 为 当前选中的 parentId
               paramsTreeNode.parentId = this.currentNode.parentId;
             } else {
               // 添加拓扑图, categoryId 为节点的 parentId
@@ -239,7 +247,7 @@ export default {
           paramsTreeNode.sort = 0;
         }
 
-        if (type === "类目") {
+        if (type === "文件夹") {
           addCategory({
             label: paramsTreeNode.label,
             parentId: paramsTreeNode.parentId,
@@ -290,7 +298,7 @@ export default {
       if (data.isLeaf) {
         this.openNameDialog("拓扑图", data, false);
       } else {
-        this.openNameDialog("类目", data, false);
+        this.openNameDialog("文件夹", data, false);
       }
     },
 
@@ -298,12 +306,12 @@ export default {
       if (data.isLeaf) {
         this.openNameDialog("拓扑图", data, true);
       } else {
-        this.openNameDialog("类目", data, true);
+        this.openNameDialog("文件夹", data, true);
       }
     },
 
     clickCopy(data) {
-      this.openNameDialog("类目", data, true, (label) => {
+      this.openNameDialog("文件夹", data, true, (label) => {
         const params = {
           categoryId: data.parentId,
           id: data.id,
@@ -346,7 +354,7 @@ export default {
             }
           });
         } else {
-          // 删除类目
+          // 删除文件夹
           deleteCategory([data.id]).then((res) => {
             this.getCategoryTree();
             if (res.status === 200) {

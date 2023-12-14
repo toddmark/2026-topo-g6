@@ -26,6 +26,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="状态">
                       <hite-switch
+                        :disabled="true"
                         v-model="form.enable"
                         active-color="#13ce66"
                         inactive-color="#ff4949"

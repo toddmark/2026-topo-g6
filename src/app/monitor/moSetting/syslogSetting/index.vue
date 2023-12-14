@@ -28,8 +28,8 @@
             </span>
             <hite-enum
               v-if="data.column.name === 'level'"
-              :class="getLevelStatusColor(data.row.level)"
-              :value="data.row.level"
+              :class="getLevelStatusColor(data.row.alarmLevel)"
+              :value="data.row.alarmLevel"
               enum="monitor_detector_level"
             ></hite-enum>
           </template>

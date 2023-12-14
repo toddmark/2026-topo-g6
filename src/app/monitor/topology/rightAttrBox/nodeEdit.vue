@@ -69,7 +69,7 @@
           </div>
         </hite-form-item>
       </el-collapse-item>
-      <fragment v-if="!form.config.isSubgraph">
+      <fragment v-if="!form.config.isSubgraph && currentNode.label !== '全网拓扑'">
         <el-collapse-item title="资源信息" name="2">
           <hite-form-item label="关联资源">
             <resource-picker
@@ -110,7 +110,7 @@
             @check="tipInfoCheck"
           />
         </el-collapse-item>
-        <el-collapse-item title="右键菜单信息" name="4">
+        <el-collapse-item v-if="form.resourceId" title="右键菜单信息" name="4">
           <DragCheckListVue
             :listData="rightMenuTreeData"
             ref="rightMenuList"

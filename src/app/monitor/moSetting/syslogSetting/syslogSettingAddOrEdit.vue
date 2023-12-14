@@ -37,7 +37,7 @@
                         inactive-color="#ff4949"
                         active-text="启用"
                         inactive-text="停用"
-                        :disabled="preview"
+                        :disabled="true || preview"
                       >
                       </hite-switch>
                     </hite-form-item>
@@ -61,7 +61,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="告警等级" prop="alarmLevel">
+                    <hite-form-item label="告警等级">
                       <el-radio-group
                         v-model="form.alarmLevel"
                         class="level-radios"
@@ -130,7 +130,11 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="恢复条件" name="3" v-if="form.alarmCondition.length > 0">
+            <hite-collapse-item
+              title="恢复条件"
+              name="3"
+              v-if="form.alarmCondition.length > 0"
+            >
               <main class="content">
                 <hite-form-item label="恢复条件" prop="restoreConfig">
                   <conditionTableVue
@@ -171,6 +175,7 @@ export default {
         type: 0,
         oid: "",
         restoreCondition: [],
+        alarmLevel: "5",
       },
       ips: [],
       rules: {
