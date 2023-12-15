@@ -9,8 +9,8 @@
         >
           <template v-slot:row="data">
             <template v-if="data.column.type == 'template'">
-              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
-              <span v-else>{{ data.row.value }}</span>
+              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row[data.column.name]"></hite-progress>
+              <span v-else>{{ data.row[data.column.name] }}</span>
             </template>
           </template>
         </hite-static-table>
@@ -107,7 +107,6 @@
               router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]},
               sortable:"auto"
             })
-
             if(res.data[0].list != null) {
               this.page = res.data[0].list
             } else {
