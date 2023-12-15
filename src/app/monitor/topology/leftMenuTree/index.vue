@@ -82,7 +82,7 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="删除" placement="bottom">
+          <el-tooltip content="删除" placement="bottom" v-if="data.label!=='全网拓扑'">
             <span @click.stop="operateClick('delete', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-shanchutuoputu"></use>

@@ -75,10 +75,10 @@ const TopoNode = (options) => {
           const { text } = style;
           group.addShape('rect', {
             attrs: {
-              x: -1,
-              y: height + height / 6,
-              width: width + width + 2,
-              height: height / 3,
+              x: 0,
+              y: Math.round(height + height / 2 - 50 / 3),
+              width: width + width,
+              height: 50 / 3 || height / 3,
               fill: color,
               radius: [0, 0, 4, 4],
             }
@@ -93,7 +93,8 @@ const TopoNode = (options) => {
             attrs: {
               // ...style,
               x: (width + width + 2) / 2,
-              y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              y: Math.round(height + height / 2 - 50 / 8),
+              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
               textAlign: 'center',
               textBaseline: 'middle',
               text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,

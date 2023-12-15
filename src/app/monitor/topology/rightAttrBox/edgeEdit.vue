@@ -1,5 +1,11 @@
 <template>
-  <hite-form label-position="left" ref="form" :model="form" label-width="80px">
+  <hite-form
+    label-position="left"
+    ref="form"
+    :model="form"
+    label-width="80px"
+    class="edge-edit"
+  >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
         <hite-form-item label="链路名称" iStyle=".">
@@ -18,6 +24,10 @@
               :value="item.value"
               :disabled="item.disabled"
             >
+              <span>
+                <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
+                {{ item.label }}
+              </span>
             </el-option>
           </hite-select>
         </hite-form-item>
@@ -33,32 +43,36 @@
               :label="item.label"
               :value="item.value"
             >
+              <span>
+                <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                {{ item.label }}
+              </span>
             </el-option>
           </hite-select>
         </hite-form-item>
-        <!-- <el-form-item label="箭头">
-          <el-select
-            v-model="form.config.arrow"
-            placeholder="请选择"
-            :disabled="true"
-          >
+        <el-form-item label="箭头">
+          <hite-select v-model="form.config.arrow" placeholder="请选择">
             <el-option
               v-for="item in arrowOptions"
               :key="item.value"
               :label="item.label"
               :value="item.value"
             >
+              <span>
+                <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                {{ item.label }}
+              </span>
             </el-option>
-          </el-select>
-        </el-form-item> -->
+          </hite-select>
+        </el-form-item>
         <hite-form-item label="线条粗细" iStyle=".">
-          <el-slider
+          <el-input-number
             v-model="form.style.lineWidth"
             @change="updateNodeInfo"
             :step="0.1"
             :min="1"
             :max="4"
-          ></el-slider>
+          ></el-input-number>
         </hite-form-item>
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
@@ -136,14 +150,14 @@ export default {
         { value: "cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
-        { value: 1, label: "实线" },
-        { value: 4, label: "虚线" },
+        { value: 1, label: "实线", img: "line" },
+        { value: 4, label: "虚线", img: "dash" },
       ],
       arrowOptions: [
-        { value: 1, label: "无" },
-        { value: 2, label: "双向箭头" },
-        { value: 3, label: "单向箭头-起点" },
-        { value: 4, label: "单向箭头-终点" },
+        { value: 1, label: "无", img: "line" },
+        { value: 2, label: "双向箭头", img: "left-right" },
+        { value: 3, label: "单向箭头-起点", img: "left" },
+        { value: 4, label: "单向箭头-终点", img: "right" },
       ],
       form: {
         label: "",
@@ -281,4 +295,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.edge-edit {
+  ::v-deep .el-input-number__increase,
+  ::v-deep .el-input-number__decrease {
+    border: none;
+    line-height: 30px;
+  }
+}
 </style>

@@ -972,7 +972,8 @@ export default {
 .g6-component-tooltip {
   padding: 10px;
   width: 280px;
-  background: rgba(255, 255, 255, 0.9);
+  // background: rgba(255, 255, 255, 0.9);
+  background: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
@@ -982,12 +983,16 @@ export default {
     padding: 0;
     .tip-item {
       margin: 0;
-      margin-bottom: 10px;
+      margin-top: 5px;
+      margin-bottom: 5px;
       padding: 0;
       display: flex;
       // justify-content: space-between;
       font-size: 14px;
-      color: #262626;
+      // color: #262626;
+      color: var(--basic-font-color);
+      position: relative;
+      height: 20px;
       .label {
         display: inline-block;
         white-space: pre;
@@ -996,6 +1001,11 @@ export default {
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+      }
+      .tooltip-loading {
+        position: absolute;
+        right: 0;
+        top: 0;
       }
     }
   }

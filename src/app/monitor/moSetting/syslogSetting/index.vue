@@ -177,7 +177,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "monitor_trap_alarm_change",
+          topics: "monitor_syslog_alarm_change",
         },
         columns: [
           {

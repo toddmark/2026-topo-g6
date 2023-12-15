@@ -37,7 +37,7 @@ const tooltip = () => {
         const renderLiItem = (item) => {
           return `<li class="tip-item" data-attr="${item.name}">
           <span class="label">${item.label}：</span><span class="value">
-            <i class="el-icon-loading"></i>
+            <i class="el-icon-loading tooltip-loading"></i>
           </span>
         </li>`;
         }
