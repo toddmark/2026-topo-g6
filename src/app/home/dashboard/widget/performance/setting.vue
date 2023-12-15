@@ -97,16 +97,6 @@
                     </hite-form-item> -->
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="图形属性">
-                      <hite-checkbox-group v-model="form.graphProps">
-                        <hite-checkbox label="showUnit">单位</hite-checkbox>
-                        <hite-checkbox label="showLegend">图例</hite-checkbox>
-                      </hite-checkbox-group>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
               </main> 
             </hite-collapse-item>
           </hite-collapse>
