@@ -7,7 +7,7 @@
         <hite-permission-button type="primary" permission="report:rule:add" @click="reportRuleAdd">新增</hite-permission-button>
       </div>
       <section class="main-content">
-        <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="content-form">
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
@@ -99,16 +99,58 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="周期">
-                      <hite-radio-group v-model="form.cycleType" enum="report_cycle_type">
+                    <hite-form-item label="周期" prop="cycleType">
+                      <hite-radio-group v-model="form.cycleType" enum="report_cycle_type" @change="cycleTypeChange">
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="范围" prop="num">
-                      <hite-select v-model="form.num" :options="cycleOptions" placeholder="请选择"></hite-select>
+                    <hite-form-item label="范围" prop="startTime">
+                      <!-- <hite-select v-model="form.num" :options="cycleOptions" placeholder="请选择"></hite-select> -->
+                      <div class="time" v-if="form.cycleType != 'custom'">
+                        <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
+                        <el-time-picker
+                          v-model="form.startTime"
+                          default-value="2023-01-01 00:00:00"
+                          value-format="HH:mm:ss"
+                          placeholder="开始时间"
+                          class="time-picker"
+                          >
+                        </el-time-picker>
+                        <div class="separator">--</div>
+                        <hite-select v-model="form.endDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
+                        <el-time-picker
+                          v-model="form.endTime"
+                          default-value="2023-01-01 23:59:59"
+                          value-format="HH:mm:ss"
+                          placeholder="结束时间"
+                          class="time-picker"
+                          >
+                        </el-time-picker>
+                      </div>
+                      <div class="time" v-else>
+                        <el-date-picker
+                          v-model="form.startTime"
+                          type="datetime"
+                          :picker-options="startPickerOptions"
+                          default-time="00:00:00"
+                          format="yyyy-MM-dd HH:mm:ss"
+                          placeholder="开始时间"
+                          class="time-picker"
+                          >
+                        </el-date-picker>
+                        <div class="separator">--</div>
+                        <el-date-picker
+                          v-model="form.endTime"
+                          type="datetime"
+                          :picker-options="endPickerOptions"
+                          default-time="23:59:59"
+                          format="yyyy-MM-dd HH:mm:ss"
+                          placeholder="结束时间"
+                          class="time-picker"
+                          >
+                        </el-date-picker>
+                      </div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -147,6 +189,19 @@
 
 <style lang="scss" scoped>
   .reportRuleEdit-container {
+    .time {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      .time-picker {
+        flex: 1;
+      }
+      .separator {
+        color: var(--basic-font-color);
+        padding-left: 2px;
+        padding-right: 2px;
+      }
+    }
   }
   .dialog-wrapper {
     height: 100%;

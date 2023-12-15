@@ -6,16 +6,10 @@ export default {
   components: {
   },
   data() {
-    let checkReportType = (rule, value, callback) => {
-      if (value === '') {
-        callback(new Error('请至少选择一项输出类型'));
-      } else {
-        callback();
-      }
-    }
     return {
       id: null,
       form: {
+        name: "",
         category: "",
         createdBy: "",
         createdTime: "",
@@ -26,9 +20,10 @@ export default {
         id: 0,
         lastTime: "",
         mode: "",
-        name: "",
-        nextTime: "",
-        num: 0,
+        startDay: null,
+        startTime: '',
+        endDay: null,
+        endTime: '',
         reportTemplateId: null,
         reportType: "HTML",
         status: "",
@@ -38,21 +33,74 @@ export default {
         updatedTime: ""
       },
       rules: {
-        name: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
-        ],
-        category: [
-          { required: true, message: '请选择报表类型', trigger: 'change' }
-        ],
-        reportTemplateId: [
-          { required: true, message: '请选择报表模板', trigger: 'change' }
-        ],
-        reportType: [
-          { validator: checkReportType, required: true, trigger: 'change' }
-        ]
       },
       reportTemplateName: '',
       selectedTemplate: null,
+      weekOptions: [{
+        label: '周一',
+        value: 1
+      }, {
+        label: '周二',
+        value: 2
+      }, {
+        label: '周三',
+        value: 3
+      }, {
+        label: '周四',
+        value: 4
+      }, {
+        label: '周五',
+        value: 5
+      }, {
+        label: '周六',
+        value: 6
+      }, {
+        label: '周日',
+        value: 7
+      }],
+      monthOptions: [
+        { label: '1', value: 1 },
+        { label: '2', value: 2 },
+        { label: '3', value: 3 },
+        { label: '4', value: 4 },
+        { label: '5', value: 5 },
+        { label: '6', value: 6 },
+        { label: '7', value: 7 },
+        { label: '8', value: 8 },
+        { label: '9', value: 9 },
+        { label: '10', value: 10 },
+        { label: '11', value: 11 },
+        { label: '12', value: 12 },
+        { label: '13', value: 13 },
+        { label: '14', value: 14 },
+        { label: '15', value: 15 },
+        { label: '16', value: 16 },
+        { label: '17', value: 17 },
+        { label: '18', value: 18 },
+        { label: '19', value: 19 },
+        { label: '20', value: 20 },
+        { label: '21', value: 21 },
+        { label: '22', value: 22 },
+        { label: '23', value: 23 },
+        { label: '24', value: 24 },
+        { label: '25', value: 25 },
+        { label: '26', value: 26 },
+        { label: '27', value: 27 },
+        { label: '28', value: 28 },
+        { label: '29', value: 29 },
+        { label: '30', value: 30 },
+        { label: '31', value: 31 }
+      ],
+      startPickerOptions: {
+        disabledDate(time) {
+          return time.getTime() > new Date(this.form.endTime).getTime();
+        },
+      },
+      endPickerOptions: {
+        disabledDate(time) {
+          return time.getTime() < new Date(this.form.startTime).getTime();
+        },
+      },
     }
   },
   created() {
@@ -133,25 +181,6 @@ export default {
     reportRuleAdd() {
       this.$toPage({
         name: 'reportRuleAdd'
-      });
-    },
-    save() {
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          reportRuleService.editReportRule(this.form).then(res => {
-            if(res.status === 200) {
-              this.$message({
-                message: '保存成功',
-                type: 'success'
-              });
-              this.$toPage({name: 'reportRule'}, true)
-            } else {
-              this.$message.error(res.message);
-            }
-          })
-        } else {
-          return false;
-        }
       });
     },
   },
