@@ -187,7 +187,7 @@
     .progress-wrapper {
       width: 100%;
       height: 100%;
-      padding: 50px 58px 50px 56px;
+      padding: 28px 24px 28px 24px;
       .progress-item {
         .progress-item-header {
           position: relative;
