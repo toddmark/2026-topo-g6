@@ -119,14 +119,6 @@
       "title": "数据源详情"
     }
   ],
-  "reportTemplate": [
-    {
-      "name": "reportTemplateEdit",
-      "path": "reportTemplateEdit/:id",
-      "url": "report/reportSetting/reportTemplate/reportTemplateEdit.vue",
-      "title": "编辑模板"
-    }
-  ],
   "reportRule": [
     {
       "name": "reportRuleAdd",
