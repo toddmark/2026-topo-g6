@@ -56,6 +56,16 @@
     },
     created() {
       this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
+      this.settingData.showItemsArray.forEach(item => {
+        this.tableConfig.columns.push({
+          name: item.name,
+          label: item.label + (item.unit != null && item.unit != ''? '(' + item.unit + ')': ''),
+          width: 120,
+          sortable: 'auto',
+          type: item.dict != null && item.dict != ''? 'enum': 'text',
+          enum: item.dict != null && item.dict != ''? item.dict: undefined
+        })
+      })
     },
     mounted() {
       this.init()
