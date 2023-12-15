@@ -54,6 +54,9 @@
         showTable: true,
       }
     },
+    created() {
+      this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
+    },
     mounted() {
       this.init()
     },
