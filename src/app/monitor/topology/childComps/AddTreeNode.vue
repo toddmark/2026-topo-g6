@@ -47,7 +47,9 @@ export default {
   mounted() {},
 
   methods: {
-    handleClose() {},
+    handleClose() {
+      this.toggleVisible();
+    },
     // 这里把弹层的控制与数据处理混在一起，需要注意只处理 dialogVisible 的情况
     toggleVisible(type, data, isEdit = false, confirmFn) {
       this.dialogVisible = !this.dialogVisible;

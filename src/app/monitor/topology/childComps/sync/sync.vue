@@ -192,7 +192,7 @@ export default {
         let node = {
           id: `temp_${id}`,
           config: {
-            nodeType: "topo-node",
+            nodeType: "topo-node-card",
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},

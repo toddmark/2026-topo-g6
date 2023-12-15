@@ -78,38 +78,6 @@ const TopoNode = (options) => {
           draggable: true,
         });
 
-        if (id !== 'floatImgNode' && alarmCount > 0) {
-          if (alarmLevel) {
-            if (maxLevel >= alarmLevel) {
-              this.renderBreathShape(cfg, group);
-            }
-          } else {
-            group.addShape('marker', {
-              attrs: {
-                x: width,
-                y: 0,
-                r: width / 5,
-                fill: "#f00",
-                symbol: 'circle',
-              },
-              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-              name: 'alarm-marker-shape',
-            });
-            group.addShape('text', {
-              attrs: {
-                x: width,
-                y: 0 + Math.round(width * 1 / 50),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? 99 : alarmCount,
-                fill: 'white',
-                fontSize: Math.round(width * 12 / 50),
-              },
-              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-              name: 'alarm-text-shape',
-            });
-          }
-        }
 
 
         const keyShape = group.addShape('rect', {
@@ -198,7 +166,44 @@ const TopoNode = (options) => {
        * @param  {Object} cfg 节点的配置项
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
-      // afterDraw(cfg, group) { },
+      afterDraw(cfg, group) {
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config, maxLevel } = cfg;
+
+        if (id !== 'floatImgNode' && alarmCount > 0) {
+          if (alarmLevel) {
+            if (maxLevel >= alarmLevel) {
+              this.renderBreathShape(cfg, group);
+            }
+          } else {
+            group.addShape('marker', {
+              attrs: {
+                x: width,
+                y: 0,
+                r: width / 5,
+                fill: "#f00",
+                symbol: 'circle',
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'alarm-marker-shape',
+            });
+            group.addShape('text', {
+              attrs: {
+                x: width,
+                y: 0 + Math.round(width * 1 / 50),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: Number(alarmCount) > 99 ? 99 : alarmCount,
+                fill: 'white',
+                fontSize: Math.round(width * 12 / 50),
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'alarm-text-shape',
+            });
+          }
+        }
+       },
       /**
        * 更新节点，包含文本
        * @override

@@ -194,6 +194,13 @@ export default {
           resortTree(res.data, 0);
 
           this.treeData = res.data;
+          if (this.currentNode?.id) {
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(
+                `${this.currentNode.id}-${this.currentNode.isLeaf}`
+              );
+            });
+          }
         } else {
           window.localStorage.removeItem("currentTopoNode");
         }
@@ -336,19 +343,22 @@ export default {
         type: "warning",
       }).then(() => {
         // 删除拓扑图
+        const successCall = () => {
+          this.$message({
+            type: "success",
+            message: "删除成功!",
+          });
+          // this.$emit("changeCurrentTopo", null);
+          if (data.id === this.currentNode.id) {
+            const result = this.searchTree(this.treeData);
+            this.nodeClick(result);
+          }
+        };
         if (data.isLeaf) {
           deleteTopology([data.id]).then((res) => {
             this.getCategoryTree();
             if (res.status === 200) {
-              this.$message({
-                type: "success",
-                message: "删除成功!",
-              });
-              // this.$emit("changeCurrentTopo", null);
-              if (data.id === this.currentNode.id) {
-                const result = this.searchTree(this.treeData);
-                this.nodeClick(result);
-              }
+              successCall();
             } else {
               this.$error("删除失败", res);
             }
@@ -358,15 +368,7 @@ export default {
           deleteCategory([data.id]).then((res) => {
             this.getCategoryTree();
             if (res.status === 200) {
-              this.$message({
-                type: "success",
-                message: "删除成功!",
-              });
-              // this.$emit("changeCurrentTopo", null);
-              if (data.id === this.currentNode.id) {
-                const result = this.searchTree(this.treeData);
-                this.nodeClick(result);
-              }
+              successCall();
             } else {
               this.$error("删除失败", res);
             }
@@ -401,6 +403,7 @@ export default {
           label: data.label,
         })
       );
+
       this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
 
       if (data.isLeaf) {

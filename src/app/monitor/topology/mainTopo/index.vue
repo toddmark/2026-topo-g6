@@ -204,13 +204,13 @@ export default {
         return;
       }
 
-      if (data.config) {
-        this.config = Object.assign(
-          { ...originConfigInit },
-          this.config,
-          data.config
-        );
-      }
+      // if (data.config) {
+      this.config = Object.assign(
+        { ...originConfigInit },
+        // this.config,
+        data.config
+      );
+      // }
 
       const { syncAll, syncElement, syncLine, syncRule } = data;
       this.syncSet = {
@@ -376,7 +376,7 @@ export default {
           ],
         },
         defaultNode: {
-          type: "topo-node",
+          type: "topo-node-card",
         },
         defaultEdge: {
           type: "line",
@@ -558,6 +558,12 @@ export default {
         .filter((item) => item.hasState("selected"));
 
       let isDelete = false;
+      console.log(
+        "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
+        nodes.length,
+        edges.length,
+        combos.length
+      );
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
         return;
@@ -574,6 +580,7 @@ export default {
 
       combos.forEach((item) => {
         isDelete = true;
+        this.graph.expandCombo(item);
         this.graph.uncombo(item);
       });
 
@@ -957,8 +964,8 @@ export default {
 .topo-tools-minimap {
   // display: none;
   position: absolute;
-  right: 4px;
-  bottom: 40px;
+  right: 2px;
+  bottom: 8px;
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }
@@ -983,9 +990,12 @@ export default {
       color: #262626;
       .label {
         display: inline-block;
+        white-space: pre;
       }
       .value {
-        word-break: break-word;
+        white-space: pre;
+        text-overflow: ellipsis;
+        overflow: hidden;
       }
     }
   }

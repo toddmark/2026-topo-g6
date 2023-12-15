@@ -2,10 +2,10 @@
   <hite-form label-position="left" ref="form" :model="form" label-width="80px">
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="链路名称">
+        <hite-form-item label="链路名称" iStyle=".">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </hite-form-item>
-        <hite-form-item label="线条形状">
+        <hite-form-item label="线条形状" iStyle=".">
           <hite-select
             v-model="form.shape"
             @change="updateNodeInfo"
@@ -21,7 +21,7 @@
             </el-option>
           </hite-select>
         </hite-form-item>
-        <hite-form-item label="实/虚线">
+        <hite-form-item label="实/虚线" iStyle=".">
           <hite-select
             v-model="form.style.lineDash"
             @change="updateNodeInfo"
@@ -51,7 +51,7 @@
             </el-option>
           </el-select>
         </el-form-item> -->
-        <hite-form-item label="线条粗细">
+        <hite-form-item label="线条粗细" iStyle=".">
           <el-slider
             v-model="form.style.lineWidth"
             @change="updateNodeInfo"
@@ -62,7 +62,7 @@
         </hite-form-item>
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
-        <hite-form-item label="关联资源">
+        <hite-form-item label="关联资源" iStyle=".">
           <resource-picker
             v-model="form.resourceId"
             @change="resourceChange"
@@ -80,7 +80,10 @@
           >
           </el-switch>
         </hite-form-item>
-        <hite-form-item v-if="form.resourceId && form.showHalo" label="性能指标">
+        <hite-form-item
+          v-if="form.resourceId && form.showHalo"
+          label="性能指标"
+        >
           <indicator-config
             v-if="form.resourceId"
             :value="form.config.performance"

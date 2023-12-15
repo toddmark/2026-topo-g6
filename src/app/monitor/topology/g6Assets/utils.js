@@ -75,7 +75,7 @@ const nodesToG6 = (serverNodesData) => {
       if (config && config.nodeType) {
         node.type = config.nodeType;
       } else {
-        node.type = "topo-node";
+        node.type = "topo-node-card";
       }
     }
 

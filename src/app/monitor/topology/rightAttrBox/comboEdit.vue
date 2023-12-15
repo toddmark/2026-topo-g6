@@ -8,10 +8,10 @@
   >
     <el-collapse class="collapse" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="节点名称">
+        <hite-form-item label="节点名称" iStyle=".">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </hite-form-item>
-        <hite-form-item label="显示下标">
+        <hite-form-item label="显示下标" iStyle=".">
           <el-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -28,7 +28,7 @@
             <el-radio :disabled="true" label="drilldown">下钻</el-radio>
           </el-radio-group>
         </hite-form-item> -->
-        <hite-form-item label="颜色">
+        <hite-form-item label="颜色" iStyle=".">
           <el-color-picker
             v-model="form.style.fill"
             show-alpha
@@ -37,7 +37,7 @@
             class="combo-edit-picker"
           ></el-color-picker>
         </hite-form-item>
-        <hite-form-item label="节点图片">
+        <hite-form-item label="节点图片" iStyle=".">
           <img-setting
             :auto-commit="true"
             @change="updateNodeInfo"
@@ -49,7 +49,7 @@
           >
           </img-setting>
         </hite-form-item>
-        <hite-form-item label="图片大小">
+        <hite-form-item label="图片大小" iStyle=".">
           <el-slider
             v-model="form.collapsedSubstituteIcon.width"
             @change="updateNodeInfo"
@@ -57,7 +57,7 @@
             :max="100"
           />
         </hite-form-item>
-        <hite-form-item label="节点坐标">
+        <hite-form-item label="节点坐标" iStyle=".">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -81,7 +81,7 @@
         </hite-form-item>
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
-        <hite-form-item label="关联资源">
+        <hite-form-item label="关联资源" iStyle=".">
           <resource-picker
             :disabled="true"
             v-model="form.resourceId"

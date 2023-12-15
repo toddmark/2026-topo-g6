@@ -8,14 +8,14 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="图元名称">
+        <hite-form-item label="图元名称" iStyle=".">
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.label"
           ></hite-input>
         </hite-form-item>
-        <hite-form-item label="图元下标">
+        <hite-form-item label="图元下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -26,7 +26,7 @@
           >
           </hite-switch>
         </hite-form-item>
-        <hite-form-item label="图元logo">
+        <hite-form-item label="图元logo" iStyle=".">
           <img-setting
             :auto-commit="true"
             @change="updateNodeInfo"
@@ -38,7 +38,7 @@
           >
           </img-setting>
         </hite-form-item>
-        <hite-form-item label="图元尺寸">
+        <hite-form-item label="图元尺寸" iStyle=".">
           <el-slider
             v-model="form.width"
             @change="updateNodeInfo"
@@ -46,7 +46,7 @@
             :max="200"
           ></el-slider>
         </hite-form-item>
-        <hite-form-item label="图元位置">
+        <hite-form-item label="图元位置" iStyle=".">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -69,9 +69,11 @@
           </div>
         </hite-form-item>
       </el-collapse-item>
-      <fragment v-if="!form.config.isSubgraph && currentNode.label !== '全网拓扑'">
+      <fragment
+        v-if="!form.config.isSubgraph && currentNode.label !== '全网拓扑'"
+      >
         <el-collapse-item title="资源信息" name="2">
-          <hite-form-item label="关联资源">
+          <hite-form-item label="关联资源" iStyle=".">
             <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"
@@ -80,7 +82,7 @@
               ignore="Subnet,Link"
             ></resource-picker>
           </hite-form-item>
-          <hite-form-item v-if="form.resourceId" label="光圈设置">
+          <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
             <el-switch
               v-model="form.showHalo"
               active-color="#13ce66"
@@ -94,6 +96,7 @@
           <hite-form-item
             v-if="form.resourceId && form.showHalo"
             label="性能指标"
+            iStyle="."
           >
             <indicator-config
               v-if="form.resourceId"
@@ -122,7 +125,7 @@
       <!-- 子团编辑逻辑 -->
       <fragment v-else-if="form.config.isSubgraph">
         <el-collapse-item title="资源信息" name="2">
-          <hite-form-item label="关联子图">
+          <hite-form-item label="关联子图" iStyle=".">
             <el-input
               placeholder="请选择"
               readonly
@@ -130,7 +133,9 @@
             >
               <template slot="append">
                 <div class="append-icon" @click="subgraphDialog = true">
-                  <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                  <i class="iconfont" style="font-size: 16px; color: #39adff"
+                    >&#xe693;</i
+                  >
                 </div>
               </template>
             </el-input>
@@ -167,7 +172,7 @@ import service from "@/api/display/indicator.js";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
-import { getCategoryTree,  } from "@/api/topology";
+import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 
 export default {
@@ -283,6 +288,7 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
+      console.log("🚀 ~ resourceChange ~ val:", val);
       const { metaClass, icon, label } = val;
       this.updateTipInfo(metaClass);
       if (id === undefined) {

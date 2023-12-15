@@ -86,7 +86,8 @@ const TopoNode = (options) => {
 
           // 中文字符
           const regStr = /[\u4e00-\u9fa5]/g;
-          const ruleStrLen = regStr.test(label) ? 8 : 15;
+          let ruleStrLen = regStr.test(label) ? 8 : 15;
+          ruleStrLen = Math.round(width * ruleStrLen / 50);
 
           group.addShape('text', {
             attrs: {
@@ -118,6 +119,7 @@ const TopoNode = (options) => {
         });
 
         if (id !== 'floatImgNode' && alarmCount > 0) {
+
           group.addShape('marker', {
             attrs: {
               x: width * 2,
@@ -150,7 +152,9 @@ const TopoNode = (options) => {
        * @param  {Object} cfg 节点的配置项
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
-      // afterDraw(cfg, group) { },
+      // afterDraw(cfg, group) {
+
+      // },
       /**
        * 更新节点，包含文本
        * @override
