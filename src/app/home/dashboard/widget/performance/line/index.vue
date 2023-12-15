@@ -127,7 +127,7 @@
             resourceId: item.resourceId,
             name: item.indicatorName,
             itemName: item.itemName,
-            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            alias: item.alias,
             unit: item.unit,
             key: item.key,
             config: item.config
@@ -150,8 +150,19 @@
             this.itemOptions = []
             this.form.forEach((item, index) => {
               this.$set(item, 'itemId', index)
+              let alias = ''
+              if(JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
+                alias = JSON.parse(item.config).alias
+              } else {
+                if(JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +'][' + item.key + ']'
+                } else {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +']'
+                }
+              }
+              this.$set(item, 'alias', alias)
               this.itemOptions.push({
-                label: item.label,
+                label: item.alias,
                 value: item.itemId
               })
               if(item.unit === '%') {
@@ -161,7 +172,7 @@
                 }
               }
               legendData.push({
-                name: JSON.parse(item.config).alias,
+                name: item.alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
               })
@@ -204,7 +215,7 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? this.form[leftYAxisIndexs[0]].unit: '',
+              name: this.form[leftYAxisIndexs[0]].unit,
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
@@ -246,7 +257,7 @@
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
                 type: 'line',
-                name: JSON.parse(this.form[i].config).alias,
+                name: this.form[i].alias,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -270,9 +281,6 @@
                 },
                 data: this.form[i].data.map(item => ({
                   value: [item.time, item.value, this.form[i].unit],
-                  // label: {
-                  //   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  // },
                 }))
               })
             })
@@ -284,7 +292,7 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -328,7 +336,7 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -370,7 +378,7 @@
                   }
                   seriesData.push({
                     type: 'line',
-                    name: JSON.parse(item.config).alias,
+                    name: item.alias,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -392,12 +400,9 @@
                         global: false // 缺省为 false
                       }
                     },
-                    // data: item.data.map(im => [im.time, im.value, item.unit])
+
                     data: item.data.map(im => ({
                       value: [im.time, im.value, item.unit],
-                      // label: {
-                      //   show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                      // },
                     })),
                   })
                 }
@@ -489,7 +494,7 @@
                 type: 'scroll',
                 right: 150,
                 // padding: [2, 50],
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                show: true,
                 data: legendData,
                 textStyle: {
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
@@ -549,7 +554,7 @@
             resourceId: item.resourceId,
             name: item.indicatorName,
             itemName: item.itemName,
-            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            alias: item.alias,
             unit: item.unit,
             key: item.key,
             config: item.config
@@ -571,8 +576,19 @@
             this.itemOptions = []
             this.form.forEach((item, index) => {
               this.$set(item, 'itemId', index)
+              let alias = ''
+              if(JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
+                alias = JSON.parse(item.config).alias
+              } else {
+                if(JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +'][' + item.key + ']'
+                } else {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +']'
+                }
+              }
+              this.$set(item, 'alias', alias)
               this.itemOptions.push({
-                label: item.label,
+                label: item.alias,
                 value: item.itemId
               })
               if(item.unit === '%') {
@@ -582,7 +598,7 @@
                 }
               }
               legendData.push({
-                name: JSON.parse(item.config).alias,
+                name: item.alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
               })
@@ -625,7 +641,7 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? this.form[leftYAxisIndexs[0]].unit: '',
+              name: this.form[leftYAxisIndexs[0]].unit,
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
@@ -667,7 +683,7 @@
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
                 type: 'line',
-                name: JSON.parse(this.form[i].config).alias,
+                name: this.form[i].alias,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -689,12 +705,8 @@
                     global: false // 缺省为 false
                   }
                 },
-                // data: this.form[i].data.map(item => [item.time, item.value, this.form[i].unit])
                 data: this.form[i].data.map(im => ({
                   value: [im.time, im.value, im.unit],
-                  // label: {
-                  //   show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  // },
                 })),
               })
             })
@@ -706,7 +718,7 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -750,7 +762,7 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -792,7 +804,7 @@
                   }
                   seriesData.push({
                     type: 'line',
-                    name: JSON.parse(item.config).alias,
+                    name: item.alias,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -814,12 +826,8 @@
                         global: false // 缺省为 false
                       }
                     },
-                    // data: item.data.map(im => [im.time, im.value, item.unit]),
                     data: item.data.map(im => ({
                       value: [im.time, im.value, item.unit],
-                      // label: {
-                      //   show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                      // },
                     })),
                   })
                 }
@@ -923,7 +931,7 @@
             resourceId: item.resourceId,
             name: item.indicatorName,
             itemName: item.itemName,
-            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            alias: item.alias,
             unit: item.unit,
             key: item.keyValue,
             config: item.config

@@ -22,9 +22,6 @@ export default {
   },
   created() {
     if(this.params != null && this.params != '') {
-      if(this.params.graphProps != null && this.params.graphProps != '') {
-        this.settingData.graphProps = this.params.graphProps
-      }
       if(this.params.timeRange != null && this.params.timeRange != '') {
         this.settingData.timeRange = this.params.timeRange
       }
