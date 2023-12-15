@@ -246,6 +246,8 @@
           .chart-item-wrapper {
             width: 100%;
             height: 100%;
+            padding-top: 13px;
+            padding-bottom: 13px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -259,6 +261,8 @@
             }
           }
           .status-sum {
+            padding-top: 10px;
+            padding-bottom: 10px;
             .icon-item {
               height: 22px;
               white-space: nowrap;
