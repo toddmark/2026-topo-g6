@@ -350,6 +350,10 @@
               font-weight: 400;
               color: var(--basic-font-color);
             }
+            .widgetChart-container {
+              overflow-x: auto;
+              overflow-y: hidden;
+            }
           }
 
         }

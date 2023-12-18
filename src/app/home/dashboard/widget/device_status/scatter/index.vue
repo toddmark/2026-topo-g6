@@ -154,7 +154,6 @@
                 status: ''
               })
             }
-            console.log('this.tableData:', this.tableData);
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -170,6 +169,7 @@
 <style lang="scss" scoped>
   .scatterChart-container {
     width: 100%;
+    min-width: 400px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);

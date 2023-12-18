@@ -37,7 +37,7 @@
           @size-change="physicalHandleSizeChange"
           @current-change="physicalHandleCurrentChange"
           :current-page.sync="physicalTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="physicalTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="physicalTableConfig.total"
@@ -49,7 +49,7 @@
           @size-change="sfpHandleSizeChange"
           @current-change="sfpHandleCurrentChange"
           :current-page.sync="sfpTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="sfpTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="sfpTableConfig.total"
@@ -61,7 +61,7 @@
           @size-change="logicHandleSizeChange"
           @current-change="logicHandleCurrentChange"
           :current-page.sync="logicTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="logicTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="logicTableConfig.total"
@@ -78,6 +78,7 @@
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
     name: 'tableChart',
@@ -93,6 +94,7 @@
       return {
         form: null,
         isBeeper: false,
+        pageSizes: pageSizes,
         activeName: 'physical',
         physicalTableConfig: {
           selectMode: false,
@@ -101,7 +103,7 @@
           sort: { column: 'ifIndex', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         physicalColumns: [
           { name: "ifIndex", label: "端口索引", width: 100, sortable:"auto" },
@@ -126,7 +128,7 @@
           sort: { column: 'id', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         sfpColumns: [
           { name: "id", label: "标识", width: 80, sortable:"auto" },
@@ -151,7 +153,7 @@
           sort: { column: 'ifIndex', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         logicColumns: [
           { name: "ifIndex", label: "索引", width: 80, sortable:"auto" },

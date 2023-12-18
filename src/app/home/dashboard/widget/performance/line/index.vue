@@ -32,7 +32,7 @@
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
           :current-page.sync="tableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="tableConfig.pageSize"
           layout="total, sizes, prev, pager, next"
           :total="tableConfig.total"
@@ -50,6 +50,7 @@
    import widgetService from '@/api/home/widget/widgetService.js';
    import utils from '@/utils/utils.js'
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
     name: 'lineChart',
@@ -84,13 +85,14 @@
           sort: { column: 'time', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         tableList: [],
         page: [],
         pageCopy: [],
         showTable: true,
         isBeeper: false,
+        pageSizes: pageSizes,
         theme: 'dark'
       }
     },

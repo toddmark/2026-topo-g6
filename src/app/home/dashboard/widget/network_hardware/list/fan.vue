@@ -1,32 +1,35 @@
 <template>
   <div class="hardware-list">
-    <div class="hardware-row" v-for="rowIndex in Math.floor((form.length + 1) / 2)" :key="rowIndex">
-      <div class="hardware-item" v-for="(item, index) in form.slice(2*(rowIndex-1), 2*(rowIndex-1)+2)" :key="'item'+(2*(rowIndex-1)+ index)">
-        <div class="hardware-icon">
-          <svg-icon icon-class="fan" style="width: 100%; height: 100%;" />
-        </div>
-        <div class="hardware-info">
-          <div class="hardware-info-item">
-            <span class="info-title">名称：</span>
-            <el-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
-              <span class="info-text">{{ item.name }}</span>
-            </el-tooltip>
+    <template v-if="form && form.length > 0">
+      <div class="hardware-row" v-for="rowIndex in Math.floor((form.length + 1) / 2)" :key="rowIndex">
+        <div class="hardware-item" v-for="(item, index) in form.slice(2*(rowIndex-1), 2*(rowIndex-1)+2)" :key="'item'+(2*(rowIndex-1)+ index)">
+          <div class="hardware-icon">
+            <svg-icon icon-class="fan" style="width: 100%; height: 100%;" />
           </div>
-          <div class="hardware-info-item">
-            <span class="info-title">状态：</span>
-            <el-tooltip effect="dark" :content="item.statusLabel || '--'" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
-              <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel || '--' }}</span>
-            </el-tooltip>
-          </div>
-          <div class="hardware-info-item">
-            <span class="info-title">转速：</span>
-            <el-tooltip effect="dark" :content="item.value != null && item.value != ''? (item.value + item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
-              <span class="info-text">{{ item.value != null && item.value != ''? (item.value + item.unit) : '--' }}</span>
-            </el-tooltip>
+          <div class="hardware-info">
+            <div class="hardware-info-item">
+              <span class="info-title">名称：</span>
+              <el-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
+                <span class="info-text">{{ item.name }}</span>
+              </el-tooltip>
+            </div>
+            <div class="hardware-info-item">
+              <span class="info-title">状态：</span>
+              <el-tooltip effect="dark" :content="item.statusLabel || '--'" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
+                <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel || '--' }}</span>
+              </el-tooltip>
+            </div>
+            <div class="hardware-info-item">
+              <span class="info-title">转速：</span>
+              <el-tooltip effect="dark" :content="item.value != null && item.value != ''? (item.value + item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
+                <span class="info-text">{{ item.value != null && item.value != ''? (item.value + item.unit) : '--' }}</span>
+              </el-tooltip>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </template>
+    <no-data v-else></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -35,11 +38,13 @@
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue"
+import noData from "@/app/home/components/no-data"
 
 export default {
   name: "fan",
   components: {
-    errNotice
+    errNotice,
+    noData
   },
   props: {
     settingData: {

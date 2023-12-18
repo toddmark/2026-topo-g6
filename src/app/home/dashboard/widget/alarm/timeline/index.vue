@@ -625,6 +625,7 @@
 <style lang="scss" scoped>
   .timelineChart-container {
     width: 100%;
+    min-width: 500px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
