@@ -1,5 +1,5 @@
 <template>
-  <div class="tree-menu-container">
+  <div class="tree-menu-container" contextmenu="">
     <div class="search-panel">
       <el-input
         class="tree-search"
@@ -18,7 +18,7 @@
           </li>
           <li @click="openNameDialog('拓扑图')" class="menu-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-tu"></use>
+              <use xlink:href="#icon-xinzeng"></use>
             </svg>
             新建拓扑图
           </li>
@@ -57,10 +57,17 @@
           <span>{{ data.label }}</span>
         </div>
         <div class="node-operate">
-          <el-tooltip content="新建" placement="bottom">
-            <span @click.stop="operateClick('add', data)" class="item-ope">
+          <el-tooltip content="新建拓扑图" placement="bottom">
+            <span @click.stop="openNameDialog('拓扑图', data, false)" class="item-ope">
               <svg v-if="!data.isLeaf" class="hite-iconfont">
-                <use xlink:href="#icon-xinjian"></use>
+                <use xlink:href="#icon-xinzeng"></use>
+              </svg>
+            </span>
+          </el-tooltip>
+          <el-tooltip content="新建文件夹" placement="bottom">
+            <span @click.stop="openNameDialog('文件夹', data, false)" class="item-ope">
+              <svg v-if="!data.isLeaf" class="hite-iconfont">
+                <use xlink:href="#icon-xinjianwenjianjia"></use>
               </svg>
             </span>
           </el-tooltip>

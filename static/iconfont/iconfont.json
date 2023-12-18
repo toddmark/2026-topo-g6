@@ -6,6 +6,41 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38613852",
+      "name": "鹰眼-关",
+      "font_class": "yingyan-guan",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "38613849",
+      "name": "鹰眼-开",
+      "font_class": "yingyan-kai",
+      "unicode": "e695",
+      "unicode_decimal": 59029
+    },
+    {
+      "icon_id": "38613702",
+      "name": "图元风格-经典",
+      "font_class": "tuyuanfengge-jingdian",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
+      "icon_id": "38613542",
+      "name": "图元风格-卡片",
+      "font_class": "tuyuanfengge-kapian",
+      "unicode": "e674",
+      "unicode_decimal": 58996
+    },
+    {
+      "icon_id": "38609636",
+      "name": "新建文件夹",
+      "font_class": "xinjianwenjianjia",
+      "unicode": "e673",
+      "unicode_decimal": 58995
+    },
+    {
       "icon_id": "38604279",
       "name": "置顶",
       "font_class": "zhiding",
@@ -91,7 +126,7 @@
     },
     {
       "icon_id": "38482241",
-      "name": "告警效果",
+      "name": "告警效果-动画闪烁",
       "font_class": "gaojingxiaoguo",
       "unicode": "e65e",
       "unicode_decimal": 58974

@@ -58,11 +58,14 @@
       <!-- 鹰眼 -->
       <el-tooltip content="鹰眼" placement="bottom">
         <span
+          v-if="toolConfig.eagleEye"
           @click="clickToolItem('eagleEye')"
           class="tools-item"
-          :class="toolConfig.eagleEye && 'border'"
         >
-          <hite-svg-theme icon="#icon-yingyan" />
+          <hite-svg-theme icon="#icon-yingyan-kai" />
+        </span>
+        <span v-else @click="clickToolItem('eagleEye')" class="tools-item">
+          <hite-svg-theme icon="#icon-yingyan-guan" />
         </span>
       </el-tooltip>
       <!-- 快照 -->
@@ -107,25 +110,26 @@
         <!-- 卡片风格 -->
         <el-tooltip content="图元风格" placement="bottom">
           <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
+            <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
               <div class="topo-tools-align-type-style">
                 <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
-                  <span class="icon">
-                    <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
-                  </span>
+                  <hite-svg-theme
+                    class="icon"
+                    :icon="'#icon-tuyuanfengge-jingdian'"
+                  />
                   <span class="label">经典风格</span>
                 </p>
                 <p class="node-style" @click="clickToolItem('nodeStyleCard')">
-                  <span class="icon">
-                    <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
-                  </span>
+                  <hite-svg-theme
+                    class="icon"
+                    :icon="'#icon-tuyuanfengge-kapian'"
+                  />
                   <span class="label">卡片风格</span>
                 </p>
               </div>
-              <svg-icon
+              <hite-svg-theme
                 slot="reference"
-                icon-class="topo-tools-card"
-                style="width: 22px; height: 22px"
+                :icon="'#icon-tuyuanfengge-kapian'"
               />
             </el-popover>
           </span>
@@ -188,7 +192,7 @@
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
         </el-tooltip>
-        <el-tooltip content="添加示意图元" placement="bottom">
+        <el-tooltip content="拖拽添加示意图元" placement="bottom">
           <span
             class="tools-item"
             @dragstart="dragStartElement('virtualNode')"
@@ -251,7 +255,6 @@
             <hite-svg-theme :icon="'#icon-lianluxiabiao'" />
           </span>
         </el-tooltip>
-
 
         <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
           <el-badge
@@ -647,18 +650,17 @@ export default {
     }
 
     .label {
-      vertical-align: super;
+      vertical-align: text-bottom;
     }
   }
 
   .node-style {
-    padding-top: 5px;
-    width: 200px;
-    height: 60px;
+    width: 120px;
+    height: 32px;
 
     .icon {
-      width: 70px;
-      height: 50px;
+      width: 32px;
+      height: 32px;
 
       svg {
         width: 100%;

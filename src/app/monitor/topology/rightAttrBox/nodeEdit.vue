@@ -32,7 +32,7 @@
             @change="updateNodeInfo"
             ref="imgSetting"
             v-model="form.img"
-            :wh="50"
+            :wh="32"
             :category="form.resourceClass"
             :popoverWidth="290"
           >

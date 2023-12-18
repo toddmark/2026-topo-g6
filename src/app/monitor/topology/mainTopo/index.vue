@@ -83,6 +83,7 @@ import {
   combosToServer,
   combosToG6,
   isFloatImgById,
+  Grid,
 } from "../g6Assets/utils";
 
 // mixins
@@ -254,13 +255,14 @@ export default {
         labelColor: this.config.labelColor,
       });
       // registryTopoEdge(this.config);
-      // const grid = new G6.Grid();
+      const grid = new G6.Grid();
       const minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",
       });
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
+
       if (this.graph) {
         this.graph.destroy();
       }
@@ -287,7 +289,7 @@ export default {
         height: this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [tooltip()];
+      let plugins = [tooltip(), grid];
       if (this.mode === "widget") {
         // plugins = [];
       } else {
@@ -476,6 +478,7 @@ export default {
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
       if (this.$refs["topoTool"].isEdit) {
         this.graph.setMode("editNode");
+        Grid.show();
       }
 
       // floatimg

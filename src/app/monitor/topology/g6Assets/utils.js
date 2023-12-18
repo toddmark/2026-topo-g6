@@ -410,6 +410,23 @@ const isFloatImgById = (id) => {
   return id === "floatImgNode";
 };
 
+const Grid = {
+  show: () => {
+    const appMain = document.getElementsByClassName("app-main")[0];
+    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    appMain.style.background = "none";
+    gridDiv.style.display = "block";
+    gridDiv.style.background =
+      "var(--basic-bg-color)";
+  },
+  hide: () => {
+    const appMain = document.getElementsByClassName("app-main")[0];
+    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    appMain.style.background = "";
+    gridDiv.style.display = "none";
+  }
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -420,4 +437,5 @@ export {
   getAlignType,
   executeAnimation,
   isFloatImgById,
+  Grid,
 }

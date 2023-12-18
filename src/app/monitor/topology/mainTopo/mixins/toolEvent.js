@@ -1,4 +1,4 @@
-import { getAlignType, executeAnimation, isFloatImgById } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid } from "../../g6Assets/utils";
 
 export default {
 
@@ -44,6 +44,7 @@ export default {
             this.unSaveChange = false;
           }
 
+          Grid.hide();
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
@@ -54,6 +55,8 @@ export default {
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
+
+          Grid.show();
           break;
         case "save":
           this.save();
