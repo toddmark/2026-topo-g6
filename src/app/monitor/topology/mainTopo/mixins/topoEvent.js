@@ -111,11 +111,12 @@ export default {
         }
       }
 
-      if (type === 'subgraph') {
-        model.label = `未命名子图_${new Date().toLocaleTimeString().substring(3)}`;
+      // 示意图元
+      if (type === 'virtualNode') {
+        model.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
         model.config = {
           ...model.config,
-          isSubgraph: true
+          isVirtualNode: true
         };
       }
 
@@ -151,7 +152,7 @@ export default {
         const type = this.$refs["topoTool"]?.dragElementType;
         switch (type) {
           case "node":
-          case "subgraph":
+          case "virtualNode":
             this.createNode(evt, type);
             break;
           case "combo":
@@ -255,10 +256,10 @@ export default {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
         } else {
-          if (config?.isSubgraph) {
+          if (config?.isVirtualNode) {
             const leftTree = this.$attrs.getLeftTree()
-            if (config.subgraph) {
-              const { id, isLeaf } = config.subgraph;
+            if (config.virtualNode) {
+              const { id, isLeaf } = config.virtualNode;
               leftTree.nodeClick({
                 id,
                 isLeaf,

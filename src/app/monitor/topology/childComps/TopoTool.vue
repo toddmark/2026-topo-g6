@@ -36,16 +36,16 @@
           <hite-svg-theme icon="#icon-zhengtusuoxiao" />
         </span>
       </el-tooltip>
-      <!-- 自适应 -->
-      <el-tooltip content="自适应" placement="bottom">
-        <span @click="clickToolItem('adjust')" class="tools-item">
-          <hite-svg-theme icon="#icon-zishiying" />
-        </span>
-      </el-tooltip>
       <!-- 还原 -->
       <el-tooltip content="实际大小" placement="bottom">
         <span @click="clickToolItem('restore')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuan" />
+        </span>
+      </el-tooltip>
+      <!-- 自适应 -->
+      <el-tooltip content="自适应" placement="bottom">
+        <span @click="clickToolItem('adjust')" class="tools-item">
+          <hite-svg-theme icon="#icon-zishiying" />
         </span>
       </el-tooltip>
       <!-- 全屏 -->
@@ -72,32 +72,78 @@
         </span>
       </el-tooltip>
 
-      <!-- 添加节点 -->
       <fragment v-if="isEdit">
-        <el-divider class="tools-divider" direction="vertical"></el-divider>
-        <el-tooltip content="添加节点" placement="bottom">
-          <span @click="clickToolItem('addNode')" class="tools-item">
-            <hite-svg-theme icon="#icon-tianjiajiedian" />
+        <!-- 背景设置 -->
+        <el-tooltip content="背景设置" placement="bottom">
+          <span @click="clickToolItem('bgSet')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
-        <!-- 画线 -->
-        <el-tooltip content="添加链路" placement="bottom">
-          <span
-            @click="clickToolItem('addEdge')"
-            class="tools-item"
-            :class="activeType === 'addEdge' && 'active'"
-          >
-            <hite-svg-theme icon="#icon-huaxian" />
+
+        <!-- 告警设置 -->
+        <el-tooltip content="告警设置" placement="bottom">
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <hite-select
+                  popper-class="alarmtypes"
+                  v-model="toolConfig.alarmLevel"
+                >
+                  <el-option
+                    v-for="(item, index) in alarmTypes"
+                    :key="item.class"
+                    :class="item.class"
+                    :value="item.level"
+                    :label="item.text"
+                  >
+                  </el-option>
+                </hite-select>
+              </div>
+              <hite-svg-theme slot="reference" :icon="'#icon-gaojingxiaoguo'" />
+            </el-popover>
           </span>
         </el-tooltip>
-        <!-- 删除 -->
-        <el-tooltip content="删除" placement="bottom">
-          <span @click="clickToolItem('delete')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-shanchu'" />
+
+        <!-- 卡片风格 -->
+        <el-tooltip content="图元风格" placement="bottom">
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
+                  <span class="icon">
+                    <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
+                  </span>
+                  <span class="label">经典风格</span>
+                </p>
+                <p class="node-style" @click="clickToolItem('nodeStyleCard')">
+                  <span class="icon">
+                    <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
+                  </span>
+                  <span class="label">卡片风格</span>
+                </p>
+              </div>
+              <svg-icon
+                slot="reference"
+                icon-class="topo-tools-card"
+                style="width: 22px; height: 22px"
+              />
+            </el-popover>
           </span>
+        </el-tooltip>
+
+        <!-- 下标（文字）颜色 -->
+        <el-tooltip content="下标颜色" placement="bottom">
+          <el-color-picker
+            class="color-picker"
+            v-model="toolConfig.labelColor"
+            @change="activeChangeColor"
+            show-alpha
+          ></el-color-picker>
         </el-tooltip>
       </fragment>
+
       <!-- 排列方式 -->
+      <el-divider class="tools-divider" direction="vertical"></el-divider>
       <el-tooltip content="排列方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
@@ -131,48 +177,46 @@
         </span>
       </el-tooltip>
 
+      <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
-        <!-- 背景设置 -->
-        <el-tooltip content="背景设置" placement="bottom">
-          <span @click="clickToolItem('bgSet')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
+        <el-tooltip
+          content="添加物理图元"
+          placement="bottom"
+          v-if="graphOptions.name !== 'whole_network_topology'"
+        >
+          <span @click="clickToolItem('addPhyNode')" class="tools-item">
+            <hite-svg-theme icon="#icon-tianjiajiedian" />
+          </span>
+        </el-tooltip>
+        <el-tooltip content="添加示意图元" placement="bottom">
+          <span
+            class="tools-item"
+            @dragstart="dragStartElement('virtualNode')"
+            @dragend="dragEndElement"
+            draggable="true"
+          >
+            <hite-svg-theme icon="#icon-tianjiashiyituyuan" />
           </span>
         </el-tooltip>
 
-        <!-- 下标（文字）颜色 -->
-        <el-tooltip content="下标颜色" placement="bottom">
-          <el-color-picker
-            class="color-picker"
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            show-alpha
-          ></el-color-picker>
+        <el-tooltip content="添加组" placement="bottom">
+          <span
+            @dragstart="dragStartElement('combo')"
+            @dragend="dragEndElement"
+            class="tools-item"
+            draggable="true"
+          >
+            <hite-svg-theme :icon="'#icon-zu'" />
+          </span>
         </el-tooltip>
-
-        <!-- 卡片风格 -->
-        <el-tooltip content="图元风格" placement="bottom">
-          <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
-              <div class="topo-tools-align-type-style">
-                <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
-                  <span class="icon">
-                    <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
-                  </span>
-                  <span class="label">经典风格</span>
-                </p>
-                <p class="node-style" @click="clickToolItem('nodeStyleCard')">
-                  <span class="icon">
-                    <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
-                  </span>
-                  <span class="label">卡片风格</span>
-                </p>
-              </div>
-              <svg-icon
-                slot="reference"
-                icon-class="topo-tools-card"
-                style="width: 22px; height: 22px"
-              />
-            </el-popover>
+        <!-- 画线 -->
+        <el-tooltip content="添加链路" placement="bottom">
+          <span
+            @click="clickToolItem('addEdge')"
+            class="tools-item"
+            :class="activeType === 'addEdge' && 'active'"
+          >
+            <hite-svg-theme icon="#icon-huaxian" />
           </span>
         </el-tooltip>
 
@@ -187,7 +231,29 @@
             />
           </span>
         </el-tooltip>
-        <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
+
+        <!-- 删除 -->
+        <el-tooltip content="删除" placement="bottom">
+          <span @click="clickToolItem('delete')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-shanchu'" />
+          </span>
+        </el-tooltip>
+        <!-- 图元下标 -->
+        <el-tooltip content="图元下标" placement="bottom">
+          <span @click="clickToolItem('nodeLabel')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-tuyuanxiabiao'" />
+          </span>
+        </el-tooltip>
+
+        <!-- 链路下标 -->
+        <el-tooltip content="链路下标" placement="bottom">
+          <span @click="clickToolItem('edgeLabel')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-lianluxiabiao'" />
+          </span>
+        </el-tooltip>
+
+
+        <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
           <el-badge
             :value="diffs"
             :max="99"
@@ -203,32 +269,7 @@
               />
             </span>
           </el-badge>
-        </el-tooltip>
-        <!--
-
-        <!-- 告警设置 -->
-        <el-tooltip content="告警设置" placement="bottom">
-          <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
-              <div class="topo-tools-align-type-style">
-                <hite-select
-                  popper-class="alarmtypes"
-                  v-model="toolConfig.alarmLevel"
-                >
-                  <el-option
-                    v-for="(item, index) in alarmTypes"
-                    :key="item.class"
-                    :class="item.class"
-                    :value="item.level"
-                    :label="item.text"
-                  >
-                  </el-option>
-                </hite-select>
-              </div>
-              <hite-svg-theme slot="reference" :icon="'#icon-gaojingxiaoguo'" />
-            </el-popover>
-          </span>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
@@ -249,21 +290,10 @@
           icon="el-icon-search"
         ></el-button>
       </el-autocomplete>
-      <!-- <el-input
-        placeholder="关键词搜索"
-        v-model="searchLabel"
-        @change="clickToolItem('search')"
-      >
-        <el-button
-          @click="clickToolItem('search')"
-          slot="append"
-          icon="el-icon-search"
-        ></el-button>
-      </el-input> -->
     </div>
 
     <!-- left -->
-    <transition name="panel-left">
+    <!-- <transition name="panel-left">
       <div class="add-list" v-show="showAddList">
         <el-tooltip content="图元" placement="right">
           <span
@@ -276,8 +306,8 @@
           </span>
         </el-tooltip>
 
-        <!-- <el-divider class="add-item-divider"></el-divider> -->
-        <!--
+        <el-divider class="add-item-divider"></el-divider>
+
         <el-tooltip content="集群" placement="right">
           <span
             @dragstart="dragStartElement('cluster')"
@@ -289,7 +319,7 @@
               <use xlink:href="#icon-jiqun"></use>
             </svg>
           </span>
-        </el-tooltip> -->
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
 
@@ -304,19 +334,19 @@
           </span>
         </el-tooltip>
 
-        <!-- <el-divider class="add-item-divider"></el-divider> -->
-        <!-- <el-tooltip content="子图" placement="right">
+        <el-divider class="add-item-divider"></el-divider>
+        <el-tooltip content="子图" placement="right">
           <span
-            @dragstart="dragStartElement('subgraph')"
+            @dragstart="dragStartElement('virtualNode')"
             @dragend="dragEndElement"
             class="add-item"
             draggable="true"
           >
             <hite-svg-theme :icon="'#icon-jiqun1'" />
           </span>
-        </el-tooltip> -->
+        </el-tooltip>
       </div>
-    </transition>
+    </transition> -->
   </div>
 </template>
 
@@ -328,6 +358,7 @@ export default {
   props: {
     topoConfig: {},
     graph: {},
+    graphOptions: {},
   },
   data() {
     return {

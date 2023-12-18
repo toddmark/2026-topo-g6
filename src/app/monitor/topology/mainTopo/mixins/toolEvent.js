@@ -12,7 +12,7 @@ export default {
 
     /**
      *
-     * @param {*} this 拓扑图 Vue 实例
+     * @param {*} this 拓扑图 mainTopo Vue 实例
      * @param {*} topoToolVue 工具栏 Vue 实例
      * @param {*} type 按钮类型
      * @returns
@@ -59,9 +59,12 @@ export default {
           this.save();
           break;
 
-        case "addNode":
-          topoToolVue.showAddList = !topoToolVue.showAddList;
-          // this.$emit("emitToolsClick", "addNode");
+        // case "addNode":
+        //   topoToolVue.showAddList = !topoToolVue.showAddList;
+        //   // this.$emit("emitToolsClick", "addNode");
+        //   break;
+        case "addPhyNode":
+          this.$refs['addPhyNode'].visible = true;
           break;
         case "addEdge":
           this.addEdge(topoToolVue.activeType === "addEdge");
@@ -138,11 +141,11 @@ export default {
               type: 'dagre',
               nodesep: 100,
               ranksep: 2000,
-              controlPoints:true
+              controlPoints: true
             },
             "grid": {
               type: 'grid',
-              begin: [ 0, 0 ], 
+              begin: [0, 0],
               nodeSize: 150,
               preventOverlap: true,
               preventOverlapPadding: 600
@@ -162,7 +165,7 @@ export default {
               edgeStrength: 1,
               preventOverlap: true,
               nodeSize: 600,
-              animate:true,
+              animate: true,
               gravity: 100
             },
             "forceAtlas2": {
@@ -217,7 +220,7 @@ export default {
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
         case "syncSet":
-          this.$refs["syncSetDialog"].visible = true;
+          // this.$refs["syncSetDialog"].visible = true;
           break;
         case "sync":
           this.$refs["syncDialog"].visible = true;

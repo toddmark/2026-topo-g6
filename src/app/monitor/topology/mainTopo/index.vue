@@ -7,6 +7,7 @@
       v-bind="$attrs"
       :topoConfig="config"
       :graph="graph"
+      :graphOptions="graphOptions"
     />
     <div class="topo-graph">
       <div
@@ -23,8 +24,8 @@
     />
 
     <!-- 弹窗组件 -->
-    <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
-    <SyncVue
+    <!-- <SyncSetVue ref="syncSetDialog" v-model="syncSet" /> -->
+    <!-- <SyncVue
       ref="syncDialog"
       :id="currentTopoId"
       :topoKit="{
@@ -33,13 +34,15 @@
         topoConfig: this.config,
       }"
       @add="setDiffCount"
-    />
+    /> -->
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
       @renderFloatImg="renderFloatImg"
       @renderBackgroundImg="renderBackgroundImg"
     />
+    <AddPhyNode ref="addPhyNode" />
+
     <hite-beeper
       type="websocket"
       topics="topology_alarm"
@@ -57,10 +60,12 @@
 import G6 from "@antv/g6";
 
 //组件
+import AddPhyNode from "../childComps/AddPhyNode.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
-import SyncSetVue from "../childComps/sync/config.vue";
-import SyncVue from "../childComps/sync/sync.vue";
+// !abandon
+// import SyncSetVue from "../childComps/sync/config.vue";
+// import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
@@ -122,9 +127,10 @@ export default {
   components: {
     TopoTool,
     RightAttrBox,
-    SyncSetVue,
-    SyncVue,
+    // SyncSetVue,
+    // SyncVue,
     BackgroundSetVue,
+    AddPhyNode,
   },
   data() {
     return {
@@ -135,14 +141,15 @@ export default {
       // topo接口数据，没有放在一个对象里，按功能拆分
       config: { ...originConfigInit },
       topoData: { edges: [], combos: [], nodes: [] },
-      syncSet: {
-        syncAll: false,
-        syncElement: false,
-        syncLine: false,
-        syncRule: [],
-      },
+      // syncSet: {
+      //   syncAll: false,
+      //   syncElement: false,
+      //   syncLine: false,
+      //   syncRule: [],
+      // },
       unSaveChange: false,
       renderBackgroundImgStyle: null,
+      graphOptions: {},
     };
   },
 
@@ -212,13 +219,14 @@ export default {
       );
       // }
 
-      const { syncAll, syncElement, syncLine, syncRule } = data;
-      this.syncSet = {
-        syncAll,
-        syncElement,
-        syncLine,
-        syncRule,
-      };
+      const { syncAll, syncElement, syncLine, syncRule, name } = data;
+      this.graphOptions = { name };
+      // this.syncSet = {
+      //   syncAll,
+      //   syncElement,
+      //   syncLine,
+      //   syncRule,
+      // };
 
       this.graphTitle = data.label + this.graphTitle;
 
@@ -503,7 +511,7 @@ export default {
         config: this.config,
         elements: [],
         lines: [],
-        ...this.syncSet,
+        // ...this.syncSet,
       };
 
       const nodes = this.graph.getNodes();
@@ -613,36 +621,37 @@ export default {
           this.graph.fitView(20);
         }, 1000);
       }
-      if (
-        this.syncSet != null &&
-        this.syncSet.syncElement == true &&
-        this.syncSet.syncAll != true &&
-        this.syncSet.syncRule != null &&
-        this.syncSet.syncRule.length > 0
-      ) {
-        const nodes = this.graph.getNodes();
-        let ids = [];
-        for (let node of nodes) {
-          if (
-            node._cfg != null &&
-            node._cfg.model != null &&
-            node._cfg.model.resourceId != null
-          ) {
-            ids.push(node._cfg.model.resourceId);
-          }
-        }
-        countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
-          .then((res) => {
-            if (res.status == 200) {
-              this.$refs["topoTool"].diffs = res.data;
-            } else {
-              this.$error("读取失败", res);
-            }
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      }
+      // !abandon
+      // if (
+      //   this.syncSet != null &&
+      //   this.syncSet.syncElement == true &&
+      //   this.syncSet.syncAll != true &&
+      //   this.syncSet.syncRule != null &&
+      //   this.syncSet.syncRule.length > 0
+      // ) {
+      //   const nodes = this.graph.getNodes();
+      //   let ids = [];
+      //   for (let node of nodes) {
+      //     if (
+      //       node._cfg != null &&
+      //       node._cfg.model != null &&
+      //       node._cfg.model.resourceId != null
+      //     ) {
+      //       ids.push(node._cfg.model.resourceId);
+      //     }
+      //   }
+      //   countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
+      //     .then((res) => {
+      //       if (res.status == 200) {
+      //         this.$refs["topoTool"].diffs = res.data;
+      //       } else {
+      //         this.$error("读取失败", res);
+      //       }
+      //     })
+      //     .catch((err) => {
+      //       console.log(err);
+      //     });
+      // }
     },
 
     updateNodeInfo(nodeData) {

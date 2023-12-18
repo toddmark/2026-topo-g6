@@ -61,8 +61,8 @@ const updateStatus = (status, instances) => {
 }
 
 const pageResource = (config, ignore) => {
+  let model = JSON.parse(JSON.stringify(config));
   if(ignore != null && ignore.length > 0){
-    let model = JSON.parse(JSON.stringify(config));
     let filters = [filterUtils.newFilter("id", "N_I", ignore)];
     filters.push(filterUtils.newFilter("metaClass", "N_I", "Link,SubNet"));
     model.filters = this.__andFilters(model.filters, filters);
@@ -91,7 +91,7 @@ const listResourceLinks = (resources) => {
       }
     }
   }
-  
+
   model.filters.push(filterUtils.newFilter("fromId", "IN", ids, "OR"));
   model.filters.push(filterUtils.newFilter("toId", "IN", ids, "OR"));
 

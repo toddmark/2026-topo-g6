@@ -196,7 +196,7 @@ export default {
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},
-            isSubgraph: false,
+            isVirtualNode: false,
           },
           height: 50,
           img: this.__getResourceIcon(resource),

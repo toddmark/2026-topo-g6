@@ -109,7 +109,7 @@ export const topoNodeData = {
     tipInfo: [],
     contextMenuInfo: [],
     performance: {},
-    isSubgraph: false,
+    isVirtualNode: false,
   },
   // "name": "string",
   // "parentId": 0,

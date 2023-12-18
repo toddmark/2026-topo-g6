@@ -70,7 +70,7 @@
         </hite-form-item>
       </el-collapse-item>
       <fragment
-        v-if="!form.config.isSubgraph && currentNode.label !== '全网拓扑'"
+        v-if="!form.config.isVirtualNode && currentNode.label !== '全网拓扑'"
       >
         <el-collapse-item title="资源信息" name="2">
           <hite-form-item label="关联资源" iStyle=".">
@@ -122,17 +122,17 @@
         </el-collapse-item>
       </fragment>
 
-      <!-- 子团编辑逻辑 -->
-      <fragment v-else-if="form.config.isSubgraph">
+      <!-- 示意图元编辑逻辑 -->
+      <fragment v-else-if="form.config.isVirtualNode">
         <el-collapse-item title="资源信息" name="2">
-          <hite-form-item label="关联子图" iStyle=".">
+          <hite-form-item label="拓扑图" iStyle=".">
             <el-input
               placeholder="请选择"
               readonly
-              v-model="form.config.subgraph.label"
+              v-model="form.config.virtualNode.label"
             >
               <template slot="append">
-                <div class="append-icon" @click="subgraphDialog = true">
+                <div class="append-icon" @click="virtualNodeDialog = true">
                   <i class="iconfont" style="font-size: 16px; color: #39adff"
                     >&#xe693;</i
                   >
@@ -141,20 +141,20 @@
             </el-input>
             <el-dialog
               title="关联子图"
-              :visible.sync="subgraphDialog"
+              :visible.sync="virtualNodeDialog"
               width="40%"
             >
               <el-tree
-                ref="subgraphTree"
+                ref="virtualNodeTree"
                 :check-strictly="true"
                 show-checkbox
-                :data="subgraphTreeData"
+                :data="virtualNodeTreeData"
                 node-key="treeId"
-                @check="subgraphTreeCheck"
-                :default-checked-keys="subgraphDefaultCheckedKeys"
+                @check="virtualNodeTreeCheck"
+                :default-checked-keys="virtualNodeDefaultCheckedKeys"
               ></el-tree>
               <span slot="footer" class="dialog-footer">
-                <el-button type="primary" @click="subgraphDialog = false"
+                <el-button type="primary" @click="virtualNodeDialog = false"
                   >关闭</el-button
                 >
               </span>
@@ -202,16 +202,16 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
-          isSubgraph: false,
-          subgraph: {},
+          isvirtualNode: false, // 是否示意图元
+          virtualNode: {},
           performance: {},
           tipInfo: [],
           contextMenuInfo: [],
         },
       },
-      subgraphTreeData: [],
-      subgraphDefaultCheckedKeys: [],
-      subgraphDialog: false,
+      virtualNodeTreeData: [],
+      virtualNodeDefaultCheckedKeys: [],
+      virtualNodeDialog: false,
       rightMenuTreeData: [
         {
           id: 1,
@@ -259,18 +259,18 @@ export default {
 
         const { config } = this.form;
         // 处理子图逻辑
-        if (config.subgraph) {
-          const { id, isLeaf } = config.subgraph;
-          this.subgraphDefaultCheckedKeys = [`${id}-${isLeaf}`];
+        if (config.virtualNode) {
+          const { id, isLeaf } = config.virtualNode;
+          this.virtualNodeDefaultCheckedKeys = [`${id}-${isLeaf}`];
         } else {
-          config.subgraph = {};
+          config.virtualNode = {};
         }
 
         if (config.contextMenuInfo.length > 0) {
           this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
 
-        if (config.isSubgraph) {
+        if (config.isvirtualNode) {
           this.getCategoryTree();
         }
       } else {
@@ -340,14 +340,14 @@ export default {
           };
           resortTree(res.data, 0);
 
-          this.subgraphTreeData = res.data;
+          this.virtualNodeTreeData = res.data;
         }
       });
     },
 
-    subgraphTreeCheck(data, { checkedNodes, checkedKeys }) {
-      this.$refs.subgraphTree.setCheckedNodes([data]);
-      this.form.config.subgraph = {
+    virtualNodeTreeCheck(data, { checkedNodes, checkedKeys }) {
+      this.$refs.virtualNodeTree.setCheckedNodes([data]);
+      this.form.config.virtualNode = {
         id: data.id,
         isLeaf: data.isLeaf,
         label: data.label,
