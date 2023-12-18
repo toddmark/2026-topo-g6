@@ -6,11 +6,11 @@
           <div class="log-div">
             <svg-icon
               icon-class="hite-logo"
-              style="width: 44px; height: 20px; vertical-align: middle;"
-              class-name="app-logo"
+              style="width: 38px; height: 39px; vertical-align: middle;"
+              class-name="hite-logo"
             />
           </div>
-          <span>工业智能网管软件</span>
+          <span>海得工业智能网管软件</span>
         </div>
         <div class="header_menu">
           <div
@@ -165,22 +165,20 @@
     display: flex;
     width: 320px;
     height: 48px;
-    padding-left: 17px;
+    padding-left: 10px;
     padding-right: 12px;
     .log-div {
       line-height: 46px;
     }
 
     span {
-      // width: 144px;
       overflow-wrap: break-word;
-      // color: rgba(255, 255, 255, 1);
-      color: var(--menu-text);
+      color: var(--index-logo-text-color);
       font-size: 20px;
       text-align: right;
       white-space: nowrap;
       line-height: 48px;
-      margin-left: 8px;
+      margin-left: 6px;
       font-weight: 600;
     }
   }
@@ -198,11 +196,7 @@
       padding-right: 30px;
       min-width: 50px;
       cursor:pointer;
-      //cwt22.12.5修改的地方
-      &:hover{
-        // background: #393F50;
-        // color:#FFFFFF;
-      }
+      box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
       // span是字体位置
       span {
         height: 48px;
