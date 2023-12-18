@@ -296,7 +296,7 @@
     },
     {
       "name": "resourceShow",
-      "path": "show/:template/:meta/:id",
+      "path": "show/:meta/:id",
       "url": "resource/db/show.vue",
       "title": "资源展示"
     }
