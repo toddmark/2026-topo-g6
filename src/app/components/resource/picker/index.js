@@ -269,6 +269,16 @@ export default {
     loadPage(config) {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
+      
+      console.log(this.value);
+      if(this.value != null){
+        if(Array.isArray(this.value) && this.value.length > 0){
+          filters.push(this.__newFilter("id", "N_I", this.value));
+        }else{
+          filters.push(this.__newFilter("id", "N_I", [this.value]));
+        }
+      }
+
       if(this.ignore != null && this.ignore.length > 0){
         filters.push(this.__newFilter("metaClass", "N_I", this.ignore));
       }

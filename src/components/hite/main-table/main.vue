@@ -130,7 +130,7 @@
     </div>
     <div class="pagination">
       <el-pagination :key="$$random" ref="pagination" :page-sizes="$$pageSizes" :layout="paginationBrief?'total, sizes, prev, pager, next':'total, sizes, prev, pager, next, jumper'"
-            :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
+            :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total" hide-on-single-page
           @size-change="onSizeChange" @current-change="onPageNumChange" style="position: absolute;" popper-class="select_bottom">
       </el-pagination>
     </div>

@@ -106,7 +106,7 @@
     <div class="pagination">
       <el-pagination ref="pagination" :page-sizes="$$pageSizes" layout="total, sizes, prev, pager, next, jumper"
             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
-          @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom">
+          @size-change="onSizeChange" @current-change="onPageNumChange" popper-class="select_bottom" hide-on-single-page>
       </el-pagination>
     </div>
     <hite-beeper v-if="config.refresh != null" :type="config.refresh.type" :timeout="config.refresh.timeout" :topics="config.refresh.topics"
