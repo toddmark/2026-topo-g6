@@ -662,6 +662,9 @@ aside {
     flex: 1;
     overflow: auto;
     border-bottom: 1px solid var(--static-table-wrapper-border-color);
+    &.hide-bottom-border {
+      border-bottom: 0 none;
+    }
     .content {
       padding: 24px 79px 0px 20px;
     }
