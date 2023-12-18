@@ -805,7 +805,8 @@ export default {
         description: "",
         updatedTime: "",
         indicators: [],
-        detectors: []
+        detectors: [],
+        onlineConfig: {comparison: "EQ", indicator: "ip_status", indicatorItem: "alive", params: "1"}
       }
       this.alarmRulePage = {}
       this.formJson = JSON.stringify(this.form)
