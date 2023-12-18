@@ -6,6 +6,48 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38604279",
+      "name": "置顶",
+      "font_class": "zhiding",
+      "unicode": "e66d",
+      "unicode_decimal": 58989
+    },
+    {
+      "icon_id": "38604276",
+      "name": "置底",
+      "font_class": "zhidi",
+      "unicode": "e66e",
+      "unicode_decimal": 58990
+    },
+    {
+      "icon_id": "38604278",
+      "name": "上移一层",
+      "font_class": "shangyiyiceng",
+      "unicode": "e670",
+      "unicode_decimal": 58992
+    },
+    {
+      "icon_id": "38604277",
+      "name": "下移一层",
+      "font_class": "xiayiyiceng",
+      "unicode": "e672",
+      "unicode_decimal": 58994
+    },
+    {
+      "icon_id": "38600309",
+      "name": "链路下标",
+      "font_class": "lianluxiabiao",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "38600209",
+      "name": "图元下标",
+      "font_class": "tuyuanxiabiao",
+      "unicode": "e66b",
+      "unicode_decimal": 58987
+    },
+    {
       "icon_id": "38516433",
       "name": "告警效果-气泡",
       "font_class": "gaojingxiaoguo-qipao",
