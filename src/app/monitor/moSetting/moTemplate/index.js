@@ -276,9 +276,9 @@ export default {
       formJson: '',
       nodeId: null,
       copyVisible: false,
-      onlineValues: [],
-      onlineComparison: '',
-      onlineParams: '',
+      onlineValues: ['ip_status', 'alive'],
+      onlineComparison: 'EQ',
+      onlineParams: '1',
       catIntervalOptions: [{
         label: '--',
         value: 0
@@ -507,9 +507,9 @@ export default {
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.onlineValues = []
-          this.onlineComparison = ''
-          this.onlineParams = ''
+          this.onlineValues = ['ip_status', 'alive']
+          this.onlineComparison = 'EQ'
+          this.onlineParams = '1'
           if(this.form.onlineConfig != null) {
             this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
             this.onlineComparison = this.form.onlineConfig.comparison
@@ -547,9 +547,9 @@ export default {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
-            this.onlineValues = []
-            this.onlineComparison = ''
-            this.onlineParams = ''
+            this.onlineValues = ['ip_status', 'alive']
+            this.onlineComparison = 'EQ'
+            this.onlineParams = '1'
             if(this.form.onlineConfig != null) {
               this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
               this.onlineComparison = this.form.onlineConfig.comparison
@@ -583,10 +583,6 @@ export default {
               this.showIndicatorTable = true
             }
             this.form.id = null
-            this.onlineValues = []
-            this.onlineComparison = ''
-            this.onlineParams = ''
-            this.oriId = null
             this.toAdd()
           }
         } else {
@@ -791,6 +787,7 @@ export default {
       })
     },
     toAdd() {
+      this.oriId = null
       if(this.form.id != null && this.form.id != '') {
         this.oriId = this.form.id
       }
@@ -806,8 +803,11 @@ export default {
         updatedTime: "",
         indicators: [],
         detectors: [],
-        onlineConfig: {comparison: "EQ", indicator: "ip_status", indicatorItem: "alive", params: "1"}
+        onlineConfig: {}
       }
+      this.onlineValues = ['ip_status', 'alive']
+      this.onlineComparison = 'EQ'
+      this.onlineParams = '1'
       this.alarmRulePage = {}
       this.formJson = JSON.stringify(this.form)
       this.$nextTick(() => {
