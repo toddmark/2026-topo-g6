@@ -63,7 +63,7 @@ export default {
       currentPageSelected: 1,
       totalCountSelected: 0,
       pageSizesSelected: [15, 30, 50, 100],
-      pageSizeSelected: 8,
+      pageSizeSelected: 15,
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",

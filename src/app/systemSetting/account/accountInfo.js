@@ -30,7 +30,7 @@ export default {
       currentPageSelected: 1,
       totalCountSelected: 0,
       pageSizesSelected: [15, 30, 50, 100],
-      pageSizeSelected: 8,
+      pageSizeSelected: 15,
       tableConfigSelected: {
         selectMode: "null",
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },

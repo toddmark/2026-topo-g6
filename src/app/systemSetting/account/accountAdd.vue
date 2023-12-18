@@ -135,7 +135,7 @@
                     </hite-static-table>
                   </div>
                 </hite-form-item>
-                <div class="pagination">
+                <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
                   <el-pagination
                     @size-change="handleSizeChangeSelected"
                     @current-change="handleCurrentChangeSelected"
