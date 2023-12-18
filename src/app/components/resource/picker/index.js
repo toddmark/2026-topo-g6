@@ -15,6 +15,8 @@ export default {
       require: true
     },
     ignore:{
+      require: false,
+      default: "Link,Subnet"
     },
     multiple: {
       type: Boolean,
