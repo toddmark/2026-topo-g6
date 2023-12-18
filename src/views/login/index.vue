@@ -3,7 +3,7 @@
     <div class="login-logo">
       <svg-icon
         icon-class="logo"
-        style="width: 72; height: 33; vertical-align: middle;"
+        style="width: 44px; height: 45px; vertical-align: middle;"
         class-name="logo"
       />
       <span class="logo-name">上海海得工业智能网管软件</span>
