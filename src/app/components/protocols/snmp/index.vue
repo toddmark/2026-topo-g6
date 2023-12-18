@@ -318,10 +318,12 @@ export default {
     handleVisitKeyChange() {
       if (this.config.props.visitKeyItems.protocol == 'snmp') {
         this.config.params.version = 2
+        this.config.params.snmpVersion = "v2c";
         this.config.params.readCommunity = this.config.props.visitKeyItems.parameters.communityRead
         this.config.params.writeCommunity = this.config.props.visitKeyItems.parameters.communityWrite
       } else if (this.config.props.visitKeyItems.protocol == 'snmpv3') {
         this.config.params.version = 3
+        this.config.params.snmpVersion = "3";
         this.config.params.snmpV3Param.userName = this.config.props.visitKeyItems.parameters.username
         this.config.params.snmpV3Param.security = this.config.props.visitKeyItems.parameters.security
         this.config.params.snmpV3Param.authType = this.config.props.visitKeyItems.parameters.authType
