@@ -18,6 +18,9 @@ export default {
       require: false,
       default: "Link,Subnet"
     },
+    filters: {
+      required: false,
+    },
     multiple: {
       type: Boolean,
       require: false,
@@ -265,8 +268,22 @@ export default {
     },
     loadPage(config) {
       let model = JSON.parse(JSON.stringify(config));
+      let filters = [];
       if(this.ignore != null && this.ignore.length > 0){
-        let filters = [this.__newFilter("metaClass", "N_I", this.ignore)];
+        filters.push(this.__newFilter("metaClass", "N_I", this.ignore));
+      }
+
+      if(this.filters != null){
+        if(Array.isArray(this.filters)){
+          for(let f of this.filters){
+            f.condition = "AND";
+            filters.push(f);
+          }
+        }else{
+          filters.push(this.filters);
+        }
+      }
+      if(filters.length > 0){
         model.filters = this.__andFilters(model.filters, filters);
       }
 
