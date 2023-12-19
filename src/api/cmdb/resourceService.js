@@ -30,12 +30,12 @@ const update = (data) => {
 
 const updateTemplate = (template, instances) => {
   let data = [];
-  if(Array.isArray(instances)){
-    for(let instance of instances){
-      data.push({id: instance.id, column: "monitorTemplate", value: template});
+  if (Array.isArray(instances)) {
+    for (let instance of instances) {
+      data.push({ id: instance.id, column: "monitorTemplate", value: template });
     }
-  }else{
-    data.push({id: instances.id, column: "monitorTemplate", value: template});
+  } else {
+    data.push({ id: instances.id, column: "monitorTemplate", value: template });
   }
   return cmdbRequest({
     url: '/api/v1/resource/object/updateColumn',
@@ -46,12 +46,12 @@ const updateTemplate = (template, instances) => {
 
 const updateStatus = (status, instances) => {
   let data = [];
-  if(Array.isArray(instances)){
-    for(let instance of instances){
-      data.push({id: instance.id, column: "monitorState", value: status});
+  if (Array.isArray(instances)) {
+    for (let instance of instances) {
+      data.push({ id: instance.id, column: "monitorState", value: status });
     }
-  }else{
-    data.push({id: instances.id, column: "monitorState", value: status});
+  } else {
+    data.push({ id: instances.id, column: "monitorState", value: status });
   }
   return cmdbRequest({
     url: '/api/v1/resource/object/updateColumn',
@@ -61,12 +61,16 @@ const updateStatus = (status, instances) => {
 }
 
 const pageResource = (config, ignore) => {
+  console.log(this)
   let model = JSON.parse(JSON.stringify(config));
-  if(ignore != null && ignore.length > 0){
-    let filters = [filterUtils.newFilter("id", "N_I", ignore)];
-    filters.push(filterUtils.newFilter("metaClass", "N_I", "Link,SubNet"));
-    model.filters = this.__andFilters(model.filters, filters);
+  let filters = [filterUtils.newFilter("metaClass", "N_I", "Link,SubNet")];
+    console.log("🚀 ~ pageResource ~ model.filters:", model.filters)
+  if (ignore != null && ignore.length > 0) {
+    filters.push(filterUtils.newFilter("id", "N_I", ignore));
+    model.filters = filterUtils.__andFilters(model.filters, filters);
   }
+    console.log("🚀 ~ pageResource ~ model.filters:", model.filters)
+  model.metaClass = "Resource"
   return cmdbRequest({
     url: '/api/v1/resource/object/page',
     method: 'post',
@@ -78,15 +82,15 @@ const listResourceLinks = (resources) => {
   let model = {
     metaClass: "Link",
     filters: [],
-    pageSize:9999
+    pageSize: 9999
   }
 
   let ids = [];
-  for(let resource of resources){
-    if(resource != null){
-      if(typeof resource === "object" && resource.id != null){
+  for (let resource of resources) {
+    if (resource != null) {
+      if (typeof resource === "object" && resource.id != null) {
         ids.push(resource.id);
-      }else{
+      } else {
         ids.push(resource);
       }
     }

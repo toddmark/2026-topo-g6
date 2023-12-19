@@ -308,10 +308,8 @@ export default {
         item.toBack();
         const name = evt.target.get("name");
         const { id } = item.getModel();
-        if (name === "edit-text-shape") {
-          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-          this.editId = id;
-
+        if (name === "combo-marker-shape") {
+          this.graph.collapseExpandCombo(item);
           // 点击编辑不要选中
           setTimeout(() => {
             item.setState("selected", false);
@@ -321,6 +319,11 @@ export default {
 
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
+        const { config, collapsed, id } = item.getModel();
+        if (this.$refs["topoTool"].isEdit) {
+          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+          this.editId = id;
+        }
         this.sortLayerOrder(() => {
           // http://192.168.7.24:8585/browse/NMS2-963
           // this.graph.emit('afterrender');

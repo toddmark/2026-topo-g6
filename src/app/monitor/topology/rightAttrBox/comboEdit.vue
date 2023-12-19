@@ -43,7 +43,7 @@
             @change="updateNodeInfo"
             ref="imgSetting"
             v-model="form.collapsedImgUrl"
-            :wh="50"
+            :wh="32"
             :category="form.resourceClass"
             :popoverWidth="290"
           >
@@ -52,6 +52,7 @@
         <hite-form-item label="图片大小" iStyle=".">
           <el-slider
             v-model="form.collapsedSubstituteIcon.width"
+            class="topo-edit-slider"
             @change="updateNodeInfo"
             :min="50"
             :max="100"

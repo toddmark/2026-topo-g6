@@ -38,10 +38,10 @@ export default {
             router: { name: "syslogDetail", params: "id" },
           },
           {
-            name: "level",
+            name: "metaClass",
             label: "等级",
             width: 80,
-            type: "enum",
+            type: "meta",
           },
           {
             name: "type",

@@ -317,7 +317,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            "collapse-expand-combo",
+            // "collapse-expand-combo",
           ],
           editNode: [
             "drag-canvas",
@@ -333,7 +333,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            "collapse-expand-combo",
+            // "collapse-expand-combo",
           ],
           editEdge: [
             "drag-canvas",
@@ -479,6 +479,8 @@ export default {
       if (this.$refs["topoTool"].isEdit) {
         this.graph.setMode("editNode");
         Grid.show();
+      } else {
+        Grid.hide();
       }
 
       // floatimg

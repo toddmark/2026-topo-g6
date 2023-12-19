@@ -4,6 +4,27 @@ const TopoCombo = (options) => {
   const { toolRef, labelColor } = options;
   let lastImgSrc = "";
 
+  const collapseIcon = (x, y, r) => {
+    return [
+      ['M', x - r, y],
+      ['a', r, r, 0, 1, 0, r * 2, 0],
+      ['a', r, r, 0, 1, 0, -r * 2, 0],
+      ['M', x - r + 4, y],
+      ['L', x - r + 2 * r - 4, y],
+    ];
+  };
+  const expandIcon = (x, y, r) => {
+    return [
+      ['M', x - r, y],
+      ['a', r, r, 0, 1, 0, r * 2, 0],
+      ['a', r, r, 0, 1, 0, -r * 2, 0],
+      ['M', x - r + 4, y],
+      ['L', x - r + 2 * r - 4, y],
+      ['M', x - r + r, y - r + 4],
+      ['L', x, y + r - 4],
+    ];
+  };
+
   G6.registerCombo(
     'topo-combo', {
     drawShape(cfg, group) {
@@ -25,7 +46,20 @@ const TopoCombo = (options) => {
         draggable: true,
         name: 'combo-keyShape', // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
       });
-
+      const marker = group.addShape('marker', {
+        attrs: {
+          ...style,
+          fill: '#fff',
+          opacity: 1,
+          x: style.width / 2 + 10,
+          y: 0,
+          r: 10,
+          symbol: cfg.collapsed ? expandIcon : collapseIcon,
+        },
+        draggable: true,
+        // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+        name: 'combo-marker-shape',
+      });
       return rect;
     },
 
@@ -37,43 +71,45 @@ const TopoCombo = (options) => {
       // Find the marker shape in the graphics group of the Combo
       const style = this.getShapeStyle(cfg);
       const group = combo.get('group');
-      const editTextStyle = {
-        x: style.width / 2 + 4,
-        y: 0
-      }
+
+      // const editTextStyle = {
+      //   x: style.width / 2 + 4,
+      //   y: 0
+      // }
       // 在该 Combo 的图形分组根据 name 找到编辑按钮
-      const editText = group.find((ele) => ele.get('name') === 'edit-text-shape');
-      // Update the position of the right circle
-      if (cfg.collapsed || !toolRef.isEdit) {
-        group.removeChild(editText);
-      } else {
-        if (!editText) {
-          group.addShape('text', {
-            attrs: {
-              text: '编辑',
-              // x: cfg.style.width / 2 + cfg.padding[1],
-              // y: (cfg.padding[2] - cfg.padding[0]) / 2,
-              x: editTextStyle.x,
-              y: editTextStyle.y,
-              fontSize: 12,
-              fill: '#1e6bc5',
-              cursor: "pointer",
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'edit-text-shape',
-          });
-        } else {
-          editText.attr({
-            x: editTextStyle.x,
-            y: editTextStyle.y,
-          });
-        }
-      }
+      // const editText = group.find((ele) => ele.get('name') === 'edit-text-shape');
+      // // Update the position of the right circle
+      // if (cfg.collapsed || !toolRef.isEdit) {
+      //   group.removeChild(editText);
+      // } else {
+      //   if (!editText) {
+      //     group.addShape('text', {
+      //       attrs: {
+      //         text: '编辑',
+      //         // x: cfg.style.width / 2 + cfg.padding[1],
+      //         // y: (cfg.padding[2] - cfg.padding[0]) / 2,
+      //         x: editTextStyle.x,
+      //         y: editTextStyle.y,
+      //         fontSize: 12,
+      //         fill: '#1e6bc5',
+      //         cursor: "pointer",
+      //       },
+      //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+      //       name: 'edit-text-shape',
+      //     });
+      //   } else {
+      //     editText.attr({
+      //       x: editTextStyle.x,
+      //       y: editTextStyle.y,
+      //     });
+      //   }
+      // }
 
       this.updateLabelText(cfg, group);
 
       // 处理编辑态更新折叠状态下的 icon img，width，height 更新逻辑
       this.customUpdateCollapsedIcon(cfg, group);
+
     },
 
     updateLabelText(cfg, group) {
@@ -86,7 +122,7 @@ const TopoCombo = (options) => {
           // visiable: showLabel,
           fill: labelColor,
           // x: 0,
-          y: style.height/2 - 16,
+          y: style.height / 2 - 16,
         });
       }
 
@@ -120,6 +156,17 @@ const TopoCombo = (options) => {
           lastImgSrc = img;
         }
       }
+
+      const style = this.getShapeStyle(cfg);
+      const marker = group.find((ele) => ele.get('name') === 'combo-marker-shape');
+      // Update the marker shape
+      marker.attr({
+        x: cfg.collapsed ? (width / 2 + 10) : (style.width / 2 + 10),
+        y: 0,
+        // The property 'collapsed' in the combo data represents the collapsing state of the Combo
+        // Update the symbol according to 'collapsed'
+        symbol: cfg.collapsed ? expandIcon : collapseIcon,
+      });
     },
 
   }, "rect")

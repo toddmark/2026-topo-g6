@@ -201,4 +201,7 @@ export default {
     }
   }
 }
+.topo-edit-slider {
+  margin-top: -6px;
+}
 </style>

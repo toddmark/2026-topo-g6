@@ -184,7 +184,7 @@
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
         <el-tooltip
-          content="添加物理图元"
+          content="点击添加物理图元"
           placement="bottom"
           v-if="graphOptions.name !== 'whole_network_topology'"
         >
@@ -203,7 +203,7 @@
           </span>
         </el-tooltip>
 
-        <el-tooltip content="添加组" placement="bottom">
+        <el-tooltip content="拖拽添加添加组" placement="bottom">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"

@@ -40,6 +40,7 @@
         </hite-form-item>
         <hite-form-item label="图元尺寸" iStyle=".">
           <el-slider
+            class="topo-edit-slider"
             v-model="form.width"
             @change="updateNodeInfo"
             :min="50"
