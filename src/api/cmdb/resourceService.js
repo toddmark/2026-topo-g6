@@ -61,15 +61,12 @@ const updateStatus = (status, instances) => {
 }
 
 const pageResource = (config, ignore) => {
-  console.log(this)
   let model = JSON.parse(JSON.stringify(config));
   let filters = [filterUtils.newFilter("metaClass", "N_I", "Link,SubNet")];
-    console.log("🚀 ~ pageResource ~ model.filters:", model.filters)
   if (ignore != null && ignore.length > 0) {
     filters.push(filterUtils.newFilter("id", "N_I", ignore));
-    model.filters = filterUtils.__andFilters(model.filters, filters);
   }
-    console.log("🚀 ~ pageResource ~ model.filters:", model.filters)
+  model.filters = filterUtils.andFilters(model.filters, filters);
   model.metaClass = "Resource"
   return cmdbRequest({
     url: '/api/v1/resource/object/page',

@@ -13,6 +13,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [{ name: "appId", label: "标识", width: 350, widthFixed: true },
+        { name: "label", label: "名称", width: 200, widthFixed: true },
         { name: "ip", label: "IP地址", width: 150, widthFixed: true },
         { name: "type", label: "类型", type: "enum", options: [{ value: "sampling", label: "采集器" }, { value: "trap", label: "Trap接收器" }], width: 120, widthFixed: true },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -34,8 +35,11 @@ export default {
         visible: false,
         data: { type: "sampling", ip: "", ipRange: [] },
         rules: {
+          label: [
+            { required: true, message: '名称不能为空', trigger: 'change' }
+          ],
           ipRange: [
-            { required: true, message: '管理网段不能为空', trigger: 'blur' }
+            { required: true, message: '管理网段不能为空', trigger: 'change' }
           ],
         }
       },
@@ -73,10 +77,10 @@ export default {
             if (res.status == 200) {
               this.$refs.table.reloadData();
               this.$success("保存成功");
+              this.closeAdd();
             } else {
               this.$error("保存失败", res);
             }
-            this.closeAdd();
           }).catch(err => {
             this.$error("保存失败", err);
           })

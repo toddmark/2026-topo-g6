@@ -61,9 +61,11 @@ export default {
     },
     close(id){
       this.visible = false;
-      this.$nextTick(() => {
-        this.$emit("done", id);
-      });
+      if(id != null){
+        this.$nextTick(() => {
+          this.$emit("done", id);
+        });
+      }
     },
   },
   watch: {
