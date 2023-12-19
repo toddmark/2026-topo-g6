@@ -1029,7 +1029,7 @@
         flex-direction: column;
         .chart-section {
           flex: 1;
-          padding: 28px 100px;
+          padding: 18px 90px 28px  90px;
           text-align: center;
           .chart-main {
             display: inline-flex;
@@ -1051,7 +1051,7 @@
           }
         }
         .detail-section {
-          padding: 2px 26px;
+          padding: 2px 16px;
         }
       }
       .sum-wrapper-flex-wrapper {
