@@ -118,7 +118,7 @@
         <hite-button type="primary" @click="onFilterSearch">确认搜索</hite-button>
       </div>
     </template>
-    <div :class="['table-content', {'hide-bottom-border': config.total / config.pageSize <= 1}]">
+    <div class="table-content">
       <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
           @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation" @rank-change="rankChange">
           <template v-slot:row="{ row, column, index }">
@@ -128,9 +128,9 @@
           </template>
       </hite-static-table>
     </div>
-    <div class="pagination" v-show="config.total / config.pageSize > 1">
+    <div class="pagination">
       <el-pagination :key="$$random" ref="pagination" :page-sizes="$$pageSizes" :layout="paginationBrief?'total, sizes, prev, pager, next':'total, sizes, prev, pager, next, jumper'"
-            :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total" hide-on-single-page
+            :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
           @size-change="onSizeChange" @current-change="onPageNumChange" style="position: absolute;" popper-class="select_bottom">
       </el-pagination>
     </div>

@@ -421,6 +421,14 @@
       "title": "知识详情"
     }
   ],
+  "knowledge": [
+    {
+      "name": "kbSearchDetail",
+      "path": "detail/:categoryId/:id",
+      "url": "kb/kbSearch/kbSearchDetail.vue",
+      "title": "知识详情"
+    }
+  ],
   "devicePanel": [
     {
       "name": "devicePanelAdd",

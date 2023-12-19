@@ -5,15 +5,8 @@
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
-              <hite-form-item label="采集器" prop="appId" key="appId">
-                <sampling-select v-model="config.params.samplingId"></sampling-select>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
-            <hite-col :span="12">
-              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <hite-input v-model="config.params.ipAddress" maxlength="20" placeholder="请输入" />
+              <hite-form-item label="OID" prop="oid" key="oid">
+                <oid-select v-model="config.params.oid" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -23,41 +16,29 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="OID" prop="oid" key="oid">
-                <oid-select v-model="config.params.oid" />
+              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
+                <ip-picker v-model="config.params.ipAddress" :readonlys="[started, started, started, started]" />
               </hite-form-item>
             </hite-col>
 
-            <el-col :span="12">
-              <hite-form-item label="访问凭据" key="visitKey">
-                <hite-reference :items="config.props.visitKeyItems" paramKey="id" paramLabel="name"
-                  @closeItem="closeVisitKey" placeholder="请选择">
-                  <div class="append-icon" @click="dialogVisitKeyVisible = true">
-                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+            <hite-col :span="12">
+              <hite-form-item label="协议类型" prop="version">
+                <div class="version-wrapper">
+                  <hite-select v-model="config.params.version" :options="versionOpts" />
+                  <div class="visitKey-btn" @click="dialogVisitKeyVisible = true;">
+                    <i class="iconfont">&#xe693;</i>
                   </div>
-                </hite-reference>
-              </hite-form-item>
-            </el-col>
-
-            <hite-col :span="12">
-              <hite-form-item label="版本" prop="version" key="version">
-                <hite-radio-group v-model="config.params.version" :options="versionOpts" />
-              </hite-form-item>
-            </hite-col>
-
-            <hite-col :span="12">
-              <hite-form-item label="获取方式" prop="handlerType" key="handlerType">
-                <hite-radio-group v-model="config.params.handlerType" :options="handlerTypeOpts" />
+                </div>
               </hite-form-item>
             </hite-col>
 
             <template v-if="config.params.version == 3">
-              <el-col :span="12">
+              <hite-col :span="12">
                 <hite-form-item label="用户名" prop="snmpV3Param.userName" key="snmpV3Param.userName">
                   <hite-input v-model="config.params.snmpV3Param.userName" placeholder="请输入" maxlength="50"></hite-input>
                 </hite-form-item>
-              </el-col>
-              <el-col :span="12">
+              </hite-col>
+              <hite-col :span="12">
                 <hite-form-item label="安全级别" prop="snmpV3Param.security" key="snmpV3Param.security">
                   <hite-select v-model="config.params.snmpV3Param.security" :options="[{
                     label: 'auth_nopriv',
@@ -67,8 +48,8 @@
                     value: 3
                   }]"></hite-select>
                 </hite-form-item>
-              </el-col>
-              <el-col :span="12">
+              </hite-col>
+              <hite-col :span="12">
                 <hite-form-item label="认证协议" prop="snmpV3Param.authType" key="snmpV3Param.authType">
                   <hite-select v-model="config.params.snmpV3Param.authType" :options="[{
                     label: 'SHA',
@@ -81,14 +62,14 @@
                     value: 2
                   }]"></hite-select>
                 </hite-form-item>
-              </el-col>
-              <el-col :span="12">
+              </hite-col>
+              <hite-col :span="12">
                 <hite-form-item label="认证密码" prop="snmpV3Param.authPass" key="snmpV3Param.authPass">
                   <hite-input v-model="config.params.snmpV3Param.authPass" placeholder="请输入" maxlength="255"></hite-input>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
               <template v-if="config.params.snmpV3Param.security == 3">
-                <el-col :span="12">
+                <hite-col :span="12">
                   <hite-form-item label="加密协议" prop="snmpV3Param.privType" key="snmpV3Param.privType">
                     <hite-select v-model="config.params.snmpV3Param.privType" :options="[{
                       label: 'DES',
@@ -107,44 +88,44 @@
                       value: 4
                     }]"></hite-select>
                   </hite-form-item>
-                </el-col>
+                </hite-col>
 
-                <el-col :span="12">
+                <hite-col :span="12">
                   <hite-form-item label="加密密码" prop="snmpV3Param.privPass" key="snmpV3Param.privPass">
                     <hite-input v-model="config.params.snmpV3Param.privPass" placeholder="请输入"
                       maxlength="255"></hite-input>
                   </hite-form-item>
-                </el-col>
+                </hite-col>
               </template>
             </template>
 
             <template v-if="config.params.handlerType == 4">
-              <el-col :span="12">
+              <hite-col :span="12">
                 <hite-form-item label="数据类型" prop="snmpSetParam.dataType" key="snmpSetParam.dataType">
                   <hite-select v-model="config.params.snmpSetParam.dataType" enum="snmp_data_type"></hite-select>
                 </hite-form-item>
-              </el-col>
-              <el-col :span="12">
+              </hite-col>
+              <hite-col :span="12">
                 <hite-form-item label="值" prop="snmpSetParam.value" key="snmpSetParam.value">
                   <hite-input v-model="config.params.snmpSetParam.value"></hite-input>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
             </template>
 
             <template v-if="config.params.version == 1 || config.params.version == 2">
               <template v-if="config.params.handlerType == 4">
-                <el-col :span="12">
+                <hite-col :span="12">
                   <hite-form-item label="写共同体名" prop="writeCommunity" key="writeCommunity">
                     <hite-input v-model="config.params.writeCommunity" placeholder="请输入" maxlength="50"></hite-input>
                   </hite-form-item>
-                </el-col>
+                </hite-col>
               </template>
               <template v-else>
-                <el-col :span="12">
+                <hite-col :span="12">
                   <hite-form-item label="读共同体名" prop="readCommunity" key="readCommunity">
                     <hite-input v-model="config.params.readCommunity" placeholder="请输入" maxlength="50"></hite-input>
                   </hite-form-item>
-                </el-col>
+                </hite-col>
               </template>
             </template>
 
@@ -156,6 +137,18 @@
             </hite-col>
           </hite-row>
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+            <hite-col :span="12">
+              <hite-form-item class="form-item-handlerType" label="执行命令" prop="handlerType" key="handlerType">
+                <hite-radio-group v-model="config.params.handlerType" :options="handlerTypeOpts" @change="handlerTypeChange" />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+                <sampling-select v-model="config.params.samplingId"></sampling-select>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row v-if="messages && messages.length" :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
                 <screen :messages="messages"></screen>
@@ -190,6 +183,7 @@ import ToolExecutor from '@/api/operation/toolExecutor.js';
 import visitKeyService from "@/api/monitor/visitKeyService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
+import ipPicker from "@/app/components/ip-picker/index.vue";
 import { getDefaultConfig, handlerTypeOpts, versionOpts } from "../utils/config";
 import screen from "../screen/index.vue";
 
@@ -197,7 +191,8 @@ export default {
   components: {
     samplingSelect,
     oidSelect,
-    screen
+    screen,
+    ipPicker,
   },
   props: {
     config: {
@@ -318,7 +313,7 @@ export default {
     handleVisitKeyChange() {
       if (this.config.props.visitKeyItems.protocol == 'snmp') {
         this.config.params.version = 2
-        this.config.params.snmpVersion = "v2c";
+        this.config.params.snmpVersion = "2c";
         this.config.params.readCommunity = this.config.props.visitKeyItems.parameters.communityRead
         this.config.params.writeCommunity = this.config.props.visitKeyItems.parameters.communityWrite
       } else if (this.config.props.visitKeyItems.protocol == 'snmpv3') {
@@ -346,6 +341,9 @@ export default {
           this.$message.error(res.message);
         }
       })
+    },
+    handlerTypeChange() {
+      this.messages = [];
     },
     closeTool() {
       this.config.visible = false;
@@ -393,6 +391,33 @@ export default {
 <style lang="scss" scoped>
 .protocols-tools-content {
   padding: 16px 0 11px;
+  .form-item-handlerType {
+    .el-radio-group {
+      height: 32px;
+    }
+  }
+  .version-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    .visitKey-btn {
+      width: 32px; 
+      height: 32px; 
+      border: 1px solid var(--basic-border-color); 
+      text-align: center;
+      margin-left: 2px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      cursor: pointer;
+      .iconfont {
+        font-size: 16px;
+        color: #39ADFF;
+      }
+    }
+  }
 }
 
 ::v-deep {

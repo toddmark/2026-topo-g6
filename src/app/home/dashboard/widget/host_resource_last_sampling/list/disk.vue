@@ -1,6 +1,6 @@
 <template>
-  <div class="hardware-list">
-    <template v-if="form && form.length > 0">
+  <div class="hardware-body disk">
+    <div class="hardware-list" v-if="form && form.length > 0">
       <div class="hardware-row" v-for="(item, index) in form" :key="index">
         <div class="hardware-icon">
           <svg-icon icon-class="disk" style="width: 100%; height: 100%;" />
@@ -63,7 +63,7 @@
           </div>
         </div>
       </div>
-    </template>
+    </div>
     <no-data v-else></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
     <err-notice ref="errNotice"></err-notice>

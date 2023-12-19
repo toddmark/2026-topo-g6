@@ -1,9 +1,9 @@
 <template>
   <div class="table-container">
     <div class="wd-table-wrapper">
-      <div class="tabs-frame">
+      <div class="tabs-frame" ref="tabs-frame">
         <el-tabs v-model="activeName">
-          <el-tab-pane label="电口" name="physical" v-if="physicalPage && physicalPage.length > 0">
+          <el-tab-pane label="电口" name="physical" v-if="physicalPage && physicalPage.length > 0" style="min-width: ">
             <hite-static-table
               ref="physicalTable"
               :value="physicalPageCopy.slice((physicalTableConfig.pageNum - 1) * physicalTableConfig.pageSize, physicalTableConfig.pageNum * physicalTableConfig.pageSize)"
@@ -179,7 +179,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['wd-table-content']? (this.$refs['wd-table-content'].clientHeight - 40): 0
+            const tableHeight = this.$refs['tabs-frame']? (this.$refs['tabs-frame'].clientHeight - 40): 0
             this.physicalTableConfig.tableHeight = tableHeight
             this.sfpTableConfig.tableHeight = tableHeight
             this.logicTableConfig.tableHeight = tableHeight

@@ -178,6 +178,7 @@
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 8px;
+    padding-bottom: 3px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;

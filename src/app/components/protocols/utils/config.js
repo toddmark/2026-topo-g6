@@ -108,19 +108,19 @@ export const resetConfig = (config) => {
 export const handlerTypeOpts = [
   {
     value: 1,
-    label: '获取'
+    label: 'Get'
   },
   {
     value: 2,
-    label: '获取下一个'
+    label: 'Get Next'
   },
   {
     value: 3,
-    label: '获取表'
+    label: 'Table View'
   },
   {
     value: 4,
-    label: '设置'
+    label: 'Set'
   },
 ];
 
