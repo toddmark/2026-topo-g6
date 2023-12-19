@@ -10,6 +10,15 @@ const queryList = (params) => {
   })
 }
 
+// 搜索
+const searchKnowledge = (data = {}) => {
+  return ssoRequest({
+    url: '/api/v1/knowledge/content/search',
+    method: 'post',
+    data
+  })
+}
+
 // 新增知识
 const add = (data) => {
   return ssoRequest({
@@ -46,6 +55,7 @@ const deleteItem = (data) => {
 
 export default {
   queryList,
+  searchKnowledge,
   add,
   detail,
   edit,

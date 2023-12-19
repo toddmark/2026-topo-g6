@@ -144,6 +144,12 @@ body.dark {
   --user-setting-border: #3D4355;
   --user-setting-item-hover-bg: #262A35;
 
+  //* 顶部帮助中心搜索弹窗
+  --help-center-dialog-body-bg: #363A43;
+  --help-center-dialog-card-text-color: #FFFFFF;
+  --help-center-dialog-card-bg: #21242C;
+  --help-center-dialog-card-border-color: #20242F;
+
   // *中间主体区
   --right-main-section-border-left: #343A45;
   --breadcrumb-nav-bg: #14161A;
@@ -195,6 +201,9 @@ body.dark {
   --alarm-turn-page-border: #2C303B;
   --alarm-turn-page-digit-div-bg: linear-gradient(180deg, #3C404B 0%, #505560 100%);
   --host_resource_last_sampling-hardware-row-bg: #343844;
+
+  //* 知识详情页
+  --knowledge-content-color: #ffffff;
 
   /*
     页面变量名
