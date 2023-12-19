@@ -50,6 +50,7 @@ function connectWS() {
     });
     stomp = Stomp.over(sock);
     let headers = {
+      "Token":sessionId
     };
     stomp.connect(headers);
     sock.onopen = function () {
