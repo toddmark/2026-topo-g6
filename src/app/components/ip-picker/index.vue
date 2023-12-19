@@ -1,7 +1,7 @@
 <template>
   <div class="ip-picker-wrapper">
     <div class="ip-picker">
-      <hite-ip v-model="currentValue" v-bind="$attrs"></hite-ip>
+      <hite-ip v-model="currentValue" :readonlys="readonlys"></hite-ip>
       <div v-if="showOperation" class="append">
         <div class="append-icon">
           <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
@@ -41,6 +41,10 @@ export default {
   props: {
     value: {
     },
+    readonlys: {
+      type: Array,
+      default: () => ([false, false, false, false])
+    },
   },
   data() {
     return {
@@ -55,6 +59,9 @@ export default {
   computed: {
     showOperation() {
       return !this.readonly;
+    },
+    ifAllReadOnly() {
+      return this.readonlys.every(readonly => readonly);
     },
   },
   watch: {
@@ -90,6 +97,9 @@ export default {
     },
 
     openResourceDialog() {
+      if (this.ifAllReadOnly) {
+        return;
+      }
       this.indicatorResourceClassChange()
       this.resourceFormVisible = true
     },
