@@ -1,5 +1,5 @@
 <template>
-  <div class="panelChart-container">
+  <div :class="['panelChart-container', {'html-container': form.panel == null}]">
     <div class="panel-wrapper">
       <section class="designer-content" v-if="form.panel != null">
         <div class="canvas" :style="{width: form.panel.width + 'px', height: form.panel.height + 'px', display: (form.panel.shardType == 2 || form.panel.shardType == 4)? 'flex': 'block'}">
@@ -965,10 +965,12 @@
 <style lang="scss" scoped>
   .panelChart-container {
     width: 100%;
-    min-width: 800px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
+    &.html-container {
+      min-width: 800px;
+    }
     .panel-wrapper {
       width: 100%;
       height: 100%;
