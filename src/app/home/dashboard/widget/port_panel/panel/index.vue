@@ -10,74 +10,60 @@
                   <label>
                     厂商：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
+                  </span>
                 </div>
                 <div class="sum-item">
                   <label>
                     型号：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.model" :disabled="form.baseInfo.model == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.model }}
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.model }}
+                  </span>
                 </div>
                   
                 <div class="sum-item">
                   <label>
                     MAC地址：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.mac" :disabled="form.baseInfo.mac == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.mac }}
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.mac }}
+                  </span>
                 </div>
                 <div class="sum-item">
                   <label>
                     序列号：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.serialNumber" :disabled="form.baseInfo.serialNumber == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.serialNumber }}
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.serialNumber }}
+                  </span>
                 </div>
                 <div class="sum-item">
                   <label>
                     管理状态：
                   </label>
-                  <el-tooltip effect="dark" placement="top-start">
-                    <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span></div>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                      </span>
+                  <span class="text-ellipsis">
+                    <span class="text-state-info">
+                      <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
                     </span>
-                  </el-tooltip>
+                    <span class="text-state-info">
+                      <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
+                    </span>
+                  </span>
                 </div>                                        
                 <div class="sum-item">
                   <label>
                     运行状态：
                   </label>
-                  <el-tooltip effect="dark" placement="top-start">
-                    <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span></div>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                      </span>
+                  <span class="text-ellipsis">
+                    <span class="text-state-info">
+                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
                     </span>
-                  </el-tooltip>
+                    <span class="text-state-info">
+                      <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
+                    </span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -88,37 +74,30 @@
                     <label>
                       厂商：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
+                    </span>
                   </div>
                   <div class="sum-item">
                     <label>
                       MAC地址：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.mac" :disabled="form.baseInfo.mac == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.mac }}
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.mac }}
+                    </span>
                   </div>
                   <div class="sum-item">
                     <label>
                       管理状态：
                     </label>
-                    <el-tooltip effect="dark" placement="top-start">
-                      <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span></div>
-                      <span class="text-ellipsis">
-                        <span class="text-state-info">
-                          <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                        </span>
+                    <span class="text-ellipsis">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
                       </span>
-                    </el-tooltip>
+                      <span class="text-state-info">
+                        <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
+                      </span>
+                    </span>
                   </div>                       
                 </div>  
                 <div class="sum-wrapper-flex">
@@ -126,37 +105,30 @@
                     <label>
                       序列号：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.serialNumber" :disabled="form.baseInfo.serialNumber == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.serialNumber }}
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.serialNumber }}
+                    </span>
                   </div>
                   <div class="sum-item">
                     <label>
                       型号：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.model" :disabled="form.baseInfo.model == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.model }}
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.model }}
+                    </span>
                   </div>                                       
                   <div class="sum-item">
                     <label>
                       运行状态：
                     </label>
-                    <el-tooltip effect="dark" placement="top-start">
-                      <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span></div>
-                      <span class="text-ellipsis">
-                        <span class="text-state-info">
-                          <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                        </span>
+                    <span class="text-ellipsis">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
                       </span>
-                    </el-tooltip>
+                      <span class="text-state-info">
+                        <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
+                      </span>
+                    </span>
                   </div>
                 </div> 
               </div>
@@ -173,37 +145,30 @@
                     <label>
                       厂商：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
+                    </span>
                   </div>
                   <div class="sum-item">
                     <label>
                       MAC地址：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.mac" :disabled="form.baseInfo.mac == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.mac }}
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.mac }}
+                    </span>
                   </div>
                   <div class="sum-item">
                     <label>
                       管理状态：
                     </label>
-                    <el-tooltip effect="dark" placement="top-start">
-                      <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span></div>
-                      <span class="text-ellipsis">
-                        <span class="text-state-info">
-                          <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                        </span>
+                    <span class="text-ellipsis">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
                       </span>
-                    </el-tooltip>
+                      <span class="text-state-info">
+                        <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
+                      </span>
+                    </span>
                   </div>                       
                 </div>  
                 <div class="sum-wrapper-flex">
@@ -211,37 +176,30 @@
                     <label>
                       序列号：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.serialNumber" :disabled="form.baseInfo.serialNumber == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.serialNumber }}
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.serialNumber }}
+                    </span>
                   </div>
                   <div class="sum-item">
                     <label>
                       型号：
                     </label>
-                    <el-tooltip effect="dark" :content="form.baseInfo.model" :disabled="form.baseInfo.model == null" placement="top-start">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.model }}
-                      </span>
-                    </el-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.model }}
+                    </span>
                   </div>                                       
                   <div class="sum-item">
                     <label>
                       运行状态：
                     </label>
-                    <el-tooltip effect="dark" placement="top-start">
-                      <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span></div>
-                      <span class="text-ellipsis">
-                        <span class="text-state-info">
-                          <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                        </span>
+                    <span class="text-ellipsis">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
                       </span>
-                    </el-tooltip>
+                      <span class="text-state-info">
+                        <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
+                      </span>
+                    </span>
                   </div>
                 </div> 
               </div>
@@ -252,74 +210,60 @@
                   <label>
                     厂商：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
+                  </span>
                 </div>
                 <div class="sum-item">
                   <label>
                     型号：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.model" :disabled="form.baseInfo.model == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.model }}
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.model }}
+                  </span>
                 </div>
                   
                 <div class="sum-item">
                   <label>
                     MAC地址：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.mac" :disabled="form.baseInfo.mac == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.mac }}
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.mac }}
+                  </span>
                 </div>
                 <div class="sum-item">
                   <label>
                     序列号：
                   </label>
-                  <el-tooltip effect="dark" :content="form.baseInfo.serialNumber" :disabled="form.baseInfo.serialNumber == null" placement="top-start">
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.serialNumber }}
-                    </span>
-                  </el-tooltip>
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.serialNumber }}
+                  </span>
                 </div>
                 <div class="sum-item">
                   <label>
                     管理状态：
                   </label>
-                  <el-tooltip effect="dark" placement="top-start">
-                    <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span></div>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                      </span>
+                  <span class="text-ellipsis">
+                    <span class="text-state-info">
+                      <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
                     </span>
-                  </el-tooltip>
+                    <span class="text-state-info">
+                      <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
+                    </span>
+                  </span>
                 </div>                                        
                 <div class="sum-item">
                   <label>
                     运行状态：
                   </label>
-                  <el-tooltip effect="dark" placement="top-start">
-                    <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span></div>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                      </span>
+                  <span class="text-ellipsis">
+                    <span class="text-state-info">
+                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
                     </span>
-                  </el-tooltip>
+                    <span class="text-state-info">
+                      <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
+                    </span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -356,37 +300,30 @@
                 <label>
                   厂商：
                 </label>
-                <el-tooltip effect="dark" :content="form.baseInfo.manufacturer" :disabled="form.baseInfo.manufacturer == null" placement="top-start">
-                  <span class="text-ellipsis">
-                    <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
-                  </span>
-                </el-tooltip>
+                <span class="text-ellipsis">
+                  <hite-enum v-model="form.baseInfo.manufacturer" enum="network_manufacturer"/>
+                </span>
               </div>
               <div class="sum-item">
                 <label>
                   MAC地址：
                 </label>
-                <el-tooltip effect="dark" :content="form.baseInfo.mac" :disabled="form.baseInfo.mac == null" placement="top-start">
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.mac }}
-                  </span>
-                </el-tooltip>
+                <span class="text-ellipsis">
+                  {{ form.baseInfo.mac }}
+                </span>
               </div>
               <div class="sum-item">
                 <label>
                   管理状态：
                 </label>
-                <el-tooltip effect="dark" placement="top-start">
-                  <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span></div>
-                  <span class="text-ellipsis">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                    </span>
+                <span class="text-ellipsis">
+                  <span class="text-state-info">
+                    <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
                   </span>
-                </el-tooltip>
+                  <span class="text-state-info">
+                    <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
+                  </span>
+                </span>
               </div>                       
             </div>  
             <div class="sum-wrapper-flex">
@@ -394,37 +331,30 @@
                 <label>
                   序列号：
                 </label>
-                <el-tooltip effect="dark" :content="form.baseInfo.serialNumber" :disabled="form.baseInfo.serialNumber == null" placement="top-start">
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.serialNumber }}
-                  </span>
-                </el-tooltip>
+                <span class="text-ellipsis">
+                  {{ form.baseInfo.serialNumber }}
+                </span>
               </div>
               <div class="sum-item">
                 <label>
                   型号：
                 </label>
-                <el-tooltip effect="dark" :content="form.baseInfo.model" :disabled="form.baseInfo.model == null" placement="top-start">
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.model }}
-                  </span>
-                </el-tooltip>
+                <span class="text-ellipsis">
+                  {{ form.baseInfo.model }}
+                </span>
               </div>                                       
               <div class="sum-item">
                 <label>
                   运行状态：
                 </label>
-                <el-tooltip effect="dark" placement="top-start">
-                  <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span></div>
-                  <span class="text-ellipsis">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                    </span>
+                <span class="text-ellipsis">
+                  <span class="text-state-info">
+                    <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
                   </span>
-                </el-tooltip>
+                  <span class="text-state-info">
+                    <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
+                  </span>
+                </span>
               </div>
             </div> 
           </div>
