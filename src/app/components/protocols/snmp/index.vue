@@ -17,7 +17,7 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <hite-input v-model="config.params.ipAddress" maxlength="20" placeholder="请输入" />
+                <ip-picker v-model="config.params.ipAddress" :readonlys="[started, started, started, started]" />
               </hite-form-item>
             </hite-col>
 
@@ -183,6 +183,7 @@ import ToolExecutor from '@/api/operation/toolExecutor.js';
 import visitKeyService from "@/api/monitor/visitKeyService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
+import ipPicker from "@/app/components/ip-picker/index.vue";
 import { getDefaultConfig, handlerTypeOpts, versionOpts } from "../utils/config";
 import screen from "../screen/index.vue";
 
@@ -190,7 +191,8 @@ export default {
   components: {
     samplingSelect,
     oidSelect,
-    screen
+    screen,
+    ipPicker,
   },
   props: {
     config: {

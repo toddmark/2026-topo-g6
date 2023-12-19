@@ -6,7 +6,7 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <hite-input v-model="config.params.ipAddress" maxlength="20" placeholder="请输入" />
+                <ip-picker v-model="config.params.ipAddress" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -60,6 +60,7 @@
 <script>
 import toolService from '@/api/operation/toolService.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import ipPicker from "@/app/components/ip-picker/index.vue";
 import { getDefaultConfig } from "../utils/config";
 import vXterm from "../xterm/index.vue";
 
@@ -67,6 +68,7 @@ export default {
   components: {
     samplingSelect,
     vXterm,
+    ipPicker,
   },
   props: {
     config: {
