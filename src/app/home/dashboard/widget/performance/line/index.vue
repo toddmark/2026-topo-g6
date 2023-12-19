@@ -4,8 +4,8 @@
     <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
       <div class="table-header">
         <div class="front-sec">
-          <hite-select v-model="itemId" :options="itemOptions" style="width: 320px;" @change="itemIdChange"></hite-select>
-          <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group>
+          <hite-select v-model="itemId" :options="itemOptions" style="width: 100%;" @change="itemIdChange"></hite-select>
+          <!-- <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group> -->
         </div>
         <div class="behind-sec">
           <div class="time-selected">
@@ -14,20 +14,32 @@
             <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
             <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
           </div>
-          <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线图" @click="changeToChart">
+          <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
         </div>
       </div>
       <div class="wd-table-content" ref="wd-table-content">
-        <hite-static-table
-          ref="multiTable"
-          :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
-          :config="tableConfig"
-          @sortChange="sortChange"
-          v-if="showTable"
-        >
-        </hite-static-table>
+        <el-tabs type="card" class="value-table" v-model="tableType" @tab-click="tableTypeChange">
+          <el-tab-pane label="归并值" name="1">
+            <hite-static-table
+              :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+              :config="tableConfig"
+              @sortChange="sortChange"
+              v-if="showTable && tableType == '1'"
+            >
+            </hite-static-table>
+          </el-tab-pane>
+          <el-tab-pane label="实际值" name="2">
+            <hite-static-table
+              :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+              :config="tableConfig"
+              @sortChange="sortChange"
+              v-if="showTable && tableType == '2'"
+            >
+            </hite-static-table>
+          </el-tab-pane>
+        </el-tabs>
       </div>
-      <div class="pagination">
+      <div class="pagination" v-show="pageCopy / tableConfig.pageSize > 1 ">
         <el-pagination
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
@@ -114,7 +126,7 @@
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
           _this.theme = e.newValue
-          _this.init()
+          _this.lineTable == 'line' && _this.init()
         }
       })
     },
@@ -470,7 +482,7 @@
                         this.lineTable = 'table'
                         this.$nextTick(() => {
                           const tableHeight = this.$refs['wd-table-content'].clientHeight
-                          this.tableConfig.tableHeight = tableHeight
+                          this.tableConfig.tableHeight = tableHeight - 33
                           this.lineTableLock = false
                         })
                       }
@@ -891,7 +903,7 @@
                     this.lineTable = 'table'
                     this.$nextTick(() => {
                       const tableHeight = this.$refs['wd-table-content'].clientHeight
-                      this.tableConfig.tableHeight = tableHeight
+                      this.tableConfig.tableHeight = tableHeight - 33
                       this.lineTableLock = false
                     })
                   }
@@ -1111,10 +1123,12 @@
 <style lang="scss" scoped>
   .lineChart-container {
     width: 100%;
+    min-width: 410px;
     height: 100%;
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 3px;
+    padding-bottom: 3px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
     .wd-table-wrapper {
@@ -1128,6 +1142,9 @@
         justify-content: space-between;
         margin-bottom: 3px;
         .front-sec {
+          flex: 1;
+          margin-right: 20px;
+          padding-left: 8px;
           display: flex;
           justify-content: flex-start;
           align-items: center;
@@ -1135,6 +1152,7 @@
         .behind-sec {
           display: flex;
           align-items: center;
+          width: 157px;
           .time-selected {
             display: flex;
             align-items: center;
@@ -1162,8 +1180,7 @@
       }
       .wd-table-content {
         flex: 1;
-        overflow: auto;
-        border: 1px solid var(--static-table-wrapper-border-color);
+        overflow: hidden;
         ::v-deep .static-table-container .static-table-wrapper{
           border: 0 none;
           &::before {
@@ -1171,6 +1188,24 @@
           }
           &::after {
             width: 0;
+          }
+        }
+        ::v-deep .el-tabs {
+          &.value-table {
+            &.el-tabs--top {
+              .el-tabs__header {
+                margin-bottom: 0;
+                border-bottom: 0 none;
+                .el-tabs__item {
+                  border-bottom: 0 none;
+                }
+              }
+              .el-tabs__content {
+                border: 1px solid var(--el-collapse-item-border-color);
+                // border-top: 0 none;
+                min-height: 40px;
+              }
+            }
           }
         }
       }
