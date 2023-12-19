@@ -91,7 +91,7 @@ export default {
     },
     goDetail(id) {
       this.$toPage({
-        name: 'konwledgeDetail',
+        name: 'knowledgeDetail',
         params: {
           categoryId: this.categoryId,
           id
