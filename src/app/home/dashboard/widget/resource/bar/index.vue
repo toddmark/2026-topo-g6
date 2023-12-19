@@ -58,6 +58,10 @@
                   value: [item.label, item.count],
                   itemStyle: {
                     color: '#2F8FFF'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
                   }
                 }))
               } else if(prop == 'workingState') {
@@ -65,6 +69,10 @@
                   value: [item.label, item.workingState],
                   itemStyle: {
                     color: '#4BC53F'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
                   }
                 }))
               } else {
@@ -72,6 +80,10 @@
                   value: [item.label, item.alarm],
                   itemStyle: {
                     color: '#D46965'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
                   }
                 }))
               }
@@ -79,10 +91,6 @@
                 type: 'bar',
                 name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
                 data: seriesData,
-                label: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                }
               })
             })
 
@@ -165,6 +173,10 @@
                   value: [item.label, item.count],
                   itemStyle: {
                     color: '#2F8FFF'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
                   }
                 }))
               } else if(prop == 'workingState') {
@@ -172,6 +184,10 @@
                   value: [item.label, item.workingState],
                   itemStyle: {
                     color: '#4BC53F'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
                   }
                 }))
               } else {
@@ -179,6 +195,10 @@
                   value: [item.label, item.alarm],
                   itemStyle: {
                     color: '#D46965'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
                   }
                 }))
               }
@@ -186,10 +206,6 @@
                 type: 'bar',
                 name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
                 data: seriesData,
-                label: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                }
               })
             })
 

@@ -1,6 +1,6 @@
 <template>
-  <div class="hardware-list">
-    <template v-if="form && form.length > 0">
+  <div class="hardware-body">
+    <div class="hardware-list" v-if="form && form.length > 0">
       <div class="hardware-row" v-for="rowIndex in Math.floor((form.length + 1) / 2)" :key="rowIndex">
         <div class="hardware-item" v-for="(item, index) in form.slice(2*(rowIndex-1), 2*(rowIndex-1)+2)" :key="'item'+(2*(rowIndex-1)+ index)">
           <div class="hardware-icon">
@@ -22,7 +22,7 @@
           </div>
         </div>
       </div>
-    </template>
+    </div>
     <no-data v-else></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
