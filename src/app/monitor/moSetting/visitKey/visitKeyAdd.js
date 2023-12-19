@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion } from "./utils/config";
 
 export default {
   name: 'visitKeyAdd',
@@ -162,6 +162,8 @@ export default {
         this.form.parameters.port = '22'
       } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
+        const snmpVersion = snmp2SnmpVersion[val];
+        this.form.parameters.snmpVersion = snmpVersion;
       } else {
         this.form.parameters.port = null
       }

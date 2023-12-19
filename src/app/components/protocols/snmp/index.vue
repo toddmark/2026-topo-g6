@@ -313,7 +313,7 @@ export default {
     handleVisitKeyChange() {
       if (this.config.props.visitKeyItems.protocol == 'snmp') {
         this.config.params.version = 2
-        this.config.params.snmpVersion = "v2c";
+        this.config.params.snmpVersion = "2c";
         this.config.params.readCommunity = this.config.props.visitKeyItems.parameters.communityRead
         this.config.params.writeCommunity = this.config.props.visitKeyItems.parameters.communityWrite
       } else if (this.config.props.visitKeyItems.protocol == 'snmpv3') {
