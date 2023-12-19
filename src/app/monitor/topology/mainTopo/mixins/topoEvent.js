@@ -132,7 +132,9 @@ export default {
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         config: {
-          showType: "collapse"
+          showType: "collapse",
+          labelPos: "inner",
+          labelDir: "bottom",
         }
       };
 

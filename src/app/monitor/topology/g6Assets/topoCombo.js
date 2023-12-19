@@ -33,6 +33,7 @@ const TopoCombo = (options) => {
       cfg.padding = cfg.padding || [50, 20, 20, 20];
       // 获取样式配置，style.width 与 style.height 对应 rect Combo 位置说明图中的 width 与 height
       const style = self.getShapeStyle(cfg);
+      console.log("🚀 ~ drawShape ~ style:", style)
 
       // 绘制一个矩形作为 keyShape，与 'rect' Combo 的 keyShape 一致
       const rect = group.addShape('rect', {
@@ -114,18 +115,60 @@ const TopoCombo = (options) => {
 
     updateLabelText(cfg, group) {
       const style = this.getShapeStyle(cfg);
-      const { showLabel } = cfg;
+      const { showLabel, config } = cfg;
+      const { labelDir, labelPos } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
+      const { height: textHeight, width: textWidth } = labelText.getBBox();
+      let x = 0;
+      let y = 0;
+      const fontSize = 18;
+
       if (labelText) {
+        if (labelPos === 'inner') {
+          switch (labelDir) {
+            case "left":
+              x = -style.width / 2 + textWidth / 2;
+              break;
+            case "right":
+              x = style.width / 2 - textWidth / 2;
+              break;
+            case "top":
+              y = -style.height / 2;
+              break;
+            case "bottom":
+              y = style.height / 2 - fontSize;
+              break;
+            case "center":
+              x = 0;
+              y = 0;
+              break;
+          }
+        }
+        if (labelPos === 'outer') {
+          switch (labelDir) {
+            case "left":
+              x = -style.width / 2 - textWidth / 2;
+              break;
+            case "right":
+              x = style.width / 2 + textWidth / 2;
+              break;
+            case "top":
+              y = -style.height / 2 - fontSize;
+              break;
+            case "bottom":
+              y = style.height / 2;
+              break;
+          }
+        }
+
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
           fill: labelColor,
-          // x: 0,
-          y: style.height / 2 - 16,
+          x,
+          y,
         });
       }
-
     },
 
     customUpdateCollapsedIcon(cfg, group) {
@@ -157,6 +200,7 @@ const TopoCombo = (options) => {
         }
       }
 
+      //render + - symbol
       const style = this.getShapeStyle(cfg);
       const marker = group.find((ele) => ele.get('name') === 'combo-marker-shape');
       // Update the marker shape

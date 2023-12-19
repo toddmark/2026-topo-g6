@@ -47,6 +47,17 @@
             :max="200"
           ></el-slider>
         </hite-form-item>
+        <hite-form-item label="锁定位置">
+          <el-switch
+            v-model="form.isLock"
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </el-switch>
+        </hite-form-item>
         <hite-form-item label="图元位置" iStyle=".">
           <div class="pos-input">
             <span class="label">X</span>
@@ -141,7 +152,7 @@
               </template>
             </el-input>
             <el-dialog
-              title="关联子图"
+              title="拓扑图"
               :visible.sync="virtualNodeDialog"
               width="40%"
             >
@@ -271,7 +282,7 @@ export default {
           this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
 
-        if (config.isvirtualNode) {
+        if (config.isVirtualNode) {
           this.getCategoryTree();
         }
       } else {
@@ -409,21 +420,4 @@ export default {
 </style>
 
 <style lang="scss">
-.right-attr-box {
-  .node-edit-form {
-    .img-cover {
-      display: flex;
-    }
-    .img-noImg {
-      width: 60px;
-      height: 60px;
-    }
-    .el-form-item__label {
-      font-weight: normal;
-    }
-  }
-  .el-tree-node {
-    position: relative;
-  }
-}
 </style>

@@ -255,7 +255,9 @@ export default {
         labelColor: this.config.labelColor,
       });
       // registryTopoEdge(this.config);
-      const grid = new G6.Grid();
+      const grid = new G6.Grid({
+        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjEiIGZpbGw9IiNERkRGREYiIGZpbGwtb3BhY2l0eT0iMC41Ii8+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0OSIgaGVpZ2h0PSIwLjk5OTk5OCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMSAxKSIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+      });
       const minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",

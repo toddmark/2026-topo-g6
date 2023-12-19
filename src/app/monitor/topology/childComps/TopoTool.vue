@@ -203,7 +203,7 @@
           </span>
         </el-tooltip>
 
-        <el-tooltip content="拖拽添加添加组" placement="bottom">
+        <el-tooltip content="拖拽添加组" placement="bottom">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"

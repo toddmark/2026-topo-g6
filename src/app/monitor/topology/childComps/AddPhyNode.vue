@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog title="同步" :visible.sync="visible" width="70%" height="80%">
+    <hite-dialog title="选择资源" :visible.sync="visible" width="70%" height="80%">
       <hite-main-table
         ref="table"
         v-model="tableConfig"

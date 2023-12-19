@@ -50,7 +50,7 @@
             </el-option>
           </hite-select>
         </hite-form-item>
-        <el-form-item label="箭头">
+        <el-form-item v-if="false" label="箭头">
           <hite-select v-model="form.config.arrow" placeholder="请选择">
             <el-option
               v-for="item in arrowOptions"
