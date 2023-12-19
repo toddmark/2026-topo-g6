@@ -5,7 +5,7 @@ function newFilter(column, comparison, params, condition) {
   return { column: column, comparison: comparison, params: params, condition: condition };
 }
 
-function andFilter(array, name){
+function andFilter(source, column, comparison, params){
   let target = [newFilter(column, comparison, params)]
   return andFilters(target, source);
 }
