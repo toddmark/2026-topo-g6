@@ -1032,7 +1032,7 @@
           padding: 28px 100px;
           text-align: center;
           .chart-main {
-            display: flex;
+            display: inline-flex;
             flex-wrap: wrap;
             .main-col-item {
               height: 62px;
