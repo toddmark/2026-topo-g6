@@ -216,7 +216,7 @@
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
       @close="newVal => dialogUserPreferVisible = newVal" />
     <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible.sync="showHelpCenterDialog" width="1000px"
-      :showClose="true">
+      :showClose="true" closeOnPressEscape>
       <help-center @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
