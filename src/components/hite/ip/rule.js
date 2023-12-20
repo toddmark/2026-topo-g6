@@ -1,6 +1,5 @@
 export const validateIp = (rule, value, callback) => {
   const { required, message } = rule;
-  console.log(rule, value, callback);
 
   if (required && !value) {
     return callback(message);
