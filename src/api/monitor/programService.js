@@ -45,6 +45,16 @@ const getProgramByResourceClassAndName = (resourceClass, name) => {
     method: 'get'
   })
 }
+const testProgram = (reqData) => {
+  const { appId, ...data } = reqData;
+
+  return monitorRequest({
+    url: `api/v1/monitor/program/test/${appId}`,
+    method: 'post',
+    data,
+    timeout: 0,
+  })
+}
 
 export default {
   getProgramInfo,
@@ -52,5 +62,6 @@ export default {
   delProgram,
   addProgram,
   editProgram,
-  getProgramByResourceClassAndName
+  getProgramByResourceClassAndName,
+  testProgram
 }

@@ -1,5 +1,5 @@
 <template>
-  <div style="background-color: #21242C; height: 250px; width: 100%; overflow:auto; border-radius: 4px;">
+  <div style="background-color: #21242C; height: 250px; width: 100%; overflow:auto; border-radius: 4px; padding: 16px;">
     <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
                     font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
                     text-align: left; line-height: 22px;" v-html="html"></span>

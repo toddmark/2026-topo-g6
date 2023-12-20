@@ -15,6 +15,7 @@
         </hite-main-table>
       </div>
     </div>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 

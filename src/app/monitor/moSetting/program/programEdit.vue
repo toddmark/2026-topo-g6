@@ -10,6 +10,7 @@
           @click="goAdd"
           >新增</hite-permission-button
         >
+        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -211,6 +212,7 @@
         <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
       </div>
     </hite-dialog>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 

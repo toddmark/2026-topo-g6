@@ -4,13 +4,18 @@ import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import toolsDialog from "./protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "./protocols/utils/config";
+import { protocol2Name, isShowTestBtn } from "./utils/config";
+
 export default {
   name: 'programEdit',
   components: {
     Snmp,
     Shell,
     Sql,
-    resourceMeta
+    resourceMeta,
+    toolsDialog,
   },
   data() {
     return {
@@ -71,8 +76,14 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
-      switchStatus: {}
+      switchStatus: {},
+      act: getDefaultConfig(),
     }
+  },
+  computed: {
+    ifShowTestBtn() {
+      return isShowTestBtn(this.form.type);
+    },
   },
   created() {
     this.id = this.$route.params.id
@@ -276,6 +287,28 @@ export default {
       } else {
         this.switchStatus[item.resourceClass+'#'+item.indicator] = !this.switchStatus[item.resourceClass+'#'+item.indicator]
       }
-    }
+    },
+    openTest() {
+      const form = { ...this.form };
+      const name = protocol2Name[form.type];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        form.protocol = form.type;
+        config.params.scriptContent = form.script;
+        config.params.parameters.snmpVersion = "2c";
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(form)),
+        }
+        config.visible = true;
+        this.act = config;
+      } else if (name === "ssh") {
+        config.params.scriptContent = form.script;
+        config.visible = true;
+        this.act = config;
+      }
+    },
   },
 };

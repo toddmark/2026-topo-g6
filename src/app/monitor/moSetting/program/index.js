@@ -1,8 +1,12 @@
 import programService from "@/api/monitor/programService";
+import toolsDialog from "./protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "./protocols/utils/config";
+import { protocol2Name, isShowTestBtn } from "./utils/config";
 
 export default {
   name: 'program',
   components: {
+    toolsDialog,
   },
   computed: {
   },
@@ -24,9 +28,14 @@ export default {
         operation: {
           width: 150,
           actions: [
-            { label: "编辑", icon: "edit", permission: "monitor:program:edit", act: this.goEdit },
             {
-              label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProgram, validate: (row, index) => {
+              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+                return isShowTestBtn(row.type);
+              }
+            },
+            { label: "编辑", icon: "&#xe692", permission: "monitor:program:edit", act: this.goEdit },
+            {
+              label: "删除", icon: "&#xe691", permission: "monitor:program:del", act: this.delProgram, validate: (row, index) => {
                 return row.flag == "1";
               }
           }]
@@ -34,6 +43,7 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
+      act: getDefaultConfig(),
     }
 
   },
@@ -141,6 +151,28 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    handleTest(row) {
+      row = {...row};
+      const name = protocol2Name[row.type];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        row.protocol = row.type;
+        config.params.scriptContent = row.script;
+        config.params.parameters.snmpVersion = "2c";
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(row)),
+        }
+        config.visible = true;
+        this.act = config;
+      } else if (name === "ssh") {
+        config.params.scriptContent = row.script;
+        config.visible = true;
+        this.act = config;
+      }
     },
   },
 };
