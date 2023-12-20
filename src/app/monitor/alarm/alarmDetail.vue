@@ -78,7 +78,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="持续时间" prop="duration">
+                    <hite-form-item label="持续时长" prop="duration">
                       <hite-input
                         v-model="form.duration"
                         readonly="readonly"
