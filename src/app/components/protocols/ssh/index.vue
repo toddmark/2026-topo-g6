@@ -61,6 +61,7 @@
 import toolService from '@/api/operation/toolService.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
+import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig } from "../utils/config";
 import vXterm from "../xterm/index.vue";
 
@@ -80,7 +81,7 @@ export default {
     return {
       rules: {
         ipAddress: [
-          { required: true, message: '请输入IP地址', trigger: 'blur' }
+          { required: true, message: '请输入IP地址', trigger: 'blur', validator: validateIp }
         ]
       },
       result: false,
