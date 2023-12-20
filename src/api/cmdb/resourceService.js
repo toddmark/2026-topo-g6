@@ -103,6 +103,35 @@ const listResourceLinks = (resources) => {
   })
 }
 
+const topoPeek = (nodes, links) => {
+  let ids = [];
+  if(nodes != null && nodes.length > 0){
+    for(let node of nodes){
+      let id = node.resourceId;
+      if(id != null && id != ""){
+        ids.push(id)
+      }
+    }
+  }
+
+  if(links != null && links.length > 0){
+    for(let link of links){
+      let id = link.resourceId;
+      if(id != null && id != ""){
+        ids.push(id)
+      }
+    }
+  }
+  if(ids.length == 0){
+    console.log("todo");
+  }
+  return cmdbRequest({
+    url: '/api/v1/resource/object/peekByIds',
+    method: 'post',
+    data: ids
+  })
+}
+
 export default {
   tree,
   page,
@@ -110,5 +139,6 @@ export default {
   pageResource,
   listResourceLinks,
   updateTemplate,
-  updateStatus
+  updateStatus,
+  topoPeek
 }

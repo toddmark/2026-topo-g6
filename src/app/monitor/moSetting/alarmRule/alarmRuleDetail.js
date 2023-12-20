@@ -44,9 +44,6 @@ export default {
         label: [
           { required: true, message: '请输入规则名称', trigger: 'blur' }
         ],
-        recoverDelay: [
-          { required: true, message: '请输入恢复次数', trigger: 'blur'  }
-        ],
         indicator: [
           { required: true, message: '请输入指标', trigger: 'change'  }
         ],

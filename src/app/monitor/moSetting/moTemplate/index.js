@@ -48,6 +48,7 @@ export default {
         detectors: [],
         onlineConfig: {}
       },
+      delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
       templateOptions: [],
       indicatorTableConfig: {
@@ -245,12 +246,6 @@ export default {
       newAlarmRuleRules: {
         label: [
           { required: true, message: '请输入规则名称', trigger: 'blur' }
-        ],
-        alarmDelay: [
-          { required: true, message: '请输入延迟次数', trigger: 'blur'  }
-        ],
-        recoverDelay: [
-          { required: true, message: '请输入恢复次数', trigger: 'blur'  }
         ],
         indicator: [
           { required: true, message: '请输入指标', trigger: 'change'  }
