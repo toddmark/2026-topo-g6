@@ -33,7 +33,7 @@ const TopoCombo = (options) => {
       cfg.padding = cfg.padding || [50, 20, 20, 20];
       // 获取样式配置，style.width 与 style.height 对应 rect Combo 位置说明图中的 width 与 height
       const style = self.getShapeStyle(cfg);
-      console.log("🚀 ~ drawShape ~ style:", style)
+      // console.log("🚀 ~ drawShape ~ style:", style)
 
       // 绘制一个矩形作为 keyShape，与 'rect' Combo 的 keyShape 一致
       const rect = group.addShape('rect', {
@@ -115,7 +115,7 @@ const TopoCombo = (options) => {
 
     updateLabelText(cfg, group) {
       const style = this.getShapeStyle(cfg);
-      const { showLabel, config } = cfg;
+      const { showLabel, config, collapsed, } = cfg;
       const { labelDir, labelPos } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       const { height: textHeight, width: textWidth } = labelText.getBBox();
@@ -131,6 +131,10 @@ const TopoCombo = (options) => {
               break;
             case "right":
               x = style.width / 2 - textWidth / 2;
+              if (collapsed) {
+                x = style.width / 2 - textWidth / 2 + 20;
+              }
+              y = -textHeight / 2;
               break;
             case "top":
               y = -style.height / 2;
@@ -150,7 +154,8 @@ const TopoCombo = (options) => {
               x = -style.width / 2 - textWidth / 2;
               break;
             case "right":
-              x = style.width / 2 + textWidth / 2;
+              x = style.width / 2 + textWidth / 2 + 20;
+              y = -textHeight / 2;
               break;
             case "top":
               y = -style.height / 2 - fontSize;

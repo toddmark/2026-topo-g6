@@ -56,7 +56,7 @@
               :value="item.value"
               :label="item.label"
               :disabled="
-                (item.value == 'center' && form.config.labelPos === 'outer')
+                (item.value === 'center' && form.config.labelPos === 'outer')
               "
             >
             </el-option>

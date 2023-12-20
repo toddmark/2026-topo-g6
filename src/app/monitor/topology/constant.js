@@ -110,6 +110,7 @@ export const topoNodeData = {
     contextMenuInfo: [],
     performance: {},
     isVirtualNode: false,
+    virtualNode: {},
   },
   // "name": "string",
   // "parentId": 0,

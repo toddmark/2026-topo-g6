@@ -186,7 +186,7 @@
         <el-tooltip
           content="点击添加物理图元"
           placement="bottom"
-          v-if="graphOptions.name !== 'whole_network_topology'"
+          v-if="toolConfig.name !== 'whole_network_topology'"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -361,7 +361,6 @@ export default {
   props: {
     topoConfig: {},
     graph: {},
-    graphOptions: {},
   },
   data() {
     return {

@@ -7,7 +7,6 @@
       v-bind="$attrs"
       :topoConfig="config"
       :graph="graph"
-      :graphOptions="graphOptions"
     />
     <div class="topo-graph">
       <div
@@ -41,7 +40,12 @@
       @renderFloatImg="renderFloatImg"
       @renderBackgroundImg="renderBackgroundImg"
     />
-    <AddPhyNode ref="addPhyNode" />
+    <AddPhyNode
+      ref="addPhyNode"
+      :topoConfig="config"
+      :createNode="this.createNode"
+      :graph="graph"
+    />
 
     <hite-beeper
       type="websocket"
@@ -110,6 +114,7 @@ const originConfigInit = {
   },
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
+  name: "",
 };
 
 export default {
@@ -150,7 +155,6 @@ export default {
       // },
       unSaveChange: false,
       renderBackgroundImgStyle: null,
-      graphOptions: {},
     };
   },
 
@@ -221,7 +225,7 @@ export default {
       // }
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
-      this.graphOptions = { name };
+      this.config.name = name;
       // this.syncSet = {
       //   syncAll,
       //   syncElement,
@@ -369,7 +373,7 @@ export default {
               shouldEnd: (e, self) => {
                 const { target, item } = e;
                 const { id } = item.getModel();
-                console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
+                // console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
                 let allowDrop = true;
                 const condition = [
                   "combo-",
@@ -536,7 +540,6 @@ export default {
       if (!floatImg) {
         topologySaveData.config.backgroundSet.floatImg = {};
       }
-      // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
@@ -573,12 +576,12 @@ export default {
         .filter((item) => item.hasState("selected"));
 
       let isDelete = false;
-      console.log(
-        "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
-        nodes.length,
-        edges.length,
-        combos.length
-      );
+      // console.log(
+      //   "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
+      //   nodes.length,
+      //   edges.length,
+      //   combos.length
+      // );
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
         return;

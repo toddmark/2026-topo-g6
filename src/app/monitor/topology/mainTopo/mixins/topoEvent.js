@@ -95,16 +95,17 @@ export default {
       })
     },
 
-    createNode(evt, type) {
-      const model = {
+    createNode(evt, type, model) {
+      let tempModel = {
         ...topoNodeData,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
         label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
       };
+
       if (this.config.labelColor) {
-        model.style = {
+        tempModel.style = {
           text: {
             color: this.config.labelColor
           }
@@ -113,15 +114,23 @@ export default {
 
       // 示意图元
       if (type === 'virtualNode') {
-        model.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
-        model.config = {
-          ...model.config,
+        tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
+        tempModel.config = {
+          ...tempModel.config,
           isVirtualNode: true
         };
       }
 
-      console.log("🚀 ~ createNode ~ model:", model)
-      this.graph.addItem("node", model);
+      if (model) {
+        tempModel = {
+          ...tempModel,
+          ...model,
+        }
+      }
+
+      // console.log("🚀 ~ createNode ~ tempModel:", tempModel)
+      this.graph.addItem("node", tempModel);
+      return tempModel;
     },
 
     createCombo(evt) {
@@ -254,6 +263,7 @@ export default {
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
         const { id, config } = item.getModel();
+        // console.log("🚀 ~ graph.on ~ config:", config, item)
         if (this.$refs["topoTool"].isEdit) {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
