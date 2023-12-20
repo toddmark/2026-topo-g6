@@ -1149,6 +1149,11 @@
     .el-input__inner {
       color: var(--pagination-color) !important;
     }
+    .el-input__suffix {
+      .el-icon-circle-close {
+        display: none;
+      }
+    }
   }
 }
 
