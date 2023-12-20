@@ -38,13 +38,11 @@ export default {
         flag: "1",
         description: "",
       },
+      delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       columns: [],
       rules: {
         label: [
           { required: true, message: '请输入规则名称', trigger: 'blur' }
-        ],
-        alarmDelay: [
-          { required: true, message: '请输入延迟次数', trigger: 'blur'  }
         ],
         recoverDelay: [
           { required: true, message: '请输入恢复次数', trigger: 'blur'  }
