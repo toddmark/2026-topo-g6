@@ -8,7 +8,7 @@
     </el-row>
 
     <div class="table-wrapper">
-      <el-table ref="table" style="width: 100%" :max-height="config.height"
+      <el-table ref="table" :max-height="config.height"
         :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"
@@ -46,7 +46,10 @@
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
             :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">
             <template slot="header">
-              {{ column.label }}<i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
+              <el-tooltip effect="dark" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
+                <span class="table-header-title">{{ column.label }}</span>
+              </el-tooltip>
+              <i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
             <template slot-scope="scope">
               <span v-if="column.type === 'expand'">

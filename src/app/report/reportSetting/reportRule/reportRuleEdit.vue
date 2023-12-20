@@ -66,7 +66,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="执行方式">
+                    <hite-form-item label="执行方式" prop="mode">
                       <hite-radio-group v-model="form.mode" enum="report_exec_mode">
                       </hite-radio-group>
                     </hite-form-item>
@@ -84,7 +84,7 @@
                 </hite-row>
                 <hite-row v-if="form.mode == 2">
                   <hite-col :span="12">
-                    <hite-form-item label="定时设置">
+                    <hite-form-item label="定时设置" prop="cron">
                       <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
                         <div class="append-icon" slot="append" @click="cronPopover=true">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>

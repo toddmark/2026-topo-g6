@@ -1,5 +1,5 @@
 <template>
-   <div class="ips-wrapper">
+   <div class="ips-wrapper" :class="{ 'ips-wrapper-readonly': ifAllReadOnly }">
     <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter"/>
     <span class="dot">.</span>
     <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter"/>
@@ -51,6 +51,11 @@
         this.ip3 = vs[2]||''
         this.ip4 = vs[3]||''
       }
+    },
+    computed: {
+      ifAllReadOnly() {
+        return this.readonlys.every(readonly => readonly);
+      },
     },
     methods: {
       focusValid(e, num) {
@@ -151,6 +156,13 @@
       flex: 1;
       min-width: 30px;
       border: none;
+      background: var(--input-bg-color);
+      color: var(--basic-font-color);
+      &[disabled],
+      &[readonly] {
+        color: var(--input__inner-disabled-color);
+        background: var(--input__inner-disabled-bg);
+      }
     }
     .dot {
       display: inline-block;
@@ -161,6 +173,15 @@
       margin-right: 3px;
       color: var(--basic-font-color);
       text-align: center;
+    }
+  }
+  .ips-wrapper-readonly {
+    color: var(--input__inner-disabled-color);
+    background: var(--input__inner-disabled-bg);
+    border-color: var(--input__inner-disabled-border);
+    cursor: default;
+    &:hover {
+      border-color: var(--input__inner-disabled-border);
     }
   }
 </style>

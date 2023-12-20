@@ -67,6 +67,12 @@ export default {
         reportTemplateId: [
           { required: true, message: '请选择报表模板', trigger: 'change' }
         ],
+        mode: [
+          { required: true, message: '请选择执行方式', trigger: 'change' }
+        ],
+        cron: [
+          { required: true, message: '请设置定时设置', trigger: 'change' }
+        ],
         reportType: [
           { validator: checkReportType, required: true, trigger: 'change' }
         ],
