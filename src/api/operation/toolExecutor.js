@@ -65,7 +65,10 @@ export default class ToolExecutor {
 
   disconnect = () => {
     if (this.stomp != null) {
+      this.sock.close();
       this.stomp.disconnect();
+      this.sock = null;
+      this.stomp = null;
     }
   }
 }
