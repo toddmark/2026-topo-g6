@@ -41,7 +41,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.resourceClass != null && form.resourceClass != ''">
-                    <hite-form-item label="选择资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
+                    <hite-form-item label="资源名称" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
                       <resource-picker v-model="form.resourceId" :meta="form.resourceClass"></resource-picker>
                     </hite-form-item>
                   </hite-col>

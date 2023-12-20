@@ -106,7 +106,7 @@ export default {
       indicatorSelectedConfig: {
         selectMode: false,
         columns: [
-          { name: "resourceId", label: "资源", type:"template", width:180, sortable:false}, 
+          { name: "resourceId", label: "资源名称", type:"template", width:180, sortable:false}, 
           { name: "resourceClass", label: "资源类型", type:"template", width:100, sortable:false}, 
           { name: "itemName", label: "指标", type:"template", width:180, sortable:false}, 
           { name: "key", label: "索引", width:80, type:"template", sortable:false}, 

@@ -40,7 +40,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.resourceClass != null && form.resourceClass != ''">
-                    <hite-form-item label="资源" prop="resourceIds">
+                    <hite-form-item label="资源名称" prop="resourceIds">
                       <resource-picker v-model="resourceIdArr" :meta="form.resourceClass" @change="resourceChange" :show-para="false" :multiple="true"></resource-picker>
                     </hite-form-item>
                   </hite-col>
