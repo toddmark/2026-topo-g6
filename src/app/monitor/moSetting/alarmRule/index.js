@@ -41,7 +41,7 @@ export default {
           }
         },
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100 , widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', dataType: Boolean, width:80},

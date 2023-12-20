@@ -124,7 +124,7 @@ export default {
           }
         },
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
@@ -168,7 +168,7 @@ export default {
           }
         },
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
@@ -210,7 +210,7 @@ export default {
       selectRulesTableConfig: {
         selectMode: "multi",
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
@@ -245,7 +245,7 @@ export default {
       newAlarmRuleColumns: [],
       newAlarmRuleRules: {
         label: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '请输入告警规则', trigger: 'blur' }
         ],
         indicator: [
           { required: true, message: '请输入指标', trigger: 'change'  }
