@@ -184,6 +184,7 @@ import visitKeyService from "@/api/monitor/visitKeyService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
+import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig, handlerTypeOpts, versionOpts } from "../utils/config";
 import screen from "../screen/index.vue";
 
@@ -209,7 +210,7 @@ export default {
           { required: true, message: '请输入端口', trigger: 'blur' }
         ],
         ipAddress: [
-          { required: true, message: '请输入IP地址', trigger: 'blur' }
+          { required: true, message: '请输入IP地址', trigger: 'blur', validator: validateIp }
         ],
         readCommunity: [
           { required: true, message: '请输入读共同体名', trigger: 'blur' }

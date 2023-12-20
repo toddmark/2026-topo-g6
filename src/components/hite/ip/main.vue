@@ -1,12 +1,12 @@
 <template>
    <div class="ips-wrapper" :class="{ 'ips-wrapper-readonly': ifAllReadOnly }">
-    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter"/>
+    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter" @blur="handleBlur"/>
     <span class="dot">.</span>
-    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter"/>
+    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter" @blur="handleBlur"/>
     <span class="dot">.</span>
-    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="native-input"  @keydown.enter="enter"/>
+    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="native-input"  @keydown.enter="enter" @blur="handleBlur"/>
     <span class="dot">.</span>
-    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="native-input"  @keydown.enter="enter"/>
+    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="native-input"  @keydown.enter="enter" @blur="handleBlur"/>
   </div>
 </template>
 
@@ -108,7 +108,11 @@
         } else if(num === 4) {
           this.ip4 = e.target.value
         }
-        this.$emit('change', this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4)
+        
+        const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
+        
+        this.$emit('change', val)
+        this.dispatch('ElFormItem', 'el.form.change', [val]);
       },
       validate(){
         if(this.ip1 == null || this.ip1 == ""){
@@ -127,6 +131,28 @@
       },
       enter(event){
         this.$emit("enter", event);
+      },
+      handleBlur() {
+        // 开启宏任务进行获取
+        setTimeout(() => {
+          const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
+          this.dispatch('ElFormItem', 'el.form.blur', [val]);
+        }, 0)
+      },
+      dispatch(componentName, eventName, params) {
+        var parent = this.$parent || this.$root;
+        var name = parent.$options.componentName;
+
+        while (parent && (!name || name !== componentName)) {
+          parent = parent.$parent;
+
+          if (parent) {
+            name = parent.$options.componentName;
+          }
+        }
+        if (parent) {
+          parent.$emit.apply(parent, [eventName].concat(params));
+        }
       }
     }
   };
