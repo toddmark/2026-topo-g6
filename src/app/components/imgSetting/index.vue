@@ -32,7 +32,7 @@
             </div>
           </template>
           <template v-else>
-            <div class="img-noImg">
+            <div class="img-noImg" style="height: 100%; width: 100%;">
               <slot name="blank"></slot>
             </div>
           </template>
