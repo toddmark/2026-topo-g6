@@ -210,7 +210,7 @@ export default {
           { required: true, message: '请输入端口', trigger: 'blur' }
         ],
         ipAddress: [
-          { required: true, message: '请输入IP地址', trigger: 'blur', validator: validateIp }
+          { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ],
         readCommunity: [
           { required: true, message: '请输入读共同体名', trigger: 'blur' }

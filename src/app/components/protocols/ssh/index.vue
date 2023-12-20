@@ -81,7 +81,7 @@ export default {
     return {
       rules: {
         ipAddress: [
-          { required: true, message: '请输入IP地址', trigger: 'blur', validator: validateIp }
+          { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ]
       },
       result: false,

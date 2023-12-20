@@ -50,6 +50,9 @@
         this.ip2 = vs[1]||''
         this.ip3 = vs[2]||''
         this.ip4 = vs[3]||''
+
+        const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
+        this.dispatch('ElFormItem', 'el.form.change', [val]);
       }
     },
     computed: {
