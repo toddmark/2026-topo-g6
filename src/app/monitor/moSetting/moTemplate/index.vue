@@ -279,7 +279,7 @@
                   </hite-collapse-item>
                   <hite-collapse-item title="告警信息" name="2">
                     <main class="content">
-                      <hite-form-item label="属性条件" prop="expressions" v-if="newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
+                      <hite-form-item label="参数设置" prop="expressions" v-if="newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
                         <hite-filter-panel v-model="newAlarmRuleForm.expressions" :columns="newAlarmRuleColumns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                       </hite-form-item>
                     </main>
@@ -292,7 +292,7 @@
                           <el-radio :label="true">自定义</el-radio>
                         </hite-radio-group>
                       </hite-form-item>
-                      <hite-form-item label="属性条件" prop="recoverExpressions" v-if="newAlarmRuleForm.customRecover && newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
+                      <hite-form-item label="参数设置" prop="recoverExpressions" v-if="newAlarmRuleForm.customRecover && newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
                         <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                       </hite-form-item>
                     </main>
