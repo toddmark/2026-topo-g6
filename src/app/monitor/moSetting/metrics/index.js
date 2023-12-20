@@ -37,7 +37,7 @@ export default {
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         operation:{
-          width: 150,
+          width: 80,
           actions: [
             {name: "edit", label: "编辑", icon: "edit", permission: "monitor:indicator:edit", act: this.metricsEdit, hide: true, validate:(row, index)=>{
               return row.resourceClass ===this.config.selectClass;
