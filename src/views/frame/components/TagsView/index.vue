@@ -514,7 +514,7 @@ export default {
           padding: 2px;
           border-radius: 50%;
           &:hover {
-            background: #2D3440;
+            background: var(--tags-view-tab-item-btn-icon-item-active-bg);
           }
         }
       }

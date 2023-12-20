@@ -116,7 +116,7 @@
           this.isBeeper = true
           this.$nextTick(() => {
             const tableHeight = this.$refs['table-body'].clientHeight
-            this.tableConfig.tableHeight = tableHeight
+            this.tableConfig.tableHeight = tableHeight - 12
           })
         })
       },

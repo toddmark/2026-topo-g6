@@ -194,12 +194,15 @@
       position: relative;
       .wd-table-content {
         flex: 1;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before, &::after {
-            height: 0;
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
           }
         }
       }
