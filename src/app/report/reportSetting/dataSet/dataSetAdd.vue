@@ -68,7 +68,7 @@
         <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" height="80%">
+    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-static-table ref="accountTable" v-model="testTableData" :config="testTableConfig">
