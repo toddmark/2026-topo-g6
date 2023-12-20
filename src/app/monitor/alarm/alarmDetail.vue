@@ -23,7 +23,7 @@
           class="content-form"
         >
           <hite-collapse>
-            <hite-collapse-item title="告警信息" name="1">
+            <hite-collapse-item title="基本信息" name="1">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
