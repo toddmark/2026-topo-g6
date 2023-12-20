@@ -205,7 +205,7 @@
                     <main class="content">
                       <hite-row>
                         <hite-col :span="12">
-                          <hite-form-item label="规则名称" prop="label">
+                          <hite-form-item label="告警规则" prop="label">
                             <hite-input v-model="newAlarmRuleForm.label" placeholder="请输入"></hite-input>
                           </hite-form-item>
                         </hite-col>

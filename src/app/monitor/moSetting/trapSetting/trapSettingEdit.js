@@ -45,7 +45,7 @@ export default {
       ips: [],
       rules: {
         label: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '请输入告警规则', trigger: 'blur' }
         ],
         version: [
           { required: true, message: '请选择SNMP版本', trigger: 'change'  }

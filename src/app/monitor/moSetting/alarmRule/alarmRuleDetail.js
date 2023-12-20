@@ -41,9 +41,6 @@ export default {
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       columns: [],
       rules: {
-        label: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
-        ],
         indicator: [
           { required: true, message: '请输入指标', trigger: 'change'  }
         ],

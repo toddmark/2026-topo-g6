@@ -42,7 +42,7 @@ export default {
       columns: [],
       rules: {
         label: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '请输入告警规则', trigger: 'blur' }
         ],
         indicator: [
           { required: true, message: '请输入指标', trigger: 'change'  }

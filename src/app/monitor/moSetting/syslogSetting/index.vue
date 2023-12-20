@@ -182,7 +182,7 @@ export default {
         columns: [
           {
             name: "label",
-            label: "规则名称",
+            label: "告警规则",
             width: 120,
             type: "router",
             router: { name: "syslogSettingDetail", params: "id" },

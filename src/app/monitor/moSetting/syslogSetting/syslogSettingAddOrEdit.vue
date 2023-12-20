@@ -21,7 +21,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="label">
+                    <hite-form-item label="告警规则" prop="label">
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
@@ -179,7 +179,7 @@ export default {
       },
       ips: [],
       rules: {
-        label: [{ required: true, message: "请输入规则名称", trigger: "blur" }],
+        label: [{ required: true, message: "请输入告警规则", trigger: "blur" }],
         alarmLevel: [
           { required: true, message: "请选择告警等级", trigger: "change" },
         ],

@@ -248,7 +248,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="detectorLabel">
+                    <hite-form-item label="告警规则" prop="detectorLabel">
                       <hite-input
                         v-model="form.detectorLabel"
                         readonly="readonly"
