@@ -85,7 +85,7 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="表单" v-if="form.type === 'form'">
+                      <hite-form-item label="表单" v-if="form.type === 'form'" prop="parameters.form">
                         <form-select v-model="form.parameters.form"></form-select>
                       </hite-form-item>
                     </hite-col>
@@ -102,7 +102,7 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="PATH" prop="path" v-if="form.type === 'outer'">
+                      <hite-form-item label="访问路径" prop="path" v-if="form.type === 'outer'">
                         <hite-input v-model="form.path" :placeholder="isReadonly ? '' : '请输入'" :readonly="isReadonly">
                           <template slot="prepend">http://</template>
                           <div class="append-icon" slot="append" @click="toReviewPATH">

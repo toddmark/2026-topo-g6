@@ -51,7 +51,7 @@
           <el-row>
             <el-col :span="11">
               <hite-form-item label="名称" >
-                <hite-ip v-model="add.data.label"></hite-ip>
+                <hite-input v-model="add.data.label"></hite-input>
               </hite-form-item>
             </el-col>
             <el-col :span="11">

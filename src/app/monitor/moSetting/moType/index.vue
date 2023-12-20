@@ -24,7 +24,7 @@
               <hite-form :model="meta" :rules="rules" label-position="right" label-width="120px" ref="meta"
                 class="mo-form">
                 <div class="tab-content-wrapper">
-                  <el-tabs v-model="tabName" tab-position="left" class="left-tab">
+                  <el-tabs v-model="tabName" type="card">
                     <el-tab-pane label="概况" name="overview" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse>

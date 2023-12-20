@@ -86,11 +86,8 @@
                           v-model="scope.row.dataType"
                           enum="monitor_indicator_data_type"
                         ></hite-select>
-                        <hite-select
-                          v-if="scope.column.name === 'isCounter'"
-                          v-model="scope.row.isCounter"
-                          :options="is_counter_options"
-                        ></hite-select>
+                        <hite-select v-if="scope.column.name === 'isCounter'" v-model="scope.row.isCounter" :options="is_counter_options"></hite-select>
+                        <hite-select v-if="scope.column.name === 'unit'" v-model="scope.row.unit" :enum="'monitor_indicator_unit'"></hite-select>
                         <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict"></enum-select>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" :disabled="scope.row.isPerformance == false"></hite-checkbox>

@@ -58,8 +58,8 @@
                     </hite-radio-group>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="18">
-                  <hite-form-item label="" label-width="1px" v-if="meta == 'custom'">
+                <hite-col :span="18" prop="metaClasses">
+                  <hite-form-item label="" label-width="1px" v-if="meta == 'custom'" prop="metaClasses">
                     <meta-resource v-model="plan.metaClasses" :multiple="true"></meta-resource>
                   </hite-form-item>
                 </hite-col>

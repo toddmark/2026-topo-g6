@@ -36,7 +36,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'template', isRequired: true, sortable: false },
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false },
           // { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
-          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'input', sortable: false },
+          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'template', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
         ],
