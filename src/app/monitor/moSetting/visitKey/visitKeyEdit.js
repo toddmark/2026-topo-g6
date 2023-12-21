@@ -14,7 +14,7 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'snmpv3') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc') {
         if (value == null || value == '') {
           callback(new Error('请输入端口'));
         } else {
@@ -76,6 +76,9 @@ export default {
         ],
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
+        ],
+        'parameters.database': [
+          { required: true, message: '请输入数据库', trigger: 'blur' }
         ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
@@ -183,6 +186,8 @@ export default {
         this.form.parameters.port = '161'
         const snmpVersion = snmp2SnmpVersion[val];
         this.form.parameters.snmpVersion = snmpVersion;
+      } else if (val === 'jdbc') {
+        this.form.parameters.port = '3306'
       } else {
         this.form.parameters.port = null
       }

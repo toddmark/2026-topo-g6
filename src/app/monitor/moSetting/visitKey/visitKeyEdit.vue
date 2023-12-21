@@ -109,7 +109,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3'">
+                  <template v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3' || form.protocol === 'jdbc'">
                     <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
                       <hite-input
@@ -128,6 +128,11 @@
                       <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
                         <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false"
                           placeholder="请输入" style="width:100%;" />
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12" v-if="form.protocol === 'jdbc'">
+                      <hite-form-item label="数据库" prop="parameters.database" key="parameters.database">
+                        <hite-input v-model="form.parameters.database" placeholder="请输入" maxlength="50" />
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-if="form.protocol === 'snmp'">
