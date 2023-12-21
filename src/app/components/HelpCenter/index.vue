@@ -15,7 +15,7 @@
         </hite-col>
       </hite-row>
     </hite-form>
-    <el-tabs v-model="category" v-loading="loading">
+    <el-tabs v-model="category" v-loading="ifLoading">
       <el-tab-pane :name="USER_MANUAL" :key="USER_MANUAL">
         <span class="label__customize" slot="label">使用手册</span>
         <div class="help-center-content">
@@ -60,6 +60,12 @@ export default {
   components: {
     ManualCard,
   },
+  props: {
+    ifShowLoading: {
+      type: Boolean,
+      default: true,
+    }
+  },
   data() {
     return {
       loading: false,
@@ -72,6 +78,11 @@ export default {
       manualList: [],
       systemKnowledgeList: [],
     }
+  },
+  computed: {
+    ifLoading() {
+      return this.ifShowLoading && this.loading;
+    },
   },
   methods: {
     async search() {
