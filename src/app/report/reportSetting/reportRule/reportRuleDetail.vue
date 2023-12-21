@@ -92,7 +92,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="周期" prop="cycleType">
-                      <hite-radio-group v-model="form.cycleType" enum="report_cycle_type" disabled>
+                      <hite-radio-group v-model="form.cycleType" :options="cycleTypeOptions" disabled>
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
