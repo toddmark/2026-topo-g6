@@ -28,8 +28,13 @@
                       </hite-form-item>
                     </el-row>
                   </el-col>
-                </el-row>
-                <el-row>
+                  <el-col :span="12">
+                    <el-row>
+                      <hite-form-item label="知识分类" prop="categoryLabel">
+                        <hite-input v-model="categoryLabel" placeholder="" disabled></hite-input>
+                      </hite-form-item>
+                    </el-row>
+                  </el-col>
                   <el-col :span="12">
                     <el-row>
                       <hite-form-item label="标签" prop="tags">

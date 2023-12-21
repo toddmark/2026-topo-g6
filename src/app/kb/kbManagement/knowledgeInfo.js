@@ -1,9 +1,14 @@
 
+import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
 import { getObject } from "@/utils/index";
+
+const parseParam = (value) => {
+  return value != null && value >= 0 ? parseInt(value) : null
+};
 
 export default {
   name: 'knowledgeAdd',
@@ -39,6 +44,7 @@ export default {
         description: "",
         content: "",
       },
+      categoryLabel: "",
       // 表单规则
       rules: {
         label: [
@@ -67,8 +73,12 @@ export default {
   },
   created() {
     this.routeName = this.$route.name;
-    this.form.categoryId = this.$route.params.categoryId != null && this.$route.params.categoryId >= 0 ? parseInt(this.$route.params.categoryId) : null
-    this.form.id = this.$route.params.id != null && this.$route.params.id >= 0 ? parseInt(this.$route.params.id) : null
+    this.form.categoryId = parseParam(this.$route.params.categoryId);
+    this.form.id = parseParam(this.$route.params.id);
+
+    if (this.form.categoryId) {
+      this.getCategoryInfo(this.form.categoryId);
+    }
 
     // 如果params中存在知识id，那么回显
     if (this.form.id) {
@@ -104,6 +114,21 @@ export default {
             this.$message.error(res.message);
           }
         });
+    },
+    // 查询分类
+    getCategoryInfo(nodeId) {
+      return new Promise((resolve, reject) => {
+        kbTypeService.getInfo(nodeId).then(res => {
+          if (res.status === 200) {
+            const { label } = res.data;
+            this.categoryLabel = label;
+            resolve(res);
+          } else {
+            reject();
+            this.$message.error(res.message);
+          }
+        }).catch(reject);
+      });
     },
     // 查询标签选项
     queryTags() {
