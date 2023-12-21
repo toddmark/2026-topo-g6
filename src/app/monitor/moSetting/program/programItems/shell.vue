@@ -70,8 +70,6 @@
               v-model="form.programScript"
               type="textarea"
               rows="9"
-              placeholder="请输入"
-              @change="changeHandle"
               readonly
             ></hite-input>
           </hite-form-item>
@@ -218,6 +216,11 @@ export default {
     changeHandle(val) {
       this.$emit("childFn", val);
     },
+    validate(callback) {
+      this.$refs.form.validate((valid) => {
+        callback(valid)
+      })
+    }
   },
 };
 </script>

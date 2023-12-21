@@ -78,18 +78,21 @@
                   v-if="form.type == 'snmp'"
                   :params="form.parameters.params"
                   :script="form.script"
+                  ref="snmp"
                   :readonly="true"
                 ></snmp>
                 <shell
                   v-if="form.type == 'shell'"
                   :params="form.parameters.params"
                   :script="form.script"
+                  ref="shell"
                   :readonly="true"
                 ></shell>
                 <sql
                   v-if="form.type == 'sql'"
                   :params="form.parameters.params"
                   :script="form.script"
+                  ref="sql"
                   :readonly="true"
                 ></sql>
               </main>
