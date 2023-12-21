@@ -1441,11 +1441,10 @@
 }
 
 .el-popper[x-placement^=bottom] .popper__arrow {
-  border-bottom-color: #495778;
+  border-bottom-color: var(--topo-search-suggestion-bg);
   &::after {
-    border-bottom-color: #21242c!important;
+    border-bottom-color: var(--topo-search-suggestion-bg);
   }
-
 }
 
 // ####### el-popover组件样式结束 ##########
