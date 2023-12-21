@@ -53,6 +53,7 @@
           <hite-select v-model="form.config.labelDir" @change="updateNodeInfo">
             <el-option
               v-for="item in labelDir"
+              :key="item.value"
               :value="item.value"
               :label="item.label"
               :disabled="

@@ -17,13 +17,14 @@ export default {
      * @param {*} type 按钮类型
      * @returns
      */
-    emitToolsClick(topoToolVue, type) {
+    emitToolsClick(topoToolVue, type, value) {
       if (!this.graph) {
         return;
       }
 
       if (!["addEdge"].includes(type)) {
-        this.graph.setMode("editNode");
+        //immature
+        // this.graph.setMode("editNode");
       }
 
       switch (type) {
@@ -202,7 +203,8 @@ export default {
             this.$message.success("布局完成！");
             this.graph.fitView(20);
           }, 1000);
-          this.graph.setMode('editNode');
+          // immature
+          // this.graph.setMode('editNode');
           break;
         case "alignType":
           const nodes = this.graph.findAllByState('node', 'selected');
@@ -242,6 +244,17 @@ export default {
             }
           })
           this.rePaint();
+          break;
+        case "nodeLabel":
+          this.config.nodeLabelType = value;
+          this.graph.getNodes().forEach(item => {
+            item.update({ showLabel: value !== 'none' })
+          })
+          this.graph.changeData();
+          break;
+        case "edgeLabel":
+          this.config.linkLabelType = value;
+          this.graph.changeData();
           break;
         case "search":
           if (this.lastSearchItem) {

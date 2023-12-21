@@ -148,7 +148,57 @@ export default {
           const nodeItem = this.graph.findById(item.id);
           nodeItem.setState("selected", true);
         });
+
+        // render link
+        this.createLink();
       }
+    },
+
+    createLink() {
+      const allNodes = this.graph.getNodes();
+      const resourceIds = allNodes
+        ?.filter((item) => item.getModel().resourceId)
+        .map((item) => item.getModel().resourceId);
+
+      resourceService.listResourceLinks(resourceIds).then((res) => {
+        const allLinks = res.data.rows;
+        allLinks.forEach((item) => {
+          if (
+            resourceIds.includes(item.toId) &&
+            resourceIds.includes(item.fromId)
+          ) {
+            // 资源都存在于拓扑图中，就可以划线
+
+            let edge = {
+              id: `temp_${item.id}`,
+              config: {},
+              source: "",
+              target: "",
+              label: item.label,
+              resourceClass: item.metaClass,
+              resourceId: item.id,
+              style: {},
+              labelCfg: {
+                style: {
+                  fill: this.topoConfig.labelColor,
+                },
+              },
+              fromResourceId: item.fromId,
+              toResourceId: item.toId,
+            };
+            const source = allNodes.filter(
+              (node) => node.getModel().resourceId === item.fromId
+            )[0];
+            const target = allNodes.filter(
+              (node) => node.getModel().resourceId === item.toId
+            )[0];
+            edge.source = source.getModel().id;
+            edge.target = target.getModel().id;
+
+            this.graph.addItem("edge", edge);
+          }
+        });
+      });
     },
   },
 };

@@ -128,6 +128,8 @@ export default {
         }
       }
 
+
+
       // console.log("🚀 ~ createNode ~ tempModel:", tempModel)
       this.graph.addItem("node", tempModel);
       return tempModel;

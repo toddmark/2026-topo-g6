@@ -76,7 +76,7 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
-// import registryTopoEdge from "../g6Assets/topoEdge";
+import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
 
 import {
@@ -100,6 +100,7 @@ import {
   countDiff,
   getLineListByResourceId,
 } from "@/api/topology";
+import resourceService from "@/api/cmdb/resourceService";
 
 const originConfigInit = {
   canvasX: 0,
@@ -226,6 +227,14 @@ export default {
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
       this.config.name = name;
+      if (!this.config.nodeLabelType) {
+        // none ip meta
+        this.config.nodeLabelType = "ip";
+      }
+      if (!this.config.linkLabelType) {
+        // none port
+        this.config.linkLabelType = "none";
+      }
       // this.syncSet = {
       //   syncAll,
       //   syncElement,
@@ -235,13 +244,42 @@ export default {
 
       this.graphTitle = data.label + this.graphTitle;
 
-      this.topoData.edges = edgesToG6(data.lines, this.config);
-      this.topoData.combos = combosToG6(data.elements, this.config);
-      this.topoData.nodes = nodesToG6(data.elements);
-      this.initG6();
-      if (typeof fn === "function") {
-        fn();
-      }
+      // 通过resourceId 查找对应的名称
+      const nodesResourceIds = data.elements.filter((item) => item.resourceId);
+      const linksResourceIds = data.lines.filter((item) => item.resourceId);
+      resourceService
+        .topoPeek([...nodesResourceIds, ...linksResourceIds])
+        .then((res) => {
+          function rewriteObjectForLabelType(object, item) {
+            const currentObj = object.find((obj) => obj.resourceId === item.id);
+
+            if (!currentObj.config) {
+              currentObj.config = {};
+            }
+            // !要复写原 currentObj.config,不要产生新的
+            currentObj.config.resourceInfo = {
+              ...item,
+              customLabel: currentObj.label,
+            };
+          }
+
+          res.data.forEach((item) => {
+            if (item.metaClass === "PhysicalLink") {
+              rewriteObjectForLabelType(data.lines, item);
+            } else {
+              rewriteObjectForLabelType(data.elements, item);
+            }
+          });
+
+          this.topoData.edges = edgesToG6(data.lines, this.config);
+          this.topoData.combos = combosToG6(data.elements, this.config);
+          this.topoData.nodes = nodesToG6(data.elements);
+
+          this.initG6();
+          if (typeof fn === "function") {
+            fn();
+          }
+        });
     },
 
     initG6() {
@@ -253,12 +291,17 @@ export default {
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
         theme: this.$$theme,
+        ref: this,
       });
       registryTopoCombo({
         toolRef: this.$refs["topoTool"],
         labelColor: this.config.labelColor,
       });
-      // registryTopoEdge(this.config);
+      registryTopoEdge({
+        labelColor: this.config.labelColor,
+        ref: this,
+      });
+
       const grid = new G6.Grid({
         img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjEiIGZpbGw9IiNERkRGREYiIGZpbGwtb3BhY2l0eT0iMC41Ii8+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0OSIgaGVpZ2h0PSIwLjk5OTk5OCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMSAxKSIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
       });
@@ -395,7 +438,7 @@ export default {
           type: "topo-node-card",
         },
         defaultEdge: {
-          type: "line",
+          type: "topo-line",
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",

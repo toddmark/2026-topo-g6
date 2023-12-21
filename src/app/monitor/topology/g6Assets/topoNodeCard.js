@@ -2,7 +2,7 @@
 import G6 from "@antv/g6";
 
 const TopoNode = (options) => {
-  const { labelColor, theme } = options;
+  const { labelColor, theme, ref } = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -71,6 +71,23 @@ const TopoNode = (options) => {
         });
 
 
+        if (config.resourceInfo) {
+          const switchLabel = ref.config.nodeLabelType;
+          const { customLabel, metaClass, ip } = config.resourceInfo;
+          switch (switchLabel) {
+            case "label":
+              label = customLabel;
+              break;
+            case "meta":
+              label = ref.__getMetaLabel(metaClass);
+              break;
+            case "ip":
+              label = ip;
+              break;
+            default:
+              break;
+          }
+        }
         if (showLabel) {
           const { text } = style;
           group.addShape('rect', {

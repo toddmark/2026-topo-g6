@@ -21,6 +21,34 @@
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </hite-tooltip>
+      <!-- 同步设置 -->
+      <hite-tooltip
+        v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
+        content="同步设置"
+        placement="bottom"
+      >
+        <el-popover placement="bottom-start" trigger="click">
+          <div class="topo-tools-align-type-style">
+            <el-cascader
+              :options="[] || options"
+              :props="{ multiple: true, checkStrictly: true }"
+              clearable
+            ></el-cascader>
+          </div>
+          <span
+            slot="reference"
+            @click="clickToolItem('syncSet')"
+            class="tools-item"
+          >
+            <hite-svg-theme
+              :icon="{
+                dark: '#icon-tongbushezhi',
+                light: '#icon-tongbushezhi',
+              }"
+            />
+          </span>
+        </el-popover>
+      </hite-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
@@ -110,7 +138,11 @@
         <!-- 卡片风格 -->
         <hite-tooltip content="图元风格" placement="bottom">
           <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
               <div class="topo-tools-align-type-style">
                 <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
                   <hite-svg-theme
@@ -224,18 +256,6 @@
           </span>
         </hite-tooltip>
 
-        <!-- 同步设置 -->
-        <hite-tooltip content="同步设置" placement="bottom">
-          <span @click="clickToolItem('syncSet')" class="tools-item">
-            <hite-svg-theme
-              :icon="{
-                dark: '#icon-tongbushezhi',
-                light: '#icon-tongbushezhi',
-              }"
-            />
-          </span>
-        </hite-tooltip>
-
         <!-- 删除 -->
         <hite-tooltip content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
@@ -244,15 +264,41 @@
         </hite-tooltip>
         <!-- 图元下标 -->
         <hite-tooltip content="图元下标" placement="bottom">
-          <span @click="clickToolItem('nodeLabel')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-tuyuanxiabiao'" />
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <p
+                  v-for="item in nodeLabelTypes"
+                  @click="clickToolItem('nodeLabel', item.value)"
+                  :class="
+                    toolConfig.nodeLabelType === item.value ? 'active' : ''
+                  "
+                >
+                  <span class="label">{{ item.label }}</span>
+                </p>
+              </div>
+              <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
+            </el-popover>
           </span>
         </hite-tooltip>
 
         <!-- 链路下标 -->
         <hite-tooltip content="链路下标" placement="bottom">
-          <span @click="clickToolItem('edgeLabel')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-lianluxiabiao'" />
+          <span class="tools-item">
+            <el-popover placement="bottom-start" trigger="click">
+              <div class="topo-tools-align-type-style">
+                <p
+                  v-for="item in linkLabelTypes"
+                  @click="clickToolItem('edgeLabel', item.value)"
+                  :class="
+                    toolConfig.linkLabelType === item.value ? 'active' : ''
+                  "
+                >
+                  <span class="label">{{ item.label }}</span>
+                </p>
+              </div>
+              <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
+            </el-popover>
           </span>
         </hite-tooltip>
 
@@ -407,6 +453,18 @@ export default {
           level: 1,
         },
       ],
+      nodeLabelTypes: [
+        { value: "none", label: "不显示" },
+        { value: "label", label: "节点名称" },
+        { value: "meta", label: "资源名称" },
+        { value: "ip", label: "IP地址" },
+      ],
+      linkLabelTypes: [
+        { value: "none", label: "不显示" },
+        { value: "label", label: "链路名称" },
+        { value: "meta", label: "资源名称" },
+        { value: "port", label: "端口" },
+      ],
     };
   },
 
@@ -419,9 +477,9 @@ export default {
   mounted() {},
 
   methods: {
-    clickToolItem(type) {
+    clickToolItem(type, value) {
       this.activeType = this.activeType === type ? "" : type;
-      this.$emit("emitToolsClick", this, type);
+      this.$emit("emitToolsClick", this, ...arguments);
     },
     activeChangeColor(val) {
       this.toolConfig.labelColor = val;
@@ -637,6 +695,7 @@ export default {
     font-size: 14px;
     cursor: pointer;
 
+    &.active,
     &:hover {
       color: var(--text-color-hover);
       background: var(--text-color-hover20);

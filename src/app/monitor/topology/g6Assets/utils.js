@@ -175,12 +175,19 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
     }
 
+    const edgeType = {
+      line: "topo-line",
+      quadratic: "topo-quadratic",
+      polyline: "topo-polyline",
+      cubic: "topo-cubic",
+    }
+
     let edge = {
       ...item,
       id: tempId,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
-      type: shape,
+      type: edgeType[shape],
       style: {
         ...style,
         lineWidth: style?.lineWidth || 1,
