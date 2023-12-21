@@ -43,7 +43,7 @@ export default {
         { name: "flag", type: "enum", label: "标记", width: 100, sortable: false, enum: "system_flag" }],
         operation: {
           width: 200,
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption },
+          actions: [
           {
             name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
@@ -67,7 +67,9 @@ export default {
               if (index == this.form.options.length - 1) return false
               else return true
             }
-          }]
+          },
+          { name: "delete", label: "删除", icon: "delete", act: this.delOption },
+        ]
         },
       },
       initialData: null
