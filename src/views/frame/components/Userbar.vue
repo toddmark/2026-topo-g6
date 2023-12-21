@@ -229,12 +229,12 @@ import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
-import HelpCenter from "./HelpCenter/index.vue";
+import HelpCenter from "@/app/components/HelpCenter/index.vue";
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
-import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE } from "./HelpCenter/constant";
+import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE } from "@/app/components/HelpCenter/constant";
 
 export default {
   components: {
