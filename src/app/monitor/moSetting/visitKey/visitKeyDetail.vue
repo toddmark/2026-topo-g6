@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-permission-button type="primary" permission="monitor:credential:edit"
-          @click="goEdit">编辑</hite-permission-button>
+        <hite-button type="primary" permission="monitor:credential:edit"
+          @click="goEdit">编辑</hite-button>
         <hite-button type="primary" @click="showResource = true">命中清单</hite-button>
         <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>

@@ -30,7 +30,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="currLevel == 2? typeTableConfig: currLevel == 3? ruleTableConfig: tableConfig" :page="page" @load="loadPage">
             <template #headers>
-              <hite-permission-button type="primary" permission="report:record:del" @click="batchDelReportItems">删除</hite-permission-button>
+              <hite-button type="primary" permission="report:record:del" @click="batchDelReportItems">删除</hite-button>
             </template>
             <template v-slot:row="data">
               <hite-enum 

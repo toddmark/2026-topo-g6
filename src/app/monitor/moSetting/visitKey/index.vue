@@ -9,9 +9,9 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-permission-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
-            <hite-permission-button type="primary" permission="monitor:credential:del" @click="batchDelVisitKey">删除</hite-permission-button>
-            <hite-permission-button type="primary" permission="monitor:credential:add" @click="openImport">导入</hite-permission-button>
+            <hite-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-button>
+            <hite-button type="primary" permission="monitor:credential:del" @click="batchDelVisitKey">删除</hite-button>
+            <hite-button type="primary" permission="monitor:credential:add" @click="openImport">导入</hite-button>
           </template>
         </hite-main-table>
       </div>

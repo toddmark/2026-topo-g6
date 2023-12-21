@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSetList">
           <template #headers>     
-            <hite-permission-button type="primary" permission="report:dataSet:add" @click="addDataSet">新增</hite-permission-button>
-            <hite-permission-button type="primary" permission="report:dataSet:del" @click="batchDelDataSet">删除</hite-permission-button>
+            <hite-button type="primary" permission="report:dataSet:add" @click="addDataSet">新增</hite-button>
+            <hite-button type="primary" permission="report:dataSet:del" @click="batchDelDataSet">删除</hite-button>
           </template>
         </hite-main-table>
       </div>

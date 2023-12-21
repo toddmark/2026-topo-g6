@@ -2,7 +2,7 @@
   <div class="container dashboard-container">
     <left-right-template :leftWidth="260" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
-        <hite-permission-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
+        <hite-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-button>
         <ul class="hite-ul">
           <li :class="['tooltip-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
             <hite-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">

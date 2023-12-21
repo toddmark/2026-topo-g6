@@ -3,18 +3,18 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
-        <hite-permission-button
+        <hite-button
           v-if="form.status && form.status !== '2'"
           type="primary"
           permission="sso:account:edit"
           @click="accountEdit"
-          >编辑</hite-permission-button
+          >编辑</hite-button
         >
-        <hite-permission-button
+        <hite-button
           type="primary"
           permission="sso:account:add"
           @click="accountAdd"
-          >新增</hite-permission-button
+          >新增</hite-button
         >
       </div>
       <div class="main-content">

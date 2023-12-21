@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="roleBack">返回</hite-button>
         <hite-button type="primary" @click="saveRole">保存</hite-button>
-        <hite-permission-button type="primary" permission="sso:role:add" @click="roleAdd">新增</hite-permission-button>
+        <hite-button type="primary" permission="sso:role:add" @click="roleAdd">新增</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>

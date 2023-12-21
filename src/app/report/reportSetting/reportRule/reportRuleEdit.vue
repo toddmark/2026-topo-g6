@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button type="primary" permission="report:rule:add" @click="reportRuleAdd">新增</hite-permission-button>
+        <hite-button type="primary" permission="report:rule:add" @click="reportRuleAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="content-form">

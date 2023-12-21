@@ -9,17 +9,17 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-permission-button
+            <hite-button
               type="primary"
               permission="sso:group:add"
               @click="accountGroupAdd"
-              >新增</hite-permission-button
+              >新增</hite-button
             >
-            <hite-permission-button
+            <hite-button
               type="primary"
               permission="sso:group:del"
               @click="accountGroupDelAll"
-              >删除</hite-permission-button
+              >删除</hite-button
             >
           </template>
         </hite-main-table>

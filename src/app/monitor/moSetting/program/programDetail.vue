@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-permission-button type="primary" permission="monitor:program:edit" @click="goEdit">编辑</hite-permission-button>
+        <hite-button type="primary" permission="monitor:program:edit" @click="goEdit">编辑</hite-button>
         <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">

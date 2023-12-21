@@ -1,6 +1,7 @@
 <template>
-  <div>
-    <el-button v-if="icon" :nativeType="nativeType" :loading="loading" :disabled="disabled" :autofocus="autofocus" @click="handleClick">
+  <span v-if="visible">
+    <el-button v-if="icon" :nativeType="nativeType" type="text" :loading="loading" :disabled="disabled"
+      :autofocus="autofocus" @click="handleClick">
       <i v-if="icon.startsWith('el-')" :title="label" :class="icon" class="el-icon"
         style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
       <i v-else-if="icon.startsWith('&\#x')" :title="label" class="iconfont"
@@ -9,11 +10,12 @@
         :style="{ opacity: disabled ? '0.6' : '1' }" />
     </el-button>
     <el-button v-else :type="type" :size="size" :nativeType="nativeType" :loading="loading" :disabled="disabled"
-      :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick" :style="type=='text'?{}:{'min-width':'72px'}">
+      :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick"
+      :style="type == 'text' ? {} : { 'min-width': '72px' }">
       <span v-if="label">{{ label }}</span>
-        <slot></slot>
+      <slot></slot>
     </el-button>
-  </div>
+    </span>
 </template>
 
 <script>
@@ -44,6 +46,7 @@ export default {
       type: String,
       default: ''
     },
+    permission: String,
     timeout: {
       type: Number,
       default: 1000
@@ -51,7 +54,20 @@ export default {
   },
   data() {
     return {
+      visible: false,
       timer: null,
+    }
+  },
+  created() {
+    if (!this.permission) {
+      this.visible = true
+    } else {
+      const permissions = this.$store.getters.permissions
+      if (permissions) {
+        if (permissions.includes(this.permission)) {
+          this.visible = true
+        }
+      }
     }
   },
   methods: {

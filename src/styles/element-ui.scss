@@ -1284,6 +1284,9 @@
   margin-left: 24px;
   font-weight: normal;
   color: var(--pagination-color);
+  .el-pagination__editor.el-input {
+    width: 60px;
+  }
 }
 
 .el-pagination__editor.el-input .el-input__inner {

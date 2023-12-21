@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           <template #headers>     
-            <hite-permission-button type="primary" permission="report:template:del" @click="batchDelReportTemplate">删除</hite-permission-button>
+            <hite-button type="primary" permission="report:template:del" @click="batchDelReportTemplate">删除</hite-button>
             <hite-button type="primary" @click="openImport">导入</hite-button>
           </template>
         </hite-main-table>
