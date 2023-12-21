@@ -128,6 +128,7 @@
                           :picker-options="startPickerOptions"
                           default-time="00:00:00"
                           format="yyyy-MM-dd HH:mm:ss"
+                          value-format="yyyy-MM-dd HH:mm:ss"
                           placeholder="开始时间"
                           class="time-picker"
                           disabled
@@ -140,6 +141,7 @@
                           :picker-options="endPickerOptions"
                           default-time="23:59:59"
                           format="yyyy-MM-dd HH:mm:ss"
+                          value-format="yyyy-MM-dd HH:mm:ss"
                           placeholder="结束时间"
                           class="time-picker"
                           disabled
