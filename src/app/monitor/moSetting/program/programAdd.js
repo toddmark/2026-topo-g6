@@ -96,9 +96,23 @@ export default {
       }, true)
     },
     save() {
+      if(this.form.type == 'snmp') {
+        this.$refs.snmp.validate(v => {
+          this.doSave(v)
+        })
+      } else if(this.form.type == 'shell') {
+        this.$refs.shell.validate(v => {
+          this.doSave(v)
+        })
+      } else {
+        this.$refs.sql.validate(v => {
+          this.doSave(v)
+        })
+      }
+    },
+    doSave(v) {
       this.$refs.form.validate((valid) => {
-        if (valid) {
-
+        if (v && valid) {
           let optionName = []
           let optionLabel = []
           for (let val of this.form.parameters.params.values()) {
@@ -112,7 +126,7 @@ export default {
               return false
             }
           }
-
+  
           let new_optionName = Array.from(new Set(optionName))
           let new_optionLabel = Array.from(new Set(optionLabel))
           if (new_optionName.length != this.form.parameters.params.length
@@ -123,7 +137,7 @@ export default {
             });
             return false;
           }
-
+  
           if (this.form.script == '') {
             this.$message({
               message: '请输入脚本',
@@ -131,11 +145,11 @@ export default {
             });
             return false;
           }
-
+  
           if (this.form.label == '')
             this.form.label = this.form.name
           this.back = this.form
-
+  
           programService.addProgram(this.back).then(res => {
             if (res.status === 200) {
               this.$message({

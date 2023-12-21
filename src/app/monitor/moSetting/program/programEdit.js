@@ -145,8 +145,23 @@ export default {
       });
     },
     save() {
+      if(this.form.type == 'snmp') {
+        this.$refs.snmp.validate(v => {
+          this.doSave(v)
+        })
+      } else if(this.form.type == 'shell') {
+        this.$refs.shell.validate(v => {
+          this.doSave(v)
+        })
+      } else {
+        this.$refs.sql.validate(v => {
+          this.doSave(v)
+        })
+      }
+    },
+    doSave(v) {
       this.$refs.form.validate((valid) => {
-        if (valid) {
+        if (v && valid) {
           let optionName = []
           let optionLabel = []
           for (let val of this.form.parameters.params.values()) {
@@ -181,7 +196,7 @@ export default {
             this.form.label = this.form.name
           }
           this.back = this.form
-
+  
           programService.editProgram(this.id, this.back).then(res => {
             if (res.status === 200) {
               this.$message({
