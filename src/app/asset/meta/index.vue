@@ -36,24 +36,26 @@
                                     <hite-input v-model="asset.name" ref="form1" :disabled="true"
                                       placeholder="请输入"></hite-input>
                                   </hite-form-item>
+                                </hite-col>
+                                <hite-col :span="12">
                                   <hite-form-item label="类型名称" prop="label">
                                     <hite-input v-model="asset.label" placeholder="请输入"></hite-input>
                                   </hite-form-item>
                                 </hite-col>
-                                <hite-row>
-                                  <hite-col :span="12">
-                                    <hite-form-item label="父类型" prop="parent">
-                                      <hite-input :value="asset.parent ? assetList[asset.parent].label : ''"
-                                        :readonly="true"></hite-input>
-                                    </hite-form-item>
-                                  </hite-col>
-                                  <hite-col :span="12">
-                                    <hite-form-item label="表单" prop="form">
-                                      <form-select v-model="asset.settings.form.config" :category="'asset'"
-                                        :meta="asset.name"></form-select>
-                                    </hite-form-item>
-                                  </hite-col>
-                                </hite-row>
+                              </hite-row>
+                              <hite-row>
+                                <hite-col :span="12">
+                                  <hite-form-item label="父类型" prop="parent">
+                                    <hite-input :value="asset.parent ? assetList[asset.parent].label : ''"
+                                      :readonly="true"></hite-input>
+                                  </hite-form-item>
+                                </hite-col>
+                                <hite-col :span="12">
+                                  <hite-form-item label="表单" prop="form">
+                                    <form-select v-model="asset.settings.form.config" :category="'asset'"
+                                      :meta="asset.name"></form-select>
+                                  </hite-form-item>
+                                </hite-col>                               
                               </hite-row>
                               <hite-row>
                                 <hite-form-item label="描述" prop="description">
