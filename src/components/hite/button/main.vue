@@ -1,21 +1,19 @@
 <template>
-  <span v-if="visible">
-    <el-button v-if="icon" :nativeType="nativeType" type="text" :loading="loading" :disabled="disabled"
-      :autofocus="autofocus" @click="handleClick">
-      <i v-if="icon.startsWith('el-')" :title="label" :class="icon" class="el-icon"
-        style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
-      <i v-else-if="icon.startsWith('&\#x')" :title="label" class="iconfont"
-        style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{ opacity: disabled ? '0.6' : '1' }" />
-      <svg-icon v-else :title="label" :icon-class="icon" style="width: 16px; height: 16px"
-        :style="{ opacity: disabled ? '0.6' : '1' }" />
-    </el-button>
-    <el-button v-else :type="type" :size="size" :nativeType="nativeType" :loading="loading" :disabled="disabled"
-      :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick"
-      :style="type == 'text' ? {} : { 'min-width': '72px' }">
-      <span v-if="label">{{ label }}</span>
-      <slot></slot>
-    </el-button>
-    </span>
+  <el-button v-if="icon && visible" :nativeType="nativeType" type="text" :loading="loading" :disabled="disabled"
+    :autofocus="autofocus" @click="handleClick">
+    <i v-if="icon.startsWith('el-')" :title="label" :class="icon" class="el-icon"
+      style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
+    <i v-else-if="icon.startsWith('&\#x')" :title="label" class="iconfont"
+      style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{ opacity: disabled ? '0.6' : '1' }" />
+    <svg-icon v-else :title="label" :icon-class="icon" style="width: 16px; height: 16px"
+      :style="{ opacity: disabled ? '0.6' : '1' }" />
+  </el-button>
+  <el-button v-else-if="visible" :type="type" :size="size" :nativeType="nativeType" :loading="loading" :disabled="disabled"
+    :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick"
+    :style="type == 'text' ? {} : { 'min-width': '72px' }">
+    <span v-if="label">{{ label }}</span>
+    <slot></slot>
+  </el-button>
 </template>
 
 <script>
