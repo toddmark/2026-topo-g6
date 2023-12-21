@@ -611,13 +611,19 @@ aside {
         .el-radio-button__inner {
           border: 1px solid var(--basic-border-color);
           border-radius: 4px;
+          background-color: transparent;
+          color: var(--hite-main-table-button-color);
+          font-weight: 400;
         }
+
         &:nth-child(2) {
           margin-left: 4px;
         }
         &.is-active {
           .el-radio-button__inner {
             border: 0 none;
+            color: #ffffff;
+            background-color: var(--hite-main-table-button-selected-bg-color);
           }
         }
       }
