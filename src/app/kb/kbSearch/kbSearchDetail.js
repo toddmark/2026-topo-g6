@@ -27,8 +27,7 @@ export default {
             const data = getObject(res.data);
             const { label, content } = data;
             // tags为string，逗号拼接tag name
-            // const tags = typeof data.tags === "string" && data.tags.length ? data.tags.split(",") : [];
-            const tags = ["网络知识", "拓扑图", "物理拓扑图"];
+            const tags = typeof data.tags === "string" && data.tags.length ? data.tags.split(",") : [];
             
             this.label = label;
             this.content = content || "";
