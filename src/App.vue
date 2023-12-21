@@ -1,11 +1,22 @@
 <template>
-  <div id="app" @contextmenu.prevent>
+  <div id="app">
     <router-view />
   </div>
 </template>
 
 <script>
 export default {
-  name: 'App'
+  name: 'App',
+  mounted() {
+    document.body.addEventListener("contextmenu", this.hideContextMenu);
+  },
+  beforeDestroy() {
+    document.body.removeEventListener("contextmenu", this.hideContextMenu);
+  },
+  methods: {
+    hideContextMenu(event) {
+      event.preventDefault();
+    }
+  },
 }
 </script>
