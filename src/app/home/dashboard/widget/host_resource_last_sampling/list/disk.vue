@@ -9,51 +9,51 @@
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">磁盘名称：</span>
-              <el-tooltip effect="dark" :content="item.name != null? item.name.value: '--'" :disabled="item.name == null || item.name.value == null || item.name.value == ''" placement="top-start">
+              <hite-tooltip effect="dark" :content="item.name != null? item.name.value: '--'" :disabled="item.name == null || item.name.value == null || item.name.value == ''" placement="top-start">
                 <span class="info-text">{{ item.name != null? item.name.value: '--' }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
           </div>
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">读速度：</span>
-              <el-tooltip effect="dark" :content="Number.isNaN(Number(item.rbps.value))? 0: item.rbps.value + item.rbps.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.rbps.value))? 0: item.rbps.value + item.rbps.unit" placement="top-start">
                 <span class="info-text">
                   {{ Number.isNaN(Number(item.rbps.value))? 0: item.rbps.value + item.rbps.unit }}
                 </span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">写速度：</span>
-              <el-tooltip effect="dark" :content="Number.isNaN(Number(item.wbps.value))? 0: item.wbps.value + item.rbps.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.wbps.value))? 0: item.wbps.value + item.rbps.unit" placement="top-start">
                 <span class="info-text">
                   {{ Number.isNaN(Number(item.wbps.value))? 0: item.wbps.value + item.rbps.unit }}
                 </span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
           </div>
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">总容量：</span>
-              <el-tooltip effect="dark" :content="(Number.isNaN(Number(item.total.value))? 0: item.total.value) + item.total.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="(Number.isNaN(Number(item.total.value))? 0: item.total.value) + item.total.unit" placement="top-start">
                 <span class="info-text">
                   {{ Number.isNaN(Number(item.total.value))? 0: item.total.value + item.total.unit }}
                 </span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">已用：</span>
-              <el-tooltip effect="dark" :content="(Number.isNaN(Number(item.used.value))? 0: item.used.value) + item.used.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="(Number.isNaN(Number(item.used.value))? 0: item.used.value) + item.used.unit" placement="top-start">
                 <span class="info-text">
                   {{ Number.isNaN(Number(item.used.value))? 0: item.used.value + item.used.unit }}
                 </span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">剩余：</span>
-              <el-tooltip effect="dark" :content="((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)) +  item.used.unit"  placement="top-start">
+              <hite-tooltip effect="dark" :content="((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)) +  item.used.unit"  placement="top-start">
                 <span class="info-text">{{ ((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)) +  item.used.unit }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
           </div>
           <div class="hardware-info-row">

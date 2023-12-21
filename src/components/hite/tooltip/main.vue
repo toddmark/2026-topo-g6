@@ -32,7 +32,7 @@
     props: {
       openDelay: {
         type: Number,
-        default: 0
+        default: 1000
       },
       disabled: Boolean,
       manual: Boolean,

@@ -81,13 +81,13 @@
                   </div>
                   <div class="head-right">
                     <div class="head-right-item">
-                      <el-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
+                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
                         <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
-                      </el-tooltip>
-                      <el-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
+                      </hite-tooltip>
+                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
                         <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
-                      </el-tooltip>
+                      </hite-tooltip>
                     </div>
                   </div>
                 </div>
@@ -97,11 +97,11 @@
                       <span class="content-item-title">
                         告警名称：
                       </span>
-                      <el-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
+                      <hite-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
                         <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
                           {{ item.alarmLabel }}
                         </span>
-                      </el-tooltip>
+                      </hite-tooltip>
                     </div>
                     <div class="content-item" style="width: 195px;">
                       <span class="content-item-title">
@@ -129,11 +129,11 @@
                       <span class="content-item-title">
                         告警规则：
                       </span>
-                      <el-tooltip effect="dark" :content="item.detectorLabel" :disabled="item.detectorLabel == null || item.detectorLabel == ''" placement="top-start">
+                      <hite-tooltip effect="dark" :content="item.detectorLabel" :disabled="item.detectorLabel == null || item.detectorLabel == ''" placement="top-start">
                         <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
                           {{ item.detectorLabel }}
                         </span>
-                      </el-tooltip>
+                      </hite-tooltip>
                     </div>
                     <div class="content-item" style="width: 195px;">
                       <span class="content-item-title">
@@ -160,11 +160,11 @@
                       <span class="content-item-title">
                         恢复时间：
                       </span>
-                      <el-tooltip effect="dark" :content="formatterTime(item.recoverTime)" :disabled="item.recoverTime == null || item.recoverTime == ''" placement="top-start">
+                      <hite-tooltip effect="dark" :content="formatterTime(item.recoverTime)" :disabled="item.recoverTime == null || item.recoverTime == ''" placement="top-start">
                         <span class="content-item-text">
                           {{ formatterTime(item.recoverTime) }}
                         </span>
-                      </el-tooltip>
+                      </hite-tooltip>
                     </div>
                     <div class="content-item" style="width: 195px;">
                       <span class="content-item-title">

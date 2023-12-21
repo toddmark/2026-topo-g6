@@ -5,11 +5,11 @@
         <hite-permission-button type="primary" style="height: 32px; width: 100%;" permission="index:dashboard:add" @click="addDashboard">新建仪表盘</hite-permission-button>
         <ul class="hite-ul">
           <li :class="['tooltip-li', {active: (item.id === activeId && renameId !== item.id), rename: renameId === item.id}]" v-for="item in dashboardList" :key="item.id">
-            <el-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
+            <hite-tooltip effect="dark" :content="item.label" placement="top" v-if="renameId !== item.id">
               <div class="label" @click="getItem(item.id)">
                 {{ item.label }}
               </div>
-            </el-tooltip>
+            </hite-tooltip>
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
             <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
             <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-if="renameId !== item.id" @click="delDashboard(item)" />

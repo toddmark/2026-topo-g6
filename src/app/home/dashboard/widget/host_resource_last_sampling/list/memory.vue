@@ -7,21 +7,21 @@
             <span class="header-label">
               已用物理内存：
             </span>
-            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit" placement="top-start">
               <span class="header-value">
                 {{ Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit }}
               </span>
-            </el-tooltip>
+            </hite-tooltip>
           </div>
           <div class="header-right">
             <span class="header-label">
               物理内存总数：
             </span>
-            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit" placement="top-start">
               <span class="header-value">
                 {{ Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit }}
               </span>
-            </el-tooltip>
+            </hite-tooltip>
           </div>
         </div>
         <div class="progress-item-body">
@@ -39,21 +39,21 @@
             <span class="header-label">
               {{ form.resourceClass == 'windows'? '已用虚拟内存：': '已用SWAP：' }}
             </span>
-            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit" placement="top-start">
               <span class="header-value">
                 {{ Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit }}
               </span>
-            </el-tooltip>
+            </hite-tooltip>
           </div>
           <div class="header-right">
             <span class="header-label">
               {{ form.resourceClass == 'windows'? '虚拟内存总数：': 'SWAP总数：' }}
             </span>
-            <el-tooltip effect="dark" :content="Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit" placement="top-start">
               <span class="header-value">
                 {{ Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit }}
               </span>
-            </el-tooltip>
+            </hite-tooltip>
           </div>
         </div>
         <div class="progress-item-body">
