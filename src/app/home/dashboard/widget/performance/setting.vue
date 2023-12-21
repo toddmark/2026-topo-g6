@@ -53,8 +53,9 @@
                               v-if="data.column.name =='resourceClass' &&  data.row.resourceId != null"
                             ></resource-meta>
                             <indicator-item-cascader v-model="data.row.config.indicatorItemArr" :meta="data.row.resourceClass" :disabled="data.row.resourceClass == null || data.row.resourceClass == ''" @change="(params) => indicatorItemChange(data.row, params)" v-if="data.column.name =='itemName' && data.row.resourceClass != null && data.row.resourceClass != ''"></indicator-item-cascader>
-                            <template v-if="data.column.name =='key' && data.row.config.indicatorItemArr != null && data.row.config.indicatorItemArr.length > 0">
-                              <hite-input v-model="data.row.key" @change="keyChange(data.row)" v-if="data.row.config.indicatorType === 'collection'"/>
+                            <template v-if="data.column.name =='key' && data.row.config.indicatorType === 'collection' && data.row.config.indicatorItemArr != null && data.row.config.indicatorItemArr.length > 0">
+                              <hite-select v-model="data.row.key" :options="data.row.config.keyOptions" @change="keyChange(data.row)" v-if="data.row.resourceId != null && data.row.resourceId != -1 && data.row.config.keyOptions.length > 0"></hite-select>
+                              <hite-input v-model="data.row.key" @change="keyChange(data.row)" v-else-if="data.row.resourceId == null || data.row.resourceId == -1 || data.row.config.keyOptions.length == 0" />
                             </template>
                           </template>
                         </hite-static-table>

@@ -47,7 +47,7 @@
             type: 'scroll',
             data: legendData,
             textStyle: {
-              color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+              color: "#262626"
             },
           },
           grid: {

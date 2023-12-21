@@ -98,8 +98,8 @@
             this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
               return {
                 name: metricsItem.name, 
-                // label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
-                label: metricsItem.alias, 
+                // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
                 width: 100,
                 type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
                 enum: metricsItem && metricsItem.dict? metricsItem.dict: '',

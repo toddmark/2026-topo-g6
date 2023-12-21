@@ -132,6 +132,14 @@ const topoPeek = (nodes, links) => {
   })
 }
 
+const getComponentsByIndicator = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/getComponentsByIndicator',
+    method: 'post',
+    data: data
+  })
+}
+
 export default {
   tree,
   page,
@@ -140,5 +148,6 @@ export default {
   listResourceLinks,
   updateTemplate,
   updateStatus,
-  topoPeek
+  topoPeek,
+  getComponentsByIndicator
 }

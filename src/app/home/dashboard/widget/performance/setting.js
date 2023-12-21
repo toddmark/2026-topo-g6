@@ -1,8 +1,7 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import formDataService from "@/api/form/formDataService.js";
-import formService from "@/api/form/formService";
+import resourceService from "@/api/cmdb/resourceService.js";
 import enumSelect from '@/app/components/enum/select';
 import indicatorItemCascader from '@/app/home/dashboard/widget/performance/components/indicatorItemCascader.vue'
 
@@ -109,7 +108,7 @@ export default {
           { name: "resourceId", label: "资源名称", type:"template", width:180, sortable:false}, 
           { name: "resourceClass", label: "资源类型", type:"template", width:100, sortable:false}, 
           { name: "itemName", label: "指标", type:"template", width:180, sortable:false}, 
-          { name: "key", label: "索引", width:80, type:"template", sortable:false}, 
+          { name: "key", label: "索引", width:120, type:"template", sortable:false}, 
           { name: "alias", label: "别名", width:150, type:"input", sortable:false}, 
         ],
         operation: {
@@ -161,6 +160,7 @@ export default {
         unit: "",
         alias: "",
         config: {
+          keyOptions: [],
           indicatorType: '',
           indicatorItemArr: []
         }
@@ -211,6 +211,7 @@ export default {
         row.key = ''
         row.unit = ''
         row.alias = ''
+        row.config.keyOptions = []
         row.config.indicatorType = ''
         row.config.indicatorItemArr = []
       } else if(row.resourceId == -1) {
@@ -220,6 +221,7 @@ export default {
         row.key = ''
         row.unit = ''
         row.alias = ''
+        row.config.keyOptions = []
         row.config.indicatorType = ''
         row.config.indicatorItemArr = []
       } else {
@@ -229,6 +231,7 @@ export default {
         row.key = ''
         row.unit = ''
         row.alias = ''
+        row.config.keyOptions = []
         row.config.indicatorType = ''
         row.config.indicatorItemArr = []
       }
@@ -239,24 +242,53 @@ export default {
       row.key = ''
       row.unit = ''
       row.alias = ''
+      row.config.keyOptions = []
       row.config.indicatorType = ''
       row.config.indicatorItemArr = []
     },
     indicatorItemChange(row, params) {
+      console.log('indicatorItemChange');
       if(params && params.length > 0) {
         row.indicatorName = params[0].name
+        const indicatorType = params[0].type
+        row.config.keyOptions = []
+        if(indicatorType == 'collection') {
+          resourceService.getComponentsByIndicator({
+            id: row.resourceId,
+            indicatorList: [
+              row.indicatorName
+            ]
+          }).then(res => {
+            if(res.status == 200) {
+              const data = res.data
+              if(data != null && data[row.indicatorName] != null && data[row.indicatorName].length > 0) {
+                row.config.keyOptions = data[row.indicatorName].map(item => {
+                  const keyStr = item.key
+                  const index = keyStr.indexOf(':')
+                  return {
+                    label: keyStr.slice(index + 1),
+                    value: keyStr.slice(0, index)
+                  }
+                })
+              }
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        }
         if(params.length > 1) {
           row.itemName = params[1].name 
-          row.config.indicatorType = params[0].type
+          row.config.indicatorType = indicatorType
           row.config.indicatorItemArr = [row.indicatorName, row.itemName]
         } else {
           row.itemName = "" 
-          row.config.indicatorType = ""
+          row.config.indicatorType = indicatorType
           row.config.indicatorItemArr = [row.indicatorName]
         }
       } else {
         row.indicatorName = ""
         row.itemName =  ""
+        row.config.keyOptions = []
         row.config.indicatorType = ''
         row.config.indicatorItemArr = []
       }

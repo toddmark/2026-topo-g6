@@ -39,7 +39,7 @@
             type: 'scroll',
             show: true,
             textStyle: {
-              color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+              color: "#262626"
             },
           },
           grid: {

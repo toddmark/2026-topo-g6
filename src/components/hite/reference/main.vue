@@ -198,6 +198,9 @@ export default {
       if(this.clickable == false){
         return false;
       }
+      if(this.$$dialogOpen){
+        return false;
+      }
       if(this.validate != null){
         return this.validate(item);
       }
@@ -210,11 +213,11 @@ export default {
 .clear-input {
   width: 100%;
   .tag-item {
-    // display: inline-block;
+// display: inline-block;
     display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    // margin-left: 6px;
+// margin-left: 6px;
     // width: 95%;
     height: 30px;
     line-height: 30px;
@@ -239,7 +242,7 @@ export default {
       color: var(--basic-font-color);
       height: 100%;
       vertical-align: middle;
-      cursor: pointer;
+      // cursor: pointer;
       white-space: pre;
       // max-width: 60%;
       overflow: hidden;

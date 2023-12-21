@@ -51,14 +51,12 @@
                     <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true" :disabled="true"></hite-ip-range>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="6">
+                <hite-col :span="24" style="display: flex;">
                   <hite-form-item label="发现类型">
                     <hite-radio-group v-model="meta" :options="[{value:'all', label:'所有'},{value:'custom', label:'自定义'}]" disabled>
                     </hite-radio-group>
                   </hite-form-item>
-                </hite-col>
-                <hite-col :span="18">
-                  <hite-form-item label="" label-width="1px" v-if="meta == 'custom'">
+                  <hite-form-item label="" label-width="0px" v-if="meta == 'custom'" style="width: calc(100% - 312px)">
                     <meta-resource v-model="plan.metaClasses" :multiple="true" disabled></meta-resource>
                   </hite-form-item>
                 </hite-col>
