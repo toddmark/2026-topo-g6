@@ -114,43 +114,60 @@ export default {
     confirm() {
       const checks = this.$refs["table"].getSelection();
       this.visible = false;
-      if (checks.length !== 0) {
-        const rectSize = Math.ceil(Math.sqrt(checks.length));
-        const center = this.graph.getViewPortCenterPoint();
-        const graphCenter = this.graph.getCanvasByPoint(center.x, center.y);
-        const point = {
-          x: center.x - graphCenter.x,
-          y: center.y - graphCenter.y,
+      if (checks.length === 0) {
+        return;
+      }
+      const rectSize = Math.ceil(Math.sqrt(checks.length));
+      const center = this.graph.getViewPortCenterPoint();
+      const graphCenter = this.graph.getCanvasByPoint(center.x, center.y);
+      const point = {
+        x: center.x - graphCenter.x,
+        y: center.y - graphCenter.y,
+      };
+
+      const createNodes = [];
+      checks.forEach((item, index) => {
+        const row = Math.floor(index / rectSize) + 1;
+        const col = (index % rectSize) + 1;
+        const addModel = {
+          resourceClass: item.metaClass,
+          resourceId: item.id,
+          resourceType: "2",
+          label: item.label,
+          img: this.__getResourceIcon(item),
         };
+        const node = this.createNode(
+          {
+            x: point.x + 125 * col,
+            y: point.y + 100 * row,
+          },
+          null,
+          addModel
+        );
+        createNodes.push(node);
+      });
+      createNodes.forEach((item) => {
+        const nodeItem = this.graph.findById(item.id);
+        nodeItem.setState("selected", true);
+      });
 
-        const createNodes = [];
-        checks.forEach((item, index) => {
-          const row = Math.floor(index / rectSize) + 1;
-          const col = (index % rectSize) + 1;
-          const addModel = {
-            resourceClass: item.metaClass,
-            resourceId: item.id,
-            resourceType: "2",
-            label: item.label,
-            img: this.__getResourceIcon(item),
-          };
-          const node = this.createNode(
-            {
-              x: point.x + 125 * col,
-              y: point.y + 100 * row,
-            },
-            null,
-            addModel
-          );
-          createNodes.push(node);
-        });
+      // render link
+      this.createLink();
+
+      // 检查是否选中唯一combo
+      const combos = this.graph.getCombos().filter((item) => {
+        const states = item.getStates();
+        if (states.includes("selected")) {
+          return item;
+        }
+      })[0];
+
+      if (combos) {
         createNodes.forEach((item) => {
-          const nodeItem = this.graph.findById(item.id);
-          nodeItem.setState("selected", true);
+          const node = this.graph.findById(item.id);
+          // https://github.com/antvis/G6/issues/3479
+          this.graph.updateComboTree(node, combos.getModel().id);
         });
-
-        // render link
-        this.createLink();
       }
     },
 
@@ -195,7 +212,10 @@ export default {
             edge.source = source.getModel().id;
             edge.target = target.getModel().id;
 
-            this.graph.addItem("edge", edge);
+            const isExist = this.graph.findById(edge.id);
+            if (!isExist) {
+              this.graph.addItem("edge", edge);
+            }
           }
         });
       });

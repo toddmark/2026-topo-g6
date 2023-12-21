@@ -16,7 +16,7 @@ const TopoEdge = (options) => {
     if (config.resourceInfo) {
       const switchLabel = ref.config.linkLabelType;
       const { customLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
-      console.log("🚀 ~ afterDraw ~ config.resourceInfo:", config.resourceInfo)
+      // console.log("🚀 ~ afterDraw ~ config.resourceInfo:", config.resourceInfo)
       switch (switchLabel) {
         case "none":
           text.attrs.text = "";

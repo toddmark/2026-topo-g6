@@ -270,7 +270,8 @@ export default {
               rewriteObjectForLabelType(data.elements, item);
             }
           });
-
+        })
+        .finally(() => {
           this.topoData.edges = edgesToG6(data.lines, this.config);
           this.topoData.combos = combosToG6(data.elements, this.config);
           this.topoData.nodes = nodesToG6(data.elements);
