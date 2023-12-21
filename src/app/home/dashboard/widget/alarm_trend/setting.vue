@@ -32,7 +32,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="alarmLevel">
-                      <hite-checkbox-group v-model="form.alarmLevel">
+                      <hite-checkbox-group v-model="form.alarmLevel" class="alarmLevel-checkbox">
                         <hite-checkbox label="5"><span class="urgency">紧急</span></hite-checkbox>
                         <hite-checkbox label="4"><span class="senior">高级</span></hite-checkbox>
                         <hite-checkbox label="3"><span class="lurgency">普通</span></hite-checkbox>
@@ -101,6 +101,14 @@
         flex: 1;
         margin-left: 4px;
         margin-right: 4px;
+      }
+    }
+    .alarmLevel-checkbox {
+      .el-checkbox {
+        margin-right: 20px;
+        &:last-of-type {
+          margin-right: 0;
+        }
       }
     }
     .urgency {
