@@ -146,15 +146,13 @@
             </hite-collapse-item>
             <hite-collapse-item title="资源设置" name="2">
               <main class="content">
-                <el-row>
+                <el-row
+                  :style="`visibility: ${
+                    device + port > 0 ? 'visible' : 'hidden'
+                  }`"
+                >
                   <el-col :span="12">
-                    <hite-form-item
-                      label="风暴认定(%)"
-                      class="storm-detect"
-                      :style="`visibility: ${
-                        device + port > 0 ? 'visible' : 'hidden'
-                      }`"
-                    >
+                    <hite-form-item label="风暴认定(%)" class="storm-detect">
                       <el-input-number
                         controls-position="right"
                         :min="0"
@@ -168,6 +166,8 @@
                     <span>/</span>
                     <span>{{ this.device + this.port }}</span>
                   </el-col>
+                </el-row>
+                <el-row>
                   <el-col :span="24">
                     <hite-form-item label="监测点">
                       <span class="detect-info">设备: {{ this.device }}</span>
@@ -262,7 +262,7 @@ export default {
         inDiscardEnable: true,
         outDiscard: 1000,
         outDiscardEnable: true,
-        cpu: 1000,
+        cpu: 100,
         cpuEnable: true,
         connectedEnable: true,
         stormNodeConfigList: [],

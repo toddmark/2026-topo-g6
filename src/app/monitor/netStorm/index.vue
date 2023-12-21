@@ -48,9 +48,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
-        // refresh: {
-        //   topics: ""
-        // },
+        refresh: {
+          topics: "storm_alarm_change"
+        },
         columns: [
           {
             name: "alarmLabel",

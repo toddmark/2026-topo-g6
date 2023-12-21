@@ -38,6 +38,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: "storm_config_change"
+        },
         columns: [
           {
             name: "label",
