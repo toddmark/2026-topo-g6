@@ -100,6 +100,10 @@ export default {
   },
   watch: {
     $route(val) {
+      if(val.name != 'topology') {
+        const appMain = document.getElementsByClassName("app-main")[0];
+        appMain.style = "";
+      }
       this.addViewTags();
       localStorage.setItem("activeIndex", val.matched[0].name);
 
