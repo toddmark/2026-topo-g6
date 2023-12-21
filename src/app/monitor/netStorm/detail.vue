@@ -143,23 +143,71 @@
                           >
                           </el-table-column>
                           <el-table-column
-                            prop="exception"
+                            prop="connector"
                             label="连通状态"
                             width="240"
                           >
+                            <template slot-scope="scope">
+                              <span
+                                v-if="scope.row.connector"
+                                class=""
+                                >连通</span
+                              >
+                              <span v-else class="error-storm-text">断开</span>
+                            </template>
                           </el-table-column>
                           <el-table-column prop="cpu" label="CPU使用率(%)">
+                            <template slot-scope="scope">
+                              <span
+                                :class="
+                                  isNaN(scope.row.cpu) ? 'error-storm-text' : ''
+                                "
+                                >{{ scope.row.cpu }}</span
+                              >
+                            </template>
                           </el-table-column>
                           <el-table-column prop="portName" label="端口">
                           </el-table-column>
                           <el-table-column prop="inPkt" label="进广播包(pps)">
+                            <template slot-scope="scope">
+                              <span
+                                :class="
+                                  isNaN(scope.row.inPkt)
+                                    ? 'error-storm-text'
+                                    : ''
+                                "
+                                >{{ scope.row.inPkt }}</span
+                              >
+                            </template>
                           </el-table-column>
                           <el-table-column prop="outPkt" label="出广播包(pps)">
+                            <template slot-scope="scope">
+                              <span
+                                :class="
+                                  isNaN(scope.row.outPkt)
+                                    ? 'error-storm-text'
+                                    : ''
+                                "
+                                >{{ scope.row.outPkt }}</span
+                              >
+                            </template>
                           </el-table-column>
                           <el-table-column
                             prop="outDiscard"
                             label="出丢包数(pps)"
                           >
+                            <template slot-scope="scope">
+                              <span
+                                :class="
+                                  isNaN(scope.row.outDiscard)
+                                    ? 'error-storm-text'
+                                    : ''
+                                "
+                                >{{ scope.row.outDiscard }}</span
+                              >
+                            </template>
+                          </el-table-column>
+                          <el-table-column prop="vlan" label="vlan">
                           </el-table-column>
                         </el-table>
                       </div>
@@ -219,7 +267,6 @@ export default {
     port() {
       const enableDevice = this.linksTable.filter((item) => item.enable);
       const { inPkt, outPkt, inDiscard, outDiscard, cpu } = this.form;
-      return 333;
       return (
         enableDevice.length *
         (inPkt + outPkt + inDiscard + outDiscard + cpu + 1 + 1)
@@ -296,5 +343,8 @@ export default {
 .detect-info {
   color: var(--basic-font-color);
   margin-right: 15px;
+}
+.error-storm-text {
+  color: #e52626;
 }
 </style>

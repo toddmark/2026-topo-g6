@@ -157,7 +157,7 @@
                         controls-position="right"
                         :min="0"
                         :max="100"
-                        v-model="stormDetect"
+                        v-model="form.stormRate"
                       />
                     </hite-form-item>
                   </el-col>
@@ -267,9 +267,9 @@ export default {
         connectedEnable: true,
         stormNodeConfigList: [],
         collectorCount: 0,
+        stormRate: 0,
       },
       preview: false,
-      stormDetect: 0,
       linksTable: [],
       switchAll: false,
     };
@@ -289,7 +289,9 @@ export default {
       );
     },
     totalPoints() {
-      return Math.round((this.stormDetect / 100) * (this.device + this.port));
+      return Math.round(
+        (this.form.stormRate / 100) * (this.device + this.port)
+      );
     },
   },
 
@@ -379,7 +381,23 @@ export default {
         });
       }
     },
-    testEvent() {},
+
+    testEvent() {
+      stormService.test(this.form).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: res.message,
+            type: "success",
+          });
+        } else {
+          this.$message({
+            message: res.message,
+            type: "warning",
+          });
+        }
+      });
+    },
+
     recombineLinksTable(data) {
       const result = [];
       data.forEach((item, index) => {

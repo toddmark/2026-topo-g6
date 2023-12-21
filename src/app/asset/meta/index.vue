@@ -55,7 +55,7 @@
                                     <form-select v-model="asset.settings.form.config" :category="'asset'"
                                       :meta="asset.name"></form-select>
                                   </hite-form-item>
-                                </hite-col>                               
+                                </hite-col>
                               </hite-row>
                               <hite-row>
                                 <hite-form-item label="描述" prop="description">
