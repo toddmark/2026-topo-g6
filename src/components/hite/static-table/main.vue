@@ -52,9 +52,9 @@
               <i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
             <template slot-scope="scope">
-              <span v-if="column.type === 'expand'">
+              <template v-if="column.type === 'expand'">
                 <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
-              </span>
+              </template>
               <span v-if="column.type === Date || column.type === 'Date'">{{ showDate(getCellValue(scope.row,
                 column.name),
                 column) }}</span>

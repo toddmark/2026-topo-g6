@@ -560,6 +560,10 @@ aside {
       &:hover {
         background-color: var(--basic-bg-color) !important;
       }
+      >div {
+        border-left: 1px solid var(--static-table-wrapper-border-color);
+        border-top: 1px solid var(--static-table-wrapper-border-color);
+      }
     }
   }
 
