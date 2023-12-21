@@ -43,7 +43,7 @@
                     <el-input-number v-model="plan.depthLimit" :min="2" :max="5" controls-position="right" />
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="24" :gutter="20">
+                <hite-col :span="24" :gutter="20">F
                   <hite-form-item v-if="plan.method == 'direct'" label="生效IP网段" prop="ipRanges">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                   </hite-form-item>
@@ -52,16 +52,15 @@
                     <!-- <el-select v-model="plan.excludeIpRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select> -->
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="6">
-                  <hite-form-item label="资源类型">
-                    <hite-radio-group v-model="meta" :options="[{value:'all', label:'所有'},{value:'custom', label:'自定义'}]">
-                    </hite-radio-group>
-                  </hite-form-item>
-                </hite-col>
-                <hite-col :span="18" prop="metaClasses">
-                  <hite-form-item label="" label-width="1px" v-if="meta == 'custom'" prop="metaClasses">
-                    <meta-resource v-model="plan.metaClasses" :multiple="true"></meta-resource>
-                  </hite-form-item>
+                <hite-col :span="24" style="display: flex;">
+                    <hite-form-item label="资源类型">
+                      <hite-radio-group v-model="meta"
+                        :options="[{ value: 'all', label: '所有' }, { value: 'custom', label: '自定义' }]">
+                      </hite-radio-group>
+                    </hite-form-item>
+                    <hite-form-item label="" label-width="0px" v-if="meta == 'custom'" prop="metaClasses" style="width: calc(100% - 312px)">
+                      <meta-resource v-model="plan.metaClasses" :multiple="true"></meta-resource>
+                    </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
                   <hite-form-item label="排除类型">
