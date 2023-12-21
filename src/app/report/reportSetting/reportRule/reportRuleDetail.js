@@ -106,12 +106,12 @@ export default {
         { label: '31', value: 31 }
       ],
       startPickerOptions: {
-        disabledDate(time) {
+        disabledDate: (time) => {
           return time.getTime() > new Date(this.form.endTime).getTime();
         },
       },
       endPickerOptions: {
-        disabledDate(time) {
+        disabledDate: (time) => {
           return time.getTime() < new Date(this.form.startTime).getTime();
         },
       },
