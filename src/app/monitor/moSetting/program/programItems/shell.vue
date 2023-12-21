@@ -97,11 +97,29 @@ export default {
     },
   },
   data() {
+    const checkProgramParams = (rule, value, callback) => {
+      if(value != null && value.length > 0) {
+        for(let i = 0; i < value.length; i++) {
+          const valueItem = value[i]
+          if(valueItem.name == null || valueItem.name == '') {
+            callback(new Error('有参数标识漏填！'));
+            break;
+          } else if(valueItem.label == null || valueItem.label == '') {
+            callback(new Error('有参数名称漏填！'));
+            break;
+          }
+        }
+      }
+      callback();
+    }
     return {
       rules: {
         programScript: [
           { required: true, message: "请输入采集脚本", trigger: "blur" },
         ],
+        programParams: [
+          { validator: checkProgramParams, trigger: ['blur', 'change'] }
+        ]
       },
       form: {
         programParams: this.params,
