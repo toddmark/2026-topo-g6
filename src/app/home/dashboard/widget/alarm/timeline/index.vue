@@ -103,7 +103,7 @@
                         </span>
                       </el-tooltip>
                     </div>
-                    <div class="content-item" style="width: 175px;">
+                    <div class="content-item" style="width: 195px;">
                       <span class="content-item-title">
                         持续时长：
                       </span>
@@ -135,15 +135,13 @@
                         </span>
                       </el-tooltip>
                     </div>
-                    <div class="content-item" style="width: 175px;">
+                    <div class="content-item" style="width: 195px;">
                       <span class="content-item-title">
                         监控模版：
                       </span>
-                      <el-tooltip effect="dark" :content="item.templateLabel" :disabled="item.templateLabel == null || item.templateLabel == ''" placement="top-start">
-                        <span class="content-item-text">
-                          {{ item.templateLabel }}
-                        </span>
-                      </el-tooltip>
+                      <span class="content-item-text">
+                        {{ item.templateLabel }}
+                      </span>
                     </div>
                     <div class="content-item" style="width: 155px;">
                       <span class="content-item-title">
@@ -168,7 +166,7 @@
                         </span>
                       </el-tooltip>
                     </div>
-                    <div class="content-item" style="width: 175px;">
+                    <div class="content-item" style="width: 195px;">
                       <span class="content-item-title">
                         恢复原因：
                       </span>
@@ -625,7 +623,7 @@
 <style lang="scss" scoped>
   .timelineChart-container {
     width: 100%;
-    min-width: 500px;
+    min-width: 600px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
