@@ -25,7 +25,7 @@ export default {
         if (val != null && val.length > 0) {
           let html = "";
           for (let line of val) {
-            html = html + '<span style="margin: 16px 0 0 16px;">' + line + "</span><br/>";
+            html = html + '<span>' + line + "</span><br/>";
           }
           this.html = html;
         }
