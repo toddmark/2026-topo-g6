@@ -196,7 +196,6 @@ export default {
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
-              this.$set(item, 'alias', item.label)
               this.$refs.indicatorItemTable.toggleRowSelection(item, true)
             })
           })
