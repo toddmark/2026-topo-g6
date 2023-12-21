@@ -7,7 +7,7 @@
     >
       <span>
         <template v-if="getItems.length > 0">
-          <div class="tag-item" v-for="item in getItems" :key="item[paramKey]">
+          <div class="object-item" v-for="item in getItems" :key="item[paramKey]">
             <span :title="item[paramLabel]" :class="valid(item)? 'tag-item-text':'tag-item-text-wrong'" @click="clickItem($event, item)">{{
               item[paramLabel]
             }}</span>
@@ -209,13 +209,10 @@ export default {
 <style lang="scss" scoped>
 .clear-input {
   width: 100%;
-  .tag-item {
-    // display: inline-block;
+  .object-item {
     display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    // margin-left: 6px;
-    // width: 95%;
     height: 30px;
     line-height: 30px;
     overflow: hidden;
@@ -239,7 +236,7 @@ export default {
       color: var(--basic-font-color);
       height: 100%;
       vertical-align: middle;
-      cursor: pointer;
+      // cursor: pointer;
       white-space: pre;
       // max-width: 60%;
       overflow: hidden;
