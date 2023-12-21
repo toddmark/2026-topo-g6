@@ -36,7 +36,7 @@
                         first></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <template v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3'">
+                  <template v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
                     <hite-col :span="12">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>

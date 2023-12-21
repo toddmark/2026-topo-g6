@@ -25,7 +25,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc' || this.form.protocol === 'wmi') {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
