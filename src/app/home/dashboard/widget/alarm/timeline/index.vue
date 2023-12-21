@@ -664,6 +664,7 @@
             width: 66px;
             position: relative;
             .more {
+              line-height: 10px;
               font-size: 8px;
               color: var(--basic-font-color);
               position: absolute;
