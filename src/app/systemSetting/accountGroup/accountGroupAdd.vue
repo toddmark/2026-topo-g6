@@ -253,7 +253,7 @@
   .validate-account-warning-text {
     font-size: 0;
     font-weight: 400;
-    color: #FFFFFF;
+    color: var(--basic-font-color);
     line-height: 22px;
     .el-icon-info {
       color: #39ADFF;
@@ -264,14 +264,6 @@
     }
     .validate-account-warning-word {
       font-size: 14px;
-    }
-  }
-}
-
-body.light {
-  .validate-account-warning {
-    .validate-account-warning-text {
-      color: #262626;
     }
   }
 }
