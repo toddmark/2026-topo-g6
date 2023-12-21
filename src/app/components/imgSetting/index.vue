@@ -261,9 +261,9 @@ export default {
 }
 
 .imgSetting-container {
-  padding: 8px;
-  background: #21242c;
-  border: 1px solid #495778;
+  padding: 8px !important;
+  background: #21242c !important;
+  border: 1px solid #495778 !important;
 
   &[x-placement^="top"] {
     margin-bottom: 8px;
