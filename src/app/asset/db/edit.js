@@ -28,7 +28,7 @@ export default {
       let objectRes = await formDataService.get(this.formName, this.id);
       if (objectRes.status == 200) {
         this.object = objectRes.data;
-      }else{
+      } else {
         this.object = {};
         this.$error("加载数据失败", objectRes);
       }
@@ -44,17 +44,19 @@ export default {
       this.$toPage({ name: "assetAdd", params: { meta: this.meta }, query: { form: this.formName } });
     },
     save() {
-      this.$refs.form.$validate().then(res => {
-        formDataService.save(this.formName, this.object).then(res => {
-          if (res.status == 200) {
-            this.$success("保存成功");
-          } else {
-            this.$error("保存失败", res);
-          }
-        }).catch(err => {
-          this.$error("保存失败", err);
-          console.log(err);
-        })
+      this.$refs.form.$validate().then(valid => {
+        if (valid) {
+          formDataService.save(this.formName, this.object).then(res => {
+            if (res.status == 200) {
+              this.$success("保存成功");
+            } else {
+              this.$error("保存失败", res);
+            }
+          }).catch(err => {
+            this.$error("保存失败", err);
+            console.log(err);
+          })
+        }
       }).catch(ex => {
         this.$error("保存失败", ex);
         console.log(ex);

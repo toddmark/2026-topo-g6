@@ -1,74 +1,71 @@
 <template>
-  <el-button 
-    :type="type"
-    :size="size"
-    :nativeType="nativeType"
-    :loading="loading"
-    :disabled="disabled"
-    :plain="plain"
-    :autofocus="autofocus"
-    :round="round"
-    :circle="circle"
-    @click="handleClick"
-  >
-    <span v-if="!icon && label">{{label}}</span>
-    <svg-icon v-else-if="icon && !icon.startsWith('el-') && !icon.startsWith('&\#x')" :title="label" :icon-class="icon" style="width: 16px; height: 16px" :style="{opacity: disabled? '0.6': '1'}"/>
-    <i v-else-if="icon && icon.startsWith('el-')" :title="label" :class="icon" class="el-icon" style="width: 16px; height: 16px; font-size: 16px;" :style="{opacity: disabled? '0.6': '1'}"/>
-    <i v-else-if="icon && icon.startsWith('&\#x')" :title="label" class="iconfont" style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{opacity: disabled? '0.6': '1'}"/>
-    <slot></slot>
-  </el-button>
+  <div>
+    <el-button v-if="icon" :nativeType="nativeType" :loading="loading" :disabled="disabled" :autofocus="autofocus" @click="handleClick">
+      <i v-if="icon.startsWith('el-')" :title="label" :class="icon" class="el-icon"
+        style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
+      <i v-else-if="icon.startsWith('&\#x')" :title="label" class="iconfont"
+        style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{ opacity: disabled ? '0.6' : '1' }" />
+      <svg-icon v-else :title="label" :icon-class="icon" style="width: 16px; height: 16px"
+        :style="{ opacity: disabled ? '0.6' : '1' }" />
+    </el-button>
+    <el-button v-else :type="type" :size="size" :nativeType="nativeType" :loading="loading" :disabled="disabled"
+      :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick" :style="type=='text'?{}:{'min-width':'72px'}">
+      <span v-if="label">{{ label }}</span>
+        <slot></slot>
+    </el-button>
+  </div>
 </template>
 
 <script>
 
-  export default {
-    name: 'HiteButton',
-    props: {
-      type: {
-        type: String,
-        default: 'default'
-      },
-      size: String,
-      icon: {
-        type: String,
-        default: ''
-      },
-      nativeType: {
-        type: String,
-        default: 'button'
-      },
-      loading: Boolean,
-      disabled: Boolean,
-      plain: Boolean,
-      autofocus: Boolean,
-      round: Boolean,
-      circle: Boolean,
-      label: {
-        type: String,
-        default: ''
-      },
-      timeout: {
-        type: Number,
-        default: 1000
-      },
+export default {
+  name: 'HiteButton',
+  props: {
+    type: {
+      type: String,
+      default: 'default'
     },
-    data() {
-      return {
-        timer: null,
-      }
+    size: String,
+    icon: {
+      type: String,
+      default: ''
     },
-    methods: {
-      handleClick(evt) {
-        if (this.timer) clearTimeout(this.timer);
-        // 如果已经执行过，不再执行
-        const callNow = !this.timer;
-        this.timer = setTimeout(() => {
-          this.timer = null;
-        }, this.timeout)
-        if (callNow) {
-          this.$emit('click', evt)
-        }
+    nativeType: {
+      type: String,
+      default: 'button'
+    },
+    loading: Boolean,
+    disabled: Boolean,
+    plain: Boolean,
+    autofocus: Boolean,
+    round: Boolean,
+    circle: Boolean,
+    label: {
+      type: String,
+      default: ''
+    },
+    timeout: {
+      type: Number,
+      default: 1000
+    },
+  },
+  data() {
+    return {
+      timer: null,
+    }
+  },
+  methods: {
+    handleClick(evt) {
+      if (this.timer) clearTimeout(this.timer);
+      // 如果已经执行过，不再执行
+      const callNow = !this.timer;
+      this.timer = setTimeout(() => {
+        this.timer = null;
+      }, this.timeout)
+      if (callNow) {
+        this.$emit('click', evt)
       }
     }
-  };
+  }
+};
 </script>

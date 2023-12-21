@@ -23,13 +23,13 @@
           <span class="tab-item-title">{{ tag.title }}</span>
         </span>
         <div class="tab-item-btns">
-          <span
+          <!-- <span
             class="tab-item-btn"
             v-if="isActive(tag.path)"
             @click="fullScreen(tag)"
           >
             <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
-          </span>
+          </span> -->
           <span
             class="tab-item-btn"
             v-if="isActive(tag.path)"
