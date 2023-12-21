@@ -51,7 +51,7 @@ export default {
             { name: "edit", label: "编辑", icon: "edit", permission: "sso:user:edit", act: this.knowledgeEdit },
             {
               name: "del", label: "删除", icon: "delete", permission: "sso:user:del", act: this.delPerson, validate: (row, index) => {
-                return row.flag == "1" && row.accountId !== this.$store.getters.userInfo.id;
+                return row.flag === "1";
               }
             }
           ]

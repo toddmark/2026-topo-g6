@@ -88,7 +88,7 @@ export default {
               label: '[' + i.label + ']',
               value: i[this.indicatorKey],
               params: i,
-              children: i.items && i.items.length > 0? i.items.map(item => ({
+              children: i.items && i.items.length > 0? i.items.filter(im => im.isPerformance).map(item => ({
                 label: '[' + item.label + ']',
                 value: item[this.indicatorItemKey],
                 params: item

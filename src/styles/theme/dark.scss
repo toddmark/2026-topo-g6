@@ -212,6 +212,10 @@ body.dark {
   --alarm-turn-page-digit-div-bg: linear-gradient(180deg, #3C404B 0%, #505560 100%);
   --host_resource_last_sampling-hardware-row-bg: #343844;
 
+  //* 知识查询
+  --knowledge-search-bg-color: rgba(44,48,59,0.6);
+  --knowledge-search-box-shadow: 0px 4px 32px 0px rgba(60,84,107,0.25), inset 0px 4px 40px 0px rgba(44,48,59,0.45);
+
   //* 知识详情页
   --knowledge-content-color: #ffffff;
 
