@@ -138,12 +138,14 @@ export default {
           }
           if(!this.first) {
             this.$emit("change", res, val);
+            this.$parent.$emit('el.form.change')
           } else {
             this.first = false
           }
         } else {
           if(!this.first) {
             this.$emit("change", val.id, val);
+            this.$parent.$emit('el.form.change')
           } else {
             this.first = false
           }

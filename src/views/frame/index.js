@@ -203,6 +203,9 @@ export default {
           label: {
             color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
           },
+          labelLayout: {
+            hideOverlap: true
+          },
           emphasis: {
             focus: 'series'
           },
@@ -213,7 +216,10 @@ export default {
             color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
             align: 'center',
             position: 'top'
-          }
+          },
+          labelLayout: {
+            hideOverlap: true
+          },
         },
         "pie": {
           emphasis: {
@@ -226,6 +232,9 @@ export default {
           label: {
             color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
             position: 'inner'
+          },
+          labelLayout: {
+            hideOverlap: true
           },
         },
         "categoryAxis": {
