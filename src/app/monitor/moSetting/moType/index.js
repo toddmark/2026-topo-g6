@@ -147,7 +147,7 @@ export default {
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       },
-      componentTypePage: []
+      componentTypePage: [],
     }
 
   },
@@ -178,7 +178,7 @@ export default {
         defaultValue: "",
         description: "",
         settings: {},
-        flag: "1"
+        flag: "1",
       }
       this.propForm.source = this.meta.name
       this.addPropertiesVisible = true
@@ -574,6 +574,9 @@ export default {
         if(this.propForm.dataType === 'BOOLEAN'){
           this.$set(this.propForm, 'defaultValue', "0")
         }
+        if(this.propForm.dataType === 'TIMESTAMP'){
+          this.$set(this.propForm, 'defaultValue', "${CURRENT_TIMESTAMP}")
+        }
       }
     },
     getComponentTypeList(config) {
@@ -600,4 +603,22 @@ export default {
       this.dialogComponentTypeVisible = false
     }
   },
+  computed: {
+    defaultDate:{
+      get(){
+        if(this.propForm.defaultValue == "${CURRENT_TIMESTAMP}"){
+          return true;
+        }else{
+          return false;
+        }
+      },
+      set(val){
+        if(val){
+          this.$set(this.propForm, 'defaultValue', "${CURRENT_TIMESTAMP}")
+        }else{
+          this.$set(this.propForm, 'defaultValue', "")
+        }
+      }
+    }
+  }
 };

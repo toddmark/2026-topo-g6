@@ -50,9 +50,6 @@ export default {
         version: [
           { required: true, message: '请选择SNMP版本', trigger: 'change'  }
         ],
-        trapType: [
-          { required: true, message: '请选择Trap类型', trigger: 'change'  }
-        ],
         level: [
           { required: true, message: '请选择告警等级', trigger: 'change'  }
         ],
@@ -67,7 +64,7 @@ export default {
         label: 'V1',
         value: 'V1'
       }, {
-        label: 'V2C',
+        label: 'V2C/V3',
         value: 'V2C'
       }],
       oidOptions: [],

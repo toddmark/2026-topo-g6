@@ -48,9 +48,11 @@
                                   <hite-row>
                                     <hite-form-item label="类型图标">
                                       <div class="avater">
-                                        <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon" :category="'meta.' + meta.name">
+                                        <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
+                                          :category="'meta.' + meta.name">
                                           <template #blank>
-                                            <svg-icon icon-class="close-white" style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
+                                            <svg-icon icon-class="close-white"
+                                              style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
                                           </template>
                                         </img-setting>
                                         <div class="avater-word" v-if="!meta.icon">
@@ -172,7 +174,7 @@
         <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000">
+    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="60%">
       <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2"
         class="dialog-form">
         <hite-row>
@@ -205,11 +207,37 @@
               <hite-select v-model="propForm.dataType" enum="meta_property_type" @change="dataTypeChange"></hite-select>
             </hite-form-item>
           </hite-col>
+          
+          <hite-col :span="12">
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'STRING'">
+              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            </hite-form-item>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'BOOLEAN'">
+              <hite-radio-group v-model="propForm.defaultValue"
+                :options="[{ value: '0', label: 'FALSE' }, { value: '1', label: 'TRUE' }]"></hite-radio-group>
+            </hite-form-item>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'IP'">
+              <hite-ip v-model="propForm.defaultValue"></hite-ip>
+            </hite-form-item>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'TIMESTAMP'">
+              <el-row>
+                <el-col :span="16">
+                  <hite-input v-if="propForm.defaultValue == '${CURRENT_TIMESTAMP}'" v-model="propForm.defaultValue"
+                    disabled></hite-input>
+                  <el-date-picker v-else v-model="propForm.defaultValue" type="datetime"
+                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间"></el-date-picker>
+                </el-col>
+                <el-col :span="8">
+                  <el-checkbox v-model="defaultDate">当前时间</el-checkbox></el-col>
+              </el-row>
+            </hite-form-item>
+          </hite-col>
           <hite-col :span="12">
             <hite-form-item label="字符长度" prop="length" v-if="propForm.dataType == 'STRING'">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
-            <hite-form-item label="小数位数" prop="decimals" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
+            <hite-form-item label="小数位数" prop="decimals"
+              v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
               <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
             </hite-form-item>
             <hite-form-item label="关系类型" prop="meta.relationType" v-if="propForm.dataType == 'COMPONENT'">
@@ -220,23 +248,13 @@
               <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
             </hite-form-item>
           </hite-col>
-        </hite-row>
-        <hite-row>
           <hite-col :span="12">
             <hite-form-item label="部件" prop="meta.name" v-if="propForm.dataType == 'COMPONENT'">
-              <meta-select v-model="propForm.meta.name" template="component"></meta-select>   
+              <meta-select v-model="propForm.meta.name" template="component"></meta-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row>
-          <hite-col :span="12">
-            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'STRING'">
-              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
-            </hite-form-item>
-            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'BOOLEAN'">
-              <hite-radio-group v-model="propForm.defaultValue" :options="[{value:'0', label:'FALSE'},{value:'1', label:'TRUE'}]"></hite-radio-group>
-            </hite-form-item>
-          </hite-col>
         </hite-row>
         <hite-row>
           <hite-form-item label="描述" prop="description">
@@ -491,11 +509,13 @@
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
+
     .node-btns {
       display: flex;
       align-items: center;
       visibility: hidden;
     }
+
     &:hover {
       .node-btns {
         visibility: visible;
@@ -514,5 +534,4 @@
   margin-right: 24px;
   flex: 1;
   overflow: auto;
-}
-</style>
+}</style>

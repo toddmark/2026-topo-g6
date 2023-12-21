@@ -59,8 +59,8 @@
                 </hite-row>
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
-                    <hite-form-item label="Trap类型" prop="trapType">
-                      <hite-select v-model="form.trapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                    <hite-form-item label="Trap类型">
+                      <hite-select v-model="form.trapType" enum="generic_trap" placeholder="请选择" first></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
