@@ -149,7 +149,8 @@ export default {
           this.testTableDataCols = res.data.columns.map(item => ({
             name: item.column,
             label: item.column,
-            type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String
+            type: (item.type == 'TIMESTAMP' || item.type == 'TIME' || item.type == 'DATE' || item.type == 'DATETIME')? Date: String,
+            width: 100,
           }))
           this.testTableConfig.columns = this.testTableDataCols
           this.dialogTestVisible = true

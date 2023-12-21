@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion } from "./utils/config";
 
 export default {
   name: 'visitKeyEdit',
@@ -14,7 +14,7 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'snmpv3') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc') {
         if (value == null || value == '') {
           callback(new Error('请输入端口'));
         } else {
@@ -25,7 +25,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc' || this.form.protocol === 'wmi') {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -76,6 +76,9 @@ export default {
         ],
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
+        ],
+        'parameters.database': [
+          { required: true, message: '请输入数据库', trigger: 'blur' }
         ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
@@ -181,6 +184,10 @@ export default {
         this.form.parameters.port = '22'
       } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
+        const snmpVersion = snmp2SnmpVersion[val];
+        this.form.parameters.snmpVersion = snmpVersion;
+      } else if (val === 'jdbc') {
+        this.form.parameters.port = '3306'
       } else {
         this.form.parameters.port = null
       }

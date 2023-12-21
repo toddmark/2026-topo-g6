@@ -28,8 +28,8 @@
             </span>
             <hite-enum
               v-if="data.column.name === 'level'"
-              :class="getLevelStatusColor(data.row.level)"
-              :value="data.row.level"
+              :class="getLevelStatusColor(data.row.alarmLevel)"
+              :value="data.row.alarmLevel"
               enum="monitor_detector_level"
             ></hite-enum>
           </template>
@@ -177,12 +177,12 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "monitor_trap_alarm_change",
+          topics: "monitor_syslog_alarm_change",
         },
         columns: [
           {
             name: "label",
-            label: "规则名称",
+            label: "告警规则",
             width: 120,
             type: "router",
             router: { name: "syslogSettingDetail", params: "id" },

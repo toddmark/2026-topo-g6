@@ -4,11 +4,11 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
         <hite-button type="primary" @click="saveAccount">保存</hite-button>
-        <hite-permission-button
+        <hite-button
           type="primary"
           permission="sso:account:add"
           @click="accountAdd"
-          >新增</hite-permission-button
+          >新增</hite-button
         >
       </div>
       <div class="main-content">
@@ -142,7 +142,7 @@
                     </hite-static-table>
                   </div>
                 </hite-form-item>
-                <div class="pagination">
+                <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
                   <el-pagination
                     @size-change="handleSizeChangeSelected"
                     @current-change="handleCurrentChangeSelected"

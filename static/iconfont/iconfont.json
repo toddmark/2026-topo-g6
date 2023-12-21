@@ -6,6 +6,90 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38613852",
+      "name": "鹰眼-关",
+      "font_class": "yingyan-guan",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "38613849",
+      "name": "鹰眼-开",
+      "font_class": "yingyan-kai",
+      "unicode": "e695",
+      "unicode_decimal": 59029
+    },
+    {
+      "icon_id": "38613702",
+      "name": "图元风格-经典",
+      "font_class": "tuyuanfengge-jingdian",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
+      "icon_id": "38613542",
+      "name": "图元风格-卡片",
+      "font_class": "tuyuanfengge-kapian",
+      "unicode": "e674",
+      "unicode_decimal": 58996
+    },
+    {
+      "icon_id": "38609636",
+      "name": "新建文件夹",
+      "font_class": "xinjianwenjianjia",
+      "unicode": "e673",
+      "unicode_decimal": 58995
+    },
+    {
+      "icon_id": "38604279",
+      "name": "置顶",
+      "font_class": "zhiding",
+      "unicode": "e66d",
+      "unicode_decimal": 58989
+    },
+    {
+      "icon_id": "38604276",
+      "name": "置底",
+      "font_class": "zhidi",
+      "unicode": "e66e",
+      "unicode_decimal": 58990
+    },
+    {
+      "icon_id": "38604278",
+      "name": "上移一层",
+      "font_class": "shangyiyiceng",
+      "unicode": "e670",
+      "unicode_decimal": 58992
+    },
+    {
+      "icon_id": "38604277",
+      "name": "下移一层",
+      "font_class": "xiayiyiceng",
+      "unicode": "e672",
+      "unicode_decimal": 58994
+    },
+    {
+      "icon_id": "38600309",
+      "name": "链路下标",
+      "font_class": "lianluxiabiao",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "38600209",
+      "name": "图元下标",
+      "font_class": "tuyuanxiabiao",
+      "unicode": "e66b",
+      "unicode_decimal": 58987
+    },
+    {
+      "icon_id": "38516433",
+      "name": "告警效果-气泡",
+      "font_class": "gaojingxiaoguo-qipao",
+      "unicode": "e66a",
+      "unicode_decimal": 58986
+    },
+    {
       "icon_id": "38510963",
       "name": "预览 ",
       "font_class": "a-yulan1",
@@ -42,7 +126,7 @@
     },
     {
       "icon_id": "38482241",
-      "name": "告警效果",
+      "name": "告警效果-动画闪烁",
       "font_class": "gaojingxiaoguo",
       "unicode": "e65e",
       "unicode_decimal": 58974

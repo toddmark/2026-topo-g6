@@ -29,7 +29,7 @@ export default {
         this.$contextmenu({
           items,
           event,
-          customClass: "custom-class",
+          customClass: "custom-topo-class",
           zIndex: 3,
           minWidth: 230,
         });

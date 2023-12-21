@@ -62,19 +62,6 @@ export default {
         console.log(err);
       })
     },
-    save(){
-      planService.save(this.plan).then(res => {
-        if(res.status == 200){
-          this.$success("保存成功");
-          this.plan = res.data;
-        }else{
-          this.$error("保存失败", res);
-        }
-      }).catch(err => {
-        this.$error("保存失败", err);
-        console.log(err);
-      })
-    },
     start(row, index){
       this.sampling.visible = true;
     },

@@ -1,4 +1,4 @@
-import { getAlignType, executeAnimation, isFloatImgById } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid } from "../../g6Assets/utils";
 
 export default {
 
@@ -12,18 +12,19 @@ export default {
 
     /**
      *
-     * @param {*} this 拓扑图 Vue 实例
+     * @param {*} this 拓扑图 mainTopo Vue 实例
      * @param {*} topoToolVue 工具栏 Vue 实例
      * @param {*} type 按钮类型
      * @returns
      */
-    emitToolsClick(topoToolVue, type) {
+    emitToolsClick(topoToolVue, type, value) {
       if (!this.graph) {
         return;
       }
 
       if (!["addEdge"].includes(type)) {
-        this.graph.setMode("editNode");
+        //immature
+        // this.graph.setMode("editNode");
       }
 
       switch (type) {
@@ -44,6 +45,7 @@ export default {
             this.unSaveChange = false;
           }
 
+          Grid.hide();
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
@@ -54,14 +56,19 @@ export default {
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
+
+          Grid.show();
           break;
         case "save":
           this.save();
           break;
 
-        case "addNode":
-          topoToolVue.showAddList = !topoToolVue.showAddList;
-          // this.$emit("emitToolsClick", "addNode");
+        // case "addNode":
+        //   topoToolVue.showAddList = !topoToolVue.showAddList;
+        //   // this.$emit("emitToolsClick", "addNode");
+        //   break;
+        case "addPhyNode":
+          this.$refs['addPhyNode'].visible = true;
           break;
         case "addEdge":
           this.addEdge(topoToolVue.activeType === "addEdge");
@@ -136,15 +143,53 @@ export default {
             },
             "dagre": {
               type: 'dagre',
-              nodesep: 300,
-              ranksep: 1300
+              nodesep: 100,
+              ranksep: 2000,
+              controlPoints: true
             },
             "grid": {
               type: 'grid',
-              begin: [ 0, 0 ], 
+              begin: [0, 0],
               nodeSize: 150,
               preventOverlap: true,
               preventOverlapPadding: 600
+            },
+            "force": {
+              type: 'force',
+              linkDistance: 150,
+              nodeStrength: 100,
+              edgeStrength: 1,
+              preventOverlap: true,
+              nodeSize: 600,
+            },
+            "force2": {
+              type: 'force2',
+              linkDistance: 150,
+              nodeStrength: 100,
+              edgeStrength: 1,
+              preventOverlap: true,
+              nodeSize: 600,
+              animate: true,
+              gravity: 100
+            },
+            "forceAtlas2": {
+              type: 'forceAtlas2',
+            },
+            "gForce": {
+              type: 'forceAtlas2',
+            },
+            "mds": {
+              type: 'mds',
+            },
+            "mds": {
+              type: 'mds',
+              linkDistance: 200
+            },
+            "fruchterman": {
+              type: 'fruchterman',
+              gravity: 1,
+              speed: 10,
+              gpuEnabled: true
             },
           };
           this.$message.info("布局中...");
@@ -158,7 +203,8 @@ export default {
             this.$message.success("布局完成！");
             this.graph.fitView(20);
           }, 1000);
-          this.graph.setMode('editNode');
+          // immature
+          // this.graph.setMode('editNode');
           break;
         case "alignType":
           const nodes = this.graph.findAllByState('node', 'selected');
@@ -179,7 +225,7 @@ export default {
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
         case "syncSet":
-          this.$refs["syncSetDialog"].visible = true;
+          // this.$refs["syncSetDialog"].visible = true;
           break;
         case "sync":
           this.$refs["syncDialog"].visible = true;
@@ -198,6 +244,17 @@ export default {
             }
           })
           this.rePaint();
+          break;
+        case "nodeLabel":
+          this.config.nodeLabelType = value;
+          this.graph.getNodes().forEach(item => {
+            item.update({ showLabel: value !== 'none' })
+          })
+          this.graph.changeData();
+          break;
+        case "edgeLabel":
+          this.config.linkLabelType = value;
+          this.graph.changeData();
           break;
         case "search":
           if (this.lastSearchItem) {

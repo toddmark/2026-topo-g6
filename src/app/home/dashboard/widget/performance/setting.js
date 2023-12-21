@@ -1,16 +1,17 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import formDataService from "@/api/form/formDataService.js";
-import formService from "@/api/form/formService";
+import resourcePicker from "@/app/components/resource/picker/index.vue";
+import resourceService from "@/api/cmdb/resourceService.js";
 import enumSelect from '@/app/components/enum/select';
-import IndicatorSelect from '@/app/components/indicator/select/index.vue'
+import indicatorItemCascader from '@/app/home/dashboard/widget/performance/components/indicatorItemCascader.vue'
 
 export default {
   name: 'widgetSetting',
   components: {
     resourceMeta,
+    resourcePicker,
     enumSelect,
-    IndicatorSelect
+    indicatorItemCascader
   },
   props: {
     data: {
@@ -77,7 +78,6 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        graphProps: ['showUnit', 'showLegend'],
         timeRange: '1',
         fewHours: 1,
         dateTimeRange: null,
@@ -105,10 +105,10 @@ export default {
       indicatorSelectedConfig: {
         selectMode: false,
         columns: [
+          { name: "resourceId", label: "资源名称", type:"template", width:180, sortable:false}, 
           { name: "resourceClass", label: "资源类型", type:"template", width:100, sortable:false}, 
-          { name: "resourceId", label: "资源", type:"template", width:180, sortable:false}, 
-          { name: "itemName", label: "指标项", type:"template", width:180, sortable:false}, 
-          { name: "key", label: "键值", width:80, type:"template", sortable:false}, 
+          { name: "itemName", label: "指标", type:"template", width:180, sortable:false}, 
+          { name: "key", label: "索引", width:120, type:"template", sortable:false}, 
           { name: "alias", label: "别名", width:150, type:"input", sortable:false}, 
         ],
         operation: {
@@ -160,10 +160,8 @@ export default {
         unit: "",
         alias: "",
         config: {
-          resourceLabel: '',
-          nameLabel: '',
+          keyOptions: [],
           indicatorType: '',
-          itemNameLabel: '',
           indicatorItemArr: []
         }
       })
@@ -174,7 +172,6 @@ export default {
         this.form.label = this.localData.label
         this.form.showLabel = this.localData.showLabel
         this.form.frequency = this.localData.frequency
-        this.form.graphProps = this.localData.config.graphProps? this.localData.config.graphProps: []
         this.form.timeRange = this.localData.config.timeRange
         this.form.fewHours = this.localData.config.fewHours
         this.form.dateTimeRange = this.localData.config.dateTimeRange
@@ -203,118 +200,101 @@ export default {
     keyChange(row) {
       // row.alias = row.config.resourceLabel + '-' + row.config.nameLabel + '-' + row.config.itemNameLabel + '-' + row.key
     },
-    openResourceDialog(row) {
-      if (row.resourceClass == null || row.resourceClass == '') {
-        this.$message({
-          message: '请选择资源类型',
-          type: 'warning'
-        });
-        return
-      }
-      this.resourceForm.resourceClass = row.resourceClass
-      this.resourceForm.resourceId = row.resourceId
-      this.currIndicatorRow = row
-      if(this.resourceForm.resourceClass != null && this.resourceForm.resourceClass != '') {
-        this.indicatorResourceClassChange(this.resourceForm.resourceClass)
-      }
-      this.resourceFormVisible = true
-    },
-    closeResourceDialog() {
-      this.resourceFormVisible = false
-      this.currIndicatorRow = null
-    },
-    confirmResource() {
-      let selection = this.$refs.resourceTable.getSelection();
-      if (selection == null) {
-        this.$message({
-          message: '请选择资源',
-          type: 'warning'
-        });
-        return
-      }
-      this.currIndicatorRow.resourceId = selection.id
-      this.resourceForm.resourceId = selection.id
-      this.currIndicatorRow.config.resourceLabel = selection.label
-      this.resourceFormVisible = false
-    },
-    closeIndicatorResource(row) {
-      row.resourceId = null
-      row.config.resourceLabel = ''
-    },
-    indicatorResourceClassChange(val) {
-      this.resourceForm.resourceId = null
-      if (val == null || val == "") {
-        this.resource.config = {}
-        this.resource.page = []
-        return;
-      }
-      let meta = val
-      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      if (formName == null || formName == "") {
-        return;
-      }
-      formService.get(formName).then(res => {
-        if (res.status == 200) {
-          this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
-          this.resource.config.selectMode = 'single'
-          this.$refs.resourceTable.reloadData()
-        } else {
-          this.$error("加载表单失败", res);
-        }
-      }).catch(err => {
-        this.$error("加载表单失败", err);
-      });
-    },
-    loadResourcePage(config) {
-      let meta = this.resourceForm.resourceClass
-      if (meta == null || meta == "") {
-        this.resource.config = {}
-        this.resource.page = []
-        return;
-      }
-      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      if (formName == null || formName == "") {
-        return;
-      }
-      formDataService.page(formName, config, this.resourceForm.resourceClass).then(res => {
-        if (res.status == 200) {
-          this.resource.page = res.data.rows;
-          this.resource.config.total = res.data.total;
-        } else {
-          this.$error("读取失败", res.message);
-        }
-      })
-    },
     delRow(row, index) {
       this.form.indicatorPageSelected.splice(index, 1)
     },
+    resourceChange(row, id, val) {
+      if(row.resourceId == null) {
+        row.resourceClass = ''
+        row.indicatorName = ''
+        row.itemName = ''
+        row.key = ''
+        row.unit = ''
+        row.alias = ''
+        row.config.keyOptions = []
+        row.config.indicatorType = ''
+        row.config.indicatorItemArr = []
+      } else if(row.resourceId == -1) {
+        row.resourceClass = ''
+        row.indicatorName = ''
+        row.itemName = ''
+        row.key = ''
+        row.unit = ''
+        row.alias = ''
+        row.config.keyOptions = []
+        row.config.indicatorType = ''
+        row.config.indicatorItemArr = []
+      } else {
+        row.resourceClass = val.metaClass
+        row.indicatorName = ''
+        row.itemName = ''
+        row.key = ''
+        row.unit = ''
+        row.alias = ''
+        row.config.keyOptions = []
+        row.config.indicatorType = ''
+        row.config.indicatorItemArr = []
+      }
+    },
+    resourceClassChange(row) {
+      row.indicatorName = ''
+      row.itemName = ''
+      row.key = ''
+      row.unit = ''
+      row.alias = ''
+      row.config.keyOptions = []
+      row.config.indicatorType = ''
+      row.config.indicatorItemArr = []
+    },
     indicatorItemChange(row, params) {
+      console.log('indicatorItemChange');
       if(params && params.length > 0) {
         row.indicatorName = params[0].name
+        const indicatorType = params[0].type
+        row.config.keyOptions = []
+        if(indicatorType == 'collection') {
+          resourceService.getComponentsByIndicator({
+            id: row.resourceId,
+            indicatorList: [
+              row.indicatorName
+            ]
+          }).then(res => {
+            if(res.status == 200) {
+              const data = res.data
+              if(data != null && data[row.indicatorName] != null && data[row.indicatorName].length > 0) {
+                row.config.keyOptions = data[row.indicatorName].map(item => {
+                  const keyStr = item.key
+                  const index = keyStr.indexOf(':')
+                  return {
+                    label: keyStr.slice(index + 1),
+                    value: keyStr.slice(0, index)
+                  }
+                })
+              }
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+        }
         if(params.length > 1) {
           row.itemName = params[1].name 
-          row.config.nameLabel = params[0].label
-          row.config.indicatorType = params[0].type
-          row.config.itemNameLabel = params[1].label
+          row.config.indicatorType = indicatorType
           row.config.indicatorItemArr = [row.indicatorName, row.itemName]
         } else {
           row.itemName = "" 
-          row.config.nameLabel = ""
-          row.config.indicatorType = ""
-          row.config.itemNameLabel = ""
+          row.config.indicatorType = indicatorType
           row.config.indicatorItemArr = [row.indicatorName]
         }
       } else {
         row.indicatorName = ""
         row.itemName =  ""
-        row.config.nameLabel = ''
+        row.config.keyOptions = []
         row.config.indicatorType = ''
-        row.config.itemNameLabel = ''
         row.config.indicatorItemArr = []
       }
       row.key = ""
       row.unit = ""
       row.alias = ""
-    }
+    },
   },
 };

@@ -22,18 +22,22 @@ export default {
          * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
          */
         draw(cfg, group) {
-          let { label, portType, direction, portData } = cfg;
-          const width = portType == 1? _this.form.panel.portIcon['electric'].width: portType == 2? _this.form.panel.portIcon['optical'].width: _this.form.panel.portIcon['hybrid'].width
-          const height = portType == 1? _this.form.panel.portIcon['electric'].height: portType == 2? _this.form.panel.portIcon['optical'].height: _this.form.panel.portIcon['hybrid'].height
-
-          let img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
-          if(portData != null) {
-            if(portData.ifAdminStatus == 2) { // 关闭
-              img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
-            } else if(portData.ifOperStatus == 1) { // 工作
-              img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
-            } else if(portData.ifOperStatus == 2) { // 非工作
-              img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
+          let { label, portType, blankNode, direction, portData } = cfg;
+          const width = portType == 1? _this.form.panel.portIcon['electric'].width: _this.form.panel.portIcon['optical'].width
+          const height = portType == 1? _this.form.panel.portIcon['electric'].height: _this.form.panel.portIcon['optical'].height
+          let img = ''
+          if(blankNode) {
+            img = portType == 1? _this.form.panel.portIcon['electric'].blank: _this.form.panel.portIcon['optical'].blank
+          } else {
+            img = portType == 1? _this.form.panel.portIcon['electric'].working: _this.form.panel.portIcon['optical'].working
+            if(portData != null) {
+              if(portData.ifAdminStatus == 2) { // 关闭
+                img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: _this.form.panel.portIcon['optical'].shutDown
+              } else if(portData.ifOperStatus == 1) { // 工作
+                img = portType == 1? _this.form.panel.portIcon['electric'].working: _this.form.panel.portIcon['optical'].working
+              } else if(portData.ifOperStatus == 2) { // 非工作
+                img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: _this.form.panel.portIcon['optical'].notWorking
+              }
             }
           }
 
@@ -378,8 +382,6 @@ export default {
           </li>
         </ul>
       `
-      } else if(portType == 3) { // 光电混合
-        return ``
       }
     },
   },

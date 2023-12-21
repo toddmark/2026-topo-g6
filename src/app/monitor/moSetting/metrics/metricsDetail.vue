@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-permission-button type="primary" permission="monitor:indicator:edit" @click="goEdit">编辑</hite-permission-button>
+        <hite-button type="primary" permission="monitor:indicator:edit" @click="goEdit">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -81,6 +81,7 @@
                           v-model="scope.row.isCounter"
                           :options="is_counter_options"
                         ></hite-enum>
+                        <hite-select v-if="scope.column.name === 'unit'" v-model="scope.row.unit" :enum="'monitor_indicator_unit'" disabled></hite-select>
                         <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict" disabled></enum-select>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey" disabled></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" disabled></hite-checkbox>

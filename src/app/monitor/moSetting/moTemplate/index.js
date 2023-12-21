@@ -4,7 +4,7 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import IndicatorSelect from '@/app/components/indicator/select/index.vue'
+import IndicatorItem from '@/app/components/indicator/item/index.vue'
 
 export default {
   name: 'moTemplate',
@@ -12,7 +12,7 @@ export default {
     ResourceTree,
     resourceMeta,
     resourceCount,
-    IndicatorSelect
+    IndicatorItem
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -48,6 +48,7 @@ export default {
         detectors: [],
         onlineConfig: {}
       },
+      delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
       templateOptions: [],
       indicatorTableConfig: {
@@ -123,7 +124,7 @@ export default {
           }
         },
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
@@ -167,7 +168,7 @@ export default {
           }
         },
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
@@ -209,7 +210,7 @@ export default {
       selectRulesTableConfig: {
         selectMode: "multi",
         columns:[
-          { name: "label", label: "规则名称", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
+          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
@@ -230,8 +231,8 @@ export default {
         resourceClass: "",
         type: "perf",
         level: 3,
-        alarmDelay: 0,
-        recoverDelay: 0,
+        alarmDelay: 3,
+        recoverDelay: 3,
         // catInterval: 0,
         manualRecover: false,
         expressions: {},
@@ -244,13 +245,7 @@ export default {
       newAlarmRuleColumns: [],
       newAlarmRuleRules: {
         label: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
-        ],
-        alarmDelay: [
-          { required: true, message: '请输入延迟次数', trigger: 'blur'  }
-        ],
-        recoverDelay: [
-          { required: true, message: '请输入恢复次数', trigger: 'blur'  }
+          { required: true, message: '请输入告警规则', trigger: 'blur' }
         ],
         indicator: [
           { required: true, message: '请输入指标', trigger: 'change'  }
@@ -276,9 +271,9 @@ export default {
       formJson: '',
       nodeId: null,
       copyVisible: false,
-      onlineValues: [],
-      onlineComparison: '',
-      onlineParams: '',
+      onlineValues: ['ip_status', 'alive'],
+      onlineComparison: 'EQ',
+      onlineParams: '1',
       catIntervalOptions: [{
         label: '--',
         value: 0
@@ -507,9 +502,9 @@ export default {
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.onlineValues = []
-          this.onlineComparison = ''
-          this.onlineParams = ''
+          this.onlineValues = ['ip_status', 'alive']
+          this.onlineComparison = 'EQ'
+          this.onlineParams = '1'
           if(this.form.onlineConfig != null) {
             this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
             this.onlineComparison = this.form.onlineConfig.comparison
@@ -547,9 +542,9 @@ export default {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
-            this.onlineValues = []
-            this.onlineComparison = ''
-            this.onlineParams = ''
+            this.onlineValues = ['ip_status', 'alive']
+            this.onlineComparison = 'EQ'
+            this.onlineParams = '1'
             if(this.form.onlineConfig != null) {
               this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
               this.onlineComparison = this.form.onlineConfig.comparison
@@ -583,10 +578,6 @@ export default {
               this.showIndicatorTable = true
             }
             this.form.id = null
-            this.onlineValues = []
-            this.onlineComparison = ''
-            this.onlineParams = ''
-            this.oriId = null
             this.toAdd()
           }
         } else {
@@ -791,6 +782,7 @@ export default {
       })
     },
     toAdd() {
+      this.oriId = null
       if(this.form.id != null && this.form.id != '') {
         this.oriId = this.form.id
       }
@@ -805,8 +797,12 @@ export default {
         description: "",
         updatedTime: "",
         indicators: [],
-        detectors: []
+        detectors: [],
+        onlineConfig: {}
       }
+      this.onlineValues = ['ip_status', 'alive']
+      this.onlineComparison = 'EQ'
+      this.onlineParams = '1'
       this.alarmRulePage = {}
       this.formJson = JSON.stringify(this.form)
       this.$nextTick(() => {
@@ -864,8 +860,8 @@ export default {
                 resourceClass: "",
                 type: "perf",
                 level: 3,
-                alarmDelay: 0,
-                recoverDelay: 0,
+                alarmDelay: 3,
+                recoverDelay: 3,
                 // catInterval: 0,
                 manualRecover: false,
                 expressions: {},

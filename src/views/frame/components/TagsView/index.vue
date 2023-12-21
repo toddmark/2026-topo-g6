@@ -23,13 +23,13 @@
           <span class="tab-item-title">{{ tag.title }}</span>
         </span>
         <div class="tab-item-btns">
-          <span
+          <!-- <span
             class="tab-item-btn"
             v-if="isActive(tag.path)"
             @click="fullScreen(tag)"
           >
             <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
-          </span>
+          </span> -->
           <span
             class="tab-item-btn"
             v-if="isActive(tag.path)"
@@ -100,6 +100,10 @@ export default {
   },
   watch: {
     $route(val) {
+      if(val.name != 'topology') {
+        const appMain = document.getElementsByClassName("app-main")[0];
+        appMain.style = "";
+      }
       this.addViewTags();
       localStorage.setItem("activeIndex", val.matched[0].name);
 
@@ -514,7 +518,7 @@ export default {
           padding: 2px;
           border-radius: 50%;
           &:hover {
-            background: #2D3440;
+            background: var(--tags-view-tab-item-btn-icon-item-active-bg);
           }
         }
       }

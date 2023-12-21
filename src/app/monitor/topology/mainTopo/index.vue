@@ -23,8 +23,8 @@
     />
 
     <!-- 弹窗组件 -->
-    <SyncSetVue ref="syncSetDialog" v-model="syncSet" />
-    <SyncVue
+    <!-- <SyncSetVue ref="syncSetDialog" v-model="syncSet" /> -->
+    <!-- <SyncVue
       ref="syncDialog"
       :id="currentTopoId"
       :topoKit="{
@@ -33,13 +33,20 @@
         topoConfig: this.config,
       }"
       @add="setDiffCount"
-    />
+    /> -->
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
       @renderFloatImg="renderFloatImg"
       @renderBackgroundImg="renderBackgroundImg"
     />
+    <AddPhyNode
+      ref="addPhyNode"
+      :topoConfig="config"
+      :createNode="this.createNode"
+      :graph="graph"
+    />
+
     <hite-beeper
       type="websocket"
       topics="topology_alarm"
@@ -57,17 +64,19 @@
 import G6 from "@antv/g6";
 
 //组件
+import AddPhyNode from "../childComps/AddPhyNode.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
-import SyncSetVue from "../childComps/sync/config.vue";
-import SyncVue from "../childComps/sync/sync.vue";
+// !abandon
+// import SyncSetVue from "../childComps/sync/config.vue";
+// import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
-// import registryTopoEdge from "../g6Assets/topoEdge";
+import registryTopoEdge from "../g6Assets/topoEdge";
 import tooltip from "../g6Assets/tooltip";
 
 import {
@@ -78,6 +87,7 @@ import {
   combosToServer,
   combosToG6,
   isFloatImgById,
+  Grid,
 } from "../g6Assets/utils";
 
 // mixins
@@ -90,6 +100,7 @@ import {
   countDiff,
   getLineListByResourceId,
 } from "@/api/topology";
+import resourceService from "@/api/cmdb/resourceService";
 
 const originConfigInit = {
   canvasX: 0,
@@ -104,6 +115,7 @@ const originConfigInit = {
   },
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
+  name: "",
 };
 
 export default {
@@ -122,9 +134,10 @@ export default {
   components: {
     TopoTool,
     RightAttrBox,
-    SyncSetVue,
-    SyncVue,
+    // SyncSetVue,
+    // SyncVue,
     BackgroundSetVue,
+    AddPhyNode,
   },
   data() {
     return {
@@ -135,12 +148,12 @@ export default {
       // topo接口数据，没有放在一个对象里，按功能拆分
       config: { ...originConfigInit },
       topoData: { edges: [], combos: [], nodes: [] },
-      syncSet: {
-        syncAll: false,
-        syncElement: false,
-        syncLine: false,
-        syncRule: [],
-      },
+      // syncSet: {
+      //   syncAll: false,
+      //   syncElement: false,
+      //   syncLine: false,
+      //   syncRule: [],
+      // },
       unSaveChange: false,
       renderBackgroundImgStyle: null,
     };
@@ -204,31 +217,70 @@ export default {
         return;
       }
 
-      if (data.config) {
-        this.config = Object.assign(
-          { ...originConfigInit },
-          this.config,
-          data.config
-        );
-      }
+      // if (data.config) {
+      this.config = Object.assign(
+        { ...originConfigInit },
+        // this.config,
+        data.config
+      );
+      // }
 
-      const { syncAll, syncElement, syncLine, syncRule } = data;
-      this.syncSet = {
-        syncAll,
-        syncElement,
-        syncLine,
-        syncRule,
-      };
+      const { syncAll, syncElement, syncLine, syncRule, name } = data;
+      this.config.name = name;
+      if (!this.config.nodeLabelType) {
+        // none ip meta
+        this.config.nodeLabelType = "ip";
+      }
+      if (!this.config.linkLabelType) {
+        // none port
+        this.config.linkLabelType = "none";
+      }
+      // this.syncSet = {
+      //   syncAll,
+      //   syncElement,
+      //   syncLine,
+      //   syncRule,
+      // };
 
       this.graphTitle = data.label + this.graphTitle;
 
-      this.topoData.edges = edgesToG6(data.lines, this.config);
-      this.topoData.combos = combosToG6(data.elements, this.config);
-      this.topoData.nodes = nodesToG6(data.elements);
-      this.initG6();
-      if (typeof fn === "function") {
-        fn();
-      }
+      // 通过resourceId 查找对应的名称
+      const nodesResourceIds = data.elements.filter((item) => item.resourceId);
+      const linksResourceIds = data.lines.filter((item) => item.resourceId);
+      resourceService
+        .topoPeek([...nodesResourceIds, ...linksResourceIds])
+        .then((res) => {
+          function rewriteObjectForLabelType(object, item) {
+            const currentObj = object.find((obj) => obj.resourceId === item.id);
+
+            if (!currentObj.config) {
+              currentObj.config = {};
+            }
+            // !要复写原 currentObj.config,不要产生新的
+            currentObj.config.resourceInfo = {
+              ...item,
+              customLabel: currentObj.label,
+            };
+          }
+
+          res.data.forEach((item) => {
+            if (item.metaClass === "PhysicalLink") {
+              rewriteObjectForLabelType(data.lines, item);
+            } else {
+              rewriteObjectForLabelType(data.elements, item);
+            }
+          });
+        })
+        .finally(() => {
+          this.topoData.edges = edgesToG6(data.lines, this.config);
+          this.topoData.combos = combosToG6(data.elements, this.config);
+          this.topoData.nodes = nodesToG6(data.elements);
+
+          this.initG6();
+          if (typeof fn === "function") {
+            fn();
+          }
+        });
     },
 
     initG6() {
@@ -240,19 +292,27 @@ export default {
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
         theme: this.$$theme,
+        ref: this,
       });
       registryTopoCombo({
         toolRef: this.$refs["topoTool"],
         labelColor: this.config.labelColor,
       });
-      // registryTopoEdge(this.config);
-      // const grid = new G6.Grid();
+      registryTopoEdge({
+        labelColor: this.config.labelColor,
+        ref: this,
+      });
+
+      const grid = new G6.Grid({
+        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjEiIGZpbGw9IiNERkRGREYiIGZpbGwtb3BhY2l0eT0iMC41Ii8+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0OSIgaGVpZ2h0PSIwLjk5OTk5OCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMSAxKSIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+      });
       const minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",
       });
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
+
       if (this.graph) {
         this.graph.destroy();
       }
@@ -279,7 +339,7 @@ export default {
         height: this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [tooltip()];
+      let plugins = [tooltip(), grid];
       if (this.mode === "widget") {
         // plugins = [];
       } else {
@@ -307,7 +367,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            "collapse-expand-combo",
+            // "collapse-expand-combo",
           ],
           editNode: [
             "drag-canvas",
@@ -323,7 +383,7 @@ export default {
               trigger: "ctrl",
             },
             "drag-combo",
-            "collapse-expand-combo",
+            // "collapse-expand-combo",
           ],
           editEdge: [
             "drag-canvas",
@@ -357,7 +417,7 @@ export default {
               shouldEnd: (e, self) => {
                 const { target, item } = e;
                 const { id } = item.getModel();
-                console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
+                // console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
                 let allowDrop = true;
                 const condition = [
                   "combo-",
@@ -376,10 +436,10 @@ export default {
           ],
         },
         defaultNode: {
-          type: "topo-node",
+          type: "topo-node-card",
         },
         defaultEdge: {
-          type: "line",
+          type: "topo-line",
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -468,6 +528,9 @@ export default {
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
       if (this.$refs["topoTool"].isEdit) {
         this.graph.setMode("editNode");
+        Grid.show();
+      } else {
+        Grid.hide();
       }
 
       // floatimg
@@ -503,7 +566,7 @@ export default {
         config: this.config,
         elements: [],
         lines: [],
-        ...this.syncSet,
+        // ...this.syncSet,
       };
 
       const nodes = this.graph.getNodes();
@@ -521,7 +584,6 @@ export default {
       if (!floatImg) {
         topologySaveData.config.backgroundSet.floatImg = {};
       }
-      // console.log("🚀 ~ topologySave ~ topologySaveData:", topologySaveData);
 
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
@@ -558,6 +620,12 @@ export default {
         .filter((item) => item.hasState("selected"));
 
       let isDelete = false;
+      // console.log(
+      //   "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
+      //   nodes.length,
+      //   edges.length,
+      //   combos.length
+      // );
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
         return;
@@ -574,6 +642,7 @@ export default {
 
       combos.forEach((item) => {
         isDelete = true;
+        this.graph.expandCombo(item);
         this.graph.uncombo(item);
       });
 
@@ -606,36 +675,37 @@ export default {
           this.graph.fitView(20);
         }, 1000);
       }
-      if (
-        this.syncSet != null &&
-        this.syncSet.syncElement == true &&
-        this.syncSet.syncAll != true &&
-        this.syncSet.syncRule != null &&
-        this.syncSet.syncRule.length > 0
-      ) {
-        const nodes = this.graph.getNodes();
-        let ids = [];
-        for (let node of nodes) {
-          if (
-            node._cfg != null &&
-            node._cfg.model != null &&
-            node._cfg.model.resourceId != null
-          ) {
-            ids.push(node._cfg.model.resourceId);
-          }
-        }
-        countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
-          .then((res) => {
-            if (res.status == 200) {
-              this.$refs["topoTool"].diffs = res.data;
-            } else {
-              this.$error("读取失败", res);
-            }
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      }
+      // !abandon
+      // if (
+      //   this.syncSet != null &&
+      //   this.syncSet.syncElement == true &&
+      //   this.syncSet.syncAll != true &&
+      //   this.syncSet.syncRule != null &&
+      //   this.syncSet.syncRule.length > 0
+      // ) {
+      //   const nodes = this.graph.getNodes();
+      //   let ids = [];
+      //   for (let node of nodes) {
+      //     if (
+      //       node._cfg != null &&
+      //       node._cfg.model != null &&
+      //       node._cfg.model.resourceId != null
+      //     ) {
+      //       ids.push(node._cfg.model.resourceId);
+      //     }
+      //   }
+      //   countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
+      //     .then((res) => {
+      //       if (res.status == 200) {
+      //         this.$refs["topoTool"].diffs = res.data;
+      //       } else {
+      //         this.$error("读取失败", res);
+      //       }
+      //     })
+      //     .catch((err) => {
+      //       console.log(err);
+      //     });
+      // }
     },
 
     updateNodeInfo(nodeData) {
@@ -741,14 +811,14 @@ export default {
     },
 
     renderBackgroundImg() {
-      const style = this.config.backgroundSet.bgStyle;
       if (this.config.backgroundSet.usePureColor) {
         return `background-color: ${this.config.backgroundSet.color};`;
       } else if (this.config.backgroundSet.bgImg) {
         const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
-        if (style) {
-          this.$refs.mountNode.style = imgUrl + style;
-          return imgUrl + style;
+        const { bgStyle, bgImg } = this.config.backgroundSet;
+        if (bgStyle || bgImg) {
+          this.$refs.mountNode.style = imgUrl + bgStyle;
+          return imgUrl + bgStyle;
         } else {
           return imgUrl;
         }
@@ -943,7 +1013,7 @@ export default {
   overflow: hidden;
   .topo-graph {
     width: 100%;
-    height: calc(100vh - 130px);
+    height: calc(100vh - 160px);
   }
   .mount-node {
     height: 100%;
@@ -957,15 +1027,16 @@ export default {
 .topo-tools-minimap {
   // display: none;
   position: absolute;
-  right: 4px;
-  bottom: 40px;
+  right: 2px;
+  bottom: 8px;
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }
 .g6-component-tooltip {
   padding: 10px;
   width: 280px;
-  background: rgba(255, 255, 255, 0.9);
+  // background: rgba(255, 255, 255, 0.9);
+  background: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
@@ -975,17 +1046,29 @@ export default {
     padding: 0;
     .tip-item {
       margin: 0;
-      margin-bottom: 10px;
+      margin-top: 5px;
+      margin-bottom: 5px;
       padding: 0;
       display: flex;
       // justify-content: space-between;
       font-size: 14px;
-      color: #262626;
+      // color: #262626;
+      color: var(--basic-font-color);
+      position: relative;
+      height: 20px;
       .label {
         display: inline-block;
+        white-space: pre;
       }
       .value {
-        word-break: break-word;
+        white-space: pre;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      .tooltip-loading {
+        position: absolute;
+        right: 0;
+        top: 0;
       }
     }
   }

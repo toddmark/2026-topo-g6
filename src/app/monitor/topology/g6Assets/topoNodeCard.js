@@ -2,7 +2,7 @@
 import G6 from "@antv/g6";
 
 const TopoNode = (options) => {
-  const { labelColor, theme } = options;
+  const { labelColor, theme, ref } = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -71,27 +71,50 @@ const TopoNode = (options) => {
         });
 
 
+        if (config.resourceInfo) {
+          const switchLabel = ref.config.nodeLabelType;
+          const { customLabel, metaClass, ip } = config.resourceInfo;
+          switch (switchLabel) {
+            case "label":
+              label = customLabel;
+              break;
+            case "meta":
+              label = ref.__getMetaLabel(metaClass);
+              break;
+            case "ip":
+              label = ip;
+              break;
+            default:
+              break;
+          }
+        }
         if (showLabel) {
           const { text } = style;
           group.addShape('rect', {
             attrs: {
-              x: -1,
-              y: height + height / 6,
-              width: width + width + 2,
-              height: height / 3,
+              x: 0,
+              y: Math.round(height + height / 2 - 50 / 3),
+              width: width + width,
+              height: 50 / 3 || height / 3,
               fill: color,
               radius: [0, 0, 4, 4],
             }
           })
 
+          // 中文字符
+          const regStr = /[\u4e00-\u9fa5]/g;
+          let ruleStrLen = regStr.test(label) ? 8 : 15;
+          ruleStrLen = Math.round(width * ruleStrLen / 50);
+
           group.addShape('text', {
             attrs: {
               // ...style,
               x: (width + width + 2) / 2,
-              y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              y: Math.round(height + height / 2 - 50 / 8),
+              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
               textAlign: 'center',
               textBaseline: 'middle',
-              text: label.length > 10 ? (label.substr(0, 9) + '...') : label,
+              text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
               fontSize: 12 || Math.round(width * 12 / 50),
               fill: text?.color || labelColor || '#eee',
             },
@@ -114,6 +137,7 @@ const TopoNode = (options) => {
         });
 
         if (id !== 'floatImgNode' && alarmCount > 0) {
+
           group.addShape('marker', {
             attrs: {
               x: width * 2,
@@ -146,7 +170,9 @@ const TopoNode = (options) => {
        * @param  {Object} cfg 节点的配置项
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
-      // afterDraw(cfg, group) { },
+      // afterDraw(cfg, group) {
+
+      // },
       /**
        * 更新节点，包含文本
        * @override

@@ -30,8 +30,8 @@ const nodesToServer = (g6NodesData) => {
       tempItem.type = "";
     }
 
-    if (tempItem.config.isSubgraph) {
-      tempItem.type = "subgraph";
+    if (tempItem.config.isVirtualNode) {
+      tempItem.type = "virtualNode";
     }
 
     if (tempItem.comboId) {
@@ -71,11 +71,11 @@ const nodesToG6 = (serverNodesData) => {
       id: id.toString()
     };
 
-    if (['node', 'subgraph'].includes(item.type)) {
+    if (['node', 'virtualNode'].includes(item.type)) {
       if (config && config.nodeType) {
         node.type = config.nodeType;
       } else {
-        node.type = "topo-node";
+        node.type = "topo-node-card";
       }
     }
 
@@ -175,12 +175,19 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
     }
 
+    const edgeType = {
+      line: "topo-line",
+      quadratic: "topo-quadratic",
+      polyline: "topo-polyline",
+      cubic: "topo-cubic",
+    }
+
     let edge = {
       ...item,
       id: tempId,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
-      type: shape,
+      type: edgeType[shape],
       style: {
         ...style,
         lineWidth: style?.lineWidth || 1,
@@ -364,13 +371,21 @@ const combosToG6 = (serverCombosData, topoConfig) => {
       combo.parentId = combo.parentId.toString();
     }
 
+    if (!combo.config.labelPos) {
+      combo.config.labelPos = "inner";
+    }
+
+    if (!combo.config.labelDir) {
+      combo.config.labelDir = "bottom";
+    }
+
     // 非常重要的偏移修复，不要乱动！
     // http://192.168.7.24:8585/browse/NMS2-720
     if (combo.parentId === 0) {
       const parentIds = serverCombosData.filter(item => item.type === 'group').map(item => item.parentId);
       // 有子元素的分组，才需要修正偏移
       if (parentIds.includes(Number(combo.id))) {
-        console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
+        // console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
         combo.x += 15;
         combo.y -= 60;
       }
@@ -410,6 +425,23 @@ const isFloatImgById = (id) => {
   return id === "floatImgNode";
 };
 
+const Grid = {
+  show: () => {
+    const appMain = document.getElementsByClassName("app-main")[0];
+    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    appMain.style.background = "none";
+    gridDiv.style.display = "block";
+    gridDiv.style.background =
+      "var(--basic-bg-color)";
+  },
+  hide: () => {
+    const appMain = document.getElementsByClassName("app-main")[0];
+    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    appMain.style.background = "";
+    gridDiv.style.display = "none";
+  }
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -420,4 +452,5 @@ export {
   getAlignType,
   executeAnimation,
   isFloatImgById,
+  Grid,
 }

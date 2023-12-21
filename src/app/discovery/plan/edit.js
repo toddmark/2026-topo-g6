@@ -14,11 +14,11 @@ export default {
     samplingSelect
   },
   computed: {
-    radar(){
-      if(this.$$theme == 'dark'){
-        return {jsonData: radarDark};
-      }else{
-        return {jsonData: radarLight};
+    radar() {
+      if (this.$$theme == 'dark') {
+        return { jsonData: radarDark };
+      } else {
+        return { jsonData: radarLight };
       }
     }
   },
@@ -37,22 +37,23 @@ export default {
       },
       rules: {
         label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        ipRanges: [{ required: true, message: "名称不能为空", trigger: "blur" }]
+        ipRanges: [{ required: true, message: "名称不能为空", trigger: "blur" }],
+        metaClasses: [{ required: true, message: "发现类型不能为空", trigger: "change" }],
       }
     }
   },
   methods: {
-    goBack(){
+    goBack() {
       this.$toPage("discoveryPlan", true);
     },
-    get(){
+    get() {
       planService.get(this.id).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.plan = res.data;
-          if(this.plan.metaClasses == null || this.plan.metaClasses.length == 0){
+          if (this.plan.metaClasses == null || this.plan.metaClasses.length == 0) {
             this.meta = "all";
           }
-        }else{
+        } else {
           this.$error("读取失败", res);
         }
       }).catch(err => {
@@ -60,45 +61,51 @@ export default {
         console.log(err);
       })
     },
-    save(){
-      planService.save(this.plan).then(res => {
-        if(res.status == 200){
-          this.$success("保存成功");
-          this.plan = res.data;
-        }else{
-          this.$error("保存失败", res);
+    save() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          planService.save(this.plan).then(res => {
+            if (res.status == 200) {
+              this.$success("保存成功");
+              this.plan = res.data;
+            } else {
+              this.$error("保存失败", res);
+            }
+          }).catch(err => {
+            this.$error("保存失败", err);
+            console.log(err);
+          })
+        } else {
+          return false;
         }
-      }).catch(err => {
-        this.$error("保存失败", err);
-        console.log(err);
-      })
+      });
     },
-    start(row, index){
+    start(row, index) {
       this.sampling.visible = true;
     },
-    startPlan(){
-      let params = {id: this.id, samplingAppId: this.sampling.samplingAppId}
+    startPlan() {
+      let params = { id: this.id, samplingAppId: this.sampling.samplingAppId }
       discoveryService.start(params).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.closeSampling();
           this.$success("启动成功");
-          this.$toPage({name: "discoveryRecordDetail", params :{id:res.data}});
-        }else{
+          this.$toPage({ name: "discoveryRecordDetail", params: { id: res.data } });
+        } else {
           this.$error("启动失败", res);
         }
-      }).catch( err => {
+      }).catch(err => {
         this.$error("启动失败", err);
       });
     },
-    closeSampling(){
+    closeSampling() {
       this.sampling.visible = false;
       this.sampling.samplingAppId = null;
     },
   },
   watch: {
-    "meta":{
-      handler(val){
-        if(val == "all"){
+    "meta": {
+      handler(val) {
+        if (val == "all") {
           this.plan.metaClasses.splice(0, this.plan.metaClasses.length);
         }
       }

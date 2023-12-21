@@ -18,19 +18,19 @@
         </div>
         <ul class="hite-ul">
           <li :class="['tooltip-li', {active: (item.id === activeId)}]" v-for="item in ipDesignCopy" :key="item.id">
-            <!-- <el-tooltip effect="dark" :content="item.ipRange" placement="top"> -->
+            <!-- <hite-tooltip effect="dark" :content="item.ipRange" placement="top"> -->
               <div class="label" style="padding-left: 15px;" @click="handleItem(item.id, item.ipRange)">
                 {{ item.ipRange }}
               </div>
-            <!-- </el-tooltip> -->
+            <!-- </hite-tooltip> -->
             <svg-icon icon-class="delete" style="width: 20px;height: 32px;padding: 0px 2px; margin-left: 2px; cursor: pointer;" class-name="delete" @click="delIpDesign(item)" />
           </li>
           <li :class="['tooltip-li', {active: (-1 === activeId)}]" :key="-1">
-            <!-- <el-tooltip effect="dark" content="未规划" placement="top"> -->
+            <!-- <hite-tooltip effect="dark" content="未规划" placement="top"> -->
               <div class="label" @click="handleItem(-1, '-1')">
                 未规划
               </div>
-            <!-- </el-tooltip> -->
+            <!-- </hite-tooltip> -->
           </li>
         </ul>
       </div>

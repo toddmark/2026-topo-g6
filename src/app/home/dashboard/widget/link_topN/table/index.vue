@@ -54,6 +54,19 @@
         showTable: true,
       }
     },
+    created() {
+      this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
+      this.settingData.showItemsArray.forEach(item => {
+        this.tableConfig.columns.push({
+          name: item.name,
+          label: item.label + (item.unit != null && item.unit != ''? '(' + item.unit + ')': ''),
+          width: 120,
+          sortable: 'auto',
+          type: item.dict != null && item.dict != ''? 'enum': 'text',
+          enum: item.dict != null && item.dict != ''? item.dict: undefined
+        })
+      })
+    },
     mounted() {
       this.init()
     },
@@ -80,8 +93,8 @@
           name: this.settingData.indicatorName
         }).then(res => {
           if(res.status == 200) {
-            this.form = res.data[0].linkData != null? res.data[0].linkData: []
             this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
+            this.form = res.data[0].linkData != null? res.data[0].linkData: []
             if(res.data[0].extraColumn != null && res.data[0].extraColumn.length > 0) { 
               res.data[0].extraColumn.forEach(p => {
                 this.tableConfig.columns.push({
@@ -134,12 +147,15 @@
       position: relative;
       .wd-table-content {
         flex: 1;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before, &::after {
-            height: 0;
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
           }
         }
       }

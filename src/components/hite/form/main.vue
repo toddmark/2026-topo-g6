@@ -41,11 +41,11 @@ export default {
     validate(callback) {
       this.$refs.elForm.validate((valid, unPassFields) => {
         if (!valid && unPassFields != null) {
-          const msg = Object.values(unPassFields)[0][0].message
-          this.$message({
-            message: msg,
-            type: 'warning',
-          });
+          // const msg = Object.values(unPassFields)[0][0].message
+          // this.$message({
+          //   message: msg,
+          //   type: 'warning',
+          // });
         }
         callback(valid, unPassFields)
       })

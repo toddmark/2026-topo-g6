@@ -23,7 +23,7 @@
           class="content-form"
         >
           <hite-collapse>
-            <hite-collapse-item title="告警信息" name="1">
+            <hite-collapse-item title="基本信息" name="1">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
@@ -54,6 +54,7 @@
                       <resource-picker
                         v-model="form.resourceId"
                         :meta="'Resource'"
+                        detailPage="performance"
                         :readonly="true"
                       ></resource-picker>
                     </hite-form-item>
@@ -78,7 +79,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="持续时间" prop="duration">
+                    <hite-form-item label="持续时长" prop="duration">
                       <hite-input
                         v-model="form.duration"
                         readonly="readonly"
@@ -248,7 +249,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="detectorLabel">
+                    <hite-form-item label="告警规则" prop="detectorLabel">
                       <hite-input
                         v-model="form.detectorLabel"
                         readonly="readonly"

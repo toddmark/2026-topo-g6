@@ -55,17 +55,17 @@
             this.settingData.propertiesArr.forEach((prop, index) => {
               let seriesData = null
               if(prop == 'resource') {
-                seriesData = this.form.map((item, index) => ({
+                seriesData = this.form.filter(d => d.count != null && d.count != '' && d.count != 0).map((item, index) => ({
                   value: item.count,
                   name: item.label
                 }))
               } else if(prop == 'workingState') {
-                seriesData = this.form.map((item, index) => ({
+                seriesData = this.form.filter(d => d.workingState != null && d.workingState != '' && d.workingState != 0).map((item, index) => ({
                   value: item.workingState,
                   name: item.label
                 }))
               } else {
-                seriesData = this.form.map((item, index) => ({
+                seriesData = this.form.filter(d => d.alarm != null && d.alarm != '' && d.alarm != 0).map((item, index) => ({
                   value: item.alarm,
                   name: item.label
                 }))
@@ -73,20 +73,20 @@
               let radius = []
               if(index == 0) {
                 if(count == 1) {
-                  radius = ['0%', '62%']
+                  radius = ['0%', '60%']
                 } else if(count == 2) {
                   radius = ['0%', '30%']
                 } else {
-                  radius = ['0%', '16%']
+                  radius = ['0%', '24%']
                 }
               } else if(index == 1) {
                 if(count == 2) {
-                  radius = ['32%', '62%']
+                  radius = ['40%', '60%']
                 } else {
-                  radius = ['18%', '34%']
+                  radius = ['28%', '42%']
                 }
               } else {
-                radius = ['36%', '62%']
+                radius = ['46%', '60%']
               }
               series.push({
                 type: 'pie',
@@ -106,7 +106,7 @@
                 },
               })
             })
-
+            
             this.options = {
               toolbox: {
                 show: false
@@ -147,17 +147,17 @@
             this.settingData.propertiesArr.forEach((prop, index) => {
               let seriesData = null
               if(prop == 'resource') {
-                seriesData = this.form.map((item, index) => ({
+                seriesData = this.form.filter(d => d.count != null && d.count != '' && d.count != 0).map((item, index) => ({
                   value: item.count,
                   name: item.label
                 }))
               } else if(prop == 'workingState') {
-                seriesData = this.form.map((item, index) => ({
+                seriesData = this.form.filter(d => d.workingState != null && d.workingState != '' && d.workingState != 0).map((item, index) => ({
                   value: item.workingState,
                   name: item.label
                 }))
               } else {
-                seriesData = this.form.map((item, index) => ({
+                seriesData = this.form.filter(d => d.alarm != null && d.alarm != '' && d.alarm != 0).map((item, index) => ({
                   value: item.alarm,
                   name: item.label
                 }))

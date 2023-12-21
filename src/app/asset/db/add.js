@@ -14,7 +14,7 @@ export default {
       formName: "",
       meta: "",
       form: {},
-      object: { metaClass : ""}
+      object: { metaClass: "" }
     };
   },
   created() {
@@ -36,20 +36,22 @@ export default {
       this.$toPage("assetDB", true);
     },
     save() {
-      this.$refs.form.$validate().then(res => {
-        formDataService.save(this.formName, this.object).then(res => {
-          if (res.status == 200) {
-            this.$success("保存成功");
-            this.$toPage("assetDB", true);
-          }else{
-            this.$error("保存失败",res);
-          }
-        }).catch(err => {
-          this.$error("保存失败",err);
-          console.log(err);
-        })
+      this.$refs.form.$validate().then(valid => {
+        if (valid) {
+          formDataService.save(this.formName, this.object).then(res => {
+            if (res.status == 200) {
+              this.$success("保存成功");
+              this.$toPage("assetDB", true);
+            } else {
+              this.$error("保存失败", res);
+            }
+          }).catch(err => {
+            this.$error("保存失败", err);
+            console.log(err);
+          })
+        }
       }).catch(ex => {
-        this.$error("保存失败",ex);
+        this.$error("保存失败", ex);
         console.log(err);
       })
     }

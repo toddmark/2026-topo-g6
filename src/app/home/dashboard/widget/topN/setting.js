@@ -31,7 +31,7 @@ export default {
         showLabel: '1',
         frequency: -1,
         resourceClass: '',
-        resourceIds: '',
+        resourceIds: null,
         indicator: '',
         indicatorId: null,
         metricsItemsPage: [],
@@ -161,7 +161,7 @@ export default {
     },
     resourceClassChange() {
       this.resourceIdArr = []
-      this.form.resourceIds = ''
+      this.form.resourceIds = null
       this.form.indicator = ''
       this.form.indicatorId = null
       this.form.metricsItemsPage = []
@@ -169,7 +169,7 @@ export default {
       this.form.orderItem = null
     },
     resourceChange(id, val) {
-      this.form.resourceIds = val.join(',')
+      this.form.resourceIds = val != null && val.length > 0? val.map(v => v.id).join(','): null
       if(id == null) {
         this.form.indicator = ''
         this.form.indicatorId = null

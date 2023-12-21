@@ -85,13 +85,22 @@ body.light {
   --headerCellClassName-is-checked-checkbox__inner-bg: #46A0FC;
   --headerCellClassName-is-checked-checkbox__inner-border: #46A0FC;
   --table-column-drag-row-color: #525252;
+  
+  //* hite-main-table
+  --hite-main-table-button-selected-bg-color: #46A0FC;
+  --hite-main-table-button-color: #8C8C8C;
+
+  //* date
+  --date-editor-bg: #ffffff;
+  --date-editor-border-color: #D9D9D9;
+  --date-picker-range-bg: #F3F6F9;
 
   //* menu
   --head-menu-bg: #002654;
   --head-menu-bg-active: #0D69C7;
-  --menu-text: #DDE8FA;
+  --index-logo-text-color: #fff;
   --menu-border-active: 0 none;
-  --top-nav-color: #DDE8FA;
+  --top-nav-color: rgba(255, 255, 255, 0.8);
   --top-nav-active-color: #fff;
   --left-menu-bg: #FBFBFB;
   --left-menu-item-active-bg: rgba(20, 123, 244, 0.1);
@@ -144,6 +153,12 @@ body.light {
   --user-setting-border: #D9D9D9;
   --user-setting-item-hover-bg: #F1F4F5;
 
+  //* 顶部帮助中心搜索弹窗
+  --help-center-dialog-body-bg: #FBFBFB;
+  --help-center-dialog-card-text-color: #262626;
+  --help-center-dialog-card-bg: #FFFFFF;
+  --help-center-dialog-card-border-color: rgba(217,217,217,0.8);
+
    // *中间主体区
    --right-main-section-border-left: #D9D9D9;
    --breadcrumb-nav-bg: #F9FAFB;
@@ -160,6 +175,7 @@ body.light {
    --tags-view-custom-menu-box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
    --tags-view-custom-menu-ul-bg: #F3F6F9;
    --tags-view-custom-menu-ul-li-color: #39ADFF;
+   --tags-view-tab-item-btn-icon-item-active-bg: rgb(57, 173, 255, 0.1);
 
    // * page-layout
    --leftside-body-bg: #FAFAFA;
@@ -195,6 +211,9 @@ body.light {
    --alarm-turn-page-border: #C8C8C8;
    --alarm-turn-page-digit-div-bg: linear-gradient(180deg, #ECECEC 0%, #FAFAFA 100%);
    --host_resource_last_sampling-hardware-row-bg: #F7F8F8;
+
+  //* 知识详情页
+  --knowledge-content-color: #000000;
 
   /*
     页面变量名

@@ -1,6 +1,9 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
+    <div class="search-wrapper" @click="openHelpCenterDialog">
+      <i class="iconfont">&#xe683;</i>
+    </div>
     <user-message></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
@@ -17,7 +20,7 @@
           <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证管理</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
           <el-dropdown-item @click.native="popLogout">注销</el-dropdown-item>
         </el-dropdown-menu>
@@ -210,11 +213,12 @@
         <hite-button type="primary" @click="confirmLicense">确定</hite-button>
       </div>
     </hite-dialog>
-    <user-prefer
-      :visible="dialogUserPreferVisible"
-      @update:visible="newVal => dialogUserPreferVisible = newVal"
-      @close="newVal => dialogUserPreferVisible = newVal"
-    />
+    <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
+      @close="newVal => dialogUserPreferVisible = newVal" />
+    <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible.sync="showHelpCenterDialog" width="1000px"
+      :showClose="true" closeOnPressEscape>
+      <help-center @select-card="handleCardSelect"/>
+    </hite-dialog>
   </div>
 </template>
 
@@ -225,10 +229,12 @@ import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
+import HelpCenter from "@/app/components/HelpCenter/index.vue";
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
+import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE } from "@/app/components/HelpCenter/constant";
 
 export default {
   components: {
@@ -236,7 +242,8 @@ export default {
     Hamburger,
     // ThemeChange,
     UserPrefer,
-    UserMessage
+    UserMessage,
+    HelpCenter,
   },
   data() {
     const checkConfirmPwd = (rule, value, callback) => {
@@ -292,7 +299,8 @@ export default {
       confirmForm: {
         fileName: ""
       },
-      formData: null
+      formData: null,
+      showHelpCenterDialog: false,
     }
   },
   computed: {
@@ -427,7 +435,28 @@ export default {
           type: 'warning'
         });
       }
-    }
+    },
+    openHelpCenterDialog() {
+      this.showHelpCenterDialog = true;
+    },
+    closeHelpCenterDialog() {
+      this.showHelpCenterDialog = false;
+    },
+    handleCardSelect(info) {
+      const { category, _data } = info.data;
+      const { categoryId, id } = _data;
+
+      if ([USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE].includes(category)) {
+        this.closeHelpCenterDialog();
+        this.$toPage({
+          name: 'kbSearchDetail',
+          params: {
+            categoryId,
+            id,
+          }
+        });
+      }
+    },
   }
 }
 </script>
@@ -437,11 +466,26 @@ export default {
   position:absolute;
   right: 2px;
   top: 6px;
-  width: 132px;
+  width: 160px;
   display: flex;
   justify-content:space-between;
   align-items: center;
   background: var(--head-menu-bg);
+
+  .search-wrapper {
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    .iconfont {
+      margin-top: 4px;
+      font-size: 20px;
+      color: #FFFFFF;
+    }
+  }
+
   .userbar-right {
     display: flex;
     justify-content: center;
@@ -607,3 +651,34 @@ export default {
   }
 }
 </style>
+
+<style lang="scss">
+div.helper-center-dialog__userbar {
+  .el-dialog {
+    border-radius: 8px;
+  }
+  .el-dialog__header {
+    height: 37px;
+    display: flex;
+    align-items: center;
+
+    .el-dialog__title {
+      line-height: 36px;
+      font-weight: 600;
+    }
+
+    .el-dialog__headerbtn {
+      top: 19px;
+      right: 23px;
+
+      .el-icon {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .el-dialog__body {
+    border-radius: 0 0 8px 8px;
+    background: var(--help-center-dialog-body-bg);
+  }
+}</style>

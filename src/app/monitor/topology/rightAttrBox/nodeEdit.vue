@@ -8,14 +8,14 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="图元名称">
+        <hite-form-item label="图元名称" iStyle=".">
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.label"
           ></hite-input>
         </hite-form-item>
-        <hite-form-item label="图元下标">
+        <hite-form-item label="图元下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -26,27 +26,39 @@
           >
           </hite-switch>
         </hite-form-item>
-        <hite-form-item label="图元logo">
+        <hite-form-item label="图元logo" iStyle=".">
           <img-setting
             :auto-commit="true"
             @change="updateNodeInfo"
             ref="imgSetting"
             v-model="form.img"
-            :wh="50"
+            :wh="32"
             :category="form.resourceClass"
             :popoverWidth="290"
           >
           </img-setting>
         </hite-form-item>
-        <hite-form-item label="图元尺寸">
+        <hite-form-item label="图元尺寸" iStyle=".">
           <el-slider
+            class="topo-edit-slider"
             v-model="form.width"
             @change="updateNodeInfo"
             :min="50"
             :max="200"
           ></el-slider>
         </hite-form-item>
-        <hite-form-item label="图元位置">
+        <hite-form-item label="锁定位置">
+          <el-switch
+            v-model="form.isLock"
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </el-switch>
+        </hite-form-item>
+        <hite-form-item label="图元位置" iStyle=".">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -69,9 +81,11 @@
           </div>
         </hite-form-item>
       </el-collapse-item>
-      <fragment v-if="!form.config.isSubgraph">
+      <fragment
+        v-if="!form.config.isVirtualNode && currentNode.label !== '全网拓扑'"
+      >
         <el-collapse-item title="资源信息" name="2">
-          <hite-form-item label="关联资源">
+          <hite-form-item label="关联资源" iStyle=".">
             <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"
@@ -80,7 +94,7 @@
               ignore="Subnet,Link"
             ></resource-picker>
           </hite-form-item>
-          <hite-form-item v-if="form.resourceId" label="光圈设置">
+          <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
             <el-switch
               v-model="form.showHalo"
               active-color="#13ce66"
@@ -94,6 +108,7 @@
           <hite-form-item
             v-if="form.resourceId && form.showHalo"
             label="性能指标"
+            iStyle="."
           >
             <indicator-config
               v-if="form.resourceId"
@@ -110,7 +125,7 @@
             @check="tipInfoCheck"
           />
         </el-collapse-item>
-        <el-collapse-item title="右键菜单信息" name="4">
+        <el-collapse-item v-if="form.resourceId" title="右键菜单信息" name="4">
           <DragCheckListVue
             :listData="rightMenuTreeData"
             ref="rightMenuList"
@@ -119,37 +134,39 @@
         </el-collapse-item>
       </fragment>
 
-      <!-- 子团编辑逻辑 -->
-      <fragment v-else-if="form.config.isSubgraph">
+      <!-- 示意图元编辑逻辑 -->
+      <fragment v-else-if="form.config.isVirtualNode">
         <el-collapse-item title="资源信息" name="2">
-          <hite-form-item label="关联子图">
+          <hite-form-item label="拓扑图" iStyle=".">
             <el-input
               placeholder="请选择"
               readonly
-              v-model="form.config.subgraph.label"
+              v-model="form.config.virtualNode.label"
             >
               <template slot="append">
-                <div class="append-icon" @click="subgraphDialog = true">
-                  <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                <div class="append-icon" @click="virtualNodeDialog = true">
+                  <i class="iconfont" style="font-size: 16px; color: #39adff"
+                    >&#xe693;</i
+                  >
                 </div>
               </template>
             </el-input>
             <el-dialog
-              title="关联子图"
-              :visible.sync="subgraphDialog"
+              title="拓扑图"
+              :visible.sync="virtualNodeDialog"
               width="40%"
             >
               <el-tree
-                ref="subgraphTree"
+                ref="virtualNodeTree"
                 :check-strictly="true"
                 show-checkbox
-                :data="subgraphTreeData"
+                :data="virtualNodeTreeData"
                 node-key="treeId"
-                @check="subgraphTreeCheck"
-                :default-checked-keys="subgraphDefaultCheckedKeys"
+                @check="virtualNodeTreeCheck"
+                :default-checked-keys="virtualNodeDefaultCheckedKeys"
               ></el-tree>
               <span slot="footer" class="dialog-footer">
-                <el-button type="primary" @click="subgraphDialog = false"
+                <el-button type="primary" @click="virtualNodeDialog = false"
                   >关闭</el-button
                 >
               </span>
@@ -167,7 +184,7 @@ import service from "@/api/display/indicator.js";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
-import { getCategoryTree,  } from "@/api/topology";
+import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 
 export default {
@@ -197,16 +214,16 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
-          isSubgraph: false,
-          subgraph: {},
+          isvirtualNode: false, // 是否示意图元
+          virtualNode: {},
           performance: {},
           tipInfo: [],
           contextMenuInfo: [],
         },
       },
-      subgraphTreeData: [],
-      subgraphDefaultCheckedKeys: [],
-      subgraphDialog: false,
+      virtualNodeTreeData: [],
+      virtualNodeDefaultCheckedKeys: [],
+      virtualNodeDialog: false,
       rightMenuTreeData: [
         {
           id: 1,
@@ -254,18 +271,18 @@ export default {
 
         const { config } = this.form;
         // 处理子图逻辑
-        if (config.subgraph) {
-          const { id, isLeaf } = config.subgraph;
-          this.subgraphDefaultCheckedKeys = [`${id}-${isLeaf}`];
+        if (config.virtualNode) {
+          const { id, isLeaf } = config.virtualNode;
+          this.virtualNodeDefaultCheckedKeys = [`${id}-${isLeaf}`];
         } else {
-          config.subgraph = {};
+          config.virtualNode = {};
         }
 
         if (config.contextMenuInfo.length > 0) {
           this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
 
-        if (config.isSubgraph) {
+        if (config.isVirtualNode) {
           this.getCategoryTree();
         }
       } else {
@@ -283,6 +300,7 @@ export default {
       this.updateNodeInfo();
     },
     resourceChange(id, val) {
+      // console.log("🚀 ~ resourceChange ~ val:", val);
       const { metaClass, icon, label } = val;
       this.updateTipInfo(metaClass);
       if (id === undefined) {
@@ -334,14 +352,14 @@ export default {
           };
           resortTree(res.data, 0);
 
-          this.subgraphTreeData = res.data;
+          this.virtualNodeTreeData = res.data;
         }
       });
     },
 
-    subgraphTreeCheck(data, { checkedNodes, checkedKeys }) {
-      this.$refs.subgraphTree.setCheckedNodes([data]);
-      this.form.config.subgraph = {
+    virtualNodeTreeCheck(data, { checkedNodes, checkedKeys }) {
+      this.$refs.virtualNodeTree.setCheckedNodes([data]);
+      this.form.config.virtualNode = {
         id: data.id,
         isLeaf: data.isLeaf,
         label: data.label,
@@ -402,21 +420,4 @@ export default {
 </style>
 
 <style lang="scss">
-.right-attr-box {
-  .node-edit-form {
-    .img-cover {
-      display: flex;
-    }
-    .img-noImg {
-      width: 60px;
-      height: 60px;
-    }
-    .el-form-item__label {
-      font-weight: normal;
-    }
-  }
-  .el-tree-node {
-    position: relative;
-  }
-}
 </style>

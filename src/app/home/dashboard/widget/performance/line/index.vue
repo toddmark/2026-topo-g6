@@ -4,8 +4,8 @@
     <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
       <div class="table-header">
         <div class="front-sec">
-          <hite-select v-model="itemId" :options="itemOptions" style="width: 320px;" @change="itemIdChange"></hite-select>
-          <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group>
+          <hite-select v-model="itemId" :options="itemOptions" style="width: 100%;" @change="itemIdChange"></hite-select>
+          <!-- <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group> -->
         </div>
         <div class="behind-sec">
           <div class="time-selected">
@@ -14,25 +14,37 @@
             <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
             <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
           </div>
-          <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线图" @click="changeToChart">
+          <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
         </div>
       </div>
       <div class="wd-table-content" ref="wd-table-content">
-        <hite-static-table
-          ref="multiTable"
-          :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
-          :config="tableConfig"
-          @sortChange="sortChange"
-          v-if="showTable"
-        >
-        </hite-static-table>
+        <el-tabs type="card" class="value-table" v-model="tableType" @tab-click="tableTypeChange">
+          <el-tab-pane label="归并值" name="1">
+            <hite-static-table
+              :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+              :config="tableConfig"
+              @sortChange="sortChange"
+              v-if="showTable && tableType == '1'"
+            >
+            </hite-static-table>
+          </el-tab-pane>
+          <el-tab-pane label="实际值" name="2">
+            <hite-static-table
+              :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+              :config="tableConfig"
+              @sortChange="sortChange"
+              v-if="showTable && tableType == '2'"
+            >
+            </hite-static-table>
+          </el-tab-pane>
+        </el-tabs>
       </div>
-      <div class="pagination">
+      <div class="pagination" v-show="pageCopy / tableConfig.pageSize > 1 ">
         <el-pagination
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
           :current-page.sync="tableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="tableConfig.pageSize"
           layout="total, sizes, prev, pager, next"
           :total="tableConfig.total"
@@ -50,6 +62,7 @@
    import widgetService from '@/api/home/widget/widgetService.js';
    import utils from '@/utils/utils.js'
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
     name: 'lineChart',
@@ -84,13 +97,14 @@
           sort: { column: 'time', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         tableList: [],
         page: [],
         pageCopy: [],
         showTable: true,
         isBeeper: false,
+        pageSizes: pageSizes,
         theme: 'dark'
       }
     },
@@ -112,7 +126,7 @@
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
           _this.theme = e.newValue
-          _this.init()
+          _this.lineTable == 'line' && _this.init()
         }
       })
     },
@@ -127,7 +141,7 @@
             resourceId: item.resourceId,
             name: item.indicatorName,
             itemName: item.itemName,
-            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            alias: item.alias,
             unit: item.unit,
             key: item.key,
             config: item.config
@@ -150,8 +164,19 @@
             this.itemOptions = []
             this.form.forEach((item, index) => {
               this.$set(item, 'itemId', index)
+              let alias = ''
+              if(JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
+                alias = JSON.parse(item.config).alias
+              } else {
+                if(JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +'][' + item.key + ']'
+                } else {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +']'
+                }
+              }
+              this.$set(item, 'alias', alias)
               this.itemOptions.push({
-                label: item.label,
+                label: item.alias,
                 value: item.itemId
               })
               if(item.unit === '%') {
@@ -161,7 +186,7 @@
                 }
               }
               legendData.push({
-                name: JSON.parse(item.config).alias,
+                name: item.alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
               })
@@ -204,7 +229,7 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? this.form[leftYAxisIndexs[0]].unit: '',
+              name: this.form[leftYAxisIndexs[0]].unit,
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
@@ -246,7 +271,7 @@
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
                 type: 'line',
-                name: JSON.parse(this.form[i].config).alias,
+                name: this.form[i].alias,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -270,9 +295,6 @@
                 },
                 data: this.form[i].data.map(item => ({
                   value: [item.time, item.value, this.form[i].unit],
-                  // label: {
-                  //   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  // },
                 }))
               })
             })
@@ -284,7 +306,7 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -328,7 +350,7 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -370,7 +392,7 @@
                   }
                   seriesData.push({
                     type: 'line',
-                    name: JSON.parse(item.config).alias,
+                    name: item.alias,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -392,12 +414,9 @@
                         global: false // 缺省为 false
                       }
                     },
-                    // data: item.data.map(im => [im.time, im.value, item.unit])
+
                     data: item.data.map(im => ({
                       value: [im.time, im.value, item.unit],
-                      // label: {
-                      //   show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                      // },
                     })),
                   })
                 }
@@ -463,7 +482,7 @@
                         this.lineTable = 'table'
                         this.$nextTick(() => {
                           const tableHeight = this.$refs['wd-table-content'].clientHeight
-                          this.tableConfig.tableHeight = tableHeight
+                          this.tableConfig.tableHeight = tableHeight - 33
                           this.lineTableLock = false
                         })
                       }
@@ -489,7 +508,7 @@
                 type: 'scroll',
                 right: 150,
                 // padding: [2, 50],
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                show: true,
                 data: legendData,
                 textStyle: {
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
@@ -549,7 +568,7 @@
             resourceId: item.resourceId,
             name: item.indicatorName,
             itemName: item.itemName,
-            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            alias: item.alias,
             unit: item.unit,
             key: item.key,
             config: item.config
@@ -571,8 +590,19 @@
             this.itemOptions = []
             this.form.forEach((item, index) => {
               this.$set(item, 'itemId', index)
+              let alias = ''
+              if(JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
+                alias = JSON.parse(item.config).alias
+              } else {
+                if(JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +'][' + item.key + ']'
+                } else {
+                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +']'
+                }
+              }
+              this.$set(item, 'alias', alias)
               this.itemOptions.push({
-                label: item.label,
+                label: item.alias,
                 value: item.itemId
               })
               if(item.unit === '%') {
@@ -582,7 +612,7 @@
                 }
               }
               legendData.push({
-                name: JSON.parse(item.config).alias,
+                name: item.alias,
                 // 强制设置图形为圆。
                 icon: 'circle',
               })
@@ -625,7 +655,7 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? this.form[leftYAxisIndexs[0]].unit: '',
+              name: this.form[leftYAxisIndexs[0]].unit,
               nameLocation: 'end',
               nameTextStyle: {
                 align: 'right',
@@ -667,7 +697,7 @@
             leftYAxisIndexs.forEach(i => {
               seriesData.push({
                 type: 'line',
-                name: JSON.parse(this.form[i].config).alias,
+                name: this.form[i].alias,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -689,12 +719,8 @@
                     global: false // 缺省为 false
                   }
                 },
-                // data: this.form[i].data.map(item => [item.time, item.value, this.form[i].unit])
                 data: this.form[i].data.map(im => ({
                   value: [im.time, im.value, im.unit],
-                  // label: {
-                  //   show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  // },
                 })),
               })
             })
@@ -706,7 +732,7 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -750,7 +776,7 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1? item.unit: '',
+                        name: item.unit,
                         nameLocation: 'end',
                         nameTextStyle: {
                           color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -792,7 +818,7 @@
                   }
                   seriesData.push({
                     type: 'line',
-                    name: JSON.parse(item.config).alias,
+                    name: item.alias,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -814,12 +840,8 @@
                         global: false // 缺省为 false
                       }
                     },
-                    // data: item.data.map(im => [im.time, im.value, item.unit]),
                     data: item.data.map(im => ({
                       value: [im.time, im.value, item.unit],
-                      // label: {
-                      //   show: im.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                      // },
                     })),
                   })
                 }
@@ -881,7 +903,7 @@
                     this.lineTable = 'table'
                     this.$nextTick(() => {
                       const tableHeight = this.$refs['wd-table-content'].clientHeight
-                      this.tableConfig.tableHeight = tableHeight
+                      this.tableConfig.tableHeight = tableHeight - 33
                       this.lineTableLock = false
                     })
                   }
@@ -923,7 +945,7 @@
             resourceId: item.resourceId,
             name: item.indicatorName,
             itemName: item.itemName,
-            alias: item.alias != null && item.alias != ''? item.alias: item.config.indicatorType == 'collection'? (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel + '-' + item.key): (item.config.resourceLabel + '-' + item.config.nameLabel + '-' + item.config.itemNameLabel),
+            alias: item.alias,
             unit: item.unit,
             key: item.keyValue,
             config: item.config
@@ -1101,10 +1123,12 @@
 <style lang="scss" scoped>
   .lineChart-container {
     width: 100%;
+    min-width: 410px;
     height: 100%;
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 3px;
+    padding-bottom: 3px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
     .wd-table-wrapper {
@@ -1118,6 +1142,9 @@
         justify-content: space-between;
         margin-bottom: 3px;
         .front-sec {
+          flex: 1;
+          margin-right: 20px;
+          padding-left: 8px;
           display: flex;
           justify-content: flex-start;
           align-items: center;
@@ -1125,6 +1152,7 @@
         .behind-sec {
           display: flex;
           align-items: center;
+          width: 157px;
           .time-selected {
             display: flex;
             align-items: center;
@@ -1152,8 +1180,7 @@
       }
       .wd-table-content {
         flex: 1;
-        overflow: auto;
-        border: 1px solid var(--static-table-wrapper-border-color);
+        overflow: hidden;
         ::v-deep .static-table-container .static-table-wrapper{
           border: 0 none;
           &::before {
@@ -1161,6 +1188,24 @@
           }
           &::after {
             width: 0;
+          }
+        }
+        ::v-deep .el-tabs {
+          &.value-table {
+            &.el-tabs--top {
+              .el-tabs__header {
+                margin-bottom: 0;
+                border-bottom: 0 none;
+                .el-tabs__item {
+                  border-bottom: 0 none;
+                }
+              }
+              .el-tabs__content {
+                border: 1px solid var(--el-collapse-item-border-color);
+                // border-top: 0 none;
+                min-height: 40px;
+              }
+            }
           }
         }
       }

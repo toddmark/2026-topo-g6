@@ -108,7 +108,6 @@
 <script>
 import iconService from "@/api/icon/iconService.js";
 import BgImgListVue from "./BgImgList.vue";
-import { CLOSING } from "sockjs-client";
 
 export default {
   name: "BackgroundSet",
@@ -163,7 +162,7 @@ export default {
           break;
         case "3":
           // 平铺;
-          bgStyle = "background-size: auto;background-repeat: repeat;";
+          bgStyle = "background-size: auto;background-repeat: repeat;background-position: 0 0;";
           break;
         case "4":
           // 居中;
@@ -223,10 +222,11 @@ export default {
       const { code, fileName } = item;
       if (this.currentTab === "bg") {
         this.backgroundSet.bgImg = code;
+        this.$emit("renderBackgroundImg");
       } else if (this.currentTab === "float") {
-        this.$emit("renderFloatImg", { img: code, label: fileName });
         this.backgroundSet.floatImg.img = code;
         this.backgroundSet.floatImg.label = fileName;
+        this.$emit("renderFloatImg", { img: code, label: fileName });
       }
     },
     tabClick(val) {

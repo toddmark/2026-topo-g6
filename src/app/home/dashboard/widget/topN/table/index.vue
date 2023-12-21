@@ -9,8 +9,8 @@
         >
           <template v-slot:row="data">
             <template v-if="data.column.type == 'template'">
-              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row.value"></hite-progress>
-              <span v-else>{{ data.row.value }}</span>
+              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row[data.column.name]"></hite-progress>
+              <span v-else>{{ data.row[data.column.name] }}</span>
             </template>
           </template>
         </hite-static-table>
@@ -83,19 +83,32 @@
             } else {
               this.showType = 'number'
             }
-            this.tableConfig.columns = this.settingData.indicatorItem.map(col => {
-              const metricsItem = this.settingData.metricsItemsPage.find(mi => mi.name === col)
+
+            const columnsData = res.data[0].columns
+            this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+              let colInfo = columnsData.find(cd => cd.name == metricsItem.name)
+              if(colInfo == null) {
+                colInfo = metricsItem
+              }
               return {
-                name: col, 
-                label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
+                name: metricsItem.name, 
+                label: metricsItem.alias, 
                 width: 100,
-                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': metricsItem && metricsItem.unit && metricsItem.unit == '%'? 'template': 'String',
-                enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
+                type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
+                enum: colInfo && colInfo.dict? colInfo.dict: '',
                 sortable:"auto"
               }
             })
-            if(res.data[0].objectList != null) {
-              this.page = res.data[0].objectList
+            this.tableConfig.columns.unshift({
+              name: 'resourceLabel', 
+              label: '资源名称', 
+              width: 120,
+              type:"router",
+              router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]},
+              sortable:"auto"
+            })
+            if(res.data[0].list != null) {
+              this.page = res.data[0].list
             } else {
               this.page = []
             }
@@ -127,12 +140,15 @@
       position: relative;
       .wd-table-content {
         flex: 1;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before, &::after {
-            height: 0;
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
           }
         }
       }

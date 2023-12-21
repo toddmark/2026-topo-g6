@@ -8,9 +8,7 @@
             <i class="iconfont more" style="color: #F84040;" v-if="urgencyCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
-            <el-tooltip effect="dark" content="紧急" placement="top-start">
-              <span>紧急</span>
-            </el-tooltip>
+            <span>紧急</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -20,9 +18,7 @@
             <i class="iconfont more" style="color: #AC2DE9;" v-if="seniorCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
-            <el-tooltip effect="dark" content="高级" placement="top-start">
-              <span>高级</span>
-            </el-tooltip>
+            <span>高级</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -32,9 +28,7 @@
             <i class="iconfont more" style="color: #F88240;" v-if="lurgencyCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
-            <el-tooltip effect="dark" content="普通" placement="top-start">
-              <span>普通</span>
-            </el-tooltip>
+            <span>普通</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -44,9 +38,7 @@
             <i class="iconfont more" style="color: #F2EB40;" v-if="generalCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
-            <el-tooltip effect="dark" content="警告" placement="top-start">
-              <span>警告</span>
-            </el-tooltip>
+            <span>警告</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -56,9 +48,7 @@
             <i class="iconfont more" style="color: #44B2FF;" v-if="hintCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
-            <el-tooltip effect="dark" content="提示" placement="top-start">
-              <span>提示</span>
-            </el-tooltip>
+            <span>提示</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -68,9 +58,7 @@
             <i class="iconfont more" style="color: #52BC47;" v-if="normalCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
-            <el-tooltip effect="dark" content="近2h恢复" placement="top-start">
-              <span>近2h恢复</span>
-            </el-tooltip>
+            <span>近2h恢复</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
@@ -93,129 +81,104 @@
                   </div>
                   <div class="head-right">
                     <div class="head-right-item">
-                      <el-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
+                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="确认" :enterable="false">
                         <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe631;</i>
-                      </el-tooltip>
-                      <el-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
+                      </hite-tooltip>
+                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
                         <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
-                      </el-tooltip>
+                      </hite-tooltip>
                     </div>
                   </div>
                 </div>
-                <div class="alarm-item-body-content">
-                  <el-row>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          告警名称：
+                <div class="alarm-item-body-content">     
+                  <div class="content-row">
+                    <div class="content-item content-item-auto">
+                      <span class="content-item-title">
+                        告警名称：
+                      </span>
+                      <hite-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
+                        <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
+                          {{ item.alarmLabel }}
                         </span>
-                        <el-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
-                          <span class="content-item-text content-item-label" @click="goAlarmDetail(item)">
-                            {{ item.alarmLabel }}
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          持续时长：
+                      </hite-tooltip>
+                    </div>
+                    <div class="content-item" style="width: 195px;">
+                      <span class="content-item-title">
+                        持续时长：
+                      </span>
+                      <span class="content-item-text">
+                        {{ item.duration }}
+                      </span>
+                    </div>
+                    <div class="content-item" style="width: 155px;">
+                      <span class="content-item-title">
+                        确认状态：
+                      </span>
+                      <span class="content-item-text">
+                        <hite-enum
+                          :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
+                          :value="item.confirmStatus"
+                          enum="alarm_confirm_status"
+                        ></hite-enum>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="content-row">
+                    <div class="content-item content-item-auto">
+                      <span class="content-item-title">
+                        告警规则：
+                      </span>
+                      <hite-tooltip effect="dark" :content="item.detectorLabel" :disabled="item.detectorLabel == null || item.detectorLabel == ''" placement="top-start">
+                        <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
+                          {{ item.detectorLabel }}
                         </span>
-                        <el-tooltip effect="dark" :content="item.duration" :disabled="item.duration == null || item.duration == ''" placement="top-start">
-                          <span class="content-item-text">
-                            {{ item.duration }}
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          确认状态：
+                      </hite-tooltip>
+                    </div>
+                    <div class="content-item" style="width: 195px;">
+                      <span class="content-item-title">
+                        监控模版：
+                      </span>
+                      <span class="content-item-text">
+                        {{ item.templateLabel }}
+                      </span>
+                    </div>
+                    <div class="content-item" style="width: 155px;">
+                      <span class="content-item-title">
+                        告警类型：
+                      </span>
+                      <span class="content-item-text">
+                        <hite-enum
+                          :value="item.alarmType"
+                          enum="monitor_detector_type"
+                        ></hite-enum>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="content-row" v-if="item.alarmStatus === 'RECOVER'">
+                    <div class="content-item content-item-auto">
+                      <span class="content-item-title">
+                        恢复时间：
+                      </span>
+                      <hite-tooltip effect="dark" :content="formatterTime(item.recoverTime)" :disabled="item.recoverTime == null || item.recoverTime == ''" placement="top-start">
+                        <span class="content-item-text">
+                          {{ formatterTime(item.recoverTime) }}
                         </span>
-                        <el-tooltip effect="dark" :content="item.confirmStatus == '1'?'已确认': '未确认'" placement="top-start">
-                          <span class="content-item-text">
-                            <hite-enum
-                              :style="'color: ' + getConfirmStatusColor(item.confirmStatus)"
-                              :value="item.confirmStatus"
-                              enum="alarm_confirm_status"
-                            ></hite-enum>
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                  </el-row>
-                  <el-row>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          告警规则：
-                        </span>
-                        <el-tooltip effect="dark" :content="item.detectorLabel" :disabled="item.detectorLabel == null || item.detectorLabel == ''" placement="top-start">
-                          <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
-                            {{ item.detectorLabel }}
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          监控模版：
-                        </span>
-                        <el-tooltip effect="dark" :content="item.templateLabel" :disabled="item.templateLabel == null || item.templateLabel == ''" placement="top-start">
-                          <span class="content-item-text">
-                            {{ item.templateLabel }}
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          告警类型：
-                        </span>
-                        <el-tooltip effect="dark" :content="item.alarmType == 'perf'?'性能告警': 'Trap告警'" placement="top-start">
-                          <span class="content-item-text">
-                            <hite-enum
-                              :value="item.alarmType"
-                              enum="monitor_detector_type"
-                            ></hite-enum>
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                  </el-row>
-                  <el-row v-if="item.alarmStatus === 'RECOVER'">
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          恢复时间：
-                        </span>
-                        <el-tooltip effect="dark" :content="formatterTime(item.recoverTime)" :disabled="item.recoverTime == null || item.recoverTime == ''" placement="top-start">
-                          <span class="content-item-text">
-                            {{ formatterTime(item.recoverTime) }}
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                    <el-col :span="8">
-                      <div class="content-item">
-                        <span class="content-item-title">
-                          恢复原因：
-                        </span>
-                        <el-tooltip effect="dark" :content="item.recoverReason == 'AUTO_RECOVER'?'自动恢复': item.recoverReason == 'ARTIFICIAL_RECOVER'? '人工恢复': item.recoverReason == 'DETECTOR_UPDATE'? '规则更新':item.recoverReason == 'DETECTOR_DELETED'? '规则删除': item.recoverReason == 'RESOURCE_STOP'? '资源停用':item.recoverReason == 'TEMPLATE_UPDATE'?'模版变更': '资源删除'" placement="top-start">
-                          <span class="content-item-text">
-                            <hite-enum
-                              :value="item.recoverReason"
-                              enum="alarm_recover_reason"
-                            ></hite-enum>
-                          </span>
-                        </el-tooltip>
-                      </div>
-                    </el-col>
-                  </el-row>
+                      </hite-tooltip>
+                    </div>
+                    <div class="content-item" style="width: 195px;">
+                      <span class="content-item-title">
+                        恢复原因：
+                      </span>
+                      <span class="content-item-text">
+                        <hite-enum
+                          :value="item.recoverReason"
+                          enum="alarm_recover_reason"
+                        ></hite-enum>
+                      </span>
+                    </div>
+                    <div class="content-item" style="width: 155px;"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -231,6 +194,18 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="more-message" v-if="showMore">
+        <p>
+          <span @click="goAlarm" class="more-text">
+            <i class="more-icon el-icon-d-arrow-right"></i><br/>
+            <a  
+              style="color:#18AFFF;"
+              >
+              更多
+            </a>
+          </span>
+        </p>
       </div>
     </div>
     <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%">
@@ -305,7 +280,8 @@
         },
         fileCategory: 'alarm',
         leftNum: 2,
-        rightNum: 0
+        rightNum: 0,
+        showMore: false
       }
     },
     mounted() {
@@ -354,7 +330,6 @@
               this.normalCount = 0
               
               this.form.forEach(item => {
-                this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
                 if(item.alarmStatus === 'ALARM') {
                   if (item.alarmLevel == "1") {
                     this.hintCount++
@@ -383,8 +358,7 @@
       repaitChart() {
         widgetService.queryWidgetByName('alarm', {
           resourceClass: this.settingData.resourceClass && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
-          // resourceId: this.settingData.resourceId,
-          resourceId: null,
+          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
@@ -396,7 +370,6 @@
             this.hintCount = 0
             this.normalCount = 0
             this.form.forEach(item => {
-              this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
               if(item.alarmStatus === 'ALARM') {
                 if (item.alarmLevel == "1") {
                   this.hintCount++
@@ -431,32 +404,25 @@
       },
       filterLevel() {
         if(this.currLevel != null && this.currLevel != 'all' && this.currLevel != -1) {
-          const list = []
-          this.form.forEach(item => {
-            if(item.alarmLevel === this.currLevel && item.alarmStatus === 'ALARM') {
-              list.push(item)
-            }
-          })
-          this.tempForm = list
+          const currList = this.form.filter(item => item.alarmLevel === this.currLevel && item.alarmStatus === 'ALARM')
+          this.showMore = currList.length > 99
+          this.tempForm = currList.slice(0, 99)
         } else if(this.currLevel === -1) {
-          const list = []
-          this.form.forEach(item => {
-            if(item.alarmStatus === 'RECOVER') {
-              list.push(item)
-            }
-          })
-          this.tempForm = list
+          const currList = this.form.filter(item => item.alarmStatus === 'RECOVER')
+          this.showMore = currList.length > 99
+          this.tempForm = currList.slice(0, 99)
         } else if(this.currLevel === 'all') {
-          const list = []
-          this.form.forEach(item => {
-            if(item.alarmStatus === 'ALARM') {
-              list.push(item)
-            }
-          })
-          this.tempForm = list
+          const currList = this.form.filter(item => item.alarmStatus === 'ALARM')
+          this.showMore = currList.length > 99
+          this.tempForm = currList.slice(0, 99)
         } else {
-          this.tempForm = this.form
+          const currList = this.form
+          this.showMore = currList.length > 99
+          this.tempForm = currList.slice(0, 99)
         }
+        this.tempForm.forEach(item => {
+          this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
+        })
       },
       checkFirstToday() {
         let today = false
@@ -577,35 +543,9 @@
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
       },
-      alarmDuration(time1, time2) {
-        let now = Math.floor((time1 - time2) / 1000);
-        let h = 0;
-        let m = 0;
-        let s = 0;
-        let d = 0;
-        if (now < 60) {
-          s = now
-          return (s + "秒")
-        } else if (now >= 60 && now < 3600) {
-          m = Math.floor(now / 60)
-          s = now % 60
-          return (m + "分" + s + "秒")
-        } else if (now >= 3600 && now < 86400) {
-          h = Math.floor(now / 3600)
-          m = Math.floor((now % 3600) / 60)
-          s = now % 60
-          return (h + "时" + m + "分" + s + "秒")
-        } else {
-          d = Math.floor(now / 86400)
-          h = Math.floor((now % 86400) / 3600)
-          m = Math.floor((now % 3600) / 60)
-          s = now % 60
-          return (d + "天" + h + "时" + m + "分" + s + "秒")
-        }
-      },
       refreshDuration() {
-        if(this.form && this.form.length > 0) {
-          this.form.forEach(item => {
+        if(this.tempForm && this.tempForm.length > 0) {
+          this.tempForm.forEach(item => {
             item.duration = this.__formatDuration(item.createdTime, item.recoverTime)
           })
         }
@@ -672,6 +612,9 @@
         } else {
           return -2
         }
+      },
+      goAlarm() {
+        // this.$toPage("");
       }
     },
   }
@@ -680,6 +623,7 @@
 <style lang="scss" scoped>
   .timelineChart-container {
     width: 100%;
+    min-width: 600px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
@@ -932,6 +876,10 @@
             .alarm-item-body-content {
               padding: 4px 8px;
               background: var(--alarm-alarm-item-body-content-bg);
+              .content-row {
+                display: flex;
+                align-items: center;
+              }
               .content-item {
                 font-size: 14px;
                 font-weight: 400;
@@ -940,6 +888,7 @@
                 display: flex;
                 .content-item-text {
                   flex: 1;
+                  padding-right: 5px;
                   overflow: hidden;
                   white-space: nowrap;
                   text-overflow: ellipsis;
@@ -947,6 +896,10 @@
                 .content-item-label {
                   color: #39ADFF;
                   cursor: pointer;
+                }
+                &.content-item-auto {
+                  flex: 1;
+                  overflow: hidden;
                 }
               }
             }
@@ -971,6 +924,24 @@
             font-size: 14px;
             font-weight: 400;
             color: var(--basic-font-color);
+          }
+        }
+      }
+      .more-message {
+        p {
+          text-align: center;
+          .more-text {
+            display: inline-block;
+            padding: 5px;
+            font-size: 14px;
+            font-weight: 400;
+            text-align: center;
+            cursor: pointer;
+            .more-icon {
+              color:#18AFFF;
+              margin-bottom: 4px;
+              transform: rotate(90deg);
+            }
           }
         }
       }

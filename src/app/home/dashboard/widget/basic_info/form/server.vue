@@ -11,52 +11,52 @@
         <tbody class="table-body">
           <tr class="tr">
             <th>资源名称</th>
-            <el-tooltip effect="dark" :content="form.label" :disabled="form.label == null || form.label == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.label" :disabled="form.label == null || form.label == ''" placement="top-start">
               <td>{{ form.label }}</td>
-            </el-tooltip>
+            </hite-tooltip>
             <th>资源类型</th>
-            <el-tooltip effect="dark" :content="__getMetaLabel(settingData.resourceClass)"  :disabled="__getMetaLabel(settingData.resourceClass) == null || __getMetaLabel(settingData.resourceClass) == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="__getMetaLabel(settingData.resourceClass)"  :disabled="__getMetaLabel(settingData.resourceClass) == null || __getMetaLabel(settingData.resourceClass) == ''" placement="top-start">
               <td>{{ __getMetaLabel(settingData.resourceClass) }}</td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
           <tr class="tr">
             <th>管理IP</th>
-            <el-tooltip effect="dark" :content="form.ip" :disabled="form.ip == null || form.ip == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.ip" :disabled="form.ip == null || form.ip == ''" placement="top-start">
               <td>{{ form.ip }}</td>
-            </el-tooltip>
+            </hite-tooltip>
             <th>厂商</th>
-            <el-tooltip effect="dark" :disabled="form.manufacturer == null || form.manufacturer == ''" placement="top-start">
+            <hite-tooltip effect="dark" :disabled="form.manufacturer == null || form.manufacturer == ''" placement="top-start">
               <span slot="content">
                 {{ $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer)!=null? $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer).label: form.manufacturer }}
               </span>
               <td>
                 <hite-enum v-model="form.manufacturer" enum="network_manufacturer"></hite-enum>
               </td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
           <tr class="tr">
             <th>操作系统</th>
-            <el-tooltip effect="dark" :content="form.os" :disabled="form.os == null || form.os == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.os" :disabled="form.os == null || form.os == ''" placement="top-start">
               <td>{{ form.os }}</td>
-            </el-tooltip>
+            </hite-tooltip>
             <th>型号</th>
-            <el-tooltip effect="dark" :content="form.model" :disabled="form.model == null || form.model == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.model" :disabled="form.model == null || form.model == ''" placement="top-start">
               <td>{{ form.model }}</td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
           <tr class="tr">
             <th>运行时长</th>
-            <el-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
               <td>{{ form.upTime }}</td>
-            </el-tooltip>
+            </hite-tooltip>
             <th>序列号</th>
-            <el-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null || form.serialNumber == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null || form.serialNumber == ''" placement="top-start">
               <td>{{ form.serialNumber }}</td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
           <tr class="tr">
             <th>运行状态</th>
-            <el-tooltip effect="dark" :content="form.workingState == 'online'? '在线': form.workingState == 'offline'? '离线': '未知'" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.workingState == 'online'? '在线': form.workingState == 'offline'? '离线': '未知'" placement="top-start">
               <td>
                 <div class="alarm">
                   <div class="alarm-level online" v-if="form.workingState == 'online'">在线</div>
@@ -64,9 +64,9 @@
                   <div class="alarm-level unknown" v-else>未知</div>
                 </div>
               </td>
-            </el-tooltip>
+            </hite-tooltip>
             <th>实时告警</th>
-            <el-tooltip effect="dark" placement="top-start">
+            <hite-tooltip effect="dark" placement="top-start">
               <td slot="content">
                 <div class="alarm-tooltip">
                   <div class="alarm-level urgency">{{ urgencyCount }}</div>
@@ -85,22 +85,22 @@
                   <div class="alarm-level hint">{{ hintCount }}</div>
                 </div> 
               </td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
           <tr class="tr">
             <th>MAC地址</th>
-            <el-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null || form.mac == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null || form.mac == ''" placement="top-start">
               <td colspan="3">{{ form.mac }}</td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
           <tr class="tr">
             <th>系统描述</th>
-            <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0;">
                 <textarea v-model="form.systemDesc" readonly class="mul-line-textarea">
                 </textarea>
               </td>
-            </el-tooltip>
+            </hite-tooltip>
           </tr>
         </tbody>
       </table>
@@ -230,11 +230,10 @@ export default {
         const excessSecond = (item.collectionValue / 100 + interval) % (24 * 60 * 60)
         const hour = Math.floor(excessSecond / (60 * 60))
         const minuter = Math.floor(excessSecond % (60 * 60) / 60)
-        const second = Math.floor((excessSecond % (60 * 60) % 60))
         let res = day + '天' + hour + '小时' + minuter + '分'
         item.upTime = res
       } else {
-        item.upTime = '0天0小时0分'
+        item.upTime = ''
       }
     }
   },

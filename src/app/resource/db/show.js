@@ -48,7 +48,8 @@ export default {
   mounted(){
   },
   methods: {
-    close(){
+    goBack(){
+      this.$toPage("resourceDB", true);
     },
   },
   watch: {

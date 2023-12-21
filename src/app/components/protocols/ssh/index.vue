@@ -1,34 +1,36 @@
 <template>
   <div>
-    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="560px" top="20vh">
+    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
-            <hite-col :span="24">
-              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
-                <sampling-select v-model="config.params.samplingId"></sampling-select>
+            <hite-col :span="12">
+              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
+                <ip-picker v-model="config.params.ipAddress" />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="24">
-              <hite-form-item label="用户名" prop="userName" key="userName">
-                <hite-input v-model="config.params.userName" placeholder="请输入" maxlength="50"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="24">
-              <hite-form-item label="密码" prop="password" key="password">
-                <hite-input v-model="config.params.password" type="password" :show-password="false" placeholder="请输入"
-                  maxlength="255"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="24">
+            <hite-col :span="12">
               <hite-form-item label="端口" prop="port" key="port">
                 <el-input-number v-model="config.params.port" :min="1" :max="8000" :controls="false" placeholder="请输入"
                   style="width:100%;" />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="24">
-              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <hite-input v-model="config.params.ipAddress" maxlength="20" placeholder="请输入" />
+            <hite-col :span="12">
+              <hite-form-item label="用户名" prop="userName" key="userName">
+                <hite-input v-model="config.params.userName" placeholder="请输入" maxlength="50"></hite-input>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="密码" prop="password" key="password">
+                <hite-input v-model="config.params.password" type="password" :show-password="false" placeholder="请输入"
+                  maxlength="255"></hite-input>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+            <hite-col :span="12">
+              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+                <sampling-select v-model="config.params.samplingId"></sampling-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -58,6 +60,8 @@
 <script>
 import toolService from '@/api/operation/toolService.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import ipPicker from "@/app/components/ip-picker/index.vue";
+import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig } from "../utils/config";
 import vXterm from "../xterm/index.vue";
 
@@ -65,6 +69,7 @@ export default {
   components: {
     samplingSelect,
     vXterm,
+    ipPicker,
   },
   props: {
     config: {
@@ -76,7 +81,7 @@ export default {
     return {
       rules: {
         ipAddress: [
-          { required: true, message: '请输入IP地址', trigger: 'blur' }
+          { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ]
       },
       result: false,
@@ -156,10 +161,6 @@ export default {
 ::v-deep {
   .el-input-number .el-input__inner {
     text-align: left;
-  }
-
-  .hite-form .el-row .el-form-item {
-    margin-top: 16px;
   }
 }
 

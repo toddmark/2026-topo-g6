@@ -18,12 +18,12 @@
             <div v-if="ifAdministrator" class="split-line"></div>
             <div class="header-wrapper clearfix">
               <!-- 修改 -->
-              <hite-permission-button
+              <hite-button
                 v-if="ifAdministrator"
                 type="primary"
                 permission="sso:session:del"
                 @click="sessionExitAll"
-                >强退</hite-permission-button
+                >强退</hite-button
               >
             </div>
           </div>

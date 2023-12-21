@@ -178,6 +178,7 @@
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 8px;
+    padding-bottom: 3px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
@@ -190,15 +191,15 @@
       position: relative;
       .wd-table-content {
         flex: 1;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before {
-            height: 0;
-          }
-          &::after {
-            width: 0;
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
           }
         }
       }

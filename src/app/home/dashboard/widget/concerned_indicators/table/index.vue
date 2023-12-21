@@ -19,7 +19,7 @@
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
           :current-page.sync="tableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="tableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="tableConfig.total"
@@ -37,6 +37,7 @@
    import resourcePicker from "@/app/components/resource/picker/index.vue";
    import metricsService from '@/api/monitor/metricsService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
     name: 'tableChart',
@@ -55,6 +56,7 @@
     data() {
       return {
         isBeeper: false,
+        pageSizes: pageSizes,
         tableConfig: {
           selectMode: false,
           columns:[],
@@ -96,8 +98,8 @@
             this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
               return {
                 name: metricsItem.name, 
-                // label: metricsItem && metricsItem.unit? metricsItem.alias + '('+ metricsItem.unit +')': metricsItem.alias, 
-                label: metricsItem.alias, 
+                // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
                 width: 100,
                 type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
                 enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
@@ -192,12 +194,15 @@
       position: relative;
       .wd-table-content {
         flex: 1;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before, &::after {
-            height: 0;
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
           }
         }
       }

@@ -43,23 +43,21 @@
                           :value="form.indicatorPageSelected"
                           :config="indicatorSelectedConfig"
                         >
-                        <template v-slot:row="data">
-                          <resource-meta
-                            v-model="data.row.resourceClass"
-                            :root="root"
-                            v-if="data.column.name =='resourceClass'"
-                          ></resource-meta>
-                          <hite-reference :items="data.row.config" paramKey="resourceLabel" paramLabel="resourceLabel" @closeItem="closeIndicatorResource(data.row)" placeholder="请选择" v-if="data.column.name =='resourceId'">
-                            <div class="append-icon" @click="openResourceDialog(data.row)">
-                              <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                            </div>
-                          </hite-reference>
-                          <indicator-select v-model="data.row.config.indicatorItemArr" :meta="data.row.resourceClass" :disabled="data.row.resourceClass == null || data.row.resourceClass == ''" @change="(params) => indicatorItemChange(data.row, params)" v-if="data.column.name =='itemName'"></indicator-select>
-                          <template v-if="data.column.name =='key'">
-                            <hite-input v-model="data.row.key" @change="keyChange(data.row)" v-if="data.row.config.indicatorType === 'collection'"/>
-                            <span v-else></span>
+                          <template v-slot:row="data">
+                            <resource-picker v-model="data.row.resourceId" @change="(id, val) => resourceChange(data.row, id, val)" :show-para="true" v-if="data.column.name =='resourceId'"></resource-picker>
+                            <resource-meta
+                              v-model="data.row.resourceClass"
+                              :root="root"
+                              :disabled="data.row.resourceId != -1"
+                              @change="resourceClassChange(data.row)"
+                              v-if="data.column.name =='resourceClass' &&  data.row.resourceId != null"
+                            ></resource-meta>
+                            <indicator-item-cascader v-model="data.row.config.indicatorItemArr" :meta="data.row.resourceClass" :disabled="data.row.resourceClass == null || data.row.resourceClass == ''" @change="(params) => indicatorItemChange(data.row, params)" v-if="data.column.name =='itemName' && data.row.resourceClass != null && data.row.resourceClass != ''"></indicator-item-cascader>
+                            <template v-if="data.column.name =='key' && data.row.config.indicatorType === 'collection' && data.row.config.indicatorItemArr != null && data.row.config.indicatorItemArr.length > 0">
+                              <hite-select v-model="data.row.key" :options="data.row.config.keyOptions" @change="keyChange(data.row)" v-if="data.row.resourceId != null && data.row.resourceId != -1 && data.row.config.keyOptions.length > 0"></hite-select>
+                              <hite-input v-model="data.row.key" @change="keyChange(data.row)" v-else-if="data.row.resourceId == null || data.row.resourceId == -1 || data.row.config.keyOptions.length == 0" />
+                            </template>
                           </template>
-                        </template>
                         </hite-static-table>
                       </div>
                     </hite-form-item>
@@ -72,7 +70,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.timeRange === 'custom'">
-                    <hite-form-item label="自定义" prop="dateTimeRange">
+                    <div class="no-label-item">
                       <el-date-picker
                         v-model="form.dateTimeRange"
                         type="datetimerange"
@@ -85,25 +83,19 @@
                         format="yyyy-MM-dd HH"
                         >
                       </el-date-picker>
-                    </hite-form-item>
+                    </div>
+                    <!-- <hite-form-item label="" prop="dateTimeRange">
+                    </hite-form-item> -->
                   </hite-col>
                   <hite-col :span="12" v-if="form.timeRange === 'few'">
-                    <hite-form-item label="最近" prop="few">
+                    <div class="no-label-item">
                       <div class="input-number-item">
                         <el-input-number v-model="form.fewHours" :min="1" :max="24" controls-position="right" class="input-number-input"></el-input-number>
                         <span>小时</span>
                       </div>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="图形属性">
-                      <hite-checkbox-group v-model="form.graphProps">
-                        <hite-checkbox label="showUnit">单位</hite-checkbox>
-                        <hite-checkbox label="showLegend">图例</hite-checkbox>
-                      </hite-checkbox-group>
-                    </hite-form-item>
+                    </div>
+                    <!-- <hite-form-item label="" prop="few">
+                    </hite-form-item> -->
                   </hite-col>
                 </hite-row>
               </main> 
@@ -112,35 +104,30 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
-      <div class="dialog-wrapper">
-        <hite-form :model="resourceForm" label-position="left" label-width="80px" ref="resourceForm" class="dialog-form">
-          <hite-row>
-            <hite-form-item label="选择资源" prop="resourceId">
-              <hite-main-table ref="resourceTable" v-if="resourceFormVisible && resourceForm.resourceClass != null && resourceForm.resourceClass != ''" :searchBar="false" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
-              </hite-main-table>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeResourceDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmResource">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 
 <script src="./setting.js"></script>
 
 <style lang="scss" scoped>
-  .input-number-item {
-    display: flex;
-    .input-number-input {
-      flex: 1;
-      margin-left: 4px;
-      margin-right: 4px;
+  .widgetDialog-container {
+    .input-number-item {
+      display: flex;
+      .input-number-input {
+        flex: 1;
+        margin-left: 4px;
+        margin-right: 4px;
+      }
     }
+
+    .no-label-item {
+      padding-right: 40px;
+      margin-bottom: 5px;
+      line-height: 32px;
+      position: relative;
+      font-size: 14px;
+    }
+
   }
 </style>
 <style lang="scss">

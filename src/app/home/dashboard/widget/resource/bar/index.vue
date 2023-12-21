@@ -51,6 +51,7 @@
             this.form = res.data
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             const series = []
+            const legendData = []
             this.settingData.propertiesArr.forEach(prop => {
               let seriesData = null
               if(prop == 'resource') {
@@ -58,6 +59,10 @@
                   value: [item.label, item.count],
                   itemStyle: {
                     color: '#2F8FFF'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
                   }
                 }))
               } else if(prop == 'workingState') {
@@ -65,24 +70,34 @@
                   value: [item.label, item.workingState],
                   itemStyle: {
                     color: '#4BC53F'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
                   }
                 }))
               } else {
                 seriesData = this.form.map((item, index) => ({
                   value: [item.label, item.alarm],
                   itemStyle: {
-                    color: '#D46965'
+                    color: '#E52626'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
                   }
                 }))
               }
+              legendData.push({
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                itemStyle: {
+                  color: prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#E52626'
+                },
+              })
               series.push({
                 type: 'bar',
                 name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
                 data: seriesData,
-                label: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                }
               })
             })
 
@@ -93,6 +108,7 @@
               legend: {
                 type: 'scroll',
                 show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+                data: legendData,
                 textStyle: {
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
                 },
@@ -158,6 +174,7 @@
           if(res.status == 200) {
             this.form = res.data
             const series = []
+            const legendData = []
             this.settingData.propertiesArr.forEach(prop => {
               let seriesData = null
               if(prop == 'resource') {
@@ -165,6 +182,10 @@
                   value: [item.label, item.count],
                   itemStyle: {
                     color: '#2F8FFF'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
                   }
                 }))
               } else if(prop == 'workingState') {
@@ -172,27 +193,38 @@
                   value: [item.label, item.workingState],
                   itemStyle: {
                     color: '#4BC53F'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
                   }
                 }))
               } else {
                 seriesData = this.form.map((item, index) => ({
                   value: [item.label, item.alarm],
                   itemStyle: {
-                    color: '#D46965'
+                    color: '#E52626'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
                   }
                 }))
               }
+              legendData.push({
+                name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                itemStyle: {
+                  color: prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#E52626'
+                },
+              })
               series.push({
                 type: 'bar',
                 name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
                 data: seriesData,
-                label: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                }
               })
             })
 
+            this.options.legend.data = legendData
             this.options.xAxis.data = this.form.map(item => item.label)
             this.options.series = series
             this.myChart.setOption(this.options, true)

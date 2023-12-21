@@ -39,7 +39,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'template', isRequired: true, sortable: false },
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false },
           // { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
-          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'input', sortable: false },
+          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'template', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -73,12 +73,12 @@ export default {
       programTableConfig: {
         selectMode: false,
         columns: [
-          { name: "name", label: "程序标识", width: 100 },
-          { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } },
-          { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100 },
-          { name: "description", label: "描述", width: 150, sortable: false },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },
+          { name: "name", label: "程序标识", width: 100, sortable:"auto" },
+          { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } , sortable:"auto"},
+          { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100 , sortable:"auto"},
+          { name: "description", label: "描述", width: 150, sortable: false , sortable:"auto"},
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true , sortable:"auto"},
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true , sortable:"auto"},
         ],
         operation: {
           width: 60,

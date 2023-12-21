@@ -1,6 +1,8 @@
 import SockJS from "sockjs-client";
 import Stomp from "stompjs";
 import server from '@/api/server.js';
+import store from "@/store/index";
+
 const defaultFn = () => { };
 
 export default class ToolExecutor {
@@ -25,7 +27,10 @@ export default class ToolExecutor {
       this.url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
       this.sock = new SockJS(this.url, [], {});
       this.stomp = Stomp.over(this.sock);
-      const headers = {};
+      let sessionId = store.getters.token;
+      const headers = {
+        "Token":sessionId
+      };
 
       this.stomp.connect(headers);
 
@@ -60,7 +65,10 @@ export default class ToolExecutor {
 
   disconnect = () => {
     if (this.stomp != null) {
+      this.sock.close();
       this.stomp.disconnect();
+      this.sock = null;
+      this.stomp = null;
     }
   }
 }

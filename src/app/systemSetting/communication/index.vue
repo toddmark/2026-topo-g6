@@ -11,8 +11,6 @@
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
           <hite-button type="primary" @click="saveCom">保存</hite-button>
-          <hite-button type="primary" @click="startStop" v-if="form.status == '2'">启用</hite-button>
-          <hite-button type="primary" @click="startStop" v-if="form.status == '1'">停用</hite-button>
           <hite-button type="primary" @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
@@ -33,7 +31,7 @@
                       <el-row>
                         <hite-form-item label="状态" prop="status">
                           <!-- <hite-enum :value="form.status" enum="system_channel_status"></hite-enum> -->
-                          <hite-select v-model="form.status" enum="system_channel_status" disabled></hite-select>
+                          <hite-select v-model="form.status" enum="system_channel_status"></hite-select>
                         </hite-form-item>
                       </el-row>
                     </el-col>

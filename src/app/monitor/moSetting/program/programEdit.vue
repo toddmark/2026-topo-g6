@@ -4,12 +4,13 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button
+        <hite-button
           type="primary"
           permission="monitor:program:add"
           @click="goAdd"
-          >新增</hite-permission-button
+          >新增</hite-button
         >
+        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -211,6 +212,7 @@
         <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
       </div>
     </hite-dialog>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 

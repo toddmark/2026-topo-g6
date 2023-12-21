@@ -235,6 +235,7 @@ export default {
     height: 32px;
     line-height: 32px;
     text-align: center;
+    cursor: pointer;
     .hite-msg {
       width: 16px;
       height: 20px;

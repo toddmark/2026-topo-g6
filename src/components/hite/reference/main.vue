@@ -3,7 +3,7 @@
     <div
       class="el-select__tags"
       ref="tags"
-      :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }"
+      :style="{ width: inputWidth + 'px' }"
     >
       <span>
         <template v-if="getItems.length > 0">
@@ -143,41 +143,39 @@ export default {
     },
   },
   mounted() {
-    const input = this.$refs.reference.$el.querySelector("input");
-    this.initialInputHeight = input.getBoundingClientRect().height;
-    setTimeout(() => {
-      this.inputWidth = this.$refs?.reference?.$el.getBoundingClientRect().width;
-      this.resetInputHeight();
-    }, 0)
-    window.addEventListener("resize", () => {
-      this.resetInputHeight();
+    this.resetInputHeight()
+    
+    const resizeObserver = new ResizeObserver(items=> {
+      items.forEach(() => {
+        this.resetInputHeight()
+      })
     });
+    this.$nextTick(() => {
+      if (!this.$refs.reference) return;
+      let inputChildNodes = this.$refs.reference.$el.childNodes;
+      let input = [].filter.call(inputChildNodes, (item) => item.tagName === "INPUT")[0]
+      resizeObserver.observe(this.$refs.tags);
+      resizeObserver.observe(input);
+    })
   },
   methods: {
     resetInputHeight() {
-      this.$nextTick(() => {
-        if (!this.$refs.reference) return;
-        let inputChildNodes = this.$refs.reference.$el.childNodes;
-        let input = [].filter.call(
-          inputChildNodes,
-          (item) => item.tagName === "INPUT"
-        )[0];
-        const tags = this.$refs.tags;
-        if(tags && tags.getBoundingClientRect().height == 0) {
-          return
-        }
-        const tagsHeight = tags
-          ? Math.round(tags.getBoundingClientRect().height)
-          : 0;
-        const sizeInMap = this.initialInputHeight || 32;
-        input.style.height =
-          this.items == null || this.items.length === 0
-            ? sizeInMap + "px"
-            : Math.max(
-                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0,
-                sizeInMap
-              ) + "px";
-      });
+      if (!this.$refs.reference) return;
+      let inputChildNodes = this.$refs.reference.$el.childNodes;
+      let input = [].filter.call(
+        inputChildNodes,
+        (item) => item.tagName === "INPUT"
+      )[0];
+      const tags = this.$refs.tags;
+      if(tags && tags.getBoundingClientRect().height == 0) {
+        return
+      }
+      const tagsHeight = tags
+        ? Math.round(tags.getBoundingClientRect().height)
+        : 0;
+      const sizeInMap = this.initialInputHeight || 32;
+      input.style.height = this.items == null || this.items.length === 0? sizeInMap + "px": Math.max(tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0, sizeInMap) + "px";
+      this.inputWidth = input.getBoundingClientRect().width;
     },
     deleteTag(event, tag) {
       if (this.multiple) {
@@ -200,6 +198,9 @@ export default {
       if(this.clickable == false){
         return false;
       }
+      if(this.$$dialogOpen){
+        return false;
+      }
       if(this.validate != null){
         return this.validate(item);
       }
@@ -212,11 +213,11 @@ export default {
 .clear-input {
   width: 100%;
   .tag-item {
-    // display: inline-block;
+// display: inline-block;
     display: flex;
     padding-left: 8px;
     padding-right: 8px;
-    // margin-left: 6px;
+// margin-left: 6px;
     // width: 95%;
     height: 30px;
     line-height: 30px;
@@ -241,7 +242,7 @@ export default {
       color: var(--basic-font-color);
       height: 100%;
       vertical-align: middle;
-      cursor: pointer;
+      // cursor: pointer;
       white-space: pre;
       // max-width: 60%;
       overflow: hidden;

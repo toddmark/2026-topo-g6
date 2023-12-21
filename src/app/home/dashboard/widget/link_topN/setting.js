@@ -174,7 +174,9 @@ export default {
             indicatorLabel: res.data.label,
             id: item.id,
             name: item.name,
-            label: item.label
+            label: item.label,
+            dict: item.dict,
+            unit: item.unit
           })): []
         } else {
           this.$message.error(res.message);

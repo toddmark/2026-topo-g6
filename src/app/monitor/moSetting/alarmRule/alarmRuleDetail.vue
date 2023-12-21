@@ -4,7 +4,7 @@
     <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-permission-button type="primary" permission="monitor:indicator:edit" @click="goEdit">编辑</hite-permission-button>
+        <hite-button type="primary" permission="monitor:indicator:edit" @click="goEdit">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -20,7 +20,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="label">
+                    <hite-form-item label="告警规则" prop="label">
                       <hite-input v-model="form.label" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -50,13 +50,15 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="延迟次数" prop="alarmDelay">
-                      <el-input-number v-model="form.alarmDelay" controls-position="right" disabled></el-input-number>
+                    <hite-form-item label="告警延迟">
+                      <!-- <el-input-number v-model="form.alarmDelay" controls-position="right" disabled></el-input-number> -->
+                      <hite-radio-group v-model="form.alarmDelay" :options="delayOptions" disabled></hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="恢复次数" prop="recoverDelay">
-                      <el-input-number v-model="form.recoverDelay" controls-position="right" disabled></el-input-number>
+                    <hite-form-item label="恢复延迟" prop="recoverDelay">
+                      <!-- <el-input-number v-model="form.recoverDelay" controls-position="right" disabled></el-input-number> -->
+                      <hite-radio-group v-model="form.recoverDelay" :options="delayOptions" disabled></hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -80,13 +82,13 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="指标" prop="indicator">
+                    <hite-form-item label="指标名称" prop="indicator">
                       <hite-input :value="form.indicator?form.indicator.label: ''" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="属性条件" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-form-item label="参数设置" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
                     <hite-filter-panel v-model="form.expressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
@@ -100,7 +102,7 @@
                     <el-radio :label="true">自定义</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item label="属性条件" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
+                <hite-form-item label="参数设置" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
                   <hite-filter-panel v-model="form.recoverExpressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                 </hite-form-item>
               </main>

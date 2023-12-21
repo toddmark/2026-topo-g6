@@ -1,9 +1,9 @@
 <template>
   <div class="table-container">
     <div class="wd-table-wrapper">
-      <div class="tabs-frame">
+      <div class="tabs-frame" ref="tabs-frame">
         <el-tabs v-model="activeName">
-          <el-tab-pane label="电口" name="physical" v-if="physicalPage && physicalPage.length > 0">
+          <el-tab-pane label="电口" name="physical" v-if="physicalPage && physicalPage.length > 0" style="min-width: ">
             <hite-static-table
               ref="physicalTable"
               :value="physicalPageCopy.slice((physicalTableConfig.pageNum - 1) * physicalTableConfig.pageSize, physicalTableConfig.pageNum * physicalTableConfig.pageSize)"
@@ -37,7 +37,7 @@
           @size-change="physicalHandleSizeChange"
           @current-change="physicalHandleCurrentChange"
           :current-page.sync="physicalTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="physicalTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="physicalTableConfig.total"
@@ -49,7 +49,7 @@
           @size-change="sfpHandleSizeChange"
           @current-change="sfpHandleCurrentChange"
           :current-page.sync="sfpTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="sfpTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="sfpTableConfig.total"
@@ -61,7 +61,7 @@
           @size-change="logicHandleSizeChange"
           @current-change="logicHandleCurrentChange"
           :current-page.sync="logicTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="logicTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="logicTableConfig.total"
@@ -78,6 +78,7 @@
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
     name: 'tableChart',
@@ -93,6 +94,7 @@
       return {
         form: null,
         isBeeper: false,
+        pageSizes: pageSizes,
         activeName: 'physical',
         physicalTableConfig: {
           selectMode: false,
@@ -101,7 +103,7 @@
           sort: { column: 'ifIndex', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         physicalColumns: [
           { name: "ifIndex", label: "端口索引", width: 100, sortable:"auto" },
@@ -126,7 +128,7 @@
           sort: { column: 'id', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         sfpColumns: [
           { name: "id", label: "标识", width: 80, sortable:"auto" },
@@ -151,7 +153,7 @@
           sort: { column: 'ifIndex', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         logicColumns: [
           { name: "ifIndex", label: "索引", width: 80, sortable:"auto" },
@@ -177,7 +179,7 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['wd-table-content']? (this.$refs['wd-table-content'].clientHeight - 40): 0
+            const tableHeight = this.$refs['tabs-frame']? (this.$refs['tabs-frame'].clientHeight - 40): 0
             this.physicalTableConfig.tableHeight = tableHeight
             this.sfpTableConfig.tableHeight = tableHeight
             this.logicTableConfig.tableHeight = tableHeight

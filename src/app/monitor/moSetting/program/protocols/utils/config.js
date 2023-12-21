@@ -1,0 +1,107 @@
+export const getDefaultConfig = () => {
+  return {
+    tool: {},
+    visible: false,
+    params: {},
+  };
+};
+
+export const getSnmpConfig = () => {
+  return {
+    tool: {
+      name: "snmp",
+      label: "SNMP",
+    },
+    params: {
+      ip: '',
+      scriptContent: "",
+      resourceClass: "resource",
+      protocol: "snmp",
+      appId: null,
+      parameters: {
+        snmpVersion: "",
+        communityRead: "",
+        port: 161,
+      },
+      snmpSetParam: {
+        dataType: "",
+        value: "",
+      },
+    },
+    props: {
+      visitKeyItems: null
+    },
+  };
+};
+
+export const getSSHConfig = () => {
+  return {
+    tool: {
+      name: "ssh",
+      label: "SSH",
+    },
+    params: {
+      ip: "",
+      scriptContent: "",
+      resourceClass: "resource",
+      protocol: "ssh",
+      parameters: {
+        username: "",
+        password: "",
+        port: 22,
+      },
+    },
+  };
+};
+
+export const getConfigMap = () => {
+  const configMap = {
+    "snmp": getSnmpConfig(),
+    "ssh": getSSHConfig(),
+  }
+
+  return configMap;
+};
+
+export const name2Config = (name) => {
+  let config = null;
+  const configMap = getConfigMap();
+  const targetConfig = configMap[name];
+
+  if (targetConfig) {
+    config = targetConfig;
+  }
+
+  return config;
+};
+
+export const resetConfig = (config) => {
+  config.tool = {};
+  config.params = {};
+  config.messages.splice(0, config.messages.length);
+};
+
+export const handlerTypeOpts = [
+  {
+    value: 1,
+    label: 'Get'
+  },
+  {
+    value: 2,
+    label: 'Get Next'
+  },
+  {
+    value: 3,
+    label: 'Table View'
+  },
+  {
+    value: 4,
+    label: 'Set'
+  },
+];
+
+export const versionOpts = [
+  { value: "1", label: 'v1' },
+  { value: "2c", label: 'v2c' },
+  { value: "3", label: 'v3' },
+];

@@ -11,14 +11,6 @@
           <template #headers>
             <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
           </template>
-          <template v-slot:row="scope">
-            <span v-if="scope.column.name == 'level'">{{
-              syslogLevel[Number(scope.row.level)]
-            }}</span>
-            <span v-if="scope.column.name == 'type'">{{
-              syslogType[Number(scope.row.type)]
-            }}</span>
-          </template>
         </hite-main-table>
       </div>
     </div>
@@ -48,12 +40,19 @@ export default {
             type: "router",
             router: { name: "syslogDetail", params: "id" },
           },
-          { name: "level", label: "等级", width: 80, type: "template" },
+          {
+            name: "level",
+            label: "等级",
+            width: 80,
+            type: "enum",
+            options: syslogLevel.map((item, index) => ({ value: index, label: item })),
+          },
           {
             name: "type",
             label: "类型",
             width: 120,
-            type: "template",
+            type: "enum",
+            options: syslogType.map((item, index) => ({ value: index, label: item })),
           },
           {
             name: "collectTime",

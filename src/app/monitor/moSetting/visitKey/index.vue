@@ -9,14 +9,14 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-permission-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-permission-button>
-            <hite-permission-button type="primary" permission="monitor:credential:del" @click="batchDelVisitKey">删除</hite-permission-button>
-            <hite-permission-button type="primary" permission="monitor:credential:add" @click="openImport">导入</hite-permission-button>
+            <hite-button type="primary" permission="monitor:credential:add" @click="goAdd">新增</hite-button>
+            <hite-button type="primary" permission="monitor:credential:del" @click="batchDelVisitKey">删除</hite-button>
+            <hite-button type="primary" permission="monitor:credential:add" @click="openImport">导入</hite-button>
           </template>
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="导入" :visible.sync="importConfig.visible">
+    <hite-dialog class="visitKey-import-dialog" title="导入" :visible.sync="importConfig.visible">
       <el-form v-if="importConfig.visible">
         <el-row>
           <el-col :span="21">
@@ -46,3 +46,11 @@
 
 <script src="./index.js">
 </script>
+
+<style lang="scss" scoped>
+.visitKey-import-dialog {
+  .el-form-item--mini.el-form-item {
+    margin-top: 18px;
+  }
+}
+</style>

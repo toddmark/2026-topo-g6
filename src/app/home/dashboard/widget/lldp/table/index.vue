@@ -15,7 +15,7 @@
           @size-change="linkHandleSizeChange"
           @current-change="linkHandleCurrentChange"
           :current-page.sync="linkTableConfig.pageNum"
-          :page-sizes="[15, 30, 50, 100]"
+          :page-sizes="pageSizes"
           :page-size="linkTableConfig.pageSize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="linkTableConfig.total"
@@ -31,6 +31,7 @@
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
     name: 'tableChart',
@@ -54,7 +55,7 @@
           sort: { column: 'leftPortName', order: 'asc' },
           showIndex: true,
           pageNum: 1,
-          pageSize: 15,
+          pageSize: 10,
         },
         linkColumns: [
           { name: "leftPortName", label: "本机端口", width: 100, sortable:"auto" },
@@ -65,6 +66,7 @@
         linkPage: [],
         linkOrderColName: null,
         linkOrderRank: null,
+        pageSizes: pageSizes,
       }
     },
     mounted() {
@@ -157,15 +159,15 @@
       position: relative;
       .wd-table-content {
         flex: 1;
-        overflow: auto;
+        overflow: hidden;
         border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before {
-            height: 0;
-          }
-          &::after {
-            width: 0;
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
           }
         }
       }

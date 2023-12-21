@@ -26,7 +26,7 @@ export default {
         this.settingData.resourceClass = this.params.resourceClass
       }
       if(this.params.resourceId != null && this.params.resourceId != '') {
-        this.settingData.resourceId = this.params.resourceId
+        this.settingData.resourceId = [this.params.resourceId]
       }
     }
   },

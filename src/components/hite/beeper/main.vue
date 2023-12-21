@@ -56,6 +56,7 @@ export default {
                 }
             }
             this.tps = tmp;
+
             websocket.subscribe(this.tps, this.identify, this.onMessage)
         }else if(this.bType == "timer"){
             if(this.timeout >= 1){

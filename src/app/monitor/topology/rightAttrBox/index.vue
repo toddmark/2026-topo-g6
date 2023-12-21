@@ -201,4 +201,25 @@ export default {
     }
   }
 }
+.topo-edit-slider {
+  margin-top: -6px;
+}
+.right-attr-box {
+  .node-edit-form,
+  .combo-edit {
+    .img-cover {
+      display: flex;
+    }
+    .img-noImg {
+      width: 100%;
+      height: 100%;
+    }
+    .el-form-item__label {
+      font-weight: normal;
+    }
+  }
+  .el-tree-node {
+    position: relative;
+  }
+}
 </style>

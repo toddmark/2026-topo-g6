@@ -19,13 +19,14 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="label">
+                    <hite-form-item label="告警规则" prop="label">
                       <hite-input v-model="form.label" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="状态">
                       <hite-switch
+                        :disabled="true"
                         v-model="form.enable"
                         active-color="#13ce66"
                         inactive-color="#ff4949"
@@ -46,7 +47,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="告警等级" prop="level">
+                    <hite-form-item label="告警等级">
                       <el-radio-group v-model="form.level" class="level-radios">
                         <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
                         <el-radio :label="4"><span class="senior">高级</span></el-radio>
@@ -59,7 +60,7 @@
                 </hite-row>
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
-                    <hite-form-item label="Trap类型" prop="trapType">
+                    <hite-form-item label="Trap类型">
                       <hite-select v-model="form.trapType" enum="generic_trap" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
@@ -81,7 +82,7 @@
             <hite-collapse-item title="告警条件" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-form-item label="告警条件" prop="alarmConfig">
+                  <hite-form-item label="参数设置" prop="alarmConfig">
                     <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>

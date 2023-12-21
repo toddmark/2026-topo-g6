@@ -1,6 +1,7 @@
 import Vue from 'vue';
 import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
+import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js';
 import meta from "@/utils/meta.js";
 import formUtils from "@/app/form/service/formUtils";
@@ -335,31 +336,13 @@ Vue.mixin({
       }
     },
     __newFilter(column, comparison, params, condition) {
-      if (condition == null) {
-        condition = "AND";
-      }
-      return { column: column, comparison: comparison, params: params, condition: condition };
+      return filterUtils.newFilter(column, comparison, params, condition)
     },
     __andFilter(source, column, comparison, params) {
-      let target = [this.__newFilter(column, comparison, params)]
-      return this.__andFilters(target, source);
+      return filterUtils.andFilter(source, column, comparison, params);
     },
     __andFilters(source, target) {
-      let result = [];
-
-      if (source == null || source.length == 0) {
-        result = target;
-      } else {
-        if (target != null && target.length > 0) {
-          result = [{ condition: "AND", filters: source }, { condition: "AND", filters: target }]
-        } else {
-          result = source;
-        }
-      }
-      if (result == null) {
-        result = [];
-      }
-      return result;
+      return filterUtils.andFilters(source, target);
     },
     __isNullOrBlank(string) {
       if (string != null) {
@@ -513,9 +496,9 @@ Vue.mixin({
       }
       let now = Math.floor((time2 - time1) / 1000);
       let d = 0;
-      let h = 0;
-      let m = 0;
-      let s = 0;
+      let h = -1;
+      let m = -1;
+      let s = -1;
       if (now < 60) {
         s = now
       } else if (3600 > now && now >= 60) {
@@ -532,13 +515,13 @@ Vue.mixin({
         s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
-      if (s > 0) {
+      if (s >= 0) {
         res = s + "秒";
       }
-      if (m > 0) {
+      if (m >= 0) {
         res = m + "分" + res;
       }
-      if (h > 0) {
+      if (h >= 0) {
         res = h + "时" + res;
       }
       if (d > 0) {

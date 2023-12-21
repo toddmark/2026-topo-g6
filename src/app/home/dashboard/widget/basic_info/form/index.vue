@@ -1,5 +1,5 @@
 <template>
-  <div class="basic_info-container">
+  <div class="widgetChart-container basic_info-container">
     <server :settingData="settingData" v-if="settingData.resouceGenera === 'host'"/>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'network'"/>
   </div>
@@ -31,40 +31,11 @@ export default {
 .basic_info-container {
   width: 100%;
   height: 100%;
-  // padding-left: 4px;
-  // padding-right: 4px;
-  // padding-top: 4px;
   overflow-y: auto;
-  overflow-x: hidden;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
-  .el-row {
-    border: 1px solid var(--static-table-wrapper-border-color);
-    border-right: 0 none;
-    &:nth-child(n + 2) {
-      border-top: 0 none;
-    }
-    .el-form-item {
-      margin: 0;
-      .el-form-item__label {
-        line-height: 36px;
-        padding-left: 11px;
-      }
-      .el-form-item__content {
-        line-height: 36px;
-        padding-left: 12px;
-        padding-right: 12px;
-        border-left: 1px solid var(--static-table-wrapper-border-color);
-        border-right: 1px solid var(--static-table-wrapper-border-color);
-        > span {
-          width: 100%;
-          height: 36px;
-          line-height: 36px;
-          color: var(--basic-font-color);
-          text-overflow: ellipsis;
-        }
-      }
-    }
+  .content-form {
+    min-width: 530px;
   }
 }
 </style>

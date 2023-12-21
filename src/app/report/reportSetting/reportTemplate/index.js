@@ -1,17 +1,11 @@
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
 import VueGridLayout from 'vue-grid-layout';
-import BarChart from './chartItems/barChart.vue'
-import LineChart from './chartItems/lineChart.vue'
-import PieChart from './chartItems/pieChart.vue'
 
 export default {
   name: 'reportTemplate',
   components: {
     GridLayout: VueGridLayout.GridLayout,
     GridItem: VueGridLayout.GridItem,
-    BarChart,
-    LineChart,
-    PieChart,
   },
   computed: {
   },
@@ -34,7 +28,7 @@ export default {
           width: 150,
           actions: [
             {name: "preview", label: "预览", icon: "preview", act: this.reportTemplatePreview},
-            {name: "edit", label: "编辑", icon: "edit", permission: "report:template:edit", act: this.reportTemplateEdit},
+            {name: "export", label: "导出", icon: "&#xe654;", act: this.downloadReportTemplate},
             {name: "del", label: "删除", icon: "delete", permission: "report:template:del", act: this.delReportTemplate, validate:(row, index)=>{
               return row.flag == "1";
             }}
@@ -89,14 +83,6 @@ export default {
     reportTemplatePreview({id, fileCode}) {
       this.previewCode = fileCode
       this.dialogPreviewVisible = true
-    },
-    reportTemplateEdit({id}) {
-      this.$toPage({
-        name: 'reportTemplateEdit',
-        params: {
-          id
-        }
-      })
     },
     reportTemplateDetail(id) {
       this.$toPage({
@@ -233,5 +219,8 @@ export default {
         }
       });
     },
+    downloadReportTemplate({id}) {
+      reportTemplateService.downloadReportTemplateFile(id)
+    }
   },
 };

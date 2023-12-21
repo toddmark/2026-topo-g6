@@ -39,9 +39,9 @@
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="资源" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass" v-if="form.resourceClass != null && form.resourceClass != ''"></resource-picker>
+                  <hite-col :span="12" v-if="form.resourceClass != null && form.resourceClass != ''">
+                    <hite-form-item label="资源名称" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
+                      <resource-picker v-model="form.resourceId" :meta="form.resourceClass"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

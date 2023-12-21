@@ -32,7 +32,7 @@
             </div>
           </template>
           <template v-else>
-            <div class="img-noImg">
+            <div class="img-noImg" style="height: 100%; width: 100%;">
               <slot name="blank"></slot>
             </div>
           </template>
@@ -60,7 +60,7 @@ export default {
     },
     wh: {
       type: Number,
-      default: 80,
+      default: 69,
     },
     category: {
       type: String,
@@ -250,8 +250,8 @@ export default {
 }
 
 .img-noImg {
-  width: 80px;
-  height: 80px;
+  width: 69px;
+  height: 69px;
   border: 1px solid #55617d;
   border-radius: 8px 8px 8px 8px;
   display: flex;
@@ -261,9 +261,9 @@ export default {
 }
 
 .imgSetting-container {
-  padding: 8px;
-  background: #21242c;
-  border: 1px solid #495778;
+  padding: 8px !important;
+  background: #21242c !important;
+  border: 1px solid #495778 !important;
 
   &[x-placement^="top"] {
     margin-bottom: 8px;
@@ -281,11 +281,11 @@ export default {
     margin-top: 8px;
 
     .popper__arrow {
-      border-bottom-color: #495778;
+      border-bottom-color: #495778 !important;
     }
 
     .popper__arrow::after {
-      border-bottom-color: #21242c;
+      border-bottom-color: #21242c !important;
     }
   }
 

@@ -83,6 +83,9 @@ export default {
         'parameters.props.dashboardName': [
           { required: true, message: '请选择仪表盘', trigger: 'change' }
         ],
+        'parameters.form': [
+          { required: true, message: '表单不能为空', trigger: 'change' }
+        ],
         path: [
           { required: true, message: '请输入PATH', trigger: 'blur' }
         ],

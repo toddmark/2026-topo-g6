@@ -3,7 +3,7 @@
     <div class="login-logo">
       <svg-icon
         icon-class="logo"
-        style="width: 72; height: 33; vertical-align: middle;"
+        style="width: 44px; height: 45px; vertical-align: middle;"
         class-name="logo"
       />
       <span class="logo-name">上海海得工业智能网管软件</span>
@@ -59,7 +59,7 @@
             </hite-col>
           </hite-row>
 
-          <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
+          <el-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</el-button>
         </el-form>
       </template>
       <template v-else>

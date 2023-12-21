@@ -50,6 +50,7 @@ function connectWS() {
     });
     stomp = Stomp.over(sock);
     let headers = {
+      "Token":sessionId
     };
     stomp.connect(headers);
     sock.onopen = function () {
@@ -90,7 +91,6 @@ function connectWS() {
     sock.onclose = (e) => {
       cache.status = -1;
       console.log('已关闭');
-      this.store = {}
       console.log(e);
       saveCache();
       reConnect();

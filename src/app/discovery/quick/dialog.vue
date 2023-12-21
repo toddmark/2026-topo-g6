@@ -31,32 +31,30 @@
 
           <hite-collapse-item title="发现范围" name="2">
             <main class="content" style="padding:12px 1px 1px 1px;">
-              <hite-col :span="11">
+              <hite-col :span="12">
                 <hite-form-item label="发现方式">
                   <hite-radio-group v-model="params.method" :enum="'discovery_method'" disabled />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="11">
+              <hite-col :span="12">
                 <hite-form-item v-if="params.method == 'recursion'" label="发现深度">
                   <el-input-number v-model="params.depthLimit" :min="2" :max="5" controls-position="right" />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="22" :gutter="20">
+              <hite-col :span="24">
                 <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
                   <!-- <el-select v-model="params.ipRanges" multiple allow-create filterable default-first-option
                     placeholder="请输入IP网段" :disabled="mode != 'meta'"></el-select> -->
                     <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="mode != 'meta'"></hite-ip-range>
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="22" :gutter="20">
+              <hite-col :span="24" style="display: flex;">
                 <hite-form-item label="发现类型">
                   <hite-radio-group :value="'custom'" :options="[{ value: 'all', label: '所有' }, { value: 'custom', label: '自定义' }]"
                     disabled>
                   </hite-radio-group>
                 </hite-form-item>
-              </hite-col>
-              <hite-col :span="22" :gutter="20">
-                <hite-form-item label="资源类型">
+                <hite-form-item label="" label-width="0px" style="width: calc(100% - 282px)">
                   <meta-resource v-model="params.metaClasses" :multiple="true" disabled></meta-resource>
                 </hite-form-item>
               </hite-col>
@@ -66,7 +64,7 @@
       </hite-collapse>
     </div>
     <div slot="footer" class="dialog-footer">
-      <hite-button @click="close">取消</hite-button>
+      <hite-button @click="close()">取消</hite-button>
       <hite-button type="primary" @click="start">开始发现</hite-button>
     </div>
   </hite-dialog>

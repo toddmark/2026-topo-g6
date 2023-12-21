@@ -166,7 +166,7 @@
         .input-with-select {
           width: 360px;
         }
-        
+
         .table-content {
           border: 1px solid var(--static-table-wrapper-border-color);
           overflow-x: hidden;
@@ -185,7 +185,7 @@
           };
         }
       }
-    
+
     }
   }
 }

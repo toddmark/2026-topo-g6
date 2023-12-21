@@ -1,0 +1,195 @@
+<template>
+  <div class="ip-picker-wrapper">
+    <div class="ip-picker">
+      <hite-ip v-model="currentValue" :readonlys="readonlys"></hite-ip>
+      <div v-if="showOperation" class="append">
+        <div class="append-icon">
+          <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
+        </div>
+      </div>
+    </div>
+    <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
+      <div class="dialog-wrapper">
+        <hite-form :model="resource.config" label-position="left" label-width="80px" ref="resourceForm"
+          class="dialog-form">
+          <hite-row>
+            <hite-form-item label="选择资源" prop="resourceId">
+              <hite-main-table ref="resourceTable" v-if="resourceFormVisible" :searchBar="false" v-model="resource.config"
+                :page="resource.page" @load="loadResourcePage">
+              </hite-main-table>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeResourceDialog">取消</hite-button>
+        <hite-button type="primary" @click="confirmResource">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script>
+import formDataService from "@/api/form/formDataService.js";
+import formService from "@/api/form/formService";
+
+export default {
+  model: {
+    prop: ["value"],
+    event: ["change"],
+  },
+  props: {
+    value: {
+    },
+    readonlys: {
+      type: Array,
+      default: () => ([false, false, false, false])
+    },
+  },
+  data() {
+    return {
+      currentValue: null,
+      resourceFormVisible: false,
+      resource: {
+        config: {},
+        page: [],
+      },
+    }
+  },
+  computed: {
+    showOperation() {
+      return !this.readonly;
+    },
+    ifAllReadOnly() {
+      return this.readonlys.every(readonly => readonly);
+    },
+  },
+  watch: {
+    value: {
+      handler(v) {
+        this.currentValue = v;
+      },
+      immediate: true
+    },
+    currentValue: {
+      handler(v) {
+        this.$emit("change", v);
+      },
+    }
+  },
+  methods: {
+    loadResourcePage(config) {
+      const meta = 'Resource'
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+
+      if (formName == null || formName == "") {
+        return;
+      }
+
+      formDataService.page(formName, config, meta).then(res => {
+        if (res.status == 200) {
+          this.resource.page = res.data.rows;
+          this.resource.config.total = res.data.total;
+        } else {
+          this.$error("读取失败", res.message);
+        }
+      })
+    },
+
+    openResourceDialog() {
+      if (this.ifAllReadOnly) {
+        return;
+      }
+      this.indicatorResourceClassChange()
+      this.resourceFormVisible = true
+    },
+    closeResourceDialog() {
+      this.resourceFormVisible = false;
+    },
+    indicatorResourceClassChange() {
+      const meta = 'Resource'
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+
+      if (formName == null || formName == "") {
+        return;
+      }
+
+      formService.get(formName).then(res => {
+        if (res.status == 200) {
+          this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
+          this.resource.config.selectMode = 'single';
+          this.$refs.resourceTable.reloadData();
+        } else {
+          this.$error("加载表单失败", res);
+        }
+      }).catch(err => {
+        this.$error("加载表单失败", err);
+      });
+    },
+    confirmResource() {
+      const selection = this.$refs.resourceTable.getSelection();
+
+      if (selection == null) {
+        this.$message({
+          message: '请选择资源',
+          type: 'warning'
+        });
+        return;
+      }
+
+      this.currentValue = selection.ip;
+      this.resourceFormVisible = false;
+    },
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.ip-picker {
+  display: flex;
+  align-items: center;
+
+  .append {
+    background: transparent;
+    border: 1px solid var(--basic-border-color);
+    border-left: none;
+    color: #909399;
+    vertical-align: middle;
+    display: table-cell;
+    position: relative;
+    border-radius: 0 4px 4px 0;
+    padding: 0 20px 0 21px;
+    width: 1px;
+    white-space: nowrap;
+
+    .append-icon {
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 12px;
+      padding-right: 12px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #39ADFF;
+
+      .iconfont {
+        font-size: 16px;
+        color: #39ADFF;
+      }
+    }
+  }
+}
+
+::v-deep {
+  .ips-wrapper {
+    border-radius: 4px 0 0 4px;
+
+    .native-input,
+    .dot {
+      height: 30px;
+    }
+  }
+}
+</style>

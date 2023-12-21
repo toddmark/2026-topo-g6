@@ -19,7 +19,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="label">
+                    <hite-form-item label="告警规则" prop="label">
                       <hite-input v-model="form.label" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -49,13 +49,15 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="延迟次数" prop="alarmDelay">
-                      <el-input-number v-model="form.alarmDelay" :min="0" controls-position="right"></el-input-number>
+                    <hite-form-item label="告警延迟">
+                      <!-- <el-input-number v-model="form.alarmDelay" :min="0" controls-position="right"></el-input-number> -->
+                      <hite-radio-group v-model="form.alarmDelay" :options="delayOptions"></hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="恢复次数" prop="recoverDelay">
-                      <el-input-number v-model="form.recoverDelay" :min="0" controls-position="right"></el-input-number>
+                    <hite-form-item label="恢复延迟" prop="recoverDelay">
+                      <!-- <el-input-number v-model="form.recoverDelay" :min="0" controls-position="right"></el-input-number> -->
+                      <hite-radio-group v-model="form.recoverDelay" :options="delayOptions"></hite-radio-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -79,7 +81,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="指标" prop="indicator">
+                    <hite-form-item label="指标名称" prop="indicator">
                       <hite-reference :items="form.indicator" paramKey="id" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
                         <div class="append-icon" @click="dialogIndicatorVisible=true">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
@@ -89,7 +91,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="属性条件" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-form-item label="参数设置" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
                     <hite-filter-panel v-model="form.expressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
@@ -103,7 +105,7 @@
                     <el-radio :label="true">自定义</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item label="属性条件" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
+                <hite-form-item label="参数设置" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
                   <hite-filter-panel v-model="form.recoverExpressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item>
               </main>

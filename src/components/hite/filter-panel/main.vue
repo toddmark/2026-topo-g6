@@ -1,8 +1,7 @@
 <template>
   <section class="filter-panel-container">
     <header v-if="!readonly" class="filter-panel-header">
-      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">+</span><span
-          class="add-text">新增</span></el-button>
+      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">新增</span></el-button>
     </header>
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">
@@ -26,7 +25,7 @@
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
               <el-input v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
               <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
-                v-else-if="!readonly && columnType == 'select'"></hite-select>
+                v-else-if="!readonly && columnType == 'select'" first></hite-select>
               <hite-enum v-model="data.column" :options="columns" v-else-if="readonly"> </hite-enum>
             </div>
             <!-- 比较符 -->

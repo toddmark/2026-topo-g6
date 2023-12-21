@@ -8,10 +8,10 @@
   >
     <el-collapse class="collapse" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="节点名称">
+        <hite-form-item label="组名称" iStyle=".">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </hite-form-item>
-        <hite-form-item label="显示下标">
+        <!-- <hite-form-item label="显示下标" iStyle=".">
           <el-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -21,14 +21,49 @@
             @change="updateNodeInfo"
           >
           </el-switch>
-        </hite-form-item>
+        </hite-form-item> -->
         <!-- <hite-form-item label="形式">
           <el-radio-group v-model="form.config.showType">
             <el-radio label="collapse">展开/收缩</el-radio>
-            <el-radio :disabled="true" label="drilldown">下钻</el-radio>
+            <el-radio label="drilldown">下钻</el-radio>
           </el-radio-group>
         </hite-form-item> -->
-        <hite-form-item label="颜色">
+        <hite-form-item label="图元logo" iStyle=".">
+          <img-setting
+            :auto-commit="true"
+            @change="updateNodeInfo"
+            ref="imgSetting"
+            v-model="form.collapsedImgUrl"
+            :wh="32"
+            :category="form.resourceClass"
+            :popoverWidth="290"
+          >
+          </img-setting>
+        </hite-form-item>
+        <hite-form-item label="名称位置" iStyle=".">
+          <el-radio-group
+            v-model="form.config.labelPos"
+            @input="updateNodeInfo"
+          >
+            <el-radio label="inner">框内</el-radio>
+            <el-radio label="outer">框外</el-radio>
+          </el-radio-group>
+        </hite-form-item>
+        <hite-form-item label="具体位置" iStyle=".">
+          <hite-select v-model="form.config.labelDir" @change="updateNodeInfo">
+            <el-option
+              v-for="item in labelDir"
+              :key="item.value"
+              :value="item.value"
+              :label="item.label"
+              :disabled="
+                (item.value === 'center' && form.config.labelPos === 'outer')
+              "
+            >
+            </el-option>
+          </hite-select>
+        </hite-form-item>
+        <hite-form-item label="组背景色" iStyle=".">
           <el-color-picker
             v-model="form.style.fill"
             show-alpha
@@ -37,27 +72,16 @@
             class="combo-edit-picker"
           ></el-color-picker>
         </hite-form-item>
-        <hite-form-item label="节点图片">
-          <img-setting
-            :auto-commit="true"
-            @change="updateNodeInfo"
-            ref="imgSetting"
-            v-model="form.collapsedImgUrl"
-            :wh="50"
-            :category="form.resourceClass"
-            :popoverWidth="290"
-          >
-          </img-setting>
-        </hite-form-item>
-        <hite-form-item label="图片大小">
+        <hite-form-item label="图片大小" iStyle=".">
           <el-slider
             v-model="form.collapsedSubstituteIcon.width"
+            class="topo-edit-slider"
             @change="updateNodeInfo"
             :min="50"
             :max="100"
           />
         </hite-form-item>
-        <hite-form-item label="节点坐标">
+        <hite-form-item label="节点坐标" iStyle=".">
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
@@ -81,7 +105,7 @@
         </hite-form-item>
       </el-collapse-item>
       <el-collapse-item title="资源信息" name="2">
-        <hite-form-item label="关联资源">
+        <hite-form-item label="关联资源" iStyle=".">
           <resource-picker
             :disabled="true"
             v-model="form.resourceId"
@@ -110,7 +134,7 @@ export default {
       name: ["1", "2", "3", "4"],
       form: {
         label: "",
-        config: { showType: "collapse" },
+        config: { showType: "collapse", labelPos: "inner" },
         style: {
           fill: "",
         },
@@ -123,6 +147,28 @@ export default {
         resourceId: null,
         resourceClass: "",
       },
+      labelDir: [
+        {
+          label: "底部",
+          value: "bottom",
+        },
+        {
+          label: "顶部",
+          value: "top",
+        },
+        {
+          label: "居中",
+          value: "center",
+        },
+        {
+          label: "左侧",
+          value: "left",
+        },
+        {
+          label: "右侧",
+          value: "right",
+        },
+      ],
     };
   },
 
@@ -138,13 +184,13 @@ export default {
 
     updateForm(item) {
       if (item) {
-        // this.nodeInfo = item;
         this.form = {
           ...this.form,
           ...item,
           x: parseInt(item.x),
           y: parseInt(item.y),
         };
+
         this.form.collapsedImgUrl = this.getFileName(
           this.form.collapsedSubstituteIcon.img
         );

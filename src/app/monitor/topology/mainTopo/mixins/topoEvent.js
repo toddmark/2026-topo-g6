@@ -95,31 +95,42 @@ export default {
       })
     },
 
-    createNode(evt, type) {
-      const model = {
+    createNode(evt, type, model) {
+      let tempModel = {
         ...topoNodeData,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
         label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
       };
+
       if (this.config.labelColor) {
-        model.style = {
+        tempModel.style = {
           text: {
             color: this.config.labelColor
           }
         }
       }
 
-      if (type === 'subgraph') {
-        model.label = `未命名子图_${new Date().toLocaleTimeString().substring(3)}`;
-        model.config = {
-          ...model.config,
-          isSubgraph: true
+      // 示意图元
+      if (type === 'virtualNode') {
+        tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
+        tempModel.config = {
+          ...tempModel.config,
+          isVirtualNode: true
         };
       }
 
-      this.graph.addItem("node", model);
+      if (model) {
+        tempModel = {
+          ...tempModel,
+          ...model,
+        }
+      }
+
+      // console.log("🚀 ~ createNode ~ tempModel:", tempModel)
+      this.graph.addItem("node", tempModel);
+      return tempModel;
     },
 
     createCombo(evt) {
@@ -130,7 +141,9 @@ export default {
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         config: {
-          showType: "collapse"
+          showType: "collapse",
+          labelPos: "inner",
+          labelDir: "bottom",
         }
       };
 
@@ -150,7 +163,7 @@ export default {
         const type = this.$refs["topoTool"]?.dragElementType;
         switch (type) {
           case "node":
-          case "subgraph":
+          case "virtualNode":
             this.createNode(evt, type);
             break;
           case "combo":
@@ -250,14 +263,15 @@ export default {
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
         const { id, config } = item.getModel();
+        // console.log("🚀 ~ graph.on ~ config:", config, item)
         if (this.$refs["topoTool"].isEdit) {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;
         } else {
-          if (config?.isSubgraph) {
+          if (config?.isVirtualNode) {
             const leftTree = this.$attrs.getLeftTree()
-            if (config.subgraph) {
-              const { id, isLeaf } = config.subgraph;
+            if (config.virtualNode) {
+              const { id, isLeaf } = config.virtualNode;
               leftTree.nodeClick({
                 id,
                 isLeaf,
@@ -306,10 +320,8 @@ export default {
         item.toBack();
         const name = evt.target.get("name");
         const { id } = item.getModel();
-        if (name === "edit-text-shape") {
-          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-          this.editId = id;
-
+        if (name === "combo-marker-shape") {
+          this.graph.collapseExpandCombo(item);
           // 点击编辑不要选中
           setTimeout(() => {
             item.setState("selected", false);
@@ -319,8 +331,14 @@ export default {
 
       graph.on("combo:dblclick", (evt) => {
         const { item } = evt;
+        const { config, collapsed, id } = item.getModel();
+        if (this.$refs["topoTool"].isEdit) {
+          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+          this.editId = id;
+        }
         this.sortLayerOrder(() => {
-          this.graph.emit('afterrender');
+          // http://192.168.7.24:8585/browse/NMS2-963
+          // this.graph.emit('afterrender');
         })
       })
 
@@ -367,11 +385,6 @@ export default {
           this.config.canvasX = matrix[6];
           this.config.canvasY = matrix[7];
         }
-        this.graph.getNodes().forEach(item => {
-          const { maxLevel } = item.getModel();
-          if (maxLevel)
-            item.update({});
-        })
       });
 
 

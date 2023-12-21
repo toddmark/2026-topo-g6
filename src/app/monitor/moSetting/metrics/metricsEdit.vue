@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-permission-button type="primary" permission="monitor:indicator:add" @click="metricsAdd">新增</hite-permission-button>
+        <hite-button type="primary" permission="monitor:indicator:add" @click="metricsAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -49,7 +49,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="指标分类" prop="type">
-                      <hite-select v-model="form.type" enum="monitor_indicator_type" placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.type" enum="monitor_indicator_type" placeholder="请选择" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -86,11 +86,8 @@
                           v-model="scope.row.dataType"
                           enum="monitor_indicator_data_type"
                         ></hite-select>
-                        <hite-select
-                          v-if="scope.column.name === 'isCounter'"
-                          v-model="scope.row.isCounter"
-                          :options="is_counter_options"
-                        ></hite-select>
+                        <hite-select v-if="scope.column.name === 'isCounter'" v-model="scope.row.isCounter" :options="is_counter_options"></hite-select>
+                        <hite-select v-if="scope.column.name === 'unit'" v-model="scope.row.unit" :enum="'monitor_indicator_unit'"></hite-select>
                         <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict"></enum-select>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" :disabled="scope.row.isPerformance == false"></hite-checkbox>
