@@ -62,6 +62,23 @@ const test = (params) => {
     data: params
   })
 }
+
+const stormAlarmPage = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/alarm/page',
+    method: 'post',
+    data: params
+  })
+}
+
+const stormAlarmById = (id) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/alarm/get/${id}`,
+    method: 'get',
+  })
+}
+
+
 export default {
   create,
   edit,
@@ -71,4 +88,7 @@ export default {
   getNodeInfo,
   page,
   test,
+  stormAlarmPage,
+  stormAlarmById,
+
 }

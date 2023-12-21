@@ -85,7 +85,7 @@
         .el-date-range-picker__header {
           .el-picker-panel__icon-btn {
             color: #B0B6C8;
-            
+
             &:hover {
               color: var($input-active-color);
             }
@@ -102,7 +102,7 @@
               color: val($input-active-color);
             }
           }
-          
+
           td.available:hover {
             color: val($input-active-color);
           }
@@ -286,6 +286,7 @@
     font-size: 14px;
     line-height: 32px;
     font-weight: 400;
+    white-space: pre;
     color: var(--basic-font-color);
   }
 
@@ -691,7 +692,7 @@
     .el-input-number__increase {
       line-height: 15px;
     }
-    
+
     .el-input__inner {
       text-align: start;
       padding-left: 12px;

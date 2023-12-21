@@ -524,5 +524,13 @@
       "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
       "title": "Syslog告警规则详情"
     }
+  ],
+  "netStorm": [
+    {
+      "name": "netStormDetail",
+      "path": "netStormDetail/:id",
+      "url": "monitor/netStorm/detail.vue",
+      "title": "Syslog告警规则详情"
+    }
   ]
 }

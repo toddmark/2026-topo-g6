@@ -7,183 +7,230 @@
         <hite-button v-show="!preview" type="primary" @click="save"
           >保存</hite-button
         >
-        <hite-button type="warning" @click="testEvent">测试</hite-button>
+        <hite-button type="primary" @click="testEvent">测试</hite-button>
       </div>
       <section class="main-content storm-setting">
-        <el-row>
-          <el-col :span="17" :push="3">
-            <hite-form
-              :model="form"
-              label-position="right"
-              label-width="120px"
-              ref="form"
-              class="content-form"
-            >
-              <hite-form-item label="监测规则">
-                <hite-input
-                  v-model="form.label"
-                  placeholder="请输入"
-                  :readonly="preview"
-                ></hite-input>
-              </hite-form-item>
-              <hite-form-item label="频率（秒）">
-                <el-col :span="12">
-                  <el-input-number
-                    :disabled="preview"
-                    v-model="form.interval"
-                    :min="0"
-                  />
-                </el-col>
-                <el-col :span="12">
-                  <hite-form-item label="状态">
-                    <el-switch :disabled="preview" v-model="form.enable" />
-                  </hite-form-item>
-                </el-col>
-              </hite-form-item>
-              <hite-form-item label="特征">
-                <el-col :span="12">
-                  <samplingSelect
-                    :disabled="preview"
-                    v-model="form.collectorId"
-                  ></samplingSelect>
-                </el-col>
-                <el-col :span="12">
-                  <hite-form-item label="采集器进广播包">
-                    <el-input-number
-                      :disabled="preview"
-                      v-model="form.collectorInPkt"
-                      :readonly="preview"
-                    ></el-input-number>
-                  </hite-form-item>
-                </el-col>
-                <el-col :span="24">
-                  <hite-form-item label="端口" label-width="40px">
-                    <el-col :span="12">
-                      <el-checkbox :disabled="true" v-model="form.inPktEnable"
-                        >进广播包</el-checkbox
-                      >
+        <hite-form
+          :model="form"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse>
+            <hite-collapse-item title="基本设置" name="1">
+              <main class="content">
+                <el-row>
+                  <el-col :span="12">
+                    <hite-form-item label="监测规则">
+                      <hite-input
+                        v-model="form.label"
+                        placeholder="请输入"
+                        :readonly="preview"
+                      ></hite-input>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="规则状态">
+                      <el-switch :disabled="preview" v-model="form.enable" />
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="频率（秒）">
                       <el-input-number
+                        controls-position="right"
+                        :disabled="preview"
+                        v-model="form.interval"
+                        :min="0"
+                      />
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="采集器进广播包">
+                      <el-input-number
+                        :disabled="preview"
+                        controls-position="right"
+                        v-model="form.collectorInPkt"
+                        :readonly="preview"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="进广播包(pps)">
+                      <el-checkbox
+                        :disabled="true"
+                        v-model="form.inPktEnable"
+                      ></el-checkbox>
+                      <el-input-number
+                        class="w95"
+                        controls-position="right"
                         :disabled="preview"
                         v-model="form.inPkt"
                       ></el-input-number>
-                    </el-col>
-                    <el-col :span="12">
-                      <el-checkbox :disabled="true" v-model="form.outPktEnable"
-                        >出广播包</el-checkbox
-                      >
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="出广播包(pps)">
+                      <el-checkbox
+                        :disabled="true"
+                        v-model="form.outPktEnable"
+                      ></el-checkbox>
                       <el-input-number
+                        class="w95"
+                        controls-position="right"
                         :disabled="preview"
                         v-model="form.outPkt"
                       ></el-input-number>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="进丢包数(pps)">
                       <el-checkbox
                         :disabled="true"
                         v-model="form.inDiscardEnable"
-                        >进丢包数</el-checkbox
-                      >
+                      ></el-checkbox>
                       <el-input-number
+                        class="w95"
+                        controls-position="right"
                         :disabled="preview"
                         v-model="form.inDiscard"
                       ></el-input-number>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="出丢包数(pps)">
                       <el-checkbox
                         :disabled="true"
                         v-model="form.outDiscardEnable"
-                        >出丢包数</el-checkbox
-                      >
+                      ></el-checkbox>
                       <el-input-number
+                        class="w95"
+                        controls-position="right"
                         :disabled="preview"
                         v-model="form.outDiscard"
                       ></el-input-number>
-                    </el-col>
-                  </hite-form-item>
-                </el-col>
-                <el-col :span="24">
-                  <hite-form-item label="设备" label-width="40px">
-                    <el-col :span="12">
-                      <el-checkbox :disabled="true" v-model="form.cpuEnable"
-                        >CPU</el-checkbox
-                      >
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="设备CPU使用率(%)">
+                      <el-checkbox
+                        :disabled="true"
+                        v-model="form.cpuEnable"
+                      ></el-checkbox>
                       <el-input-number
+                        class="w95"
+                        controls-position="right"
                         :disabled="preview"
                         v-model="form.cpu"
                       ></el-input-number>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="设备联通状态">
                       <el-checkbox
                         :disabled="true || preview"
                         v-model="form.connectedEnable"
-                        >连通</el-checkbox
+                      ></el-checkbox>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="采集器">
+                      <samplingSelect
+                        :disabled="preview"
+                        v-model="form.collectorId"
+                      ></samplingSelect>
+                    </hite-form-item>
+                  </el-col>
+                </el-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="资源设置" name="2">
+              <main class="content">
+                <el-row>
+                  <el-col :span="12">
+                    <hite-form-item
+                      label="风暴认定(%)"
+                      class="storm-detect"
+                      :style="`visibility: ${
+                        device + port > 0 ? 'visible' : 'hidden'
+                      }`"
+                    >
+                      <el-input-number
+                        controls-position="right"
+                        :min="0"
+                        :max="100"
+                        v-model="stormDetect"
+                      />
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <span>{{ this.totalPoints }}</span>
+                    <span>/</span>
+                    <span>{{ this.device + this.port }}</span>
+                  </el-col>
+                  <el-col :span="24">
+                    <hite-form-item label="监测点">
+                      <span class="detect-info">设备: {{ this.device }}</span>
+                      <span class="detect-info">端口: {{ this.port }}</span>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="24">
+                    <div class="static-table-container">
+                      <el-table
+                        class="static-table-wrapper"
+                        :data="linksTable"
+                        style="width: 100%"
+                        max-height="500"
+                        header-row-class-name="headerRowClassName"
+                        row-class-name="rowClassName"
+                        cell-class-name="cellClassName"
+                        :span-method="objectSpanMethod"
                       >
-                    </el-col>
-                  </hite-form-item>
-                </el-col>
-              </hite-form-item>
-              <hite-form-item
-                label="风暴认定"
-                class="storm-detect"
-                :style="`visibility: ${
-                  device + port > 0 ? 'visible' : 'hidden'
-                }`"
-              >
-                <el-col :span="6">
-                  <el-input-number :min="0" :max="100" v-model="stormDetect" />
-                </el-col>
-                <el-col :span="1">
-                  <span class="symbol">&ensp;%</span>
-                </el-col>
-                <span style="margin-left: 50px">{{ this.totalPoints }}</span>
-                <span>/</span>
-                <span>{{ this.device + this.port }}</span>
-              </hite-form-item>
-              <hite-form-item label="监测点">
-                <span class="detect-info">设备: {{ this.device }}</span>
-                <span class="detect-info">端口: {{ this.port }}</span>
-              </hite-form-item>
-            </hite-form>
-          </el-col>
-          <el-col :push="2" :span="20">
-            <div class="static-table-container">
-              <el-table
-                class="static-table-wrapper"
-                :data="linksTable"
-                style="width: 100%"
-                max-height="500"
-                header-row-class-name="headerRowClassName"
-                row-class-name="rowClassName"
-                cell-class-name="cellClassName"
-                :span-method="objectSpanMethod"
-              >
-                <el-table-column prop="linkLabel" label="核心链路" width="300">
-                </el-table-column>
-                <el-table-column prop="resource" label="设备" width="240">
-                </el-table-column>
-                <el-table-column prop="port" label="端口"> </el-table-column>
-                <el-table-column prop="vlan" label="Vlan"> </el-table-column>
-                <el-table-column label="全部开关" width="100">
-                  <template slot="header" slot-scope="scope">
-                    <el-switch @change="changeSwitchAll" v-model="switchAll" />
-                  </template>
-                  <template slot-scope="scope">
-                    <el-switch
-                      v-model="scope.row.enable"
-                      @change="
-                        (val) =>
-                          changewitchSingle(
-                            val,
-                            scope.row.linkId,
-                            scope.row.type
-                          )
-                      "
-                    />
-                  </template>
-                </el-table-column>
-              </el-table>
-            </div>
-          </el-col>
-        </el-row>
+                        <el-table-column
+                          prop="linkLabel"
+                          label="核心链路"
+                          width="300"
+                        >
+                        </el-table-column>
+                        <el-table-column
+                          prop="resource"
+                          label="设备"
+                          width="240"
+                        >
+                        </el-table-column>
+                        <el-table-column prop="port" label="端口">
+                        </el-table-column>
+                        <el-table-column prop="vlan" label="Vlan">
+                        </el-table-column>
+                        <el-table-column label="全部开关" width="100">
+                          <template slot="header" slot-scope="scope">
+                            <el-switch
+                              @change="changeSwitchAll"
+                              v-model="switchAll"
+                            />
+                          </template>
+                          <template slot-scope="scope">
+                            <el-switch
+                              v-model="scope.row.enable"
+                              @change="
+                                (val) =>
+                                  changewitchSingle(
+                                    val,
+                                    scope.row.linkId,
+                                    scope.row.type
+                                  )
+                              "
+                            />
+                          </template>
+                        </el-table-column>
+                      </el-table>
+                    </div>
+                  </el-col>
+                </el-row>
+              </main>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
       </section>
     </section>
   </div>
@@ -427,7 +474,7 @@ export default {
     },
 
     changewitchSingle(val, id, type) {
-      console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type)
+      console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type);
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
@@ -466,6 +513,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.container .main-collapse-wrapper .main-content {
+  .w95 {
+    width: 94%;
+  }
+}
 .storm-setting {
   ::v-deep .el-input-number__increase,
   ::v-deep .el-input-number__decrease {
