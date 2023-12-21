@@ -281,11 +281,11 @@ export default {
     margin-top: 8px;
 
     .popper__arrow {
-      border-bottom-color: #495778;
+      border-bottom-color: #495778 !important;
     }
 
     .popper__arrow::after {
-      border-bottom-color: #21242c;
+      border-bottom-color: #21242c !important;
     }
   }
 
