@@ -16,7 +16,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" permission="monitor:motype:add" @click="saveMoType">保存</hite-button>
+          <hite-button type="primary" @click="saveMoType">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <div class="tab-content">
@@ -229,9 +229,12 @@
           </hite-col>
         </hite-row>
         <hite-row>
-          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
-            <hite-form-item label="默认值" prop="defaultValue">
+          <hite-col :span="12">
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'STRING'">
               <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            </hite-form-item>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'BOOLEAN'">
+              <hite-radio-group v-model="propForm.defaultValue" :options="[{value:'0', label:'FALSE'},{value:'1', label:'TRUE'}]"></hite-radio-group>
             </hite-form-item>
           </hite-col>
         </hite-row>

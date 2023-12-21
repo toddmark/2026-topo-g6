@@ -571,6 +571,9 @@ export default {
         if(!Reflect.has(this.propForm, 'defaultValue')) {
           this.$set(this.propForm, 'defaultValue', "")
         }
+        if(this.propForm.dataType === 'BOOLEAN'){
+          this.$set(this.propForm, 'defaultValue', "0")
+        }
       }
     },
     getComponentTypeList(config) {
