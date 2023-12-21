@@ -9,17 +9,17 @@
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">网络名称：</span>
-              <el-tooltip effect="dark" :content="item.ifName != null? item.ifName.value: '--'" :disabled="item.ifName == null || item.ifName.value == null || item.ifName.value == ''" placement="top-start">
+              <hite-tooltip effect="dark" :content="item.ifName != null? item.ifName.value: '--'" :disabled="item.ifName == null || item.ifName.value == null || item.ifName.value == ''" placement="top-start">
                 <span class="info-text">{{ item.ifName != null? item.ifName.value: '--' }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
           </div>
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">速率：</span>
-              <el-tooltip effect="dark" :content="((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)) + item.inBytes.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)) + item.inBytes.unit" placement="top-start">
                 <span class="info-text">{{ ((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)) + item.inBytes.unit }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
           </div>
           <div class="hardware-info-row">
@@ -28,9 +28,9 @@
                 <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
               </div>
               <div class="info-text-area">
-                <el-tooltip effect="dark" :content="Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value + item.inBytes.unit" placement="top-start">
+                <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value + item.inBytes.unit" placement="top-start">
                   <span class="info-text-area-text">{{ Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value + item.inBytes.unit }}</span>
-                </el-tooltip>
+                </hite-tooltip>
                 <span class="info-text-area-title">输入流量</span>
               </div>
             </div>
@@ -39,9 +39,9 @@
                 <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
               </div>
               <div class="info-text-area">
-                <el-tooltip effect="dark" :content="Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value + item.outBytes.unit" placement="top-start">
+                <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value + item.outBytes.unit" placement="top-start">
                   <span class="info-text-area-text">{{ Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value + item.outBytes.unit }}</span>
-                </el-tooltip>
+                </hite-tooltip>
                 <span class="info-text-area-title">输出流量</span>
               </div>
             </div>

@@ -9,21 +9,21 @@
           <div class="hardware-info">
             <div class="hardware-info-item">
               <span class="info-title">名称：</span>
-              <el-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
+              <hite-tooltip effect="dark" :content="item.name" :disabled="item.name == null || item.name == ''" placement="top-start">
                 <span class="info-text">{{ item.name }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">状态：</span>
-              <el-tooltip effect="dark" :content="item.statusLabel || '--'" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
+              <hite-tooltip effect="dark" :content="item.statusLabel || '--'" :disabled="item.statusLabel == null || item.statusLabel == ''" placement="top-start">
                 <span class="info-text" :class="getStatusColor(item.status)">{{ item.statusLabel || '--' }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">温度：</span>
-              <el-tooltip effect="dark" :content="item.value != null && item.value != ''? (item.value + item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
+              <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? (item.value + item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
                 <span class="info-text">{{ item.value != null && item.value != ''? (item.value + item.unit) : '--' }}</span>
-              </el-tooltip>
+              </hite-tooltip>
             </div>
           </div>
         </div>

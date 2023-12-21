@@ -46,9 +46,9 @@
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
             :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">
             <template slot="header">
-              <el-tooltip effect="dark" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
+              <hite-tooltip effect="dark" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>
-              </el-tooltip>
+              </hite-tooltip>
               <i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
             <template slot-scope="scope">

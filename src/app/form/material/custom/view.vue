@@ -1,10 +1,10 @@
 <template>
-<el-tooltip :tabindex="-1" :disabled="field.description == null || field.description == ''" :content="field.description" :enterable="false" :hide-after="2200" placement="top-end" effect="dark">
+<hite-tooltip :tabindex="-1" :disabled="field.description == null || field.description == ''" :content="field.description" :enterable="false" :hide-after="2200" placement="top-end" effect="dark">
     <el-divider v-if="field.properties.displayType=='line'" :content-position="field.properties.textPosition">
       {{field.properties.text}}</el-divider>
     <span v-if="field.properties.displayType=='html'" v-html="html"></span>
     <span v-if="field.properties.displayType=='vue'" :id="customId"></span>
-</el-tooltip>
+</hite-tooltip>
 </template>
 <script>
 import Vue from "vue";
