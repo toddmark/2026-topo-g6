@@ -39,6 +39,120 @@
   box-sizing: content-box;
 }
 
+// ####### element date date-range组件样式开始 ##########
+// date-input
+.el-date-editor {
+  &.el-input__inner {
+    color: var(--basic-font-color);
+    background: var(--date-editor-bg);
+    border: 1px solid var(--date-editor-border-color);
+    height: 32px;
+  }
+  .el-range-input {
+    font-size: 14px;
+  }
+  .el-range-separator {
+    font-size: 14px;
+    line-height: 26px;
+    color: var(--basic-font-color);
+  }
+  .el-range__icon, .el-range__close-icon {
+    line-height: 26px;
+  }
+  .el-range-input {
+    color: var(--basic-font-color);
+    background: var(--date-editor-bg);
+  }
+}
+
+// date-range-picker
+.el-date-range-picker {
+  background: var(--basic-bg-color);
+  border: 1px solid var(--basic-border-color);
+  color: var(--basic-font-color);
+
+  .el-picker-panel__body-wrapper {
+    .el-picker-panel__body {
+      .el-date-range-picker__time-header {
+        border-bottom: 1px solid var(--basic-border-color);
+      }
+
+      .el-date-range-picker__content {
+        &.is-left {
+          border-right: 1px solid var(--basic-border-color);
+        }
+
+        .el-date-range-picker__header {
+          .el-picker-panel__icon-btn {
+            color: #B0B6C8;
+            
+            &:hover {
+              color: var($input-active-color);
+            }
+          }
+        }
+
+        .el-date-table {
+          th {
+            border-bottom: 1px solid var(--basic-bg-color);
+          }
+
+          td.today {
+            span {
+              color: val($input-active-color);
+            }
+          }
+          
+          td.available:hover {
+            color: val($input-active-color);
+          }
+
+          td.disabled div {
+            background: var(--basic-bg-color);
+          }
+
+          td.in-range div {
+            background-color: var(--date-picker-range-bg);
+          }
+        }
+      }
+    }
+  }
+
+  .el-picker-panel__footer {
+    background-color: var(--basic-bg-color);
+    border-top: 1px solid var(--basic-border-color);
+    .el-button.is-plain {
+      background-color: var(--el-button--primary-bg);
+      border: var(--el-button--primary-border);
+      color: var(--el-button--primary-color);
+      &:hover {
+        background-color: var(--el-button--primary-active-bg);
+      }
+      &:focus {
+        background-color: var(--el-button--primary-active-bg);
+      }
+      &.is-disabled {
+        background-color: var(--el-button--primary-active-bg);
+        opacity: 0.6;
+      }
+    }
+    .el-button--text {
+      background: var(--el-button--default-bg);
+      border: var(--el-button--default-border);
+      color: var(--basic-font-color);
+      padding: 7px 15px;
+      &:hover {
+        background: var(--el-button--default-bg);
+      }
+      &:focus {
+        background: var(--el-button--default-bg);
+      }
+    }
+  }
+}
+// ####### element date date-range组件样式结束 ##########
+
 // ####### element collapse组件样式开始 ##########
 .hite-collapse {
   border: 0 none;
