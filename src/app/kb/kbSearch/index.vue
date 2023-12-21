@@ -40,7 +40,7 @@
           height: calc(100% - 50px);
           .help-center-content {
             height: 100%;
-            padding: 0;
+            padding: 0 4px;
             max-height: unset;
             min-height: 300px;
           }
