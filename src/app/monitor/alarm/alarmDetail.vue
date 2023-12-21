@@ -54,6 +54,7 @@
                       <resource-picker
                         v-model="form.resourceId"
                         :meta="'Resource'"
+                        detailPage="performance"
                         :readonly="true"
                       ></resource-picker>
                     </hite-form-item>

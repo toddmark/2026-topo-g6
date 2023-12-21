@@ -34,6 +34,10 @@ export default {
     readonly: {
       type: Boolean,
       default: false
+    },
+    detailPage: {
+      type: String,
+      default: "resource"
     }
   },
   
@@ -237,7 +241,10 @@ export default {
       return false;
     },
     toDetail(item){
-      if(item.__deleted == true){}else{
+      if(item.__deleted == true){
+      } else if(this.detailPage == 'performance') {
+        this.$toPage({name: "performanceDetail", params: { meta:item.metaClass, template: 'resource', id:item.id}});
+      } else{
         this.$toPage({name: "resourceShow", params: { meta:item.metaClass, id:item.id}});
       }
     },
