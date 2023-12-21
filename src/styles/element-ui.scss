@@ -1441,9 +1441,9 @@
 }
 
 .el-popper[x-placement^=bottom] .popper__arrow {
-  border-bottom-color: var(--topo-search-suggestion-bg);
+  border-bottom-color: #495778;
   &::after {
-    border-bottom-color: var(--topo-search-suggestion-bg);
+    border-bottom-color: #21242c!important;
   }
 
 }
