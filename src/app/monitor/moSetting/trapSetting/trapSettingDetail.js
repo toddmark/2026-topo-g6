@@ -50,9 +50,6 @@ export default {
         version: [
           { required: true, message: '请选择SNMP版本', trigger: 'change'  }
         ],
-        level: [
-          { required: true, message: '请选择告警等级', trigger: 'change'  }
-        ],
         alarmConfig: [
           { validator: validateAlarmConfig, trigger: 'change'  }
         ],

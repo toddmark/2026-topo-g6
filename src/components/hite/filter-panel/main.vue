@@ -25,7 +25,7 @@
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
               <el-input v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
               <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
-                v-else-if="!readonly && columnType == 'select'"></hite-select>
+                v-else-if="!readonly && columnType == 'select'" first></hite-select>
               <hite-enum v-model="data.column" :options="columns" v-else-if="readonly"> </hite-enum>
             </div>
             <!-- 比较符 -->
