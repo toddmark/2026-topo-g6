@@ -98,7 +98,7 @@ export default {
         label: 'V1',
         value: 'V1'
       }, {
-        label: 'V2C',
+        label: 'V2C/V3',
         value: 'V2C'
       }],
       trapTableConfig: {

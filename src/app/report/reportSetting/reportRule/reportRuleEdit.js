@@ -108,6 +108,20 @@ export default {
       page: [],
       selectedTemplate: null,
       initialData: null,
+      cycleTypeOptions: [{
+          label: '日',
+          value: 'day'
+        }, {
+          label: '周',
+          value: 'week'
+        }, {
+          label: '月',
+          value: 'month'
+        }, {
+          label: '自定义',
+          value: 'custom'
+        },
+      ],
       weekOptions: [{
         label: '周一',
         value: 1
@@ -164,12 +178,12 @@ export default {
         { label: '31', value: 31 }
       ],
       startPickerOptions: {
-        disabledDate(time) {
+        disabledDate: (time) => {
           return time.getTime() > new Date(this.form.endTime).getTime();
         },
       },
       endPickerOptions: {
-        disabledDate(time) {
+        disabledDate: (time) => {
           return time.getTime() < new Date(this.form.startTime).getTime();
         },
       },
