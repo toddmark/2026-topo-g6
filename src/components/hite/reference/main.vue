@@ -198,6 +198,9 @@ export default {
       if(this.clickable == false){
         return false;
       }
+      if(this.$$dialogOpen){
+        return false;
+      }
       if(this.validate != null){
         return this.validate(item);
       }
