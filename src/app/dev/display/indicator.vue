@@ -12,21 +12,19 @@
         </div>
       </div>
       <div class="rightsideBody" slot="rightside">
-        <section class="right-flexible-wrapper">
-          <div class="form-wrapper">
-            <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
-              <template #headers>
-                <hite-button type="primary" @click="openAdd">新增</hite-button>
-              </template>
-              <template v-slot:row="scope">
-                <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'name'">{{
-                  scope.row.name }}</a>
-                <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{
-                  scope.row.label }}</a>
-              </template>
-            </hite-main-table>
-          </div>
-        </section>
+        <div class="right-flexible-wrapper">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
+            <template #headers>
+              <hite-button type="primary" @click="openAdd">新增</hite-button>
+            </template>
+            <template v-slot:row="scope">
+              <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'name'">{{
+                scope.row.name }}</a>
+              <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{
+                scope.row.label }}</a>
+            </template>
+          </hite-main-table>
+        </div>
       </div>
     </left-right-template>
     <hite-dialog title="指标显示" :visible.sync="add.visible" width="900px" height="80%">
