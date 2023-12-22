@@ -239,8 +239,10 @@
                       value: 3
                     }]"
                   ></hite-select>
-                  <div class="visitKey-btn" @click="dialogVisitKeyVisible=true">
-                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                  <div class="visitKey-btn">
+                    <div class="append-icon" @click="dialogVisitKeyVisible=true">
+                      <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                    </div>
                   </div>
                 </div>
               </hite-form-item>
@@ -501,12 +503,22 @@
 <style lang="scss">
   .mib-container {
     .visitKey-btn {
-      width: 32px; 
-      height: 32px; 
+      background: transparent;
       border: 1px solid var(--basic-border-color); 
       text-align: center;
       margin-left: 2px;
       border-radius: 4px 4px 4px 4px;
+
+      .append-icon {
+        padding-left: 12px;
+        padding-right: 12px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #39ADFF;
+      }
     }
   }
   .el-tabs {
