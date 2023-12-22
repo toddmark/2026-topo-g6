@@ -29,7 +29,7 @@
               <hite-enum v-model="data.column" :options="columns" v-else-if="readonly"> </hite-enum>
             </div>
             <!-- 比较符 -->
-            <div style="width:120px;" :class="{ 'left-border': showHeader }">
+            <div style="width:138px;" :class="{ 'left-border': showHeader }">
               <template v-if="!readonly">
                 <hite-select v-if="data.type === 'DATE'" v-model="data.comparison"
                   :enum="'time_comparison'">
