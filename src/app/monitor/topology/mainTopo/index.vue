@@ -1035,7 +1035,7 @@ export default {
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }
-.g6-component-tooltip {
+.topo-graph .g6-component-tooltip {
   padding: 10px;
   width: 280px;
   background-color: var(--basic-bg-color);
