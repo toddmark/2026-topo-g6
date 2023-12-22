@@ -60,11 +60,13 @@ export default {
       });
     },
     close(id){
-      this.visible = false;
+      // this.visible = false;
       if(id != null){
         this.$nextTick(() => {
           this.$emit("done", id);
         });
+      }else{
+        this.$emit("done", null);
       }
     },
   },

@@ -104,10 +104,12 @@ export default {
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")
-        }
-        else {
+        } else {
           for (var key in res.properties) {
-            this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            console.log(key);
+            if(key != "id" && key != "monitorTemplate" && key != "credential"){
+              this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            }
           }
         }
       }

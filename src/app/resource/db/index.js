@@ -87,7 +87,13 @@ export default {
       return res;
     },
     openMetaDiscovery(e, data) {
-      this.discovery.plan.label = data.label;
+      console.log("click");
+      let label = "[";
+      if(data.parent != "Resource"){
+        label = label +  this.__getMetaLabel(data.parent) + "-";
+      }
+      label = label + data.label + "]"
+      this.discovery.plan.label = label;
       this.discovery.plan.metaClasses = [data.name];
       this.discovery.plan.ipRanges = [];
       this.discovery.mode = "meta";

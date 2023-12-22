@@ -108,7 +108,9 @@ export default {
         }
         else {
           for (var key in res.properties) {
-            this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            if(key != "id" && key != "monitorTemplate" && key != "credential"){
+              this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            }
           }
         }
       }
