@@ -1038,7 +1038,7 @@ export default {
 .g6-component-tooltip {
   padding: 10px;
   width: 280px;
-  background: var(--basic-bg-color);
+  background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
