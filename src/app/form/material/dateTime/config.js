@@ -1,6 +1,6 @@
 const material = {
   label: "时间",
-  index: 14,
+  index: 16,
   category: "basic",
   icon: "basic-datetime",
   scripts: ["focus", "validate"],

@@ -89,7 +89,8 @@
       </hite-collapse>
     </div>
     <el-container class="main-context">
-      <el-main style="overflow-x: hidden;">
+      <el-header></el-header>
+      <el-main style="overflow-x: hidden; padding:0px;">
         <draggable v-model="form.elements" v-bind="designerOptions" @choose="onChoose" style="height: 100%;">
           <transition-group type="transition" :name="'flip-list'" tag="el-row"
             style="padding:4px; height: 100%;">
@@ -197,9 +198,8 @@
       }
     }
     .main-context {
-      padding: 16px;
-      padding-top: 56px;
       position: relative;
+      padding: 1px;
       &::before {
         content: '';
         width: 100%;

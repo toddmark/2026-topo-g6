@@ -123,6 +123,8 @@ const topoPeek = (nodes, links) => {
     }
   }
   if(ids.length == 0){
+
+    
     console.log("todo");
   }
   return cmdbRequest({

@@ -11,9 +11,7 @@
           <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
         </el-form-item>
         <el-form-item label="标签位置">
-            <hite-radio-group v-model="element.parameters.position">
-              <hite-radio-button :label="'top'" :border="false">顶部</hite-radio-button>
-              <hite-radio-button :label="'left'" :border="false">左侧</hite-radio-button>
+            <hite-radio-group v-model="element.parameters.position" :options="[{value:'top',label:'顶部'},{value:'left',label:'左侧'}]">
             </hite-radio-group>
         </el-form-item>
         <el-form-item label="标签">
@@ -23,7 +21,7 @@
             </div>
             <div class="row-btn">
               <i class="row-icon el-icon-plus" @click="addTab(index)"></i>
-              <i class="row-icon el-icon-delete" @click="deleteTab(index)" v-if="index != 0"></i>
+              <i class="row-icon el-icon-delete" @click="deleteTab(index)" v-if="element.children.length > 1"></i>
             </div>
           </div>
         </el-form-item>

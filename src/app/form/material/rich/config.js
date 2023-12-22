@@ -1,6 +1,6 @@
 const material = {
   label: "富文本",
-  index: 13,
+  index: 17,
   category: "basic",
   icon: "basic-rich",
   scripts: ["focus", "blur", "change", "validate"],
