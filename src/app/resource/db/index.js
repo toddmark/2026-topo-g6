@@ -137,14 +137,21 @@ export default {
         this.$warn("请选择需要删除的资源!");
         return
       }
-      formDataService.deletes(this.formName, selection).then(res => {
-        if (res.status == 200) {
-          this.$deleteInfo(res.data);
-        } else {
-          this.$error("删除失败", res);
-        }
-      }).catch(err => {
-        this.$error("删除失败", err);
+      this.$confirm('确认删除选中的资源吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        formDataService.deletes(this.formName, selection).then(res => {
+          if (res.status == 200) {
+            this.$deleteInfo(res.data);
+          } else {
+            this.$error("删除失败", res);
+          }
+        }).catch(err => {
+          this.$error("删除失败", err);
+        })
+      }).catch(() => {
       })
     },
     rowAction(row, index, action) {
