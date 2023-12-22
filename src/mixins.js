@@ -183,6 +183,13 @@ Vue.mixin({
         callback && callback()
       }
     },
+    $closeOthers(){
+      for(let routeInfo of this.$store.state.tagsView.visitedViews){
+        if(this.$route.fullPath !== routeInfo.fullPath){
+          this.__deleteCache(routeInfo);
+        }
+      }
+    },
     $refreshPage(view) {
       let to = this.$route;
       let root = this.$root;

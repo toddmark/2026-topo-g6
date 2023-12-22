@@ -47,7 +47,7 @@
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div :id="'cm' + customMenuId" class="custom-menu">
+    <div v-if="visitedViews.length > 1" :id="'cm' + customMenuId" class="custom-menu">
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -396,6 +396,10 @@ export default {
         }
       });
     },
+    closeOthers() {
+      this.$closeOthers();
+      // this.$store.dispatch("tagsView/delOthersViews", this.activeMenu)
+    },
     openMenu(tag, e) {
       this.activeMenu = tag;
       if(!this.isActive(tag.path)){
@@ -412,13 +416,6 @@ export default {
     },
     closeMenu() {
       this.visible = false;
-    },
-    closeOthers() {
-      this.$store
-        .dispatch("tagsView/delOthersViews", this.activeMenu)
-        .then((res) => {
-          this.$toPage({ name: this.activeMenu.name });
-        });
     },
   },
 };
