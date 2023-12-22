@@ -180,7 +180,7 @@
     </div>
     <hite-dialog
       destroy-on-close
-      title="选择账户"
+      title="账户"
       :visible.sync="dialogTableVisible"
       @close="dialogTableVisible = false"
       height="80%"

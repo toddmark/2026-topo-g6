@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-dialog
-      title="选择资源"
+      title="资源"
       :visible.sync="visible"
       width="70%"
       top="10vh"

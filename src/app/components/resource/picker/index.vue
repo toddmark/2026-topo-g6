@@ -7,7 +7,7 @@
         <hite-checkbox v-if="multiple == false && showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>
       </span>
     </hite-reference>
-    <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">
+    <hite-dialog :visible.sync="select.visible" title="资源" width="75%" top="9vh">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"

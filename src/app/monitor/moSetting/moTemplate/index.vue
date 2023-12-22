@@ -193,7 +193,7 @@
         <hite-button type="primary" @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="新增规则" :visible.sync="dialogNewRuleVisible" width="80%">
+    <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%">
       <div class="dialog-wrapper">
         <div class="container newAlarmRule-container">
           <section class="main-collapse-wrapper">
