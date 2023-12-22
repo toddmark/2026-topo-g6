@@ -12,8 +12,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="showContent">
             <template #headers>
-              <el-button type="primary" @click="addPerson">新增</el-button>
-              <el-button type="primary" @click="batchDelPerson">删除</el-button>
+              <el-button v-if="selectedData.parentId !== 0" type="primary" key="add" @click="addPerson">新增</el-button>
+              <el-button type="primary" key="delete" @click="batchDelPerson">删除</el-button>
               <!-- <hite-button type="primary" @click="importPerson">导入</hite-button>
               <hite-button type="primary" @click="exportPerson">导出</hite-button> -->
             </template>
