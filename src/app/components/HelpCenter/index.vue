@@ -5,7 +5,7 @@
       <hite-row :span="24">
         <hite-col :span="24">
           <hite-form-item prop="word" key="word">
-            <el-input class="word" v-model="form.word" maxlength="20" placeholder="关键词搜索" @input="search"></el-input>
+            <hite-input ref="wordInput" class="word" v-model="form.word" maxlength="20" placeholder="关键词搜索" @input="search"></hite-input>
           </hite-form-item>
         </hite-col>
       </hite-row>
@@ -78,6 +78,12 @@ export default {
     ifLoading() {
       return this.ifShowLoading && this.loading;
     },
+  },
+  mounted() {
+    this.$refs.wordInput.focus();
+  },
+  activated() {
+    this.$refs.wordInput.focus();
   },
   methods: {
     search: debounce(async function () {
