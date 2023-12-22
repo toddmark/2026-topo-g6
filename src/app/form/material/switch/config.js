@@ -1,6 +1,6 @@
 const material = {
   label: "开关",
-  index: 12,
+  index: 15,
   category: "basic",
   icon: "basic-switch",
   scripts: ["change", "validate"],

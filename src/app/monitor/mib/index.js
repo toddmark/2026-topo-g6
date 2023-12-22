@@ -41,7 +41,7 @@ export default {
         currNodeType: null,
         rules: {
           category: [
-            { required: true, message: '请选择厂商', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
         },
         dialogTestVisible: false,
@@ -69,22 +69,22 @@ export default {
         started: false,
         testRules: {
           port: [
-            { required: true, message: '请输入端口', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           ipAddress: [
-            { required: true, message: '请输入IP地址', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           readCommunity: [
-            { required: true, message: '请输入共同体名', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           writeCommunity: [
-            { required: true, message: '请输入共同体名', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           'snmpV3Param.userName': [
-            { required: true, message: '请输入用户名', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           'snmpSetParam.value': [
-            { required: true, message: '请输入值', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
         importForm: {
@@ -93,10 +93,10 @@ export default {
         },
         importRules: {
           manufacturer: [
-            { required: true, message: '请选择厂商', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
           fileName: [
-            { required: true, message: '请上传附件', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
         },
         manufacturerOptions: [],

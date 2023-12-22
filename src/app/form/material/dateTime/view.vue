@@ -70,7 +70,7 @@ export default {
     "shell.currentValue": {
       handler(val) {
         let res = null;
-        if (this.element.parameters.dataType == "timestamp") {
+        if (this.element.parameters.dataType == "TIMESTAMP") {
           res = new Date(val).valueOf();
         } else {
           res = val;
@@ -93,7 +93,7 @@ export default {
       if (typeof this.value == "undefined") {
         //当选了默认值时直接传回去
         //this.shell.currentValue必须是string，传回去的格式不一定
-        if (this.element.parameters.dataType == "timestamp") {
+        if (this.element.parameters.dataType == "TIMESTAMP") {
           if (this.element.parameters.defaultValue == "now") {
             this.shell.currentValue = new Date().valueOf();
             this.$emit("change", this.shell.currentValue);

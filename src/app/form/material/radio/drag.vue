@@ -2,7 +2,7 @@
   <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label">
       <hite-radio-group
-        v-if="element.parameters.dataType == 'enum'"
+        v-if="element.parameters.dataType == 'ENUM'"
         v-model="value"
         :enum="element.parameters.enum"
         @click.native="onSelect(element)"

@@ -45,10 +45,10 @@ export default {
       ips: [],
       rules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         version: [
-          { required: true, message: '请选择SNMP版本', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         alarmConfig: [
           { validator: validateAlarmConfig, trigger: 'change'  }

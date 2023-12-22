@@ -42,10 +42,10 @@ export default {
       columns: [],
       rules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         indicator: [
-          { required: true, message: '请输入指标', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         expressions: [
           { required: true, validator: validateExpressions, trigger: 'change'  }

@@ -56,7 +56,7 @@ export default {
       // form 规则
       rules: {
         label: [
-          { required: true, message: '请输入知识分类名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       // 新增loading

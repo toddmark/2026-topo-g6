@@ -37,7 +37,7 @@ export default {
       pageSizeSelected: 10,
 
       dialogTableVisible: false,
-      rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
+      rules: { name: [{ required: true, message: '不能为空', trigger: 'blur' }] },
 
       multipleSelectionSelected: [],
       tableConfigSelected: {

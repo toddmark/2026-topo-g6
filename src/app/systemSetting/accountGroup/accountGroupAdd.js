@@ -25,7 +25,7 @@ export default {
       },
       showAccountWarning: false,
       rules: {
-        name: [{ required: true, message: '请输入账户组名称', trigger: 'blur'  }],
+        name: [{ required: true, message: '不能为空', trigger: 'blur'  }],
       },
 
       //账户selected表      

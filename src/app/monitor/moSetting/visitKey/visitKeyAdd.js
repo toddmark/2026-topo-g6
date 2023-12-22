@@ -61,13 +61,13 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入凭据标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         protocol: [
-          { required: true, message: '请输入协议类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.username': [
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
@@ -76,7 +76,7 @@ export default {
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
         'parameters.database': [
-          { required: true, message: '请输入数据库', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }

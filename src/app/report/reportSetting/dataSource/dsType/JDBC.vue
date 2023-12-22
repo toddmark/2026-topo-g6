@@ -71,10 +71,10 @@ export default {
       },
       rules: {
         url: [
-          { required: true, message: '请输入URL', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         username: [
-          { required: true, message: '请输入用户名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       showPwd: false,

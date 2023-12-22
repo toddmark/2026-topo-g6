@@ -40,10 +40,10 @@ export default {
         currId: null,
         rules: {
           name: [
-            { required: true, message: '请输入组织名称', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           category: [
-            { required: true, message: '请选择组织分类', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
         },
         dialogPersonVisible: false,

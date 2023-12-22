@@ -22,13 +22,13 @@ export default {
       },
       rules: {
         alias: [
-          { required: true, message: '请输入数据集标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         reportDataSourceId: [
-          { required: true, message: '请选择数据源', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         script: [
-          { required: true, message: '请输入SQL', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       dialogTestVisible: false,

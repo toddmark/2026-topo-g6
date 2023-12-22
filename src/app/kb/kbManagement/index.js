@@ -69,7 +69,10 @@ export default {
 
       if (this.ifFinishFirstRequest) {
         this.$nextTick(() => {
-          this.$refs.table?.reloadData();
+          if (this.$refs.table) {
+            this.$refs.table.search.mode = "keywords";
+            this.$refs.table.reloadData();
+          }
         });
       }
 

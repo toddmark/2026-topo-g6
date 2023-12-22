@@ -58,7 +58,7 @@ export default {
       },
       importRules: {
         fileName: [
-          { required: true, message: '请上传附件', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       previewCode: '',

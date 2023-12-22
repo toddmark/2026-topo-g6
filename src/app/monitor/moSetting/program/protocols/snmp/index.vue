@@ -183,17 +183,17 @@ export default {
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ],
         'parameters.port': [
-          { required: true, message: '请输入端口', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.communityRead': [
-          { required: true, message: '请输入读共同体名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.username': [
-          { required: true, message: '请输入用户名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'snmpSetParam.value': [
-          { required: true, message: '请输入值', trigger: 'blur' }
-        ],
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],不能为空
       },
       started: false,
       messages: [],

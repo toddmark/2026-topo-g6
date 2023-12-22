@@ -60,25 +60,25 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         category: [
-          { required: true, message: '请选择报表类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportTemplateId: [
-          { required: true, message: '请选择报表模板', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         mode: [
-          { required: true, message: '请选择执行方式', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         cron: [
-          { required: true, message: '请设置定时设置', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportType: [
           { validator: checkReportType, required: true, trigger: 'change' }
         ],
         cycleType: [
-          { required: true, message: '请选择周期', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         startTime: [
           { validator: checkStartTime, required: true, trigger: 'change' }

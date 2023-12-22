@@ -66,20 +66,20 @@ export default {
       toAdd: false,
       rules: {
         name: [
-          { required: true, message: '请输入类型标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       tempAddRules: {
         name: [
-          { required: true, message: '请输入类型标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       propRules: {
         name: [
-          { required: true, message: '属性标识不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         dataType: [
-          { required: true, message: '请选择数据类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       code: '',

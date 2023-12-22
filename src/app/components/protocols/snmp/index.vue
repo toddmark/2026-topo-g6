@@ -207,22 +207,22 @@ export default {
       versionOpts,
       rules: {
         port: [
-          { required: true, message: '请输入端口', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         ipAddress: [
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ],
         readCommunity: [
-          { required: true, message: '请输入读共同体名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         writeCommunity: [
-          { required: true, message: '请输入写共同体名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'snmpV3Param.userName': [
-          { required: true, message: '请输入用户名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'snmpSetParam.value': [
-          { required: true, message: '请输入值', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       started: false,

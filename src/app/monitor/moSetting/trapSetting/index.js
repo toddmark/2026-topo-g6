@@ -77,17 +77,11 @@ export default {
       oidList: [],
       rules: {
         port: [
-          { required: true, message: '请选择端口', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         validity: [
-          { required: true, message: '请输入保存时间', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        // ip: [
-        //   { required: true, message: '请选择IP', trigger: 'change' }
-        // ],
-        // community: [
-        //   { required: true, message: '请选择共同体名', trigger: 'change' }
-        // ],
       },
       portOptions: [],
       communityOptions: [],

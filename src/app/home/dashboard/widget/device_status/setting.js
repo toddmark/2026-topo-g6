@@ -69,7 +69,7 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请填写生效范围', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         includeListArray: [
           { required: true, validator: checkIncludeList }

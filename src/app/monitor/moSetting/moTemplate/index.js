@@ -90,7 +90,7 @@ export default {
       tempAlarmRuleData: {},
       rules: {
         label: [
-          { required: true, message: '请输入监控模板', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
@@ -98,12 +98,12 @@ export default {
       },
       indicatorRules: {
         interval: [
-          { required: true, message: '请输入采样频率', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       alarmRuleRules: {
         catInterval: [
-          { required: true, message: '请选择复检频率', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       alarmRuleTableConfig: {
@@ -245,10 +245,10 @@ export default {
       newAlarmRuleColumns: [],
       newAlarmRuleRules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         indicator: [
-          { required: true, message: '请输入指标', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         expressions: [
           { required: true, validator: validateExpressions, trigger: 'change'  }
@@ -263,7 +263,7 @@ export default {
       },
       copyRules: {
         label: [
-          { required: true, message: '请输入模板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',

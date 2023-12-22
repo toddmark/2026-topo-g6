@@ -7,7 +7,7 @@
       <div class="header-title" v-if="showHeader">
         <div class="col column-name" :style="'width:' + (60 + (level - 1) * 36) + 'px;'">{{ headerTitles[0] }}</div>
         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">{{ headerTitles[1] }}</div>
-        <div class="col param-comparison" style="width:120px;">{{ headerTitles[2] }}</div>
+        <div class="col param-comparison" style="width:140px;">{{ headerTitles[2] }}</div>
         <div class="col param-value" style="flex: 2; overflow: hidden; text-overflow: ellipsis;">{{ headerTitles[3] }}
         </div>
         <div class="col param-relation" style="width:100px;" v-if="showRelation">{{ headerTitles[4] }}</div>
@@ -29,7 +29,7 @@
               <hite-enum v-model="data.column" :options="columns" v-else-if="readonly"> </hite-enum>
             </div>
             <!-- 比较符 -->
-            <div style="width:138px;" :class="{ 'left-border': showHeader }">
+            <div style="width:140px;" :class="{ 'left-border': showHeader }">
               <template v-if="!readonly">
                 <hite-select v-if="data.type === 'DATE'" v-model="data.comparison"
                   :enum="'time_comparison'">

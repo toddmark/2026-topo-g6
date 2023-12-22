@@ -257,7 +257,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="指标" prop="indicatorLabel">
+                    <hite-form-item label="指标名称" prop="indicatorLabel">
                       <hite-input
                         v-model="form.indicatorLabel"
                         readonly="readonly"
@@ -266,7 +266,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType != 'trap'">
-                  <hite-form-item label="属性条件" prop="detectorExpression">
+                  <hite-form-item label="参数设置" prop="detectorExpression">
                     <hite-filter-panel
                       v-model="form.detectorExpression"
                       :columns="columns"
@@ -283,7 +283,7 @@
                   </hite-form-item>
                 </hite-row>
                 <hite-row v-else>
-                  <hite-form-item label="属性条件" prop="detectorExpression">
+                  <hite-form-item label="参数设置" prop="detectorExpression">
                     <hite-filter-panel
                       :value="form.detectorExpression"
                       :columns="[]"

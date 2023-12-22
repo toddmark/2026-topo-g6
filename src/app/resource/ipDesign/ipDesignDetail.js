@@ -35,7 +35,7 @@ export default {
       propertiesArray: [],
       rules: {
         name: [
-          { required: true, message: '请输入标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },      
       tableConfig: {

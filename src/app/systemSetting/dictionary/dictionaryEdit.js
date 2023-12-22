@@ -22,10 +22,10 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         options: [
-          { required: true, message: '请新增选项', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       dictionaryTotalCount: 0,
@@ -69,7 +69,11 @@ export default {
               else return true
             }
           },
-          { name: "delete", label: "删除", icon: "delete", act: this.delOption },
+          { 
+            name: "delete", label: "删除", icon: "delete", act: this.delOption, validate: (row, index) => {
+              return row.flag == "1";
+            }
+          },
         ]
         },
         sort: {},

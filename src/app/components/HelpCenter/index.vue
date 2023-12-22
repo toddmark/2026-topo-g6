@@ -5,17 +5,12 @@
       <hite-row :span="24">
         <hite-col :span="24">
           <hite-form-item prop="word" key="word">
-            <el-input class="word" v-model="form.word" maxlength="20" placeholder="关键词搜索" @keyup.enter.native="search">
-              <div class="search-wrapper" slot="suffix" @click="search">
-                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);"
-                  :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'">&#xe683;</i>
-              </div>
-            </el-input>
+            <hite-input ref="wordInput" class="word" v-model="form.word" maxlength="20" placeholder="关键词搜索" @input="search"></hite-input>
           </hite-form-item>
         </hite-col>
       </hite-row>
     </hite-form>
-    <el-tabs v-model="category" v-loading="ifLoading">
+    <el-tabs v-model="category" v-loading="ifLoading" @tab-click="handleTabClick">
       <el-tab-pane :name="USER_MANUAL" :key="USER_MANUAL">
         <span class="label__customize" slot="label">使用手册</span>
         <div class="help-center-content">
@@ -50,7 +45,7 @@
   </div>
 </template>
 <script>
-import { getArray } from "@/utils/index";
+import { debounce } from "lodash";
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
 import ManualCard from "./ManualCard/index.vue";
 import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE } from "./constant";
@@ -84,31 +79,33 @@ export default {
       return this.ifShowLoading && this.loading;
     },
   },
+  mounted() {
+    this.$refs.wordInput.focus();
+  },
+  activated() {
+    this.$refs.wordInput.focus();
+  },
   methods: {
-    async search() {
-      if (this.loading) return;
-
-
-      const reqManualList = this.searchKnowledge({ category: USER_MANUAL });
-      const reqSystemKnowledgeList = this.searchKnowledge({ category: NETWORK_MANAGEMENT_KNOWLEDGE });
-      const requestList = [ reqManualList, reqSystemKnowledgeList ];
-
-      this.loading = true;
-      
-      try {
-        await Promise.allSettled(requestList)
-      } catch (err) {
-        console.err(err);
-      }
-
-      this.loading = false;
-    },
+    search: debounce(async function () {
+      this.searchKnowledge({ category: this.category });
+    }, 500),
     searchKnowledge({ category }) {
-      const { word } = this.form;
+      const word = this.form.word.trim();
+      const category2ListKey = {
+        [USER_MANUAL]: "manualList",
+        [NETWORK_MANAGEMENT_KNOWLEDGE]: "systemKnowledgeList",
+      };
+      const listKey = category2ListKey[category];
+
+      // word长度判断，大于1才请求
+      if (word.length <= 1) {
+        this[listKey] = [];
+        return;
+      }
 
       // request...
       const reqData = {
-        categoryList: [ category ],
+        categoryList: [category],
         tagList: [],
         word,
         size: 5,
@@ -121,14 +118,12 @@ export default {
           if (status === 200) {
             const formatted = formatList({ list: res.data, word, category });
 
-            // 使用手册
-            if (category === USER_MANUAL) {
-              this.manualList = formatted;
-            } else if (category === NETWORK_MANAGEMENT_KNOWLEDGE) {
-              this.systemKnowledgeList = formatted;
-            }
+            this[listKey] = formatted;
           }
         });
+    },
+    handleTabClick() {
+      this.searchKnowledge({ category: this.category });
     },
   },
 }
@@ -145,17 +140,6 @@ export default {
   .word {
     width: 400px;
     margin-top: 5px;
-  }
-
-  .search-wrapper {
-    cursor: pointer;
-    height: 100%;
-    padding: 0 4px 0 8px;
-    margin-right: -4px;
-
-    .iconfont {
-      font-size: 16px;
-    }
   }
 
 

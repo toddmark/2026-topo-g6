@@ -7,6 +7,7 @@ const material = {
 
   data: {
     parameters: {
+      position: "top"
     },
     style: {
     },
@@ -16,9 +17,6 @@ const material = {
       type: "tab",
       readonly:false,
       hidden:false,
-      parameters: {
-        position: "top"
-      },
       style: {
       },
       children: [],

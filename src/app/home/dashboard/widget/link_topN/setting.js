@@ -44,13 +44,13 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         showItems: [
           { required: true, validator: checkShowItems, trigger: 'change' }
         ],
         orderItem: [
-          { required: true, message: '请选择TOPN指标项', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       newMetricsVisible: false,
