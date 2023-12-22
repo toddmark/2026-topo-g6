@@ -6,30 +6,49 @@ const TopoEdge = (options) => {
   function afterDraw(cfg, group) {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
+    console.log("🚀 ~ afterDraw ~ text:", text, group.getChildren())
     path.attrs.stroke = "#5dbc50";
     const { config } = cfg;
-    if (text) {
-      text.attrs.fill = labelColor;
-      if (config.resourceInfo) {
-        const switchLabel = ref.config.linkLabelType;
-        const { customLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
-        // console.log("🚀 ~ afterDraw ~ config.resourceInfo:", config.resourceInfo)
-        switch (switchLabel) {
-          case "none":
-            text.attrs.text = "";
-            break;
-          case "label":
-            text.attrs.text = customLabel;
-            break;
-          case "meta":
-            text.attrs.text = ref.__getMetaLabel(metaClass);
-            break;
-          case "port":
-            text.attrs.text = fromPortName + '--' + toPortName;
-            break;
-          default:
-            break;
-        }
+    if (config?.resourceInfo) {
+      const { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
+      let resultText = '';
+      const switchLabel = ref.config.linkLabelType;
+      switch (switchLabel) {
+        case "none":
+          resultText = "";
+          break;
+        case "label":
+          resultText = customLabel || label;
+          break;
+        case "meta":
+          resultText = ref.__getMetaLabel(metaClass);
+          break;
+        case "port":
+          resultText = fromPortName + '--' + toPortName;
+          break;
+        default:
+          break;
+      }
+      if (text) {
+        text.attrs.fill = labelColor;
+        text.attrs.text = resultText;
+      } else {
+        const { startPoint, endPoint } = cfg;
+        // group.addShape('text', {
+        //   attrs: {
+        //     x: startPoint.x + (endPoint.x - startPoint.x) / 2,
+        //     y: startPoint.y + (endPoint.y - startPoint.y) / 2,
+        //     fontWeight: 400,
+        //     textAlign: 'center',
+        //     textBaseline: 'middle',
+        //     text: resultText,
+        //     fill: labelColor,
+        //     fontSize: 12,
+        //   },
+        //   // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        //   // name: 'topo-edge-text-shape',
+        //   name: "text-shape"
+        // });
       }
     }
 
@@ -42,6 +61,7 @@ const TopoEdge = (options) => {
   G6.registerEdge(
     'topo-line',
     {
+      labelAutoRotate: true,
       /**
        * 绘制后的附加操作，默认没有任何操作
        * @param  {Object} cfg 边的配置项
@@ -66,16 +86,19 @@ const TopoEdge = (options) => {
   );
 
   G6.registerEdge('topo-quadratic', {
+    labelAutoRotate: true,
     afterDraw,
     update: undefined,
   }, 'quadratic',);
 
   G6.registerEdge('topo-polyline', {
+    labelAutoRotate: true,
     afterDraw,
     update: undefined,
   }, 'polyline',);
 
   G6.registerEdge('topo-cubic', {
+    labelAutoRotate: true,
     afterDraw,
     update: undefined,
   }, 'cubic',);

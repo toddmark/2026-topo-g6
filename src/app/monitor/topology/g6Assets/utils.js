@@ -166,7 +166,7 @@ const edgesToServer = (g6EdgesData) => {
 const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    const { shape, style, id, fromId, toId, fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
+    let { shape, label, config, style, id, fromId, toId, fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
 
     let tempId = "";
     if (id === undefined) {
@@ -200,6 +200,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
         },
       },
     }
+
     result.push(edge);
   })
   return result;

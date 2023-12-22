@@ -4,7 +4,7 @@
       title="选择资源"
       :visible.sync="visible"
       width="70%"
-      height="80%"
+      top="10vh"
     >
       <hite-main-table
         v-if="visible"

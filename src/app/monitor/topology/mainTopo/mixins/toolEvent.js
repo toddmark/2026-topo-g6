@@ -18,6 +18,7 @@ export default {
      * @returns
      */
     emitToolsClick(topoToolVue, type, value) {
+      const renderData = this.graph.save();
       if (!this.graph) {
         return;
       }
@@ -193,6 +194,7 @@ export default {
             },
           };
           this.$message.info("布局中...");
+          console.log("🚀 ~ emitToolsClick ~ topoToolVue.layoutType:", topoToolVue.layoutType)
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };
             this.graph.updateLayout(layoutConfig);
@@ -250,11 +252,11 @@ export default {
           this.graph.getNodes().forEach(item => {
             item.update({ showLabel: value !== 'none' })
           })
-          this.graph.changeData();
+          this.graph.changeData(renderData);
           break;
         case "edgeLabel":
           this.config.linkLabelType = value;
-          this.graph.changeData();
+          this.graph.changeData(renderData);
           break;
         case "search":
           if (this.lastSearchItem) {

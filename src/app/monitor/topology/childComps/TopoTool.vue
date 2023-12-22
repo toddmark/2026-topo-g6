@@ -6,23 +6,23 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <hite-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
+      <el-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
-      </hite-tooltip>
-      <hite-tooltip v-if="isEdit" content="保存" placement="bottom">
+      </el-tooltip>
+      <el-tooltip v-if="isEdit" content="保存" placement="bottom">
         <span @click="clickToolItem('save')" class="tools-item">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
-      </hite-tooltip>
-      <hite-tooltip v-if="!isEdit" content="编辑" placement="bottom">
+      </el-tooltip>
+      <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 同步设置 -->
-      <hite-tooltip
+      <el-tooltip
         v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
         content="同步设置"
         placement="bottom"
@@ -48,43 +48,43 @@
             />
           </span>
         </el-popover>
-      </hite-tooltip>
+      </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
       <!-- 整图放大 -->
-      <hite-tooltip content="放大" placement="bottom">
+      <el-tooltip content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">
           <hite-svg-theme icon="#icon-zhengtufangda" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 整图缩小 -->
-      <hite-tooltip content="缩小" placement="bottom">
+      <el-tooltip content="缩小" placement="bottom">
         <span @click="clickToolItem('zoomIn')" class="tools-item">
           <hite-svg-theme icon="#icon-zhengtusuoxiao" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 还原 -->
-      <hite-tooltip content="实际大小" placement="bottom">
+      <el-tooltip content="实际大小" placement="bottom">
         <span @click="clickToolItem('restore')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 自适应 -->
-      <hite-tooltip content="自适应" placement="bottom">
+      <el-tooltip content="自适应" placement="bottom">
         <span @click="clickToolItem('adjust')" class="tools-item">
           <hite-svg-theme icon="#icon-zishiying" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 全屏 -->
-      <hite-tooltip content="全屏" placement="bottom">
+      <el-tooltip content="全屏" placement="bottom">
         <span @click="clickToolItem('fullscreen')" class="tools-item">
           <hite-svg-theme :icon="'#icon-quanping-1'" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <!-- 鹰眼 -->
-      <hite-tooltip content="鹰眼" placement="bottom">
+      <el-tooltip content="鹰眼" placement="bottom">
         <span
           v-if="toolConfig.eagleEye"
           @click="clickToolItem('eagleEye')"
@@ -95,24 +95,24 @@
         <span v-else @click="clickToolItem('eagleEye')" class="tools-item">
           <hite-svg-theme icon="#icon-yingyan-guan" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 快照 -->
-      <hite-tooltip content="快照" placement="bottom">
+      <el-tooltip content="快照" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <fragment v-if="isEdit">
         <!-- 背景设置 -->
-        <hite-tooltip content="背景设置" placement="bottom">
+        <el-tooltip content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 告警设置 -->
-        <hite-tooltip content="告警设置" placement="bottom">
+        <el-tooltip content="告警设置" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
@@ -133,10 +133,10 @@
               <hite-svg-theme slot="reference" :icon="'#icon-gaojingxiaoguo'" />
             </el-popover>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 卡片风格 -->
-        <hite-tooltip content="图元风格" placement="bottom">
+        <el-tooltip content="图元风格" placement="bottom">
           <span class="tools-item">
             <el-popover
               placement="bottom-start"
@@ -165,22 +165,22 @@
               />
             </el-popover>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 下标（文字）颜色 -->
-        <hite-tooltip content="下标颜色" placement="bottom">
+        <el-tooltip content="下标颜色" placement="bottom">
           <el-color-picker
             class="color-picker"
             v-model="toolConfig.labelColor"
             @change="activeChangeColor"
             show-alpha
           ></el-color-picker>
-        </hite-tooltip>
+        </el-tooltip>
       </fragment>
 
       <!-- 排列方式 -->
       <el-divider class="tools-divider" direction="vertical"></el-divider>
-      <hite-tooltip content="排列方式" placement="bottom">
+      <el-tooltip content="排列方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -194,10 +194,10 @@
             <hite-svg-theme slot="reference" :icon="'#icon-a-ziyuan2'" />
           </el-popover>
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <!-- 对齐方式 -->
-      <hite-tooltip content="对齐方式" placement="bottom">
+      <el-tooltip content="对齐方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -211,11 +211,11 @@
             <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
           </el-popover>
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
-        <hite-tooltip
+        <el-tooltip
           content="点击添加物理图元"
           placement="bottom"
           v-if="toolConfig.name !== 'whole_network_topology'"
@@ -223,8 +223,8 @@
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
-        </hite-tooltip>
-        <hite-tooltip content="拖拽添加示意图元" placement="bottom">
+        </el-tooltip>
+        <el-tooltip content="拖拽添加示意图元" placement="bottom">
           <span
             class="tools-item"
             @dragstart="dragStartElement('virtualNode')"
@@ -233,9 +233,9 @@
           >
             <hite-svg-theme icon="#icon-tianjiashiyituyuan" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
-        <hite-tooltip content="拖拽添加组" placement="bottom">
+        <el-tooltip content="拖拽添加组" placement="bottom">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
@@ -244,9 +244,9 @@
           >
             <hite-svg-theme :icon="'#icon-zu'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
         <!-- 画线 -->
-        <hite-tooltip content="添加链路" placement="bottom">
+        <el-tooltip content="添加链路" placement="bottom">
           <span
             @click="clickToolItem('addEdge')"
             class="tools-item"
@@ -254,16 +254,16 @@
           >
             <hite-svg-theme icon="#icon-huaxian" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 删除 -->
-        <hite-tooltip content="删除" placement="bottom">
+        <el-tooltip content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
         <!-- 图元下标 -->
-        <hite-tooltip content="图元下标" placement="bottom">
+        <el-tooltip content="图元下标" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
@@ -280,10 +280,10 @@
               <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
             </el-popover>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 链路下标 -->
-        <hite-tooltip content="链路下标" placement="bottom">
+        <el-tooltip content="链路下标" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click">
               <div class="topo-tools-align-type-style">
@@ -300,9 +300,9 @@
               <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
             </el-popover>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
-        <!-- <hite-tooltip content="同步" placement="bottom" v-show="diffs > 0">
+        <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
           <el-badge
             :value="diffs"
             :max="99"
@@ -318,7 +318,7 @@
               />
             </span>
           </el-badge>
-        </hite-tooltip> -->
+        </el-tooltip> -->
 
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </fragment>
@@ -344,7 +344,7 @@
     <!-- left -->
     <!-- <transition name="panel-left">
       <div class="add-list" v-show="showAddList">
-        <hite-tooltip content="图元" placement="right">
+        <el-tooltip content="图元" placement="right">
           <span
             @dragstart="dragStartElement('node')"
             @dragend="dragEndElement"
@@ -353,11 +353,11 @@
           >
             <hite-svg-theme :icon="'#icon-tianjiashiyituyuan'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
 
-        <hite-tooltip content="集群" placement="right">
+        <el-tooltip content="集群" placement="right">
           <span
             @dragstart="dragStartElement('cluster')"
             @dragend="dragEndElement"
@@ -368,11 +368,11 @@
               <use xlink:href="#icon-jiqun"></use>
             </svg>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
 
-        <hite-tooltip content="组" placement="right">
+        <el-tooltip content="组" placement="right">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
@@ -381,10 +381,10 @@
           >
             <hite-svg-theme :icon="'#icon-zu'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
-        <hite-tooltip content="子图" placement="right">
+        <el-tooltip content="子图" placement="right">
           <span
             @dragstart="dragStartElement('virtualNode')"
             @dragend="dragEndElement"
@@ -393,7 +393,7 @@
           >
             <hite-svg-theme :icon="'#icon-jiqun1'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
       </div>
     </transition> -->
   </div>

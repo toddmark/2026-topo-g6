@@ -252,6 +252,9 @@ export default {
         .then((res) => {
           function rewriteObjectForLabelType(object, item) {
             const currentObj = object.find((obj) => obj.resourceId === item.id);
+            if (!currentObj) {
+              return;
+            }
 
             if (!currentObj.config) {
               currentObj.config = {};
@@ -1035,7 +1038,6 @@ export default {
 .g6-component-tooltip {
   padding: 10px;
   width: 280px;
-  // background: rgba(255, 255, 255, 0.9);
   background: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;

@@ -204,11 +204,13 @@ export default {
 .topo-edit-slider {
   margin-top: -6px;
 }
+
 .right-attr-box {
   .node-edit-form,
   .combo-edit {
     .img-cover {
       display: flex;
+      transform: translate(0, 6px);
     }
     .img-noImg {
       width: 100%;
