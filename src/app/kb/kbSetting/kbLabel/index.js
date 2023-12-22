@@ -55,13 +55,13 @@ export default {
       // add form 规则
       addRules: {
         label: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       // edit form规则
       editRules: {
         label: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       // 新增loading

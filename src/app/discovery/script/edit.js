@@ -29,10 +29,10 @@ export default {
         version: "0.0.1"
       },
       rules: {
-        name: [{ required: true, message: "标识不能为空", trigger: "blur" }],
-        label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        metaClass: [{ required: true, message: "资源类型不能为空", trigger: "blur" }],
-        script: [{ required: true, message: "脚本不能为空", trigger: "blur" }]
+        name: [{ required: true, message: "不能为空", trigger: "blur" }],
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        metaClass: [{ required: true, message: "不能为空", trigger: "blur" }],
+        script: [{ required: true, message: "不能为空", trigger: "blur" }]
       }
     }
   },

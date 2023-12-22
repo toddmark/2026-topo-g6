@@ -279,10 +279,10 @@ export default {
       },
       rules: {
         old: [
-          { required: true, message: '请输入原始密码', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         password: [
-          { required: true, message: '请输入更改密码', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         confirmPwd: [
           { required: true, trigger: 'blur', validator: checkConfirmPwd }

@@ -42,19 +42,19 @@ export default {
       },
       newMetricsRules: {
         resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         indicator: [
-          { required: true, message: '请选择指标', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入程序标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         type: [
-          { required: true, message: '请输入类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       initialData: null,

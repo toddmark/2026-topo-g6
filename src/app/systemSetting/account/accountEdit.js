@@ -45,17 +45,17 @@ export default {
       weiXin: false,
       dingDing: false,
       rules: {
-        name: [{ required: true, message: "账户名不能为空", trigger: "blur" },
+        name: [{ required: true, message: "不能为空", trigger: "blur" },
         ],
         mobile: [
-          { required: true, message: "手机号不能为空", trigger: "blur" },
-          { min: 11, message: "手机号要为11位", trigger: "blur" }
+          { required: true, message: "不能为空", trigger: "blur" },
+          { min: 11, message: "不能为空", trigger: "blur" }
         ],
         role: [
-          { required: true, message: "角色不能为空", trigger: "blur" }
+          { required: true, message: "不能为空", trigger: "blur" }
         ],
         email: [
-          { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] }
+          { type: 'email', message: '不能为空', trigger: ['blur', 'change'] }
         ]
       },
       userItems: null,

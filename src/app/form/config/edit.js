@@ -19,7 +19,7 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入表单标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       localName :this.name

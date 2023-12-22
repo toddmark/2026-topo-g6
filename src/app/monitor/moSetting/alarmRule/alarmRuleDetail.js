@@ -42,7 +42,7 @@ export default {
       columns: [],
       rules: {
         indicator: [
-          { required: true, message: '请输入指标', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         expressions: [
           { required: true, validator: validateExpressions, trigger: 'change'  }

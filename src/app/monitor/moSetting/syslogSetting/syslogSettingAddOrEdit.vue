@@ -179,14 +179,10 @@ export default {
       },
       ips: [],
       rules: {
-        label: [{ required: true, message: "请输入告警规则", trigger: "blur" }],
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
         alarmLevel: [
-          { required: true, message: "请选择告警等级", trigger: "change" },
+          { required: true, message: "不能为空", trigger: "change" },
         ],
-        // alarmConfig: [{ validator: validateAlarmConfig, trigger: "change" }],
-        // restoreConfig: [
-        //   { validator: validateRestoreConfig, trigger: "change" },
-        // ],
       },
       snmpOptions: [
         {

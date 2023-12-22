@@ -115,7 +115,7 @@ export default {
     return {
       rules: {
         programScript: [
-          { required: true, message: "请输入采集脚本", trigger: "blur" },
+          { required: true, message: "不能为空", trigger: "blur" },
         ],
         programParams: [
           { validator: checkProgramParams, trigger: ['blur', 'change'] }

@@ -30,7 +30,7 @@ export default {
         dialogTestVisible: false,
         baseRules: {
           name: [
-            { required: true, message: '请输入通道名称', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
         rules: {
@@ -38,10 +38,10 @@ export default {
         },
         testRules: {
           receiver: [
-            { required: true, message: '请输入测试账号', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           content: [
-            { required: true, message: '请输入发送内容', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         }
       }
@@ -72,7 +72,7 @@ export default {
           this.form.property && this.form.property.length > 0 && this.form.property.forEach((item, index) => {
             if(item.required) {
               this.rules['property.'+index+'.value'] = [
-                { required: true, message: '请输入' + item.label, trigger: 'blur' }
+                { required: true, message: '不能为空', trigger: 'blur' }
               ]
             }
 

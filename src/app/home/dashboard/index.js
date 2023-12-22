@@ -102,7 +102,7 @@ export default {
       },
       addRules: {
         label: [
-          { required: true, message: '请输入名称', trigger: 'blur'  }
+          { required: true, message: '不能为空', trigger: 'blur'  }
         ]
       },
       rowHeight: 50,

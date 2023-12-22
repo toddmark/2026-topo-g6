@@ -37,8 +37,8 @@ export default {
         samplingAppId: null
       },
       rules: {
-        label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        ipRanges: [{ required: true, message: "名称不能为空", trigger: "blur" }]
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
       },
       radars:{'dark':  {jsonData: radarDark}, 'light': {jsonData: radarLight}}
     }

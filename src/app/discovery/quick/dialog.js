@@ -38,7 +38,7 @@ export default {
     return {
       params: params,
       rules:{
-        ipRanges: [{ required: true, message: "IP不能为空", trigger: "blur" }]
+        ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
       },
       visible: true,
     };

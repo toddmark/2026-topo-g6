@@ -24,7 +24,7 @@ export default {
       resourceClass: 'network',
       rules: {
         name: [
-          { required: true, message: '请输入面板标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       panelTypeOptions: [{label: '网络设备', value: 1}],

@@ -275,7 +275,7 @@
         },
         confirmRules: {
           confirmInfo: [
-            { required: true, message: '请输入确认信息', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
         fileCategory: 'alarm',

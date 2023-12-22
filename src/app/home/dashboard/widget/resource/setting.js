@@ -39,10 +39,10 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         resource: [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         propertiesArr: [
           { validator: checkPropertiesArr, required: true, trigger: 'change' }
