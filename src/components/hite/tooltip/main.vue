@@ -1,7 +1,7 @@
 <template>
   <el-tooltip
     :openDelay="openDelay"
-    :disabled="disabled"
+    :disabled="tooltipHide"
     :manual="manual"
     :effect="effect"
     :arrowOffset="arrowOffset"
@@ -75,5 +75,64 @@
         type: Object
       }
     },
+    data() {
+      return {
+        tooltipHide: this.disabled,
+        wrappedElement: null
+      }
+    },
+    mounted() {
+      this.$nextTick(() => {
+        this.wrappedElement = this.$slots.default?.[0]?.elm;
+        if(this.wrappedElement) {
+          this.wrappedElement.addEventListener('mouseover', this.tooltipMouseEnter )
+        }
+      })
+    },
+    methods: {
+      tooltipMouseEnter(e) {
+        const wrappedElement = e.target;
+        const range = document.createRange();
+        range.setStart(wrappedElement, 0);
+        range.setEnd(wrappedElement, wrappedElement.childNodes.length);
+        const rangeWidth = range.getBoundingClientRect().width;
+        const padding = (parseInt(this.getStyle(wrappedElement, 'paddingLeft'), 10) || 0) +
+        (parseInt(this.getStyle(wrappedElement, 'paddingRight'), 10) || 0);
+        if ((rangeWidth + padding > wrappedElement.offsetWidth || wrappedElement.scrollWidth > wrappedElement.offsetWidth)) {
+          if(!this.disabled) {
+            this.tooltipHide = false
+          } else {
+            this.tooltipHide = true
+          }
+        } else {
+          this.tooltipHide = true
+        }
+      },
+      getStyle(element, styleName) {
+        if (!element || !styleName) return null;
+        styleName = this.camelCase(styleName);
+        if (styleName === 'float') {
+          styleName = 'cssFloat';
+        }
+        try {
+          var computed = document.defaultView.getComputedStyle(element, '');
+          return element.style[styleName] || computed ? computed[styleName] : null;
+        } catch (e) {
+          return element.style[styleName];
+        }
+      },
+      camelCase(name) {
+        const SPECIAL_CHARS_REGEXP = /([\:\-\_]+(.))/g;
+        const MOZ_HACK_REGEXP = /^moz([A-Z])/;
+        return name.replace(SPECIAL_CHARS_REGEXP, function(_, separator, letter, offset) {
+          return offset ? letter.toUpperCase() : letter;
+        }).replace(MOZ_HACK_REGEXP, 'Moz$1');
+      }
+    },
+    beforeDestroy() {
+      if(this.wrappedElement) {
+        this.wrappedElement.removeEventListener('mouseover', this.tooltipMouseEnter)
+      }
+    }
   };
 </script>
