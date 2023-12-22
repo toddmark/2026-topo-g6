@@ -69,7 +69,11 @@ export default {
               else return true
             }
           },
-          { name: "delete", label: "删除", icon: "delete", act: this.delOption },
+          { 
+            name: "delete", label: "删除", icon: "delete", act: this.delOption, validate: (row, index) => {
+              return row.flag == "1";
+            }
+          },
         ]
         },
         sort: {},
