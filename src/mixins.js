@@ -34,7 +34,7 @@ Vue.mixin({
     return {
       $pageDirty: false,
       $$banMessage: false,
-      dirtyInfo: "页面有未保存的更改，确定要离开么?"
+      $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
     }
   },
   computed: {
@@ -103,7 +103,7 @@ Vue.mixin({
       }
       if (close) {
         if (this.$pageDirty == true) {
-          this.$confirm(this.dirtyInfo, "提示", {
+          this.$confirm(this.$$dirtyInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
             cancelButtonText: "取消",
@@ -149,7 +149,7 @@ Vue.mixin({
     },
     $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
-        this.$confirm(this.dirtyInfo, "提示", {
+        this.$confirm(this.$$dirtyInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -167,7 +167,7 @@ Vue.mixin({
     },
     $closePage(routeInfo, callback) { // 关闭页面，不一定当前页面就是当前页
       if (this.$pageDirty) {
-        this.$confirm(this.dirtyInfo, "提示", {
+        this.$confirm(this.$$dirtyInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -183,9 +183,9 @@ Vue.mixin({
         callback && callback()
       }
     },
-    $closeOthers(){
-      for(let routeInfo of this.$store.state.tagsView.visitedViews){
-        if(this.$route.fullPath !== routeInfo.fullPath){
+    $closeOthers() {
+      for (let routeInfo of this.$store.state.tagsView.visitedViews) {
+        if (this.$route.fullPath !== routeInfo.fullPath) {
           this.__deleteCache(routeInfo);
         }
       }
@@ -569,9 +569,16 @@ Vue.mixin({
         return null;
       }
       type = (type + "").toUpperCase();
+      console.log(column)
       switch (type) {
         case 'IP':
           return 'IP';
+        case 'NUMBER':
+        case 'INTEGER':
+        case 'LONG':
+        case 'FLOAT':
+        case 'DOUBLE':
+          return 'NUMBER';
         case 'META':
           return 'META';
         case 'TIMESTAMP':
@@ -631,8 +638,8 @@ Vue.mixin({
         }
       }
       let str = value + "";
-      if(str.endsWith(".00")){
-        str = str.substring(0,str.length);
+      if (str.endsWith(".00")) {
+        str = str.substring(0, str.length);
       }
       return str + unit;
     },

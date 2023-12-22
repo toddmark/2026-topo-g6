@@ -85,7 +85,9 @@ export default {
           v = col.name;
         }
         if (v === val) {
+      console.log(col)
           let type = this.__parseColumnType(col);
+          console.log(col)
           if (type) {
             this.$set(data, 'type', type)
             // if (type === 'enum') {

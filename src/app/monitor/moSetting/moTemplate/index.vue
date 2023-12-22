@@ -9,11 +9,10 @@
           <p>没有模板</p>
         </div>
         <div class="right-top">
-          <div class="select-template" v-show="mode === 'review'">
-            <label style="color: var(--basic-font-color);">监控模板</label>
-            <hite-select v-model="form.id" :options="templateOptions" placeholder="请选择"
+          <!-- <div class="select-template" v-show="mode === 'review'"> -->
+            <hite-select v-model="form.id" v-show="mode === 'review'" :options="templateOptions" placeholder="请选择" style="width:360px"
               @change="templateChange"></hite-select>
-          </div>
+          <!-- </div> -->
           <div class="btns-wrapper">
             <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'"
