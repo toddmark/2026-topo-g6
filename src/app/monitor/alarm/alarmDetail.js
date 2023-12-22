@@ -77,8 +77,9 @@ export default {
       indicatorItemTableConfig: {
         selectMode: false,
         columns: [
+          { name: "itemName", label: "指标项标识", width: 80 },
           { name: "itemLabel", label: "指标项名称", width: 100 },
-          { name: "value", label: "当前值", type: 'template', width: 100 }
+          { name: "value", label: "采集值", type: 'template', width: 100 }
         ],
         operation: {
           width: 80,

@@ -1,58 +1,61 @@
 <template>
   <div class="lineChart-container">
-    <div ref="chart" style="width: 100%; height: 100%;" v-show="lineTable == 'line'" key="line"></div>
-    <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
-      <div class="table-header">
-        <div class="front-sec">
-          <hite-select v-model="itemId" :options="itemOptions" style="width: 100%;" @change="itemIdChange"></hite-select>
-          <!-- <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group> -->
-        </div>
-        <div class="behind-sec">
-          <div class="time-selected">
-            <span :class="{active: timeSelected == '24h'}" @click="tableTimeChange(1)">24h</span>
-            <span :class="{active: timeSelected == '3d'}" @click="tableTimeChange(3)">3d</span>
-            <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
-            <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
+    <div style="display: contents;" v-show="(lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0) ">
+      <div ref="chart" style="width: 100%; height: 100%;" v-show="lineTable == 'line'" key="line"></div>
+      <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
+        <div class="table-header">
+          <div class="front-sec">
+            <hite-select v-model="itemId" :options="itemOptions" style="width: 100%;" @change="itemIdChange"></hite-select>
+            <!-- <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group> -->
           </div>
-          <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
+          <div class="behind-sec">
+            <div class="time-selected">
+              <span :class="{active: timeSelected == '24h'}" @click="tableTimeChange(1)">24h</span>
+              <span :class="{active: timeSelected == '3d'}" @click="tableTimeChange(3)">3d</span>
+              <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
+              <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
+            </div>
+            <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
+          </div>
         </div>
-      </div>
-      <div class="wd-table-content" ref="wd-table-content">
-        <el-tabs type="card" class="value-table" v-model="tableType" @tab-click="tableTypeChange">
-          <el-tab-pane label="归并值" name="1">
-            <hite-static-table
-              :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
-              :config="tableConfig"
-              @sortChange="sortChange"
-              v-if="showTable && tableType == '1'"
-            >
-            </hite-static-table>
-          </el-tab-pane>
-          <el-tab-pane label="实际值" name="2">
-            <hite-static-table
-              :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
-              :config="tableConfig"
-              @sortChange="sortChange"
-              v-if="showTable && tableType == '2'"
-            >
-            </hite-static-table>
-          </el-tab-pane>
-        </el-tabs>
-      </div>
-      <div class="pagination" v-show="pageCopy / tableConfig.pageSize > 1 ">
-        <el-pagination
-          @size-change="multiHandleSizeChange"
-          @current-change="multiHandleCurrentChange"
-          :current-page.sync="tableConfig.pageNum"
-          :page-sizes="pageSizes"
-          :page-size="tableConfig.pageSize"
-          layout="total, sizes, prev, pager, next"
-          :total="tableConfig.total"
-          popper-class="select_bottom"
-        >
-        </el-pagination>
+        <div class="wd-table-content" ref="wd-table-content">
+          <el-tabs type="card" class="value-table" v-model="tableType" @tab-click="tableTypeChange">
+            <el-tab-pane label="归并值" name="1">
+              <hite-static-table
+                :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+                :config="tableConfig"
+                @sortChange="sortChange"
+                v-if="showTable && tableType == '1'"
+              >
+              </hite-static-table>
+            </el-tab-pane>
+            <el-tab-pane label="实际值" name="2">
+              <hite-static-table
+                :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+                :config="tableConfig"
+                @sortChange="sortChange"
+                v-if="showTable && tableType == '2'"
+              >
+              </hite-static-table>
+            </el-tab-pane>
+          </el-tabs>
+        </div>
+        <div class="pagination" v-show="pageCopy / tableConfig.pageSize > 1 ">
+          <el-pagination
+            @size-change="multiHandleSizeChange"
+            @current-change="multiHandleCurrentChange"
+            :current-page.sync="tableConfig.pageNum"
+            :page-sizes="pageSizes"
+            :page-size="tableConfig.pageSize"
+            layout="total, sizes, prev, pager, next"
+            :total="tableConfig.total"
+            popper-class="select_bottom"
+          >
+          </el-pagination>
+        </div>
       </div>
     </div>
+    <no-data v-if="!((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -63,11 +66,13 @@
    import utils from '@/utils/utils.js'
    import errNotice from "@/app/home/components/err-notice/index.vue"
    import { pageSizes } from '@/app/home/common/index.js'
+   import noData from "@/app/home/components/no-data"
 
    export default {
     name: 'lineChart',
     components: {
-      errNotice
+      errNotice,
+      noData
     },
     props: {
       settingData: {
@@ -152,7 +157,6 @@
             if(!this.form || this.form.length === 0) {
               return
             }
-            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             let xAxisArr = []
             const yAxisOptions = []
             const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -426,6 +430,7 @@
               toolbox: {
                 itemGap: 0,
                 itemSize: 32,
+                showTitle: false,
                 feature: {
                   my24h: {
                     show: true,
@@ -551,8 +556,11 @@
               yAxis: yAxisOptions,
               series: seriesData
             };
-            this.myChart.setOption(this.options, true)
-            this.isBeeper = true
+            this.$nextTick(() => {
+              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+              this.myChart.setOption(this.options, true)
+              this.isBeeper = true
+            })
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -915,7 +923,9 @@
             this.options.xAxis.data = xAxisArr
             this.options.yAxis = yAxisOptions
             this.options.seriesData = seriesData
-            this.myChart.setOption(this.options, true)
+            this.$nextTick(() => {
+              this.myChart.setOption(this.options, true)
+            })
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -927,12 +937,10 @@
         }
         this.lineTableLock = true
         this.lineTable = 'line'
-        this.$nextTick(() => {
-          this.repaitChart().then(() => {
-            this.lineTableLock = false
-          }).catch(err => {
-            this.lineTableLock = false
-          })
+        this.repaitChart().then(() => {
+          this.lineTableLock = false
+        }).catch(err => {
+          this.lineTableLock = false
         })
       },
       repaitTable() {
@@ -1110,7 +1118,7 @@
       },
       resize() {
         this.$nextTick(() => {
-          this.myChart && this.myChart.resize()
+          this.lineTable == 'line' && this.form && this.form.length > 0 && this.myChart && this.myChart.resize()
         })
       }
     },

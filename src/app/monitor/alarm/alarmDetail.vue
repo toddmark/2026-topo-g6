@@ -197,7 +197,7 @@
                   >
                   </el-input>
                 </hite-form-item>
-                <hite-form-item label="属性" v-else>
+                <hite-form-item label="指标项" v-else>
                   <hite-static-table
                     ref="indicatorItemTable"
                     :value="indicatorItemPage"

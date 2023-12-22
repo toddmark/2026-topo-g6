@@ -32,7 +32,7 @@ export default {
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
           { name: "indicatorLabel", label: "指标名称", width:100, type:"router", router: {name: "metricsDetail", params: [{ paramKey: 'selectClass',  key: "resourceClass"} , { paramKey: 'id', key: "indicatorId"}]}},
           { name: "alarmTime", label: "告警时间", type: Date, width:160, widthFixed: true},
-          { name: "duration", label: "持续时长", width:125, widthFixed: true, search: false, sortable: false },
+          { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80},
           { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, sortable: false, width:120, widthFixed: true}],
