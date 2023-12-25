@@ -18,7 +18,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button permission="monitor:motype:add" @click="saveMoType">保存</hite-button>
+          <hite-button @click="saveMoType">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <div class="tab-content">

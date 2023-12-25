@@ -175,14 +175,11 @@ export default {
         type: 0,
         oid: "",
         restoreCondition: [],
-        alarmLevel: "5",
+        alarmLevel: 3,
       },
       ips: [],
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
-        alarmLevel: [
-          { required: true, message: "不能为空", trigger: "change" },
-        ],
       },
       snmpOptions: [
         {
