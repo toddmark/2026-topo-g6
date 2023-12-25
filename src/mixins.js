@@ -561,35 +561,7 @@ Vue.mixin({
       }
     },
     __parseColumnType(column) {
-      let type = column.type;
-      if (column.dataType != null) {
-        type = column.dataType;
-      }
-      if (type == null) {
-        return null;
-      }
-      type = (type + "").toUpperCase();
-      console.log(column)
-      switch (type) {
-        case 'IP':
-          return 'IP';
-        case 'NUMBER':
-        case 'INTEGER':
-        case 'LONG':
-        case 'FLOAT':
-        case 'DOUBLE':
-          return 'NUMBER';
-        case 'META':
-          return 'META';
-        case 'TIMESTAMP':
-        case 'DATE':
-        case 'TIME':
-          return "DATE";
-        case 'ENUM':
-          return "ENUM";
-        default:
-          return null;
-      }
+      return filterUtils.__parseColumnType(column);
     },
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);

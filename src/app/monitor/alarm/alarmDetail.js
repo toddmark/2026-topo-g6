@@ -84,8 +84,12 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart },
-            { label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart }
+            { label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide:true, validate: (row, index) => {
+              return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+            }},
+            { label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide:true, validate: (row, index) => {
+              return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+            }}
           ]
         },
         sort: { column: 'value', order: 'desc' },
@@ -200,6 +204,7 @@ export default {
                 indicatorLabel: res.data.label,
                 itemName: indicatorItemName,
                 itemLabel: indicatorItem.label,
+                dataType: indicatorItem.dataType,
                 value: indicatorItemValue,
                 unit: indicatorItem.unit,
                 keyValue: this.form.indicatorKey

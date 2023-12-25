@@ -30,14 +30,14 @@
             </div>
             <!-- 比较符 -->
             <div style="width:140px;" :class="{ 'left-border': showHeader }">
-              <template v-if="!readonly">{{ data.type }}
-                <hite-select v-if="data.type === 'NUMBER'" :enum="'number_comparison'">
+              <template v-if="!readonly">
+                <hite-select v-if="data.type === 'NUMBER'" :enum="'number_comparison'" first>
                 </hite-select>
-                <hite-select v-else-if="data.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'">
+                <hite-select v-else-if="data.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'" first>
                 </hite-select>
-                <hite-select v-else-if="data.type === 'META'" v-model="data.comparison" :enum="'meta_comparison'">
+                <hite-select v-else-if="data.type === 'META'" v-model="data.comparison" :enum="'meta_comparison'" first>
                 </hite-select>
-                <hite-select v-else v-model="data.comparison" :enum="'system_comparison'">
+                <hite-select v-else v-model="data.comparison" :enum="'system_comparison'" first>
                 </hite-select>
               </template>
               <hite-enum v-model="data.comparison" enum="system_comparison" v-else></hite-enum>

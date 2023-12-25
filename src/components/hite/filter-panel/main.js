@@ -124,7 +124,7 @@ export default {
       if (data.filters == null) {
         data.filters = [];
       }
-      data.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND", index: index, level: level + 1, filters: [] });
+      data.filters.push({ column: "", comparison: "", params: "", condition: "AND", index: index, level: level + 1, filters: [] });
     },
     deleteFilter(node, data) {
       if (this.levelData[data.level].includes(data.index)) {
