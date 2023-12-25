@@ -369,24 +369,14 @@ export default {
       } else {
         e.cancelBubble = true
       }
+      let parent = data == null? "Asset":data.name;
       if(this.originalData !== JSON.stringify(this.asset)) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => { 
-          this.tempForm = {
-            name: "",
-            label: "",
-            parent: data.name,
-            template: "ASSET",
-            icon: "",
-            description: "",
-            flag: "1",
-            children: [],
-          }
-          this.dialogAddVisible = true
-          this.toAdd = true
+        }).then(() => {
+          this.newTypeOpen(parent);
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -397,10 +387,14 @@ export default {
           // })     
         })
       } else {
+        this.newTypeOpen(parent);
+      }
+    },
+    newTypeOpen(parent){
         this.tempForm = {
           name: "",
           label: "",
-          parent: data.name,
+          parent: parent,
           template: "ASSET",
           icon: "",
           description: "",
@@ -410,7 +404,6 @@ export default {
         }
         this.dialogAddVisible = true
         this.toAdd = true
-      }
     },
     delMoTypeNode(e, data, node) {
       if (e.stopPropagation) {

@@ -3,9 +3,11 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px">
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
+          <hite-input placeholder="请输入关键字" v-model="filterText" style="flex: 1; height: 32px">
           </hite-input>
+          <div class="btn-wrapper" title="新增">
+            <hite-button icon="&#xe623;" @click="newMoTypeNode"></hite-button>
+          </div>
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
@@ -16,7 +18,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" permission="monitor:motype:add" @click="saveMoType">保存</hite-button>
+          <hite-button permission="monitor:motype:add" @click="saveMoType">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <div class="tab-content">
@@ -405,6 +407,18 @@
   }
 
 
+  .btn-wrapper {
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      line-height: 32px;
+      border: 1px solid var(--basic-border-color);
+      background: rgba(199, 208, 229, 0.1);
+      border-radius: 4px 4px 4px 4px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
   .right-flexible-wrapper {
     .left-tab {
       display: flex;
@@ -566,4 +580,5 @@
   margin-right: 24px;
   flex: 1;
   overflow: auto;
-}</style>
+}
+</style>
