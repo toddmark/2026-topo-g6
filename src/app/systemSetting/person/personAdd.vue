@@ -170,8 +170,8 @@
           align-items: center;
         }
         .avater-img {
-          width: 80px;
-          height: 80px;
+          width: 69px;
+          height: 69px;
           border: 1px solid #495778;
           border-radius: 8px;
           background: #222631;
