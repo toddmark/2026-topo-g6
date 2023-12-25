@@ -8,18 +8,13 @@
         </div>
       </div>
     </div>
-    <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
+    <hite-dialog title="选择资源" width="75%" top="9vh" :visible.sync="resourceFormVisible" @close="closeResourceDialog">
       <div class="dialog-wrapper">
-        <hite-form :model="resource.config" label-position="left" label-width="80px" ref="resourceForm"
-          class="dialog-form">
-          <hite-row>
-            <hite-form-item label="选择资源" prop="resourceId">
-              <hite-main-table ref="resourceTable" v-if="resourceFormVisible" :searchBar="false" v-model="resource.config"
-                :page="resource.page" @load="loadResourcePage">
-              </hite-main-table>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
+        <div class="dialog-table">
+          <hite-main-table ref="resourceTable" v-if="resourceFormVisible" v-model="resource.config" :page="resource.page"
+            @load="loadResourcePage">
+          </hite-main-table>
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeResourceDialog">取消</hite-button>
@@ -44,6 +39,10 @@ export default {
     readonlys: {
       type: Array,
       default: () => ([false, false, false, false])
+    },
+    meta: {
+      type: String,
+      default: "Resource"
     },
   },
   data() {
@@ -79,7 +78,7 @@ export default {
   },
   methods: {
     loadResourcePage(config) {
-      const meta = 'Resource'
+      const { meta } = this;
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
 
       if (formName == null || formName == "") {
