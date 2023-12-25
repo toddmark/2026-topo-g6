@@ -107,6 +107,22 @@ export default {
           } else if(valueItem.label == null || valueItem.label == '') {
             callback(new Error('有参数名称漏填！'));
             break;
+          } else {
+            var numReg = /^[a-zA-Z0-9_]+$/
+            var numRe = new RegExp(numReg)
+            if (!numRe.test(valueItem.name)) {
+              callback(new Error('标识必须为英文、下划线或数字'));
+              break;
+            }
+            if(!/^[a-zA-Z]/.test(valueItem.name)) {
+              callback(new Error('标识必须以字母开头'));
+              break;
+            }
+            if (valueItem.name.length < 3 || valueItem.name.length > 20) {
+              callback(new Error('标识长度是3-20位'));
+              break;
+            }
+            callback();
           }
         }
       }

@@ -18,6 +18,24 @@ export default {
     toolsDialog,
   },
   data() {
+    const checkName = (rule, value, callback) => {
+      if (value === null || value === '') {
+        callback(new Error('请输入程序标识'));
+      } else {
+        var numReg = /^[a-zA-Z0-9_]+$/
+        var numRe = new RegExp(numReg)
+        if (!numRe.test(value)) {
+          callback(new Error('标识必须为英文、下划线或数字'));
+        }
+        if(!/^[a-zA-Z]/.test(value)) {
+          callback(new Error('标识必须以字母开头'));
+        }
+        if (value.length < 3 || value.length > 20) {
+          callback(new Error('标识长度是3-20位'));
+        }
+        callback();
+      }
+    }
     return {
       root: "",
       properties: {},
@@ -51,7 +69,7 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, validator: checkName, trigger: 'blur' }
         ],
         type: [
           { required: true, message: '不能为空', trigger: 'blur' }
