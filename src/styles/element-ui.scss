@@ -48,6 +48,10 @@
     border: 1px solid var(--date-editor-border-color);
     height: 32px;
   }
+  &.is-disabled.el-input__inner {
+    background-color: var(--input__inner-disabled-bg);
+    color: var(--date-picker-range-disabled-color);
+  }
   .el-range-input {
     font-size: 14px;
   }
@@ -62,6 +66,13 @@
   .el-range-input {
     color: var(--basic-font-color);
     background: var(--date-editor-bg);
+  }
+}
+
+.el-range-editor {
+  &.is-disabled input {
+    background-color: var(--input__inner-disabled-bg);
+    color: var(--date-picker-range-disabled-color);
   }
 }
 
