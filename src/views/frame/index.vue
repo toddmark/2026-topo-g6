@@ -1,5 +1,5 @@
 <template>
-  <el-container style="padding: 0" class="app flex-col">
+  <el-container style="padding: 0" class="app">
     <el-header class="app_header" style="padding: 0; height: 48px;">
       <div class="header-main">
         <div class="header_logo">
@@ -34,7 +34,7 @@
       <el-main class="right_main_section">
         <el-container style="padding: 0; height: 100%;">
           <el-header style="padding: 0px 0px; height: auto;">
-            <div class="breadcrumb-nav flex-row">
+            <div class="breadcrumb-nav">
               <div class="menu-switch" @click="closeLeft">
                 <svg-icon
                   :icon-class="showLeft? 'menu-drawer-pinch': 'menu-drawer-unfold'"
@@ -88,6 +88,8 @@
 // @import "@/styles/index.scss";
 
 .app {
+  display: flex;
+  flex-direction: column;
   .app_header {
     // width: 100%;
     background: var(--head-menu-bg);
@@ -150,6 +152,8 @@
     border-bottom: 1px solid var(--breadcrumb-nav-bg-border-color);
     display: flex;
     align-items: center;
+    flex-direction: row;
+
     .menu-switch {
       width: 36px;
       height: 36px;

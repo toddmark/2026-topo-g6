@@ -1028,6 +1028,8 @@
 
 // ####### element菜单组件样式开始 ##########
 .left_menu {
+  display: flex;
+  flex-direction: column;
   background-color: transparent;
   border-right: 0 none;
 

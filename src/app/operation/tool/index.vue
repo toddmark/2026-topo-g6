@@ -19,11 +19,11 @@
           <el-col :span="6" v-for="(tool, index) in tools" :key="index" v-on:click.native="() => onClick(tool.name)"
             v-on:dblclick.native="() => openAct(tool, index)">
             <el-card :class="tool.name == currentTool ? 'card_select' : 'card'">
-              <div class="box_13 flex-row justify-between">
+              <div class="box_13 flex-row-justify-between">
                 <div class="section_5 flex-col">
                   <svg-icon style="width: 54px; height: 54px; margin: 5px" :icon-class="tool.icon"></svg-icon>
                 </div>
-                <div class="text-wrapper_2 flex-col justify-between">
+                <div class="text-wrapper_2 flex-col-justify-between">
                   <span class="text_24">{{ tool.label }}</span>
                   <span class="text_25">{{ tool.description }}</span>
                 </div>
@@ -133,6 +133,23 @@
     text-align: left;
     line-height: 22px;
     margin-top: 6px;
+  }
+
+  .flex-row-justify-between {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .flex-col-justify-between {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .flex-col {
+    display: flex;
+    flex-direction: column;
   }
 }
 </style>

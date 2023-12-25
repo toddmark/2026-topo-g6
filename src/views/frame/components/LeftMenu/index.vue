@@ -1,6 +1,6 @@
 <template>
   <div style="height: 100%; overflow-y: auto; overflow-x: hidden; padding-top: 7px; padding-bottom: 7px;">
-    <el-menu class="left_menu flex-col" :show-timeout="200"
+    <el-menu class="left_menu" :show-timeout="200"
       :default-active="activeName" :collapse="false" ref="leftMenu">
       <template v-for="item in items">
         <left-item :key="item.name" :base-path="basePath" :activeName="activeName" :item="item" v-if="isShow" :level="2" :openSubMenu="openSubMenu"/>

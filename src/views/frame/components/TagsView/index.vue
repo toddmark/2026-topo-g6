@@ -507,7 +507,7 @@ export default {
         .icon-item {
           font-size: 12px;
           font-weight: 400;
-          color: var(--basic-font-color);
+          color: var(--pagination-color);
           // line-height: 24px;
           vertical-align: middle;
           width: 16px;
