@@ -35,6 +35,8 @@
                 </hite-select>
                 <hite-select v-else-if="data.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'">
                 </hite-select>
+                <hite-select v-else-if="data.type === 'META'" v-model="data.comparison" :enum="'meta_comparison'">
+                </hite-select>
                 <hite-select v-else v-model="data.comparison" :enum="'system_comparison'">
                 </hite-select>
               </template>
