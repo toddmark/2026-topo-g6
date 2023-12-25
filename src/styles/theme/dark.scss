@@ -205,6 +205,12 @@ body.dark {
   --operation-tool-card-label-color: #FFFFFF;
   --operation-tool-card-description-color: rgba(255,255,255,0.8);
 
+  //* vcrontab tabs
+  --vcrontab-el-tabs__item-color: rgba(255,255,255,0.6);
+  --vcrontab-el-tabs__item-active-color: #ffffff;
+  --vcrontab-el-tabs__item-active-after-color: #147BF4;
+  --vcrontab-popup-result-bg-color: #424753;
+
   //* 面板
   --memory-progress-outer-bg: #5B606D;
   --alarm-alarm-item-body-content-bg: #343844;

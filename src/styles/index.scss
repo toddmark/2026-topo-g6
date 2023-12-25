@@ -584,3 +584,13 @@ aside {
     }
   }
 }
+
+//* cronTab dialog
+.cronTab-dialog {
+  .el-dialog {
+    border-radius: 8px;
+  }
+  .el-dialog__body {
+    border-radius: 0 0 8px 8px;
+  }
+}

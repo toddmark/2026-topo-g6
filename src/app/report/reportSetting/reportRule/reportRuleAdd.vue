@@ -173,7 +173,7 @@
         <hite-button type="primary" @click="confirmReportTemplate">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="定时设置" :visible.sync="cronPopover" width="815px" height="80%">
+    <hite-dialog class="cronTab-dialog" title="定时设置" :visible.sync="cronPopover" width="815px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab" :hideComponent="['year']"></vcrontab>
@@ -208,75 +208,8 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-  }
-  .cron-tab {
-    color: var(--basic-font-color);
-    ::v-deep {
-      .el-tabs--border-card {
-        border: 0 none;
-      }
-      .el-radio__label {
-        color: var(--basic-font-color);
-        padding-left: 4px;
-      }
-      .el-radio__input.is-checked + .el-radio__label {
-        color: var(--basic-font-color);
-      }
-      .el-input__inner {
-        background-color: transparent;
-        color: #909399;
-      }
-      .el-tabs__header {
-        background: #2C303B;
-        border-bottom: 1px solid #495778;
-        margin-bottom: 0;
-        .el-tabs__item {
-          background: transparent;
-          margin-left: 0 !important;
-          border-bottom: 1px solid #495778;
-          &:last-child {
-            flex: 1;
-          }
-          &.is-active {
-            background: transparent;
-            border: 1px solid #495778;
-            border-bottom: 1px solid #2C303B;
-            border-top: 2px solid #147BF4;
-            color: #fff;
-          }
-        }
-      }
-      .el-tabs__content {
-        background: #363A43;
-      }
-      .popup-main {
-        background: #363A43;
-        .popup-result {
-          border: 0 none;
-          background: #424753;
-          margin-top: 30px;
-          .title {
-            color: #fff;
-            background: transparent;
-            top: -30px;
-            left: 0;
-            margin: 0;
-            text-align: left;
-          }
-        }
-        table span {
-          background: #21242C;
-          border: 1px solid #495778;
-          border-radius: 2px;
-        }
-        .pop_btn {
-          text-align: right;
-          .el-button--warning {
-            background: #5F6B7A;
-            border: 1px solid #5F6B7A;
-          }
-        }
-      }
+    .dialog-table {
+      padding: 16px 0 0;
     }
   }
 

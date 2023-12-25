@@ -1,6 +1,6 @@
 import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
-import vcrontab from "vcrontab";
+import vcrontab from '@/components/element-admin/Crontab';
 
 export default {
   name: 'reportRuleEdit',
