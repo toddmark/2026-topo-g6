@@ -47,7 +47,7 @@
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div v-if="visitedViews.length > 1" :id="'cm' + customMenuId" class="custom-menu">
+    <div v-if="visitedViews.length >= 1" :id="'cm' + customMenuId" class="custom-menu">
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -331,6 +331,9 @@ export default {
     },
     hideCustomMenu() {
       let _menu = document.querySelector('#cm'+this.customMenuId);
+      if(_menu == null) {
+        return
+      }
       _menu.style.display = "none";
     },
     isActive(path) {
@@ -408,6 +411,9 @@ export default {
       // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
       // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
       let _menu = document.querySelector('#cm'+this.customMenuId);
+      if(_menu == null) {
+        return
+      }
       _menu.style.display = "block";
       // _menu.style.left = e.clientX + scrollLeft + 'px';
       // _menu.style.top = e.clientY + scrollTop + 'px';
