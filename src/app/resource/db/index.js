@@ -35,6 +35,7 @@ export default {
   },
   data() {
     return {
+      filterText:"",
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       tableLoaded: false,
@@ -220,7 +221,11 @@ export default {
       }).catch(err => {
         this.$message.error("删除失败:" + err);
       })
-    }
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
+    },
   },
   watch: {
     current(val) {
@@ -254,6 +259,9 @@ export default {
           })
         }
       });
+    },
+    filterText(val) {
+      this.$refs.tree.filter(val);
     },
   }
 };

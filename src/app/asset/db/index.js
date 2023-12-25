@@ -32,6 +32,7 @@ export default {
   },
   data() {
     return {
+      filterText:"",
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       currentNode: null,
@@ -246,7 +247,11 @@ export default {
       }).catch(err => {
         this.$error("同步失败", err);
       })
-    }
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
+    },
   },
   watch: {
     'currentNode.name': {
@@ -276,6 +281,9 @@ export default {
           }
         });
       }
+    },
+    filterText(val) {
+      this.$refs.tree.filter(val);
     },
   }
 };

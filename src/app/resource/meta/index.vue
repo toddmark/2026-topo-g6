@@ -49,7 +49,7 @@
                                     <hite-form-item label="类型图标">
                                       <div class="avater">
                                         <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
-                                          :category="'meta.' + meta.name">
+                                          :category="'meta.' + meta.name" :auto-commit="true">
                                           <template #blank>
                                             <svg-icon icon-class="close-white"
                                               style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
