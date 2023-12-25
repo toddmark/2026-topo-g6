@@ -504,26 +504,6 @@
 }
 </style>
 <style lang="scss">
-.online-cascader {
-  .el-cascader-panel {
-    .el-cascader-menu {
-      .el-cascader-menu__list {
-        .el-cascader-node {
-          padding-left: 20px;
-          padding-right: 20px;
-
-          .el-cascader-node__prefix {
-            left: 3px;
-          }
-
-          .el-cascader-node__label {
-            // padding: 0 10px;
-          }
-        }
-      }
-    }
-  }
-}
 
 .rule-select {
   .urgency {

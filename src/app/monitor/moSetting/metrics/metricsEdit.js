@@ -213,6 +213,15 @@ export default {
               })
               return false
             }
+            if(val.dataType == 'enum') {
+              if(val.dict == null || val.dict == '') {
+                this.$message({
+                  message: '有枚举值漏选',
+                  type: 'warning',
+                })
+                return false
+              }
+            }
             if(val.label == null || val.label == '') {
               val.label = val.name
             }

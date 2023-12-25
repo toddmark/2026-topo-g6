@@ -10,7 +10,6 @@
       :props="cascaderProps"
       :show-all-levels="true"
       @change="valuesChange"
-      popper-class="online-cascader"
     >
       <template slot-scope="{ data }">
         <span>{{ data.label != null && data.label != ''? data.label.slice(1, data.label.length - 1): '' }}</span>
@@ -88,7 +87,7 @@ export default {
               label: '[' + i.label + ']',
               value: i[this.indicatorKey],
               params: i,
-              children: i.items && i.items.length > 0? i.items.filter(im => im.isPerformance).map(item => ({
+              children: i.items && i.items.length > 0? i.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').map(item => ({
                 label: '[' + item.label + ']',
                 value: item[this.indicatorItemKey],
                 params: item
@@ -121,28 +120,4 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-.indicator-select {
-  .online-cascader {
-    ::v-deep {
-      .el-cascader-panel {
-        .el-cascader-menu {
-          .el-cascader-menu__list {
-            .el-cascader-node {
-              padding-left: 20px;
-              padding-right: 20px;
-              .el-cascader-node__prefix {
-                left: 3px;
-              }
-              .el-cascader-node__label {
-                // padding: 0 10px;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-</style>
 
