@@ -1,3 +1,5 @@
+import { getSubTitle } from "../utils/tagsView";
+
 const tagsView = {
   namespaced: true,
   state: {
@@ -9,7 +11,8 @@ const tagsView = {
       if (state.visitedViews.some(v => v.path === view.path)) {
         return
       }
-      state.visitedViews.push(Object.assign({}, view, {title: view.title || 'NO-NAME'}))
+      const title = view.title || 'NO-NAME';
+      state.visitedViews.push(Object.assign({}, view, {title, subTitle: ""}))
       // if(state.visitedViews.length === 0){
       //   state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
       // }else{
@@ -77,16 +80,15 @@ const tagsView = {
     DEL_ALL_VISITED_VIEWS: state => {
       state.visitedViews = []
     },
-    DEL_ALL_CACHED_VIEWS: state => {
-      state.cachedViews = []
-    },
     UPDATE_VISITED_VIEW: (state, view) => {
-      for (let v of state.visitedViews) {
-        if (v.path === view.path) {
-          v = Object.assign(v, view)
-          break
-        }
-      }
+      const updatingView = state.visitedViews.find((visitedView) => {
+        return visitedView.path === view.path;
+      });
+
+      if (!updatingView) return;
+
+      const subTitle = getSubTitle({ view });
+      Object.assign(updatingView, view, { subTitle });
     },
     REFRESH_SELECTED_TAG: (state, view) => {
       state.visitedViews.forEach((element,index) => {

@@ -1,6 +1,7 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
+import { debounce } from "lodash";
 export default {
   name: 'accountEdit',
   data() {
@@ -111,6 +112,18 @@ export default {
       pagePerson: [],
       initialData: null
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.getData()

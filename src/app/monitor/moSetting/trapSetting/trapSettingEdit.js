@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import { debounce } from "lodash";
 
 export default {
   name: 'trapSettingEdit',
@@ -68,6 +69,18 @@ export default {
       showfilterPanel: true,
       initialData: null
     }
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.id = this.$route.params.id

@@ -91,7 +91,7 @@
     },
     methods: {
       tooltipMouseEnter(e) {
-        const wrappedElement = e.target;
+        const wrappedElement = e.currentTarget;
         const range = document.createRange();
         range.setStart(wrappedElement, 0);
         range.setEnd(wrappedElement, wrappedElement.childNodes.length);

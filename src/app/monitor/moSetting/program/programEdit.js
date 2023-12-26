@@ -7,6 +7,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "./protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "./protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { debounce } from "lodash";
 
 export default {
   name: 'programEdit',
@@ -101,6 +102,18 @@ export default {
   computed: {
     ifShowTestBtn() {
       return isShowTestBtn(this.form.type);
+    },
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   created() {

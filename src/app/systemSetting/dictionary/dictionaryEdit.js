@@ -1,4 +1,5 @@
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
+import { debounce } from "lodash";
 
 export default {
   name: 'dictionaryEdit',
@@ -80,6 +81,18 @@ export default {
       },
       initialData: null
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.name = this.$route.params.name

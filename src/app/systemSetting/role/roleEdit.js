@@ -3,6 +3,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import { debounce } from "lodash";
 
 export default {
   name: 'roleEdit',
@@ -96,6 +97,18 @@ export default {
       rowPermissionType: 'menu',
       initialData: null
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.menuRowPermission = rowPermission;

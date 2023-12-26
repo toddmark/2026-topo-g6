@@ -157,6 +157,7 @@
 import { syslogLevel, syslogType } from "./constant";
 import conditionTableVue from "./conditionTable.vue";
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
+import { debounce } from "lodash";
 
 export default {
   name: "syslogSettingAddOrEdit",
@@ -195,6 +196,19 @@ export default {
       syslogType,
       preview: false,
     };
+  },
+
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
 
   mounted() {

@@ -190,6 +190,9 @@ Vue.mixin({
         }
       }
     },
+    $updateVisitedView(view) {
+      this.$store.dispatch("tagsView/updateVisitedView", view);
+    },
     $refreshPage(view) {
       let to = this.$route;
       let root = this.$root;

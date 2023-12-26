@@ -1,6 +1,7 @@
 import scriptService from "@/api/discovery/scriptService.js";
 import editor from "vue2-ace-editor";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import { debounce } from "lodash";
 
 export default {
   props: {
@@ -35,6 +36,18 @@ export default {
         script: [{ required: true, message: "不能为空", trigger: "blur" }]
       }
     }
+  },
+  watch: {
+    "discovery.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   methods: {
     goBack(){

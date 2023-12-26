@@ -4,6 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
 import { protocol2Name, isShowTestBtn, snmp2SnmpVersion } from "./utils/config";
+import { debounce } from "lodash";
 
 export default {
   name: 'visitKeyEdit',
@@ -114,7 +115,17 @@ export default {
           }
         }
       }
-    }
+    },
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   methods: {
     getData() {

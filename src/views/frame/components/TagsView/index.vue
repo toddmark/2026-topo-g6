@@ -19,9 +19,15 @@
         :key="tag.fullPath"
         @contextmenu.prevent="openMenu(tag, $event)"
       >
-        <span class="tab-title" @click="changeTopNav(tag)">
-          <span class="tab-item-title">{{ tag.title }}</span>
-        </span>
+        <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
+          <span class="tab-title" @click="changeTopNav(tag)">
+            <span class="tab-item-title">{{ tag.title }}</span>
+            <template v-if="tag.subTitle">
+              <span class="tab-item-title tab-item-divide" key="divide">-</span>
+              <span class="tab-item-title tab-item-subTitle" key="subTitle">{{ tag.subTitle }}</span>
+            </template>
+          </span>
+        </hite-tooltip>
         <div class="tab-item-btns">
           <!-- <span
             class="tab-item-btn"
@@ -58,6 +64,7 @@
 <script>
 import vuedraggable from "vuedraggable";
 import { requestFullScreen, randomName } from "@/utils";
+import { getString } from "@/utils/index";
 
 export default {
   components: {
@@ -423,6 +430,16 @@ export default {
     closeMenu() {
       this.visible = false;
     },
+    getTabText({ title, subTitle }) {
+      const titleList = [];
+      title = getString(title).trim();
+      subTitle = getString(subTitle).trim();
+
+      title && titleList.push(title);
+      subTitle && titleList.push(subTitle);
+
+      return titleList.join("-");
+    },
   },
 };
 </script>
@@ -484,7 +501,7 @@ export default {
       justify-content: center;
       border-radius: 4px;
       .tab-title {
-        display: inline-block;
+        display: inline-flex;
         padding-left: 16px;
         padding-right: 6px;
         cursor: pointer;
@@ -497,6 +514,11 @@ export default {
         color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
+      }
+      .tab-item-subTitle {
+        max-width: 56px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .tab-item-btns {
         // display: inline-block;

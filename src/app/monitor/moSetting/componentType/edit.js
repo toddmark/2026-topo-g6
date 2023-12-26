@@ -1,6 +1,7 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import imgSetting from '@/app/components/imgSetting';
 import enumSelect from '@/app/components/enum/select';
+import { debounce } from "lodash";
 
 export default {
   name: 'componentTypeEdit',
@@ -90,6 +91,18 @@ export default {
       propDetailData: {},
       initialData: null
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.name = this.$route.params.name

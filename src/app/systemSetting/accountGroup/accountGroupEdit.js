@@ -1,6 +1,7 @@
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
 import accountService from "@/api/systemSetting/account/accountService";
 import roleService from "@/api/systemSetting/role/roleService";
+import { debounce } from "lodash";
 export default {
   name: 'accountGroupEdit',
   data() {
@@ -118,6 +119,16 @@ export default {
       handler() {
         this.changeShowAccountWarning();
       }
+    },
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     }
   },
   created() {

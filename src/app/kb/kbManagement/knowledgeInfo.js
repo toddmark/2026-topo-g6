@@ -5,6 +5,7 @@ import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
 import { getObject } from "@/utils/index";
+import { debounce } from "lodash";
 
 const parseParam = (value) => {
   return value != null && value >= 0 ? parseInt(value) : null
@@ -69,6 +70,18 @@ export default {
     // 是否是详情只读模式
     ifDetailMode() {
       return this.routeName.includes("Detail");
+    },
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   created() {

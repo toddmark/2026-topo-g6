@@ -141,6 +141,10 @@ export function getObject(data, defaultValue = {}) {
   return isObject(data) ? data : defaultValue;
 }
 
+export function getString(data, defaultValue = "") {
+  return typeof data === "string" ? data : defaultValue;
+}
+
 /**
  * @param {Array} actual
  * @returns {Array}

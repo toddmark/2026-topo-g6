@@ -39,6 +39,7 @@
     "js-cookie": "2.2.0",
     "jsonlint": "1.6.3",
     "jszip": "3.2.1",
+    "lodash": "^4.17.21",
     "lottie": "^0.0.1",
     "lottie-web": "^5.12.2",
     "moment": "^2.29.4",
