@@ -184,7 +184,8 @@ export default {
         if(res.status == 200) {
           this.dashboardList = res.data
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
       })
     },
@@ -194,7 +195,8 @@ export default {
           this.widgetPage = res.data.rows
           this.widgetTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -239,7 +241,8 @@ export default {
           }
           this.beChanged = false
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

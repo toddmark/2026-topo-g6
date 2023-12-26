@@ -17,39 +17,34 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="发现规则">
+                    <hite-form-item label="规则名称">
                       <hite-link :border="true" @click="record.param.visible = true">{{ record.planName }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="时间">
-                      <hite-row>
-                        <hite-col :span="11">
-                          <hite-show-time v-model="record.startTime"></hite-show-time>
-                        </hite-col>
-                        <hite-col :span="2" style="text-align:center"><span> 至</span></hite-col>
-                        <hite-col :span="11">
-                          <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
-                        </hite-col>
-                      </hite-row>
+                    <hite-form-item label="执行人">
+                      <el-input v-model="record.operator" disabled></el-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-row>
-                      <hite-col :span="12">
-                        <hite-form-item label="执行人">
-                          <el-input v-model="record.operator" disabled></el-input>
-                        </hite-form-item>
-                      </hite-col>
-                      <hite-col :span="12">
-                        <hite-form-item label="发现进度">
-                          <el-progress :text-inside="true" :stroke-width="18" :percentage="record.progress"
-                            :format="format" status="success" style="margin-top: 7px;"></el-progress>
-                        </hite-form-item>
-                      </hite-col>
-                    </hite-row>
+                    <hite-form-item label="开始时间">
+                      <hite-show-time v-model="record.startTime"></hite-show-time>      
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="发现进度">
+                      <hite-progress :stroke-width="18" :percentage="record.progress"
+                        :format="format" style="margin-top: 7px;"></hite-progress>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="结束时间">
+                      <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
+                    </hite-form-item>
                   </hite-col>
                 </hite-row>
               </main>

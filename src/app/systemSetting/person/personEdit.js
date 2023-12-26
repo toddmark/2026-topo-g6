@@ -100,7 +100,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -124,7 +125,8 @@ export default {
             }
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -185,7 +187,8 @@ export default {
               // this.$toPage({name: 'person'}, true)
               this.getData()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

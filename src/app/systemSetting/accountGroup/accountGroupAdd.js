@@ -129,7 +129,8 @@ export default {
           this.pageAccountAll = res.data.rows
           this.tableConfigAccountAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -139,7 +140,8 @@ export default {
           this.pageRoleAll = res.data.rows
           this.tableConfigRoleAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -313,7 +315,8 @@ export default {
             },
           }, true)
         } else {
-          this.$message.error(res.message)
+          // this.$message.error(res.message)
+          this.$errorTip(res.message)
         }
       })
     },

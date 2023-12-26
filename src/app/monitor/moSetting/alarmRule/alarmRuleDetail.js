@@ -71,12 +71,14 @@ export default {
               if(res.status == 200) {
                 this.columns = res.data.items
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           }
         } else if(res.status != 404) {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

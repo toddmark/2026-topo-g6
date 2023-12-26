@@ -250,18 +250,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="detectorLabel">
-                      <hite-input
-                        v-model="form.detectorLabel"
-                        readonly="readonly"
-                      ></hite-input>
+                      <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="指标名称" prop="indicatorLabel">
-                      <hite-input
-                        v-model="form.indicatorLabel"
-                        readonly="readonly"
-                      ></hite-input>
+                      <hite-link :border="true" @click="toMetricsDetail">{{ form.indicatorLabel }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -809,6 +803,11 @@
 
 <style lang="scss" scoped>
 .alarmDetail-container {
+  .input-span {
+    ::v-deep .el-input__inner {
+      cursor: pointer;
+    }
+  }
   .fishbone {
     display: flex;
     justify-content: center;

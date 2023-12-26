@@ -124,7 +124,8 @@ export default {
             this.form = { ...this.form, ...data };
             this.formBeforeEdit = JSON.stringify(this.form)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         });
     },
@@ -138,7 +139,8 @@ export default {
             resolve(res);
           } else {
             reject();
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(reject);
       });
@@ -155,7 +157,8 @@ export default {
               }
             });
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
     },
@@ -232,7 +235,8 @@ export default {
                 this.queryDetail(this.form.id);
               }
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

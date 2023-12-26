@@ -171,11 +171,13 @@ export default {
               this.selectedTemplate = res.data
               this.reportTemplateName = this.selectedTemplate.name
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

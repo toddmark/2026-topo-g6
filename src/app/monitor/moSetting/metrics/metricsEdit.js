@@ -133,7 +133,8 @@ export default {
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -264,7 +265,8 @@ export default {
               // this.$toPage({ name: 'metrics' }, true)
               this.getById()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

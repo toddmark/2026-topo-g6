@@ -262,7 +262,8 @@ export default {
             this.reportTemplateName = this.selectedTemplate.name
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -272,7 +273,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -315,7 +317,8 @@ export default {
                 });
                 this.getData()
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {

@@ -70,7 +70,8 @@ export default {
           this.alarmConfig.total = res.data.total;
           this.selectedData.count = res.data.total;
         } else {
-          this.$message.error("读取消息失败：" + res.message);
+          // this.$message.error("读取消息失败：" + res.message);
+          this.$errorTip("读取消息失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -81,7 +82,8 @@ export default {
       userService.readAllMessage().then(res => {
         if (res.status == 200) {
         } else {
-          this.$message.error("全部已读失败：" + res.message);
+          // this.$message.error("全部已读失败：" + res.message);
+          this.$errorTip("全部已读失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -155,7 +157,8 @@ export default {
           this.show = false;
           this.$toPage({name: 'alarmDetail', params: {id: row.messageId}})
         } else {
-          this.$message.error("已读消息失败：" + res.message);
+          // this.$message.error("已读消息失败：" + res.message);
+          this.$errorTip("已读消息失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {

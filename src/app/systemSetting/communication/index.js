@@ -60,7 +60,8 @@ export default {
             this.currId = this.communicationList[0].id
             this.getData(this.currId)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -98,10 +99,11 @@ export default {
                   type: 'success'
                 });
               } else {
-                this.$message({
-                  message: '保存失败：'+res.message,
-                  type: 'error'
-                });
+                // this.$message({
+                //   message: '保存失败：'+res.message,
+                //   type: 'error'
+                // });
+                this.$errorTip('保存失败：'+res.message);
               }
             })
           } else {
@@ -134,10 +136,11 @@ export default {
               } else {
                 // res.data 是发送成功/失败的标识，status只是代表请求成功
                 const message = res.status === 200 && !res.data ? "发送失败" : `发送失败：${res.message}`
-                this.$message({
-                  message,
-                  type: 'error'
-                });
+                // this.$message({
+                //   message,
+                //   type: 'error'
+                // });
+                this.$errorTip(message);
               }
             })
           } else {

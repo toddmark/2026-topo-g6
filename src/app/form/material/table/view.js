@@ -84,10 +84,12 @@ export default {
         this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
         this.tableHeight = "150px";
       } else {
-        this.$message.error("加载表单失败:" + res.message);
+        // this.$message.error("加载表单失败:" + res.message);
+        this.$errorTip("加载表单失败:" + res.message);
       }
     }).catch(err => {
-      this.$message.error("加载表单失败:" + err);
+      // this.$message.error("加载表单失败:" + err);
+      this.$errorTip("加载表单失败:" + err);
     })
   },
   watch: {
@@ -126,6 +128,7 @@ export default {
         this.saveAdd();
       }).catch(err => {
         this.$message.error("保存失败");
+        this.$errorTip("保存失败");
         console.log(err);
       })
     },
@@ -152,7 +155,8 @@ export default {
       this.$refs.edit_form.$validate().then(res => {
         this.saveEdit();
       }).catch(err => {
-        this.$message.error("保存失败");
+        // this.$message.error("保存失败");
+        this.$errorTip("保存失败");
         console.log(err);
       })
     },

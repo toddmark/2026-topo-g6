@@ -90,7 +90,8 @@ export default {
           this.indicatorPage = res.data.rows
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -138,7 +139,8 @@ export default {
                 }
               }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -164,7 +166,8 @@ export default {
           this.columns = res.data.items
           this.showfilterPanel = true
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.dialogIndicatorVisible = false

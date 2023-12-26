@@ -83,7 +83,8 @@ export default {
         if(res.status == 200) {
           this.form = res.data
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -191,7 +192,8 @@ export default {
           this.ipDesignForm.range = ''
           this.getIpDesign()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     }

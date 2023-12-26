@@ -135,7 +135,8 @@ export default {
           this.pagePerson = res.data.rows
           this.tableConfigPerson.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -164,7 +165,8 @@ export default {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -288,7 +290,8 @@ export default {
               },
             }, true)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       })

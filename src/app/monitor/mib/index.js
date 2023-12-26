@@ -267,7 +267,8 @@ export default {
               }
               this.originCategory = this.form.category
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else { // 文件夹和叶子节点
@@ -279,7 +280,8 @@ export default {
                 this.form.enumList = JSON.parse(this.form.enumList)
               }
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         }
@@ -482,7 +484,8 @@ export default {
                   this.originCategory = null
                 }
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {
@@ -531,7 +534,8 @@ export default {
                 this.$refs.mibTree.reload()
                 this.dialogImportVisible = false
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {
@@ -586,7 +590,8 @@ export default {
             this.visitKeyPage = res.data.rows;
             this.visitKeyTableConfig.total = res.data.total;
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },

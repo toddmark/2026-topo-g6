@@ -193,7 +193,8 @@ export default {
           obj[res.data.name] = res.data
           this.$store.dispatch('meta/cacheResource', obj)
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       
@@ -265,7 +266,8 @@ export default {
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -338,7 +340,8 @@ export default {
             this.$deleteInfo(res.data);
             this.refreshResourceTree()
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           } 
         })
       }).catch(() => {
@@ -423,7 +426,8 @@ export default {
             this.toAdd = false
               this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
           } else
-            this.$message.error(res.message)
+            // this.$message.error(res.message)
+            this.$errorTip(res.message)
         })
       }
     },
@@ -528,7 +532,8 @@ export default {
                 this.refreshResourceTree(true)
                 this.tabName = 'overview'
               } else
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
             })
           } else {
             metaService.update("resource", this.meta.name, this.meta).then(res => {
@@ -540,7 +545,8 @@ export default {
                 this.refreshResourceTree(true)
                 this.tabName = 'overview'
               } else
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
             })
           }
         } else {
@@ -585,7 +591,8 @@ export default {
           this.componentTypePage = res.data.rows
           this.componentTypeTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

@@ -165,7 +165,8 @@ export default {
                     })
                   }
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
             }
@@ -176,7 +177,8 @@ export default {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -212,7 +214,8 @@ export default {
             })
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -276,7 +279,8 @@ export default {
               this.getAlarm()
               this.dialogConfirmVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -301,7 +305,8 @@ export default {
             });
             this.getAlarm()
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
@@ -385,7 +390,8 @@ export default {
             const pos = this.$refs.fileInput.value.lastIndexOf("\\")
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }
@@ -393,6 +399,26 @@ export default {
     removeFile() {
       this.confirmForm.fileCode = ""
       this.confirmForm.fileName = ""
+    },
+    toAlarmRuleDetail() {
+      this.$toPage({
+        name: 'alarmRuleDetail',
+        query: {
+          resourceClass: this.form.resourceClass
+        },
+        params: {
+          id: this.form.detectorId
+        }
+      })
+    },
+    toMetricsDetail() {
+      this.$toPage({
+        name: 'metricsDetail',
+        params: {
+          selectClass: this.form.resourceClass,
+          id: this.form.indicatorId
+        }
+      })
     },
   },
 };

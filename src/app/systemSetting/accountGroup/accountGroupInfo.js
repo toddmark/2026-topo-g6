@@ -63,7 +63,8 @@ export default {
             this.tableAccountSelected.push(res.data[i])
           this.totalCountAccount = this.tableAccountSelected.length
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -77,7 +78,8 @@ export default {
             this.tableRoleSelected.push(res.data[i])
           this.totalCountRole = this.tableRoleSelected.length
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -87,7 +89,8 @@ export default {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageAccountSelected()

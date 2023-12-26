@@ -159,7 +159,8 @@ export default {
             
           }))
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -287,7 +288,8 @@ export default {
           if (res.status == 200) {
             this.form.background = res.data;
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }

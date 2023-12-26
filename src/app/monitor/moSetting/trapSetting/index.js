@@ -108,7 +108,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -117,19 +118,6 @@ export default {
         return "green-column"
       } else {
         return "red-column"
-      }
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
       }
     },
     addTrapSetting() {
@@ -194,7 +182,8 @@ export default {
             this.communitys = []
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -236,7 +225,8 @@ export default {
               this.getTrapSetting()
               this.dialogReceiveVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

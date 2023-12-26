@@ -183,7 +183,8 @@ export default {
         if (res.status == 200) {
           this.treeData = res.data
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -192,7 +193,8 @@ export default {
         if(res.status == 200) {
           this.dashboardLabel = res.data.label
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -388,7 +390,8 @@ export default {
                 this.$success("保存成功");
                 location.reload()
               } else
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
             })
           }).catch(() => {
             this.$message({
@@ -526,7 +529,8 @@ export default {
             currRow && this.$refs.dashBoardTable.setCurrentRow(currRow)
           })
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     }

@@ -159,7 +159,8 @@ export default {
           }
           this.isBeeper = true
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -171,7 +172,8 @@ export default {
           this.alarmTreeData[0].children[0].label = '实时告警 (' + res.data.alarmCount + ')'
           this.alarmTreeData[0].children[1].label = '历史告警 (' + res.data.recoverCount + ')'
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -188,19 +190,6 @@ export default {
         this.page.forEach(item => {
           item.duration = this.__formatDuration(item.alarmTime, item.recoverTime)
         })
-      }
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
       }
     },
     getConfirmStatusColor(status) {
@@ -258,7 +247,8 @@ export default {
               });
               this.dialogConfirmVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             } 
           })
         } else {
@@ -293,7 +283,8 @@ export default {
               type: 'success',
             });
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           } 
         })
       }).catch(() => {
@@ -325,7 +316,8 @@ export default {
             const pos = this.$refs.fileInput.value.lastIndexOf("\\")
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }

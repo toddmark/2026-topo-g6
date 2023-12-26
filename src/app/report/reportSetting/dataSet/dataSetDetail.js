@@ -55,7 +55,8 @@ export default {
             this.reportDataSourceName = res.data.name
           })
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -107,7 +108,8 @@ export default {
           this.testTableConfig.columns = this.testTableDataCols
           this.dialogTestVisible = true
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

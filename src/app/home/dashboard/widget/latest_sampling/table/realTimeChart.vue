@@ -195,7 +195,8 @@
             this.myChart.setOption(this.options, true)
             this.isBeeper = true
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -300,7 +301,8 @@
             this.options.seriesData = seriesData
             this.myChart.setOption(this.options, true)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },

@@ -597,7 +597,8 @@ export default {
           this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId);
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       });
     },

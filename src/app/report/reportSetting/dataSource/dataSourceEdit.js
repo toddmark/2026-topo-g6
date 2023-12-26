@@ -81,7 +81,8 @@ export default {
             this.initialData = JSON.stringify(tempForm)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -144,7 +145,8 @@ export default {
                 });
                 this.getData()
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {

@@ -73,7 +73,8 @@ export default {
         if(res.status == 200){
           this.reportType = !res.data.reportType? []: res.data.reportType.split(',')
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.layout = []
@@ -324,7 +325,8 @@ export default {
             }
           })
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

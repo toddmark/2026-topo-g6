@@ -70,7 +70,8 @@ export default {
           this.form = res.data
           this.propertiesArray = Object.values(this.form.properties)
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -114,7 +115,8 @@ export default {
               });
               this.$toPage({ name: 'componentType' }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

@@ -23,7 +23,8 @@ export default {
           });
         }
       } else {
-        this.$message.error(res.message);
+        // this.$message.error(res.message);
+        this.$errorTip(res.message)
       }
     }).catch(err => {
     })
@@ -49,10 +50,12 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error("数据读取失败:" + res.message);
+          // this.$message.error("数据读取失败:" + res.message);
+          this.$errorTip("数据读取失败:" + res.message);
         }
       }).catch(err => {
-        this.$message.error("数据读取失败:" + err);
+        // this.$message.error("数据读取失败:" + err);
+        this.$errorTip("数据读取失败:" + err);
       });
     },
     rowAction(row, index, action) {

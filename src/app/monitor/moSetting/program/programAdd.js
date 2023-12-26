@@ -182,7 +182,8 @@ export default {
                 }
               }, true)
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;
@@ -211,7 +212,8 @@ export default {
           this.indicatorPage = res.data.rows
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -267,7 +269,8 @@ export default {
         if(res.status == 200) {
           this.columns = res.data.items
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.dialogIndicatorVisible = false

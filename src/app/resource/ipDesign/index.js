@@ -122,7 +122,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -141,7 +142,8 @@ export default {
             this.ipDesignCopy = JSON.parse(JSON.stringify(this.ipDesign))
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -153,7 +155,8 @@ export default {
           this.unusedIpsCount = res.data.total
           this.unusedIpsPage = res.data.rows
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -167,7 +170,8 @@ export default {
           }))
           this.unusedIpsTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -322,7 +326,8 @@ export default {
           this.ipDesignForm.range = ''
           this.getIpDesignList()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

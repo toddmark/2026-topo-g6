@@ -111,7 +111,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -214,7 +215,8 @@ export default {
               // this.$toPage({ name: 'dictionary' }, true)
               this.getData()
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;

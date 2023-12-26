@@ -141,7 +141,8 @@ export default {
           this.pageAccountAll = res.data.rows
           this.tableConfigAccountAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -151,7 +152,8 @@ export default {
           this.pageRoleAll = res.data.rows
           this.tableConfigRoleAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -165,7 +167,8 @@ export default {
             this.tableAccountSelected.push(res.data[i])
           this.totalCountAccount = this.tableAccountSelected.length
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -179,7 +182,8 @@ export default {
             this.tableRoleSelected.push(res.data[i])
           this.totalCountRole = this.tableRoleSelected.length
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -192,7 +196,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageAccountSelected()
@@ -366,7 +371,8 @@ export default {
           // this.$toPage({ name: "accountGroup", }, true);
           this.getData()
         } else {
-          this.$message.error(res.message)
+          // this.$message.error(res.message)
+          this.$errorTip(res.message)
         }
       })
     },

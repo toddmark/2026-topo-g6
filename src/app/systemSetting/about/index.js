@@ -107,7 +107,8 @@ export default {
             remain: this.form.nodeCount - usedCount
           }]
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     }

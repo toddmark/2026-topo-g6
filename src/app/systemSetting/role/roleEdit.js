@@ -149,7 +149,8 @@ export default {
               })
               this.getMenuTree()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
           permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
@@ -160,7 +161,8 @@ export default {
               })
               this.getResourceTree()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
           document.querySelectorAll('.tree-type li').forEach(item => {
@@ -173,7 +175,8 @@ export default {
             }
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -201,7 +204,8 @@ export default {
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -279,7 +283,8 @@ export default {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -428,7 +433,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageSelected()
@@ -445,7 +451,8 @@ export default {
           this.totalCountSelected = this.tableAccountSelected.length
 
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -544,7 +551,8 @@ export default {
           // this.$toPage({ name: "role", }, true)
           this.getData()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

@@ -157,7 +157,8 @@ export default {
             this.indicatorChange(this.newMetricsForm.indicatorId)
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -179,7 +180,8 @@ export default {
             unit: item.unit
           })): []
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -252,10 +254,12 @@ export default {
           this.linkPage = res.data.rows;
           this.linkTableConfig.total = res.data.total;
         } else {
-          this.$message.error("数据读取失败:" + res.message);
+          // this.$message.error("数据读取失败:" + res.message);
+          this.$errorTip("数据读取失败:" + res.message);
         }
       }).catch(err => {
-        this.$message.error("数据读取失败:" + err);
+        // this.$message.error("数据读取失败:" + err);
+        this.$errorTip("数据读取失败:" + err);
       });
     },
     confirmLink() {

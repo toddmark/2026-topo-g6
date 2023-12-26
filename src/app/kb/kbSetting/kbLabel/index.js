@@ -222,7 +222,8 @@ export default {
           this.treeData = data;
           return this.treeData;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -244,7 +245,8 @@ export default {
             resolve(res);
           } else {
             reject();
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(reject);
       });
@@ -256,7 +258,8 @@ export default {
           if (res.status === 200) {
             resolve(res.data);
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
             reject();
           }
         }).catch(reject);
@@ -269,7 +272,8 @@ export default {
           if (res.status === 200) {
             resolve(res.data);
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
             reject();
           }
         }).catch(reject);
@@ -283,7 +287,8 @@ export default {
             resolve(res);
           } else {
             reject();
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(reject);
       });

@@ -106,7 +106,8 @@ export default {
             this.showfilterPanel = true
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -145,7 +146,8 @@ export default {
               });
               this.init()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

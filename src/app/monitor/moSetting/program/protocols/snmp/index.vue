@@ -293,7 +293,8 @@ export default {
           this.visitKeyPage = res.data.rows;
           this.visitKeyTableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -320,7 +321,8 @@ export default {
                 this.addMessage(message);
               } else {
                 const msg = res.message || "失败";
-                this.$message.error(msg);
+                // this.$message.error(msg);
+                this.$errorTip(msg);
               }
             })
             .finally(() => {

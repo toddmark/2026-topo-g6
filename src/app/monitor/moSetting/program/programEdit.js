@@ -142,7 +142,8 @@ export default {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
                   }
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
               if(!this.properties[item.resourceClass]) {
@@ -161,7 +162,8 @@ export default {
             })
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -237,7 +239,8 @@ export default {
               // this.$toPage({ name: 'program' }, true)
               this.getData()
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;
@@ -266,7 +269,8 @@ export default {
           this.indicatorPage = res.data.rows
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -322,7 +326,8 @@ export default {
         if(res.status == 200) {
           this.columns = res.data.items
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.dialogIndicatorVisible = false

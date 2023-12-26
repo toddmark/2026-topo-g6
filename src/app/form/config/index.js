@@ -54,7 +54,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -171,7 +172,8 @@ export default {
               });
           }
       }).catch(err => {
-          this.$message.error("导入失败：" + err);
+          // this.$message.error("导入失败：" + err);
+          this.$errorTip("导入失败：" + err);
       });
     },
     closeImport(){

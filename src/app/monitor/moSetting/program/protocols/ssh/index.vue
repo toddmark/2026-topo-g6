@@ -123,7 +123,8 @@ export default {
                 this.addMessage(message);
               } else {
                 const msg = res.message || "失败";
-                this.$message.error(msg);
+                // this.$message.error(msg);
+                this.$errorTip(msg);
               }
             })
             .finally(() => {

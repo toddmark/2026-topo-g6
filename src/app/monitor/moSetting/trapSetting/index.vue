@@ -17,7 +17,7 @@
             </span>
             <hite-enum
               v-if="data.column.name === 'level'"
-              :class="getLevelStatusColor(data.row.level)"
+              :class="__getAlarmLevelColor(data.row.level)"
               :value="data.row.level"
               enum="monitor_detector_level"
             ></hite-enum>
@@ -91,23 +91,3 @@
 
 <script src="./index.js">
 </script>
-
-<style lang="scss">
-  .trapSetting-container {
-    .urgency {
-      color: #F84040;
-    }
-    .senior {
-      color: #AC2DE9;
-    }
-    .lurgency {
-      color: #F88240;
-    }
-    .general {
-      color: #F2EB40;
-    }
-    .hint {
-      color: #44B2FF;
-    }
-  }
-</style>

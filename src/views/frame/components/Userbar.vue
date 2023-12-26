@@ -326,7 +326,8 @@ export default {
           if(res.status === 200) {
             this.personForm = res.data? res.data: {}
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }
@@ -334,7 +335,8 @@ export default {
         if (res.status === 200) {
           this.accountForm = res.data ? res.data : {}
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -377,7 +379,8 @@ export default {
                 this.$router.push(`/login?redirect=${this.$route.fullPath}`)
               })
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -425,7 +428,8 @@ export default {
             location.reload()
           } else {
             this.dialogLicenseVisible = true
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
 

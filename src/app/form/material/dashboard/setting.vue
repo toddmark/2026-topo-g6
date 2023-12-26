@@ -89,7 +89,8 @@ export default {
           this.dashboardPage = res.data.rows
           this.dashboardTableConfig.total = res.data.total
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

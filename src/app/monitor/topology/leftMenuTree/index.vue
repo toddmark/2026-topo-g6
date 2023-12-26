@@ -268,7 +268,8 @@ export default {
             sort: paramsTreeNode.sort + 100,
           }).then((res) => {
             if (res.data === null) {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
               return;
             }
             this.getCategoryTree();
@@ -282,7 +283,8 @@ export default {
             sort: paramsTreeNode.sort + 100,
           }).then((res) => {
             if (res.data === null) {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
               return;
             }
             this.getCategoryTree();

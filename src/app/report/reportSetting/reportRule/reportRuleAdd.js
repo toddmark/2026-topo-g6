@@ -238,7 +238,8 @@ export default {
           console.log('this.page:', this.page);
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -280,7 +281,8 @@ export default {
                 }
               }, true)
             }else{
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

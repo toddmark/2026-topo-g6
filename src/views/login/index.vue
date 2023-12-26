@@ -212,7 +212,8 @@ export default {
           this.showCertificate = true
         }
       } else {
-        this.$message.error(res.message);
+        // this.$message.error(res.message);
+        this.$errorTip(res.message)
       }
     })
     },
@@ -275,7 +276,8 @@ export default {
               } else {
                 this.loginMsg = null
                 this.errorMsg = getDefaultErrorMsg();
-                this.$message.error(errObj.msg);
+                // this.$message.error(errObj.msg);
+                this.$errorTip(errObj.msg);
               }
             })
         } else {
@@ -318,7 +320,8 @@ export default {
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
             this.certificateSuccess = false
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }

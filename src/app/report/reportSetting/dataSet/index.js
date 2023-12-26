@@ -47,7 +47,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

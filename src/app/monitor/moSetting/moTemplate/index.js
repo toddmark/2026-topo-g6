@@ -53,6 +53,7 @@ export default {
       templateOptions: [],
       indicatorTableConfig: {
         selectMode: "multi",
+        rowKey: 'rowKey',
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
@@ -67,6 +68,7 @@ export default {
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
+        rowKey: 'rowKey',
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
@@ -440,6 +442,7 @@ export default {
         if(res.status == 200) {
           this.indicatorPage = res.data.rows.map(row => ({
             id: undefined,
+            rowKey: row.id,
             indicator: row.name,
             label: row.label,
             interval: 300,
@@ -450,7 +453,8 @@ export default {
           }))
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -531,7 +535,8 @@ export default {
             }
           })
         } else {
-          this.$message.error(ps[1].message);
+          // this.$message.error(ps[1].message);
+          this.$errorTip(ps[1].message);
         }
       })
     },
@@ -581,7 +586,8 @@ export default {
             this.toAdd()
           }
         } else {
-          this.$message.error(ps[1].message);
+          // this.$message.error(ps[1].message);
+          this.$errorTip(ps[1].message);
         }
       })
 
@@ -607,7 +613,8 @@ export default {
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -678,7 +685,8 @@ export default {
                 this.mode = 'review'
                 this.getNodeTemplateList()
               } else {
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
               }
             })
           } else {
@@ -692,7 +700,8 @@ export default {
                 this.mode = 'review'
                 this.getNodeTemplateList()
               } else {
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
               }
             })
           }
@@ -712,7 +721,8 @@ export default {
           this.selectRulesPage = res.data.rows
           this.selectRulesTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -763,7 +773,8 @@ export default {
         if(res.status == 200) {
           this.newAlarmRuleColumns = res.data.items
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -777,7 +788,8 @@ export default {
           this.templateChange(this.form.id)
           this.getNodeTemplateList()
         } else {
-          this.$message.error(res.message)
+          // this.$message.error(res.message)
+          this.$errorTip(res.message)
         }
       })
     },
@@ -878,7 +890,8 @@ export default {
               }
               this.alarmRulePage[this.activeIndicator].push(res.data)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -935,7 +948,8 @@ export default {
               this.getNodeTemplateList()
               this.copyVisible = false
             } else {
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
             }
           })
         } else {

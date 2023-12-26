@@ -175,7 +175,8 @@ export default {
           this.pageCopy = this.page.slice();
           this.config.total = this.page.length;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
