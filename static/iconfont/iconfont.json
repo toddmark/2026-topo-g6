@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38719335",
+      "name": "提示",
+      "font_class": "a-Group2894",
+      "unicode": "e696",
+      "unicode_decimal": 59030
+    },
+    {
       "icon_id": "38613852",
       "name": "鹰眼-关",
       "font_class": "yingyan-guan",

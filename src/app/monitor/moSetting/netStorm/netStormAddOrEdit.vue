@@ -390,10 +390,7 @@ export default {
             type: "success",
           });
         } else {
-          this.$message({
-            message: res.message,
-            type: "warning",
-          });
+          this.$errorTip(res.message)
         }
       });
     },
