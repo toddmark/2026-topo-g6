@@ -1,7 +1,8 @@
 <template>
   <section class="filter-panel-container">
     <header v-if="!readonly" class="filter-panel-header">
-      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span class="add-text">新增</span></el-button>
+      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span
+          class="add-text">新增</span></el-button>
     </header>
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">
@@ -14,7 +15,7 @@
         <div class="col column-operation" v-if="!readonly" style="width:80px;">操作</div>
       </div>
       <el-tree :data="currentValue.filters" default-expand-all node-key="index" :expand-on-click-node="false"
-        :props="defaultProps" :class="['filter-panel-tree', {'liketable-tree': showHeader}]" :indent="36" ref="tree">
+        :props="defaultProps" :class="['filter-panel-tree', { 'liketable-tree': showHeader }]" :indent="36" ref="tree">
         <template slot-scope="{node, data}">
           <div class="custom-tree-node">
             <!-- 序号 -->
@@ -43,8 +44,9 @@
               <hite-enum v-model="data.comparison" enum="system_comparison" v-else></hite-enum>
             </div>
             <!-- 参数 -->
-            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <template v-if="data.comparison != 'IS_N' && data.comparison != 'IS_NN'">
+            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">{{ data }}
+              <params v-if="data.$$column != null" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
+              <!-- <template v-if="data.comparison != 'IS_N' && data.comparison != 'IS_NN'">
                 <template v-if="data.type === 'enum'">
                   <hite-select v-model="data.params" :enum="data.enum" v-if="!readonly"></hite-select>
                   <hite-enum v-model="data.params" :enum="data.enum" v-else> </hite-enum>
@@ -71,7 +73,7 @@
                   <el-input v-model="data.params" v-if="!readonly"></el-input>
                   <span style="color: var(--basic-font-color)" v-else>{{ data.params }}</span>
                 </template>
-              </template>
+              </template> -->
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"
@@ -216,10 +218,12 @@
       &.liketable-tree {
         .el-tree-node {
           margin-top: 0;
+
           &:nth-child(n + 2) {
             border-top: 1px solid var(--header-row-class-name-border-color);
           }
         }
+
         .custom-tree-node {
           .node-label {
             background: transparent;
@@ -227,7 +231,7 @@
         }
       }
 
-      
+
     }
   }
 
@@ -239,6 +243,7 @@
     border-radius: 4px 4px 4px 4px;
     background: var(--input__inner-disabled-bg);
     border: 1px solid var(--basic-border-color);
+
     >p {
       height: 100%;
       line-height: 30px;
@@ -247,5 +252,4 @@
       color: var(--basic-font-color);
     }
   }
-}
-</style>
+}</style>

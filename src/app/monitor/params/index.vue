@@ -12,33 +12,11 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <section class="right-flexible-wrapper">
-          <hite-static-table ref="table" :config="config" v-model="data">
-            <template #headers>
-              <hite-button type="primary" @click="openAdd()">新增</hite-button>
-              <resource-picker v-model="xx" :meta="'Resource'" :multiple="true"></resource-picker>
-              <span>{{ yy }}</span>
-              <resource-model v-model="yy" :meta="'Resource'" :multiple="true" :manufacturer="mm"></resource-model>
-              <hite-ip-range v-model="zz" :multiple="true"></hite-ip-range>
-            </template>
-          </hite-static-table>
+          <meta-oid v-if="type == 'meta_oid'" ref="table" />
         </section>
       </div>
     </left-right-template>
     
-    <hite-dialog title="参数" :visible.sync="add.visible" width="30%">
-      <hite-form label-position="right" label-width="120px" ref="add" class="dialog-form">
-        <hite-form-item label="键" prop="name">
-          <hite-input v-model="add.data.name" placeholder="请输入"></hite-input>
-        </hite-form-item>
-        <hite-form-item label="值" prop="label">
-          <hite-input v-model="add.data.value" placeholder="请输入"></hite-input>
-        </hite-form-item>
-      </hite-form>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeAdd">取消</hite-button>
-        <hite-button type="primary" @click="confirmAdd">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 

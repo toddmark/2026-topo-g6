@@ -1,0 +1,116 @@
+<template>
+  <div>
+    <hite-static-table ref="table" :config="config" v-model="data">
+      <template #headers>
+        <hite-button type="primary" @click="openAdd()">新增</hite-button>
+      </template>
+    </hite-static-table>
+    <hite-dialog title="参数" :visible.sync="add.visible" width="30%">
+      <hite-form v-if="add.visible" :model="add.data" :rules="rules" label-position="right" label-width="120px" ref="add"
+        class="dialog-form">
+        <hite-form-item label="oid" prop="name">
+          <hite-input v-model="add.data.name" placeholder="请输入"></hite-input>
+        </hite-form-item>
+        <hite-form-item label="类型" prop="value">
+          <resource-meta v-model="add.data.value"></resource-meta>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeAdd">取消</hite-button>
+        <hite-button type="primary" @click="confirmAdd">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script>
+import paramService from "@/api/monitor/paramService.js";
+import resourceMeta from '@/app/components/meta/resource/index.vue'
+
+export default {
+  components: {
+    resourceMeta
+  },
+  computed: {
+  },
+  data() {
+    return {
+      config: {
+        columns: [{ name: "name", label: "oid", width: 100 },
+        { name: "value", label: "类型", type: "meta", width: 100 }],
+        operation: {
+          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
+        },
+      },
+      data: [],
+      add: {
+        data: {},
+        visible: false
+      },
+      rules: {
+        name: [{ required: true, message: "不能为空", trigger: "blur" }],
+        value: [{ required: true, message: "不能为空", trigger: "blur" }],
+      }
+    };
+  },
+  created() {
+    this.load();
+  },
+  methods: {
+    load() {
+      paramService.list("meta_oid").then(res => {
+        if (res.status == 200) {
+          this.data = res.data;
+        } else {
+          this.$error("读取失败", res);
+        }
+      }).catch(err => {
+        this.$error("读取失败", err);
+      })
+    },
+    openAdd() {
+      this.add.visible = true;
+      this.add.data = { type: "meta_oid" };
+    },
+    closeAdd() {
+      this.add.visible = false;
+      this.add.data = {};
+    },
+    confirmAdd() {
+      this.$refs.add.validate((valid) => {
+        if (valid) {
+          paramService.create(this.add.data).then(res => {
+            if (res.status == 200) {
+              this.$success("新增成功");
+              this.load();
+              this.closeAdd();
+            } else {
+              this.$error("新增失败", res);
+            }
+          }).catch(err => {
+            this.$error("新增失败", err);
+            console.log(err);
+          })
+        } else {
+          return false;
+        }
+      });
+    },
+    deleteRow(row, index) {
+      paramService.deletes(row.id).then(res => {
+        if (res.status == 200) {
+          this.$success("删除成功");
+          this.load();
+        } else {
+          this.$error("删除失败", res);
+        }
+      }).catch(err => {
+        this.$error("删除失败", err);
+        console.log(err);
+      })
+    }
+  },
+  watch: {
+  }
+};
+</script>

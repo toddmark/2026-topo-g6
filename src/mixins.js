@@ -591,8 +591,8 @@ Vue.mixin({
         return em.options;
       }
     },
-    __parseColumnType(column) {
-      return filterUtils.__parseColumnType(column);
+    __translateColumn(column) {
+      return filterUtils.translateColumn(column);
     },
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);

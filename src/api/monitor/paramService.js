@@ -1,5 +1,13 @@
 import { monitorRequest } from '@/api/restful-api'
 
+const page = (config) => {
+  return cmdbRequest({
+    url: '/api/v1/monitor/system/param/page',
+    method: 'post',
+    data: config
+  })
+}
+
 const list = (type) => {
   return monitorRequest({
     url: '/api/v1/monitor/system/param/getByType/' + type,
@@ -22,8 +30,8 @@ const deletes = (ids) => {
   })
 }
 
-
 export default {
+  page,
   list,
   deletes,
   create,
