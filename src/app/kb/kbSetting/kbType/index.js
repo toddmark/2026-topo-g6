@@ -382,7 +382,7 @@ export default {
           {
             <span class="node-btns">
               <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.addChildNode(e, node, data)} />
-              {data.flag !== '0' && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />}
+              {data.flag === '1' && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />}
             </span>
           }
         </div>
