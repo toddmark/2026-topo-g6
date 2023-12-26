@@ -23,8 +23,8 @@
               @click="toCopy">复制</hite-button>
             <hite-button key="5" type="primary" v-show="mode == 'review' && form.id != null"
               @click="toEdit">编辑</hite-button>
-            <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
-              @click="setToDefault">设为缺省</hite-button>
+            <!-- <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
+              @click="setToDefault">设为缺省</hite-button> -->
             <hite-button key="7" type="primary" v-show="form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate">删除</hite-button>
             <resource-count key="8" v-show="form.id != null" :template="form"></resource-count>
@@ -57,7 +57,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="缺省" prop="isDefault">
-                        <hite-checkbox v-model="form.isDefault" disabled></hite-checkbox>
+                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review'"></hite-checkbox>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
