@@ -63,6 +63,9 @@ export default {
         case "save":
           this.save();
           break;
+        case "find":
+          topoToolVue.discovery.visible = true;
+          break;
 
         // case "addNode":
         //   topoToolVue.showAddList = !topoToolVue.showAddList;

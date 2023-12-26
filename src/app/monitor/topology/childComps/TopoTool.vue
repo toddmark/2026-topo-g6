@@ -21,36 +21,15 @@
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
-      <!-- 同步设置 -->
+      <!-- 自动发现 -->
       <el-tooltip
-        v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
-        content="同步设置"
+        v-if="!isEdit && toolConfig.name === 'whole_network_topology'"
+        content="自动发现"
         placement="bottom"
       >
-        <el-popover
-          placement="bottom-start"
-          trigger="click"
-          :visible-arrow="false"
-        >
-          <div class="topo-tools-align-type-style">
-            <meta-resource
-              v-model="toolConfig.syncResourceClass"
-              :multiple="true"
-            ></meta-resource>
-          </div>
-          <span
-            slot="reference"
-            @click="clickToolItem('syncSet')"
-            class="tools-item"
-          >
-            <hite-svg-theme
-              :icon="{
-                dark: '#icon-tongbushezhi',
-                light: '#icon-tongbushezhi',
-              }"
-            />
-          </span>
-        </el-popover>
+        <span @click="clickToolItem('find')" class="tools-item">
+          <hite-svg-theme icon="#icon-faxian" />
+        </span>
       </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
@@ -279,6 +258,38 @@
           </span>
         </el-tooltip>
 
+        <!-- 同步设置 -->
+        <el-tooltip
+          v-if="isEdit && toolConfig.name !== 'whole_network_topology'"
+          content="同步设置"
+          placement="bottom"
+        >
+          <el-popover
+            placement="bottom-start"
+            trigger="click"
+            :visible-arrow="false"
+          >
+            <div class="topo-tools-align-type-style">
+              <meta-resource
+                v-model="toolConfig.syncResourceClass"
+                :multiple="true"
+              ></meta-resource>
+            </div>
+            <span
+              slot="reference"
+              @click="clickToolItem('syncSet')"
+              class="tools-item"
+            >
+              <hite-svg-theme
+                :icon="{
+                  dark: '#icon-tongbushezhi',
+                  light: '#icon-tongbushezhi',
+                }"
+              />
+            </span>
+          </el-popover>
+        </el-tooltip>
+
         <!-- 删除 -->
         <el-tooltip content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
@@ -362,6 +373,12 @@
           icon="el-icon-search"
         ></el-button>
       </el-autocomplete>
+      <DiscoveryDialog
+        :plan="discovery.plan"
+        :mode="discovery.mode"
+        v-if="discovery.visible"
+        @done="closeDiscovery"
+      ></DiscoveryDialog>
     </div>
 
     <!-- left -->
@@ -423,6 +440,7 @@
 </template>
 
 <script lang="ts">
+import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
 import { alignOptions, layoutOptions } from "../constant";
@@ -492,11 +510,21 @@ export default {
       ],
       alarmLevelRadio: 0,
       alarmLevelSlider: 1,
+      discovery: {
+        visible: false,
+        plan: {
+          label: "全网发现",
+          ipRanges: [],
+          metaClasses: "",
+          mode: "",
+        },
+      },
     };
   },
 
   components: {
     metaResource,
+    DiscoveryDialog,
   },
 
   watch: {
@@ -657,6 +685,9 @@ export default {
         customRange.appendChild(fragment);
         sliderBar.appendChild(customRange);
       }
+    },
+    closeDiscovery(id) {
+      this.discovery.visible = false;
     },
   },
 };
@@ -918,7 +949,7 @@ export default {
       left: 0;
       top: 7px;
       width: 25%;
-      background: #E5E7EC;
+      background: #e5e7ec;
       height: 7px;
       border-radius: 4px;
     }
