@@ -82,10 +82,7 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            this.$errorTip('删除失败:'+res.message);
           }
         })
       }).catch(() => {

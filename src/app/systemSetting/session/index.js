@@ -198,10 +198,11 @@ export default {
               type: 'success'
             });
           } else {
-            this.$message({
-              message: '退出失败:' + res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '退出失败:' + res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('退出失败:' + res.message);
           }
         })
       }).catch(() => {
@@ -233,10 +234,11 @@ export default {
               type: 'success'
             });
           } else {
-            this.$message({
-              message: '退出失败:' + res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '退出失败:' + res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('退出失败:' + res.message);
           }
         })
       }).catch(() => {

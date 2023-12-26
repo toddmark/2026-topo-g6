@@ -81,10 +81,11 @@ export default {
             // });
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message);
           }
         })
       }).catch(() => {
@@ -123,10 +124,11 @@ export default {
             // });
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message);
           }
         })
       }).catch(() => {

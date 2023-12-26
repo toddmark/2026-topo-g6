@@ -293,10 +293,11 @@ export default {
           this.beChanged = false
           this.handleItem(this.currItem.id)
         } else {
-          this.$message({
-            message: '保存失败:'+res.message,
-            type: 'error'
-          });
+          // this.$message({
+          //   message: '保存失败:'+res.message,
+          //   type: 'error'
+          // });
+          this.$errorTip('保存失败:'+res.message);
         }
       })
     },
@@ -402,10 +403,11 @@ export default {
             this.getDashboardList()
           } else {
             this.renameLock = false
-            this.$message({
-              message: '修改名称失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '修改名称失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('修改名称失败:'+res.message);
           }
           this.renameId = null
         })
@@ -444,10 +446,11 @@ export default {
               }
             })
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('删除失败:'+res.message);
           }
         })
       }).catch(() => {
@@ -474,10 +477,11 @@ export default {
               this.handleItem(res.data)
               this.state = 'edit'
             } else {
-              this.$message({
-                message: '新增失败:'+res.message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: '新增失败:'+res.message,
+              //   type: 'error'
+              // });
+              this.$errorTip('新增失败:'+res.message);
             }
           })
         } else {

@@ -920,10 +920,11 @@ export default {
               this.$refs.resourceTree.setCurrentKey(data.id);
             })
           } else {
-            this.$message({
-              message: '删除失败:' + res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:' + res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {

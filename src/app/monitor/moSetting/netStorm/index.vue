@@ -218,11 +218,12 @@ export default {
           });
           this.$refs.table.reloadData();
         } else {
-          this.$message({
-            message:
-              (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message,
-            type: "error",
-          });
+          // this.$message({
+          //   message:
+          //     (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message,
+          //   type: "error",
+          // });
+          this.$errorTip((row.enable == 1 ? "停用失败：" : "启用失败：") + res.message);
         }
       });
     },

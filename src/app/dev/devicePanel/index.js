@@ -115,10 +115,11 @@ export default {
               });
               this.dialogCopyVisible = false
             } else {
-              this.$message({
-                message: res.message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: res.message,
+              //   type: 'error'
+              // });
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -164,10 +165,11 @@ export default {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
@@ -194,10 +196,11 @@ export default {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
