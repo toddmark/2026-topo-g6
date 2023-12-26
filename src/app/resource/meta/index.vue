@@ -207,7 +207,7 @@
               <hite-select v-model="propForm.dataType" enum="meta_property_type" @change="dataTypeChange"></hite-select>
             </hite-form-item>
           </hite-col>
-          
+
           <hite-col :span="12">
             <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'STRING'">
               <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>

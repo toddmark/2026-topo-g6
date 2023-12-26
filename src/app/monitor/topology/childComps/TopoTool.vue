@@ -27,13 +27,16 @@
         content="同步设置"
         placement="bottom"
       >
-        <el-popover placement="bottom-start" trigger="click">
+        <el-popover
+          placement="bottom-start"
+          trigger="click"
+          :visible-arrow="false"
+        >
           <div class="topo-tools-align-type-style">
-            <el-cascader
-              :options="[] || options"
-              :props="{ multiple: true, checkStrictly: true }"
-              clearable
-            ></el-cascader>
+            <meta-resource
+              v-model="toolConfig.syncResourceClass"
+              :multiple="true"
+            ></meta-resource>
           </div>
           <span
             slot="reference"
@@ -114,23 +117,43 @@
         <!-- 告警设置 -->
         <el-tooltip content="告警设置" placement="bottom">
           <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              @show="rePaintSlider"
+            >
               <div class="topo-tools-align-type-style">
-                <hite-select
-                  popper-class="alarmtypes"
-                  v-model="toolConfig.alarmLevel"
+                <span> 告警效果： </span>
+                <hite-radio-group
+                  v-model="alarmLevelRadio"
+                  @change="alarmLevelChange"
                 >
-                  <el-option
-                    v-for="(item, index) in alarmTypes"
-                    :key="item.class"
-                    :class="item.class"
-                    :value="item.level"
-                    :label="item.text"
-                  >
-                  </el-option>
-                </hite-select>
+                  <hite-radio :label="0">气泡</hite-radio>
+                  <hite-radio :label="1">动画闪烁</hite-radio>
+                </hite-radio-group>
+                <el-slider
+                  ref="alarmLevelSlider"
+                  class="alarmLevelStyle"
+                  v-show="alarmLevelRadio !== 0"
+                  :format-tooltip="formatTooltip"
+                  v-model="alarmLevelSlider"
+                  :step="1"
+                  :min="1"
+                  :max="5"
+                  @input="alarmLevelChange"
+                >
+                </el-slider>
               </div>
-              <hite-svg-theme slot="reference" :icon="'#icon-gaojingxiaoguo'" />
+              <hite-svg-theme
+                v-if="alarmLevelRadio === 1"
+                slot="reference"
+                :icon="'#icon-gaojingxiaoguo'"
+              />
+              <hite-svg-theme
+                v-else
+                slot="reference"
+                :icon="'#icon-gaojingxiaoguo-qipao'"
+              />
             </el-popover>
           </span>
         </el-tooltip>
@@ -400,6 +423,8 @@
 </template>
 
 <script lang="ts">
+import metaResource from "@/app/components/meta/resource/index.vue";
+
 import { alignOptions, layoutOptions } from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
 export default {
@@ -428,19 +453,9 @@ export default {
           level: 0,
         },
         {
-          class: "urgency",
-          text: "紧急",
-          level: 5,
-        },
-        {
-          class: "senior",
-          text: "高级",
-          level: 4,
-        },
-        {
-          class: "lurgency",
-          text: "普通",
-          level: 3,
+          class: "hint",
+          text: "提示",
+          level: 1,
         },
         {
           class: "general",
@@ -448,9 +463,19 @@ export default {
           level: 2,
         },
         {
-          class: "hint",
-          text: "提示",
-          level: 1,
+          class: "lurgency",
+          text: "普通",
+          level: 3,
+        },
+        {
+          class: "senior",
+          text: "高级",
+          level: 4,
+        },
+        {
+          class: "urgency",
+          text: "紧急",
+          level: 5,
         },
       ],
       nodeLabelTypes: [
@@ -462,15 +487,28 @@ export default {
       linkLabelTypes: [
         { value: "none", label: "不显示" },
         { value: "label", label: "链路名称" },
-        { value: "meta", label: "资源名称" },
+        // { value: "meta", label: "资源名称" },
         { value: "port", label: "端口" },
       ],
+      alarmLevelRadio: 0,
+      alarmLevelSlider: 1,
     };
+  },
+
+  components: {
+    metaResource,
   },
 
   watch: {
     topoConfig(newVal) {
       this.toolConfig = newVal;
+      if (Number(newVal.alarmLevel) === 0) {
+        this.alarmLevelRadio = newVal.alarmLevel;
+        this.alarmLevelSlider = 1;
+      } else {
+        this.alarmLevelRadio = 1;
+        this.alarmLevelSlider = newVal.alarmLevel;
+      }
     },
   },
 
@@ -522,6 +560,7 @@ export default {
         return item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0;
       };
     },
+
     handleSelect(e) {
       const nodeId = e.id;
       this.searchLabel = e.label;
@@ -556,6 +595,68 @@ export default {
 
       item.setState("selected", true);
       executeAnimation(item, this.graph);
+    },
+
+    formatTooltip(val) {
+      const filterVal = this.alarmTypes.find(
+        (item) => item.level === Number(val)
+      );
+
+      return filterVal ? filterVal.text : " ";
+    },
+
+    alarmLevelChange(val) {
+      this.toolConfig.alarmLevel = val;
+
+      if (val === 1) {
+        this.alarmLevelSlider = 1;
+      }
+      if (val === 6) {
+        this.alarmLevelSlider = 5;
+      }
+
+      const rangeMasker = document.getElementsByClassName(
+        "custom-slider-masker"
+      )[0];
+      if (rangeMasker) {
+        const max =
+          this.toolConfig.alarmLevel - 1 < 5
+            ? this.toolConfig.alarmLevel - 1
+            : 4;
+        rangeMasker.style.width = max * 25 + "%";
+      }
+    },
+
+    rePaintSlider() {
+      if (!this.$refs.alarmLevelSlider) {
+        return;
+      }
+      const sliderContainer = this.$refs.alarmLevelSlider.$el;
+      const sliderBar =
+        sliderContainer.getElementsByClassName("el-slider__runway")[0];
+
+      const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
+      if (!isExist) {
+        const customRange = document.createElement("div");
+        customRange.className = "custom-range";
+        const fragment = document.createDocumentFragment();
+        this.alarmTypes.forEach((item, index) => {
+          if (index > 0) {
+            const span = document.createElement("span");
+            span.className = item.class;
+            fragment.appendChild(span);
+          }
+        });
+
+        const rangeMasker = document.createElement("div");
+        rangeMasker.className = "custom-slider-masker";
+        rangeMasker.style.width = (this.toolConfig.alarmLevel - 1) * 25 + "%";
+
+        fragment.appendChild(rangeMasker);
+
+        customRange.appendChild(fragment);
+        sliderBar.appendChild(customRange);
+      }
     },
   },
 };
@@ -752,23 +853,75 @@ export default {
     align-items: center;
   }
 }
-.alarmtypes.hite-select-popper.el-popper .el-scrollbar {
-  .bubble {
+
+.alarmLevelStyle {
+  margin-top: -4px;
+  margin-left: 10px;
+  padding-right: 40px;
+  float: right;
+  width: 200px;
+  .el-slider__bar {
+    background-color: transparent;
   }
-  .urgency {
-    color: #f84040;
-  }
-  .senior {
-    color: #ac2de9;
-  }
-  .lurgency {
-    color: #f88240;
-  }
-  .general {
-    color: #f2eb40;
-  }
-  .hint {
-    color: #44b2ff;
+
+  .custom-range {
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    top: -8px;
+    span {
+      position: relative;
+      display: inline-block;
+      width: 25%;
+      height: 7px;
+      &:after {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        background-color: #eee;
+        position: absolute;
+        top: -1px;
+        right: -3px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+    }
+    .hint {
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+      background-color: #44b2ff;
+    }
+    .general {
+      background-color: #f2eb40;
+    }
+    .lurgency {
+      background-color: #f88240;
+    }
+    .senior {
+      background-color: #ac2de9;
+    }
+
+    .urgency {
+      position: absolute;
+      top: 8px;
+      right: -40px;
+      background-color: #f84040;
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+      &:after {
+        display: none;
+      }
+    }
+    .custom-slider-masker {
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 25%;
+      background: #E5E7EC;
+      height: 7px;
+      border-radius: 4px;
+    }
   }
 }
 </style>

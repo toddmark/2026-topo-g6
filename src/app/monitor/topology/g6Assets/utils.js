@@ -187,7 +187,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       id: tempId,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
-      type: edgeType[shape],
+      type: edgeType[shape] || shape,
       style: {
         ...style,
         lineWidth: style?.lineWidth || 1,
@@ -199,6 +199,11 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
           fill: topoConfig.labelColor,
         },
       },
+    }
+
+    // label 为空就不会渲染，需要所有的label 必须渲染的处理
+    if (!label) {
+      edge.label = " ";
     }
 
     result.push(edge);

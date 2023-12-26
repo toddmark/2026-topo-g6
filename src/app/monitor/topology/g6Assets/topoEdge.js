@@ -6,7 +6,7 @@ const TopoEdge = (options) => {
   function afterDraw(cfg, group) {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
-    console.log("🚀 ~ afterDraw ~ text:", text, group.getChildren())
+    // console.log("🚀 ~ afterDraw ~ text:", text, group.getChildren())
     path.attrs.stroke = "#5dbc50";
     const { config } = cfg;
     if (config?.resourceInfo) {
@@ -20,11 +20,11 @@ const TopoEdge = (options) => {
         case "label":
           resultText = customLabel || label;
           break;
-        case "meta":
-          resultText = ref.__getMetaLabel(metaClass);
-          break;
+        // case "meta":
+        //   resultText = ref.__getMetaLabel(metaClass);
+        //   break;
         case "port":
-          resultText = fromPortName + '--' + toPortName;
+          resultText = fromPortName + '   ' + toPortName;
           break;
         default:
           break;
@@ -32,23 +32,6 @@ const TopoEdge = (options) => {
       if (text) {
         text.attrs.fill = labelColor;
         text.attrs.text = resultText;
-      } else {
-        const { startPoint, endPoint } = cfg;
-        // group.addShape('text', {
-        //   attrs: {
-        //     x: startPoint.x + (endPoint.x - startPoint.x) / 2,
-        //     y: startPoint.y + (endPoint.y - startPoint.y) / 2,
-        //     fontWeight: 400,
-        //     textAlign: 'center',
-        //     textBaseline: 'middle',
-        //     text: resultText,
-        //     fill: labelColor,
-        //     fontSize: 12,
-        //   },
-        //   // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-        //   // name: 'topo-edge-text-shape',
-        //   name: "text-shape"
-        // });
       }
     }
 

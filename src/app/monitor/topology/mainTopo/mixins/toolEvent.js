@@ -194,7 +194,7 @@ export default {
             },
           };
           this.$message.info("布局中...");
-          console.log("🚀 ~ emitToolsClick ~ topoToolVue.layoutType:", topoToolVue.layoutType)
+          // console.log("🚀 ~ emitToolsClick ~ topoToolVue.layoutType:", topoToolVue.layoutType)
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };
             this.graph.updateLayout(layoutConfig);

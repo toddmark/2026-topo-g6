@@ -115,7 +115,7 @@ const topoPeek = (elements) => {
   }
 
   if(ids.length == 0){
-    return;
+    // return;
   }
   return cmdbRequest({
     url: '/api/v1/resource/object/peekByIds',

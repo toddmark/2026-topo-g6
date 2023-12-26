@@ -245,8 +245,8 @@ export default {
       this.graphTitle = data.label + this.graphTitle;
 
       // 通过resourceId 查找对应的名称
-      const nodesResourceIds = data.elements.filter((item) => item.resourceId);
-      const linksResourceIds = data.lines.filter((item) => item.resourceId);
+      const nodesResourceIds = data.elements.filter((item) => item.resourceId) || [];
+      const linksResourceIds = data.lines.filter((item) => item.resourceId) || [];
       resourceService
         .topoPeek([...nodesResourceIds, ...linksResourceIds])
         .then((res) => {
@@ -1036,6 +1036,7 @@ export default {
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }
+
 .topo-graph .g6-component-tooltip {
   padding: 10px;
   width: 280px;

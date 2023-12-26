@@ -8,8 +8,19 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="链路名称" iStyle=".">
+        <hite-form-item label="线路名称" iStyle=".">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
+        </hite-form-item>
+        <hite-form-item label="线路下标" iStyle=".">
+          <hite-switch
+            v-model="form.showLabel"
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </hite-switch>
         </hite-form-item>
         <hite-form-item label="线条形状" iStyle=".">
           <hite-select
@@ -143,18 +154,18 @@ export default {
     return {
       name: ["1", "2", "3", "4"],
       shapeOptions: [
-        { value: "line", label: "直线" },
-        { value: "quadratic", label: "弧线" },
-        { value: "polyline", label: "折线" },
+        { value: "topo-line", label: "直线" },
+        { value: "topo-quadratic", label: "弧线" },
+        { value: "topo-polyline", label: "折线" },
         // { value: "quadratic", label: "平行边", disabled: true, },
-        { value: "cubic", label: "三次贝塞尔曲线" },
+        { value: "topo-cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
-        { value: 1, label: "实线", img: "line" },
+        { value: 1, label: "实线", img: "topo-line" },
         { value: 4, label: "虚线", img: "dash" },
       ],
       arrowOptions: [
-        { value: 1, label: "无", img: "line" },
+        { value: 1, label: "无", img: "topo-line" },
         { value: 2, label: "双向箭头", img: "left-right" },
         { value: 3, label: "单向箭头-起点", img: "left" },
         { value: 4, label: "单向箭头-终点", img: "right" },

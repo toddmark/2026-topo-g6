@@ -33,7 +33,7 @@
             ref="imgSetting"
             v-model="form.img"
             :wh="32"
-            :category="form.resourceClass"
+            :category="imgCategory"
             :popoverWidth="290"
           >
           </img-setting>
@@ -256,6 +256,17 @@ export default {
     },
   },
 
+  computed: {
+    imgCategory() {
+      // return this.form.resourceClass : `meta.${this.form.resourceClass}` ? 'topology.node';
+      if (this.form.resourceClass) {
+        return `meta.${this.form.resourceClass}`;
+      } else {
+        return "topology.node";
+      }
+    },
+  },
+
   mounted() {},
 
   methods: {
@@ -278,7 +289,7 @@ export default {
           config.virtualNode = {};
         }
 
-        if (config.contextMenuInfo.length > 0) {
+        if (config.contextMenuInfo?.length > 0) {
           this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
         }
 
