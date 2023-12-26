@@ -43,7 +43,7 @@ export default {
         tags: [],
         updatedTime: "",
         description: "",
-        content: "",
+        originalContent: "",
       },
       categoryLabel: "",
       // 表单规则
@@ -213,6 +213,17 @@ export default {
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
           const form = { ...this.form };
           form.tags = form.tags.join(",");
+
+          let content = "";
+          
+          if (typeof form.originalContent === "string" && form.originalContent.length) {
+            let divDom = document.createElement("div");
+            divDom.innerHTML = form.originalContent;
+            content = divDom.innerText.trim().replaceAll("\n", "");
+            divDom = null;
+          }
+
+          form.content = content;
           
           request(form).then(res => {
             if (res.status === 200) {

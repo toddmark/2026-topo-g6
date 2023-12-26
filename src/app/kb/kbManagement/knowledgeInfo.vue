@@ -63,8 +63,8 @@
               <main class="content">
                 <el-row>
                   <el-col :span="24">
-                    <hite-form-item label="知识" prop="content">
-                      <tinymce :height="533" v-model="form.content" @load-finish="tinymceLoading = false"
+                    <hite-form-item label="知识" prop="originalContent">
+                      <tinymce :height="533" v-model="form.originalContent" @load-finish="tinymceLoading = false"
                         :isReadOnly="ifDetailMode" />
                     </hite-form-item>
                   </el-col>
