@@ -345,6 +345,21 @@ Vue.mixin({
         }
       }
     },
+    $errorTip(msg) {
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '警告',
+        message: h('p', { class: 'message-section'}, [
+          h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: {innerHTML: '&#xe696;'}}),
+          h('span', { style: 'color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;' }, msg)
+        ]),
+        dangerouslyUseHTMLString: true,
+        customClass: 'hite-error-box',
+        showCancelButton: false,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+      })
+    },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)
     },
@@ -409,6 +424,19 @@ Vue.mixin({
     },
     __parseTableConfig(config, operation) {
       return formUtils.parseTableConfig(config, operation);
+    },
+    __getAlarmLevelColor(level) {
+      if (level == "1") {
+        return "alarm-level-hint-color"
+      } else if (level == "2") {
+        return "alarm-level-general-color"
+      } else if (level == "3") {
+        return "alarm-level-lurgency-color"
+      } else if (level == "4") {
+        return "alarm-level-senior-color"
+      } else if (level == "5") {
+        return "alarm-level-urgency-color"
+      }
     },
     /**
      * 时间戳转化成时长  用于持续时长
