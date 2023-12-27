@@ -28,41 +28,59 @@ function andFilters(source, target) {
   return result;
 }
 
-function parseColumnType(column) {
+function translateColumn(column) {
+  let info = {};
   let type = column.type;
   if (column.dataType != null) {
     type = column.dataType;
   }
   if (type == null) {
-    return null;
+    throw new Error('NO TYPE')
   }
   type = (type + "").toUpperCase();
   switch (type) {
     case 'IP':
-      return 'IP';
+      type = 'IP';
+    case 'TEMPLATE':
+      if(column.options != null) {
+        type = "ENUM";
+        info.options = column.options;
+      } else if(column.enum != null ){
+        type = "ENUM";
+        info.enum = column.enum;
+      } else if(column.dict != null ){
+        info.enum = column.dict;
+        type = "ENUM";
+      } else {
+        type = STRING;
+      }
     case 'NUMBER':
     case 'INTEGER':
     case 'LONG':
     case 'FLOAT':
     case 'DOUBLE':
-      return 'NUMBER';
+      type = 'NUMBER';
     case 'META':
-      return 'META';
+      type = 'META';
     case 'TIMESTAMP':
     case 'DATE':
     case 'TIME':
-      return "DATE";
+      type = "DATE";
     case 'ENUM':
-      return "ENUM";
+      type = "ENUM";
     default:
-      return null;
+      type = "STRING";
   }
+
+  info.type = type;
+
+  return column.$$column = info;
 }
 
 export default {
   newFilter,
   andFilter,
   andFilters,
-  parseColumnType,
+  translateColumn,
 }
 

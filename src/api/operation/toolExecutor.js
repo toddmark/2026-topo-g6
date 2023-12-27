@@ -23,7 +23,6 @@ export default class ToolExecutor {
 
   connect = ({ samplingId, type, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn, onError = defaultFn, onEnd = defaultFn } = {}) => {
     return new Promise((resolve, reject) => {
-      // this.url = `http://192.168.7.25:8082/ws/tool?samplingId=${samplingId}&type=${type}`
       this.url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
       this.sock = new SockJS(this.url, [], {});
       this.stomp = Stomp.over(this.sock);

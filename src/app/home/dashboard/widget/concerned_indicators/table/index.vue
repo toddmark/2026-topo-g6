@@ -95,14 +95,19 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
+            const columnInfos = res.data[0].propertyObject
             this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+              const colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+              if(colInfo == null) {
+                colInfo = metricsItem
+              }
               return {
                 name: metricsItem.name, 
                 // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
                 label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
                 width: 100,
-                type: metricsItem && metricsItem.dataType === 'enum'? 'enum': 'String',
-                enum: metricsItem && metricsItem.dict? metricsItem.dict: '',
+                type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
+                enum: colInfo && colInfo.dict? colInfo.dict: '',
                 sortable:"auto"
               }
 

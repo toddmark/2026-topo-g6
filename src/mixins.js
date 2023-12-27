@@ -400,6 +400,13 @@ Vue.mixin({
         return icon;
       }
     },
+    __getMetaBloods(name, template) {
+      if(name != null && name != ""){
+        return meta.getBloods(name, template);
+      }else{
+        return [];
+      }
+    },
     __getMetaIcon(name) {
       if (name == null || name == "") {
         return "";
@@ -591,8 +598,8 @@ Vue.mixin({
         return em.options;
       }
     },
-    __parseColumnType(column) {
-      return filterUtils.__parseColumnType(column);
+    __translateColumn(column) {
+      return filterUtils.translateColumn(column);
     },
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);

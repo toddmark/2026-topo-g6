@@ -15,9 +15,9 @@
           <hite-col :span="12">
             <span class="content-text">系统版本：{{ version }}</span>
           </hite-col>
-          <hite-col :span="12">
+          <!-- <hite-col :span="12">
             <span class="content-text">发布时间：{{ releaseTime }}</span>
-          </hite-col>
+          </hite-col> -->
         </hite-row>
       </div>
       <div class="content content-main">

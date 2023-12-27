@@ -168,10 +168,6 @@
                                         </hite-form-item>
                                       </hite-col>
                                     </hite-row>
-                                    <!-- <hite-form-item label="资源条件" v-if="item.resourceClass !=null && item.resourceClass != ''">
-                                      <hite-filter-panel v-model="item.conditions" :mode="'tree'" :columns="item.properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" v-if="item.resourceClass !=null && item.resourceClass != ''"></hite-filter-panel>
-                                    </hite-form-item> -->
-
                                     <hite-form-item label="资源条件"
                                       v-if="item.resourceClass != null && item.resourceClass != ''"
                                       :prop="'syncList.' + index + '.conditions'"
