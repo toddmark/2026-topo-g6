@@ -125,25 +125,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.alarmType == 'trap'">
-                  <hite-col :span="12">
-                    <hite-form-item label="Trap类型" prop="type">
-                      <hite-select
-                        :value="form.alarmValue && form.alarmValue.type"
-                        enum="generic_trap"
-                        disabled
-                      ></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="企业OID" prop="oid">
-                      <hite-input
-                        :value="form.alarmValue && form.alarmValue.oid"
-                        readonly
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
 
                 <hite-row v-if="form.alarmType == 'syslog'">
                   <hite-col :span="12">
@@ -197,7 +178,7 @@
                   >
                   </el-input>
                 </hite-form-item>
-                <hite-form-item label="指标项" v-else>
+                <hite-form-item label="" v-else>
                   <hite-static-table
                     ref="indicatorItemTable"
                     :value="indicatorItemPage"
@@ -247,7 +228,7 @@
               v-show="form.alarmType !== 'syslog'"
             >
               <main class="content">
-                <hite-row>
+                <hite-row v-if="form.alarmType != 'trap'">
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="detectorLabel">
                       <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
@@ -256,6 +237,25 @@
                   <hite-col :span="12">
                     <hite-form-item label="指标名称" prop="indicatorLabel">
                       <hite-link :border="true" @click="toMetricsDetail">{{ form.indicatorLabel }}</hite-link>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.alarmType == 'trap' && form.alarmValue && form.alarmValue.version == 'V1'">
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型" prop="type">
+                      <hite-select
+                        :value="form.alarmValue && form.alarmValue.type"
+                        enum="generic_trap"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
+                      <hite-input
+                        :value="form.alarmValue && form.alarmValue.oid"
+                        readonly
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -299,7 +299,6 @@
             <hite-collapse-item
               title="历史告警"
               name="4"
-              v-if="form.alarmType != 'trap'"
             >
               <main class="content" style="24px 40px 24px 20px;">
                 <div class="fishbone">

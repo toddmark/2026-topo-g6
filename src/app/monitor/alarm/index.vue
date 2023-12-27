@@ -1,6 +1,6 @@
 <template>
   <div class="container alarm-container">
-    <left-right-template :leftWidth="180" height="100%" mode="switch">
+    <left-right-template :leftWidth="250" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <div class="tree-wrapper">
           <hite-tree
@@ -8,6 +8,7 @@
             :data="alarmTreeData"
             :props="defaultProps"
             :highlight-current="true"
+            :expand-on-click-node="false"
             node-key="id"
             default-expand-all
             @node-click="nodeClick"
@@ -17,7 +18,7 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
+          <hite-main-table ref="table" :config="this.currTreeId < 0? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
             <template #headers v-if="this.currTreeId != 2">
               <hite-button type="primary" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
@@ -28,6 +29,13 @@
                 :value="data.row.alarmLevel"
                 enum="monitor_detector_level"
               ></hite-enum>
+              <template v-if="data.column.name === 'indicatorLabel'">
+                <a
+                  @click="$toPage({name: 'metricsDetail', params:{selectClass: data.row.resourceClass, id: data.row.indicatorId}})"
+                  style="color:#18AFFF">
+                  {{ (data.row.indicatorKey != null && data.row.indicatorKey != ''? data.row.indicatorKey : '') + data.row.resourceLabel}}
+                </a>
+              </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a
                   @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"

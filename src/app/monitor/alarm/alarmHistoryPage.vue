@@ -10,6 +10,13 @@
               :value="data.row.alarmLevel"
               enum="monitor_detector_level"
             ></hite-enum>
+            <template v-if="data.column.name === 'indicatorLabel'">
+              <a
+                @click="$toPage({name: 'metricsDetail', params:{selectClass: data.row.resourceClass, id: data.row.indicatorId}})"
+                style="color:#18AFFF">
+                {{ (data.row.indicatorKey != null && data.row.indicatorKey != ''? data.row.indicatorKey: '') + data.row.resourceLabel}}
+              </a>
+            </template>
             <template v-if="data.column.name == 'resourceLabel'">
               <a 
                 @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')" 
