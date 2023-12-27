@@ -170,7 +170,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="关联指标" :visible.sync="newMetricsVisible" width="560px">
+    <hite-dialog title="指标" :visible.sync="newMetricsVisible" width="560px">
       <div class="dialog-wrapper">
         <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="dialog-form">
           <hite-row>
@@ -184,13 +184,14 @@
             </hite-form-item>
           </hite-row>
           <hite-row v-if="newMetricsForm.resourceClass != null && newMetricsForm.resourceClass != ''">
-            <hite-form-item label="指标" prop="indicator">  
-              <hite-input :value="newMetricsForm.indicatorLabel" placeholder="请选择">
+            <hite-form-item label="指标" prop="indicator">
+              <!-- <hite-input :value="newMetricsForm.indicatorLabel" placeholder="请选择">
                 <div class="append-icon" slot="append" @click="openDialogIndicator">
                   <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                 </div>
               </hite-input>
-              <input v-model="newMetricsForm.indicator" type="hidden" />
+              <input v-model="newMetricsForm.indicator" type="hidden" /> -->
+              <indicator-select v-model="newMetricsForm.indicator" :meta="newMetricsForm.resourceClass" @load="onIndicatorLoad"></indicator-select>
             </hite-form-item>
           </hite-row>
         </hite-form>
@@ -220,6 +221,7 @@
 </template>
 
 <script src="./programEdit.js">
+import indicator from '@/app/dev/display/indicator.vue';
 </script>
 
 <style lang="scss" scoped>

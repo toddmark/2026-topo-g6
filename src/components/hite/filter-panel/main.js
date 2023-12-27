@@ -79,6 +79,7 @@ export default {
       return data;
     },
     columnChange(val, data) {
+      console.log(val)
       data.params = null;
       for (let col of this.columns) {
         let v = col.value;
@@ -87,6 +88,7 @@ export default {
         }
         if (v === val) {
           this.__translateColumn(col);
+          data.$$column = col.$$column
           break
         }
       }

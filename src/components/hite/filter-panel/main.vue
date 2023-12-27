@@ -44,7 +44,7 @@
               <hite-enum v-model="data.comparison" enum="system_comparison" v-else></hite-enum>
             </div>
             <!-- 参数 -->
-            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">{{ data }}
+            <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
               <params v-if="data.$$column != null" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
               <!-- <template v-if="data.comparison != 'IS_N' && data.comparison != 'IS_NN'">
                 <template v-if="data.type === 'enum'">

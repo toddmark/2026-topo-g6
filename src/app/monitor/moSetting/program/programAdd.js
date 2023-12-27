@@ -7,6 +7,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "./protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "./protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
+import indicatorSelect from "@/app/components/indicator/select/index.vue";
 
 export default {
   name: 'programAdd',
@@ -16,6 +17,7 @@ export default {
     Sql,
     resourceMeta,
     toolsDialog,
+    indicatorSelect,
   },
   data() {
     const checkName = (rule, value, callback) => {
@@ -253,6 +255,19 @@ export default {
     },
     resourceClassChange(val) {
       this.newMetricsForm.resourceLabel = val
+    },
+    onIndicatorLoad(info){
+      if(info != null){
+        this.newMetricsForm.indicator = info.name;
+        this.newMetricsForm.indicatorLabel = info.label
+        metricsService.getMetrics(info.id).then(res => {
+          if(res.status == 200) {
+            this.columns = res.data.items;
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
+      }
     },
     confirmIndicator() {
       const selectedIndicator = this.$refs.indicatorTable.getSelection()
