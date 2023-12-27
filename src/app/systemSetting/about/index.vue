@@ -84,7 +84,7 @@
             <hite-col :span="12">
               <div class="content-text">
                 <div class="label">电话：</div>
-                <div class="value">60572333<span class="tel-desc">（总机）</span></div>
+                <div class="value">021-60572333<span class="tel-desc">（总机）</span></div>
               </div>
             </hite-col>
             <hite-col :span="12">
