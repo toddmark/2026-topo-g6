@@ -3,15 +3,7 @@ export default {
   name: 'about',
   data() {
     return {
-      authorizedTable: [],
-      authorizedTableConfig: {
-        selectMode: "null",
-        columns: [
-          { name: "total", label: "总节点", search: false, sortable: false },
-          { name: "used", label: "已用节点", search: false, sortable: false },
-          { name: "remain", label: "剩余节点", search: false, sortable: false }
-        ],
-      },
+      authorizedData: {},
       form: {
 
       },
@@ -31,6 +23,40 @@ export default {
     };
   },
   computed: {
+    licensedContent() {
+      const { total, used, remain } = this.authorizedData;
+      const { samplingCount } = this.form;
+      let nodeDesc = '';
+      const licensedContentList = [];
+      const usedAndRemain = [];
+
+      if (typeof total === "number") {
+        nodeDesc += `购买节点${total}个`;
+
+        if (typeof used === "number") {
+          usedAndRemain.push(`已用${used}个`);
+        }
+  
+        if (typeof remain === "number") {
+          usedAndRemain.push(`剩余${remain}个`);
+        }
+  
+        if (usedAndRemain.length) {
+          nodeDesc += `(${usedAndRemain.join("，")})`
+        }
+      }
+
+      if (nodeDesc.length) {
+        licensedContentList.push(nodeDesc);
+      }
+
+      if (typeof samplingCount === "number") {
+        licensedContentList.push(`购买采集器${samplingCount}个`);
+      }
+
+
+      return licensedContentList.join("；");
+    }
   },
   created() {
     this.getData();
@@ -101,11 +127,11 @@ export default {
               }
             }
           }
-          this.authorizedTable = [{
+          this.authorizedData = {
             total: this.form.nodeCount,
             used: usedCount,
             remain: this.form.nodeCount - usedCount
-          }]
+          }
         }else{
           // this.$message.error(res.message);
           this.$errorTip(res.message)
