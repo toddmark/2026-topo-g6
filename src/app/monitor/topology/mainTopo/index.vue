@@ -57,6 +57,26 @@
       topics="topology_indicator"
       @beep="listenWebsocket"
     ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_element_add"
+      @beep="socketGraphChange"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_element_delete"
+      @beep="socketGraphChange"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_line_add"
+      @beep="socketGraphChange"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_line_delete"
+      @beep="socketGraphChange"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -245,8 +265,10 @@ export default {
       this.graphTitle = data.label + this.graphTitle;
 
       // 通过resourceId 查找对应的名称
-      const nodesResourceIds = data.elements.filter((item) => item.resourceId) || [];
-      const linksResourceIds = data.lines.filter((item) => item.resourceId) || [];
+      const nodesResourceIds =
+        data.elements.filter((item) => item.resourceId) || [];
+      const linksResourceIds =
+        data.lines.filter((item) => item.resourceId) || [];
       resourceService
         .topoPeek([...nodesResourceIds, ...linksResourceIds])
         .then((res) => {
@@ -307,7 +329,7 @@ export default {
       });
 
       const grid = new G6.Grid({
-        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjEiIGZpbGw9IiNERkRGREYiIGZpbGwtb3BhY2l0eT0iMC41Ii8+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0OSIgaGVpZ2h0PSIwLjk5OTk5OCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMSAxKSIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
       });
       const minimap = new G6.Minimap({
         size: [200, 150],
@@ -360,6 +382,7 @@ export default {
           default: [
             "drag-canvas",
             "zoom-canvas",
+            "brush-select",
             {
               type: "drag-node",
               shouldEnd: dragNodeShouldEnd,
@@ -375,11 +398,11 @@ export default {
           editNode: [
             "drag-canvas",
             "zoom-canvas",
+            "brush-select",
             {
               type: "drag-node",
               shouldEnd: dragNodeShouldEnd,
             },
-            "brush-select",
             {
               type: "click-select",
               multiple: true,
@@ -598,7 +621,7 @@ export default {
           this.getTopologyData(this.currentTopoId);
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
       });
     },
@@ -939,6 +962,11 @@ export default {
           }
         });
       }
+    },
+
+    socketGraphChange(val) {
+      // todo 处理节点线路的异步增删
+      console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
     autoConnectEdge(resourceId, nodeId) {

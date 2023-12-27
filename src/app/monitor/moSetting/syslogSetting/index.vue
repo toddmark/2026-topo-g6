@@ -264,9 +264,7 @@ export default {
       communitys: [],
       rules: {
         port: [{ required: true, message: "不能为空", trigger: "change" }],
-        validity: [
-          { required: true, message: "不能为空", trigger: "blur" },
-        ],
+        validity: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       portOptions: [],
       typeOptions: syslogType,
@@ -286,7 +284,7 @@ export default {
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
       });
     },
@@ -334,11 +332,17 @@ export default {
           this.form = res.data;
           if (res.data.level.length > 0) {
             this.form.level = res.data.level.split(",");
+            if (this.form.level.length === this.levelOptions.length) {
+              this.allLevel = true;
+            }
           } else {
             this.form.level = [];
           }
           if (res.data.type.length > 0) {
             this.form.type = res.data.type.split(",");
+            if (this.form.type.length === this.typeOptions.length) {
+              this.allType = true;
+            }
           } else {
             this.form.type = [];
           }
@@ -361,7 +365,7 @@ export default {
           }
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
       });
     },
@@ -394,7 +398,7 @@ export default {
               this.dialogReceiveVisible = false;
             } else {
               // this.$message.error(res.message);
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
             }
           });
         } else {
@@ -462,7 +466,9 @@ export default {
           //     (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message,
           //   type: "error",
           // });
-          this.$errorTip((row.enable == 1 ? "停用失败：" : "启用失败：") + res.message);
+          this.$errorTip(
+            (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message
+          );
         }
       });
     },

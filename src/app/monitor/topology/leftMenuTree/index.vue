@@ -57,28 +57,28 @@
           <span>{{ data.label }}</span>
         </div>
         <div class="node-operate">
-          <hite-tooltip content="新建拓扑图" placement="bottom">
+          <el-tooltip content="新建拓扑图" placement="bottom">
             <span @click.stop="openNameDialog('拓扑图', data, false)" class="item-ope">
               <svg v-if="!data.isLeaf" class="hite-iconfont">
                 <use xlink:href="#icon-xinzeng"></use>
               </svg>
             </span>
-          </hite-tooltip>
-          <hite-tooltip content="新建文件夹" placement="bottom">
+          </el-tooltip>
+          <el-tooltip content="新建文件夹" placement="bottom">
             <span @click.stop="openNameDialog('文件夹', data, false)" class="item-ope">
               <svg v-if="!data.isLeaf" class="hite-iconfont">
                 <use xlink:href="#icon-xinjianwenjianjia"></use>
               </svg>
             </span>
-          </hite-tooltip>
-          <hite-tooltip content="重命名" placement="bottom">
+          </el-tooltip>
+          <el-tooltip content="重命名" placement="bottom">
             <span @click.stop="operateClick('rename', data)" class="item-ope">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-zhongmingming"></use>
               </svg>
             </span>
-          </hite-tooltip>
-          <hite-tooltip content="复制" placement="bottom">
+          </el-tooltip>
+          <el-tooltip content="复制" placement="bottom">
             <span
               v-if="data.isLeaf"
               @click.stop="operateClick('copy', data)"
@@ -88,14 +88,14 @@
                 <use xlink:href="#icon-fuzhituoputu"></use>
               </svg>
             </span>
-          </hite-tooltip>
-          <hite-tooltip content="删除" placement="bottom" v-if="data.label!=='全网拓扑'">
+          </el-tooltip>
+          <el-tooltip content="删除" placement="bottom" v-if="data.label!=='全网拓扑'">
             <span @click.stop="operateClick('delete', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-shanchutuoputu"></use>
               </svg>
             </span>
-          </hite-tooltip>
+          </el-tooltip>
           <!-- <el-popover placement="bottom-start" trigger="hover">
             <span slot="reference" class="item-ope">
               <svg class="hite-iconfont" aria-hidden="true">
@@ -327,7 +327,7 @@ export default {
     },
 
     clickCopy(data) {
-      this.openNameDialog("文件夹", data, true, (label) => {
+      this.openNameDialog("拓扑图", data, true, (label) => {
         const params = {
           categoryId: data.parentId,
           id: data.id,

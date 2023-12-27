@@ -264,30 +264,27 @@
           content="同步设置"
           placement="bottom"
         >
-          <el-popover
-            placement="bottom-start"
-            trigger="click"
-            :visible-arrow="false"
-          >
-            <div class="topo-tools-align-type-style">
-              <meta-resource
-                v-model="toolConfig.syncResourceClass"
-                :multiple="true"
-              ></meta-resource>
-            </div>
-            <span
-              slot="reference"
-              @click="clickToolItem('syncSet')"
-              class="tools-item"
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
             >
+              <div class="topo-tools-align-type-style">
+                <meta-resource
+                  v-model="toolConfig.syncResourceClass"
+                  :multiple="true"
+                ></meta-resource>
+              </div>
               <hite-svg-theme
+                slot="reference"
                 :icon="{
                   dark: '#icon-tongbushezhi',
                   light: '#icon-tongbushezhi',
                 }"
               />
-            </span>
-          </el-popover>
+            </el-popover>
+          </span>
         </el-tooltip>
 
         <!-- 删除 -->
@@ -498,7 +495,7 @@ export default {
       ],
       nodeLabelTypes: [
         { value: "none", label: "不显示" },
-        { value: "label", label: "节点名称" },
+        { value: "label", label: "图元名称" },
         { value: "meta", label: "资源名称" },
         { value: "ip", label: "IP地址" },
       ],
@@ -540,7 +537,8 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+  },
 
   methods: {
     clickToolItem(type, value) {
