@@ -61,6 +61,11 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
+                    <hite-form-item label="监控规则" prop="templates">
+                      <hite-select v-model="form.templates" :options="templateOptions" multiple></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="人工恢复" prop="manualRecover">
                       <hite-checkbox v-model="form.manualRecover"></hite-checkbox>
                     </hite-form-item>

@@ -1,5 +1,6 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
+import moTemplateService from "@/api/monitor/moTemplateService.js";
 
 export default {
   name: 'alarmRuleAdd',
@@ -70,11 +71,13 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
-      initialData: null
+      initialData: null,
+      templateOptions: []
     }
   },
   created() {
     this.form.resourceClass = this.$route.params.resourceClass
+    this.getNodeTemplateList()
   },
   mounted() {
     this.initialData = JSON.stringify(this.form)
@@ -89,6 +92,28 @@ export default {
         if(res.status == 200) {
           this.indicatorPage = res.data.rows
           this.indicatorTableConfig.total = res.data.total
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    getNodeTemplateList() {
+      return moTemplateService.queryTemplateList({
+        filters: [],
+        pageNum: 1,
+        pageSize: 10000,
+        resourceClass: this.form.resourceClass
+      }).then(res => {
+        if (res.status == 200) {
+          const templateList = res.data.rows
+          this.templateOptions = []
+          templateList && templateList.length > 0 && templateList.forEach(item => {
+            this.templateOptions.push({
+              label: item.label,
+              value: item.id
+            })
+          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -172,5 +197,6 @@ export default {
       })
       this.dialogIndicatorVisible = false
     },
+
   },
 };
