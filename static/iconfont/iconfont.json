@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38733566",
+      "name": "重置",
+      "font_class": "zhongzhi",
+      "unicode": "e697",
+      "unicode_decimal": 59031
+    },
+    {
       "icon_id": "38719335",
       "name": "提示",
       "font_class": "a-Group2894",

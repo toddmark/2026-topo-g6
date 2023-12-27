@@ -102,7 +102,7 @@
                   label: p.label + (p.unit != null && p.unit != ''? '(' + p.unit + ')': ''),
                   width: 120,
                   sortable: 'auto',
-                  type: p.dict != null && p.dict != ''? 'enum': 'text',
+                  type: p.dataType != null && p.dataType == 'enum'? 'enum': 'text',
                   enum: p.dict != null && p.dict != ''? p.dict: undefined
                 })
               })

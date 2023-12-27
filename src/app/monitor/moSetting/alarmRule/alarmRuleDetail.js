@@ -1,5 +1,6 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
+import moTemplateService from "@/api/monitor/moTemplateService.js";
 
 export default {
   name: 'alarmRuleDetail',
@@ -53,11 +54,13 @@ export default {
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       status: 200,
+      templateOptions: []
     }
   },
   created() {
     this.form.resourceClass = this.$route.query.resourceClass
     this.form.id = this.$route.params.id
+    this.getNodeTemplateList()
     this.getAlarmRule()
   },
   methods: {
@@ -77,6 +80,28 @@ export default {
             })
           }
         } else if(res.status != 404) {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    getNodeTemplateList() {
+      return moTemplateService.queryTemplateList({
+        filters: [],
+        pageNum: 1,
+        pageSize: 10000,
+        resourceClass: this.form.resourceClass
+      }).then(res => {
+        if (res.status == 200) {
+          const templateList = res.data.rows
+          this.templateOptions = []
+          templateList && templateList.length > 0 && templateList.forEach(item => {
+            this.templateOptions.push({
+              label: item.label,
+              value: item.id
+            })
+          })
+        } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }

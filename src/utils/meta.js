@@ -40,8 +40,21 @@ function has(array, name){
   return false;
 }
 
+function getBloods(name, template, arr) {
+  if(arr == null){
+    arr = [];
+  }
+
+  if(name != null && name != ""){
+    arr.push(name);
+    let meta = getMetaClass(name, template);
+    arr = getBloods(meta.parent, template, arr);
+  }
+  return arr;
+}
+
 export default {
   getMetaClass,
   is,
+  getBloods,
 }
-

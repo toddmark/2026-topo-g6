@@ -116,9 +116,10 @@ const TopoNode = (options) => {
         if (config.resourceInfo) {
           const switchLabel = ref.config.nodeLabelType;
           const { customLabel, metaClass, ip } = config.resourceInfo;
+
           switch (switchLabel) {
             case "label":
-              label = customLabel;
+              label = label || customLabel;
               break;
             case "meta":
               label = ref.__getMetaLabel(metaClass);

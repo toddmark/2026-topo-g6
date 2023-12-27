@@ -252,9 +252,7 @@ export default {
           break;
         case "nodeLabel":
           this.config.nodeLabelType = value;
-          this.graph.getNodes().forEach(item => {
-            item.update({ showLabel: value !== 'none' })
-          })
+
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":

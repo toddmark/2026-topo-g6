@@ -77,9 +77,11 @@ export default {
       indicatorItemTableConfig: {
         selectMode: false,
         columns: [
-          { name: "itemName", label: "指标项标识", width: 80 },
+          { name: "indicatorLabel", label: "指标名称", width: 100 },
+          // { name: "itemName", label: "指标项标识", width: 80 },
           { name: "itemLabel", label: "指标项名称", width: 100 },
-          { name: "value", label: "采集值", type: 'template', width: 100 }
+          { name: "keyValue", label: "键值", width: 80},
+          { name: "value", label: "当前值", type: 'template', width: 100 }
         ],
         operation: {
           width: 80,
@@ -109,8 +111,8 @@ export default {
       trapTableConfig: {
         selectMode: false,
         columns: [
-          { name: "key", label: "键", width: 120, sortable: false },
-          { name: "value", label: "值", width: 120, sortable: false },
+          { name: "key", label: "OID", width: 120, sortable: false },
+          { name: "value", label: "当前值", width: 120, sortable: false },
           { name: "description", label: "描述", width: 180, sortable: false }
         ],
         sort: {},

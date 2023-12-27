@@ -60,7 +60,6 @@ export default {
       });
     },
     close(id){
-      // this.visible = false;
       if(id != null){
         this.$nextTick(() => {
           this.$emit("done", id);

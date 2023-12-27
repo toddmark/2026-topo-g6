@@ -25,12 +25,12 @@
                 <div class="value">{{ version ? 'V' + version : '' }}</div>
               </div>
             </hite-col>
-            <hite-col :span="12">
+            <!-- <hite-col :span="12">
               <div class="content-text">
                 <div class="label">发布时间：</div>
                 <div class="value">{{ releaseTime }}</div>
               </div>
-            </hite-col>
+            </hite-col> -->
           </hite-row>
         </div>
       </div>

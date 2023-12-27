@@ -182,6 +182,7 @@
                         itemName: i.name,
                         label: i.label,
                         unit: i.unit,
+                        dataType: i.dataType,
                         keyValue: currValue?.componentId ,
                         preValue: preValue,
                         lastValue: lastValue,
@@ -220,6 +221,7 @@
                         itemName: i.name,
                         label: i.label,
                         unit: i.unit,
+                        dataType: i.dataType,
                         preValue: preValue,
                         lastValue: lastValue,
                       }
@@ -297,6 +299,7 @@
             itemName: i.name,
             label: i.label,
             unit: i.unit,
+            dataType: i.dataType,
             keyValue: currValue?.componentId ,
             preValue: preValue,
             lastValue: lastValue,

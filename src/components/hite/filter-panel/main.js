@@ -1,10 +1,11 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import { dataTool } from 'echarts';
+import params from './params.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
-    resourceMeta
+    resourceMeta,
+    params
   },
   model: {
     prop: 'value',
@@ -81,39 +82,11 @@ export default {
       data.params = null;
       for (let col of this.columns) {
         let v = col.value;
-        if(col.name != null){
+        if (col.name != null) {
           v = col.name;
         }
         if (v === val) {
-      console.log(col)
-          let type = this.__parseColumnType(col);
-          console.log(col)
-          if (type) {
-            this.$set(data, 'type', type)
-            // if (type === 'enum') {
-            //   this.$set(data, 'enum', col.enum)
-            //   break
-            // } else if (type === 'meta') {
-            //   this.$set(data, 'type', 'meta')
-            //   this.$delete(data, 'enum')
-            //   break
-            // } else if (type === 'IP') {
-            //   this.$set(data, 'type', 'IP')
-            //   this.$delete(data, 'IP')
-            //   break
-            // } else if (type === 'Boolean') {
-            //   this.$set(data, 'type', 'boolean')
-            //   this.$delete(data, 'type')
-            //   this.$delete(data, 'enum')
-            //   break
-            // } else {
-            //   this.$delete(data, 'type')
-            //   this.$delete(data, 'enum')
-            // }
-          } else {
-            // this.$delete(data, 'type')
-            // this.$delete(data, 'enum')
-          }
+          this.__translateColumn(col);
           break
         }
       }
@@ -148,7 +121,7 @@ export default {
             } else {
               res = res + " " + lastCondition + " " + section;
             }
-            lastCondition = filter.condition == "AND"? "且":"或";
+            lastCondition = filter.condition == "AND" ? "且" : "或";
             let childExpression = this.calExpression(filter.filters, level + 1);
             if (childExpression != "") {
               res = res + " " + lastCondition + " ( " + childExpression + " )";
