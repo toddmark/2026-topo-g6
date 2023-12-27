@@ -35,6 +35,7 @@ export default {
         enable: true,
         ip: "",
         label: "",
+        flag: "1",
         level: 1,
         oid: "",
         restoreConfig: {},
