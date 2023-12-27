@@ -1,10 +1,10 @@
 <template>
   <div>
-    <hite-static-table ref="table" :config="config" v-model="data">
+    <hite-main-table ref="table" v-model="config" :page="data" @load="loadPage">
       <template #headers>
         <hite-button type="primary" @click="openAdd()">新增</hite-button>
       </template>
-    </hite-static-table>
+    </hite-main-table>
     <hite-dialog title="参数" :visible.sync="add.visible" width="30%">
       <hite-form v-if="add.visible" :model="add.data" :rules="rules" label-position="right" label-width="120px" ref="add"
         class="dialog-form">
@@ -54,13 +54,14 @@ export default {
     };
   },
   created() {
-    this.load();
   },
   methods: {
-    load() {
-      paramService.list("meta_oid").then(res => {
+    loadPage(config) {
+      config.type = "meta_oid";
+      paramService.page(config).then(res => {
         if (res.status == 200) {
-          this.data = res.data;
+          this.data = res.data.rows;
+          this.config.total = res.data.total;
         } else {
           this.$error("读取失败", res);
         }

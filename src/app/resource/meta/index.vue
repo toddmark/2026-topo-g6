@@ -91,61 +91,30 @@
                     <el-tab-pane label="属性" name="properties" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse>
-                          <hite-collapse-item :title="meta.label" name="2">
-                            <main class="content">
-                              <hite-form-item label="属性">
-                                <div>
-                                  <div class="a-wrapper">
-                                    <a @click="createProp" style="margin-left: 12px; color: #39adff">
-                                      <span style="margin-left: 4px">新增</span></a>
+                          <template v-for="(source, index) in __getMetaBloods(meta.name)">
+                            <hite-collapse-item :title="resourceList[source].label" :name="index + ''" :key="source"
+                              v-if="source == meta.name || propertiesValues[source].length > 0">
+                              <main class="content">
+                                <hite-form-item label="属性">
+                                  <div>
+                                    <div class="a-wrapper" v-if="source == meta.name">
+                                      <a @click="createProp" style="margin-left: 12px; color: #39adff">
+                                        <span style="margin-left: 4px">新增</span></a>
+                                    </div>
+                                    <hite-static-table ref="table" :value="propertiesValues[source]"
+                                      :config="tableConfig">
+                                      <template v-slot:row="scope">
+                                        <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
+                                          disabled></hite-checkbox>
+                                        <hite-link v-if="scope.column.name == 'label'" type="primary"
+                                          @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                      </template>
+                                    </hite-static-table>
                                   </div>
-                                  <hite-static-table ref="table" :value="ownPropertiesValues" :config="tableConfig">
-                                    <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
-                                        disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
-                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                    </template>
-                                  </hite-static-table>
-                                </div>
-                              </hite-form-item>
-                            </main>
-                          </hite-collapse-item>
-                          <hite-collapse-item :title="source ? resourceList[source].label : ''" :name="(index + 4) + ''"
-                            v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
-                            <main class="content">
-                              <hite-form-item label="属性">
-                                <div>
-                                  <hite-static-table ref="table" :value="propertiesValues[source]"
-                                    :config="tableConfigBase">
-                                    <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
-                                        disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
-                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                    </template>
-                                  </hite-static-table>
-                                </div>
-                              </hite-form-item>
-                            </main>
-                          </hite-collapse-item>
-                          <hite-collapse-item title="资源" name="9">
-                            <main class="content">
-                              <hite-form-item label="属性">
-                                <div>
-                                  <hite-static-table ref="table" :value="systemPropertiesValues"
-                                    :config="tableConfigBase">
-                                    <template v-slot:row="scope">
-                                      <hite-checkbox v-if="scope.column.name == 'notNull'" v-model="scope.row.notNull"
-                                        disabled></hite-checkbox>
-                                      <hite-link v-if="scope.column.name == 'label'" type="primary"
-                                        @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
-                                    </template>
-                                  </hite-static-table>
-                                </div>
-                              </hite-form-item>
-                            </main>
-                          </hite-collapse-item>
+                                </hite-form-item>
+                              </main>
+                            </hite-collapse-item>
+                          </template>
                         </hite-collapse>
                       </div>
                     </el-tab-pane>
@@ -534,4 +503,5 @@
   margin-right: 24px;
   flex: 1;
   overflow: auto;
-}</style>
+}
+</style>

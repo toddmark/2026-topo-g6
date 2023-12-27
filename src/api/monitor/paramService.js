@@ -1,7 +1,7 @@
 import { monitorRequest } from '@/api/restful-api'
 
 const page = (config) => {
-  return cmdbRequest({
+  return monitorRequest({
     url: '/api/v1/monitor/system/param/page',
     method: 'post',
     data: config

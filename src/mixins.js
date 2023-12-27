@@ -400,6 +400,13 @@ Vue.mixin({
         return icon;
       }
     },
+    __getMetaBloods(name, template) {
+      if(name != null && name != ""){
+        return meta.getBloods(name, template);
+      }else{
+        return [];
+      }
+    },
     __getMetaIcon(name) {
       if (name == null || name == "") {
         return "";

@@ -83,32 +83,8 @@ export default {
         ],
       },
       code: '',
-      tableConfigBase: {
-        selectMode: false,
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'label') {
-            return { color: "#409EFF"}
-          }
-        },
-        columns: [
-          { name: "name", label: "属性标识", width: 100, sortable: false},
-          { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false},
-          { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', sortable: false},
-          { name: "description", label: "描述", width: 100, sortable: false },
-          { name: "notNull", label: "非空", width: 60, widthFixed: true, type: 'template', sortable: false },
-          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, sortable: false },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
-        ],
-        sort: {},
-      },
       tableConfig: {
         selectMode: false,
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'label') {
-            return { color: "#409EFF"}
-          }
-        },
         columns: [
           { name: "name", label: "属性标识", width: 100, sortable: false},
           { name: "label", label: "属性名称", width: 120, type: 'template', sortable: false },
@@ -122,15 +98,12 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp },
-            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp }
+            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp , hide:true, validate: (row) =>{ return row.source == this.meta.name}},
+            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp , hide:true, validate: (row) =>{ return row.source == this.meta.name}}
           ]
         },
-        sort: {},
       },
       propertiesValues: {},
-      systemPropertiesValues: [],
-      ownPropertiesValues: [],
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
@@ -247,19 +220,16 @@ export default {
           this.meta = res.data
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
-          this.systemPropertiesValues = []
-          this.ownPropertiesValues = []
+          let bloods = this.__getMetaBloods(this.meta.name);
+          for(let blood of bloods){
+            this.propertiesValues[blood] = [];
+          }
           propertiesArray.forEach(item => {
-            if(item.source === 'Resource') {
-              this.systemPropertiesValues.push(item)
-            } else if(item.source === this.meta.name) {
-              this.ownPropertiesValues.push(item)
-            } else {
               if(!this.propertiesValues[item.source]) {
                 this.propertiesValues[item.source] = []
               }
               this.propertiesValues[item.source].push(item)
-            }
+            // }
           })
           this.$nextTick(() => {
             this.originalData = JSON.stringify(this.meta)
@@ -373,7 +343,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => { 
-        this.ownPropertiesValues.splice(this.ownPropertiesValues.findIndex(item => item.name == name), 1)
+        this.propertiesValues[this.meta.name].splice(this.propertiesValues[this.meta.name].findIndex(item => item.name == name), 1)
         Reflect.deleteProperty(this.meta.properties, name)
       })
     },
@@ -421,8 +391,6 @@ export default {
             this.dialogAddVisible = false
             this.tabName = 'overview'
             this.propertiesValues = {}
-            this.systemPropertiesValues = []
-            this.ownPropertiesValues = []
             this.toAdd = false
               this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
           } else
@@ -490,7 +458,7 @@ export default {
             } else {
               Reflect.deleteProperty(this.propForm, 'meta')
             }
-            this.ownPropertiesValues.push(this.propForm)
+            this.propertiesValues[this.meta.name].push(this.propForm)
           }
           if(this.propForm.label === '') {
             this.propForm.label = this.propForm.name
