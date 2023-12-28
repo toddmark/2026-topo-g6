@@ -9,15 +9,16 @@
             <el-tab-pane :label="'已命中(' + hits + ')'" name="hits">
               <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits">
                 <template #headers>
-                  <el-dropdown @command="batchSetTemplate">
-                    <el-button type="primary">设置模板<i class="el-icon-arrow-down el-icon--right"></i></el-button>
+                  <hite-select v-model="x" :options="ops" filterable placeholder="请选择" @change="batchSetTemplate" style="width: 280px;"></hite-select>
+                  <!-- <el-dropdown @command="batchSetTemplate">
+                    <el-input type="primary" placeholder="设置模板"></el-input>
                     <template>
                       <el-dropdown-menu slot="dropdown">
                         <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
                         }}</el-dropdown-item>
                       </el-dropdown-menu>
                     </template>
-                  </el-dropdown>
+                  </el-dropdown> -->
                 </template>
                 <template v-slot:row="scope">
                   <div v-if="scope.column.name == 'monitorTemplate'">
@@ -92,6 +93,7 @@ export default {
       hits: 0,
       other: 0,
       current: "hits",
+      x: "",
       show: false,
       pageModel: {
         columns: [{ name: "label", label: "资源名称", width: 200 },
@@ -248,6 +250,7 @@ export default {
         if (res.status == 200) {
           this.$refs.table.reloadData();
           this.count();
+          this.x = null;
           this.$success("设置成功");
         } else {
           this.$error("设置失败", res);
