@@ -12,12 +12,24 @@
                   <el-dropdown>
                     <el-button type="primary">设置模板<i class="el-icon-arrow-down el-icon--right"></i></el-button>
                     <el-dropdown-menu slot="dropdown" @command="onCommand">
-                      <el-dropdown-item v-for="tp in hitsOps" :command="tp.value" :key="tp">{{ tp.label }}</el-dropdown-item>
+                      <el-dropdown-item v-for="tp in hitsOps" :command="tp.value" :key="tp">{{ tp.label
+                      }}</el-dropdown-item>
                     </el-dropdown-menu>
                   </el-dropdown>
                 </template>
                 <template v-slot:row="scope">
-                  <span v-if="scope.column.name == 'monitorTemplate'">fdafad</span>
+                  <div v-if="scope.column.name == 'monitorTemplate'">
+                    <span>{{ getTemplateLabel(scope.row.monitorTemplate) }}</span>
+                  </div>
+                  <div v-if="scope.column.name == 'opera'">
+                    <el-dropdown>
+                      <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe68a;</i>
+                      <el-dropdown-menu slot="dropdown" @command="onCommand">
+                        <el-dropdown-item v-for="tp in hitsOps" :command="tp.value" :key="tp">{{ tp.label
+                        }}</el-dropdown-item>
+                      </el-dropdown-menu>
+                    </el-dropdown>
+                  </div>
                 </template>
               </hite-main-table>
             </el-tab-pane>
@@ -60,7 +72,7 @@ export default {
         columns: [{ name: "label", label: "资源名称", width: 200 },
         { name: "ip", label: "管理IP", width: 150, type: "IP", widthFixed: true },
         { name: "monitorTemplate", label: "监控规则", type: "template", width: 150 },
-        { name: "set", label: "操作", type: "template", sortable: false, width: 80, widthFixed: true }
+        { name: "opera", label: "操作", type: "template", sortable: false, width: 80, widthFixed: true }
         ],
         operation: {
           actions: []
@@ -83,8 +95,8 @@ export default {
         this.otherOps.splice(0, this.otherOps.length);
         if (val != null && val.id != null) {
           this.count();
-          this.hitsOps.push({value: -1, label: "缺省"});
-          for(let tp of this.templates){
+          this.hitsOps.push({ value: -1, label: "缺省" });
+          for (let tp of this.templates) {
             this.hitsOps.push(tp);
           }
         }
@@ -130,6 +142,19 @@ export default {
         console.log(err);
       });
     },
+    getTemplateLabel(id) {
+      if (id == null) {
+        return "缺省";
+      }
+      if (this.templates != null && this.templates.length > 0) {
+        for (let tp of this.templates) {
+          if (tp.value == id) {
+            return tp.label;
+          }
+        }
+      }
+      return "";
+    },
     loadHits(config) {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
@@ -154,7 +179,7 @@ export default {
       })
     },
     onCommand(cmd) {
-      console.log(cmd)
+      batchSetTemplate(cmd);
     },
     loadOther(config) {
       let model = JSON.parse(JSON.stringify(config));
@@ -202,6 +227,9 @@ export default {
       }
     },
     update(template, data) {
+      if (template == -1) {
+        template = null;
+      }
       resourceService.updateTemplate(template, data).then(res => {
         if (res.status == 200) {
           this.$refs.table.reloadData();
