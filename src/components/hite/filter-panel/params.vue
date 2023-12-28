@@ -23,7 +23,7 @@
       </el-date-picker>
     </template>
     <template v-else>
-      <hite-input v-model="value" v-if="!readonly"></hite-input>
+      <el-input v-model="current" v-if="!readonly"></el-input>
       <span style="color: var(--basic-font-color)" v-else>{{ value }}</span>
     </template>
   </div>
@@ -37,13 +37,8 @@ export default {
   components: {
     resourceMeta
   },
-  model: {
-    prop: 'value',
-    event: "change"
-  },
   props: {
     value: {
-      type: Object
     },
     comparison: {
       required: true
@@ -87,6 +82,14 @@ export default {
     },
   },
   computed: {
+      current: {
+        get() {
+          return this.value
+        },
+        set(value) {
+          this.$emit('input', value);
+        }
+      }
   }
 }
 

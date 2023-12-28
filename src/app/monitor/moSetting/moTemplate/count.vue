@@ -156,6 +156,7 @@ export default {
       this.visible = true;
     },
     closeSetting() {
+      console.log("ss");
       this.visible = false;
       this.page = [];
     },
