@@ -576,7 +576,7 @@ export default {
       );
 
       this.testBeeperResult = Date.now();
-      this.form.topic = `storm_test_result` ;
+      this.form.topic = `storm_test_result`;
 
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
@@ -731,9 +731,10 @@ export default {
 
     listenWebsocket(val) {
       this.testResult = false;
-      this.testBeeperResult = '';
-      this.testResultForm = val.data;
-      this.testResultForm = val.storm_test_rest_[time].data;
+      this.testBeeperResult = "";
+      if (val.storm_test_result.length > 0) {
+        this.testResultForm = JSON.parse(val.storm_test_result[0]);
+      }
     },
   },
 };
