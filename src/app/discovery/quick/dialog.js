@@ -37,6 +37,7 @@ export default {
     params.method = "direct";
     return {
       params: params,
+      meta: "custom",
       rules:{
         ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
       },
