@@ -114,7 +114,8 @@ export default {
   computed: {
   },
   created() {
-    this.config.alarmStatus = this.currTreeId < 0? null: this.currTreeId === 1? 'ALARM': 'RECOVER'
+    this.config.alarmStatus = null
+    this.config.filters.push({column: 'alarmType', comparison: "EQ", params: 'perf', condition: "AND"})
     this.initAlarmCount();
   },
   mounted() {

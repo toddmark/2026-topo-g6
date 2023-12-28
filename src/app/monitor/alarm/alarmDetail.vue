@@ -184,7 +184,7 @@
                     :value="indicatorItemPage"
                     :config="indicatorItemTableConfig"
                     key="1"
-                    v-if="form.alarmType !== 'trap'"
+                    v-if="form.alarmType == 'perf'"
                   >
                     <template v-slot:row="data">
                       <span v-if="data.column.name == 'value'">
@@ -203,11 +203,10 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <!-- v-if 不生效，不要修改！！！ -->
             <hite-collapse-item
               title="告警规则"
               name="3"
-              v-show="form.alarmType === 'syslog'"
+              v-if="form.alarmType === 'syslog'"
             >
               <main class="content">
                 <hite-row>
@@ -225,10 +224,10 @@
             <hite-collapse-item
               title="告警规则"
               name="3"
-              v-show="form.alarmType !== 'syslog'"
+              v-else-if="form.alarmType == 'perf' || form.alarmType == 'trap'"
             >
               <main class="content">
-                <hite-row v-if="form.alarmType != 'trap'">
+                <hite-row v-if="form.alarmType == 'perf'">
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="detectorLabel">
                       <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
@@ -259,7 +258,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.alarmType != 'trap'">
+                <hite-row v-if="form.alarmType == 'perf'">
                   <hite-form-item label="参数设置" prop="detectorExpression">
                     <hite-filter-panel
                       v-model="form.detectorExpression"

@@ -80,7 +80,9 @@ export default {
           { name: "indicatorLabel", label: "指标名称", width: 100 },
           // { name: "itemName", label: "指标项标识", width: 80 },
           { name: "itemLabel", label: "指标项名称", width: 100 },
-          { name: "keyValue", label: "键值", width: 80},
+          { name: "keyValue", label: "键值", width: 80, hidden: () => {
+            return !this.isCollectionType
+          }},
           { name: "value", label: "当前值", type: 'template', width: 100 }
         ],
         operation: {
@@ -119,7 +121,8 @@ export default {
       },
       variableList: [],
       syslogLevel,
-      syslogType
+      syslogType,
+      isCollectionType: false
     }
   },
   created() {
@@ -140,7 +143,7 @@ export default {
           }
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
-            this.form.alarmType != 'trap' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
+            this.form.alarmType == 'perf' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
           }
           if (this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
@@ -188,6 +191,7 @@ export default {
       metricsService.getMetrics(this.form.indicatorId).then(res => {
         if (res.status == 200) {
           const metricsItems = res.data.items
+          this.isCollectionType = res.data.type == 'collection'
           this.columns = res.data.items.map(item => ({
             name: item.name,
             label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
