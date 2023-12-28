@@ -323,7 +323,12 @@ export default {
         return true
       }
       return false
-    }
+    },
+    ifSelectDefaultTemplate() {
+      const target = this.templateOptions.find((item) => item.value === this.form.id);
+      const ifSelectDefaultTemplate = Boolean(target?.isDefault);
+      return ifSelectDefaultTemplate;
+    },
   },
   watch: {
     filterText(val) {
@@ -605,7 +610,8 @@ export default {
           this.templateList && this.templateList.length > 0 && this.templateList.forEach(item => {
             this.templateOptions.push({
               label: item.label,
-              value: item.id
+              value: item.id,
+              isDefault: item.isDefault,
             })
           })
         } else {
