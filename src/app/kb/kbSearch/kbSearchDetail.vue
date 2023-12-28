@@ -1,5 +1,5 @@
 <template>
-  <div class="kb-search-detail">
+  <div class="container kb-search-detail">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" type="primary" @click="goback">返回</hite-button>
@@ -24,16 +24,7 @@
 
 <style lang="scss" scoped>
 .kb-search-detail {
-  height: 100%;
-
   .main-collapse-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-
-    .btns-wrapper {
-      padding: 8px 0 0 5px;
-    }
 
     .main-content {
       flex: 1;
