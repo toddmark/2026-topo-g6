@@ -164,7 +164,7 @@
                   <el-col :span="12">
                     <span>{{ this.totalPoints }}</span>
                     <span>/</span>
-                    <span>{{ this.device + this.port }}</span>
+                    <span>{{ this.summerPoints }}</span>
                   </el-col>
                 </el-row>
                 <el-row>
@@ -232,6 +232,20 @@
           </hite-collapse>
         </hite-form>
       </section>
+
+      <hite-dialog title="测试" :visible.sync="testLoading" width="60%">
+        <div class="test-result" v-if="testResult">
+          <div class="loading-container">
+            <div class="loading-icon">
+              <hite-lottie :options="lottieOptions" />
+            </div>
+            <div class="loading-text">测试中请稍后...</div>
+          </div>
+        </div>
+        <div slot="footer" class="dialog-footer">
+          <hite-button @click="testLoading = false">取消</hite-button>
+        </div>
+      </hite-dialog>
     </section>
   </div>
 </template>
@@ -240,6 +254,7 @@
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import stormService from "@/api/monitor/netStormSetting.js";
 import { debounce } from "lodash";
+import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 
 export default {
   name: "HportalNetStomAddOrEdit",
@@ -249,10 +264,13 @@ export default {
   created() {},
   data() {
     return {
+      lottieOptions: {
+        jsonData,
+      },
       form: {
         id: null,
         label: "",
-        interval: 0,
+        interval: 5,
         collectorId: null,
         collectorInPkt: 1000,
         inPkt: 1000,
@@ -273,26 +291,28 @@ export default {
       preview: false,
       linksTable: [],
       switchAll: false,
+      testLoading: false,
+      testResult: false,
     };
   },
 
   computed: {
     device() {
       const enableDevice = this.linksTable.filter((item) => item.enable);
-      return enableDevice.length;
+      const trueDevice = Array.from(
+        new Set(enableDevice.map((item) => item.resourceId))
+      );
+      return trueDevice.length;
     },
     port() {
       const enableDevice = this.linksTable.filter((item) => item.enable);
-      const { inPkt, outPkt, inDiscard, outDiscard, cpu } = this.form;
-      return (
-        enableDevice.length *
-        (inPkt + outPkt + inDiscard + outDiscard + cpu + 1 + 1)
-      );
+      return enableDevice.length;
+    },
+    summerPoints() {
+      return this.device * 2 + this.port * 4 + 1;
     },
     totalPoints() {
-      return Math.round(
-        (this.form.stormRate / 100) * (this.device + this.port)
-      );
+      return Math.round((this.form.stormRate / 100) * this.summerPoints);
     },
   },
 
@@ -322,34 +342,36 @@ export default {
           stormService.getInfo(id).then((res) => {
             if (res.data) {
               this.form = res.data;
-              this.recombineLinksTable(nodeData);
-              const links = this.form.stormNodeConfigList.reduce(
-                (acc, curr) => {
-                  acc[curr.linkId] = curr;
-                  return acc;
-                },
-                {}
-              );
-
-              this.linksTable.map((item) => {
-                const linkIds = Object.keys(links);
-                if (linkIds.includes(item.linkId.toString())) {
-                  if (item.type === "from") {
-                    item.enable = links[item.linkId].fromEnable;
-                  } else {
-                    item.enable = links[item.linkId].toEnable;
-                  }
-                }
-                return item;
-              });
+              this.reRenderLinkTalbe(nodeData);
             }
           });
+        } else {
+          this.reRenderLinkTalbe(nodeData);
         }
       }
     });
   },
 
   methods: {
+    reRenderLinkTalbe(nodeData) {
+      this.recombineLinksTable(nodeData);
+
+      const links = this.form.stormNodeConfigList.reduce((acc, curr) => {
+        acc[curr.resourceId] = curr;
+        return acc;
+      }, {});
+      this.linksTable.map((item) => {
+        const linkIds = Object.keys(links);
+        if (linkIds.includes(item.linkId.toString())) {
+          if (item.type === "from") {
+            item.enable = links[item.linkId].fromEnable;
+          } else {
+            item.enable = links[item.linkId].toEnable;
+          }
+        }
+        return item;
+      });
+    },
     goback() {
       this.$toPage(
         {
@@ -378,14 +400,17 @@ export default {
           }
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
       };
 
       this.form.collectorCount = this.device + this.port;
-      this.form.stormNodeConfigList = this.form.stormNodeConfigList.filter(
-        (item) => item.fromEnable || item.toEnable
-      );
+      this.form.stormNodeConfigList = this.form.stormNodeConfigList
+        .filter((item) => item.fromEnable || item.toEnable)
+        .map((item) => ({
+          ...item,
+          resourceId: item.linkId,
+        }));
       if (this.form.id) {
         stormService.edit(this.form).then((res) => {
           saveCallBack(res);
@@ -398,6 +423,14 @@ export default {
     },
 
     testEvent() {
+      this.testLoading = true;
+      this.form.stormNodeConfigList = this.form.stormNodeConfigList.map(
+        (item) => ({
+          ...item,
+          resourceId: item.linkId,
+        })
+      );
+
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
           this.$message({
@@ -405,7 +438,8 @@ export default {
             type: "success",
           });
         } else {
-          this.$errorTip(res.message)
+          this.testLoading = false;
+          this.$errorTip(res.message);
         }
       });
     },
@@ -424,11 +458,14 @@ export default {
           toPortName,
           fromPortVlan,
           toPortVlan,
+          fromResourceId,
+          toResourceId,
         } = item;
         let tempFromObj = {
           linkId,
           linkLabel,
           resource: fromResourceLabel,
+          resourceId: fromResourceId,
           port: fromPortName,
           vlan: fromPortVlan,
           type: "from",
@@ -437,6 +474,7 @@ export default {
           linkId,
           linkLabel,
           resource: toResourceLabel,
+          resourceId: toResourceId,
           port: toPortName,
           vlan: toPortVlan,
           type: "to",
@@ -504,7 +542,7 @@ export default {
     },
 
     changewitchSingle(val, id, type) {
-      console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type);
+      // console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type);
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
@@ -563,5 +601,16 @@ export default {
 .detect-info {
   color: var(--basic-font-color);
   margin-right: 15px;
+}
+.loading-icon {
+  margin: 0 auto;
+  width: 100px;
+}
+.loading-text {
+  text-align: center;
+  color: var(--basic-font-color);
+}
+.test-result {
+  padding: 20px;
 }
 </style>

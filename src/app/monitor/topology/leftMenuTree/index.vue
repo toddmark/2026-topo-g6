@@ -58,14 +58,20 @@
         </div>
         <div class="node-operate">
           <el-tooltip content="新建拓扑图" placement="bottom">
-            <span @click.stop="openNameDialog('拓扑图', data, false)" class="item-ope">
+            <span
+              @click.stop="openNameDialog('拓扑图', data, false)"
+              class="item-ope"
+            >
               <svg v-if="!data.isLeaf" class="hite-iconfont">
                 <use xlink:href="#icon-xinzeng"></use>
               </svg>
             </span>
           </el-tooltip>
           <el-tooltip content="新建文件夹" placement="bottom">
-            <span @click.stop="openNameDialog('文件夹', data, false)" class="item-ope">
+            <span
+              @click.stop="openNameDialog('文件夹', data, false)"
+              class="item-ope"
+            >
               <svg v-if="!data.isLeaf" class="hite-iconfont">
                 <use xlink:href="#icon-xinjianwenjianjia"></use>
               </svg>
@@ -89,7 +95,11 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="删除" placement="bottom" v-if="data.label!=='全网拓扑'">
+          <el-tooltip
+            content="删除"
+            placement="bottom"
+            v-if="data.label !== '全网拓扑'"
+          >
             <span @click.stop="operateClick('delete', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-shanchutuoputu"></use>
@@ -269,7 +279,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
               return;
             }
             this.getCategoryTree();
@@ -284,7 +294,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
               return;
             }
             this.getCategoryTree();
@@ -514,6 +524,11 @@ export default {
           display: block;
         }
       }
+    }
+    .node-icon {
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .node-operate {
       display: none;

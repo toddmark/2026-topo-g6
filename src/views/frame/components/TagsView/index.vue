@@ -110,6 +110,9 @@ export default {
       if(val.name != 'topology') {
         const appMain = document.getElementsByClassName("app-main")[0];
         appMain.style = "";
+      } else {
+        const appMain = document.getElementsByClassName("app-main")[0];
+        appMain.style.background = "none";
       }
       this.addViewTags();
       localStorage.setItem("activeIndex", val.matched[0].name);

@@ -46,7 +46,7 @@
             @input="updateNodeInfo"
           >
             <el-radio label="inner">框内</el-radio>
-            <el-radio label="outer">框外</el-radio>
+            <el-radio :disabled="form.config.labelPos ==='inner' && form.config.labelDir === 'center'" label="outer">框外</el-radio>
           </el-radio-group>
         </hite-form-item>
         <hite-form-item label="具体位置" iStyle=".">

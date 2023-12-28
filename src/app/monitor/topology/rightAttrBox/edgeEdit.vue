@@ -269,7 +269,9 @@ export default {
           this.form.config.performance = {};
         }
         if (this.form.config.contextMenuInfo?.length > 0) {
-          this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
+          this.$nextTick(() => {
+            this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
+          });
         }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));

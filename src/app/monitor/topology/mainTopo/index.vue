@@ -136,6 +136,7 @@ const originConfigInit = {
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
   name: "",
+  nodeStyle: "card",
 };
 
 export default {

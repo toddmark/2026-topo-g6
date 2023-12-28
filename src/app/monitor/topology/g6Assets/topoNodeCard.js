@@ -122,7 +122,7 @@ const TopoNode = (options) => {
               label = label || customLabel;
               break;
             case "meta":
-              label = ref.__getMetaLabel(metaClass);
+              label = config.resourceInfo.label;
               break;
             case "ip":
               label = ip;

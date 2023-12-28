@@ -146,14 +146,14 @@
               :visible-arrow="false"
             >
               <div class="topo-tools-align-type-style">
-                <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
+                <p class="node-style" :class="toolConfig.nodeStyle ==='normal' && 'active'" @click="clickToolItem('nodeStyleNormal')">
                   <hite-svg-theme
                     class="icon"
                     :icon="'#icon-tuyuanfengge-jingdian'"
                   />
                   <span class="label">经典风格</span>
                 </p>
-                <p class="node-style" @click="clickToolItem('nodeStyleCard')">
+                <p class="node-style" :class="toolConfig.nodeStyle ==='card' && 'active'" @click="clickToolItem('nodeStyleCard')">
                   <hite-svg-theme
                     class="icon"
                     :icon="'#icon-tuyuanfengge-kapian'"
@@ -181,7 +181,8 @@
       </fragment>
 
       <!-- 排列方式 -->
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
+      <el-divider v-if="isEdit" class="tools-divider" direction="vertical"></el-divider>
+
       <el-tooltip content="排列方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
@@ -512,7 +513,7 @@ export default {
         plan: {
           label: "全网发现",
           ipRanges: [],
-          metaClasses: "",
+          metaClasses: ["network", "host", "terminal", "database"],
           mode: "",
         },
       },
@@ -686,6 +687,9 @@ export default {
     },
     closeDiscovery(id) {
       this.discovery.visible = false;
+      if(id != null){
+        this.$toPage({name: "discoveryRecordDetail", params :{id:id}});
+      }
     },
   },
 };

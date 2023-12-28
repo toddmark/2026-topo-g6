@@ -240,6 +240,7 @@ export default {
             item.update({ type: 'topo-node' });
           })
           this.rePaint();
+          this.config.nodeStyle = "normal";
           break;
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
@@ -249,10 +250,10 @@ export default {
             }
           })
           this.rePaint();
+          this.config.nodeStyle = "card";
           break;
         case "nodeLabel":
           this.config.nodeLabelType = value;
-
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":
@@ -263,16 +264,19 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
+
           let items = this.graph.findAll('node', (node) => {
             const model = node.get('model');
             // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
             return model.label.includes(topoToolVue.searchLabel) && model.showLabel;
           });
+
           if (!items) {
             item = this.graph.find('edge', (edge) => {
               return edge.get('model').label === topoToolVue.searchLabel;
             })
           }
+
           if (!items) {
             this.$message.error("没有找到");
             return;

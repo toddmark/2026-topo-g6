@@ -1,11 +1,6 @@
 <template>
   <div>
-    <hite-dialog
-      title="资源"
-      :visible.sync="visible"
-      width="70%"
-      top="10vh"
-    >
+    <hite-dialog title="资源" :visible.sync="visible" width="70%" top="10vh">
       <hite-main-table
         v-if="visible"
         ref="table"
@@ -107,7 +102,7 @@ export default {
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
       });
     },
@@ -136,6 +131,7 @@ export default {
           resourceType: "2",
           label: item.label,
           img: this.__getResourceIcon(item),
+          type: this.topoConfig.nodeStyle === "normal" ? "topo-node" : "topo-node-card",
         };
         const node = this.createNode(
           {
