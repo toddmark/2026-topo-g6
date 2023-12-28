@@ -264,7 +264,7 @@ export default {
       communitys: [],
       rules: {
         port: [{ required: true, message: "不能为空", trigger: "change" }],
-        validity: [{ required: true, message: "不能为空", trigger: "blur" }],
+        // validity: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       portOptions: [],
       typeOptions: syslogType,
