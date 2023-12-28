@@ -1,22 +1,29 @@
 <template>
-  <hite-button @click="openSetting" label="关联资源">
-    <hite-dialog title="资源模板" :visible.sync="visible" width="1300px" height="70%">
-      <div class="dialog-wrapper">
+  <a>
+    <hite-button @click="openSetting" label="关联资源">
+    </hite-button>
+    <hite-dialog title="关联资源" :visible.sync="show" width="1300px" height="70%" top="9vh" :append-to-body="false">
+      <div class="dialog-wrapper" v-if="show">
         <div class="dialog-table">
           <el-tabs type="card" class="value-table" v-model="current" tab-position="top">
             <el-tab-pane :label="'已命中(' + hits + ')'" name="hits">
-              <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="load">
+              <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits">
                 <template #headers>
-                  <hite-button type="primary" @click="batchSetThis">设为当前</hite-button>
-                  <hite-button type="primary" @click="batchSetDefault" v-if="template.isDefault">设为缺省</hite-button>
+                  <el-dropdown>
+                    <el-button type="primary">设置模板<i class="el-icon-arrow-down el-icon--right"></i></el-button>
+                    <el-dropdown-menu slot="dropdown" @command="onCommand">
+                      <el-dropdown-item v-for="tp in hitsOps" :command="tp.value" :key="tp">{{ tp.label }}</el-dropdown-item>
+                    </el-dropdown-menu>
+                  </el-dropdown>
+                </template>
+                <template v-slot:row="scope">
+                  <span v-if="scope.column.name == 'monitorTemplate'">fdafad</span>
                 </template>
               </hite-main-table>
             </el-tab-pane>
             <el-tab-pane :label="'待选(' + other + ')'" name="other">
-              <hite-main-table ref="table" v-if="current == 'other'" v-model="pageModel" :page="page" @load="load">
+              <hite-main-table ref="table" v-if="current == 'other'" v-model="pageModel" :page="page" @load="loadOther">
                 <template #headers>
-                  <hite-button type="primary" @click="batchSetThis">设为当前</hite-button>
-                  <hite-button type="primary" @click="batchSetDefault" v-if="template.isDefault">设为缺省</hite-button>
                 </template>
               </hite-main-table>
             </el-tab-pane>
@@ -27,7 +34,7 @@
         <hite-button @click="closeSetting">关闭</hite-button>
       </div>
     </hite-dialog>
-  </hite-button>
+  </a>
 </template>
 
 <script>
@@ -39,27 +46,30 @@ export default {
   },
   props: {
     template: {
+    },
+    templates: {
     }
   },
   data() {
     return {
-      hits: "",
-      other: "",
+      hits: 0,
+      other: 0,
       current: "hits",
-      visible: false,
+      show: false,
       pageModel: {
-        columns: [{ name: "label", label: "名称", width: 200 },
-        { name: "metaClass", label: "资源类型", width: 150, type: "meta", widthFixed: true },
-        { name: "ip", label: "IP", width: 150, type: "IP", widthFixed: true },
-        { name: "description", label: "描述", type: Date, width: 100 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+        columns: [{ name: "label", label: "资源名称", width: 200 },
+        { name: "ip", label: "管理IP", width: 150, type: "IP", widthFixed: true },
+        { name: "monitorTemplate", label: "监控规则", type: "template", width: 150 },
+        { name: "set", label: "操作", type: "template", sortable: false, width: 80, widthFixed: true }
+        ],
         operation: {
-          actions: [{ name: "edit", label: "设为缺省", icon: "sheweiquesheng", act: this.setDefault, hide: true, validate: this.showDefault },
-          { name: "delete", label: "设为当前", icon: "shezhidangqian", act: this.setThis, validate: this.showThis }]
+          actions: []
         },
         sort: { column: 'updatedTime', order: 'desc' }
       },
-      page: []
+      page: [],
+      hitsOps: [],
+      otherOps: [],
     }
   },
   computed: {
@@ -67,24 +77,51 @@ export default {
   watch: {
     template: {
       handler(val) {
-        this.hits = "";
-        this.other = "";
+        this.hits = 0;
+        this.other = 0;
+        this.hitsOps.splice(0, this.hitsOps.length);
+        this.otherOps.splice(0, this.otherOps.length);
         if (val != null && val.id != null) {
           this.count();
-          // this.getOtherCount();
+          this.hitsOps.push({value: -1, label: "缺省"});
+          for(let tp of this.templates){
+            this.hitsOps.push(tp);
+          }
         }
       },
       immediate: true
-    }
+    },
   },
   created() {
   },
   methods: {
     count() {
       let id = this.template.id;
-      resourceService.group({filters: [this.__newFilter("metaClass", "IN", this.template.resourceClass)]}, "monitorTemplate").then(res => {
+      let hits = 0;
+      let other = 0;
+      console.log(id);
+      resourceService.group({ filters: [this.__newFilter("metaClass", "IN", this.template.resourceClass)] }, "monitorTemplate").then(res => {
         if (res.status == 200) {
-          this.hits = res.data.total + "";
+          if (res.data != null && Object.keys(res.data)) {
+            for (let k of Object.keys(res.data)) {
+              let c = res.data[k];
+              if (k == "") {
+                if (this.template.isDefault) {
+                  hits = hits + c;
+                } else {
+                  other = other + c;
+                }
+              } else {
+                if (k == (id + "")) {
+                  hits = hits + c;
+                } else {
+                  other = other + c;
+                }
+              }
+            }
+          }
+          this.hits = hits;
+          this.other = other;
         } else {
           console.log(res);
         }
@@ -92,45 +129,15 @@ export default {
       }).catch(err => {
         console.log(err);
       });
-      // let resourceClass = this.template.resourceClass;
-      // let isDefault = this.template.isDefault;
-      // let filters = [this.__newFilter("monitorTemplate", "EQ", id, "OR")];
-      // if (isDefault == true) {
-      //   filters.push(this.__newFilter("monitorTemplate", "IS_N", null, "OR"));
-      // }
-      // let params = { metaClass: resourceClass, pageNum: 1, pageSize: 0, filters: filters }
-      // resourceService.page(params).then(res => {
-      //   if (res.status == 200) {
-      //     this.hits = res.data.total + "";
-      //   } else {
-      //     console.log(res);
-      //   }
-      // }).catch(err => {
-      //   console.log(err);
-      // });
     },
-    getOtherCount() {
-      let resourceClass = this.template.resourceClass;
-      let params = { metaClass: resourceClass, pageNum: 1, pageSize: 0, filters: [] }
-      resourceService.page(params).then(res => {
-        if (res.status == 200) {
-          this.other = res.data.total + "";
-        } else {
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      });
-    },
-    load(config) {
+    loadHits(config) {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
       if (this.template.isDefault == true) {
-        // filters = [this.__newFilter("monitorTemplate", "NE", this.template.id, "AND"),
-        filters = [this.__newFilter("monitorTemplate", "IS_NN", null, "AND")];
-      } else {
         filters = [this.__newFilter("monitorTemplate", "NE", this.template.id, "OR"),
         this.__newFilter("monitorTemplate", "IS_N", null, "OR")];
+      } else {
+        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id)]
       }
 
       model.filters = this.__andFilters(model.filters, filters);
@@ -146,41 +153,53 @@ export default {
         this.$error("读取失败", err);
       })
     },
-    showDefault(row) {
-      return row.monitorTemplate != null;
+    onCommand(cmd) {
+      console.log(cmd)
     },
-    showThis(row) {
-      return row.monitorTemplate != this.template.id;
+    loadOther(config) {
+      let model = JSON.parse(JSON.stringify(config));
+      let filters = [];
+      if (this.template.isDefault == true) {
+        filters = [this.__newFilter("monitorTemplate", "IS_NN", null),
+        this.__newFilter("monitorTemplate", "NE", this.template.id)];
+      } else {
+        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id)];
+      }
+
+      model.filters = this.__andFilters(model.filters, filters);
+      model.metaClass = this.template.resourceClass;
+      resourceService.page(model).then(res => {
+        if (res.status == 200) {
+          this.page = res.data.rows;
+          this.pageModel.total = res.data.total;
+        } else {
+          this.$error("读取失败", res);
+        }
+      }).catch(err => {
+        this.$error("读取失败", err);
+      })
     },
     openSetting() {
-      this.visible = true;
+      this.show = true;
     },
     closeSetting() {
-      console.log("ss");
-      this.visible = false;
-      this.page = [];
+      this.show = false;
     },
-    batchSetThis() {
+    setTemplate(id, row) {
       let selection = this.$refs.table.getSelection();
       if (selection != null && selection.length > 0) {
-        this.update(this.template.id, selection);
+        this.update(id, row);
       } else {
         this.$warn("请选择资源!");
       }
     },
-    batchSetDefault() {
+    batchSetTemplate(id) {
       let selection = this.$refs.table.getSelection();
       if (selection != null && selection.length > 0) {
-        this.update(null, selection);
+        this.update(id, selection);
       } else {
         this.$warn("请选择资源!");
       }
-    },
-    setThis(row) {
-      this.update(this.template.id, row);
-    },
-    setDefault(row) {
-      this.update(null, row);
     },
     update(template, data) {
       resourceService.updateTemplate(template, data).then(res => {

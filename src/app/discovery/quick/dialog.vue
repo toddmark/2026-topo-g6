@@ -33,7 +33,7 @@
             <main class="content" style="padding:12px 1px 1px 1px;">
               <hite-col :span="12">
                 <hite-form-item label="发现方式">
-                  <hite-radio-group v-model="params.method" :enum="'discovery_method'" :disabled="mode == 'static'"/>
+                  <hite-radio-group v-model="params.method" :enum="'discovery_method'" :disabled="mode == 'static'" @change="onMethodChange"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">

@@ -44,6 +44,11 @@ export default {
     };
   },
   methods: {
+    onMethodChange(val){
+      if(val == "recursion"){
+        this.params.depthLimit = 3;
+      }
+    },
     start(){
       this.$refs.form.validate((v) => {
         if(v){
