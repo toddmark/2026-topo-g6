@@ -10,12 +10,8 @@
               :value="data.row.alarmLevel"
               enum="monitor_detector_level"
             ></hite-enum>
-            <template v-if="data.column.name === 'indicatorLabel'">
-              <a
-                @click="$toPage({name: 'metricsDetail', params:{selectClass: data.row.resourceClass, id: data.row.indicatorId}})"
-                style="color:#18AFFF">
-                {{ (data.row.indicatorKey != null && data.row.indicatorKey != ''? data.row.indicatorKey: '') + data.row.resourceLabel}}
-              </a>
+            <template v-if="data.column.name === 'theme'">
+              {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
             </template>
             <template v-if="data.column.name == 'resourceLabel'">
               <a 
