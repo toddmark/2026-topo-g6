@@ -122,9 +122,7 @@ export default {
       variableList: [],
       syslogLevel,
       syslogType,
-      isCollectionType: false,
-      fishboneData: [],
-      showMore: false
+      isCollectionType: false
     }
   },
   created() {
@@ -137,55 +135,6 @@ export default {
       alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
-          this.fishboneData = []
-          if(this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
-            const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-            if(index < 0) { // 当前告警不在historyAlarmList中，说明后面产生的告警多于8条
-              this.showMore = true
-              for(let i = 0; i < 7; i++) {
-                const item = this.form.historyAlarmList[i]
-                this.fishboneData.push({
-                  id: item.id,
-                  isCurrent: false,
-                  alarmTime: item.alarmTime
-                })
-              }
-              this.fishboneData.push({
-                id: this.form.id,
-                isCurrent: true,
-                alarmTime: this.form.alarmTime
-              })
-            } else if(index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
-              this.showMore = false
-              this.fishboneData.push({
-                id: this.form.id,
-                isCurrent: true,
-                alarmTime: this.form.alarmTime
-              })
-            } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
-              this.showMore = false
-              for(let i = 0; i < index; i ++) {
-                const item = this.form.historyAlarmList[i]
-                this.fishboneData.push({
-                  id: item.id,
-                  isCurrent: false,
-                  alarmTime: item.alarmTime
-                })
-              }
-              this.fishboneData.push({
-                id: this.form.id,
-                isCurrent: true,
-                alarmTime: this.form.alarmTime
-              })
-            }
-          } else {
-            this.showMore = false
-            this.fishboneData.push({
-              id: this.form.id,
-              isCurrent: true,
-              alarmTime: this.form.alarmTime
-            })
-          }
           try {
             this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
             this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
@@ -232,7 +181,6 @@ export default {
           if (this.form.alarmType === 'syslog') {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
-          console.log('this.fishboneData:', this.fishboneData);
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -478,16 +426,5 @@ export default {
         }
       })
     },
-    goDetail(item) {
-      if(item.isCurrent) {
-        return
-      }
-      this.$toPage({
-        name: 'alarmDetail',
-        params: {
-          id: item.id
-        }
-      })
-    }
   },
 };

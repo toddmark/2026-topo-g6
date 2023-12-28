@@ -32,6 +32,9 @@
               <template v-if="data.column.name === 'theme'">
                 {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
               </template>
+              <template v-if="data.column.name === 'indicatorLabel'">
+                {{ data.row.indicatorKey + data.row.indicatorLabel }}
+              </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a
                   @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"
