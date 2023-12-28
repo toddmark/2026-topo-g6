@@ -76,7 +76,7 @@ export default {
           </span>
         </span>
       );
-      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'device')) {
+      if (this.hasDiscovery(data.name)) {
         res = (
           <span class="custom-tree-node">
             <span>{data.label} ({data.count})</span>
@@ -90,23 +90,38 @@ export default {
       return res;
     },
     openMetaDiscovery(e, data) {
-      console.log("click");
       let label = "[";
       if(data.parent != "Resource"){
         label = label +  this.__getMetaLabel(data.parent) + "-";
       }
       label = label + data.label + "]"
       this.discovery.plan.label = label;
-      this.discovery.plan.metaClasses = [data.name];
+
       this.discovery.plan.ipRanges = [];
-      this.discovery.mode = "meta";
+      this.discovery.plan.method = "direct";
+      // this.discovery.mode = "meta";
+      if(data.name == "ipDevice"){
+        this.discovery.plan.meta = "all";
+      }else{
+        this.discovery.plan.meta = "custom";
+        this.discovery.plan.metaClasses = [data.name];
+      }
+      this.discovery.mode = "free";
       this.discovery.visible = true;
     },
     openResourceDiscovery(row) {
       this.discovery.plan.label = row.label;
-      this.discovery.plan.metaClasses = [row.metaClass];
+
       this.discovery.plan.ipRanges = [row.ip];
-      this.discovery.mode = "resource";
+      this.discovery.plan.method = "refresh";
+      // this.discovery.mode = "resource";
+      if(row.metaClass == "ipDevice"){
+        this.discovery.plan.meta = "all";
+      }else{
+        this.discovery.plan.meta = "custom";
+        this.discovery.plan.metaClasses = [row.metaClass];
+      }
+      this.discovery.mode = "static";
       this.discovery.visible = true;
     },
     closeDiscovery(id) {
@@ -206,11 +221,10 @@ export default {
       })
     },
     validateDiscovery(data){
-      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'device')) {
-        return true;
-      }else{
-        return false;
-      }
+      return data.metaClass === "ipDevice" || this.hasDiscovery(data.metaClass);
+    },
+    hasDiscovery(meta){
+      return (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
     },
     editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });

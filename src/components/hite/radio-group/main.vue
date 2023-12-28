@@ -132,7 +132,7 @@ export default {
             });
           }
         }
-        if (this.first == true && this.selValue == "") {
+        if (this.first == true && (this.selValue == null || this.selValue == "")) {
           let enumValue = this.changeType(dictionaryCache[this.enum],temp[0].value)
           this.selValue = enumValue;
           this.$emit("input", enumValue); //值回显父组件

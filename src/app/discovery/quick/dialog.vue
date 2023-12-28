@@ -33,35 +33,35 @@
             <main class="content" style="padding:12px 1px 1px 1px;">
               <hite-col :span="12">
                 <hite-form-item label="发现方式">
-                  <hite-radio-group v-model="params.method" :enum="'discovery_method'" />
+                  <hite-radio-group v-model="params.method" :enum="'discovery_method'" :disabled="mode == 'static'"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item v-if="params.method == 'recursion'" label="发现深度">
-                  <el-input-number v-model="params.depthLimit" :min="2" :max="5" controls-position="right" />
+                  <el-input-number v-model="params.depthLimit" :min="2" :max="5" controls-position="right"  :disabled="mode == 'static'"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="24">
                 <hite-form-item v-if="params.method != 'recursion'" label="生效IP网段" prop="ipRanges">
-                  <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="mode != 'meta'"></hite-ip-range>
+                  <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="mode == 'static'"></hite-ip-range>
                 </hite-form-item>
                 <hite-form-item v-if="params.method != 'recursion'" label="排除IP网段">
-                  <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true"></hite-ip-range>
+                  <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true" :disabled="mode == 'static'"></hite-ip-range>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="24" style="display: flex;">
                 <hite-form-item label="资源类型">
-                  <hite-radio-group v-model="meta"
-                    :options="[{ value: 'all', label: '所有' }, { value: 'custom', label: '自定义' }]">
+                  <hite-radio-group v-model="params.meta"
+                    :options="[{ value: 'all', label: '所有' }, { value: 'custom', label: '自定义' }]"  :disabled="mode == 'static'">
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item label="" label-width="0px" v-if="meta == 'custom'" style="width: calc(100% - 282px)">
-                  <meta-resource v-model="params.metaClasses" :multiple="true"></meta-resource>
+                <hite-form-item label="" label-width="0px" v-if="params.meta == 'custom'" style="width: calc(100% - 282px)">
+                  <meta-resource v-model="params.metaClasses" :multiple="true" :disabled="mode == 'static'"></meta-resource>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="24" style="width: 100%">
                 <hite-form-item label="排除类型">
-                  <meta-resource style v-model="plan.excludeMetaClasses" :multiple="true"></meta-resource>
+                  <meta-resource style v-model="plan.excludeMetaClasses" :multiple="true" :disabled="mode == 'static'"></meta-resource>
                 </hite-form-item>
               </hite-col>
             </main>

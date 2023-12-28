@@ -12,7 +12,7 @@ export default {
     },
     mode:{
       type: String,
-      default: "meta"
+      default: "free"
     }
   },
   components: {
@@ -34,7 +34,6 @@ export default {
     let params = JSON.parse(JSON.stringify(this.plan));
     params.mode = "res_comp";
     params.importMode = "auto";
-    params.method = "direct";
     return {
       params: params,
       meta: "custom",
