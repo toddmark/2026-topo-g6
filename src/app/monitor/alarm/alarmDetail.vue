@@ -206,25 +206,6 @@
             <hite-collapse-item
               title="告警规则"
               name="3"
-              v-if="form.alarmType === 'syslog'"
-            >
-              <main class="content">
-                <hite-row>
-                  <hite-col :span="24">
-                    <hite-form-item label="告警条件">
-                      <conditionTableVue
-                        :data="form.syslogExpression"
-                        :readonly="true"
-                      />
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-              </main>
-            </hite-collapse-item>
-            <hite-collapse-item
-              title="告警规则"
-              name="3"
-              v-else-if="form.alarmType == 'perf' || form.alarmType == 'trap'"
             >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'perf'">
@@ -275,7 +256,7 @@
                     ></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
-                <hite-row v-else>
+                <hite-row v-if="form.alarmType == 'trap'">
                   <hite-form-item label="参数设置" prop="detectorExpression">
                     <hite-filter-panel
                       :value="form.detectorExpression"
@@ -292,6 +273,16 @@
                       readonly
                     ></hite-filter-panel>
                   </hite-form-item>
+                </hite-row>
+                <hite-row v-if="form.alarmType == 'syslog'">
+                  <hite-col :span="24">
+                    <hite-form-item label="告警条件">
+                      <conditionTableVue
+                        :data="form.syslogExpression"
+                        :readonly="true"
+                      />
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>
