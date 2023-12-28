@@ -233,7 +233,7 @@ export default {
     goback() {
       this.$toPage(
         {
-          name: "syslogSetting",
+          name: "logRule",
         },
         true
       );

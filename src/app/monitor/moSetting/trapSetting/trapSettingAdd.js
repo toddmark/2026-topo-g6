@@ -86,7 +86,7 @@ export default {
           type: 'warning'
         }).then(() => {
           this.$toPage({
-            name: 'trapSetting'
+            name: 'logRule'
           }, true)
         }).catch(() => {
           this.$message({
@@ -96,7 +96,7 @@ export default {
         })
       } else {
         this.$toPage({
-          name: 'trapSetting'
+          name: 'logRule'
         }, true)
       }
     },

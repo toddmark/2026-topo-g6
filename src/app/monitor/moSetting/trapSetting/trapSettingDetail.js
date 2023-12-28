@@ -116,7 +116,7 @@ export default {
     },
     goback() {
       this.$toPage({
-        name: 'trapSetting'
+        name: 'logRule'
       }, true)
     },
   },

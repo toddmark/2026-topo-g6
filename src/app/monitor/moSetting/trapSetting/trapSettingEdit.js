@@ -143,7 +143,7 @@ export default {
       //   })
       // } else {
         this.$toPage({
-          name: 'trapSetting'
+          name: 'logRule'
         }, true)
       // }
     },
