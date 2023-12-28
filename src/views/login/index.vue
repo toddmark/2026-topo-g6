@@ -248,6 +248,8 @@ export default {
                 userService.ping()
               }, 600000)
               this.$store.dispatch('tagsView/delAllViews', null, { root: true })
+              // 清除dialog计数
+              this.$store.dispatch('app/resetDialog');
               this.$router.push({ path: this.redirect || '/', query: this.otherQuery })
               this.loading = false
               Cookies.set('remember', this.remember)
