@@ -132,6 +132,14 @@ const getComponentsByIndicator = (data) => {
   })
 }
 
+const group = (model, property) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/group/' + property,
+    method: 'post',
+    data: model
+  })
+}
+
 export default {
   tree,
   page,
@@ -141,5 +149,6 @@ export default {
   updateTemplate,
   updateStatus,
   topoPeek,
-  getComponentsByIndicator
+  getComponentsByIndicator,
+  group
 }

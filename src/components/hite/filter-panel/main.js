@@ -30,10 +30,6 @@ export default {
       },
       required: false
     },
-    columnType: {
-      type: String,
-      default: 'select'
-    },
     levelLimit: {
       type: Number,
       default: 3
@@ -81,6 +77,7 @@ export default {
     columnChange(val, data) {
       console.log(val)
       data.params = null;
+      let $$column = null;
       for (let col of this.columns) {
         let v = col.value;
         if (col.name != null) {
@@ -88,10 +85,14 @@ export default {
         }
         if (v === val) {
           this.__translateColumn(col);
-          data.$$column = col.$$column
+          $$column = col.$$column;
           break
         }
       }
+      if($$column == null){
+        $$column = {type: "STRING"};
+      }
+      data.$$column = $$column;
     },
     addFilter(data, level) {
       this.cIndex++;
@@ -99,7 +100,7 @@ export default {
       if (data.filters == null) {
         data.filters = [];
       }
-      data.filters.push({ column: "", comparison: "", params: "", condition: "AND", index: index, level: level + 1, filters: [] });
+      data.filters.push({ column: "", comparison: "", params: "", condition: "AND", index: index, level: level + 1, filters: [] , $$column : {type: "STRING"}});
     },
     deleteFilter(node, data) {
       if (this.levelData[data.level].includes(data.index)) {

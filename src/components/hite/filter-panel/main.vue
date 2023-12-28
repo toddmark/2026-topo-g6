@@ -24,10 +24,12 @@
             </div>
             <!-- 列名 -->
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <el-input v-model="data.column" v-if="!readonly && columnType == 'input'"></el-input>
-              <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
-                v-else-if="!readonly && columnType == 'select'" first></hite-select>
-              <hite-enum v-model="data.column" :options="columns" v-else-if="readonly"> </hite-enum>
+              <template v-if="!readonly">
+                <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
+                  v-if="columns.length > 0" first></hite-select>
+                <hite-input v-model="data.column" v-else></hite-input>
+              </template>
+              <hite-enum v-model="data.column" :options="columns" v-else> </hite-enum>
             </div>
             <!-- 比较符 -->
             <div style="width:140px;" :class="{ 'left-border': showHeader }">
@@ -46,34 +48,6 @@
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
               <params v-if="data.$$column != null" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
-              <!-- <template v-if="data.comparison != 'IS_N' && data.comparison != 'IS_NN'">
-                <template v-if="data.type === 'enum'">
-                  <hite-select v-model="data.params" :enum="data.enum" v-if="!readonly"></hite-select>
-                  <hite-enum v-model="data.params" :enum="data.enum" v-else> </hite-enum>
-                </template>
-                <template v-else-if="data.type === 'meta'">
-                  <resource-meta v-model="data.params" :disabled="readonly"></resource-meta>
-                </template>
-                <template v-else-if="data.type === 'boolean'">
-                  <hite-select v-model="data.params"
-                    :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" v-if="!readonly">
-                  </hite-select>
-                  <hite-enum v-model="data.params" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]"
-                    v-else> </hite-enum>
-                </template>
-                <template v-else-if="data.type === 'DATE'">
-                  <el-date-picker v-if="data.comparison == 'BT'" v-model="data.params" range-separator="至"
-                    :disabled="readonly" type="datetimerange">
-                  </el-date-picker>
-                  <el-date-picker v-else v-model="data.params" value-format="yyyy-MM-dd HH:mm:ss" :disabled="readonly"
-                    type="datetime">
-                  </el-date-picker>
-                </template>
-                <template v-else>
-                  <el-input v-model="data.params" v-if="!readonly"></el-input>
-                  <span style="color: var(--basic-font-color)" v-else>{{ data.params }}</span>
-                </template>
-              </template> -->
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"
