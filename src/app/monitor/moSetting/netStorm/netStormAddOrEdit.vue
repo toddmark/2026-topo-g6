@@ -242,6 +242,120 @@
             <div class="loading-text">测试中请稍后...</div>
           </div>
         </div>
+        <div class="test-result" v-else>
+          <el-row>
+            <hite-form label-position="right" label-width="120px">
+              <el-col :span="10">
+                <hite-form-item label="总耗时(s)">
+                  <hite-input
+                    :readonly="true"
+                    v-model="testResultForm.interval"
+                  />
+                </hite-form-item>
+              </el-col>
+              <el-col :span="14">
+                <hite-form-item label="最大CPU使用率(%)">
+                  <el-col :span="4">
+                    <hite-input :readonly="true" v-model="testResultForm.cpu" />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.cpuLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="10">
+                <hite-form-item label="最大进广播包(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inPkt"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inPktLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="14">
+                <hite-form-item label="最大出广播包(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outPkt"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outPktLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="10">
+                <hite-form-item label="最大进丢包数(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inDiscard"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inDiscardLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="14">
+                <hite-form-item label="最大出丢包数(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outDiscard"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outDiscardLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="24">
+                <hite-form-item label="未连通设备">
+                  <hite-static-table
+                    :readonly="true"
+                    :value="testResultForm.notConnectorInstance"
+                    :config="testResultTable"
+                  >
+                    <template slot-scope="scope" slot="row">
+                      <div v-if="scope.column.name == 'color'">
+                        <el-color-picker
+                          v-model="scope.row.color"
+                          show-alpha
+                        ></el-color-picker>
+                      </div>
+                    </template>
+                  </hite-static-table>
+                </hite-form-item>
+              </el-col>
+            </hite-form>
+          </el-row>
+        </div>
         <div slot="footer" class="dialog-footer">
           <hite-button @click="testLoading = false">取消</hite-button>
         </div>
@@ -288,11 +402,31 @@ export default {
         collectorCount: 0,
         stormRate: 0,
       },
+      testResultForm: {},
       preview: false,
       linksTable: [],
       switchAll: false,
       testLoading: false,
       testResult: false,
+      testResultTable: {
+        selectMode: "single",
+        columns: [
+          {
+            name: "label",
+            label: "资源名称",
+            width: 40,
+            type: "input",
+            sortable: false,
+          },
+          {
+            name: "ip",
+            label: "IP",
+            width: 40,
+            type: "input",
+            sortable: false,
+          },
+        ],
+      },
     };
   },
 
@@ -305,7 +439,7 @@ export default {
       return trueDevice.length;
     },
     port() {
-      const enableDevice = this.linksTable.filter((item) => item.enable);
+      const enableDevice = this.linksTable.filter((item) => item.enable && item.port);
       return enableDevice.length;
     },
     summerPoints() {
@@ -424,6 +558,7 @@ export default {
 
     testEvent() {
       this.testLoading = true;
+      this.testResult = true;
       this.form.stormNodeConfigList = this.form.stormNodeConfigList.map(
         (item) => ({
           ...item,
@@ -433,6 +568,8 @@ export default {
 
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
+          this.testResult = false;
+          this.testResultForm = res.data;
           this.$message({
             message: res.message,
             type: "success",
@@ -488,20 +625,20 @@ export default {
           }
         });
         if (isExist) {
-          if (fromPortId) {
+          if (fromResourceId) {
             tempFromObj.enable = existItem.fromEnable;
             result.push(tempFromObj);
           }
-          if (toPortId) {
+          if (toResourceId) {
             tempToObj.enable = existItem.toEnable;
             result.push(tempToObj);
           }
         } else {
-          if (fromPortId) {
+          if (fromResourceId) {
             tempFromObj.enable = false;
             result.push(tempFromObj);
           }
-          if (toPortId) {
+          if (toResourceId) {
             tempToObj.enable = false;
             result.push(tempToObj);
           }
@@ -562,6 +699,10 @@ export default {
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
+      // return {
+      //   rowspan: 1,
+      //   colspan: 1,
+      // };
       if (columnIndex === 0) {
         if (rowIndex % 2 === 0) {
           return {
