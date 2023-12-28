@@ -576,9 +576,12 @@ export default {
         })
       );
 
+      this.testBeeperResult = Date.now();
+      this.form.topic = `storm_test_result_${this.testBeeperResult}` ;
+
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
-          this.testBeeperResult = res.data;
+          // this.testBeeperResult = res.data;
           this.$message({
             message: res.message,
             type: "success",
