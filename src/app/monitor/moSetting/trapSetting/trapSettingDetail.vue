@@ -90,7 +90,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="oid">
-                      <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple @change="changeOidOptions" disabled></hite-select>
+                      <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -103,6 +103,24 @@
             </hite-collapse-item>
             <hite-collapse-item title="恢复条件" name="3">
               <main class="content">
+                <hite-row v-if="form.version == 'V1'">
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型">
+                      <hite-select v-model="form.restoreTrapType" enum="generic_trap" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
+                      <hite-select v-model="restoreOids" :options="restoreOidOptions" allow-create filterable default-first-option multiple disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-form-item label="恢复方式" prop="restoreCustom">
+                    <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
+                    <hite-checkbox v-model="form.restoreCustom" disabled>自定义</hite-checkbox>
+                  </hite-form-item>
+                </hite-row>
                 <hite-form-item label="恢复条件" prop="restoreConfig">
                   <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input" readonly></hite-filter-panel>
                 </hite-form-item>

@@ -41,9 +41,13 @@ export default {
         oid: "",
         restoreConfig: {},
         trapType: "",
+        restoreTrapType: "",
+        restoreOid: "",
+        restoreCustom: "",
         version: ""
       },
       oids: [],
+      restoreOids: [],
       ips: [],
       rules: {
         label: [
@@ -67,6 +71,7 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
+      restoreOidOptions: [],
       showfilterPanel: true,
       initialData: null
     }
@@ -94,9 +99,17 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
           this.oidOptions = []
           this.oids.forEach(p => {
             this.oidOptions.push({
+              label: p,
+              value: p
+            })
+          })
+          this.restoreOidOptions = []
+          this.restoreOids.forEach(p => {
+            this.restoreOidOptions.push({
               label: p,
               value: p
             })
@@ -136,6 +149,7 @@ export default {
     },
     save() {
       this.form.oid = this.oids?.join(',')
+      this.form.restoreOid = this.restoreOids?.join(',')
       this.form.ip = this.ips?.join(',')
       this.$refs.form.validate((valid) => {
         if (valid) {
@@ -168,6 +182,19 @@ export default {
           }
         })
       }
-    }
+    },
+    changeRestoreOidOptions(param) {
+      if(param != null && param.length > 0) {
+        param.forEach(p => {
+          const index = this.restoreOidOptions.findIndex(po => po.value == p)
+          if(index < 0) {
+            this.restoreOidOptions.push({
+              label: p,
+              value: p
+            })
+          }
+        })
+      }
+    },
   },
 };

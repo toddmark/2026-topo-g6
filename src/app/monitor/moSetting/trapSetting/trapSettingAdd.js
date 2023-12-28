@@ -40,9 +40,13 @@ export default {
         oid: "",
         restoreConfig: {},
         trapType: "",
+        restoreTrapType: "",
+        restoreOid: "",
+        restoreCustom: "",
         version: ""
       },
       oids: [],
+      restoreOids: [],
       ips: [],
       rules: {
         label: [
@@ -66,6 +70,7 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
+      restoreOidOptions: [],
       initialData: null
     }
   },
@@ -97,6 +102,7 @@ export default {
     },
     save() {
       this.form.oid = this.oids?.join(',')
+      this.form.restoreOid = this.restoreOids?.join(',')
       this.form.ip = this.ips?.join(',')
       this.$refs.form.validate((valid) => {
         if (valid) {
@@ -134,6 +140,19 @@ export default {
           }
         })
       }
-    }
+    },
+    changeRestoreOidOptions(param) {
+      if(param != null && param.length > 0) {
+        param.forEach(p => {
+          const index = this.restoreOidOptions.findIndex(po => po.value == p)
+          if(index < 0) {
+            this.restoreOidOptions.push({
+              label: p,
+              value: p
+            })
+          }
+        })
+      }
+    },
   },
 };

@@ -40,9 +40,13 @@ export default {
         oid: "",
         restoreConfig: {},
         trapType: "",
+        restoreTrapType: "",
+        restoreOid: "",
+        restoreCustom: "",
         version: ""
       },
       oids: [],
+      restoreOids: [],
       ips: [],
       rules: {
         label: [
@@ -66,6 +70,7 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
+      restoreOidOptions: [],
       showfilterPanel: true,
       status: 200,
       initialData: null
@@ -83,6 +88,21 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
+          this.oidOptions = []
+          this.oids.forEach(p => {
+            this.oidOptions.push({
+              label: p,
+              value: p
+            })
+          })
+          this.restoreOidOptions = []
+          this.restoreOids.forEach(p => {
+            this.restoreOidOptions.push({
+              label: p,
+              value: p
+            })
+          })
           this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
           this.$nextTick(() => {
             this.initialData = JSON.stringify(this.form)
@@ -99,18 +119,5 @@ export default {
         name: 'trapSetting'
       }, true)
     },
-    changeOidOptions(param) {
-      if(param != null && param.length > 0) {
-        param.forEach(p => {
-          const index = this.oidOptions.findIndex(po => po.value == p)
-          if(index < 0) {
-            this.oidOptions.push({
-              label: p,
-              value: p
-            })
-          }
-        })
-      }
-    }
   },
 };
