@@ -71,7 +71,7 @@ export default {
         columns:[
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "indicatorLabel", label: "指标名称", width:100, hidden: () => {
+          { name: "indicatorLabel", label: "指标名称", type: 'template', width:100, hidden: () => {
             return this.currTreeType == 'trap'
           }},
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
