@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38763758",
+      "name": "发现-拓扑图",
+      "font_class": "faxian-tuoputu",
+      "unicode": "e69a",
+      "unicode_decimal": 59034
+    },
+    {
+      "icon_id": "38762717",
+      "name": "缺省标记",
+      "font_class": "a-shoucang3",
+      "unicode": "e699",
+      "unicode_decimal": 59033
+    },
+    {
+      "icon_id": "38762621",
+      "name": "模版",
+      "font_class": "a-moban3",
+      "unicode": "e698",
+      "unicode_decimal": 59032
+    },
+    {
       "icon_id": "38733566",
       "name": "重置",
       "font_class": "zhongzhi",

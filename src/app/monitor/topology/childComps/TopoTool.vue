@@ -28,7 +28,7 @@
         placement="bottom"
       >
         <span @click="clickToolItem('find')" class="tools-item">
-          <hite-svg-theme icon="#icon-faxian" />
+          <hite-svg-theme icon="#icon-faxian-tuoputu" />
         </span>
       </el-tooltip>
 

@@ -246,7 +246,7 @@
           <el-row>
             <hite-form label-position="right" label-width="120px">
               <el-col :span="10">
-                <hite-form-item label="总耗时(s)">
+                <hite-form-item label="总耗时(ms)">
                   <hite-input
                     :readonly="true"
                     v-model="testResultForm.interval"
@@ -406,7 +406,7 @@ export default {
         connectedEnable: true,
         stormNodeConfigList: [],
         collectorCount: 0,
-        stormRate: 0,
+        stormRate: 30
       },
       testResultForm: {},
       preview: false,

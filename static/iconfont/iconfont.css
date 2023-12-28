@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1703644460513') format('woff2'),
-       url('iconfont.woff?t=1703644460513') format('woff'),
-       url('iconfont.ttf?t=1703644460513') format('truetype'),
-       url('iconfont.svg?t=1703644460513#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1703755071083') format('woff2'),
+       url('iconfont.woff?t=1703755071083') format('woff'),
+       url('iconfont.ttf?t=1703755071083') format('truetype'),
+       url('iconfont.svg?t=1703755071083#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,18 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-faxian-tuoputu:before {
+  content: "\e69a";
+}
+
+.icon-a-shoucang3:before {
+  content: "\e699";
+}
+
+.icon-a-moban3:before {
+  content: "\e698";
 }
 
 .icon-zhongzhi:before {
