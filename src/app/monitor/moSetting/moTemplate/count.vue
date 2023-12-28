@@ -9,12 +9,14 @@
             <el-tab-pane :label="'已命中(' + hits + ')'" name="hits">
               <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits">
                 <template #headers>
-                  <el-dropdown>
+                  <el-dropdown @command="batchSetTemplate">
                     <el-button type="primary">设置模板<i class="el-icon-arrow-down el-icon--right"></i></el-button>
-                    <el-dropdown-menu slot="dropdown" @command="onCommand">
-                      <el-dropdown-item v-for="tp in hitsOps" :command="tp.value" :key="tp">{{ tp.label
-                      }}</el-dropdown-item>
-                    </el-dropdown-menu>
+                    <template>
+                      <el-dropdown-menu slot="dropdown">
+                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
+                        }}</el-dropdown-item>
+                      </el-dropdown-menu>
+                    </template>
                   </el-dropdown>
                 </template>
                 <template v-slot:row="scope">
@@ -22,10 +24,10 @@
                     <span>{{ getTemplateLabel(scope.row.monitorTemplate) }}</span>
                   </div>
                   <div v-if="scope.column.name == 'opera'">
-                    <el-dropdown>
-                      <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe68a;</i>
-                      <el-dropdown-menu slot="dropdown" @command="onCommand">
-                        <el-dropdown-item v-for="tp in hitsOps" :command="tp.value" :key="tp">{{ tp.label
+                    <el-dropdown @command="(cmd) => { setTemplate(cmd, scope.row); }">
+                      <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe698;</i>
+                      <el-dropdown-menu slot="dropdown">
+                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
                         }}</el-dropdown-item>
                       </el-dropdown-menu>
                     </el-dropdown>
@@ -36,6 +38,29 @@
             <el-tab-pane :label="'待选(' + other + ')'" name="other">
               <hite-main-table ref="table" v-if="current == 'other'" v-model="pageModel" :page="page" @load="loadOther">
                 <template #headers>
+                  <el-dropdown @command="batchSetTemplate">
+                    <el-button type="primary">设置模板<i class="el-icon-arrow-down el-icon--right"></i></el-button>
+                    <template>
+                      <el-dropdown-menu slot="dropdown">
+                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
+                        }}</el-dropdown-item>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </template>
+                <template v-slot:row="scope">
+                  <div v-if="scope.column.name == 'monitorTemplate'">
+                    <span>{{ getTemplateLabel(scope.row.monitorTemplate) }}</span>
+                  </div>
+                  <div v-if="scope.column.name == 'opera'">
+                    <el-dropdown @command="(cmd) => { setTemplate(cmd, scope.row); }">
+                      <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe698;</i>
+                      <el-dropdown-menu slot="dropdown">
+                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
+                        }}</el-dropdown-item>
+                      </el-dropdown-menu>
+                    </el-dropdown>
+                  </div>
                 </template>
               </hite-main-table>
             </el-tab-pane>
@@ -80,7 +105,7 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' }
       },
       page: [],
-      hitsOps: [],
+      ops: [],
       otherOps: [],
     }
   },
@@ -91,13 +116,13 @@ export default {
       handler(val) {
         this.hits = 0;
         this.other = 0;
-        this.hitsOps.splice(0, this.hitsOps.length);
+        this.ops.splice(0, this.ops.length);
         this.otherOps.splice(0, this.otherOps.length);
         if (val != null && val.id != null) {
           this.count();
-          this.hitsOps.push({ value: -1, label: "缺省" });
+          this.ops.push({ value: -1, label: "缺省" });
           for (let tp of this.templates) {
-            this.hitsOps.push(tp);
+            this.ops.push(tp);
           }
         }
       },
@@ -111,7 +136,6 @@ export default {
       let id = this.template.id;
       let hits = 0;
       let other = 0;
-      console.log(id);
       resourceService.group({ filters: [this.__newFilter("metaClass", "IN", this.template.resourceClass)] }, "monitorTemplate").then(res => {
         if (res.status == 200) {
           if (res.data != null && Object.keys(res.data)) {
@@ -137,7 +161,6 @@ export default {
         } else {
           console.log(res);
         }
-        console.log(res);
       }).catch(err => {
         console.log(err);
       });
@@ -159,10 +182,11 @@ export default {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
       if (this.template.isDefault == true) {
-        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id, "OR"),
+        filters = [this.__newFilter("monitorTemplate", "EQ", this.template.id, "OR"),
         this.__newFilter("monitorTemplate", "IS_N", null, "OR")];
+        
       } else {
-        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id)]
+        filters = [this.__newFilter("monitorTemplate", "EQ", this.template.id)]
       }
 
       model.filters = this.__andFilters(model.filters, filters);
@@ -178,9 +202,6 @@ export default {
         this.$error("读取失败", err);
       })
     },
-    onCommand(cmd) {
-      batchSetTemplate(cmd);
-    },
     loadOther(config) {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
@@ -188,7 +209,8 @@ export default {
         filters = [this.__newFilter("monitorTemplate", "IS_NN", null),
         this.__newFilter("monitorTemplate", "NE", this.template.id)];
       } else {
-        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id)];
+        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id, "OR"),
+        this.__newFilter("monitorTemplate", "IS_N")];
       }
 
       model.filters = this.__andFilters(model.filters, filters);
@@ -210,30 +232,22 @@ export default {
     closeSetting() {
       this.show = false;
     },
-    setTemplate(id, row) {
-      let selection = this.$refs.table.getSelection();
-      if (selection != null && selection.length > 0) {
-        this.update(id, row);
-      } else {
-        this.$warn("请选择资源!");
-      }
-    },
     batchSetTemplate(id) {
       let selection = this.$refs.table.getSelection();
       if (selection != null && selection.length > 0) {
-        this.update(id, selection);
+        this.setTemplate(id, selection);
       } else {
         this.$warn("请选择资源!");
       }
     },
-    update(template, data) {
+    setTemplate(template, data) {
       if (template == -1) {
         template = null;
       }
       resourceService.updateTemplate(template, data).then(res => {
         if (res.status == 200) {
           this.$refs.table.reloadData();
-          this.getHitCount();
+          this.count();
           this.$success("设置成功");
         } else {
           this.$error("设置失败", res);

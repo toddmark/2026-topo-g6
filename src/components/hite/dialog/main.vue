@@ -124,7 +124,6 @@
           }else if(this.show == true){
             this.$store.dispatch('app/setDialog', false);
           }
-          console.log(val)
           this.show = val;
         },
         immediate: true,
