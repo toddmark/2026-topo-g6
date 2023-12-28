@@ -106,25 +106,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.alarmType == 'trap'">
-                  <hite-col :span="12">
-                    <hite-form-item label="版本" prop="protocol">
-                      <hite-select
-                        :value="form.alarmValue && form.alarmValue.version"
-                        :options="snmpOptions"
-                        disabled
-                      ></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="共同体名" prop="community">
-                      <hite-input
-                        :value="form.alarmValue && form.alarmValue.community"
-                        readonly
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
 
                 <hite-row v-if="form.alarmType == 'syslog'">
                   <hite-col :span="12">

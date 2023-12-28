@@ -80,7 +80,7 @@
                 </hite-row> -->
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="变量" name="2">
+            <hite-collapse-item title="日志信息" name="2">
               <main class="content">
                 <hite-form-item label="" prop="properties">
                   <div>
