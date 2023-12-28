@@ -612,6 +612,11 @@ export default {
         topologySaveData.config.backgroundSet.floatImg = {};
       }
 
+      if (topologySaveData.config.syncResourceClass) {
+        topologySaveData.syncResourceClass =
+          topologySaveData.config.syncResourceClass.join();
+      }
+
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
           this.changeLoading(false);

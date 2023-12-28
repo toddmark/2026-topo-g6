@@ -363,8 +363,7 @@
 
       <hite-beeper
         type="websocket"
-        v-if="testBeeperResult !== ''"
-        :topics="`storm_test_result_${testBeeperResult}`"
+        :topics="`storm_test_result`"
         @beep="listenWebsocket"
       ></hite-beeper>
     </section>
