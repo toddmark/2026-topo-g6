@@ -130,6 +130,9 @@
       },
     },
     destroyed() {
+      if(this.show == true){
+        this.$store.dispatch('app/setDialog', false);
+      }
       // this.$store.dispatch('app/setDialog', false);
     }
   };
