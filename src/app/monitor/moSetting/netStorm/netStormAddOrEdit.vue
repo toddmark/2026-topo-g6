@@ -360,6 +360,13 @@
           <hite-button @click="testLoading = false">取消</hite-button>
         </div>
       </hite-dialog>
+
+      <hite-beeper
+        type="websocket"
+        v-if="testBeeperResult !== ''"
+        :topics="`storm_test_result_${testBeeperResult}`"
+        @beep="listenWebsocket"
+      ></hite-beeper>
     </section>
   </div>
 </template>
@@ -427,6 +434,7 @@ export default {
           },
         ],
       },
+      testBeeperResult: "",
     };
   },
 
@@ -439,7 +447,9 @@ export default {
       return trueDevice.length;
     },
     port() {
-      const enableDevice = this.linksTable.filter((item) => item.enable && item.port);
+      const enableDevice = this.linksTable.filter(
+        (item) => item.enable && item.port
+      );
       return enableDevice.length;
     },
     summerPoints() {
@@ -562,14 +572,13 @@ export default {
       this.form.stormNodeConfigList = this.form.stormNodeConfigList.map(
         (item) => ({
           ...item,
-          resourceId: item.linkId,
+          resourceId: item.resourceId || item.linkId,
         })
       );
 
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
-          this.testResult = false;
-          this.testResultForm = res.data;
+          this.testBeeperResult = res.data;
           this.$message({
             message: res.message,
             type: "success",
@@ -716,6 +725,13 @@ export default {
           };
         }
       }
+    },
+
+    listenWebsocket(val) {
+      this.testResult = false;
+      this.testBeeperResult = '';
+      this.testResultForm = val.data;
+      this.testResultForm = val.storm_test_rest_[time].data;
     },
   },
 };
