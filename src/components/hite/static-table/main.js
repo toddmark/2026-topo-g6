@@ -364,7 +364,6 @@ export default {
         easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
         onEnd: ({ newIndex, oldIndex }) => {
           if (newIndex == oldIndex) return
-          // debugger;
           // let arr = JSON.parse(JSON.stringify(this.value))
           const currRow = this.value.splice(oldIndex, 1)[0]
           this.value.splice(newIndex, 0, currRow)

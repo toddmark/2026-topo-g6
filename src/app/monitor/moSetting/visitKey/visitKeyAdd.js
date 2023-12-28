@@ -61,13 +61,13 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入凭据标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         protocol: [
-          { required: true, message: '请输入协议类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.username': [
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
@@ -76,7 +76,7 @@ export default {
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
         'parameters.database': [
-          { required: true, message: '请输入数据库', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
@@ -104,10 +104,12 @@ export default {
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")
-        }
-        else {
+        } else {
           for (var key in res.properties) {
-            this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            console.log(key);
+            if(key != "id" && key != "monitorTemplate" && key != "credential"){
+              this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            }
           }
         }
       }
@@ -153,7 +155,8 @@ export default {
                 }
               }, true)
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;

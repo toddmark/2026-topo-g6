@@ -138,6 +138,7 @@ export default {
     }
 
     .el-collapse-item__header {
+      position: relative;
       height: 40px;
       font-size: 14px;
       font-weight: bold;
@@ -204,11 +205,14 @@ export default {
 .topo-edit-slider {
   margin-top: -6px;
 }
+
 .right-attr-box {
   .node-edit-form,
+  .edge-edit,
   .combo-edit {
     .img-cover {
       display: flex;
+      transform: translate(0, 6px);
     }
     .img-noImg {
       width: 100%;
@@ -216,6 +220,37 @@ export default {
     }
     .el-form-item__label {
       font-weight: normal;
+    }
+    .el-collapse-item__arrow {
+      margin-left: 10px;
+    }
+    .label-reset {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      right: 1px;
+      top: 1px;
+      background-color: var(--basic-bg-color);
+      padding: 5px;
+      border-left: 1px solid var(--basic-border-color);
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+      cursor: pointer;
+    }
+    .short-width-for-reset {
+      .el-input__inner {
+        padding-right: 38px;
+      }
+    }
+    .collapse-title-reset {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      right: 16px;
+      top: -8px;
+      padding: 5px;
+      cursor: pointer;
     }
   }
   .el-tree-node {

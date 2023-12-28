@@ -1,6 +1,7 @@
 import scriptService from "@/api/discovery/scriptService.js";
 import editor from "vue2-ace-editor";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import { debounce } from "lodash";
 
 export default {
   props: {
@@ -29,12 +30,24 @@ export default {
         version: "0.0.1"
       },
       rules: {
-        name: [{ required: true, message: "标识不能为空", trigger: "blur" }],
-        label: [{ required: true, message: "名称不能为空", trigger: "blur" }],
-        metaClass: [{ required: true, message: "资源类型不能为空", trigger: "blur" }],
-        script: [{ required: true, message: "脚本不能为空", trigger: "blur" }]
+        name: [{ required: true, message: "不能为空", trigger: "blur" }],
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        metaClass: [{ required: true, message: "不能为空", trigger: "blur" }],
+        script: [{ required: true, message: "不能为空", trigger: "blur" }]
       }
     }
+  },
+  watch: {
+    "discovery.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   methods: {
     goBack(){

@@ -175,7 +175,8 @@ export default {
           this.pageCopy = this.page.slice();
           this.config.total = this.page.length;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -197,10 +198,11 @@ export default {
               type: 'success'
             });
           } else {
-            this.$message({
-              message: '退出失败:' + res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '退出失败:' + res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('退出失败:' + res.message);
           }
         })
       }).catch(() => {
@@ -232,10 +234,11 @@ export default {
               type: 'success'
             });
           } else {
-            this.$message({
-              message: '退出失败:' + res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '退出失败:' + res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('退出失败:' + res.message);
           }
         })
       }).catch(() => {

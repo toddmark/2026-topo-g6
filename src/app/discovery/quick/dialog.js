@@ -12,7 +12,7 @@ export default {
     },
     mode:{
       type: String,
-      default: "meta"
+      default: "free"
     }
   },
   components: {
@@ -34,16 +34,21 @@ export default {
     let params = JSON.parse(JSON.stringify(this.plan));
     params.mode = "res_comp";
     params.importMode = "auto";
-    params.method = "direct";
     return {
       params: params,
+      meta: "custom",
       rules:{
-        ipRanges: [{ required: true, message: "IP不能为空", trigger: "blur" }]
+        ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
       },
       visible: true,
     };
   },
   methods: {
+    onMethodChange(val){
+      if(val == "recursion"){
+        this.params.depthLimit = 3;
+      }
+    },
     start(){
       this.$refs.form.validate((v) => {
         if(v){
@@ -60,11 +65,12 @@ export default {
       });
     },
     close(id){
-      this.visible = false;
       if(id != null){
         this.$nextTick(() => {
           this.$emit("done", id);
         });
+      }else{
+        this.$emit("done", null);
       }
     },
   },

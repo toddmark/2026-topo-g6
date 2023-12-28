@@ -13,7 +13,11 @@
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.label"
+            :class="form.resourceId && 'short-width-for-reset'"
           ></hite-input>
+          <span v-if="form.resourceId" class="label-reset" @click="labelReset">
+            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+          </span>
         </hite-form-item>
         <hite-form-item label="图元下标" iStyle=".">
           <hite-switch
@@ -33,7 +37,7 @@
             ref="imgSetting"
             v-model="form.img"
             :wh="32"
-            :category="form.resourceClass"
+            :category="imgCategory"
             :popoverWidth="290"
           >
           </img-setting>
@@ -84,7 +88,17 @@
       <fragment
         v-if="!form.config.isVirtualNode && currentNode.label !== '全网拓扑'"
       >
-        <el-collapse-item title="资源信息" name="2">
+        <el-collapse-item title="" name="2">
+          <template slot="title">
+            资源信息
+            <span
+              v-if="form.resourceId"
+              class="collapse-title-reset"
+              @click.stop="resourceReset"
+            >
+              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </span>
+          </template>
           <hite-form-item label="关联资源" iStyle=".">
             <resource-picker
               v-model="form.resourceId"
@@ -118,14 +132,34 @@
             ></indicator-config>
           </hite-form-item>
         </el-collapse-item>
-        <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
+        <el-collapse-item v-if="form.resourceId" name="3">
+          <template slot="title">
+            TIP信息
+            <span
+              v-if="form.resourceId"
+              class="collapse-title-reset"
+              @click.stop="tipInfoReset"
+            >
+              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </span>
+          </template>
           <DragCheckListVue
             :listData="tipInfoTreeData"
             ref="tipInfoList"
             @check="tipInfoCheck"
           />
         </el-collapse-item>
-        <el-collapse-item v-if="form.resourceId" title="右键菜单信息" name="4">
+        <el-collapse-item v-if="form.resourceId" name="4">
+          <template slot="title">
+            右键菜单信息
+            <span
+              v-if="form.resourceId"
+              class="collapse-title-reset"
+              @click.stop="rightMenuReset"
+            >
+              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </span>
+          </template>
           <DragCheckListVue
             :listData="rightMenuTreeData"
             ref="rightMenuList"
@@ -187,6 +221,13 @@ import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.v
 import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 
+const RIGHT_MENU = [
+  { id: 1, label: "实时告警" },
+  { id: 2, label: "性能详情" },
+  { id: 3, label: "配置详情" },
+  { id: 4, label: "Ping" },
+];
+
 export default {
   name: "TopoNodeEdit",
 
@@ -221,27 +262,17 @@ export default {
           contextMenuInfo: [],
         },
       },
+      origin: {
+        label: "",
+        showHalo: false,
+        performance: {},
+        tipInfo: [],
+        rightMenuTreeData: [],
+      },
       virtualNodeTreeData: [],
       virtualNodeDefaultCheckedKeys: [],
       virtualNodeDialog: false,
-      rightMenuTreeData: [
-        {
-          id: 1,
-          label: "实时告警",
-        },
-        {
-          id: 2,
-          label: "性能详情",
-        },
-        {
-          id: 3,
-          label: "配置详情",
-        },
-        {
-          id: 4,
-          label: "Ping",
-        },
-      ],
+      rightMenuTreeData: JSON.parse(JSON.stringify(RIGHT_MENU)),
       tipInfoTreeData: [],
     };
   },
@@ -253,6 +284,17 @@ export default {
           this.updateTipInfo(val);
         }
       },
+    },
+  },
+
+  computed: {
+    imgCategory() {
+      // return this.form.resourceClass : `meta.${this.form.resourceClass}` ? 'topology.node';
+      if (this.form.resourceClass) {
+        return `meta.${this.form.resourceClass}`;
+      } else {
+        return "topology.node";
+      }
     },
   },
 
@@ -278,13 +320,26 @@ export default {
           config.virtualNode = {};
         }
 
-        if (config.contextMenuInfo.length > 0) {
-          this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
+        if (config.contextMenuInfo?.length > 0) {
+          this.rightMenuTreeData = config.contextMenuInfo;
+          const checked = config.contextMenuInfo
+            .filter((item) => item.checked)
+            .map((item) => item.id);
+          this.$nextTick(() => {
+            this.$refs.rightMenuList?.setCheckedKeys(config.contextMenuInfo);
+          });
         }
 
         if (config.isVirtualNode) {
           this.getCategoryTree();
         }
+
+        this.origin = {
+          label: this.form.config?.resourceInfo?.ip || this.form.label,
+          showHalo: false,
+          performance: {},
+          tipInfo: [],
+        };
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
@@ -358,7 +413,11 @@ export default {
     },
 
     virtualNodeTreeCheck(data, { checkedNodes, checkedKeys }) {
-      this.$refs.virtualNodeTree.setCheckedNodes([data]);
+      if (this.$refs.virtualNodeTree.getCheckedKeys().length === 0) {
+        this.$refs.virtualNodeTree.setCheckedNodes([]);
+      } else {
+        this.$refs.virtualNodeTree.setCheckedNodes([data]);
+      }
       this.form.config.virtualNode = {
         id: data.id,
         isLeaf: data.isLeaf,
@@ -399,12 +458,40 @@ export default {
           } else {
             this.tipInfoTreeData = serverData;
           }
+          this.origin.tipInfo = JSON.parse(JSON.stringify(serverData));
           this.$refs.tipInfoList?.setCheckedKeys(this.tipInfoTreeData);
         }
       });
     },
+
     tipInfoCheck(data) {
       this.form.config.tipInfo = data;
+      this.$emit("updateNodeInfo", this.form);
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    labelReset() {
+      this.form.label = this.origin.label;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    resourceReset() {
+      this.form.config.performance = this.origin.performance;
+      this.form.showHalo = this.origin.showHalo;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    tipInfoReset() {
+      this.form.config.tipInfo = [];
+      this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
+      this.$refs.tipInfoList?.setCheckedKeys([]);
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    rightMenuReset() {
+      this.form.config.contextMenuInfo = [];
+      this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+      this.$refs.rightMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
   },

@@ -103,27 +103,19 @@ const listResourceLinks = (resources) => {
   })
 }
 
-const topoPeek = (nodes, links) => {
+const topoPeek = (elements) => {
   let ids = [];
-  if(nodes != null && nodes.length > 0){
-    for(let node of nodes){
-      let id = node.resourceId;
+  if(elements != null && elements.length > 0){
+    for(let ele of elements){
+      let id = ele.resourceId;
       if(id != null && id != ""){
         ids.push(id)
       }
     }
   }
 
-  if(links != null && links.length > 0){
-    for(let link of links){
-      let id = link.resourceId;
-      if(id != null && id != ""){
-        ids.push(id)
-      }
-    }
-  }
   if(ids.length == 0){
-    console.log("todo");
+    // return;
   }
   return cmdbRequest({
     url: '/api/v1/resource/object/peekByIds',
@@ -140,6 +132,14 @@ const getComponentsByIndicator = (data) => {
   })
 }
 
+const group = (model, property) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/group/' + property,
+    method: 'post',
+    data: model
+  })
+}
+
 export default {
   tree,
   page,
@@ -149,5 +149,6 @@ export default {
   updateTemplate,
   updateStatus,
   topoPeek,
-  getComponentsByIndicator
+  getComponentsByIndicator,
+  group
 }

@@ -217,7 +217,7 @@
       @close="newVal => dialogUserPreferVisible = newVal" />
     <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible.sync="showHelpCenterDialog" width="1000px"
       :showClose="true" closeOnPressEscape>
-      <help-center @select-card="handleCardSelect"/>
+      <help-center v-if="showHelpCenterDialog" @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
 </template>
@@ -279,10 +279,10 @@ export default {
       },
       rules: {
         old: [
-          { required: true, message: '请输入原始密码', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         password: [
-          { required: true, message: '请输入更改密码', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         confirmPwd: [
           { required: true, trigger: 'blur', validator: checkConfirmPwd }
@@ -326,7 +326,8 @@ export default {
           if(res.status === 200) {
             this.personForm = res.data? res.data: {}
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }
@@ -334,7 +335,8 @@ export default {
         if (res.status === 200) {
           this.accountForm = res.data ? res.data : {}
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -377,7 +379,8 @@ export default {
                 this.$router.push(`/login?redirect=${this.$route.fullPath}`)
               })
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -425,7 +428,8 @@ export default {
             location.reload()
           } else {
             this.dialogLicenseVisible = true
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
 

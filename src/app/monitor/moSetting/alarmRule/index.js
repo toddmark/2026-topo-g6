@@ -81,7 +81,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -95,19 +96,6 @@ export default {
           id
         }
       })
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
-      }
     },
     addAlarmRule() {
       this.$toPage({
@@ -141,10 +129,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('删除失败:'+res.message);
           }
         }).catch(() => {
           this.$message({
@@ -176,10 +165,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('删除失败:'+res.message);
           }
         }).catch(() => {
           this.$message({

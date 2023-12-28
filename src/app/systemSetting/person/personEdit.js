@@ -3,6 +3,7 @@ import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService.js";
 import OrgTree from '@/app/components/orgTree'
 import imgSetting from '@/app/components/imgSetting'
+import { debounce } from "lodash";
 
 export default {
   name: 'personEdit',
@@ -31,13 +32,13 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入姓名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         idCard: [
           { validator: validateIdCard, trigger: 'blur' }
         ],
         departmentId: [
-          { required: true, message: '请选择部门', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       accountItems: null,
@@ -63,6 +64,18 @@ export default {
       initialData: null
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.id = this.$route.params.id
     this.getData()
@@ -87,7 +100,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -111,7 +125,8 @@ export default {
             }
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -172,7 +187,8 @@ export default {
               // this.$toPage({name: 'person'}, true)
               this.getData()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

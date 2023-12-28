@@ -36,10 +36,10 @@ export default {
         data: { type: "sampling", ip: "", ipRange: [] },
         rules: {
           label: [
-            { required: true, message: '名称不能为空', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
           ipRange: [
-            { required: true, message: '管理网段不能为空', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
         }
       },
@@ -48,7 +48,7 @@ export default {
         data: { ip: "", id: null },
         rules: {
           ipRange: [
-            { required: true, message: '管理网段不能为空', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         }
       }

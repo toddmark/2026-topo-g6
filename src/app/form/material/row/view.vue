@@ -1,5 +1,5 @@
 <template>
-  <el-row :gutter="20" :style="localStyle">
+  <el-row :style="localStyle">
     <el-col v-for="(child, index) in element.children" :key="child.name" :span="localParameters.columns == 1 ? 24 : 12">
       <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :ref="child.name" :readonly="readonly">
       </view-pad>
@@ -100,6 +100,13 @@ export default {
     },
   },
   computed: {
+    localStyle() {
+      if(this.element != null && this.element.style != null){
+        return this.element.style;
+      }else{
+        return { padding: '0px'};
+      }
+    },
   },
 };
 </script>

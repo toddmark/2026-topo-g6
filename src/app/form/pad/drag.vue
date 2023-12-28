@@ -40,11 +40,6 @@ export default {
   created() { 
   },
   mounted() {
-    if (this.element.layout) {
-      this.$refs.delIcon.style.top = '-4px'
-      this.$refs.delIcon.style.transform = 'translateY(0)'
-      this.$refs.delIcon.style.right = '-24px'
-    }
   },
   methods: {
     onSelect(element) {

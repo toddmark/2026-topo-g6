@@ -7,6 +7,8 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "./protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "./protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { debounce } from "lodash";
+import indicatorSelect from "@/app/components/indicator/select/index.vue";
 
 export default {
   name: 'programEdit',
@@ -16,8 +18,27 @@ export default {
     Sql,
     resourceMeta,
     toolsDialog,
+    indicatorSelect
   },
   data() {
+    const checkName = (rule, value, callback) => {
+      if (value === null || value === '') {
+        callback(new Error('请输入程序标识'));
+      } else {
+        var numReg = /^[a-zA-Z0-9_]+$/
+        var numRe = new RegExp(numReg)
+        if (!numRe.test(value)) {
+          callback(new Error('标识必须为英文、下划线或数字'));
+        }
+        if(!/^[a-zA-Z]/.test(value)) {
+          callback(new Error('标识必须以字母开头'));
+        }
+        if (value.length < 3 || value.length > 20) {
+          callback(new Error('标识长度是3-20位'));
+        }
+        callback();
+      }
+    }
     return {
       id: null,
       root: "",
@@ -44,19 +65,19 @@ export default {
       },
       newMetricsRules: {
         resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         indicator: [
-          { required: true, message: '请选择指标', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入程序标识', trigger: 'blur' }
+          { required: true, validator: checkName, trigger: 'blur' }
         ],
         type: [
-          { required: true, message: '请输入类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       initialData: null,
@@ -85,6 +106,18 @@ export default {
       return isShowTestBtn(this.form.type);
     },
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.id = this.$route.params.id
     this.getData()
@@ -111,7 +144,8 @@ export default {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
                   }
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
               if(!this.properties[item.resourceClass]) {
@@ -130,7 +164,8 @@ export default {
             })
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -206,7 +241,8 @@ export default {
               // this.$toPage({ name: 'program' }, true)
               this.getData()
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;
@@ -235,7 +271,8 @@ export default {
           this.indicatorPage = res.data.rows
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -276,6 +313,19 @@ export default {
     resourceClassChange(val) {
       this.newMetricsForm.resourceLabel = val
     },
+    onIndicatorLoad(info){
+      if(info != null){
+        this.newMetricsForm.indicator = info.name;
+        this.newMetricsForm.indicatorLabel = info.label
+        metricsService.getMetrics(info.id).then(res => {
+          if(res.status == 200) {
+            this.columns = res.data.items;
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
+      }
+    },
     confirmIndicator() {
       const selectedIndicator = this.$refs.indicatorTable.getSelection()
       if (selectedIndicator == null) {
@@ -291,7 +341,8 @@ export default {
         if(res.status == 200) {
           this.columns = res.data.items
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.dialogIndicatorVisible = false

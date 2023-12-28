@@ -40,10 +40,10 @@ export default {
         currId: null,
         rules: {
           name: [
-            { required: true, message: '请输入组织名称', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           category: [
-            { required: true, message: '请选择组织分类', trigger: 'change' }
+            { required: true, message: '不能为空', trigger: 'change' }
           ],
         },
         dialogPersonVisible: false,
@@ -86,7 +86,8 @@ export default {
                     this.initialData = JSON.stringify(this.form)
                   })
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
               this.$nextTick(() => {
@@ -94,7 +95,8 @@ export default {
               })
             }
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
         const permissions = this.$store.getters.permissions
@@ -108,7 +110,8 @@ export default {
             this.page = res.data.rows
             this.tableConfig.total = res.data.total
           }else{
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -135,7 +138,8 @@ export default {
                   this.initialData = JSON.stringify(this.form)
                 })
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           }
@@ -146,7 +150,8 @@ export default {
           if(res.status === 200) {
             this.treeData = markNodeLevel({ root: res.data });
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -174,7 +179,8 @@ export default {
                     this.initialData = JSON.stringify(this.form)
                   })
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
             } else {
@@ -208,7 +214,8 @@ export default {
                   this.initialData = JSON.stringify(this.form)
                 })
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {
@@ -299,7 +306,8 @@ export default {
                 this.edite = false
                 this.refreshOrgTree()
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               } 
             })
           } else {

@@ -212,7 +212,8 @@ export default {
           this.showCertificate = true
         }
       } else {
-        this.$message.error(res.message);
+        // this.$message.error(res.message);
+        this.$errorTip(res.message)
       }
     })
     },
@@ -247,6 +248,8 @@ export default {
                 userService.ping()
               }, 600000)
               this.$store.dispatch('tagsView/delAllViews', null, { root: true })
+              // 清除dialog计数
+              this.$store.dispatch('app/resetDialog');
               this.$router.push({ path: this.redirect || '/', query: this.otherQuery })
               this.loading = false
               Cookies.set('remember', this.remember)
@@ -275,7 +278,8 @@ export default {
               } else {
                 this.loginMsg = null
                 this.errorMsg = getDefaultErrorMsg();
-                this.$message.error(errObj.msg);
+                // this.$message.error(errObj.msg);
+                this.$errorTip(errObj.msg);
               }
             })
         } else {
@@ -318,7 +322,8 @@ export default {
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
             this.certificateSuccess = false
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }

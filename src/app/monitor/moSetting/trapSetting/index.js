@@ -38,9 +38,11 @@ export default {
         },
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "trapSettingDetail", params: "id"}},
-          { name: "version", label: "版本", width:80, type:"enum", options:[{ label: 'V1', value: 'V1' }, { label: 'V2C/V3', value: 'V2C' }]},
-          { name: "enable", label: "状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:80}, 
-          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:80},
+          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true },
+          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
+          { name: "version", label: "SNMP版本", width:120, widthFixed: true, type:"enum", options:[{ label: 'V1', value: 'V1' }, { label: 'V2C/V3', value: 'V2C' }]},
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         operation:{
           width: 150,
@@ -65,43 +67,21 @@ export default {
       dialogReceiveVisible: false,
       form: {
         enable: true,
-        validity: 0,
+        validity: 31,
         port: '',
         ip: '',
-        community: '',
-        config: {},
       },
       ports: [],
       ips: [],
-      communitys: [],
-      oidList: [],
       rules: {
         port: [
-          { required: true, message: '请选择端口', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         validity: [
-          { required: true, message: '请输入保存时间', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        // ip: [
-        //   { required: true, message: '请选择IP', trigger: 'change' }
-        // ],
-        // community: [
-        //   { required: true, message: '请选择共同体名', trigger: 'change' }
-        // ],
       },
       portOptions: [],
-      communityOptions: [],
-      trapReceiveTableConfig: {
-        selectMode: false,
-        columns: [
-          { name: "oid", label: "oid", width: 100, type: 'input', sortable: false },
-          { name: "label", label: "显示", width: 100, type: 'input', sortable: false },
-        ],
-        operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
-        },
-        sort: {},
-      }
     }
   },
   created() {
@@ -114,7 +94,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -123,19 +104,6 @@ export default {
         return "green-column"
       } else {
         return "red-column"
-      }
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
       }
     },
     addTrapSetting() {
@@ -161,17 +129,11 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.ips = []
+          if(this.form.validity == null || this.form.validity == '') {
+            this.form.validity = 31
+          }
           if(this.form.ip != null && this.form.ip != '') {
             this.ips = this.form.ip.split(',')
-          }
-          this.oidList = []
-          if(this.form.config != null) {
-            for (let [k, v] of Object.entries(this.form.config)) {
-              this.oidList.push({
-                oid: k,
-                label: v
-              })
-            }
           }
           this.portOptions = []
           if(this.form.port != null && this.form.port != '') {
@@ -186,52 +148,17 @@ export default {
           } else {
             this.ports = []
           }
-          this.communityOptions = []
-          if(this.form.community != null && this.form.community != '') {
-            const communitys = this.form.community.split(',')
-            this.communitys = communitys
-            communitys.forEach(p => {
-              this.communityOptions.push({
-                label: p,
-                value: p
-              })
-            })
-          } else {
-            this.communitys = []
-          }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
     confirmReceive() {
-      if(this.oidList != null && this.oidList.length > 0) {
-        for(let val of this.oidList.values()) {
-          if(val.oid == null || val.oid == '') {
-            this.$message({
-              message: '有OID解析的oid值漏填',
-              type: 'warning',
-            })
-            return false
-          }
-          if(val.label == null || val.label == '') {
-            this.$message({
-              message: '有OID解析的显示值漏填',
-              type: 'warning',
-            })
-            return false
-          }
-        }
-      }
       this.form.port = this.ports?.join(',')
       this.form.ip = this.ips?.join(',')
-      this.form.community = this.communitys?.join(',')
       this.$refs.form.validate((valid) => {
         if (valid) {
-          this.form.config = {}
-          this.oidList.forEach(ol => {
-            this.form.config[ol.oid + ''] = ol.label
-          })
           trapSettingService.editTrapSetting(this.form).then(res => {
             if(res.status === 200) {
               this.$message({
@@ -242,22 +169,14 @@ export default {
               this.getTrapSetting()
               this.dialogReceiveVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
           return false;
         }
       });
-    },
-    createItems() {
-      this.oidList.push({
-        oid: '',
-        label: ''
-      })
-    },
-    delOption(row, index) {
-      this.oidList.splice(index, 1)
     },
     batchDelTrapSetting() {
       let selection = this.$refs.table.getSelection();
@@ -287,10 +206,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -309,10 +229,11 @@ export default {
           });
           this.$refs.table.reloadData();
         } else {
-          this.$message({
-            message: (row.enable == 1? '停用失败：': '启用失败：') + res.message,
-            type: 'error'
-          });
+          // this.$message({
+          //   message: (row.enable == 1? '停用失败：': '启用失败：') + res.message,
+          //   type: 'error'
+          // });
+          this.$errorTip((row.enable == 1? '停用失败：': '启用失败：') + res.message);
         }
       })
     },
@@ -334,10 +255,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -360,18 +282,5 @@ export default {
         })
       }
     },
-    changeCommunityOptions(param) {
-      if(param != null && param.length > 0) {
-        param.forEach(p => {
-          const index = this.communityOptions.findIndex(po => po.value == p)
-          if(index < 0) {
-            this.communityOptions.push({
-              label: p,
-              value: p
-            })
-          }
-        })
-      }
-    }
   },
 };

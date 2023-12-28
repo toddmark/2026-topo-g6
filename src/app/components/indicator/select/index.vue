@@ -1,5 +1,5 @@
 <template>
-  <hite-select v-model="iValue" :options="options" clearable :readonly="readonly" :multiple="multiple">
+  <hite-select v-model="iValue" :options="options" clearable :readonly="readonly" :multiple="multiple" filterable>
     <slot></slot>
   </hite-select>
 </template>

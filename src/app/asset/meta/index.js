@@ -69,20 +69,20 @@ export default {
       toAdd: false,
       rules: {
         name: [
-          { required: true, message: '请输入类型标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       tempAddRules: {
         name: [
-          { required: true, message: '请输入类型标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       propRules: {
         name: [
-          { required: true, message: '属性标识不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         dataType: [
-          { required: true, message: '请选择数据类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       code: '',
@@ -155,12 +155,6 @@ export default {
         syncList: []
       },
       syncRules: {
-        // label: [
-        //   { required: true, message: '请输入规则名称', trigger: 'blur' }
-        // ],
-        // conditions: [
-        //   { required: true, validator: validateConditions, trigger: 'change' }
-        // ],
       },
       
     }
@@ -355,10 +349,10 @@ export default {
       this.syncRules = {}
       this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
         this.syncRules['syncList.'+index+'.label'] = [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
         this.syncRules['syncList.'+index+'.resourceClass'] = [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ]
         this.syncRules['syncList.'+index+'.conditions'] = [
           { validator: this.validateConditions, trigger: 'change' }
@@ -375,24 +369,14 @@ export default {
       } else {
         e.cancelBubble = true
       }
+      let parent = data == null? "Asset":data.name;
       if(this.originalData !== JSON.stringify(this.asset)) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => { 
-          this.tempForm = {
-            name: "",
-            label: "",
-            parent: data.name,
-            template: "ASSET",
-            icon: "",
-            description: "",
-            flag: "1",
-            children: [],
-          }
-          this.dialogAddVisible = true
-          this.toAdd = true
+        }).then(() => {
+          this.newTypeOpen(parent);
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -403,10 +387,14 @@ export default {
           // })     
         })
       } else {
+        this.newTypeOpen(parent);
+      }
+    },
+    newTypeOpen(parent){
         this.tempForm = {
           name: "",
           label: "",
-          parent: data.name,
+          parent: parent,
           template: "ASSET",
           icon: "",
           description: "",
@@ -416,7 +404,6 @@ export default {
         }
         this.dialogAddVisible = true
         this.toAdd = true
-      }
     },
     delMoTypeNode(e, data, node) {
       if (e.stopPropagation) {

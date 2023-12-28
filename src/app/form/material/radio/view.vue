@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-radio-group v-if="element.parameters.dataType == 'enum'" 
+      <hite-radio-group v-if="element.parameters.dataType == 'ENUM'" 
         v-model="shell.currentValue" :disabled="localReadonly" @input="onInput" @change="onChange"
         :enum="element.parameters.enum" :style="localStyle">
       </hite-radio-group>

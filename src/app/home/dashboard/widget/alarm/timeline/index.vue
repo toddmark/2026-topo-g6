@@ -130,7 +130,7 @@
                         告警规则：
                       </span>
                       <hite-tooltip effect="dark" :content="item.detectorLabel" :disabled="item.detectorLabel == null || item.detectorLabel == ''" placement="top-start">
-                        <span class="content-item-text content-item-label" @click="goAlarmRuleDetail(item)">
+                        <span class="content-item-text content-item-label" @click="goRuleDetail(item)">
                           {{ item.detectorLabel }}
                         </span>
                       </hite-tooltip>
@@ -275,7 +275,7 @@
         },
         confirmRules: {
           confirmInfo: [
-            { required: true, message: '请输入确认信息', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
         fileCategory: 'alarm',
@@ -350,7 +350,8 @@
               this.checkFirstToday()
               this.isBeeper = true
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         })
@@ -389,7 +390,8 @@
             this.filterLevel()
             this.checkFirstToday()
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -470,7 +472,8 @@
                 });
                 this.dialogConfirmVisible = false
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               } 
             })
           } else {
@@ -494,7 +497,8 @@
                 type: 'success',
               });
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             } 
           })
         }).catch(() => {
@@ -572,7 +576,8 @@
               const pos = this.$refs.fileInput.value.lastIndexOf("\\")
               this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         }
@@ -584,13 +589,20 @@
       goAlarmDetail(item) {
         this.$toPage({ name: 'alarmDetail', params: { id: item.id}} )
       },
-      goAlarmRuleDetail(item) {
-        this.$toPage({ name: 'alarmRuleDetail',
-          query: {
-            resourceClass: item.resourceClass
-          }, 
-          params: { id: item.detectorId }} 
-        )
+      goRuleDetail(item) {
+        console.log('goRuleDetail item:', item);
+        if(item.alarmType == 'trap') {
+          this.$toPage({ name: 'trapSettingDetail', params: { id: item.detectorId }})
+        } else if(item.alarmType == 'syslog') {
+          this.$toPage({ name: 'syslogSettingDetail', params: { id: item.detectorId }})
+        } else {
+          this.$toPage({ name: 'alarmRuleDetail',
+            query: {
+              resourceClass: item.resourceClass
+            }, 
+            params: { id: item.detectorId }} 
+          )
+        }
       },
       isToday(time) {
         const currentDate = new Date();

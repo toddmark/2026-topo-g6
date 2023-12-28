@@ -122,7 +122,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -141,7 +142,8 @@ export default {
             this.ipDesignCopy = JSON.parse(JSON.stringify(this.ipDesign))
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -153,7 +155,8 @@ export default {
           this.unusedIpsCount = res.data.total
           this.unusedIpsPage = res.data.rows
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -167,7 +170,8 @@ export default {
           }))
           this.unusedIpsTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -205,10 +209,11 @@ export default {
               }
             })
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -322,7 +327,8 @@ export default {
           this.ipDesignForm.range = ''
           this.getIpDesignList()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

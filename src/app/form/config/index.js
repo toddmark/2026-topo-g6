@@ -54,7 +54,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -106,10 +107,11 @@ export default {
             });
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
@@ -140,10 +142,11 @@ export default {
             });
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
@@ -165,13 +168,15 @@ export default {
               this.$success("导入成功");
               this.closeImport();
           } else {
-              this.$message({
-                  message: "导入失败：" + res.message,
-                  type: "error"
-              });
+              // this.$message({
+              //     message: "导入失败：" + res.message,
+              //     type: "error"
+              // });
+              this.$errorTip("导入失败：" + res.message);
           }
       }).catch(err => {
-          this.$message.error("导入失败：" + err);
+          // this.$message.error("导入失败：" + err);
+          this.$errorTip("导入失败：" + err);
       });
     },
     closeImport(){

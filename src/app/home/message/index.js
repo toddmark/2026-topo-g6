@@ -12,9 +12,9 @@ export default {
     return {
       type: "1",
       alarmConfig: {
-        refresh: {
-          topics: "notice_message_" + this.$store.getters.userInfo.id,
-        },
+        // refresh: {
+        //   topics: "notice_message_" + this.$store.getters.userInfo.id,
+        // },
         selectMode: "multi",
         columns: [{ name: "title", label: "告警内容", type: "template", width: 300 },
         { name: "time", label: "时间", type: Date, width: 100 },
@@ -24,7 +24,6 @@ export default {
         operation: {
           actions: [{ name: "del", label: "删除", icon: "delete", act: this.del }]
         },
-        sort: { column: 'time', order: 'desc' },
       },
       page: [],
       treeData,
@@ -32,21 +31,8 @@ export default {
       selectedData: treeData[0],
     };
   },
-  activated() {
-    getTreeDataWithCount().then(({ treeData }) => {
-      this.treeData = treeData;
-      this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(this.selectedData.id); // 默认选中
-      });
-
-      if (this.activatedAgain) {
-        this.$nextTick(() => {
-          this.$refs.table?.reloadData();
-        });
-      }
-
-      this.activatedAgain = true;
-    });
+  mounted() {
+    this.refreshData()
   },
   methods: {
     typeClick(type) {
@@ -71,7 +57,8 @@ export default {
           this.alarmConfig.total = res.data.total;
           this.selectedData.count = res.data.total;
         } else {
-          this.$message.error("读取消息失败：" + res.message);
+          // this.$message.error("读取消息失败：" + res.message);
+          this.$errorTip("读取消息失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -82,7 +69,8 @@ export default {
       userService.readAllMessage().then(res => {
         if (res.status == 200) {
         } else {
-          this.$message.error("全部已读失败：" + res.message);
+          // this.$message.error("全部已读失败：" + res.message);
+          this.$errorTip("全部已读失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -100,10 +88,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('删除失败:'+res.message);
           }
         })
       }).catch(() => {
@@ -137,10 +126,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip('删除失败:'+res.message);
           }
         }) 
       }).catch(() => {
@@ -156,7 +146,8 @@ export default {
           this.show = false;
           this.$toPage({name: 'alarmDetail', params: {id: row.messageId}})
         } else {
-          this.$message.error("已读消息失败：" + res.message);
+          // this.$message.error("已读消息失败：" + res.message);
+          this.$errorTip("已读消息失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -175,6 +166,22 @@ export default {
       this.selectedData = data;
       this.$nextTick(() => {
         this.$refs.table?.reloadData();
+      });
+    },
+    refreshData() {
+      getTreeDataWithCount().then(({ treeData }) => {
+        this.treeData = treeData;
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(this.selectedData.id); // 默认选中
+        });
+  
+        if (this.activatedAgain) {
+          this.$nextTick(() => {
+            this.$refs.table?.reloadData();
+          });
+        }
+  
+        this.activatedAgain = true;
       });
     },
     renderContent(h, { node, data }) {

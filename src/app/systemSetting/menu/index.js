@@ -72,27 +72,24 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入菜单标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        // title: [
-        //   { required: true, message: '请输入菜单名称', trigger: 'blur' }
-        // ],
         type: [
-          { required: true, message: '请输入界面类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.props.dashboardName': [
-          { required: true, message: '请选择仪表盘', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         'parameters.form': [
-          { required: true, message: '表单不能为空', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         path: [
-          { required: true, message: '请输入PATH', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       addRules: {
         name: [
-          { required: true, message: '请输入菜单标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       newAuthData: {
@@ -186,7 +183,8 @@ export default {
         if (res.status == 200) {
           this.treeData = res.data
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -195,7 +193,8 @@ export default {
         if(res.status == 200) {
           this.dashboardLabel = res.data.label
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -391,7 +390,8 @@ export default {
                 this.$success("保存成功");
                 location.reload()
               } else
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
             })
           }).catch(() => {
             this.$message({
@@ -529,7 +529,8 @@ export default {
             currRow && this.$refs.dashBoardTable.setCurrentRow(currRow)
           })
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     }

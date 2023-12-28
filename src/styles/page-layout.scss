@@ -78,12 +78,17 @@
   .main-collapse-wrapper {
     height: 100%;
     // padding-left: 24px;
-    padding: 5px 8px 5px 8px;
+    padding: 5px 0px 5px 0px;
     // margin-top: -16px;
     display: flex;
     flex-direction: column;
+    .btns-wrapper {
+      padding-left: 8px;
+    }
     .main-content {
       flex: 1;
+      padding-left: 8px;
+      padding-right: 8px;
       overflow: auto;
       .content {
         padding: 16px 40px 0px 20px;

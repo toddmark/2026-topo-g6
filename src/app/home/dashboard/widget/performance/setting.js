@@ -85,7 +85,7 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         indicatorPageSelected: [
           { required: true, validator: checkIndicatorPageSelected, trigger: 'change' }
@@ -273,6 +273,7 @@ export default {
               }
             } else {
               this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         }

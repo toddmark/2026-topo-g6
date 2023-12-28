@@ -1,5 +1,6 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
+import moTemplateService from "@/api/monitor/moTemplateService.js";
 
 export default {
   name: 'alarmRuleAdd',
@@ -41,10 +42,10 @@ export default {
       columns: [],
       rules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         indicator: [
-          { required: true, message: '请输入指标', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         expressions: [
           { required: true, validator: validateExpressions, trigger: 'change'  }
@@ -70,11 +71,13 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
-      initialData: null
+      initialData: null,
+      templateOptions: []
     }
   },
   created() {
     this.form.resourceClass = this.$route.params.resourceClass
+    this.getNodeTemplateList()
   },
   mounted() {
     this.initialData = JSON.stringify(this.form)
@@ -90,7 +93,30 @@ export default {
           this.indicatorPage = res.data.rows
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    getNodeTemplateList() {
+      return moTemplateService.queryTemplateList({
+        filters: [],
+        pageNum: 1,
+        pageSize: 10000,
+        resourceClass: this.form.resourceClass
+      }).then(res => {
+        if (res.status == 200) {
+          const templateList = res.data.rows
+          this.templateOptions = []
+          templateList && templateList.length > 0 && templateList.forEach(item => {
+            this.templateOptions.push({
+              label: item.label,
+              value: item.id
+            })
+          })
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -138,7 +164,8 @@ export default {
                 }
               }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -164,10 +191,12 @@ export default {
           this.columns = res.data.items
           this.showfilterPanel = true
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.dialogIndicatorVisible = false
     },
+
   },
 };

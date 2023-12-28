@@ -32,10 +32,10 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         resourceId: [
-          { required: true, message: '请选择资源', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       page: [],

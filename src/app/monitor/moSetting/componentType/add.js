@@ -28,7 +28,7 @@ export default {
       propertiesArray: [],
       rules: {
         name: [
-          { required: true, message: '请输入标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         properties: [
           { required: true, validator: validateProperties, trigger: 'change' }
@@ -36,10 +36,10 @@ export default {
       },
       propRules: {
         name: [
-          { required: true, message: '属性标识不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         dataType: [
-          { required: true, message: '请选择数据类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },      
       tableConfig: {
@@ -156,7 +156,8 @@ export default {
                 }
               }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

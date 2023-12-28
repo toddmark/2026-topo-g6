@@ -43,16 +43,16 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         indicator: [
-          { required: true, message: '请选择指标', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         indicatorItem: [
-          { required: true, message: '请选择性能指标项', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       tableConfig: {

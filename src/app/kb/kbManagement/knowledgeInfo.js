@@ -5,6 +5,7 @@ import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
 import { getObject } from "@/utils/index";
+import { debounce } from "lodash";
 
 const parseParam = (value) => {
   return value != null && value >= 0 ? parseInt(value) : null
@@ -42,13 +43,13 @@ export default {
         tags: [],
         updatedTime: "",
         description: "",
-        content: "",
+        originalContent: "",
       },
       categoryLabel: "",
       // 表单规则
       rules: {
         label: [
-          { required: true, message: '请输入知识名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       // 缓存编辑之前的数据，用于对比是否更改
@@ -69,6 +70,18 @@ export default {
     // 是否是详情只读模式
     ifDetailMode() {
       return this.routeName.includes("Detail");
+    },
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   created() {
@@ -111,7 +124,8 @@ export default {
             this.form = { ...this.form, ...data };
             this.formBeforeEdit = JSON.stringify(this.form)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         });
     },
@@ -125,7 +139,8 @@ export default {
             resolve(res);
           } else {
             reject();
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(reject);
       });
@@ -142,7 +157,8 @@ export default {
               }
             });
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
     },
@@ -197,6 +213,17 @@ export default {
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
           const form = { ...this.form };
           form.tags = form.tags.join(",");
+
+          let content = "";
+          
+          if (typeof form.originalContent === "string" && form.originalContent.length) {
+            let divDom = document.createElement("div");
+            divDom.innerHTML = form.originalContent;
+            content = divDom.innerText.trim().replaceAll("\n", "");
+            divDom = null;
+          }
+
+          form.content = content;
           
           request(form).then(res => {
             if (res.status === 200) {
@@ -219,7 +246,8 @@ export default {
                 this.queryDetail(this.form.id);
               }
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

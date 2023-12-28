@@ -33,7 +33,8 @@ export default {
             this.content = content || "";
             this.tags = tags;
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         });
     },

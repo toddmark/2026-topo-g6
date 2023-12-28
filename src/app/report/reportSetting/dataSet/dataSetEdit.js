@@ -1,5 +1,6 @@
 import dataSetService from '@/api/report/reportSetting/dataSetService.js';
 import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
+import { debounce } from "lodash";
 
 export default {
   name: 'dataSetEdit',
@@ -22,13 +23,13 @@ export default {
       },
       rules: {
         alias: [
-          { required: true, message: '请输入数据集标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         reportDataSourceId: [
-          { required: true, message: '请选择数据源', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         script: [
-          { required: true, message: '请输入SQL', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       dialogReportDataSourceVisible: false,
@@ -64,6 +65,18 @@ export default {
       initialData: null
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.id = this.$route.params.id
     this.getData()
@@ -81,7 +94,8 @@ export default {
             this.reportDataSourceName = res.data.name
           })
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -94,7 +108,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -155,7 +170,8 @@ export default {
           this.testTableConfig.columns = this.testTableDataCols
           this.dialogTestVisible = true
         }else{
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -194,7 +210,8 @@ export default {
               // this.$toPage({name: 'dataSet'}, true)
               this.getData()
             }else{
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

@@ -57,6 +57,26 @@
       topics="topology_indicator"
       @beep="listenWebsocket"
     ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_element_add"
+      @beep="socketGraphChange"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_element_delete"
+      @beep="socketGraphChange"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_line_add"
+      @beep="socketGraphChange"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_line_delete"
+      @beep="socketGraphChange"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -116,6 +136,7 @@ const originConfigInit = {
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
   name: "",
+  nodeStyle: "card",
 };
 
 export default {
@@ -245,13 +266,18 @@ export default {
       this.graphTitle = data.label + this.graphTitle;
 
       // 通过resourceId 查找对应的名称
-      const nodesResourceIds = data.elements.filter((item) => item.resourceId);
-      const linksResourceIds = data.lines.filter((item) => item.resourceId);
+      const nodesResourceIds =
+        data.elements.filter((item) => item.resourceId) || [];
+      const linksResourceIds =
+        data.lines.filter((item) => item.resourceId) || [];
       resourceService
         .topoPeek([...nodesResourceIds, ...linksResourceIds])
         .then((res) => {
           function rewriteObjectForLabelType(object, item) {
             const currentObj = object.find((obj) => obj.resourceId === item.id);
+            if (!currentObj) {
+              return;
+            }
 
             if (!currentObj.config) {
               currentObj.config = {};
@@ -304,7 +330,7 @@ export default {
       });
 
       const grid = new G6.Grid({
-        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjEiIGZpbGw9IiNERkRGREYiIGZpbGwtb3BhY2l0eT0iMC41Ii8+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0OSIgaGVpZ2h0PSIwLjk5OTk5OCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMSAxKSIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
       });
       const minimap = new G6.Minimap({
         size: [200, 150],
@@ -357,6 +383,7 @@ export default {
           default: [
             "drag-canvas",
             "zoom-canvas",
+            "brush-select",
             {
               type: "drag-node",
               shouldEnd: dragNodeShouldEnd,
@@ -372,11 +399,11 @@ export default {
           editNode: [
             "drag-canvas",
             "zoom-canvas",
+            "brush-select",
             {
               type: "drag-node",
               shouldEnd: dragNodeShouldEnd,
             },
-            "brush-select",
             {
               type: "click-select",
               multiple: true,
@@ -585,6 +612,11 @@ export default {
         topologySaveData.config.backgroundSet.floatImg = {};
       }
 
+      if (topologySaveData.config.syncResourceClass) {
+        topologySaveData.syncResourceClass =
+          topologySaveData.config.syncResourceClass.join();
+      }
+
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
           this.changeLoading(false);
@@ -594,7 +626,8 @@ export default {
           this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId);
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
       });
     },
@@ -937,6 +970,11 @@ export default {
       }
     },
 
+    socketGraphChange(val) {
+      // todo 处理节点线路的异步增删
+      console.log("🚀 ~ socketGraphChange ~ val:", val);
+    },
+
     autoConnectEdge(resourceId, nodeId) {
       const currentResource = this.graph
         .getNodes()
@@ -1032,11 +1070,11 @@ export default {
   border: 1px solid #e2e2e2;
   background: var(--basic-bg-color);
 }
-.g6-component-tooltip {
+
+.topo-graph .g6-component-tooltip {
   padding: 10px;
   width: 280px;
-  // background: rgba(255, 255, 255, 0.9);
-  background: var(--basic-bg-color);
+  background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
   opacity: 1;

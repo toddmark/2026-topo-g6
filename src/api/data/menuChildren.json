@@ -449,7 +449,7 @@
       "title": "设备面板详情"
     }
   ],
-  "trapSetting": [
+  "logRule": [
     {
       "name": "trapSettingAdd",
       "path": "trapSettingAdd",
@@ -467,17 +467,7 @@
       "path": "trapSettingDetail/:id",
       "url": "monitor/moSetting/trapSetting/trapSettingDetail.vue",
       "title": "Trap告警详情"
-    }
-  ],
-  "trap": [
-    {
-      "name": "trapDetail",
-      "path": "trapDetail/:id",
-      "url": "monitor/trap/trapDetail.vue",
-      "title": "Trap信息详情"
-    }
-  ],
-  "syslogSetting": [
+    },
     {
       "name": "syslogSettingAdd",
       "path": "syslogSettingAdd",
@@ -495,6 +485,14 @@
       "path": "syslogSettingDetail/:id",
       "url": "monitor/moSetting/syslogSetting/syslogSettingAddOrEdit.vue",
       "title": "Syslog告警规则详情"
+    }
+  ],
+  "trap": [
+    {
+      "name": "trapDetail",
+      "path": "trapDetail/:id",
+      "url": "monitor/trap/trapDetail.vue",
+      "title": "Trap信息详情"
     }
   ],
   "syslog": [

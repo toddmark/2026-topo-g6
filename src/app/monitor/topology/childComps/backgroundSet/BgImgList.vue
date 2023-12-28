@@ -75,7 +75,8 @@ export default {
           if (res.status === 200) {
             this.$message.success(res.message);
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
           this.$emit("refresh");
         });

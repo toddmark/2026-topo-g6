@@ -1,6 +1,6 @@
 import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
-import vcrontab from "vcrontab";
+import vcrontab from '@/components/element-admin/Crontab';
 
 export default {
   name: 'reportRuleAdd',
@@ -59,25 +59,25 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         category: [
-          { required: true, message: '请选择报表类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportTemplateId: [
-          { required: true, message: '请选择报表模板', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         mode: [
-          { required: true, message: '请选择执行方式', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         cron: [
-          { required: true, message: '请设置定时设置', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportType: [
           { validator: checkReportType, required: true, trigger: 'change' }
         ],
         cycleType: [
-          { required: true, message: '请选择周期', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         startTime: [
           { validator: checkStartTime, required: true, trigger: 'change' }
@@ -238,7 +238,8 @@ export default {
           console.log('this.page:', this.page);
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -280,7 +281,8 @@ export default {
                 }
               }, true)
             }else{
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

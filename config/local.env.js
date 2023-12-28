@@ -1,5 +1,5 @@
 module.exports = {
-  NODE_ENV: '"debugger"',
+  NODE_ENV: '"development"',
   ENV_CONFIG: '"dev"',
   SERVER: '"dev"'
 }

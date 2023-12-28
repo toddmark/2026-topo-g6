@@ -31,11 +31,8 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        alarmLevel: [
-          { required: true, message: '请选择告警等级', trigger: 'change' }
-        ]
       },
     }
   },

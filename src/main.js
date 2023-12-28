@@ -4,10 +4,15 @@ import "normalize.css/normalize.css";
 
 import Hite from "@/components/hite";
 import Template from "@/components/template";
+import keepAlive from "@/components/element-admin/KeepAlive";
 import warehouseLoader from "@/app/form/material/loader.js";
 Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 Vue.use(Template);
+
+if (process.env.NODE_ENV === "development") {
+  Vue.component('keep-alive', keepAlive);
+}
 
 import "@/styles/index.scss"; // global css
 

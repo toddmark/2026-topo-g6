@@ -51,7 +51,8 @@ export default {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageSelected()
@@ -68,7 +69,8 @@ export default {
           this.totalCountSelected = this.tableRoleSelected.length
 
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

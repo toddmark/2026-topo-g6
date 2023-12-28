@@ -17,7 +17,7 @@
             </span>
             <hite-enum
               v-if="data.column.name === 'level'"
-              :class="getLevelStatusColor(data.row.level)"
+              :class="__getAlarmLevelColor(data.row.level)"
               :value="data.row.level"
               enum="monitor_detector_level"
             ></hite-enum>
@@ -30,7 +30,7 @@
         <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="dialog-form">
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="启用">
+              <hite-form-item label="接收状态">
                 <hite-switch
                   v-model="form.enable"
                   active-color="#13ce66"
@@ -39,44 +39,20 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="保存时间(天)" prop="validity">
-                <el-input-number v-model="form.validity" :min="7" :max="300" controls-position="right"></el-input-number>
+              <hite-form-item label="保存时间" prop="validity">
+                <!-- <el-input-number v-model="form.validity" :min="7" :max="300" controls-position="right"></el-input-number> -->
+                <hite-radio-group v-model="form.validity" enum="monitor_trap_validity"></hite-radio-group>
               </hite-form-item>
             </hite-col>
           </hite-row>
           <hite-row>
-            <hite-form-item label="端口" prop="port">
+            <hite-form-item label="侦听端口" prop="port">
               <hite-select v-model="ports" :options="portOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changePortOptions"></hite-select>
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="IP" prop="ip">
+            <hite-form-item label="管理IP" prop="ip">
               <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
-            </hite-form-item>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="共同体名" prop="community">
-              <hite-select v-model="communitys" :options="communityOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changeCommunityOptions"></hite-select>
-            </hite-form-item>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="OID解析" prop="config">
-              <div>
-                <div class="a-wrapper">
-                  <a
-                    @click="createItems"
-                    style="margin-left: 12px; color: #39adff"
-                  >
-                    <span style="margin-left: 4px">新增</span></a
-                  >
-                </div>
-                <hite-static-table
-                  ref="receiveTable"
-                  :value="oidList"
-                  :config="trapReceiveTableConfig"
-                >
-                </hite-static-table>
-              </div>
             </hite-form-item>
           </hite-row>
         </hite-form>
@@ -91,23 +67,3 @@
 
 <script src="./index.js">
 </script>
-
-<style lang="scss">
-  .trapSetting-container {
-    .urgency {
-      color: #F84040;
-    }
-    .senior {
-      color: #AC2DE9;
-    }
-    .lurgency {
-      color: #F88240;
-    }
-    .general {
-      color: #F2EB40;
-    }
-    .hint {
-      color: #44B2FF;
-    }
-  }
-</style>

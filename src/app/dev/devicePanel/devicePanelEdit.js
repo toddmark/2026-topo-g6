@@ -8,6 +8,7 @@ import G6 from "@antv/g6";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 import { randomName } from "@/utils";
+import { debounce } from "lodash";
 
 export default {
   name: "devicePanelEdit",
@@ -73,7 +74,7 @@ export default {
       resourceClass: 'network',
       rules: {
         name: [
-          { required: true, message: '请输入面板标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       graph: null,
@@ -140,6 +141,16 @@ export default {
     //   },
     //   deep: true
     // }
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   computed: {
     panelWidth() {
@@ -184,7 +195,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -390,7 +402,8 @@ export default {
               });
               this.getData()
             } else {
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -429,7 +442,8 @@ export default {
           if (res.status == 200) {
             this.form.background = res.data;
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }

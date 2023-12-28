@@ -41,8 +41,13 @@ const mutations = {
     if(dialog){
       state.dialog ++ ;
     }else{
-      state.dialog -- ;
+      if (state.dialog > 0) {
+        state.dialog -- ;
+      }
     }
+  },
+  RESET_DIALOG: (state) => {
+    state.dialog = 0;
   },
 }
 
@@ -64,7 +69,10 @@ const actions = {
   },
   setDialog({ commit }, dialog) {
     commit('SET_DIALOG', dialog)
-  }
+  },
+  resetDialog({ commit }) {
+    commit('RESET_DIALOG')
+  },
 }
 
 export default {

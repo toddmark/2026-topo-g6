@@ -1,4 +1,5 @@
 import dictionaryService from "@/api/systemSetting/dictionary/dictionaryService.js";
+import { debounce } from "lodash";
 
 export default {
   name: 'dictionaryEdit',
@@ -22,10 +23,10 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         options: [
-          { required: true, message: '请新增选项', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       dictionaryTotalCount: 0,
@@ -69,13 +70,29 @@ export default {
               else return true
             }
           },
-          { name: "delete", label: "删除", icon: "delete", act: this.delOption },
+          { 
+            name: "delete", label: "删除", icon: "delete", act: this.delOption, validate: (row, index) => {
+              return row.flag == "1";
+            }
+          },
         ]
         },
         sort: {},
       },
       initialData: null
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.name = this.$route.params.name
@@ -94,7 +111,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -197,7 +215,8 @@ export default {
               // this.$toPage({ name: 'dictionary' }, true)
               this.getData()
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;

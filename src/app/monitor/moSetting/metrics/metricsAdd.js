@@ -22,10 +22,10 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入指标标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         items: [
-          { required: true, message: '请输入指标项', trigger: 'blur'  }
+          { required: true, message: '不能为空', trigger: 'blur'  }
         ]
       },
       tableConfig: {
@@ -163,6 +163,15 @@ export default {
               })
               return false
             }
+            if(val.dataType == 'enum') {
+              if(val.dict == null || val.dict == '') {
+                this.$message({
+                  message: '有枚举值漏选',
+                  type: 'warning',
+                })
+                return false
+              }
+            }
             if(val.label == null || val.label == '') {
               val.label = val.name
             }
@@ -200,7 +209,8 @@ export default {
                 }
               }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

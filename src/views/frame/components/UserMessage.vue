@@ -139,7 +139,8 @@ export default {
           }
           this.list = res.data.rows;
         } else {
-          this.$message.error("读取消息失败：" + res.message);
+          // this.$message.error("读取消息失败：" + res.message);
+          this.$errorTip("读取消息失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -164,7 +165,8 @@ export default {
           this.loadTotal()
           this.$toPage({name: 'alarmDetail', params: {id: item.messageId}})
         } else {
-          this.$message.error("已读消息失败：" + res.message);
+          // this.$message.error("已读消息失败：" + res.message);
+          this.$errorTip("已读消息失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
@@ -178,7 +180,8 @@ export default {
           this.list.splice(0, this.list.length);
           this.count = 0;
         } else {
-          this.$message.error("全部已读失败：" + res.message);
+          // this.$message.error("全部已读失败：" + res.message);
+          this.$errorTip("全部已读失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {

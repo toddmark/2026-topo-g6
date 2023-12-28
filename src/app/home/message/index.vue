@@ -25,6 +25,7 @@
         </section>
       </div>
     </left-right-template>
+    <hite-beeper type="websocket" :topics="'notice_message_' + $store.getters.userInfo.id" @beep="refreshData"></hite-beeper>
   </div>
 </template>
 

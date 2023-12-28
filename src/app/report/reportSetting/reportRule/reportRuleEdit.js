@@ -1,6 +1,7 @@
 import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
-import vcrontab from "vcrontab";
+import vcrontab from '@/components/element-admin/Crontab';
+import { debounce } from "lodash";
 
 export default {
   name: 'reportRuleEdit',
@@ -60,25 +61,25 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入规则名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         category: [
-          { required: true, message: '请选择报表类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportTemplateId: [
-          { required: true, message: '请选择报表模板', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         mode: [
-          { required: true, message: '请选择执行方式', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         cron: [
-          { required: true, message: '请设置定时设置', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportType: [
           { validator: checkReportType, required: true, trigger: 'change' }
         ],
         cycleType: [
-          { required: true, message: '请选择周期', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         startTime: [
           { validator: checkStartTime, required: true, trigger: 'change' }
@@ -189,6 +190,18 @@ export default {
       },
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.id = this.$route.params.id
     this.getData()
@@ -249,7 +262,8 @@ export default {
             this.reportTemplateName = this.selectedTemplate.name
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -259,7 +273,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -302,7 +317,8 @@ export default {
                 });
                 this.getData()
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {

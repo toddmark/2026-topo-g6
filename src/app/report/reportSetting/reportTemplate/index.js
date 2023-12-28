@@ -58,7 +58,7 @@ export default {
       },
       importRules: {
         fileName: [
-          { required: true, message: '请上传附件', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       previewCode: '',
@@ -76,7 +76,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -116,10 +117,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -151,10 +153,11 @@ export default {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -211,7 +214,8 @@ export default {
               this.$refs.table.reloadData();
               this.dialogImportVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

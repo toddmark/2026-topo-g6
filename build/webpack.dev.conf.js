@@ -62,7 +62,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       usePostCSS: true
     })
   },
-  devtool: 'module-eval-source-map',
+  devtool: 'eval-cheap-module-source-map',
 
   devServer: {
     before(app) {
@@ -88,7 +88,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       });
     },
     clientLogLevel: 'warning',
-    hot: false,
+    hot: true,
     compress: true,
     host: HOST || config.dev.host,
     port: PORT,
@@ -111,10 +111,10 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       PRO_RELEASE_TIME: JSON.stringify(releaseTime)
     }),
     // new webpack.HotModuleReplacementPlugin(),
-    new webpack.optimize.AggressiveSplittingPlugin({
-      minSize: 800000,
-      maxSize: 1200000
-    }),
+    // new webpack.optimize.AggressiveSplittingPlugin({
+    //   minSize: 800000,
+    //   maxSize: 1200000
+    // }),
     new webpack.NamedModulesPlugin(),
     // https://github.com/ampedandwired/html-webpack-plugin
     new HtmlWebpackPlugin({

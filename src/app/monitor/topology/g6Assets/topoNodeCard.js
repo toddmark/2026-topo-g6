@@ -70,58 +70,6 @@ const TopoNode = (options) => {
           draggable: true,
         });
 
-
-        if (config.resourceInfo) {
-          const switchLabel = ref.config.nodeLabelType;
-          const { customLabel, metaClass, ip } = config.resourceInfo;
-          switch (switchLabel) {
-            case "label":
-              label = customLabel;
-              break;
-            case "meta":
-              label = ref.__getMetaLabel(metaClass);
-              break;
-            case "ip":
-              label = ip;
-              break;
-            default:
-              break;
-          }
-        }
-        if (showLabel) {
-          const { text } = style;
-          group.addShape('rect', {
-            attrs: {
-              x: 0,
-              y: Math.round(height + height / 2 - 50 / 3),
-              width: width + width,
-              height: 50 / 3 || height / 3,
-              fill: color,
-              radius: [0, 0, 4, 4],
-            }
-          })
-
-          // 中文字符
-          const regStr = /[\u4e00-\u9fa5]/g;
-          let ruleStrLen = regStr.test(label) ? 8 : 15;
-          ruleStrLen = Math.round(width * ruleStrLen / 50);
-
-          group.addShape('text', {
-            attrs: {
-              // ...style,
-              x: (width + width + 2) / 2,
-              y: Math.round(height + height / 2 - 50 / 8),
-              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-              fontSize: 12 || Math.round(width * 12 / 50),
-              fill: text?.color || labelColor || '#eee',
-            },
-            name: 'card-node-text-shape',
-          });
-        }
-
         const keyShape = group.addShape('rect', {
           attrs: {
             width: width + width,
@@ -149,6 +97,7 @@ const TopoNode = (options) => {
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
             name: 'card-alarm-marker-shape',
           });
+
           group.addShape('text', {
             attrs: {
               x: width * 2,
@@ -163,6 +112,63 @@ const TopoNode = (options) => {
             name: 'card-alarm-text-shape',
           });
         }
+
+        if (config.resourceInfo) {
+          const switchLabel = ref.config.nodeLabelType;
+          const { customLabel, metaClass, ip } = config.resourceInfo;
+
+          switch (switchLabel) {
+            case "label":
+              label = label || customLabel;
+              break;
+            case "meta":
+              label = config.resourceInfo.label;
+              break;
+            case "ip":
+              label = ip;
+              break;
+            default:
+              break;
+          }
+        }
+
+        if (showLabel) {
+          const { text } = style;
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: Math.round(height + height / 2 - 50 / 3),
+              width: width + width,
+              height: 50 / 3 || height / 3,
+              fill: color,
+              radius: [0, 0, 4, 4],
+            },
+            draggable: true,
+          });
+
+          // 中文字符
+          const regStr = /[\u4e00-\u9fa5]/g;
+          let ruleStrLen = regStr.test(label) ? 8 : 15;
+          ruleStrLen = Math.round(width * ruleStrLen / 50);
+
+          group.addShape('text', {
+            attrs: {
+              // ...style,
+              x: (width + width + 2) / 2,
+              y: Math.round(height + height / 2 - 50 / 8),
+              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+              fontSize: 12 || Math.round(width * 12 / 50),
+              fill: text?.color || labelColor || '#eee',
+            },
+            draggable: true,
+            zIndex: 999,
+            name: 'card-node-text-shape',
+          });
+        }
+        group.sort();
         return keyShape;
       },
       /**

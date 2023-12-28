@@ -2,9 +2,14 @@
   <div class="container resource-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
+        <div class="search-wrapper">
+          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; margin-bottom: 8px; height: 32px">
+            <i slot="suffix" class="el-input__icon el-icon-search"></i>
+          </hite-input>
+        </div>
         <div class="left-flexible-wrapper">
-          <el-tree ref="tree" class="filter-tree" :data="metaTree" :props="treeProps" 
-            :render-content="renderNode" :highlight-current="true"
+          <el-tree ref="tree" class="filter-tree" :data="metaTree" :props="treeProps"
+            :render-content="renderNode" :highlight-current="true"  :filter-node-method="filterNode"
             :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange">
           </el-tree>
         </div>

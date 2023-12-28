@@ -71,7 +71,8 @@
               this.fileList.push(file)
               this.$emit('finish', this.cusCode)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         }

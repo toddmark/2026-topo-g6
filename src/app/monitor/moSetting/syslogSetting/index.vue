@@ -263,13 +263,8 @@ export default {
       ips: [],
       communitys: [],
       rules: {
-        port: [{ required: true, message: "请选择端口", trigger: "change" }],
-        validity: [
-          { required: true, message: "请输入保存时间", trigger: "blur" },
-        ],
-        // ip: [
-        //   { required: true, message: '请选择IP', trigger: 'change' }
-        // ],
+        port: [{ required: true, message: "不能为空", trigger: "change" }],
+        validity: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       portOptions: [],
       typeOptions: syslogType,
@@ -288,7 +283,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
       });
     },
@@ -336,11 +332,17 @@ export default {
           this.form = res.data;
           if (res.data.level.length > 0) {
             this.form.level = res.data.level.split(",");
+            if (this.form.level.length === this.levelOptions.length) {
+              this.allLevel = true;
+            }
           } else {
             this.form.level = [];
           }
           if (res.data.type.length > 0) {
             this.form.type = res.data.type.split(",");
+            if (this.form.type.length === this.typeOptions.length) {
+              this.allType = true;
+            }
           } else {
             this.form.type = [];
           }
@@ -362,7 +364,8 @@ export default {
             this.ports = [];
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
       });
     },
@@ -394,7 +397,8 @@ export default {
               this.getSyslogSetting();
               this.dialogReceiveVisible = false;
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message);
             }
           });
         } else {
@@ -433,10 +437,11 @@ export default {
                 this.$deleteInfo(res.data);
                 this.$refs.table.reloadData();
               } else {
-                this.$message({
-                  message: "删除失败:" + res.message,
-                  type: "error",
-                });
+                // this.$message({
+                //   message: "删除失败:" + res.message,
+                //   type: "error",
+                // });
+                this.$errorTip("删除失败:" + res.message);
               }
             });
         })
@@ -456,11 +461,14 @@ export default {
           });
           this.$refs.table.reloadData();
         } else {
-          this.$message({
-            message:
-              (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message,
-            type: "error",
-          });
+          // this.$message({
+          //   message:
+          //     (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message,
+          //   type: "error",
+          // });
+          this.$errorTip(
+            (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message
+          );
         }
       });
     },
@@ -476,10 +484,11 @@ export default {
               this.$deleteInfo(res.data);
               this.$refs.table.reloadData();
             } else {
-              this.$message({
-                message: "删除失败:" + res.message,
-                type: "error",
-              });
+              // this.$message({
+              //   message: "删除失败:" + res.message,
+              //   type: "error",
+              // });
+              this.$errorTip("删除失败:" + res.message);
             }
           });
         })

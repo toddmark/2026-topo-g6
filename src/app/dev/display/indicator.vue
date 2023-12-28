@@ -12,24 +12,22 @@
         </div>
       </div>
       <div class="rightsideBody" slot="rightside">
-        <section class="right-flexible-wrapper">
-          <div class="form-wrapper">
-            <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
-              <template #headers>
-                <hite-button type="primary" @click="openAdd">新增</hite-button>
-              </template>
-              <template v-slot:row="scope">
-                <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'name'">{{
-                  scope.row.name }}</a>
-                <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{
-                  scope.row.label }}</a>
-              </template>
-            </hite-main-table>
-          </div>
-        </section>
+        <div class="right-flexible-wrapper">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
+            <template #headers>
+              <hite-button type="primary" @click="openAdd">新增</hite-button>
+            </template>
+            <template v-slot:row="scope">
+              <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'name'">{{
+                scope.row.name }}</a>
+              <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{
+                scope.row.label }}</a>
+            </template>
+          </hite-main-table>
+        </div>
       </div>
     </left-right-template>
-    <hite-dialog title="新增" :visible.sync="add.visible" width="900px" height="80%">
+    <hite-dialog title="指标显示" :visible.sync="add.visible" width="900px" height="80%">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px" v-if="add.visible">
           <hite-row :span="24" style="padding-right: 50px">
@@ -89,7 +87,7 @@
         <hite-button type="primary" @click="confirmAdd">确认</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="编辑" :visible.sync="edit.visible" width="900px" height="80%">
+    <hite-dialog title="" :visible.sync="edit.visible" width="900px" height="80%">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px" v-if="edit.visible">
           <hite-row :span="24" style="padding-right: 50px">
@@ -148,7 +146,7 @@
         <hite-button type="primary" @click="closeEdit">关闭</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="查看" :visible.sync="view.visible" width="900px" height="80%">
+    <hite-dialog title="" :visible.sync="view.visible" width="900px" height="80%">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px" v-if="view.visible">
           <hite-row :span="24" style="padding-right: 50px">

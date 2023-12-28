@@ -32,10 +32,12 @@ export default {
             if (res.status == 200) {
               this.tools = res.data;
             } else {
-              this.$message.error("读取工具失败:" + res.message);
+              // this.$message.error("读取工具失败:" + res.message);
+              this.$errorTip("读取工具失败:" + res.message);
             }
           }).catch(err => {
-            this.$message.error("读取工具失败:" + err);
+            // this.$message.error("读取工具失败:" + err);
+            this.$errorTip("读取工具失败:" + err);
           })
         }
       },

@@ -158,7 +158,8 @@ export default {
             this.tableConfig.total = res.data.total
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -252,10 +253,11 @@ export default {
             // });
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         }) 
       }).catch(() => {
@@ -287,10 +289,11 @@ export default {
             // });
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: '删除失败:'+res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {

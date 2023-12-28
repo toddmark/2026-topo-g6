@@ -18,6 +18,7 @@ export default {
      * @returns
      */
     emitToolsClick(topoToolVue, type, value) {
+      const renderData = this.graph.save();
       if (!this.graph) {
         return;
       }
@@ -61,6 +62,9 @@ export default {
           break;
         case "save":
           this.save();
+          break;
+        case "find":
+          topoToolVue.discovery.visible = true;
           break;
 
         // case "addNode":
@@ -193,6 +197,7 @@ export default {
             },
           };
           this.$message.info("布局中...");
+          // console.log("🚀 ~ emitToolsClick ~ topoToolVue.layoutType:", topoToolVue.layoutType)
           if (!layoutConfig[topoToolVue.layoutType]) {
             layoutConfig = { type: topoToolVue.layoutType };
             this.graph.updateLayout(layoutConfig);
@@ -235,6 +240,7 @@ export default {
             item.update({ type: 'topo-node' });
           })
           this.rePaint();
+          this.config.nodeStyle = "normal";
           break;
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
@@ -244,32 +250,33 @@ export default {
             }
           })
           this.rePaint();
+          this.config.nodeStyle = "card";
           break;
         case "nodeLabel":
           this.config.nodeLabelType = value;
-          this.graph.getNodes().forEach(item => {
-            item.update({ showLabel: value !== 'none' })
-          })
-          this.graph.changeData();
+          this.graph.changeData(renderData);
           break;
         case "edgeLabel":
           this.config.linkLabelType = value;
-          this.graph.changeData();
+          this.graph.changeData(renderData);
           break;
         case "search":
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
+
           let items = this.graph.findAll('node', (node) => {
             const model = node.get('model');
             // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
             return model.label.includes(topoToolVue.searchLabel) && model.showLabel;
           });
+
           if (!items) {
             item = this.graph.find('edge', (edge) => {
               return edge.get('model').label === topoToolVue.searchLabel;
             })
           }
+
           if (!items) {
             this.$message.error("没有找到");
             return;

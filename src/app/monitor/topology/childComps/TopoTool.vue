@@ -6,85 +6,67 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <hite-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
+      <el-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
-      </hite-tooltip>
-      <hite-tooltip v-if="isEdit" content="保存" placement="bottom">
+      </el-tooltip>
+      <el-tooltip v-if="isEdit" content="保存" placement="bottom">
         <span @click="clickToolItem('save')" class="tools-item">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
-      </hite-tooltip>
-      <hite-tooltip v-if="!isEdit" content="编辑" placement="bottom">
+      </el-tooltip>
+      <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
-      </hite-tooltip>
-      <!-- 同步设置 -->
-      <hite-tooltip
-        v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
-        content="同步设置"
+      </el-tooltip>
+      <!-- 自动发现 -->
+      <el-tooltip
+        v-if="!isEdit && toolConfig.name === 'whole_network_topology'"
+        content="自动发现"
         placement="bottom"
       >
-        <el-popover placement="bottom-start" trigger="click">
-          <div class="topo-tools-align-type-style">
-            <el-cascader
-              :options="[] || options"
-              :props="{ multiple: true, checkStrictly: true }"
-              clearable
-            ></el-cascader>
-          </div>
-          <span
-            slot="reference"
-            @click="clickToolItem('syncSet')"
-            class="tools-item"
-          >
-            <hite-svg-theme
-              :icon="{
-                dark: '#icon-tongbushezhi',
-                light: '#icon-tongbushezhi',
-              }"
-            />
-          </span>
-        </el-popover>
-      </hite-tooltip>
+        <span @click="clickToolItem('find')" class="tools-item">
+          <hite-svg-theme icon="#icon-faxian-tuoputu" />
+        </span>
+      </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
       <!-- 整图放大 -->
-      <hite-tooltip content="放大" placement="bottom">
+      <el-tooltip content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">
           <hite-svg-theme icon="#icon-zhengtufangda" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 整图缩小 -->
-      <hite-tooltip content="缩小" placement="bottom">
+      <el-tooltip content="缩小" placement="bottom">
         <span @click="clickToolItem('zoomIn')" class="tools-item">
           <hite-svg-theme icon="#icon-zhengtusuoxiao" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 还原 -->
-      <hite-tooltip content="实际大小" placement="bottom">
+      <el-tooltip content="实际大小" placement="bottom">
         <span @click="clickToolItem('restore')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 自适应 -->
-      <hite-tooltip content="自适应" placement="bottom">
+      <el-tooltip content="自适应" placement="bottom">
         <span @click="clickToolItem('adjust')" class="tools-item">
           <hite-svg-theme icon="#icon-zishiying" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 全屏 -->
-      <hite-tooltip content="全屏" placement="bottom">
+      <el-tooltip content="全屏" placement="bottom">
         <span @click="clickToolItem('fullscreen')" class="tools-item">
           <hite-svg-theme :icon="'#icon-quanping-1'" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <!-- 鹰眼 -->
-      <hite-tooltip content="鹰眼" placement="bottom">
+      <el-tooltip content="鹰眼" placement="bottom">
         <span
           v-if="toolConfig.eagleEye"
           @click="clickToolItem('eagleEye')"
@@ -95,48 +77,68 @@
         <span v-else @click="clickToolItem('eagleEye')" class="tools-item">
           <hite-svg-theme icon="#icon-yingyan-guan" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
       <!-- 快照 -->
-      <hite-tooltip content="快照" placement="bottom">
+      <el-tooltip content="快照" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <fragment v-if="isEdit">
         <!-- 背景设置 -->
-        <hite-tooltip content="背景设置" placement="bottom">
+        <el-tooltip content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 告警设置 -->
-        <hite-tooltip content="告警设置" placement="bottom">
+        <el-tooltip content="告警设置" placement="bottom">
           <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              @show="rePaintSlider"
+            >
               <div class="topo-tools-align-type-style">
-                <hite-select
-                  popper-class="alarmtypes"
-                  v-model="toolConfig.alarmLevel"
+                <span> 告警效果： </span>
+                <hite-radio-group
+                  v-model="alarmLevelRadio"
+                  @change="alarmLevelChange"
                 >
-                  <el-option
-                    v-for="(item, index) in alarmTypes"
-                    :key="item.class"
-                    :class="item.class"
-                    :value="item.level"
-                    :label="item.text"
-                  >
-                  </el-option>
-                </hite-select>
+                  <hite-radio :label="0">气泡</hite-radio>
+                  <hite-radio :label="1">动画闪烁</hite-radio>
+                </hite-radio-group>
+                <el-slider
+                  ref="alarmLevelSlider"
+                  class="alarmLevelStyle"
+                  v-show="alarmLevelRadio !== 0"
+                  :format-tooltip="formatTooltip"
+                  v-model="alarmLevelSlider"
+                  :step="1"
+                  :min="1"
+                  :max="5"
+                  @input="alarmLevelChange"
+                >
+                </el-slider>
               </div>
-              <hite-svg-theme slot="reference" :icon="'#icon-gaojingxiaoguo'" />
+              <hite-svg-theme
+                v-if="alarmLevelRadio === 1"
+                slot="reference"
+                :icon="'#icon-gaojingxiaoguo'"
+              />
+              <hite-svg-theme
+                v-else
+                slot="reference"
+                :icon="'#icon-gaojingxiaoguo-qipao'"
+              />
             </el-popover>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 卡片风格 -->
-        <hite-tooltip content="图元风格" placement="bottom">
+        <el-tooltip content="图元风格" placement="bottom">
           <span class="tools-item">
             <el-popover
               placement="bottom-start"
@@ -144,14 +146,22 @@
               :visible-arrow="false"
             >
               <div class="topo-tools-align-type-style">
-                <p class="node-style" @click="clickToolItem('nodeStyleNormal')">
+                <p
+                  class="node-style"
+                  :class="toolConfig.nodeStyle === 'normal' && 'active'"
+                  @click="clickToolItem('nodeStyleNormal')"
+                >
                   <hite-svg-theme
                     class="icon"
                     :icon="'#icon-tuyuanfengge-jingdian'"
                   />
                   <span class="label">经典风格</span>
                 </p>
-                <p class="node-style" @click="clickToolItem('nodeStyleCard')">
+                <p
+                  class="node-style"
+                  :class="toolConfig.nodeStyle === 'card' && 'active'"
+                  @click="clickToolItem('nodeStyleCard')"
+                >
                   <hite-svg-theme
                     class="icon"
                     :icon="'#icon-tuyuanfengge-kapian'"
@@ -165,22 +175,27 @@
               />
             </el-popover>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <!-- 下标（文字）颜色 -->
-        <hite-tooltip content="下标颜色" placement="bottom">
+        <el-tooltip content="下标颜色" placement="bottom">
           <el-color-picker
             class="color-picker"
             v-model="toolConfig.labelColor"
             @change="activeChangeColor"
             show-alpha
           ></el-color-picker>
-        </hite-tooltip>
+        </el-tooltip>
       </fragment>
 
       <!-- 排列方式 -->
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
-      <hite-tooltip content="排列方式" placement="bottom">
+      <el-divider
+        v-if="isEdit"
+        class="tools-divider"
+        direction="vertical"
+      ></el-divider>
+
+      <el-tooltip content="排列方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -194,10 +209,10 @@
             <hite-svg-theme slot="reference" :icon="'#icon-a-ziyuan2'" />
           </el-popover>
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <!-- 对齐方式 -->
-      <hite-tooltip content="对齐方式" placement="bottom">
+      <el-tooltip content="对齐方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -211,11 +226,11 @@
             <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
           </el-popover>
         </span>
-      </hite-tooltip>
+      </el-tooltip>
 
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
-        <hite-tooltip
+        <el-tooltip
           content="点击添加物理图元"
           placement="bottom"
           v-if="toolConfig.name !== 'whole_network_topology'"
@@ -223,8 +238,8 @@
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
-        </hite-tooltip>
-        <hite-tooltip content="拖拽添加示意图元" placement="bottom">
+        </el-tooltip>
+        <el-tooltip content="拖拽添加示意图元" placement="bottom">
           <span
             class="tools-item"
             @dragstart="dragStartElement('virtualNode')"
@@ -233,9 +248,9 @@
           >
             <hite-svg-theme icon="#icon-tianjiashiyituyuan" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
-        <hite-tooltip content="拖拽添加组" placement="bottom">
+        <el-tooltip content="拖拽添加组" placement="bottom">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
@@ -244,9 +259,9 @@
           >
             <hite-svg-theme :icon="'#icon-zu'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
         <!-- 画线 -->
-        <hite-tooltip content="添加链路" placement="bottom">
+        <el-tooltip content="添加链路" placement="bottom">
           <span
             @click="clickToolItem('addEdge')"
             class="tools-item"
@@ -254,55 +269,45 @@
           >
             <hite-svg-theme icon="#icon-huaxian" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
+
+        <!-- 同步设置 -->
+        <el-tooltip
+          v-if="isEdit && toolConfig.name !== 'whole_network_topology'"
+          content="同步设置"
+          placement="bottom"
+        >
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
+              <div class="topo-tools-align-type-style">
+                <meta-resource
+                  v-model="toolConfig.syncResourceClass"
+                  :multiple="true"
+                ></meta-resource>
+              </div>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-tongbushezhi',
+                  light: '#icon-tongbushezhi',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
 
         <!-- 删除 -->
-        <hite-tooltip content="删除" placement="bottom">
+        <el-tooltip content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
-        </hite-tooltip>
-        <!-- 图元下标 -->
-        <hite-tooltip content="图元下标" placement="bottom">
-          <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
-              <div class="topo-tools-align-type-style">
-                <p
-                  v-for="item in nodeLabelTypes"
-                  @click="clickToolItem('nodeLabel', item.value)"
-                  :class="
-                    toolConfig.nodeLabelType === item.value ? 'active' : ''
-                  "
-                >
-                  <span class="label">{{ item.label }}</span>
-                </p>
-              </div>
-              <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
-            </el-popover>
-          </span>
-        </hite-tooltip>
+        </el-tooltip>
 
-        <!-- 链路下标 -->
-        <hite-tooltip content="链路下标" placement="bottom">
-          <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click">
-              <div class="topo-tools-align-type-style">
-                <p
-                  v-for="item in linkLabelTypes"
-                  @click="clickToolItem('edgeLabel', item.value)"
-                  :class="
-                    toolConfig.linkLabelType === item.value ? 'active' : ''
-                  "
-                >
-                  <span class="label">{{ item.label }}</span>
-                </p>
-              </div>
-              <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
-            </el-popover>
-          </span>
-        </hite-tooltip>
-
-        <!-- <hite-tooltip content="同步" placement="bottom" v-show="diffs > 0">
+        <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
           <el-badge
             :value="diffs"
             :max="99"
@@ -318,10 +323,45 @@
               />
             </span>
           </el-badge>
-        </hite-tooltip> -->
+        </el-tooltip> -->
 
-        <el-divider class="tools-divider" direction="vertical"></el-divider>
+        <!-- <el-divider class="tools-divider" direction="vertical"></el-divider> -->
       </fragment>
+      <!-- 图元下标 -->
+      <el-tooltip content="图元下标" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" trigger="click">
+            <div class="topo-tools-align-type-style">
+              <p
+                v-for="item in nodeLabelTypes"
+                @click="clickToolItem('nodeLabel', item.value)"
+                :class="toolConfig.nodeLabelType === item.value ? 'active' : ''"
+              >
+                <span class="label">{{ item.label }}</span>
+              </p>
+            </div>
+            <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
+          </el-popover>
+        </span>
+      </el-tooltip>
+
+      <!-- 链路下标 -->
+      <el-tooltip content="链路下标" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" trigger="click">
+            <div class="topo-tools-align-type-style">
+              <p
+                v-for="item in linkLabelTypes"
+                @click="clickToolItem('edgeLabel', item.value)"
+                :class="toolConfig.linkLabelType === item.value ? 'active' : ''"
+              >
+                <span class="label">{{ item.label }}</span>
+              </p>
+            </div>
+            <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
+          </el-popover>
+        </span>
+      </el-tooltip>
       <el-autocomplete
         class="tools-search"
         popper-class="topo-search-suggestion"
@@ -339,12 +379,18 @@
           icon="el-icon-search"
         ></el-button>
       </el-autocomplete>
+      <DiscoveryDialog
+        :plan="discovery.plan"
+        :mode="discovery.mode"
+        v-if="discovery.visible"
+        @done="closeDiscovery"
+      ></DiscoveryDialog>
     </div>
 
     <!-- left -->
     <!-- <transition name="panel-left">
       <div class="add-list" v-show="showAddList">
-        <hite-tooltip content="图元" placement="right">
+        <el-tooltip content="图元" placement="right">
           <span
             @dragstart="dragStartElement('node')"
             @dragend="dragEndElement"
@@ -353,11 +399,11 @@
           >
             <hite-svg-theme :icon="'#icon-tianjiashiyituyuan'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
 
-        <hite-tooltip content="集群" placement="right">
+        <el-tooltip content="集群" placement="right">
           <span
             @dragstart="dragStartElement('cluster')"
             @dragend="dragEndElement"
@@ -368,11 +414,11 @@
               <use xlink:href="#icon-jiqun"></use>
             </svg>
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
 
-        <hite-tooltip content="组" placement="right">
+        <el-tooltip content="组" placement="right">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
@@ -381,10 +427,10 @@
           >
             <hite-svg-theme :icon="'#icon-zu'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
 
         <el-divider class="add-item-divider"></el-divider>
-        <hite-tooltip content="子图" placement="right">
+        <el-tooltip content="子图" placement="right">
           <span
             @dragstart="dragStartElement('virtualNode')"
             @dragend="dragEndElement"
@@ -393,13 +439,16 @@
           >
             <hite-svg-theme :icon="'#icon-jiqun1'" />
           </span>
-        </hite-tooltip>
+        </el-tooltip>
       </div>
     </transition> -->
   </div>
 </template>
 
 <script lang="ts">
+import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
+import metaResource from "@/app/components/meta/resource/index.vue";
+
 import { alignOptions, layoutOptions } from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
 export default {
@@ -428,19 +477,9 @@ export default {
           level: 0,
         },
         {
-          class: "urgency",
-          text: "紧急",
-          level: 5,
-        },
-        {
-          class: "senior",
-          text: "高级",
-          level: 4,
-        },
-        {
-          class: "lurgency",
-          text: "普通",
-          level: 3,
+          class: "hint",
+          text: "提示",
+          level: 1,
         },
         {
           class: "general",
@@ -448,29 +487,64 @@ export default {
           level: 2,
         },
         {
-          class: "hint",
-          text: "提示",
-          level: 1,
+          class: "lurgency",
+          text: "普通",
+          level: 3,
+        },
+        {
+          class: "senior",
+          text: "高级",
+          level: 4,
+        },
+        {
+          class: "urgency",
+          text: "紧急",
+          level: 5,
         },
       ],
       nodeLabelTypes: [
         { value: "none", label: "不显示" },
-        { value: "label", label: "节点名称" },
+        { value: "label", label: "图元名称" },
         { value: "meta", label: "资源名称" },
         { value: "ip", label: "IP地址" },
       ],
       linkLabelTypes: [
         { value: "none", label: "不显示" },
         { value: "label", label: "链路名称" },
-        { value: "meta", label: "资源名称" },
+        // { value: "meta", label: "资源名称" },
         { value: "port", label: "端口" },
       ],
+      alarmLevelRadio: 0,
+      alarmLevelSlider: 1,
+      discovery: {
+        visible: false,
+        plan: {
+          label: "拓扑发现",
+          ipRanges: [],
+          metaClasses: [],
+          method: "direct",
+          meta: "all",
+          mode: "",
+        },
+      },
     };
+  },
+
+  components: {
+    metaResource,
+    DiscoveryDialog,
   },
 
   watch: {
     topoConfig(newVal) {
       this.toolConfig = newVal;
+      if (Number(newVal.alarmLevel) === 0) {
+        this.alarmLevelRadio = newVal.alarmLevel;
+        this.alarmLevelSlider = 1;
+      } else {
+        this.alarmLevelRadio = 1;
+        this.alarmLevelSlider = newVal.alarmLevel;
+      }
     },
   },
 
@@ -522,6 +596,7 @@ export default {
         return item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0;
       };
     },
+
     handleSelect(e) {
       const nodeId = e.id;
       this.searchLabel = e.label;
@@ -556,6 +631,74 @@ export default {
 
       item.setState("selected", true);
       executeAnimation(item, this.graph);
+    },
+
+    formatTooltip(val) {
+      const filterVal = this.alarmTypes.find(
+        (item) => item.level === Number(val)
+      );
+
+      return filterVal ? filterVal.text : " ";
+    },
+
+    alarmLevelChange(val) {
+      this.toolConfig.alarmLevel = val;
+
+      if (val === 1) {
+        this.alarmLevelSlider = 1;
+      }
+      if (val === 6) {
+        this.alarmLevelSlider = 5;
+      }
+
+      const rangeMasker = document.getElementsByClassName(
+        "custom-slider-masker"
+      )[0];
+      if (rangeMasker) {
+        const max =
+          this.toolConfig.alarmLevel - 1 < 5
+            ? this.toolConfig.alarmLevel - 1
+            : 4;
+        rangeMasker.style.width = max * 25 + "%";
+      }
+    },
+
+    rePaintSlider() {
+      if (!this.$refs.alarmLevelSlider) {
+        return;
+      }
+      const sliderContainer = this.$refs.alarmLevelSlider.$el;
+      const sliderBar =
+        sliderContainer.getElementsByClassName("el-slider__runway")[0];
+
+      const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
+      if (!isExist) {
+        const customRange = document.createElement("div");
+        customRange.className = "custom-range";
+        const fragment = document.createDocumentFragment();
+        this.alarmTypes.forEach((item, index) => {
+          if (index > 0) {
+            const span = document.createElement("span");
+            span.className = item.class;
+            fragment.appendChild(span);
+          }
+        });
+
+        const rangeMasker = document.createElement("div");
+        rangeMasker.className = "custom-slider-masker";
+        rangeMasker.style.width = (this.toolConfig.alarmLevel - 1) * 25 + "%";
+
+        fragment.appendChild(rangeMasker);
+
+        customRange.appendChild(fragment);
+        sliderBar.appendChild(customRange);
+      }
+    },
+    closeDiscovery(id) {
+      this.discovery.visible = false;
+      if (id != null) {
+        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
+      }
     },
   },
 };
@@ -752,23 +895,75 @@ export default {
     align-items: center;
   }
 }
-.alarmtypes.hite-select-popper.el-popper .el-scrollbar {
-  .bubble {
+
+.alarmLevelStyle {
+  margin-top: -4px;
+  margin-left: 10px;
+  padding-right: 40px;
+  float: right;
+  width: 200px;
+  .el-slider__bar {
+    background-color: transparent;
   }
-  .urgency {
-    color: #f84040;
-  }
-  .senior {
-    color: #ac2de9;
-  }
-  .lurgency {
-    color: #f88240;
-  }
-  .general {
-    color: #f2eb40;
-  }
-  .hint {
-    color: #44b2ff;
+
+  .custom-range {
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    top: -8px;
+    span {
+      position: relative;
+      display: inline-block;
+      width: 25%;
+      height: 7px;
+      &:after {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        background-color: #eee;
+        position: absolute;
+        top: -1px;
+        right: -3px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+    }
+    .hint {
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+      background-color: #44b2ff;
+    }
+    .general {
+      background-color: #f2eb40;
+    }
+    .lurgency {
+      background-color: #f88240;
+    }
+    .senior {
+      background-color: #ac2de9;
+    }
+
+    .urgency {
+      position: absolute;
+      top: 8px;
+      right: -40px;
+      background-color: #f84040;
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+      &:after {
+        display: none;
+      }
+    }
+    .custom-slider-masker {
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 25%;
+      background: #e5e7ec;
+      height: 7px;
+      border-radius: 4px;
+    }
   }
 }
 </style>

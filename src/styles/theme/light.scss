@@ -94,9 +94,11 @@ body.light {
   --date-editor-bg: #ffffff;
   --date-editor-border-color: #D9D9D9;
   --date-picker-range-bg: #F3F6F9;
+  --date-picker-range-disabled-color: #8C8C8C;
+
 
   //* menu
-  --head-menu-bg: #002654;
+  --head-menu-bg: #0E2744;
   --head-menu-bg-active: #0D69C7;
   --index-logo-text-color: #fff;
   --menu-border-active: 0 none;
@@ -193,6 +195,7 @@ body.light {
    --dashboard-action-box-bg:rgba(255,255,255,0.8);
    --dashboard-action-box-hover-bg:rgba(255,255,255,0.9);
    --dashboard-chart-bg: #FFFFFF;
+   --dashboard-err-notice-mask-bg:rgba(0,0,0,0.1);
    --dashboard-err-notice-bg: rgba(255,255,255,0.9);
    --dashboard-err-notice-box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
    --dashboard-err-notice-border: 0 none;
@@ -202,6 +205,12 @@ body.light {
   --operation-tool-card-border: 1px solid #D9D9D9;
   --operation-tool-card-label-color: #262626;
   --operation-tool-card-description-color: rgba(38,38,38,0.8);
+
+  //* vcrontab tabs
+  --vcrontab-el-tabs__item-color: #909399;
+  --vcrontab-el-tabs__item-active-color: #39ADFF;
+  --vcrontab-el-tabs__item-active-after-color: #46A0FC;
+  --vcrontab-popup-result-bg-color: #ffffff;
 
    //* 面板
    --memory-progress-outer-bg: #F6F6F6;
@@ -228,6 +237,8 @@ body.light {
   //* color
   --about-content-bg: rgba(237,237,237,0.3);
   --about-footer-p-color: rgba(38,38,38,0.6);
+  --about-title-underline-color: #46A0FC;
+
   --topo-search-suggestion-border: var(--basic-border-color);
   --topo-search-suggestion-bg: var(--basic-bg-color);
 }

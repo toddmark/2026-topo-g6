@@ -70,21 +70,30 @@ export default {
       showAlarmChartVisible: false,
       confirmRules: {
         confirmInfo: [
-          { required: true, message: '请输入确认信息', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       isBeeper: false,
       indicatorItemTableConfig: {
         selectMode: false,
         columns: [
+          { name: "indicatorLabel", label: "指标名称", width: 100 },
+          // { name: "itemName", label: "指标项标识", width: 80 },
           { name: "itemLabel", label: "指标项名称", width: 100 },
+          { name: "keyValue", label: "键值", width: 80, hidden: () => {
+            return !this.isCollectionType
+          }},
           { name: "value", label: "当前值", type: 'template', width: 100 }
         ],
         operation: {
           width: 80,
           actions: [
-            { label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart },
-            { label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart }
+            { label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide:true, validate: (row, index) => {
+              return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+            }},
+            { label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide:true, validate: (row, index) => {
+              return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+            }}
           ]
         },
         sort: { column: 'value', order: 'desc' },
@@ -104,15 +113,16 @@ export default {
       trapTableConfig: {
         selectMode: false,
         columns: [
-          { name: "key", label: "键", width: 120, sortable: false },
-          { name: "value", label: "值", width: 120, sortable: false },
+          { name: "key", label: "OID", width: 120, sortable: false },
+          { name: "value", label: "当前值", width: 120, sortable: false },
           { name: "description", label: "描述", width: 180, sortable: false }
         ],
         sort: {},
       },
       variableList: [],
       syslogLevel,
-      syslogType
+      syslogType,
+      isCollectionType: false
     }
   },
   created() {
@@ -133,7 +143,7 @@ export default {
           }
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
-            this.form.alarmType != 'trap' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
+            this.form.alarmType == 'perf' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
           }
           if (this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
@@ -160,7 +170,8 @@ export default {
                     })
                   }
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
             }
@@ -171,7 +182,8 @@ export default {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -179,6 +191,7 @@ export default {
       metricsService.getMetrics(this.form.indicatorId).then(res => {
         if (res.status == 200) {
           const metricsItems = res.data.items
+          this.isCollectionType = res.data.type == 'collection'
           this.columns = res.data.items.map(item => ({
             name: item.name,
             label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
@@ -199,6 +212,7 @@ export default {
                 indicatorLabel: res.data.label,
                 itemName: indicatorItemName,
                 itemLabel: indicatorItem.label,
+                dataType: indicatorItem.dataType,
                 value: indicatorItemValue,
                 unit: indicatorItem.unit,
                 keyValue: this.form.indicatorKey
@@ -206,7 +220,8 @@ export default {
             })
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -270,7 +285,8 @@ export default {
               this.getAlarm()
               this.dialogConfirmVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -295,7 +311,8 @@ export default {
             });
             this.getAlarm()
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
@@ -379,7 +396,8 @@ export default {
             const pos = this.$refs.fileInput.value.lastIndexOf("\\")
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }
@@ -387,6 +405,26 @@ export default {
     removeFile() {
       this.confirmForm.fileCode = ""
       this.confirmForm.fileName = ""
+    },
+    toAlarmRuleDetail() {
+      this.$toPage({
+        name: 'alarmRuleDetail',
+        query: {
+          resourceClass: this.form.resourceClass
+        },
+        params: {
+          id: this.form.detectorId
+        }
+      })
+    },
+    toMetricsDetail() {
+      this.$toPage({
+        name: 'metricsDetail',
+        params: {
+          selectClass: this.form.resourceClass,
+          id: this.form.indicatorId
+        }
+      })
     },
   },
 };

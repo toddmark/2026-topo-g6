@@ -42,8 +42,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total
         } else {
-          this.$message.error("读取资源失败：" + res.message);
-          console.log(res);
+          // this.$message.error("读取资源失败：" + res.message);
+          this.$errorTip("读取资源失败：" + res.message);
         }
       }).catch(err => {
         console.log(err);

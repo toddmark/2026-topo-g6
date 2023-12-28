@@ -615,7 +615,7 @@
               img = 'wd-port-panel-electric-notWorking'
             }
 
-            this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1, ifSpeed: '哈哈哈'})
+            this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1})
             img = 'wd-port-panel-optical-working'
             if(opticalItem.ifAdminStatus == 2) { // 关闭
               img = 'wd-port-panel-optical-shutDown'

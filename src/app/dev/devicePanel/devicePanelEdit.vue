@@ -225,7 +225,7 @@
                             </span>
                           </hite-tooltip>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -261,7 +261,7 @@
                               </span>
                             </span>
                           </hite-tooltip>
-                        </div>                                        
+                        </div>
                         <div class="sum-item">
                           <label>
                             运行状态：
@@ -275,7 +275,7 @@
                               <span class="text-state-info">
                                 <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
                               </span>
-                            </span>                   
+                            </span>
                           </hite-tooltip>
                         </div>
                         <div class="sum-remark">
@@ -321,8 +321,8 @@
                                 </span>
                               </span>
                             </hite-tooltip>
-                          </div>                       
-                        </div>  
+                          </div>
+                        </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
                             <label>
@@ -343,7 +343,7 @@
                                 MACH104-20TX-FR
                               </span>
                             </hite-tooltip>
-                          </div>                                       
+                          </div>
                           <div class="sum-item">
                             <label>
                               运行状态：
@@ -366,7 +366,7 @@
                         </div>
                       </div>
                     </div>
-                  </template> 
+                  </template>
                   <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
                     <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat'"></div>
                   </div>
@@ -409,8 +409,8 @@
                                 </span>
                               </span>
                             </hite-tooltip>
-                          </div>                       
-                        </div>  
+                          </div>
+                        </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
                             <label>
@@ -431,7 +431,7 @@
                                 MACH104-20TX-FR
                               </span>
                             </hite-tooltip>
-                          </div>                                       
+                          </div>
                           <div class="sum-item">
                             <label>
                               运行状态：
@@ -476,7 +476,7 @@
                             </span>
                           </hite-tooltip>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -512,7 +512,7 @@
                               </span>
                             </span>
                           </hite-tooltip>
-                        </div>                                        
+                        </div>
                         <div class="sum-item">
                           <label>
                             运行状态：
@@ -718,7 +718,7 @@
     </hite-dialog>
   </div>
 </template>
-  
+
 <script src="./devicePanelEdit.js">
 </script>
 
@@ -768,7 +768,7 @@
           height: 16px;
           background: var(--leftside-body-border-color);
         }
-        
+
       }
     }
     .designer-content {
@@ -858,7 +858,7 @@
                   min-width: 65px;
                 }
               }
-  
+
             }
           }
 
@@ -946,7 +946,7 @@
 .topo-tools-align-type-style {
   margin: 2px;
   p {
-    padding-left: 12px;
+    padding-left: 4px;
     width: 140px;
     height: 34px;
     line-height: 34px;

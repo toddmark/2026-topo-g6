@@ -164,7 +164,7 @@
 
     <hite-dialog
       destroy-on-close
-      title="选择角色"
+      title="角色"
       :visible.sync="dialogRoleVisible"
       height="80%"
       @close="dialogRoleVisible = false"
@@ -188,7 +188,7 @@
 
     <hite-dialog
       destroy-on-close
-      title="选择人员"
+      title="人员"
       :visible.sync="dialogPersonVisible"
       @close="dialogPersonVisible = false"
     >

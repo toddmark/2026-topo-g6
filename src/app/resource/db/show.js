@@ -39,10 +39,12 @@ export default {
         this.object = objectRes.data;
       }else{
         this.object = {};
-        this.$message.error("加载数据失败:" + objectRes.message);
+        // this.$message.error("加载数据失败:" + objectRes.message);
+        this.$errorTip("加载数据失败:" + objectRes.message);
       }
     } else {
-      this.$message.error("加载表单失败:" + res.message);
+      // this.$message.error("加载表单失败:" + res.message);
+      this.$errorTip("加载表单失败:" + res.message);
     }
   },
   mounted(){

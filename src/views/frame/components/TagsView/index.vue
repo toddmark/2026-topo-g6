@@ -19,9 +19,15 @@
         :key="tag.fullPath"
         @contextmenu.prevent="openMenu(tag, $event)"
       >
-        <span class="tab-title" @click="changeTopNav(tag)">
-          <span class="tab-item-title">{{ tag.title }}</span>
-        </span>
+        <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
+          <span class="tab-title" @click="changeTopNav(tag)">
+            <span class="tab-item-title">{{ tag.title }}</span>
+            <template v-if="tag.subTitle">
+              <span class="tab-item-title tab-item-divide" key="divide">-</span>
+              <span class="tab-item-title tab-item-subTitle" key="subTitle">{{ tag.subTitle }}</span>
+            </template>
+          </span>
+        </hite-tooltip>
         <div class="tab-item-btns">
           <!-- <span
             class="tab-item-btn"
@@ -47,7 +53,7 @@
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div :id="'cm' + customMenuId" class="custom-menu">
+    <div v-if="visitedViews.length > 1" :id="'cm' + customMenuId" class="custom-menu">
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -58,6 +64,7 @@
 <script>
 import vuedraggable from "vuedraggable";
 import { requestFullScreen, randomName } from "@/utils";
+import { getString } from "@/utils/index";
 
 export default {
   components: {
@@ -103,6 +110,9 @@ export default {
       if(val.name != 'topology') {
         const appMain = document.getElementsByClassName("app-main")[0];
         appMain.style = "";
+      } else {
+        const appMain = document.getElementsByClassName("app-main")[0];
+        appMain.style.background = "none";
       }
       this.addViewTags();
       localStorage.setItem("activeIndex", val.matched[0].name);
@@ -331,6 +341,9 @@ export default {
     },
     hideCustomMenu() {
       let _menu = document.querySelector('#cm'+this.customMenuId);
+      if(_menu == null) {
+        return
+      }
       _menu.style.display = "none";
     },
     isActive(path) {
@@ -396,6 +409,10 @@ export default {
         }
       });
     },
+    closeOthers() {
+      this.$closeOthers();
+      // this.$store.dispatch("tagsView/delOthersViews", this.activeMenu)
+    },
     openMenu(tag, e) {
       this.activeMenu = tag;
       if(!this.isActive(tag.path)){
@@ -404,6 +421,9 @@ export default {
       // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
       // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
       let _menu = document.querySelector('#cm'+this.customMenuId);
+      if(_menu == null) {
+        return
+      }
       _menu.style.display = "block";
       // _menu.style.left = e.clientX + scrollLeft + 'px';
       // _menu.style.top = e.clientY + scrollTop + 'px';
@@ -413,12 +433,15 @@ export default {
     closeMenu() {
       this.visible = false;
     },
-    closeOthers() {
-      this.$store
-        .dispatch("tagsView/delOthersViews", this.activeMenu)
-        .then((res) => {
-          this.$toPage({ name: this.activeMenu.name });
-        });
+    getTabText({ title, subTitle }) {
+      const titleList = [];
+      title = getString(title).trim();
+      subTitle = getString(subTitle).trim();
+
+      title && titleList.push(title);
+      subTitle && titleList.push(subTitle);
+
+      return titleList.join("-");
     },
   },
 };
@@ -481,7 +504,7 @@ export default {
       justify-content: center;
       border-radius: 4px;
       .tab-title {
-        display: inline-block;
+        display: inline-flex;
         padding-left: 16px;
         padding-right: 6px;
         cursor: pointer;
@@ -494,6 +517,11 @@ export default {
         color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
+      }
+      .tab-item-subTitle {
+        max-width: 56px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .tab-item-btns {
         // display: inline-block;
@@ -510,7 +538,7 @@ export default {
         .icon-item {
           font-size: 12px;
           font-weight: 400;
-          color: var(--basic-font-color);
+          color: var(--pagination-color);
           // line-height: 24px;
           vertical-align: middle;
           width: 16px;

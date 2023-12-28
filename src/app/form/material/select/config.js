@@ -1,6 +1,6 @@
 const material = {
-  label: "选择器",
-  index: 15,
+  label: "下拉框",
+  index: 13,
   category: "basic",
   icon: "basic-select",
   scripts: ["focus", "blur", "change", "validate"],

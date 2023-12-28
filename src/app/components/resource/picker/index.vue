@@ -1,13 +1,13 @@
 <template>
   <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
-      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">
-      <div class="append-icon" v-if="!readonly">
-        <i v-if="para == false" class="iconfont" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
+      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">    
+      <span class="append-icon" v-if="!readonly">
+        <i v-if="para == false" class="iconfont open-icon" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
         <hite-checkbox v-if="multiple == false && showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>
-      </div>
+      </span>
     </hite-reference>
-    <hite-dialog :visible.sync="select.visible" title="选择资源" width="75%" top="9vh">
+    <hite-dialog :visible.sync="select.visible" title="资源" width="75%" top="9vh">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
@@ -39,6 +39,18 @@
 .resource-picker {
   min-height: 32px;
   background: var(--basic-bg-color);
+  .clear-input {
+    .input-box {
+      .el-input-group__append {
+        .append-icon {
+          cursor: default;
+          .open-icon {
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
 }
 
 .dialog-body-wrapper {

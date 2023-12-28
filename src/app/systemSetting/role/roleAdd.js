@@ -36,7 +36,7 @@ export default {
       pageSizeSelected: 10,
 
       dialogTableVisible: false,
-      rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
+      rules: { name: [{ required: true, message: '不能为空', trigger: 'blur' }] },
 
       multipleSelectionSelected: [],
       tableConfigSelected: {
@@ -112,7 +112,8 @@ export default {
           })
           this.getMenuTree()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
@@ -123,7 +124,8 @@ export default {
           })
           this.getResourceTree()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       document.querySelectorAll('.tree-type li').forEach(item => {
@@ -158,7 +160,8 @@ export default {
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -351,7 +354,8 @@ export default {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -470,7 +474,8 @@ export default {
                 },
               }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         }

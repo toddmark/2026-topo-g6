@@ -67,7 +67,8 @@ export default {
                     this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
                   }
                 } else {
-                  this.$message.error(res.message);
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
               })
               if(!this.properties[item.resourceClass]) {
@@ -84,7 +85,8 @@ export default {
             })
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

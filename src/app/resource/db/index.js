@@ -28,13 +28,15 @@ export default {
           });
         }
       } else {
-        this.$message.error(res.message);
+        // this.$message.error(res.message);
+        this.$errorTip(res.message)
       }
     }).catch(err => {
     })
   },
   data() {
     return {
+      filterText:"",
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       tableLoaded: false,
@@ -61,7 +63,8 @@ export default {
             this.metaTree = tree.children;
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -73,7 +76,7 @@ export default {
           </span>
         </span>
       );
-      if (!this.__isMeta(data.name, 'Link') && !this.__isMeta(data.name, 'Subnet') && !this.__isMeta(data.name, 'device')) {
+      if (this.hasDiscovery(data.name)) {
         res = (
           <span class="custom-tree-node">
             <span>{data.label} ({data.count})</span>
@@ -87,17 +90,38 @@ export default {
       return res;
     },
     openMetaDiscovery(e, data) {
-      this.discovery.plan.label = data.label;
-      this.discovery.plan.metaClasses = [data.name];
+      let label = "[";
+      if(data.parent != "Resource"){
+        label = label +  this.__getMetaLabel(data.parent) + "-";
+      }
+      label = label + data.label + "]"
+      this.discovery.plan.label = label;
+
       this.discovery.plan.ipRanges = [];
-      this.discovery.mode = "meta";
+      this.discovery.plan.method = "direct";
+      // this.discovery.mode = "meta";
+      if(data.name == "ipDevice"){
+        this.discovery.plan.meta = "all";
+      }else{
+        this.discovery.plan.meta = "custom";
+        this.discovery.plan.metaClasses = [data.name];
+      }
+      this.discovery.mode = "free";
       this.discovery.visible = true;
     },
     openResourceDiscovery(row) {
       this.discovery.plan.label = row.label;
-      this.discovery.plan.metaClasses = [row.metaClass];
+
       this.discovery.plan.ipRanges = [row.ip];
-      this.discovery.mode = "resource";
+      this.discovery.plan.method = "refresh";
+      // this.discovery.mode = "resource";
+      if(row.metaClass == "ipDevice"){
+        this.discovery.plan.meta = "all";
+      }else{
+        this.discovery.plan.meta = "custom";
+        this.discovery.plan.metaClasses = [row.metaClass];
+      }
+      this.discovery.mode = "static";
       this.discovery.visible = true;
     },
     closeDiscovery(id) {
@@ -116,10 +140,12 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error("数据读取失败:" + res.message);
+          // this.$message.error("数据读取失败:" + res.message);
+          this.$errorTip("数据读取失败:" + res.message);
         }
       }).catch(err => {
-        this.$message.error("数据读取失败:" + err);
+        // this.$message.error("数据读取失败:" + err);
+        this.$errorTip("数据读取失败:" + err);
       });
     },
     addClick() {
@@ -131,14 +157,21 @@ export default {
         this.$warn("请选择需要删除的资源!");
         return
       }
-      formDataService.deletes(this.formName, selection).then(res => {
-        if (res.status == 200) {
-          this.$deleteInfo(res.data);
-        } else {
-          this.$error("删除失败", res);
-        }
-      }).catch(err => {
-        this.$error("删除失败", err);
+      this.$confirm('确认删除选中的资源吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        formDataService.deletes(this.formName, selection).then(res => {
+          if (res.status == 200) {
+            this.$deleteInfo(res.data);
+          } else {
+            this.$error("删除失败", res);
+          }
+        }).catch(err => {
+          this.$error("删除失败", err);
+        })
+      }).catch(() => {
       })
     },
     rowAction(row, index, action) {
@@ -188,11 +221,10 @@ export default {
       })
     },
     validateDiscovery(data){
-      if (!this.__isMeta(data.metaClass, 'Link') && !this.__isMeta(data.metaClass, 'Subnet') && !this.__isMeta(data.metaClass, 'device')) {
-        return true;
-      }else{
-        return false;
-      }
+      return data.metaClass === "ipDevice" || this.hasDiscovery(data.metaClass);
+    },
+    hasDiscovery(meta){
+      return (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
     },
     editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
@@ -202,12 +234,18 @@ export default {
         if (res.status == 200) {
           this.$success("删除成功");
         } else {
-          this.$message.error("删除失败:" + res.message);
+          // this.$message.error("删除失败:" + res.message);
+          this.$errorTip("删除失败:" + res.message);
         }
       }).catch(err => {
-        this.$message.error("删除失败:" + err);
+        // this.$message.error("删除失败:" + err);
+        this.$errorTip("删除失败:" + err);
       })
-    }
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
+    },
   },
   watch: {
     current(val) {
@@ -241,6 +279,9 @@ export default {
           })
         }
       });
+    },
+    filterText(val) {
+      this.$refs.tree.filter(val);
     },
   }
 };

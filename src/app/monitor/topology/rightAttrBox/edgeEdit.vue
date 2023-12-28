@@ -8,8 +8,27 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="链路名称" iStyle=".">
-          <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
+        <hite-form-item label="线路名称" iStyle=".">
+          <hite-input
+            :maxlength="50"
+            @blur="updateNodeInfo"
+            v-model="form.label"
+            :class="form.resourceId && 'short-width-for-reset'"
+          ></hite-input>
+          <span v-if="form.resourceId" class="label-reset" @click="labelReset">
+            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+          </span>
+        </hite-form-item>
+        <hite-form-item label="线路下标" iStyle=".">
+          <hite-switch
+            v-model="form.showLabel"
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </hite-switch>
         </hite-form-item>
         <hite-form-item label="线条形状" iStyle=".">
           <hite-select
@@ -75,15 +94,16 @@
           ></el-input-number>
         </hite-form-item>
       </el-collapse-item>
-      <el-collapse-item title="资源信息" name="2">
+      <el-collapse-item v-if="form.resourceId" title="资源信息" name="2">
         <hite-form-item label="关联资源" iStyle=".">
           <resource-picker
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Link"
+            readonly
           ></resource-picker>
         </hite-form-item>
-        <hite-form-item v-if="form.resourceId" label="颜色变化">
+        <!-- <hite-form-item v-if="form.resourceId" label="颜色变化">
           <el-switch
             v-model="form.showHalo"
             active-color="#13ce66"
@@ -104,16 +124,36 @@
             :meta="form.resourceClass"
             @change="performanceSet"
           ></indicator-config>
-        </hite-form-item>
+        </hite-form-item> -->
       </el-collapse-item>
-      <el-collapse-item v-if="form.resourceId" title="TIP信息" name="3">
+      <el-collapse-item v-if="form.resourceId" name="3">
+        <template slot="title">
+          TIP信息
+          <span
+            v-if="form.resourceId"
+            class="collapse-title-reset"
+            @click.stop="tipInfoReset"
+          >
+            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+          </span>
+        </template>
         <DragCheckListVue
           :listData="tipInfoTreeData"
           ref="tipInfoList"
           @check="tipInfoCheck"
         />
       </el-collapse-item>
-      <el-collapse-item title="右键菜单信息" name="4">
+      <el-collapse-item v-if="form.resourceId" name="4">
+        <template slot="title">
+          右键菜单信息
+          <span
+            v-if="form.resourceId"
+            class="collapse-title-reset"
+            @click.stop="rightMenuReset"
+          >
+            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+          </span>
+        </template>
         <DragCheckListVue
           :listData="rightMenuTreeData"
           ref="rightMenuList"
@@ -131,6 +171,13 @@ import service from "@/api/display/indicator.js";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 
+const RIGHT_MENU = [
+  { id: 1, label: "实时告警" },
+  { id: 2, label: "性能详情" },
+  { id: 3, label: "配置详情" },
+  { id: 4, label: "Ping" },
+];
+
 export default {
   name: "TopoEdgeEdit",
   components: {
@@ -143,18 +190,18 @@ export default {
     return {
       name: ["1", "2", "3", "4"],
       shapeOptions: [
-        { value: "line", label: "直线" },
-        { value: "quadratic", label: "弧线" },
-        { value: "polyline", label: "折线" },
+        { value: "topo-line", label: "直线" },
+        { value: "topo-quadratic", label: "弧线" },
+        { value: "topo-polyline", label: "折线" },
         // { value: "quadratic", label: "平行边", disabled: true, },
-        { value: "cubic", label: "三次贝塞尔曲线" },
+        { value: "topo-cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
-        { value: 1, label: "实线", img: "line" },
+        { value: 1, label: "实线", img: "topo-line" },
         { value: 4, label: "虚线", img: "dash" },
       ],
       arrowOptions: [
-        { value: 1, label: "无", img: "line" },
+        { value: 1, label: "无", img: "topo-line" },
         { value: 2, label: "双向箭头", img: "left-right" },
         { value: 3, label: "单向箭头-起点", img: "left" },
         { value: 4, label: "单向箭头-终点", img: "right" },
@@ -176,27 +223,27 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
       },
+      origin: {
+        label: "",
+        showHalo: false,
+        performance: {},
+        tipInfo: [],
+        rightMenuTreeData: [],
+      },
       topoConfig: {},
-      rightMenuTreeData: [
-        {
-          id: 1,
-          label: "实时告警",
-        },
-        {
-          id: 2,
-          label: "性能详情",
-        },
-        {
-          id: 3,
-          label: "配置详情",
-        },
-        {
-          id: 4,
-          label: "Ping",
-        },
-      ],
+      rightMenuTreeData: RIGHT_MENU,
       tipInfoTreeData: [],
     };
+  },
+
+  watch: {
+    "form.resourceClass": {
+      handler(val) {
+        if (val) {
+          this.updateTipInfo(val);
+        }
+      },
+    },
   },
 
   mounted() {},
@@ -222,7 +269,9 @@ export default {
           this.form.config.performance = {};
         }
         if (this.form.config.contextMenuInfo?.length > 0) {
-          this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
+          this.$nextTick(() => {
+            this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
+          });
         }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
@@ -281,6 +330,7 @@ export default {
           } else {
             this.tipInfoTreeData = serverData;
           }
+          this.origin.tipInfo = JSON.parse(JSON.stringify(serverData));
           this.$refs.tipInfoList.setCheckedKeys(this.tipInfoTreeData);
         }
       });
@@ -288,6 +338,25 @@ export default {
 
     tipInfoCheck(data) {
       this.form.config.tipInfo = data;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    labelReset() {
+      this.form.label = this.origin.label;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    tipInfoReset() {
+      this.form.config.tipInfo = [];
+      this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
+      this.$refs.tipInfoList?.setCheckedKeys([]);
+      this.$emit("updateNodeInfo", this.form);
+    },
+
+    rightMenuReset() {
+      this.form.config.contextMenuInfo = [];
+      this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+      this.$refs.rightMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
   },

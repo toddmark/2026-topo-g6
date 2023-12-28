@@ -129,7 +129,7 @@
       </div>
     </left-right-template>
     <hite-dialog
-      title="新增仪表盘"
+      title="仪表盘"
       :visible.sync="dialogAddDashboardVisible"
       width="30%"
       :show-close="false"
@@ -155,7 +155,7 @@
         <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="添加面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%">
+    <hite-dialog title="面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList">

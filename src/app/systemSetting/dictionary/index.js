@@ -41,7 +41,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -80,10 +81,11 @@ export default {
             // });
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message);
           }
         })
       }).catch(() => {
@@ -122,10 +124,11 @@ export default {
             // });
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message);
           }
         })
       }).catch(() => {

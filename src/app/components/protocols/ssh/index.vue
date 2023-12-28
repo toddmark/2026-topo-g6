@@ -137,7 +137,8 @@ export default {
                 }, 600)
               } else {
                 const msg = res.message || "失败";
-                this.$message.error(msg);
+                // this.$message.error(msg);
+                this.$errorTip(res.message)
               }
             })
             .finally(() => {

@@ -67,7 +67,8 @@ export default {
             this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

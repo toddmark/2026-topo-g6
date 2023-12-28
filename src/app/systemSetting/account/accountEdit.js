@@ -1,6 +1,7 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
+import { debounce } from "lodash";
 export default {
   name: 'accountEdit',
   data() {
@@ -45,17 +46,17 @@ export default {
       weiXin: false,
       dingDing: false,
       rules: {
-        name: [{ required: true, message: "账户名不能为空", trigger: "blur" },
+        name: [{ required: true, message: "不能为空", trigger: "blur" },
         ],
         mobile: [
-          { required: true, message: "手机号不能为空", trigger: "blur" },
-          { min: 11, message: "手机号要为11位", trigger: "blur" }
+          { required: true, message: "不能为空", trigger: "blur" },
+          { min: 11, message: "不能为空", trigger: "blur" }
         ],
         role: [
-          { required: true, message: "角色不能为空", trigger: "blur" }
+          { required: true, message: "不能为空", trigger: "blur" }
         ],
         email: [
-          { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] }
+          { type: 'email', message: '不能为空', trigger: ['blur', 'change'] }
         ]
       },
       userItems: null,
@@ -112,6 +113,18 @@ export default {
       initialData: null
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.getData()
   },
@@ -143,7 +156,8 @@ export default {
           this.pagePerson = res.data.rows
           this.tableConfigPerson.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -172,7 +186,8 @@ export default {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -193,7 +208,8 @@ export default {
             }
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageSelected()
@@ -210,7 +226,8 @@ export default {
           this.totalCountSelected = this.tableRoleSelected.length
 
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -336,7 +353,8 @@ export default {
             // this.$toPage({ name: "account", }, true)
             this.getData()
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       })

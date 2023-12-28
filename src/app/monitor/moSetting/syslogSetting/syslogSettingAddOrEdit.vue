@@ -157,6 +157,7 @@
 import { syslogLevel, syslogType } from "./constant";
 import conditionTableVue from "./conditionTable.vue";
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
+import { debounce } from "lodash";
 
 export default {
   name: "syslogSettingAddOrEdit",
@@ -175,18 +176,11 @@ export default {
         type: 0,
         oid: "",
         restoreCondition: [],
-        alarmLevel: "5",
+        alarmLevel: 3,
       },
       ips: [],
       rules: {
-        label: [{ required: true, message: "请输入告警规则", trigger: "blur" }],
-        alarmLevel: [
-          { required: true, message: "请选择告警等级", trigger: "change" },
-        ],
-        // alarmConfig: [{ validator: validateAlarmConfig, trigger: "change" }],
-        // restoreConfig: [
-        //   { validator: validateRestoreConfig, trigger: "change" },
-        // ],
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       snmpOptions: [
         {
@@ -202,6 +196,19 @@ export default {
       syslogType,
       preview: false,
     };
+  },
+
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
 
   mounted() {
@@ -226,7 +233,7 @@ export default {
     goback() {
       this.$toPage(
         {
-          name: "syslogSetting",
+          name: "logRule",
         },
         true
       );
@@ -255,7 +262,8 @@ export default {
                 );
               }
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           };
           if (this.form.id) {

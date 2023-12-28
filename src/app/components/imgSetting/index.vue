@@ -129,10 +129,7 @@ export default {
     category: {
       handler(val) {
         if (val != null && val != "") {
-          this.codeList.splice(0, this.codeList.length);
-          iconService.queryIconList(this.category, this.system).then((res) => {
-            this.codeList = res.data.rows.map((row) => row.code);
-          });
+          this.queryCodeList();
         }
       },
       immediate: true
@@ -177,6 +174,10 @@ export default {
               this.icon = res.data;
               this.cache[this.icon] = "1";
               this.hidePopover();
+
+              if (this.autoCommit) {
+                this.queryCodeList();
+              }
             } else {
               this.$error("上传失败", res);
             }
@@ -213,6 +214,12 @@ export default {
       if (Object.keys(this.cache).length > 0) {
         iconService.batchConfirmUpload(Object.keys(this.cache));
       }
+    },
+    queryCodeList() {
+      this.codeList.splice(0, this.codeList.length);
+      iconService.queryIconList(this.category, this.system).then((res) => {
+        this.codeList = res.data.rows.map((row) => row.code);
+      });
     },
   },
 };

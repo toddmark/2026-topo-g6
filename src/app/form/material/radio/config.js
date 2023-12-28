@@ -1,6 +1,6 @@
 const material = {
   label: "单选框",
-  index: 16,
+  index: 14,
   category: "basic",
   icon: "basic-radio",
   scripts: ["change","input", "validate"],

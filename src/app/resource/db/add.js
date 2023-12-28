@@ -25,10 +25,12 @@ export default {
         this.form = res.data;
         this.formName = name;
       } else {
-        this.$message.error("加载表单失败:" + res.message);
+        // this.$message.error("加载表单失败:" + res.message);
+        this.$errorTip("加载表单失败:" + res.message);
       }
     }).catch(err => {
-      this.$message.error(err);
+      // this.$message.error(err);
+      this.$errorTip(err)
     })
   },
   methods: {
@@ -45,11 +47,13 @@ export default {
             // this.$message.error(res.message);
           }
         }).catch(err => {
-          this.$message.error("保存失败");
+          // this.$message.error("保存失败");
+          this.$errorTip("保存失败");
           console.log(err);
         })
       }).catch(err => {
-        this.$message.error("保存失败");
+        // this.$message.error("保存失败");
+        this.$errorTip("保存失败");
         console.log(err);
       })
     }

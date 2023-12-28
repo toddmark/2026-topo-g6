@@ -34,7 +34,7 @@ Vue.mixin({
     return {
       $pageDirty: false,
       $$banMessage: false,
-      dirtyInfo: "页面有未保存的更改，确定要离开么?"
+      $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
     }
   },
   computed: {
@@ -103,7 +103,7 @@ Vue.mixin({
       }
       if (close) {
         if (this.$pageDirty == true) {
-          this.$confirm(this.dirtyInfo, "提示", {
+          this.$confirm(this.$$dirtyInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
             cancelButtonText: "取消",
@@ -149,7 +149,7 @@ Vue.mixin({
     },
     $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
-        this.$confirm(this.dirtyInfo, "提示", {
+        this.$confirm(this.$$dirtyInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -167,7 +167,7 @@ Vue.mixin({
     },
     $closePage(routeInfo, callback) { // 关闭页面，不一定当前页面就是当前页
       if (this.$pageDirty) {
-        this.$confirm(this.dirtyInfo, "提示", {
+        this.$confirm(this.$$dirtyInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -182,6 +182,16 @@ Vue.mixin({
         this.__deleteCache(routeInfo);
         callback && callback()
       }
+    },
+    $closeOthers() {
+      for (let routeInfo of this.$store.state.tagsView.visitedViews) {
+        if (this.$route.fullPath !== routeInfo.fullPath) {
+          this.__deleteCache(routeInfo);
+        }
+      }
+    },
+    $updateVisitedView(view) {
+      this.$store.dispatch("tagsView/updateVisitedView", view);
     },
     $refreshPage(view) {
       let to = this.$route;
@@ -335,6 +345,21 @@ Vue.mixin({
         }
       }
     },
+    $errorTip(msg) {
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '警告',
+        message: h('p', { class: 'message-section'}, [
+          h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: {innerHTML: '&#xe696;'}}),
+          h('span', { style: 'color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;' }, msg)
+        ]),
+        dangerouslyUseHTMLString: true,
+        customClass: 'hite-error-box',
+        showCancelButton: false,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+      })
+    },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)
     },
@@ -375,6 +400,13 @@ Vue.mixin({
         return icon;
       }
     },
+    __getMetaBloods(name, template) {
+      if(name != null && name != ""){
+        return meta.getBloods(name, template);
+      }else{
+        return [];
+      }
+    },
     __getMetaIcon(name) {
       if (name == null || name == "") {
         return "";
@@ -399,6 +431,19 @@ Vue.mixin({
     },
     __parseTableConfig(config, operation) {
       return formUtils.parseTableConfig(config, operation);
+    },
+    __getAlarmLevelColor(level) {
+      if (level == "1") {
+        return "alarm-level-hint-color"
+      } else if (level == "2") {
+        return "alarm-level-general-color"
+      } else if (level == "3") {
+        return "alarm-level-lurgency-color"
+      } else if (level == "4") {
+        return "alarm-level-senior-color"
+      } else if (level == "5") {
+        return "alarm-level-urgency-color"
+      }
     },
     /**
      * 时间戳转化成时长  用于持续时长
@@ -553,29 +598,8 @@ Vue.mixin({
         return em.options;
       }
     },
-    __parseColumnType(column) {
-      let type = column.type;
-      if (column.dataType != null) {
-        type = column.dataType;
-      }
-      if (type == null) {
-        return null;
-      }
-      type = (type + "").toUpperCase();
-      switch (type) {
-        case 'IP':
-          return 'IP';
-        case 'META':
-          return 'META';
-        case 'TIMESTAMP':
-        case 'DATE':
-        case 'TIME':
-          return "DATE";
-        case 'ENUM':
-          return "ENUM";
-        default:
-          return null;
-      }
+    __translateColumn(column) {
+      return filterUtils.translateColumn(column);
     },
     __ends(str, suffix) {
       return utils.endsWith(str, suffix);
@@ -624,8 +648,8 @@ Vue.mixin({
         }
       }
       let str = value + "";
-      if(str.endsWith(".00")){
-        str = str.substring(0,str.length);
+      if (str.endsWith(".00")) {
+        str = str.substring(0, str.length);
       }
       return str + unit;
     },

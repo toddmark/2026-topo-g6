@@ -30,7 +30,7 @@ export default {
         dialogTestVisible: false,
         baseRules: {
           name: [
-            { required: true, message: '请输入通道名称', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
         rules: {
@@ -38,10 +38,10 @@ export default {
         },
         testRules: {
           receiver: [
-            { required: true, message: '请输入测试账号', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
           content: [
-            { required: true, message: '请输入发送内容', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: 'blur' }
           ],
         }
       }
@@ -60,7 +60,8 @@ export default {
             this.currId = this.communicationList[0].id
             this.getData(this.currId)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -72,7 +73,7 @@ export default {
           this.form.property && this.form.property.length > 0 && this.form.property.forEach((item, index) => {
             if(item.required) {
               this.rules['property.'+index+'.value'] = [
-                { required: true, message: '请输入' + item.label, trigger: 'blur' }
+                { required: true, message: '不能为空', trigger: 'blur' }
               ]
             }
 
@@ -98,10 +99,11 @@ export default {
                   type: 'success'
                 });
               } else {
-                this.$message({
-                  message: '保存失败：'+res.message,
-                  type: 'error'
-                });
+                // this.$message({
+                //   message: '保存失败：'+res.message,
+                //   type: 'error'
+                // });
+                this.$errorTip('保存失败：'+res.message);
               }
             })
           } else {
@@ -134,10 +136,11 @@ export default {
               } else {
                 // res.data 是发送成功/失败的标识，status只是代表请求成功
                 const message = res.status === 200 && !res.data ? "发送失败" : `发送失败：${res.message}`
-                this.$message({
-                  message,
-                  type: 'error'
-                });
+                // this.$message({
+                //   message,
+                //   type: 'error'
+                // });
+                this.$errorTip(message);
               }
             })
           } else {

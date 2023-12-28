@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import { debounce } from "lodash";
 
 export default {
   components: {
@@ -18,6 +19,18 @@ export default {
       object: null
     };
   },
+  watch: {
+    "object.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   async created() {
     // let name = this.$route.query.form;
     this.meta = this.$route.params.meta
@@ -31,10 +44,12 @@ export default {
         this.object = objectRes.data;
       }else{
         this.object = {};
-        this.$message.error("加载数据失败:" + objectRes.message);
+        // this.$message.error("加载数据失败:" + objectRes.message);
+        this.$errorTip("加载数据失败:" + objectRes.message);
       }
     } else {
-      this.$message.error("加载表单失败:" + res.message);
+      // this.$message.error("加载表单失败:" + res.message);
+      this.$errorTip("加载表单失败:" + res.message);
     }
   },
   methods: {
@@ -50,19 +65,21 @@ export default {
           if (res.status == 200) {
             this.$success("保存成功");
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(err => {
-          this.$message.error("保存失败");
+          // this.$message.error("保存失败");
+          this.$errorTip("保存失败");
           console.log(err);
         })
       }).catch(err => {
-        this.$message.error("保存失败");
+        // this.$message.error("保存失败");
+        this.$errorTip("保存失败");
         console.log(err);
       })
     }
   },
-  watch: {},
   computed: {
   }
 };

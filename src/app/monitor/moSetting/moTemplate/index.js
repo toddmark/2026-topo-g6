@@ -53,6 +53,7 @@ export default {
       templateOptions: [],
       indicatorTableConfig: {
         selectMode: "multi",
+        rowKey: 'rowKey',
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
@@ -67,6 +68,7 @@ export default {
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
+        rowKey: 'rowKey',
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
@@ -90,7 +92,7 @@ export default {
       tempAlarmRuleData: {},
       rules: {
         label: [
-          { required: true, message: '请输入监控模板', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
@@ -98,12 +100,12 @@ export default {
       },
       indicatorRules: {
         interval: [
-          { required: true, message: '请输入采样频率', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       alarmRuleRules: {
         catInterval: [
-          { required: true, message: '请选择复检频率', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       alarmRuleTableConfig: {
@@ -245,10 +247,10 @@ export default {
       newAlarmRuleColumns: [],
       newAlarmRuleRules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         indicator: [
-          { required: true, message: '请输入指标', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         expressions: [
           { required: true, validator: validateExpressions, trigger: 'change'  }
@@ -263,7 +265,7 @@ export default {
       },
       copyRules: {
         label: [
-          { required: true, message: '请输入模板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
@@ -440,6 +442,7 @@ export default {
         if(res.status == 200) {
           this.indicatorPage = res.data.rows.map(row => ({
             id: undefined,
+            rowKey: row.id,
             indicator: row.name,
             label: row.label,
             interval: 300,
@@ -450,7 +453,8 @@ export default {
           }))
           this.indicatorTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -531,7 +535,8 @@ export default {
             }
           })
         } else {
-          this.$message.error(ps[1].message);
+          // this.$message.error(ps[1].message);
+          this.$errorTip(ps[1].message);
         }
       })
     },
@@ -581,7 +586,8 @@ export default {
             this.toAdd()
           }
         } else {
-          this.$message.error(ps[1].message);
+          // this.$message.error(ps[1].message);
+          this.$errorTip(ps[1].message);
         }
       })
 
@@ -597,17 +603,14 @@ export default {
           this.templateList = res.data.rows
           this.templateOptions = []
           this.templateList && this.templateList.length > 0 && this.templateList.forEach(item => {
-            let label = item.label;
-            if(item.isDefault == true){
-              label = label + "(缺省)";
-            }
             this.templateOptions.push({
-              label: label,
+              label: item.label,
               value: item.id
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -678,7 +681,8 @@ export default {
                 this.mode = 'review'
                 this.getNodeTemplateList()
               } else {
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
               }
             })
           } else {
@@ -692,7 +696,8 @@ export default {
                 this.mode = 'review'
                 this.getNodeTemplateList()
               } else {
-                this.$message.error(res.message)
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
               }
             })
           }
@@ -712,7 +717,8 @@ export default {
           this.selectRulesPage = res.data.rows
           this.selectRulesTableConfig.total = res.data.total
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -763,7 +769,8 @@ export default {
         if(res.status == 200) {
           this.newAlarmRuleColumns = res.data.items
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -777,7 +784,8 @@ export default {
           this.templateChange(this.form.id)
           this.getNodeTemplateList()
         } else {
-          this.$message.error(res.message)
+          // this.$message.error(res.message)
+          this.$errorTip(res.message)
         }
       })
     },
@@ -878,7 +886,8 @@ export default {
               }
               this.alarmRulePage[this.activeIndicator].push(res.data)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -907,10 +916,11 @@ export default {
               this.$refs.resourceTree.setCurrentKey(data.id);
             })
           } else {
-            this.$message({
-              message: '删除失败:' + res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: '删除失败:' + res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -935,7 +945,8 @@ export default {
               this.getNodeTemplateList()
               this.copyVisible = false
             } else {
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
             }
           })
         } else {

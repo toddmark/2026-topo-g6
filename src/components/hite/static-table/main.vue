@@ -40,7 +40,7 @@
         </template>
         <template v-for="(column, index) in config.columns">
           <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template'"
-            v-if="column.hidden != true" :key="index"
+            v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="index"
             :sortable="column.sortable == 'auto' ? true : (column.sortable == false ? false : 'custom')"
             :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"

@@ -20,7 +20,7 @@
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
         :type="propertyType" @change="onPropertyChange"></property-select>
     </el-form-item>
-    <div v-if="this.element.parameters.dataType == 'string' || this.element.parameters.dataType == 'number'">
+    <div v-if="this.element.parameters.dataType == 'STRING' || this.element.parameters.dataType == 'NUMBER'">
       <div class="a-wrapper">
         <a @click="createOption" style="margin-left: 12px; color: #39adff">
           <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
@@ -37,10 +37,10 @@
         </template>
       </hite-static-table>
     </div>
-    <el-form-item v-if="this.element.parameters.dataType == 'enum'" label="枚举标识">
+    <el-form-item v-if="this.element.parameters.dataType == 'ENUM'" label="枚举标识">
       <hite-select v-model="element.parameters.enum" :options="allEnum" @change="changeHandle"></hite-select>
     </el-form-item>
-    <div v-if="this.element.parameters.dataType == 'enum' && this.element.parameters.enum != ''"
+    <div v-if="this.element.parameters.dataType == 'ENUM' && this.element.parameters.enum != ''"
       style="border: 1px solid var(--static-table-wrapper-border-color)">
       <hite-static-table ref="table" :value="enumOptions" :config="tableConfigEnum" readonly>
         <template slot-scope="scope" slot="row">
@@ -175,7 +175,7 @@ export default {
       deep: true,
       immediate: true,
       handler(val) {
-        if (this.element.parameters.dataType == "enum" && val != undefined && val != "") {
+        if (this.element.parameters.dataType == "ENUM" && val != undefined && val != "") {
           this.dictionaryCache = this.$store.getters.dictionaryInfo
           this.enumOptions = []
           for (let k of this.dictionaryCache[val].options) {
@@ -219,7 +219,7 @@ export default {
     },
     createOption() {
       this.default += 1
-      if (this.element.parameters.dataType == 'number') {
+      if (this.element.parameters.dataType == 'NUMBER') {
         this.element.parameters.options.push({ label: "label" + this.default, value: this.default, isSelected: false })
       }
       else {

@@ -53,7 +53,7 @@ export default {
       resourceIdArr: [],
       tempCopyRules: {
         name: [
-          { required: true, message: '请输入面板标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       }
     }
@@ -65,7 +65,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -114,10 +115,11 @@ export default {
               });
               this.dialogCopyVisible = false
             } else {
-              this.$message({
-                message: res.message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: res.message,
+              //   type: 'error'
+              // });
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -163,10 +165,11 @@ export default {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {
@@ -193,10 +196,11 @@ export default {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
           } else {
-            this.$message({
-              message: res.message,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip(res.message)
           }
         })
       }).catch(() => {

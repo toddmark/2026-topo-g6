@@ -1,6 +1,7 @@
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
 import accountService from "@/api/systemSetting/account/accountService";
 import roleService from "@/api/systemSetting/role/roleService";
+import { debounce } from "lodash";
 export default {
   name: 'accountGroupEdit',
   data() {
@@ -26,7 +27,7 @@ export default {
       },
       showAccountWarning: false,
       rules: {
-        name: [{ required: true, message: '请输入账户组名称', trigger: 'blur'  }]
+        name: [{ required: true, message: '不能为空', trigger: 'blur'  }]
       },
 
       //账户selected表      
@@ -118,6 +119,16 @@ export default {
       handler() {
         this.changeShowAccountWarning();
       }
+    },
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     }
   },
   created() {
@@ -130,7 +141,8 @@ export default {
           this.pageAccountAll = res.data.rows
           this.tableConfigAccountAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -140,7 +152,8 @@ export default {
           this.pageRoleAll = res.data.rows
           this.tableConfigRoleAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -154,7 +167,8 @@ export default {
             this.tableAccountSelected.push(res.data[i])
           this.totalCountAccount = this.tableAccountSelected.length
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -168,7 +182,8 @@ export default {
             this.tableRoleSelected.push(res.data[i])
           this.totalCountRole = this.tableRoleSelected.length
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -181,7 +196,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageAccountSelected()
@@ -355,7 +371,8 @@ export default {
           // this.$toPage({ name: "accountGroup", }, true);
           this.getData()
         } else {
-          this.$message.error(res.message)
+          // this.$message.error(res.message)
+          this.$errorTip(res.message)
         }
       })
     },

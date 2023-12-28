@@ -165,7 +165,8 @@ export default {
             }
           } else {
             resolve([])
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }
@@ -232,7 +233,8 @@ export default {
             this.$emit('node-del', data, node)
             this.reload()
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           } 
         })
       }).catch(() => {

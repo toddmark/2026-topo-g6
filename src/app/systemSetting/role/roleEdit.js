@@ -3,6 +3,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import { debounce } from "lodash";
 
 export default {
   name: 'roleEdit',
@@ -37,7 +38,7 @@ export default {
       pageSizeSelected: 10,
 
       dialogTableVisible: false,
-      rules: { name: [{ required: true, message: '请输入角色标识', trigger: 'blur' }] },
+      rules: { name: [{ required: true, message: '不能为空', trigger: 'blur' }] },
 
       multipleSelectionSelected: [],
       tableConfigSelected: {
@@ -97,6 +98,18 @@ export default {
       initialData: null
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.menuRowPermission = rowPermission;
     this.getData()
@@ -136,7 +149,8 @@ export default {
               })
               this.getMenuTree()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
           permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
@@ -147,7 +161,8 @@ export default {
               })
               this.getResourceTree()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
           document.querySelectorAll('.tree-type li').forEach(item => {
@@ -160,7 +175,8 @@ export default {
             }
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -188,7 +204,8 @@ export default {
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -266,7 +283,8 @@ export default {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -415,7 +433,8 @@ export default {
             this.initialData = JSON.stringify(this.form)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
       this.loadPageSelected()
@@ -432,7 +451,8 @@ export default {
           this.totalCountSelected = this.tableAccountSelected.length
 
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -531,7 +551,8 @@ export default {
           // this.$toPage({ name: "role", }, true)
           this.getData()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },

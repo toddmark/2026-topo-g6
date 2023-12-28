@@ -94,8 +94,12 @@
           operation: {
             width: 80,
             actions: [
-              { label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart },
-              { label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart }
+              { label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide:true, validate: (row, index) => {
+                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+              }},
+              { label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide:true, validate: (row, index) => {
+                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+              }}
             ]
           },
           sort: {},
@@ -178,6 +182,7 @@
                         itemName: i.name,
                         label: i.label,
                         unit: i.unit,
+                        dataType: i.dataType,
                         keyValue: currValue?.componentId ,
                         preValue: preValue,
                         lastValue: lastValue,
@@ -216,6 +221,7 @@
                         itemName: i.name,
                         label: i.label,
                         unit: i.unit,
+                        dataType: i.dataType,
                         preValue: preValue,
                         lastValue: lastValue,
                       }
@@ -293,6 +299,7 @@
             itemName: i.name,
             label: i.label,
             unit: i.unit,
+            dataType: i.dataType,
             keyValue: currValue?.componentId ,
             preValue: preValue,
             lastValue: lastValue,

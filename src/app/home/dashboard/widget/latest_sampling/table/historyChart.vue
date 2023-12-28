@@ -154,8 +154,7 @@
               name: this.chartData[leftYAxisIndexs[0]].unit,
               nameLocation: 'end',
               nameTextStyle: {
-                align: 'right',
-                padding: [0, 10, 0, 0],
+                align: 'center',
                 color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               },
               nameGap: 15,
@@ -413,7 +412,8 @@
             };
             this.myChart.setOption(this.options, true)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },
@@ -497,8 +497,7 @@
               name: this.chartData[leftYAxisIndexs[0]].unit,
               nameLocation: 'end',
               nameTextStyle: {
-                align: 'right',
-                padding: [0, 10, 0, 0],
+                align: 'center',
                 color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               },
               nameGap: 15,
@@ -700,7 +699,8 @@
             this.options.seriesData = seriesData
             this.myChart.setOption(this.options, true)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       },

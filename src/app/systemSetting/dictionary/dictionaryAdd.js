@@ -21,10 +21,10 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入字典标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         options: [
-          { required: true, message: '请新增选项', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       dictionaryTotalCount: 0,
@@ -194,7 +194,8 @@ export default {
                 }
               }, true)
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;

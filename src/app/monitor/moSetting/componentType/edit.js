@@ -1,6 +1,7 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import imgSetting from '@/app/components/imgSetting';
 import enumSelect from '@/app/components/enum/select';
+import { debounce } from "lodash";
 
 export default {
   name: 'componentTypeEdit',
@@ -29,7 +30,7 @@ export default {
       propertiesArray: [],
       rules: {
         name: [
-          { required: true, message: '请输入标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         properties: [
           { required: true, validator: validateProperties, trigger: 'change' }
@@ -37,10 +38,10 @@ export default {
       },
       propRules: {
         name: [
-          { required: true, message: '属性标识不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         dataType: [
-          { required: true, message: '请选择数据类型', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },      
       tableConfig: {
@@ -91,6 +92,18 @@ export default {
       initialData: null
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.form.name = this.$route.params.name
     this.getComponentType()
@@ -105,7 +118,8 @@ export default {
           })
           this.propertiesArray = Object.values(this.form.properties)
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -162,7 +176,8 @@ export default {
               // this.$toPage({ name: 'componentType' }, true)
               this.getComponentType()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

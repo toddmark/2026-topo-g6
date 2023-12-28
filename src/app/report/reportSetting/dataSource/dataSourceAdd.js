@@ -23,7 +23,7 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入数据源名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       initialData: null
@@ -99,7 +99,8 @@ export default {
                   }
                 }, true)
               }else{
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {

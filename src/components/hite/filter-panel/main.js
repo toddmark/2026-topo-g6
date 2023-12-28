@@ -1,10 +1,11 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import { dataTool } from 'echarts';
+import params from './params.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
-    resourceMeta
+    resourceMeta,
+    params
   },
   model: {
     prop: 'value',
@@ -28,10 +29,6 @@ export default {
         return []
       },
       required: false
-    },
-    columnType: {
-      type: String,
-      default: 'select'
     },
     levelLimit: {
       type: Number,
@@ -78,43 +75,24 @@ export default {
       return data;
     },
     columnChange(val, data) {
+      console.log(val)
       data.params = null;
+      let $$column = null;
       for (let col of this.columns) {
         let v = col.value;
-        if(col.name != null){
+        if (col.name != null) {
           v = col.name;
         }
         if (v === val) {
-          let type = this.__parseColumnType(col);
-          if (type) {
-            this.$set(data, 'type', type)
-            // if (type === 'enum') {
-            //   this.$set(data, 'enum', col.enum)
-            //   break
-            // } else if (type === 'meta') {
-            //   this.$set(data, 'type', 'meta')
-            //   this.$delete(data, 'enum')
-            //   break
-            // } else if (type === 'IP') {
-            //   this.$set(data, 'type', 'IP')
-            //   this.$delete(data, 'IP')
-            //   break
-            // } else if (type === 'Boolean') {
-            //   this.$set(data, 'type', 'boolean')
-            //   this.$delete(data, 'type')
-            //   this.$delete(data, 'enum')
-            //   break
-            // } else {
-            //   this.$delete(data, 'type')
-            //   this.$delete(data, 'enum')
-            // }
-          } else {
-            // this.$delete(data, 'type')
-            // this.$delete(data, 'enum')
-          }
+          this.__translateColumn(col);
+          $$column = col.$$column;
           break
         }
       }
+      if($$column == null){
+        $$column = {type: "STRING"};
+      }
+      data.$$column = $$column;
     },
     addFilter(data, level) {
       this.cIndex++;
@@ -122,7 +100,7 @@ export default {
       if (data.filters == null) {
         data.filters = [];
       }
-      data.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND", index: index, level: level + 1, filters: [] });
+      data.filters.push({ column: "", comparison: "", params: "", condition: "AND", index: index, level: level + 1, filters: [] , $$column : {type: "STRING"}});
     },
     deleteFilter(node, data) {
       if (this.levelData[data.level].includes(data.index)) {
@@ -146,7 +124,7 @@ export default {
             } else {
               res = res + " " + lastCondition + " " + section;
             }
-            lastCondition = filter.condition == "AND"? "且":"或";
+            lastCondition = filter.condition == "AND" ? "且" : "或";
             let childExpression = this.calExpression(filter.filters, level + 1);
             if (childExpression != "") {
               res = res + " " + lastCondition + " ( " + childExpression + " )";

@@ -35,20 +35,25 @@ export default {
         enable: true,
         ip: "",
         label: "",
+        flag: "",
         level: 1,
         oid: "",
         restoreConfig: {},
         trapType: "",
+        restoreTrapType: "",
+        restoreOid: "",
+        restoreCustom: "",
         version: ""
       },
       oids: [],
+      restoreOids: [],
       ips: [],
       rules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         version: [
-          { required: true, message: '请选择SNMP版本', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         alarmConfig: [
           { validator: validateAlarmConfig, trigger: 'change'  }
@@ -65,6 +70,7 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
+      restoreOidOptions: [],
       showfilterPanel: true,
       status: 200,
       initialData: null
@@ -82,33 +88,36 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
+          this.oidOptions = []
+          this.oids.forEach(p => {
+            this.oidOptions.push({
+              label: p,
+              value: p
+            })
+          })
+          this.restoreOidOptions = []
+          this.restoreOids.forEach(p => {
+            this.restoreOidOptions.push({
+              label: p,
+              value: p
+            })
+          })
           this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
           this.$nextTick(() => {
             this.initialData = JSON.stringify(this.form)
             this.showfilterPanel = true
           })
         } else if(res.status != 404) {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
     goback() {
       this.$toPage({
-        name: 'trapSetting'
+        name: 'logRule'
       }, true)
     },
-    changeOidOptions(param) {
-      if(param != null && param.length > 0) {
-        param.forEach(p => {
-          const index = this.oidOptions.findIndex(po => po.value == p)
-          if(index < 0) {
-            this.oidOptions.push({
-              label: p,
-              value: p
-            })
-          }
-        })
-      }
-    }
   },
 };

@@ -178,7 +178,7 @@
 
     <hite-dialog
       destroy-on-close
-      title="选择账户"
+      title="账户"
       :visible.sync="dialogAccountVisible"
       @close="dialogAccountVisible = false"
       height="80%"
@@ -213,7 +213,7 @@
 
     <hite-dialog
       destroy-on-close
-      title="选择角色"
+      title="角色"
       :visible.sync="dialogRoleVisible"
       @close="dialogRoleVisible = false"
       height="80%"

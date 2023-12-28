@@ -82,7 +82,7 @@ export default {
 
       Object.keys(edgesCollect).forEach(item => {
         if (edgesCollect[item].length > 1) {
-          G6.Util.processParallelEdges(edgesCollect[item]);
+          G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";

@@ -14,7 +14,7 @@
       :model="form"
     >
       <hite-form-item :label="`${title}名称`" prop="fileName">
-        <el-input v-model="form.fileName" class="addnode-input" />
+        <el-input v-model="form.fileName" class="addnode-input" maxlength="8" />
       </hite-form-item>
     </hite-form>
     <span slot="footer" class="dialog-footer">
@@ -36,7 +36,7 @@ export default {
         fileName: "",
       },
       rules: {
-        fileName: [{ required: true, message: "请输入名称", trigger: "blur" }],
+        fileName: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       isEdit: false,
       currentNodeData: null,

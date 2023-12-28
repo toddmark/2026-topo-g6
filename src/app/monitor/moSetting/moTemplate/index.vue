@@ -9,11 +9,16 @@
           <p>没有模板</p>
         </div>
         <div class="right-top">
-          <div class="select-template" v-show="mode === 'review'">
-            <label style="color: var(--basic-font-color);">监控模板</label>
-            <hite-select v-model="form.id" :options="templateOptions" placeholder="请选择"
-              @change="templateChange"></hite-select>
-          </div>
+          <!-- <div class="select-template" v-show="mode === 'review'"> -->
+          <el-select v-model="form.id" v-show="mode === 'review'" placeholder="请选择" style="width:360px" class="hite-select" popper-class="hite-select-popper">
+            <div class="iconfont-star-container" slot="prefix">
+              <i class="iconfont iconfont-star">&#xe699;</i>
+            </div>
+            <el-option v-for="item in templateOptions" :key="item.value" :value="item.value" :label="item.label">
+              <span><i v-show="form.id === item.value" class="iconfont iconfont-star">&#xe699;</i> {{ item.label }}</span>
+            </el-option>
+          </el-select>
+          <!-- </div> -->
           <div class="btns-wrapper">
             <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'"
@@ -24,11 +29,11 @@
               @click="toCopy">复制</hite-button>
             <hite-button key="5" type="primary" v-show="mode == 'review' && form.id != null"
               @click="toEdit">编辑</hite-button>
-            <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
-              @click="setToDefault">设为缺省</hite-button>
+            <!-- <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
+              @click="setToDefault">设为缺省</hite-button> -->
             <hite-button key="7" type="primary" v-show="form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate">删除</hite-button>
-            <resource-count key="8" v-show="form.id != null" :template="form"></resource-count>
+            <resource-count key="8" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
           </div>
         </div>
         <section class="right-flexible-wrapper">
@@ -58,7 +63,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="缺省" prop="isDefault">
-                        <hite-checkbox v-model="form.isDefault" disabled></hite-checkbox>
+                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review'"></hite-checkbox>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -193,7 +198,7 @@
         <hite-button type="primary" @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="新增规则" :visible.sync="dialogNewRuleVisible" width="80%">
+    <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%">
       <div class="dialog-wrapper">
         <div class="container newAlarmRule-container">
           <section class="main-collapse-wrapper">
@@ -237,12 +242,12 @@
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="告警延迟">
-                            <hite-radio-group v-model="form.alarmDelay" :options="delayOptions"></hite-radio-group>
+                            <hite-radio-group v-model="newAlarmRuleForm.alarmDelay" :options="delayOptions"></hite-radio-group>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="恢复延迟">
-                            <hite-radio-group v-model="form.recoverDelay" :options="delayOptions"></hite-radio-group>
+                            <hite-radio-group v-model="newAlarmRuleForm.recoverDelay" :options="delayOptions"></hite-radio-group>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -503,28 +508,23 @@
     color: #FFFFFF;
   }
 }
-</style>
-<style lang="scss">
-.online-cascader {
-  .el-cascader-panel {
-    .el-cascader-menu {
-      .el-cascader-menu__list {
-        .el-cascader-node {
-          padding-left: 20px;
-          padding-right: 20px;
 
-          .el-cascader-node__prefix {
-            left: 3px;
-          }
-
-          .el-cascader-node__label {
-            // padding: 0 10px;
-          }
-        }
-      }
-    }
+.iconfont-star-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  left: 7px;
+}
+::v-deep {
+  .iconfont-star {
+    color: #39ADFF !important;
+    font-size: 16px;
   }
 }
+</style>
+<style lang="scss">
 
 .rule-select {
   .urgency {

@@ -40,13 +40,13 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入姓名', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         idCard: [
           { validator: validateIdCard, trigger: 'blur' }
         ],
         departmentId: [
-          { required: true, message: '请选择部门', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       accountItems: null,
@@ -94,7 +94,8 @@ export default {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -144,7 +145,8 @@ export default {
                 }
               }, true)
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

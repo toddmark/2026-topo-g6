@@ -1,6 +1,7 @@
 import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
 import JDBC from './dsType/JDBC.vue'
 import PERFORMANCE from './dsType/PERFORMANCE.vue'
+import { debounce } from "lodash";
 
 export default {
   name: 'dataSourceEdit',
@@ -23,12 +24,24 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入数据源名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       dsForm: null,
       initialData: null
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.id = this.$route.params.id
@@ -68,7 +81,8 @@ export default {
             this.initialData = JSON.stringify(tempForm)
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -131,7 +145,8 @@ export default {
                 });
                 this.getData()
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           } else {

@@ -128,6 +128,9 @@
         },
         immediate: true,
       },
+    },
+    destroyed() {
+      // this.$store.dispatch('app/setDialog', false);
     }
   };
 </script>

@@ -125,25 +125,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.alarmType == 'trap'">
-                  <hite-col :span="12">
-                    <hite-form-item label="Trap类型" prop="type">
-                      <hite-select
-                        :value="form.alarmValue && form.alarmValue.type"
-                        enum="generic_trap"
-                        disabled
-                      ></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="企业OID" prop="oid">
-                      <hite-input
-                        :value="form.alarmValue && form.alarmValue.oid"
-                        readonly
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
 
                 <hite-row v-if="form.alarmType == 'syslog'">
                   <hite-col :span="12">
@@ -197,13 +178,13 @@
                   >
                   </el-input>
                 </hite-form-item>
-                <hite-form-item label="属性" v-else>
+                <hite-form-item label="" v-else>
                   <hite-static-table
                     ref="indicatorItemTable"
                     :value="indicatorItemPage"
                     :config="indicatorItemTableConfig"
                     key="1"
-                    v-if="form.alarmType !== 'trap'"
+                    v-if="form.alarmType == 'perf'"
                   >
                     <template v-slot:row="data">
                       <span v-if="data.column.name == 'value'">
@@ -222,51 +203,44 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <!-- v-if 不生效，不要修改！！！ -->
             <hite-collapse-item
               title="告警规则"
               name="3"
-              v-show="form.alarmType === 'syslog'"
             >
               <main class="content">
-                <hite-row>
-                  <hite-col :span="24">
-                    <hite-form-item label="告警条件">
-                      <conditionTableVue
-                        :data="form.syslogExpression"
-                        :readonly="true"
-                      />
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-              </main>
-            </hite-collapse-item>
-            <hite-collapse-item
-              title="告警规则"
-              name="3"
-              v-show="form.alarmType !== 'syslog'"
-            >
-              <main class="content">
-                <hite-row>
+                <hite-row v-if="form.alarmType == 'perf'">
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="detectorLabel">
-                      <hite-input
-                        v-model="form.detectorLabel"
-                        readonly="readonly"
-                      ></hite-input>
+                      <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="指标" prop="indicatorLabel">
+                    <hite-form-item label="指标名称" prop="indicatorLabel">
+                      <hite-link :border="true" @click="toMetricsDetail">{{ form.indicatorLabel }}</hite-link>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.alarmType == 'trap' && form.alarmValue && form.alarmValue.version == 'V1'">
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型" prop="type">
+                      <hite-select
+                        :value="form.alarmValue && form.alarmValue.type"
+                        enum="generic_trap"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
                       <hite-input
-                        v-model="form.indicatorLabel"
-                        readonly="readonly"
+                        :value="form.alarmValue && form.alarmValue.oid"
+                        readonly
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.alarmType != 'trap'">
-                  <hite-form-item label="属性条件" prop="detectorExpression">
+                <hite-row v-if="form.alarmType == 'perf'">
+                  <hite-form-item label="参数设置" prop="detectorExpression">
                     <hite-filter-panel
                       v-model="form.detectorExpression"
                       :columns="columns"
@@ -282,8 +256,8 @@
                     ></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
-                <hite-row v-else>
-                  <hite-form-item label="属性条件" prop="detectorExpression">
+                <hite-row v-if="form.alarmType == 'trap'">
+                  <hite-form-item label="参数设置" prop="detectorExpression">
                     <hite-filter-panel
                       :value="form.detectorExpression"
                       :columns="[]"
@@ -300,12 +274,21 @@
                     ></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
+                <hite-row v-if="form.alarmType == 'syslog'">
+                  <hite-col :span="24">
+                    <hite-form-item label="告警条件">
+                      <conditionTableVue
+                        :data="form.syslogExpression"
+                        :readonly="true"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item
               title="历史告警"
               name="4"
-              v-if="form.alarmType != 'trap'"
             >
               <main class="content" style="24px 40px 24px 20px;">
                 <div class="fishbone">
@@ -809,6 +792,11 @@
 
 <style lang="scss" scoped>
 .alarmDetail-container {
+  .input-span {
+    ::v-deep .el-input__inner {
+      cursor: pointer;
+    }
+  }
   .fishbone {
     display: flex;
     justify-content: center;

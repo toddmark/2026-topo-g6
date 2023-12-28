@@ -9,10 +9,33 @@ export default {
     return {
       alarmTreeData: [{
         id: -1,
-        label: '所有告警',
+        label: '性能告警',
+        type: 'perf',
         children: [{
           id: 1,
-          label: '实时告警',
+          label: '当前告警',
+        }, {
+          id: 2,
+          label: '历史告警',
+        }]
+      }, {
+        id: -2,
+        label: 'Trap告警',
+        type: 'trap',
+        children: [{
+          id: 1,
+          label: '当前告警',
+        }, {
+          id: 2,
+          label: '历史告警',
+        }]
+      }, {
+        id: -3,
+        label: 'Syslog告警',
+        type: 'syslog',
+        children: [{
+          id: 1,
+          label: '当前告警',
         }, {
           id: 2,
           label: '历史告警',
@@ -29,9 +52,11 @@ export default {
         fileName: ""
       },
       config: {
-        alarmStatus: null
+        alarmStatus: null,
+        filters: []
       },
       currTreeId: -1,
+      currTreeType: 'perf',
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
@@ -46,16 +71,26 @@ export default {
         columns:[
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "indicatorLabel", label: "指标名称", width:100, type:"router", router: {name: "metricsDetail", params: [{ paramKey: 'selectClass',  key: "resourceClass"} , { paramKey: 'id', key: "indicatorId"}]}},
+          { name: "indicatorLabel", label: "指标名称", width:100, hidden: () => {
+            return this.currTreeType == 'trap'
+          }},
+          { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
+            return this.currTreeType !== 'trap'
+          }},
+          { name: "theme", label: "主题", type:"template", width:180, hidden: () => {
+            return this.currTreeType !== 'trap'
+          }},
           { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
-          { name: "duration", label: "持续时长", width:100, widthFixed: true, search: false, sortable: false },
-          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true},
-          { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true},
-          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, sortable: false, width:100, widthFixed: true}],
+          { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
+          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true, hidden: () => {
+            return this.config.alarmStatus == 'ALARM'
+          }},
+          { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true, hidden: () => {
+            return this.config.alarmStatus == 'ALARM'
+          }}],
         operation:{
-          width: 70,
+          width: 60,
           actions: [
-            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
             {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
@@ -63,75 +98,24 @@ export default {
         },
         sort: { column: 'alarmTime', order: 'desc'},
       },
-      alarmTableConfig: {
-        selectMode: "multi",
-        refresh: {
-          topics: "alarm_change"
-        },
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'resourceLabel' || column.property == 'detectorLabel') {
-            return { color: "#18AFFF"}
-          }
-        },
-        columns:[
-          { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "indicatorLabel", label: "指标名称", width:100, type:"router", router: {name: "metricsDetail", params: [{ paramKey: 'selectClass',  key: "resourceClass"} , { paramKey: 'id', key: "indicatorId"}]}},
-          { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
-          { name: "duration", label: "持续时长", width:125, widthFixed: true, search: false, sortable: false },
-          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, sortable: false, width:120, widthFixed: true}],
-        operation:{
-          width: 70,
-          actions: [
-            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
-            {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm}
-          ]
-        },
-        sort: { column: 'alarmTime',order: 'desc'},
-      },
-      recoverTableConfig: {
-        selectMode: "multi",
-        refresh: {
-          topics: "alarm_change"
-        },
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'resourceLabel' || column.property == 'detectorLabel') {
-            return { color: "#18AFFF"}
-          }
-        },
-        columns:[
-          { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "indicatorLabel", label: "指标名称", width:100, type:"router", router: {name: "metricsDetail", params: [{ paramKey: 'selectClass',  key: "resourceClass"} , { paramKey: 'id', key: "indicatorId"}]}},
-          { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
-          { name: "duration", label: "持续时长", width:100, widthFixed: true, search: false, sortable: false },
-          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true},
-          { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:40},
-          { name: "confirmStatus", label: "确认状态", type:"template", enum: "alarm_confirm_status", search: false, sortable: false, width:100, widthFixed: true}],
-        operation:{
-          width: 55,
-          actions: [
-            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm}
-          ]
-        },
-        sort: { column: 'updatedTime',order: 'desc'},
-      },
       page: [],
       isBeeper: false,
       dialogConfirmVisible: false,
       confirmRules: {
         confirmInfo: [
-          { required: true, message: '请输入确认信息', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
-      fileCategory: 'alarm'
+      fileCategory: 'alarm',
+      showTable: true
     }
 
   },
   computed: {
   },
   created() {
-    this.config.alarmStatus = this.currTreeId === -1? null: this.currTreeId === 1? 'ALARM': 'RECOVER'
+    this.config.alarmStatus = null
+    this.config.filters.push({column: 'alarmType', comparison: "EQ", params: 'perf', condition: "AND"})
     this.initAlarmCount();
   },
   mounted() {
@@ -141,6 +125,7 @@ export default {
   },
   methods: {
     loadPage(config){
+      config.filters = [...config.filters, ...this.config.filters]
       config = {...this.config, ...config}
       alarmService.queryAlarmList(config).then(res => {
         if(res.status == 200) {
@@ -150,16 +135,11 @@ export default {
             })
           }
           this.page = res.data.rows
-          if(this.currTreeId === -1) {
-            this.tableConfig.total = res.data.total
-          } else if(this.currTreeId === 1) {
-            this.alarmTableConfig.total = res.data.total
-          } else {
-            this.recoverTableConfig.total = res.data.total
-          }
+          this.tableConfig.total = res.data.total
           this.isBeeper = true
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -167,20 +147,60 @@ export default {
       // 更新树节点的数量
       alarmService.getAlarmCount().then(res => {
         if(res.status == 200) {
-          this.alarmTreeData[0].label = '所有告警 (' + res.data.sum + ')'
-          this.alarmTreeData[0].children[0].label = '实时告警 (' + res.data.alarmCount + ')'
-          this.alarmTreeData[0].children[1].label = '历史告警 (' + res.data.recoverCount + ')'
+          const data = res.data
+          let perfSum = 0
+          let trapSum = 0
+          let syslogSum = 0
+          if(data && data.length > 0) {
+            data.forEach(d => {
+              if(d.alarmType == 'syslog') {
+                if(d.alarmStatus == 'ALARM') {
+                  this.alarmTreeData[2].children[0].label = '当前告警 (' + d.count + ')'
+                } else {
+                  this.alarmTreeData[2].children[1].label = '历史告警 (' + d.count + ')'
+                }
+                syslogSum += d.count
+              } else if(d.alarmType == 'trap') {
+                if(d.alarmStatus == 'ALARM') {
+                  this.alarmTreeData[1].children[0].label = '当前告警 (' + d.count + ')'
+                } else {
+                  this.alarmTreeData[1].children[1].label = '历史告警 (' + d.count + ')'
+                }
+                trapSum += d.count          
+              } else if(d.alarmType == 'perf') {
+                if(d.alarmStatus == 'ALARM') {
+                  this.alarmTreeData[0].children[0].label = '当前告警 (' + d.count + ')'
+                } else {
+                  this.alarmTreeData[0].children[1].label = '历史告警 (' + d.count + ')'
+                }
+                perfSum += d.count
+              }
+            })
+          }
+          this.alarmTreeData[0].label = '性能告警 (' + perfSum + ')'
+          this.alarmTreeData[1].label = 'Trap告警 (' + trapSum + ')'
+          this.alarmTreeData[2].label = 'Syslog告警 (' + syslogSum + ')'
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
     nodeClick(data,node) {
       this.currTreeId = data.id
-      this.config.alarmStatus = this.currTreeId === -1? null: this.currTreeId === 1? 'ALARM': 'RECOVER'
+      this.config.filters = []
+      if(this.currTreeId < 0) { 
+        this.currTreeType = data.type
+        this.config.filters.push({column: 'alarmType', comparison: "EQ", params: this.currTreeType, condition: "AND"})
+      } else {
+        this.currTreeType = node?.parent?.data?.type
+        this.config.filters.push({column: 'alarmType', comparison: "EQ", params: this.currTreeType, condition: "AND"})
+      }
+      this.config.alarmStatus = this.currTreeId < 0? null: this.currTreeId === 1? 'ALARM': 'RECOVER'
       this.isBeeper = false
+      this.showTable = false
       this.$nextTick(() => {
-        this.$refs.table.reloadData();
+        this.showTable = true
       })
     },
     refreshDuration() {
@@ -188,19 +208,6 @@ export default {
         this.page.forEach(item => {
           item.duration = this.__formatDuration(item.alarmTime, item.recoverTime)
         })
-      }
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
       }
     },
     getConfirmStatusColor(status) {
@@ -258,7 +265,8 @@ export default {
               });
               this.dialogConfirmVisible = false
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             } 
           })
         } else {
@@ -293,7 +301,8 @@ export default {
               type: 'success',
             });
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           } 
         })
       }).catch(() => {
@@ -325,7 +334,8 @@ export default {
             const pos = this.$refs.fileInput.value.lastIndexOf("\\")
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         })
       }

@@ -55,13 +55,13 @@ export default {
       // add form 规则
       addRules: {
         label: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       // edit form规则
       editRules: {
         label: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       // 新增loading
@@ -222,7 +222,8 @@ export default {
           this.treeData = data;
           return this.treeData;
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -244,7 +245,8 @@ export default {
             resolve(res);
           } else {
             reject();
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(reject);
       });
@@ -256,7 +258,8 @@ export default {
           if (res.status === 200) {
             resolve(res.data);
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
             reject();
           }
         }).catch(reject);
@@ -269,7 +272,8 @@ export default {
           if (res.status === 200) {
             resolve(res.data);
           } else {
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
             reject();
           }
         }).catch(reject);
@@ -283,7 +287,8 @@ export default {
             resolve(res);
           } else {
             reject();
-            this.$message.error(res.message);
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
         }).catch(reject);
       });

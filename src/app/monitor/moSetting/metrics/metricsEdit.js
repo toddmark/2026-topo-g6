@@ -2,6 +2,7 @@ import programService from "@/api/monitor/programService";
 import metricsService from '@/api/monitor/metricsService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import enumSelect from '@/app/components/enum/select';
+import { debounce } from "lodash";
 
 export default {
   name: 'metricsEdit',
@@ -25,10 +26,10 @@ export default {
       programData: null,
       rules: {
         name: [
-          { required: true, message: '请输入指标标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         items: [
-          { required: true, message: '请输入指标项', trigger: 'blur'  }
+          { required: true, message: '不能为空', trigger: 'blur'  }
         ]
       },
       tableConfig: {
@@ -102,6 +103,18 @@ export default {
       columnOptions: []
     }
   },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.queryResourceClass = this.$route.params.selectClass
     this.form.id = this.$route.params.id
@@ -120,7 +133,8 @@ export default {
             })
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -213,6 +227,15 @@ export default {
               })
               return false
             }
+            if(val.dataType == 'enum') {
+              if(val.dict == null || val.dict == '') {
+                this.$message({
+                  message: '有枚举值漏选',
+                  type: 'warning',
+                })
+                return false
+              }
+            }
             if(val.label == null || val.label == '') {
               val.label = val.name
             }
@@ -242,7 +265,8 @@ export default {
               // this.$toPage({ name: 'metrics' }, true)
               this.getById()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {

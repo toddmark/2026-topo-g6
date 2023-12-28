@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import { debounce } from "lodash";
 
 export default {
   name: 'trapSettingEdit',
@@ -35,20 +36,25 @@ export default {
         enable: true,
         ip: "",
         label: "",
+        flag: "",
         level: 1,
         oid: "",
         restoreConfig: {},
         trapType: "",
+        restoreTrapType: "",
+        restoreOid: "",
+        restoreCustom: "",
         version: ""
       },
       oids: [],
+      restoreOids: [],
       ips: [],
       rules: {
         label: [
-          { required: true, message: '请输入告警规则', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         version: [
-          { required: true, message: '请选择SNMP版本', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change'  }
         ],
         alarmConfig: [
           { validator: validateAlarmConfig, trigger: 'change'  }
@@ -65,9 +71,22 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
+      restoreOidOptions: [],
       showfilterPanel: true,
       initialData: null
     }
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.id = this.$route.params.id
@@ -80,9 +99,17 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+          this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
           this.oidOptions = []
           this.oids.forEach(p => {
             this.oidOptions.push({
+              label: p,
+              value: p
+            })
+          })
+          this.restoreOidOptions = []
+          this.restoreOids.forEach(p => {
+            this.restoreOidOptions.push({
               label: p,
               value: p
             })
@@ -93,7 +120,8 @@ export default {
             this.showfilterPanel = true
           })
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -115,12 +143,13 @@ export default {
       //   })
       // } else {
         this.$toPage({
-          name: 'trapSetting'
+          name: 'logRule'
         }, true)
       // }
     },
     save() {
       this.form.oid = this.oids?.join(',')
+      this.form.restoreOid = this.restoreOids?.join(',')
       this.form.ip = this.ips?.join(',')
       this.$refs.form.validate((valid) => {
         if (valid) {
@@ -132,7 +161,8 @@ export default {
               });
               this.init()
             } else {
-              this.$message.error(res.message);
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
           })
         } else {
@@ -152,6 +182,19 @@ export default {
           }
         })
       }
-    }
+    },
+    changeRestoreOidOptions(param) {
+      if(param != null && param.length > 0) {
+        param.forEach(p => {
+          const index = this.restoreOidOptions.findIndex(po => po.value == p)
+          if(index < 0) {
+            this.restoreOidOptions.push({
+              label: p,
+              value: p
+            })
+          }
+        })
+      }
+    },
   },
 };

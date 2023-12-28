@@ -24,15 +24,26 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="状态">
-                      <hite-switch
-                        :disabled="true"
-                        v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
-                        active-text="启用"
-                        inactive-text="停用">
-                      </hite-switch>
+                    <hite-form-item label="标记">
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警等级">
+                      <el-radio-group v-model="form.level" class="level-radios">
+                        <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                        <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                        <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                        <el-radio :label="2"><span class="general">警告</span></el-radio>
+                        <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                      </el-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警类型">
+                      <hite-input value="Trap告警" disabled />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -47,17 +58,29 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="告警等级">
-                      <el-radio-group v-model="form.level" class="level-radios">
-                        <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
-                        <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                        <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
-                        <el-radio :label="2"><span class="general">警告</span></el-radio>
-                        <el-radio :label="1"><span class="hint">提示</span></el-radio>
-                      </el-radio-group>
+                    <hite-form-item label="规则状态">
+                      <hite-switch
+                        :disabled="true"
+                        v-model="form.enable"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-text="启用"
+                        inactive-text="停用">
+                      </hite-switch>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
+                    <hite-form-item label="IP" prop="ip">
+                      <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>               
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="告警条件" name="2">
+              <main class="content">
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
                     <hite-form-item label="Trap类型">
@@ -71,17 +94,6 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="24">
-                    <hite-form-item label="IP" prop="ip">
-                      <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-              </main>
-            </hite-collapse-item>
-            <hite-collapse-item title="告警条件" name="2">
-              <main class="content">
-                <hite-row>
                   <hite-form-item label="参数设置" prop="alarmConfig">
                     <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
@@ -90,6 +102,24 @@
             </hite-collapse-item>
             <hite-collapse-item title="恢复条件" name="3">
               <main class="content">
+                <hite-row v-if="form.version == 'V1'">
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型">
+                      <hite-select v-model="form.restoreTrapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="oid">
+                      <hite-select v-model="restoreOids" :options="restoreOidOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changeRestoreOidOptions"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-form-item label="恢复方式" prop="restoreCustom">
+                    <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
+                    <hite-checkbox v-model="form.restoreCustom">自定义</hite-checkbox>
+                  </hite-form-item>
+                </hite-row>
                 <hite-form-item label="恢复条件" prop="restoreConfig">
                   <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                 </hite-form-item>

@@ -164,7 +164,7 @@
                   <el-col :span="12">
                     <span>{{ this.totalPoints }}</span>
                     <span>/</span>
-                    <span>{{ this.device + this.port }}</span>
+                    <span>{{ this.summerPoints }}</span>
                   </el-col>
                 </el-row>
                 <el-row>
@@ -232,6 +232,140 @@
           </hite-collapse>
         </hite-form>
       </section>
+
+      <hite-dialog title="测试" :visible.sync="testLoading" width="60%">
+        <div class="test-result" v-if="testResult">
+          <div class="loading-container">
+            <div class="loading-icon">
+              <hite-lottie :options="lottieOptions" />
+            </div>
+            <div class="loading-text">测试中请稍后...</div>
+          </div>
+        </div>
+        <div class="test-result" v-else>
+          <el-row>
+            <hite-form label-position="right" label-width="120px">
+              <el-col :span="10">
+                <hite-form-item label="总耗时(ms)">
+                  <hite-input
+                    :readonly="true"
+                    v-model="testResultForm.interval"
+                  />
+                </hite-form-item>
+              </el-col>
+              <el-col :span="14">
+                <hite-form-item label="最大CPU使用率(%)">
+                  <el-col :span="4">
+                    <hite-input :readonly="true" v-model="testResultForm.cpu" />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.cpuLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="10">
+                <hite-form-item label="最大进广播包(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inPkt"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inPktLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="14">
+                <hite-form-item label="最大出广播包(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outPkt"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outPktLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="10">
+                <hite-form-item label="最大进丢包数(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inDiscard"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.inDiscardLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="14">
+                <hite-form-item label="最大出丢包数(pps)">
+                  <el-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outDiscard"
+                    />
+                  </el-col>
+                  <el-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.outDiscardLabel"
+                    />
+                  </el-col>
+                </hite-form-item>
+              </el-col>
+
+              <el-col :span="24">
+                <hite-form-item label="未连通设备">
+                  <hite-static-table
+                    :readonly="true"
+                    :value="testResultForm.notConnectorInstance"
+                    :config="testResultTable"
+                  >
+                    <template slot-scope="scope" slot="row">
+                      <div v-if="scope.column.name == 'color'">
+                        <el-color-picker
+                          v-model="scope.row.color"
+                          show-alpha
+                        ></el-color-picker>
+                      </div>
+                    </template>
+                  </hite-static-table>
+                </hite-form-item>
+              </el-col>
+            </hite-form>
+          </el-row>
+        </div>
+        <div slot="footer" class="dialog-footer">
+          <hite-button @click="testLoading = false">取消</hite-button>
+        </div>
+      </hite-dialog>
+
+      <hite-beeper
+        type="websocket"
+        :topics="`storm_test_result`"
+        @beep="listenWebsocket"
+      ></hite-beeper>
     </section>
   </div>
 </template>
@@ -239,6 +373,8 @@
 <script>
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import stormService from "@/api/monitor/netStormSetting.js";
+import { debounce } from "lodash";
+import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 
 export default {
   name: "HportalNetStomAddOrEdit",
@@ -248,10 +384,13 @@ export default {
   created() {},
   data() {
     return {
+      lottieOptions: {
+        jsonData,
+      },
       form: {
         id: null,
         label: "",
-        interval: 0,
+        interval: 5,
         collectorId: null,
         collectorInPkt: 1000,
         inPkt: 1000,
@@ -267,31 +406,69 @@ export default {
         connectedEnable: true,
         stormNodeConfigList: [],
         collectorCount: 0,
-        stormRate: 0,
+        stormRate: 30
       },
+      testResultForm: {},
       preview: false,
       linksTable: [],
       switchAll: false,
+      testLoading: false,
+      testResult: false,
+      testResultTable: {
+        selectMode: "single",
+        columns: [
+          {
+            name: "label",
+            label: "资源名称",
+            width: 40,
+            type: "input",
+            sortable: false,
+          },
+          {
+            name: "ip",
+            label: "IP",
+            width: 40,
+            type: "input",
+            sortable: false,
+          },
+        ],
+      },
+      testBeeperResult: "",
     };
   },
 
   computed: {
     device() {
       const enableDevice = this.linksTable.filter((item) => item.enable);
-      return enableDevice.length;
+      const trueDevice = Array.from(
+        new Set(enableDevice.map((item) => item.resourceId))
+      );
+      return trueDevice.length;
     },
     port() {
-      const enableDevice = this.linksTable.filter((item) => item.enable);
-      const { inPkt, outPkt, inDiscard, outDiscard, cpu } = this.form;
-      return (
-        enableDevice.length *
-        (inPkt + outPkt + inDiscard + outDiscard + cpu + 1 + 1)
+      const enableDevice = this.linksTable.filter(
+        (item) => item.enable && item.port
       );
+      return enableDevice.length;
+    },
+    summerPoints() {
+      return this.device * 2 + this.port * 4 + 1;
     },
     totalPoints() {
-      return Math.round(
-        (this.form.stormRate / 100) * (this.device + this.port)
-      );
+      return Math.round((this.form.stormRate / 100) * this.summerPoints);
+    },
+  },
+
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
 
@@ -308,34 +485,36 @@ export default {
           stormService.getInfo(id).then((res) => {
             if (res.data) {
               this.form = res.data;
-              this.recombineLinksTable(nodeData);
-              const links = this.form.stormNodeConfigList.reduce(
-                (acc, curr) => {
-                  acc[curr.linkId] = curr;
-                  return acc;
-                },
-                {}
-              );
-
-              this.linksTable.map((item) => {
-                const linkIds = Object.keys(links);
-                if (linkIds.includes(item.linkId.toString())) {
-                  if (item.type === "from") {
-                    item.enable = links[item.linkId].fromEnable;
-                  } else {
-                    item.enable = links[item.linkId].toEnable;
-                  }
-                }
-                return item;
-              });
+              this.reRenderLinkTalbe(nodeData);
             }
           });
+        } else {
+          this.reRenderLinkTalbe(nodeData);
         }
       }
     });
   },
 
   methods: {
+    reRenderLinkTalbe(nodeData) {
+      this.recombineLinksTable(nodeData);
+
+      const links = this.form.stormNodeConfigList.reduce((acc, curr) => {
+        acc[curr.resourceId] = curr;
+        return acc;
+      }, {});
+      this.linksTable.map((item) => {
+        const linkIds = Object.keys(links);
+        if (linkIds.includes(item.linkId.toString())) {
+          if (item.type === "from") {
+            item.enable = links[item.linkId].fromEnable;
+          } else {
+            item.enable = links[item.linkId].toEnable;
+          }
+        }
+        return item;
+      });
+    },
     goback() {
       this.$toPage(
         {
@@ -363,14 +542,18 @@ export default {
             );
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
       };
 
       this.form.collectorCount = this.device + this.port;
-      this.form.stormNodeConfigList = this.form.stormNodeConfigList.filter(
-        (item) => item.fromEnable || item.toEnable
-      );
+      this.form.stormNodeConfigList = this.form.stormNodeConfigList
+        .filter((item) => item.fromEnable || item.toEnable)
+        .map((item) => ({
+          ...item,
+          resourceId: item.linkId,
+        }));
       if (this.form.id) {
         stormService.edit(this.form).then((res) => {
           saveCallBack(res);
@@ -383,17 +566,28 @@ export default {
     },
 
     testEvent() {
+      this.testLoading = true;
+      this.testResult = true;
+      this.form.stormNodeConfigList = this.form.stormNodeConfigList.map(
+        (item) => ({
+          ...item,
+          resourceId: item.resourceId || item.linkId,
+        })
+      );
+
+      this.testBeeperResult = Date.now();
+      this.form.topic = `storm_test_result`;
+
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
+          // this.testBeeperResult = res.data;
           this.$message({
             message: res.message,
             type: "success",
           });
         } else {
-          this.$message({
-            message: res.message,
-            type: "warning",
-          });
+          this.testLoading = false;
+          this.$errorTip(res.message);
         }
       });
     },
@@ -412,11 +606,14 @@ export default {
           toPortName,
           fromPortVlan,
           toPortVlan,
+          fromResourceId,
+          toResourceId,
         } = item;
         let tempFromObj = {
           linkId,
           linkLabel,
           resource: fromResourceLabel,
+          resourceId: fromResourceId,
           port: fromPortName,
           vlan: fromPortVlan,
           type: "from",
@@ -425,6 +622,7 @@ export default {
           linkId,
           linkLabel,
           resource: toResourceLabel,
+          resourceId: toResourceId,
           port: toPortName,
           vlan: toPortVlan,
           type: "to",
@@ -438,20 +636,20 @@ export default {
           }
         });
         if (isExist) {
-          if (fromPortId) {
+          if (fromResourceId) {
             tempFromObj.enable = existItem.fromEnable;
             result.push(tempFromObj);
           }
-          if (toPortId) {
+          if (toResourceId) {
             tempToObj.enable = existItem.toEnable;
             result.push(tempToObj);
           }
         } else {
-          if (fromPortId) {
+          if (fromResourceId) {
             tempFromObj.enable = false;
             result.push(tempFromObj);
           }
-          if (toPortId) {
+          if (toResourceId) {
             tempToObj.enable = false;
             result.push(tempToObj);
           }
@@ -492,7 +690,7 @@ export default {
     },
 
     changewitchSingle(val, id, type) {
-      console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type);
+      // console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type);
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
@@ -512,6 +710,10 @@ export default {
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
+      // return {
+      //   rowspan: 1,
+      //   colspan: 1,
+      // };
       if (columnIndex === 0) {
         if (rowIndex % 2 === 0) {
           return {
@@ -524,6 +726,14 @@ export default {
             colspan: 0,
           };
         }
+      }
+    },
+
+    listenWebsocket(val) {
+      this.testResult = false;
+      this.testBeeperResult = "";
+      if (val.storm_test_result.length > 0) {
+        this.testResultForm = JSON.parse(val.storm_test_result[0]);
       }
     },
   },
@@ -551,5 +761,16 @@ export default {
 .detect-info {
   color: var(--basic-font-color);
   margin-right: 15px;
+}
+.loading-icon {
+  margin: 0 auto;
+  width: 100px;
+}
+.loading-text {
+  text-align: center;
+  color: var(--basic-font-color);
+}
+.test-result {
+  padding: 20px;
 }
 </style>

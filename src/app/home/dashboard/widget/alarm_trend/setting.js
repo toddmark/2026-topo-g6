@@ -49,16 +49,16 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '请输入面板名称', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         alarmLevel: [
-          { required: true, message: '请选择告警等级', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         timeRange: [
           { required: true, validator: checkTimeRange, trigger: 'change' }
         ],
         dateTimeRange: [
-          { required: true, message: '请选择自定义时间段', trigger: 'change' }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       timeRangeOptions: [

@@ -1,6 +1,6 @@
 <template>
   <div class="container alarm-container">
-    <left-right-template :leftWidth="180" height="100%" mode="switch">
+    <left-right-template :leftWidth="250" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <div class="tree-wrapper">
           <hite-tree
@@ -8,6 +8,7 @@
             :data="alarmTreeData"
             :props="defaultProps"
             :highlight-current="true"
+            :expand-on-click-node="false"
             node-key="id"
             default-expand-all
             @node-click="nodeClick"
@@ -17,17 +18,20 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" :config="this.currTreeId === -1? tableConfig: this.currTreeId === 1? alarmTableConfig: recoverTableConfig" :page="page" @load="loadPage">
+          <hite-main-table ref="table" :config="tableConfig" v-if="showTable" :page="page" @load="loadPage">
             <template #headers v-if="this.currTreeId != 2">
               <hite-button type="primary" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
-              <div class="level-bg" :class="getLevelStatusColor(data.row.alarmLevel)" v-if="data.column.name === 'alarmLevel'">
-                <hite-enum
-                  :value="data.row.alarmLevel"
-                  enum="monitor_detector_level"
-                ></hite-enum>
-              </div>
+              <hite-enum
+                v-if="data.column.name === 'alarmLevel'"
+                :class="__getAlarmLevelColor(data.row.alarmLevel)"
+                :value="data.row.alarmLevel"
+                enum="monitor_detector_level"
+              ></hite-enum>
+              <template v-if="data.column.name === 'theme'">
+                {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
+              </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a
                   @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"
@@ -103,29 +107,6 @@
 
 <style lang="scss" scoped>
   .alarm-container {
-    .level-bg {
-      display: inline-block;
-      height: 26px;
-      line-height: 26px;
-      padding: 0 16px;
-      border-radius: 2px 2px 2px 2px;
-      text-align: center;
-      &.urgency {
-        background-color: #F84040;
-      }
-      &.senior {
-        background-color: #AC2DE9;
-      }
-      &.lurgency {
-        background-color: #F88240;
-      }
-      &.general {
-        background-color: #F2EB40;
-      }
-      &.hint {
-        background-color: #44B2FF;
-      }
-    }
     .file-list {
       float: right;
       height: 32px;

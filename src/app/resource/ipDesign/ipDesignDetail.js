@@ -35,7 +35,7 @@ export default {
       propertiesArray: [],
       rules: {
         name: [
-          { required: true, message: '请输入标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },      
       tableConfig: {
@@ -83,7 +83,8 @@ export default {
         if(res.status == 200) {
           this.form = res.data
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -191,7 +192,8 @@ export default {
           this.ipDesignForm.range = ''
           this.getIpDesign()
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     }

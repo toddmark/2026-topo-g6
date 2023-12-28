@@ -4,6 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
 import { protocol2Name, isShowTestBtn, snmp2SnmpVersion } from "./utils/config";
+import { debounce } from "lodash";
 
 export default {
   name: 'visitKeyEdit',
@@ -63,13 +64,13 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '请输入凭据标识', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         protocol: [
-          { required: true, message: '请输入协议类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         resourceClass: [
-          { required: true, message: '请选择资源类型', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.username': [
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
@@ -78,7 +79,7 @@ export default {
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
         'parameters.database': [
-          { required: true, message: '请输入数据库', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
@@ -108,11 +109,23 @@ export default {
         }
         else {
           for (var key in res.properties) {
-            this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            if(key != "id" && key != "monitorTemplate" && key != "credential"){
+              this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            }
           }
         }
       }
-    }
+    },
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   methods: {
     getData() {
@@ -128,7 +141,8 @@ export default {
             this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
@@ -172,7 +186,8 @@ export default {
               // this.$toPage({ name: 'visitKey' }, true)
               this.getData()
             } else
-              this.$message.error(res.message)
+              // this.$message.error(res.message)
+              this.$errorTip(res.message)
           })
         } else {
           return false;

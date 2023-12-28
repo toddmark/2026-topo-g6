@@ -13,6 +13,7 @@ export default {
     return {
       root: "",
       form: {
+        label: '',
         community: "",
         flag: 1,
         id: null,
@@ -29,8 +30,8 @@ export default {
       tableConfig: {
         selectMode: false,
         columns: [
-          { name: "key", label: "键", width: 120, sortable: false },
-          { name: "value", label: "值", width: 120, sortable: false },
+          { name: "key", label: "OID", width: 120, sortable: false },
+          { name: "value", label: "当前值", width: 120, sortable: false },
           { name: "description", label: "描述", width: 180, sortable: false }
         ],
         sort: {},
@@ -76,12 +77,14 @@ export default {
                   })
                 }
               } else {
-                this.$message.error(res.message);
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
             })
           }
         } else {
-          this.$message.error(res.message);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
