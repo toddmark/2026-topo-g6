@@ -158,7 +158,7 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeTool">关闭</el-button>
+        <el-button @click="closeTool">关闭</el-button>
         <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
@@ -171,7 +171,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogVisitKeyVisible = false">取消</hite-button>
+        <el-button @click="dialogVisitKeyVisible = false">取消</el-button>
         <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>

@@ -47,7 +47,7 @@
             </div>
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <params v-if="data.$$column != null" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
+              <params :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"
