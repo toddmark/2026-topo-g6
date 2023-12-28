@@ -10,8 +10,14 @@
         </div>
         <div class="right-top">
           <!-- <div class="select-template" v-show="mode === 'review'"> -->
-            <hite-select v-model="form.id" v-show="mode === 'review'" :options="templateOptions" placeholder="请选择" style="width:360px"
-              @change="templateChange"></hite-select>
+          <el-select v-model="form.id" v-show="mode === 'review'" placeholder="请选择" style="width:360px" class="hite-select" popper-class="hite-select-popper">
+            <div class="iconfont-star-container" slot="prefix">
+              <i class="iconfont iconfont-star">&#xe699;</i>
+            </div>
+            <el-option v-for="item in templateOptions" :key="item.value" :value="item.value" :label="item.label">
+              <span><i v-show="form.id === item.value" class="iconfont iconfont-star">&#xe699;</i> {{ item.label }}</span>
+            </el-option>
+          </el-select>
           <!-- </div> -->
           <div class="btns-wrapper">
             <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
@@ -500,6 +506,21 @@
   .hint {
     background: #44B2FF;
     color: #FFFFFF;
+  }
+}
+
+.iconfont-star-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  left: 7px;
+}
+::v-deep {
+  .iconfont-star {
+    color: #39ADFF !important;
+    font-size: 16px;
   }
 }
 </style>
