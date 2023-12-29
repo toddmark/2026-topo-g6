@@ -52,7 +52,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="告警延迟">
                       <!-- <el-input-number v-model="form.alarmDelay" controls-position="right" disabled></el-input-number> -->
-                      <hite--select v-model="form.alarmDelay" :options="delayOptions" disabled></hite-select>
+                      <hite-select v-model="form.alarmDelay" :options="delayOptions" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
