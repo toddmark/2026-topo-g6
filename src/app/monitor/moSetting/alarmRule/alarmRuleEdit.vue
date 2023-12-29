@@ -50,12 +50,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警延迟">
-                      <hite-radio-group v-model="form.alarmDelay" :options="delayOptions"></hite-radio-group>
+                      <hite-select v-model="form.alarmDelay" :options="delayOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="恢复延迟">
-                      <hite-radio-group v-model="form.recoverDelay" :options="delayOptions"></hite-radio-group>
+                      <hite-select v-model="form.recoverDelay" :options="delayOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

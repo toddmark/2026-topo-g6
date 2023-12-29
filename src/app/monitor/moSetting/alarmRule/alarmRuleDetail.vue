@@ -52,13 +52,13 @@
                   <hite-col :span="12">
                     <hite-form-item label="告警延迟">
                       <!-- <el-input-number v-model="form.alarmDelay" controls-position="right" disabled></el-input-number> -->
-                      <hite-radio-group v-model="form.alarmDelay" :options="delayOptions" disabled></hite-radio-group>
+                      <hite--select v-model="form.alarmDelay" :options="delayOptions" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="恢复延迟" prop="recoverDelay">
                       <!-- <el-input-number v-model="form.recoverDelay" controls-position="right" disabled></el-input-number> -->
-                      <hite-radio-group v-model="form.recoverDelay" :options="delayOptions" disabled></hite-radio-group>
+                      <hite-select v-model="form.recoverDelay" :options="delayOptions" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

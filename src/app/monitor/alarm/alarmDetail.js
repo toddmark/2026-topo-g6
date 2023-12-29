@@ -83,7 +83,7 @@ export default {
           { name: "keyValue", label: "键值", width: 80, hidden: () => {
             return !this.isCollectionType
           }},
-          { name: "value", label: "当前值", type: 'template', width: 100 }
+          { name: "value", label: "采集值", type: 'template', width: 100 }
         ],
         operation: {
           width: 80,
