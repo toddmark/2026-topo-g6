@@ -63,12 +63,13 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="保存时间(天)" prop="validity">
-                <el-input-number
+                <!-- <el-input-number
                   v-model="form.validity"
                   :min="7"
                   :max="300"
                   controls-position="right"
-                ></el-input-number>
+                ></el-input-number> -->
+                <hite-select v-model="form.validity" enum="monitor_syslog_validity"></hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>

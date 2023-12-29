@@ -41,7 +41,7 @@
             <hite-col :span="12">
               <hite-form-item label="保存时间" prop="validity">
                 <!-- <el-input-number v-model="form.validity" :min="7" :max="300" controls-position="right"></el-input-number> -->
-                <hite-radio-group v-model="form.validity" enum="monitor_trap_validity"></hite-radio-group>
+                <hite-select v-model="form.validity" enum="monitor_trap_validity"></hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
