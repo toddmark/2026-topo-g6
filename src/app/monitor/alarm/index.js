@@ -77,7 +77,7 @@ export default {
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
             return this.currTreeType !== 'trap'
           }},
-          { name: "theme", label: "主题", type:"template", width:180, hidden: () => {
+          { name: "theme", label: "主题", type:"template", width:180, search: false, sortable: false, hidden: () => {
             return this.currTreeType !== 'trap'
           }},
           { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
