@@ -168,7 +168,7 @@ export default {
   }
 
   .empty {
-    padding-bottom: 60px;
+    padding-bottom: 36px;
   }
 
   ::v-deep {

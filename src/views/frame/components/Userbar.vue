@@ -669,6 +669,7 @@ div.helper-center-dialog__userbar {
     .el-dialog__title {
       line-height: 36px;
       font-weight: 600;
+      font-size: 14px;
     }
 
     .el-dialog__headerbtn {

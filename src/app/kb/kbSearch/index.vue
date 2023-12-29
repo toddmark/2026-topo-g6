@@ -73,6 +73,9 @@
             flex: 1;
             padding: 0 24px;
             max-height: unset;
+            .empty {
+              padding-bottom: 84px;
+            }
           }
         }
       }
