@@ -184,11 +184,17 @@ Vue.mixin({
       }
     },
     $closeOthers() {
+      // console.log(this.$store.state.tagsView.visitedViews);
+      let arr = [];
       for (let routeInfo of this.$store.state.tagsView.visitedViews) {
         if (this.$route.fullPath !== routeInfo.fullPath) {
-          this.__deleteCache(routeInfo);
+          arr.push({name: routeInfo.name, path: routeInfo.path});
         }
       }
+      for(let rt of arr){
+        this.__deleteCache(rt);
+      }
+      
     },
     $updateVisitedView(view) {
       this.$store.dispatch("tagsView/updateVisitedView", view);
@@ -208,6 +214,7 @@ Vue.mixin({
       for (let i = 0; i < vvs.length; i++) {
         if (vvs[i].path === rt.path) {
           vvs.splice(i, 1);
+          console.log("delete vvs:" + rt.path);
           break;
         }
       }
@@ -215,6 +222,7 @@ Vue.mixin({
       for (let i = 0; i < cvs.length; i++) {
         if (cvs[i] === rt.name) {
           cvs.splice(i, 1)
+          console.log("delete cvs:" + rt.name);
           break
         }
       }
@@ -252,7 +260,7 @@ Vue.mixin({
         }
         cache[key].componentInstance.$destroy() // 执行组件的destory钩子函数
         delete cache[key];
-        console.log("cache deleted")
+        console.log("cache deleted" + path)
       }
     },
     $getSessionInfo(name) {
