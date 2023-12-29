@@ -84,7 +84,7 @@
         </hite-form-item> -->
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="cancelDialogAdd">取消</hite-button>
+        <el-button @click="cancelDialogAdd">取消</el-button>
         <hite-button type="primary" @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
       </div>
     </hite-dialog>
