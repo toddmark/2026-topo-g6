@@ -308,5 +308,10 @@ export default {
     },
   },
   computed: {
+    pageSize() {
+      const pageSize = this.config.pageSize || this.$$pageSizes[0];
+      
+      return pageSize;
+    }
   }
 }
