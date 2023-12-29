@@ -72,7 +72,7 @@
                   <hite-col :span="12" v-if="form.timeRange === 'custom'">
                     <div class="no-label-item">
                       <el-date-picker
-                        v-model="form.dateTimeRange"
+                        v-model="dateTimeRange"
                         type="datetimerange"
                         range-separator="至"
                         start-placeholder="开始日期"

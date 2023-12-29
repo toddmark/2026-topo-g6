@@ -4,6 +4,7 @@ import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceService from "@/api/cmdb/resourceService.js";
 import enumSelect from '@/app/components/enum/select';
 import indicatorItemCascader from '@/app/home/dashboard/widget/performance/components/indicatorItemCascader.vue'
+import { min } from 'lodash';
 
 export default {
   name: 'widgetSetting',
@@ -69,6 +70,7 @@ export default {
     }
 
     return {
+      dateTimeRange: [],
       id: null,
       localData: JSON.parse(JSON.stringify(this.data)),
       root: "",
@@ -80,7 +82,8 @@ export default {
         frequency: -1,
         timeRange: '1',
         fewHours: 1,
-        dateTimeRange: null,
+        dateTimeRange: [],
+        pk: null,
         indicatorPageSelected: []
       },
       rules: {
@@ -121,8 +124,16 @@ export default {
         resourceId: null
       },
       pickerOptions: {
-        disabledDate(time) {
-          return time.getTime() > Date.now();
+        onPick: ({ maxDate, minDate }) => {
+          this.pk = minDate;
+        },
+        disabledDate: (time) => {
+          if(!this.pk == null){
+            return false;
+          } else if ((time - this.pk) > 3 * 24 * 60 * 60 * 1000) {
+            return true;
+          }
+          return false;
         },
       },
       resource: {
