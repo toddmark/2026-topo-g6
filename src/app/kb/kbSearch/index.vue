@@ -9,17 +9,17 @@
 <script src="./index"></script>
 <style lang="scss" scoped>
 .kb-search {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100%;
   background: url(/static/images/knowledge-bg.png) no-repeat;
   background-size: cover;
+  overflow: hidden;
 
   .help-center-wrapper {
-    height: 100%;
+    position: relative;
+    top: 8.5%;
+    margin: 0 auto;
     width: 59%;
-    height: 83%;
+    max-height: 83%;
     min-width: 500px;
     max-width: 1000px;
     background: var(--knowledge-search-bg-color);
@@ -62,10 +62,15 @@
       overflow: hidden;
       .el-tabs__content {
         flex: 1;
+        display: flex;
+        flex-direction: column;
         .el-tab-pane {
-          height: 100%;
+          flex: 1;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
           .help-center-content {
-            height: 100%;
+            flex: 1;
             padding: 0 24px;
             max-height: unset;
           }
