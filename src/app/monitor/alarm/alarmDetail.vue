@@ -81,7 +81,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="持续时长" prop="duration">
                       <hite-input
-                        v-model="form.duration"
+                        :value="form.duration"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -270,310 +270,93 @@
             <hite-collapse-item
               title="历史告警"
               name="4"
+              class="fishbone-collapse-item"
+              v-if="form.alarmType == 'perf'"
             >
-              <main class="content" style="24px 40px 24px 20px;">
+              <main class="fishbone-box">
                 <div class="fishbone">
-                  <div class="fishbone-tail" style="width: 86px; height: 100px">
-                    <svg-icon
-                      icon-class="fishbone-tail"
-                      style="width: 100%; height: 100%"
-                    />
-                  </div>
-                  <div class="fishbone-body">
-                    <div class="fishbone-thorn-wrapper">
-                      <div class="fishbone-thorn bottom-thorn bottom-thorn1">
-                        <svg-icon
-                          icon-class="fishbone-bottom-thorn"
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 2
-                          "
-                        >
-                          <div
-                            class="msg-text-date"
-                            v-if="
-                              form.historyAlarmList &&
-                              form.historyAlarmList.length >= 1
-                            "
-                            @click="
-                              $router.push({
-                                name: 'alarmHistoryPage',
-                                params: {
-                                  resourceId: form.resourceId,
-                                  detectorId: form.detectorId,
-                                },
-                              })
-                            "
-                          >
-                            <a class="more-recover">更多</a>
-                          </div>
+                  <svg-icon
+                    :icon-class="$$theme == 'dark'? 'fishbone-body-dark': 'fishbone-body-light'"
+                    style="width: 1241px; height: 353px;"
+                  />
+                  <svg-icon
+                    :icon-class="$$theme == 'dark'? 'fishbone-add-kb-dark': 'fishbone-add-kb-light'"
+                    class="fishbone-add-kb"
+                    style="width: 40px; height: 40px;"
+                  />
+                  <svg-icon
+                    :icon-class="$$theme == 'dark'? 'fishbone-kb-search-dark': 'fishbone-kb-search-light'"
+                    class="fishbone-kb-search"
+                    style="width: 52px; height: 52px;"
+                  />
+                  
+                  <a
+                    @click="$toPage({name: 'alarmHistoryPage', params: { resourceId: form.resourceId, detectorId: form.detectorId, }})"
+                    style="color:#39ADFF"
+                    class="to-more-page"
+                    v-if="showMore"
+                  >
+                    更多
+                  </a>
+  
+                  <template v-for="(item, index) in fishboneData">
+                    <div class="fishbone-data-item fishbone-data-item-top" :style="'left: ' + item.left + 'px'" :key="item.id" v-if="index % 2 == 0">
+                      <div class="fishbone-data-item-text">
+                        <div class="fishbone-data-item-text-icon">
+                          <svg-icon
+                            :icon-class="$$theme == 'dark'? 'fishbone-text-dark': 'fishbone-text-light'"
+                            class="fishbone-text"
+                            style="width: 194px; height: 36px;"
+                          />
                         </div>
+                        <div :class="['fishbone-data-item-text-content', { 'current': item.isCurrent }]" @click="goDetail(item)">{{ formatterTime(item.alarmTime) }}</div>
                       </div>
-                      <div class="fishbone-thorn top-thorn top-thorn1">
+                      <div class="fishbone-data-item-line">
                         <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 7 &&
-                            form.historyAlarmList[6].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-top-thorn'
-                          "
-                          style="width: 100%; height: 100%"
+                          icon-class="fishbone-line-top"
+                          class="fishbone-line-top"
+                          style="width: 38px; height: 67px;"
                         />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 7
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[6].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[6])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[6].alarmTime)
-                            }}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="fishbone-thorn bottom-thorn bottom-thorn2">
-                        <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 6 &&
-                            form.historyAlarmList[5].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-bottom-thorn'
-                          "
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 6
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[5].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[5])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[5].alarmTime)
-                            }}
-                          </div>
-                        </div>
-                      </div>
-                      <div class="fishbone-thorn top-thorn top-thorn2">
-                        <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 5 &&
-                            form.historyAlarmList[4].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-top-thorn'
-                          "
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 5
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[4].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[4])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[4].alarmTime)
-                            }}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="fishbone-thorn bottom-thorn bottom-thorn3">
-                        <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 4 &&
-                            form.historyAlarmList[3].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-bottom-thorn'
-                          "
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 4
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[3].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[3])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[3].alarmTime)
-                            }}
-                          </div>
-                        </div>
-                      </div>
-                      <div class="fishbone-thorn top-thorn top-thorn3">
-                        <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 3 &&
-                            form.historyAlarmList[2].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-top-thorn'
-                          "
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 3
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[2].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[2])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[2].alarmTime)
-                            }}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="fishbone-thorn bottom-thorn bottom-thorn4">
-                        <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 2 &&
-                            form.historyAlarmList[1].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-bottom-thorn'
-                          "
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 2
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[1].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[1])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[1].alarmTime)
-                            }}
-                          </div>
-                        </div>
-                      </div>
-                      <div class="fishbone-thorn top-thorn top-thorn4">
-                        <svg-icon
-                          :icon-class="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 1 &&
-                            form.historyAlarmList[0].id == form.id
-                              ? 'fishbone-top-thorn-current'
-                              : 'fishbone-top-thorn'
-                          "
-                          style="width: 100%; height: 100%"
-                        />
-                        <div
-                          class="msg-text"
-                          v-if="
-                            form.historyAlarmList &&
-                            form.historyAlarmList.length >= 1
-                          "
-                        >
-                          <div
-                            :class="[
-                              'msg-text-date',
-                              {
-                                'current-msg-text-date':
-                                  form.historyAlarmList[0].id == form.id,
-                              },
-                            ]"
-                            @click="alarmClick(form.historyAlarmList[0])"
-                          >
-                            {{
-                              formatterTime(form.historyAlarmList[0].alarmTime)
-                            }}
-                          </div>
+                        <div class="fishbone-line-unrecover-div" v-if="item.alarmStatus == 'ALARM'">
+                          <svg-icon
+                            icon-class="fishbone-line-unrecover"
+                            class="fishbone-line-unrecover"
+                            style="width: 20px; height: 20px;"
+                          />
                         </div>
                       </div>
                     </div>
-                    <svg-icon
-                      icon-class="fishbone-body"
-                      style="
-                        width: calc(100% + 15px);
-                        height: 100%;
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                      "
-                    />
-                  </div>
-                  <div
-                    class="fishbone-head"
-                    style="width: 139px; height: 152px"
-                  >
-                    <svg-icon
-                      icon-class="fishbone-head"
-                      style="width: 100%; height: 100%"
-                    />
+                    <div class="fishbone-data-item fishbone-data-item-bottom" :style="'left: ' + item.left + 'px'" :key="item.id" v-else>
+                      <div class="fishbone-data-item-line">
+                        <svg-icon
+                          icon-class="fishbone-line-bottom"
+                          class="fishbone-line-bottom"
+                          style="width: 37px; height: 67px;"
+                        />
+                        <div class="fishbone-line-unrecover-div" v-if="item.alarmStatus == 'ALARM'">
+                          <svg-icon
+                            icon-class="fishbone-line-unrecover"
+                            class="fishbone-line-unrecover"
+                            style="width: 20px; height: 20px;"
+                          />
+                        </div>
+                      </div>
+                      <div class="fishbone-data-item-text">
+                        <div class="fishbone-data-item-text-icon">
+                          <svg-icon
+                            :icon-class="$$theme == 'dark'? 'fishbone-text-dark': 'fishbone-text-light'"
+                            class="fishbone-text"
+                            style="width: 194px; height: 36px;"
+                          />
+                        </div>
+                        <div :class="['fishbone-data-item-text-content', { 'current': item.isCurrent }]" @click="goDetail(item)">{{ formatterTime(item.alarmTime) }}</div>
+                      </div>
+                    </div>
+                  </template>
+                  <div class="more-symbol-wrapper" v-if="showMore">
+                    <div class="more-symbol"></div>
+                    <div class="more-symbol"></div>
+                    <div class="more-symbol"></div>
                   </div>
                 </div>
               </main>
@@ -773,102 +556,165 @@
 
 <style lang="scss" scoped>
 .alarmDetail-container {
+  .main-collapse-wrapper {
+    .main-content {
+      .hite-collapse {
+        .el-collapse-item {
+          min-width: 1260px;
+          &.fishbone-collapse-item {
+            ::v-deep .el-collapse-item__content {
+              padding-bottom: 0;
+            }
+            .fishbone-box {
+              height: 351px;
+              .fishbone {
+                width: 1268px;
+                height: 351px;
+                margin: 0 auto;
+                overflow-y: hidden;
+                position: relative;
+                .fishbone-add-kb {
+                  position: absolute;
+                  top: 133px;
+                  right: 55px;
+                  cursor: pointer;
+                }
+                .fishbone-kb-search {
+                  position: absolute;
+                  top: 79px;
+                  right: 10px;
+                  cursor: pointer;
+                }
+
+                .fishbone-data-item {
+                  width: 192px;
+                  position: absolute;
+                  .fishbone-data-item-text {
+                    position: relative;
+                    .fishbone-data-item-text-icon {
+                      width: 194px;
+                      height: 36px;
+                    }
+                    .fishbone-data-item-text-content {
+                      position: absolute;
+                      left: 0;
+                      top: 50%;
+                      transform: translateY(-50%);
+                      width: 194px;
+                      height: 22px;
+                      font-size: 14px;
+                      font-weight: 400;
+                      color: #39ADFF;
+                      line-height: 22px;
+                      text-align: center;
+                      cursor: pointer;
+                      &.current {
+                        color: var(--basic-font-color);
+                        cursor: default;
+                      }
+                    }
+                  }
+                  .fishbone-line-unrecover-div {
+                    position: absolute;
+                    width: 20px;
+                    height: 20px;
+                    animation: wheel-rotate 2s linear infinite;
+                  }
+                  
+                  &.fishbone-data-item-top {
+                    top: 70px;
+                    .fishbone-data-item-line {
+                      width: 38px;
+                      height: 67px;
+                      margin-left: 94px;
+                      margin-top: -1px;
+                      position: relative;
+                      .fishbone-line-unrecover-div {
+                        bottom: -3px;
+                        right: -4px;
+                        // bottom: 0;
+                        // right: 0;
+                        // transform: translate(3.9px, 3px);
+                        // transform: translate(100%, -100%);
+                      }
+                    }
+                    .fishbone-data-item-text {
+                      margin-top: 1px;
+                    }
+                  }
+                  &.fishbone-data-item-bottom {
+                    top: 160px;
+                    .fishbone-data-item-line {
+                      width: 37px;
+                      height: 67px;
+                      margin-left: 96px;
+                      position: relative;
+                      .fishbone-line-unrecover-div {
+                        top: -4px;
+                        right: -3px;
+                        // top: 0;
+                        // right: 0;
+                        // transform: translate(3.5px, -3.5px);
+                        // transform: translate(100%, -100%);
+                      }
+                    }
+                    .fishbone-data-item-text {
+                      margin-top: -1px;
+                    }
+                  }
+               
+                }
+                .more-symbol-wrapper {
+                  position: absolute;
+                  top: 163.5px;
+                  left: 298px;
+                  color: #656565;
+                  display: flex;
+                  justify-content: flex-start;
+                  align-items: center;
+                  .more-symbol {
+                    width: 4px;
+                    height: 4px;
+                    box-sizing: content-box;
+                    background: #656565;
+                    // border-radius: 0px 0px 0px 0px;
+                    border-radius: 50%;
+                    border: 1px solid #E9ECF1;
+                    &:nth-child(n + 2) {
+                      margin-left: 3px;
+                    }
+                  }
+                }
+                .to-more-page {
+                  position: absolute;
+                  top: 155px;
+                  left: 108px;
+                  font-size: 14px;
+                  font-weight: 400;
+                }
+              }
+            }
+
+            @keyframes wheel-rotate {
+              from {
+                transform: rotate(0);
+              }
+              to {
+                transform: rotate(360deg);
+              }
+              
+            }
+          }
+        }
+      }
+    }
+  }
   .input-span {
     ::v-deep .el-input__inner {
       cursor: pointer;
     }
   }
-  .fishbone {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-left: 120px;
-    margin-right: 100px;
-    height: 314px;
-    .fishbone-body {
-      position: relative;
-      flex: 1;
-      height: 4px;
-      padding-right: 106px;
-      transform: translateX(-1px);
-      .more-recover {
-        position: absolute;
-        right: 27px;
-        bottom: 4px;
-        height: 22px;
-        font-size: 14px;
-        font-weight: 400;
-        color: #39adff;
-        line-height: 22px;
-      }
-      .fishbone-thorn-wrapper {
-        margin-left: -30px;
-        position: relative;
-        height: 4px;
-        .fishbone-thorn {
-          position: absolute;
-          width: 56px;
-          height: 130px;
-        }
-        .msg-text {
-          position: absolute;
-          left: 50%;
-          transform: translateX(-50%);
-          color: var(--basic-font-color);
-          white-space: nowrap;
-          .msg-text-date {
-            font-size: 14px;
-            font-weight: 400;
-            height: 22px;
-            line-height: 22px;
-            color: #39adff;
-            cursor: pointer;
-            &.current-msg-text-date {
-              color: var(--basic-font-color);
-              cursor: default;
-            }
-          }
-        }
-        .top-thorn {
-          bottom: 4px;
-          .msg-text {
-            top: -22px;
-          }
-        }
-        .bottom-thorn {
-          top: 4px;
-          transform: translateX(-18px);
-          .msg-text {
-            bottom: -22px;
-          }
-        }
-        .top-thorn1 {
-          right: 75%;
-        }
-        .top-thorn2 {
-          right: 50%;
-        }
-        .top-thorn3 {
-          right: 25%;
-        }
-        .top-thorn4 {
-          right: 0%;
-        }
-        .bottom-thorn1 {
-          right: 75%;
-        }
-        .bottom-thorn2 {
-          right: 50%;
-        }
-        .bottom-thorn3 {
-          right: 25%;
-        }
-        .bottom-thorn4 {
-          right: 0%;
-        }
-      }
-    }
-  }
+  
   .msg-container {
     padding: 24px 92px;
     .left-msg-container {

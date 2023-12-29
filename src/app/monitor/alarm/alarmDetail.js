@@ -122,7 +122,9 @@ export default {
       variableList: [],
       syslogLevel,
       syslogType,
-      isCollectionType: false
+      isCollectionType: false,
+      fishboneData: [],
+      showMore: false
     }
   },
   created() {
@@ -135,6 +137,67 @@ export default {
       alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
+          this.fishboneData = []
+          if(this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
+            const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
+            if(index < 0) { // 当前告警不在historyAlarmList中，说明后面产生的告警多于8条
+              this.showMore = true
+              for(let i = 0; i < 7; i++) {
+                const item = this.form.historyAlarmList[i]
+                this.fishboneData.push({
+                  id: item.id,
+                  isCurrent: false,
+                  alarmTime: item.alarmTime,
+                  alarmStatus: item.alarmStatus,
+                  left: 0
+                })
+              }
+              this.fishboneData.push({
+                id: this.form.id,
+                isCurrent: true,
+                alarmTime: this.form.alarmTime,
+                alarmStatus: this.form.alarmStatus,
+                left: 0
+              })
+            } else if(index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
+              this.showMore = false
+              this.fishboneData.push({
+                id: this.form.id,
+                isCurrent: true,
+                alarmTime: this.form.alarmTime,
+                alarmStatus: this.form.alarmStatus,
+                left: 0
+              })
+            } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
+              this.showMore = false
+              for(let i = 0; i < index; i ++) {
+                const item = this.form.historyAlarmList[i]
+                this.fishboneData.push({
+                  id: item.id,
+                  isCurrent: false,
+                  alarmTime: item.alarmTime,
+                  alarmStatus: item.alarmStatus,
+                  left: 0
+                })
+              }
+              this.fishboneData.push({
+                id: this.form.id,
+                isCurrent: true,
+                alarmTime: this.form.alarmTime,
+                alarmStatus: this.form.alarmStatus,
+                left: 0
+              })
+            }
+          } else {
+            this.showMore = false
+            this.fishboneData.push({
+              id: this.form.id,
+              isCurrent: true,
+              alarmTime: this.form.alarmTime,
+              alarmStatus: this.form.alarmStatus,
+              left: 0
+            })
+          }
           try {
             this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
             this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
@@ -181,6 +244,7 @@ export default {
           if (this.form.alarmType === 'syslog') {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
+          this.ensureLineLeftPosition()
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -426,5 +490,109 @@ export default {
         }
       })
     },
+    goDetail(item) {
+      if(item.isCurrent) {
+        return
+      }
+      this.$toPage({
+        name: 'alarmDetail',
+        params: {
+          id: item.id
+        }
+      })
+    },
+    ensureLineLeftPosition() {
+      const fishboneLen = this.fishboneData.length
+      for(let i = 0; i < fishboneLen; i++) {
+        const item = this.fishboneData[i]
+        if(fishboneLen == 1) {
+          item.left = 542 - 60
+        } else if(fishboneLen == 2) {
+          if(i == 0) {
+            item.left = 640 - 60
+          } else if(i == 1) {
+            item.left = 444 - 60
+          }
+        } else if(fishboneLen == 3) {
+          if(i == 0) {
+            item.left = 798 - 60
+          } else if(i == 1) {
+            item.left = 602 - 60
+          } else if(i == 2) {
+            item.left = 406 - 60
+          }
+        } else if(fishboneLen == 4) {
+          if(i == 0) {
+            item.left = 836 - 60
+          } else if(i == 1) {
+            item.left = 640 - 60
+          } else if(i == 2) {
+            item.left = 444 - 60
+          } else if(i == 3) {
+            item.left = 248 - 60
+          }
+        } else if(fishboneLen == 5) {
+          if(i == 0) {
+            item.left = 1029 - 60
+          } else if(i == 1) {
+            item.left = 820 - 60
+          } else if(i == 2) {
+            item.left = 612 - 60
+          } else if(i == 3) {
+            item.left = 405 - 60
+          } else if(i == 4) {
+            item.left = 197 - 60
+          }
+        } else if(fishboneLen == 6) {
+          if(i == 0) {
+            item.left = 1028 - 60
+          } else if(i == 1) {
+            item.left = 857 - 60
+          } else if(i == 2) {
+            item.left = 685 - 60
+          } else if(i == 3) {
+            item.left = 515 - 60
+          } else if(i == 4) {
+            item.left = 343 - 60
+          } else if(i == 5) {
+            item.left = 172 - 60
+          }
+        } else if(fishboneLen == 7) {
+          if(i == 0) {
+            item.left = 1031 - 60
+          } else if(i == 1) {
+            item.left = 887 - 60
+          } else if(i == 2) {
+            item.left = 745 - 60
+          } else if(i == 3) {
+            item.left = 601 - 60
+          } else if(i == 4) {
+            item.left = 459 - 60
+          } else if(i == 5) {
+            item.left = 316 - 60
+          } else if(i == 6) {
+            item.left = 172 - 60
+          }
+        } else if(fishboneLen == 8) {
+          if(i == 0) {
+            item.left = 1032 - 60
+          } else if(i == 1) {
+            item.left = 908 - 60
+          } else if(i == 2) {
+            item.left = 792 - 60
+          } else if(i == 3) {
+            item.left = 664 - 60
+          } else if(i == 4) {
+            item.left = 541 - 60
+          } else if(i == 5) {
+            item.left = 416 - 60
+          } else if(i == 6) {
+            item.left = 296 - 60
+          } else if(i == 7) {
+            item.left = 170 - 60
+          }
+        }
+      }
+    }
   },
 };
