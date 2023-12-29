@@ -46,7 +46,7 @@
                                 </hite-col>
                                 <hite-col :span="12" class="avater-col">
                                   <hite-row>
-                                    <hite-form-item label="类型图标">
+                                    <hite-form-item label="图标">
                                       <div class="avater">
                                         <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
                                           :category="'meta.' + meta.name" :auto-commit="true">
