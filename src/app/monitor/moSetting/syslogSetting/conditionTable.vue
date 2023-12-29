@@ -75,8 +75,11 @@ export default {
     };
   },
   watch: {
-    data(newVal) {
-      this.tableData = newVal;
+    data: {
+      handler(newVal) {
+        this.tableData = newVal;
+      },
+      immediate: true,
     },
   },
 
