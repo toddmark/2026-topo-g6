@@ -13,7 +13,7 @@
     <el-input ref="reference" type="text" class="input-box" readonly v-if="showText">
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
-          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end">
+          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
             <div class="append-icon">
               <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
             </div>
@@ -29,12 +29,12 @@
                   <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
                 </div>
                 <div class="dropdown-menu-main-body">
-                  <hite-ip ref="begin" v-model="add.begin" @enter="enterClick"></hite-ip>
+                  <hite-ip ref="begin" v-model="add.begin"></hite-ip>
                   <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
                   <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                       :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
                   <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'" @enter="enterClick"></hite-ip>
+                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
                 </div>
               </div>
             </el-dropdown-menu>
@@ -42,7 +42,7 @@
         <!-- </div> -->
       </template>
     </el-input>
-    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end">
+    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
       <div class="dropdown-icon">
         <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
       </div>
@@ -138,7 +138,9 @@ export default {
       add: {
         begin: "",
         end: end,
-        mode: this.defaultMode
+        mode: this.defaultMode,
+        // 记录上次选择的mode
+        lastSelectedMode: this.defaultMode,
       },
       options: options,
       inputWidth: 0,
@@ -292,11 +294,33 @@ export default {
       this.confirmAdd();
     },
     handleModeTabClick() {
-      // 目的是利用再显示重新渲染dropdown的位置
+      // 重复点击同一个tab，不会触发重新渲染
+      if (this.add.lastSelectedMode === this.add.mode) return;
+
+      this.add.lastSelectedMode = this.add.mode;
+      // // 目的是利用再显示重新渲染dropdown的位置
       this.$refs.drop.hide();
       setTimeout(() => {
         this.$refs.drop.show();
       }, 200);
+    },
+    handleEnterKeyDown(e) {
+      const key = e.keyCode
+      
+      // keycode of enter key
+      if (key === 13) {
+        this.confirmAdd();
+      }
+    },
+    handleDDVisibleChange(val) {
+      // 显示时监听按下enter，隐藏时移除
+      if (val) {
+        this._handleEnterKeyDown = this.handleEnterKeyDown.bind(this);
+        document.addEventListener("keydown", this._handleEnterKeyDown);
+      } else {
+        document.removeEventListener("keydown", this._handleEnterKeyDown);
+        this._handleEnterKeyDown = null;
+      }
     },
   }
 };
