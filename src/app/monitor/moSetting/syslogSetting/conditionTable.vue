@@ -23,6 +23,7 @@
       <el-table-column label="比较符" width="140">
         <template slot-scope="scope">
           <el-select
+            class="hite-select" popper-class="hite-select-popper" 
             :disabled="readonly"
             v-model="scope.row.comparison"
             @change="changeData"
@@ -45,6 +46,7 @@
       <el-table-column label="关联条件" width="90">
         <template slot-scope="scope">
           <el-select
+            class="hite-select" popper-class="hite-select-popper"
             :disabled="readonly"
             v-model="scope.row.condition"
             @change="changeData"
