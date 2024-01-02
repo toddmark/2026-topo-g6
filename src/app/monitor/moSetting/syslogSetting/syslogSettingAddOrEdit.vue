@@ -150,7 +150,7 @@
               v-if="form.alarmCondition.length > 0"
             >
               <main class="content">
-                <hite-form-item label="恢复条件" prop="restoreConfig">
+                <hite-form-item label="参数设置" prop="restoreConfig">
                   <conditionTableVue
                     :data="form.restoreCondition"
                     @change="
