@@ -1,9 +1,7 @@
 <template>
-  <el-col v-show="!localHidden" style="min-height: 33px;">
-    <el-col v-if="depth > 10" class="blank_pad">
-      <div class="blank">表单嵌套深度超过10, 不予显示</div>
-    </el-col>
-    <el-col v-else>
+  <div v-show="!localHidden" style="min-height: 33px;">
+    <div class="blank" v-if="depth > 10">表单嵌套深度超过10, 不予显示</div>
+    <template v-else>
       <component v-if="isGroup" :is="view" v-model="currentValue" :data="currentValue" :element="element" :form="form"
         :temp="temp" :mode="mode" :depth="depth" :in-sight="inSight" :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus"
         @blur="onBlur" @change="onChange" @dirty="onDirty" ref="viewpad">
@@ -17,8 +15,8 @@
         :form="form" :temp="temp" :mode="mode" :depth="depth" :in-sight="inSight" :hidden="localHidden" :readonly="localReadonly"
         @focus="onFocus" @blur="onBlur" @change="onChange" @dirty="onDirty" ref="viewpad">
       </component>
-    </el-col>
-  </el-col>
+    </template>
+  </div>
 </template>
 
 <script src="./view.js">

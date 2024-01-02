@@ -510,8 +510,8 @@
               },
               legend: {
                 type: 'scroll',
-                right: 150,
-                // padding: [2, 50],
+                // right: 150,
+                padding: [5, 180],
                 show: true,
                 data: legendData,
                 textStyle: {

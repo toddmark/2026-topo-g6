@@ -958,6 +958,15 @@
         }
       }
     }
+    &.header-center {
+      .el-tabs__nav-scroll {
+        text-align: center;
+      }
+      .el-tabs__nav {
+        float: none;
+        display: inline-block;
+      }
+    }
   }
 }
 
