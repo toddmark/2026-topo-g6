@@ -30,36 +30,14 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="状态">
-                      <hite-switch
-                        v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
-                        active-text="启用"
-                        inactive-text="停用"
-                        :disabled="true || preview"
-                      >
-                      </hite-switch>
-                    </hite-form-item>
+                    <el-row>
+                      <hite-form-item label="标记" prop="flag">
+                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                      </hite-form-item>
+                    </el-row>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="Syslog等级" prop="protocol">
-                      <hite-select
-                        v-model="form.level"
-                        first
-                        :disabled="preview"
-                      >
-                        <el-option
-                          v-for="(item, index) in syslogLevel"
-                          :label="item"
-                          :key="index"
-                          :value="index"
-                        />
-                      </hite-select>
-                    </hite-form-item>
-                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级">
                       <el-radio-group
@@ -85,6 +63,42 @@
                       </el-radio-group>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警类型" prop="alarmType">
+                      <hite-input value="Syslog告警" disabled />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="Syslog等级" prop="protocol">
+                      <hite-select
+                        v-model="form.level"
+                        first
+                        :disabled="preview"
+                      >
+                        <el-option
+                          v-for="(item, index) in syslogLevel"
+                          :label="item"
+                          :key="index"
+                          :value="index"
+                        />
+                      </hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则状态">
+                      <hite-switch
+                        v-model="form.enable"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-text="启用"
+                        inactive-text="停用"
+                        :disabled="true || preview"
+                      >
+                      </hite-switch>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
@@ -105,7 +119,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="IP" prop="ip">
+                    <hite-form-item label="管理IP" prop="ip">
                       <hite-ip-range
                         v-model="ips"
                         :multiple="true"
@@ -171,6 +185,7 @@ export default {
         alarmCondition: [],
         enable: true,
         ip: "",
+        flag: "1",
         label: "",
         level: 0,
         type: 0,
