@@ -133,7 +133,7 @@
             <hite-collapse-item title="告警条件" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-form-item label="告警条件" prop="alarmCondition">
+                  <hite-form-item label="参数设置" prop="alarmCondition">
                     <conditionTableVue
                       :data="form.alarmCondition"
                       @change="
