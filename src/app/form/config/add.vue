@@ -91,24 +91,24 @@
     .el-form.content-form.el-form--label-right {
     margin-top:20px;
     .el-tabs.el-tabs--top.el-tabs--border-card {
-      background: transparent;
-      border: 1px solid transparent;
+    //   background: transparent;
+    //   border: 1px solid transparent;
       background: #2c303b;
-      border-radius: 0 0 8px 8px;
-      ::v-deep .el-tabs__header { 
-        border-radius: 0 0 8px 8px;     
-        &.is-top {
-          background-color: transparent;
-          border-radius: 0 0 8px 8px;
-          border-bottom: 1px solid #3d4355;
-        }
-        .el-tabs__item  {
-          &.is-active {
-            background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
-            border: none;
-          }
-        }
-      }
+    //   border-radius: 0 0 8px 8px;
+    //   ::v-deep .el-tabs__header { 
+    //     border-radius: 0 0 8px 8px;     
+    //     &.is-top {
+    //       background-color: transparent;
+    //       border-radius: 0 0 8px 8px;
+    //       border-bottom: 1px solid #3d4355;
+    //     }
+    //     .el-tabs__item  {
+    //       &.is-active {
+    //         background: linear-gradient(90deg, rgba(40,117,207,0.3) 0%, rgba(40,117,207,0.5) 100%);
+    //         border: none;
+    //       }
+    //     }
+    //   }
     }
   }
   }

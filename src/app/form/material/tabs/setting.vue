@@ -3,12 +3,16 @@
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
         </el-form-item>
-    <el-form-item label="权限">
-      <el-checkbox v-model="element.readonly">只读</el-checkbox>
-      <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
-    </el-form-item>
+        <el-form-item label="权限">
+          <el-checkbox v-model="element.readonly">只读</el-checkbox>
+          <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
+        </el-form-item>
         <el-form-item label="描述">
           <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
+        </el-form-item>
+        <el-form-item label="标签风格">
+          <hite-radio-group v-model="element.parameters.type" :options="[{value:'default', label:'基础'},{value:'card',label:'选项卡'},{value:'border-card',label:'卡片化'}]">
+          </hite-radio-group>
         </el-form-item>
         <el-form-item label="标签位置">
             <hite-radio-group v-model="element.parameters.position" :options="[{value:'top',label:'顶部'},{value:'left',label:'左侧'}]">

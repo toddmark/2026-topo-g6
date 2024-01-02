@@ -1,5 +1,5 @@
 <template>
-  <el-tabs v-model="ac" :tab-position="tabPosition" type="card" class="tabs-setting">
+  <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card'? 'card': element.parameters.type == 'border-card'? 'border-card': undefined" :class="['tabs-setting', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
     <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
       <form-tab-drag :value="value" :element="child" :form="form" @select="onSelect">
       </form-tab-drag>

@@ -7,7 +7,8 @@ const material = {
 
   data: {
     parameters: {
-      position: "top"
+      position: "top",
+      type: "default"
     },
     style: {
     },

@@ -79,44 +79,44 @@
     margin-right: -8px;
   }
   .el-form.content-form.el-form--label-right {
-    // margin-top: 20px;
+  //   // margin-top: 20px;
 
     .el-tabs.el-tabs--top.el-tabs--border-card {
-      background: transparent;
-      border: 0 none;
+  //     background: transparent;
+  //     border: 0 none;
       background: #2c303b;
-      border-radius: 0 0 4px 4px;
+  //     border-radius: 0 0 4px 4px;
 
-      ::v-deep .el-tabs__header {
-        &.is-top {
-          background-color: transparent;
-          border-bottom: 1px solid #3d4355;
-        }
-        .el-tabs__nav-scroll {
-          padding-left: 8px;
-          padding-right: 8px;
-        }
+  //     ::v-deep .el-tabs__header {
+  //       &.is-top {
+  //         background-color: transparent;
+  //         border-bottom: 1px solid #3d4355;
+  //       }
+  //       .el-tabs__nav-scroll {
+  //         padding-left: 8px;
+  //         padding-right: 8px;
+  //       }
 
-        .el-tabs__item {
-          background: #21242C;
-          padding: 0 16px;
-          border: 1px solid #3d4355;
-          margin-top: 0;
-          &:first-child {
-            border-top-left-radius: 4px;
-          }
-          &:last-child {
-            border-top-right-radius: 4px;
-          }
-          &.is-active {
-            background: #2C303B;
-            border-bottom: 1px solid #2C303B;
-          }
-        }
-      }
-      ::v-deep .el-tabs__content {
-        padding: 0;
-      }
+  //       .el-tabs__item {
+  //         background: #21242C;
+  //         padding: 0 16px;
+  //         border: 1px solid #3d4355;
+  //         margin-top: 0;
+  //         &:first-child {
+  //           border-top-left-radius: 4px;
+  //         }
+  //         &:last-child {
+  //           border-top-right-radius: 4px;
+  //         }
+  //         &.is-active {
+  //           background: #2C303B;
+  //           border-bottom: 1px solid #2C303B;
+  //         }
+  //       }
+  //     }
+  //     ::v-deep .el-tabs__content {
+  //       padding: 0;
+  //     }
     }
   }
 }
