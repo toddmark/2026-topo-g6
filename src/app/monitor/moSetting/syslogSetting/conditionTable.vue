@@ -68,7 +68,7 @@
       </el-table-column>
     </el-table>
     
-    <footer class="filter-panel-footer">
+    <footer class="condition-table-footer">
       <p>表达式：{{ expressionShow }}</p>
     </footer>
   </div>
@@ -146,4 +146,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.condition-table-footer {
+  color: var(--text-color);
+}
 </style>
