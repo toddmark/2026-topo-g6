@@ -21,7 +21,7 @@
             <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
               <div class="dropdown-menu-main">
                 <div class="dropdown-menu-main-header">
-                  <el-tabs v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
+                  <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
                     <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
                       <span class="tab-label" slot="label">{{ opt.label }}</span>
                     </el-tab-pane>
@@ -50,7 +50,7 @@
       <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
         <div class="dropdown-menu-main">
           <div class="dropdown-menu-main-header">
-            <el-tabs v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleTabClick">
+            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleTabClick">
               <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
                 <span class="tab-label" slot="label">{{ opt.label }}</span>
               </el-tab-pane>
@@ -145,6 +145,8 @@ export default {
       options: options,
       inputWidth: 0,
       initialInputHeight: 0,
+      // tabs是否展示过
+      ifHasBeenShown: false,
     }
   },
   created() {
@@ -313,6 +315,7 @@ export default {
       }
     },
     handleDDVisibleChange(val) {
+      this.ifHasBeenShown = true;
       // 显示时监听按下enter，隐藏时移除
       if (val) {
         this._handleEnterKeyDown = this.handleEnterKeyDown.bind(this);
