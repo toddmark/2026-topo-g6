@@ -189,6 +189,7 @@ export default {
     nodeClick(data,node) {
       this.currTreeId = data.id
       this.config.filters = []
+      this.tableConfig.pageNum = 1
       if(this.currTreeId < 0) { 
         this.currTreeType = data.type
         this.config.filters.push({column: 'alarmType', comparison: "EQ", params: this.currTreeType, condition: "AND"})

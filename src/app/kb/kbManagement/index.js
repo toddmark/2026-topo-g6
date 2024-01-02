@@ -71,6 +71,7 @@ export default {
         this.$nextTick(() => {
           if (this.$refs.table) {
             this.$refs.table.search.mode = "keywords";
+            this.tableConfig.pageNum = 1
             this.$refs.table.reloadData();
           }
         });

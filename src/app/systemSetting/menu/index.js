@@ -261,7 +261,6 @@ export default {
         children: []
       }
       e.cancelBubble = true
-      this.toAdd = true
       //将新增的节点的父节点浅拷贝给tempData
       this.tempData = data
     },
@@ -315,6 +314,7 @@ export default {
           //确定当前新增的node在树中的具体位置是this.tempData的子节点
           this.tempData.children.push(this.tempForm)
           this.dialogAddVisible = false
+          this.toAdd = true
           this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
         } else {
           return false
@@ -325,8 +325,7 @@ export default {
     dialogDel() {
       this.dialogAddVisible = false
       //显示新建界面且有界面信息栏目
-      this.isSelectNodeLeaf = true
-      this.toAdd = true
+      // this.isSelectNodeLeaf = true
     },
     //下面删除节点的子函数,看看子节点的删除项有没有系统
     checkChsIsSysType(nodeData, checkObj) {

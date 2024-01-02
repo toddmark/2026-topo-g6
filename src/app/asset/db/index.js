@@ -18,7 +18,7 @@ export default {
           let tree = res.data[0];
           this.metaTree = tree.children;
           this.currentNode = this.metaTree[0];
-          this.getRuleOptions()
+          this.$refs.resourceTable && this.getRuleOptions()
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.currentNode.name);
           });
@@ -102,7 +102,8 @@ export default {
     },
     metaChange(data) {
       this.currentNode = data;
-      this.getRuleOptions()
+      this.tableConfig.pageNum = 1
+      this.$refs.resourceTable && this.getRuleOptions()
     },
     typeChange(v) {
       this.$refs.resourceTable.reloadData()
@@ -273,7 +274,7 @@ export default {
                 let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
                 tableConfig.refresh = { topics: "meta_object_asset_change" };
                 this.tableConfig = tableConfig;
-                this.$refs.table.reloadData()
+                this.$refs.table && this.$refs.table.reloadData()
               }
             }).catch(err => {
               console.log(err);

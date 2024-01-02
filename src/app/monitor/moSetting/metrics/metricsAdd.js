@@ -22,10 +22,10 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '指标标识不能为空', trigger: 'blur' }
         ],
         items: [
-          { required: true, message: '不能为空', trigger: 'blur'  }
+          { required: true, message: '指标项至少填写一项', trigger: 'blur'  }
         ]
       },
       tableConfig: {
@@ -111,21 +111,35 @@ export default {
           var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
-              message: '标识必须为英文、下划线或数字',
+              message: '指标标识必须为英文、下划线或数字',
               type: 'warning',
             })
             return false
           }
           if (this.form.name != '' && /^\d/.test(this.form.name)) {
             this.$message({
-              message: '标识不能以数字开头',
+              message: '指标标识不能以数字开头',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.form.name != '' && /^\_/.test(this.form.name)) {
+            this.$message({
+              message: '指标标识不能以下划线开头',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.form.name != '' && (this.form.name.length < 3 || this.form.name.length > 20)) {
+            this.$message({
+              message: '指标标识长度3-20个字符',
               type: 'warning',
             })
             return false
           }
           if (this.form.items.length == 0) {
             this.$message({
-              message: '请填写至少一个选项',
+              message: '请填写至少一个指标项',
               type: 'warning',
             });
             return false;
@@ -171,6 +185,28 @@ export default {
                 })
                 return false
               }
+            }
+
+            if (val.name != '' && !numRe.test(val.name)) {
+              this.$message({
+                message: '指标项标识必须为英文、下划线或数字',
+                type: 'warning',
+              })
+              return false
+            }
+            if (val.name != '' && /^\d/.test(val.name)) {
+              this.$message({
+                message: '指标项标识不能以数字开头',
+                type: 'warning',
+              })
+              return false
+            }
+            if (val.name != '' && /^\_/.test(val.name)) {
+              this.$message({
+                message: '指标项标识不能以下划线开头',
+                type: 'warning',
+              })
+              return false
             }
             if(val.label == null || val.label == '') {
               val.label = val.name

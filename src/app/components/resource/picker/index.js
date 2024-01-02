@@ -281,8 +281,10 @@ export default {
       
       console.log(this.value);
       if(this.value != null){
-        if(Array.isArray(this.value) && this.value.length > 0){
-          filters.push(this.__newFilter("id", "N_I", this.value));
+        if(Array.isArray(this.value)){
+          if( this.value.length > 0){
+            filters.push(this.__newFilter("id", "N_I", this.value));
+          }
         }else{
           filters.push(this.__newFilter("id", "N_I", [this.value]));
         }

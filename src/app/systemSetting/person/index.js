@@ -54,6 +54,7 @@ export default {
     methods: {
       getOrgPersons(data) {
         this.config.departmentId = [data.id]
+        this.tableConfig.pageNum = 1
         this.$refs.table.reloadData();
       },
       getPersonList(config) {
