@@ -28,7 +28,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" :config="currLevel == 2? typeTableConfig: currLevel == 3? ruleTableConfig: tableConfig" :page="page" @load="loadPage">
+          <hite-main-table ref="table" :config="tableConfig" :page="page" @load="loadPage">
             <template #headers>
               <hite-button type="primary" permission="report:record:del" @click="batchDelReportItems">删除</hite-button>
             </template>
