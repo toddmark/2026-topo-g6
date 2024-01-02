@@ -46,7 +46,7 @@
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item label="标记" prop="flag">
-                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                        <hite-select v-model="editForm.flag" enum="system_flag" disabled></hite-select>
                       </hite-form-item>
                     </el-col>
                   </el-row>
@@ -75,7 +75,7 @@
           <hite-input v-model="addForm.label" maxlength="50" placeholder="请输入"></hite-input>
         </hite-form-item>
         <!-- <hite-form-item label="标记" prop="flag">
-          <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+          <hite-select v-model="addForm.flag" enum="system_flag" disabled></hite-select>
         </hite-form-item>
         <hite-form-item label="描述" prop="description">
           <hite-input type="textarea" :rows="2" v-model="addForm.description" maxlength="500"
