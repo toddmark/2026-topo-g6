@@ -180,6 +180,7 @@ export default {
       this.ipRange = ipRange
       this.config.ipRange = this.ipRange
       this.config.partitionId = id
+      this.tableConfig.pageNum = 1
       this.getIpDesign()
       this.$refs.table.reloadData()
     },
