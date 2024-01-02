@@ -52,7 +52,7 @@
         >
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="启用">
+              <hite-form-item label="接收状态">
                 <hite-switch
                   v-model="form.enable"
                   active-color="#13ce66"
@@ -69,7 +69,7 @@
                   :max="300"
                   controls-position="right"
                 ></el-input-number> -->
-                <hite-select v-model="form.validity" enum="monitor_syslog_validity"></hite-select>
+                <hite-radio-group v-model="form.validity" class="radio-group-validity" enum="monitor_syslog_validity" />
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -88,7 +88,7 @@
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="IP" prop="ip">
+            <hite-form-item label="管理IP" prop="ip">
               <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
             </hite-form-item>
           </hite-row>
@@ -144,7 +144,7 @@
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="关键字筛选">
+            <hite-form-item label="筛选条件">
               <conditionTableVue
                 @change="changeCondition"
                 :data="form.conditions"
@@ -252,12 +252,15 @@ export default {
       dialogReceiveVisible: false,
       form: {
         enable: false,
-        validity: 0,
+        // 保存时间字段使用枚举值（枚举项：1周、1个月<默认>、3个月）
+        validity: 31,
         port: "",
         ip: "",
         config: {},
-        level: [],
-        type: "",
+        // 等级默认勾选第一排4个
+        level: syslogLevel.slice(0, 4).map((item, index) => index.toString()),
+        // 类型默认全部勾选
+        type: syslogType.map((item, index) => index.toString()),
         conditions: [],
       },
       ports: [],
@@ -271,7 +274,7 @@ export default {
       typeOptions: syslogType,
       levelOptions: syslogLevel,
       allLevel: false,
-      allType: false,
+      allType: true,
     };
   },
   created() {
@@ -551,6 +554,15 @@ export default {
 };
 </script>
 
+<style lang="scss" scoped>
+::v-deep {
+  .radio-group-validity {
+    .el-radio {
+      margin-right: 24px;
+    }
+  }
+}
+</style>
 <style lang="scss">
 .trapSetting-container {
   .urgency {
