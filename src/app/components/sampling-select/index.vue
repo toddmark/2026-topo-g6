@@ -1,8 +1,8 @@
 <template>
   <el-select v-model="currentValue" filterable placeholder="请选择" :disabled="disabled" class="sampling-select">
     <el-option v-for="item in items" :key="item.value" :label="item.label" :value="item.value">
-      <span style="float: left">{{ item.label }}</span>
-      <span style="float: right;">{{ item.description }}</span>
+      <!-- <span style="float: left">{{ item.label }}</span>
+      <span style="float: right;">{{ item.description }}</span> -->
     </el-option>
   </el-select>
 </template>
