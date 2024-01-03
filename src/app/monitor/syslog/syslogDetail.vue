@@ -83,9 +83,9 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="日志" name="2">
+            <hite-collapse-item title="日志信息" name="2">
               <main class="content">
-                <hite-form-item label="日志" prop="properties">
+                <hite-form-item label="日志内容" prop="properties">
                   <el-input
                     type="textarea"
                     :rows="2"
