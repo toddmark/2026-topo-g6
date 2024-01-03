@@ -330,14 +330,14 @@ aside {
         }
         .caret-wrapper {
           position: absolute;
-          right: 0;
+          right: 2px;
           top: 50%;
           transform: translateY(-50%);
         }
       }
       &.is-sortable {
         .cell {
-          padding-right: 24px;
+          padding-right: 26px;
         }
       }
     }

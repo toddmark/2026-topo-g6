@@ -83,7 +83,7 @@ export default {
           this.indicatorOptions = []
           const indicatorList = res.data.rows
           if(indicatorList && indicatorList.length > 0) {
-            this.indicatorOptions = indicatorList.map(i => ({
+            this.indicatorOptions = indicatorList.filter(ic => ic.items && ic.items.length > 0 && ic.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').length > 0).map(i => ({
               label: '[' + i.label + ']',
               value: i[this.indicatorKey],
               params: i,
