@@ -72,7 +72,7 @@ export default {
       const edgesCollect = {};
       edges.forEach((edge, i) => {
         const model = edge;
-        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("");
+        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("-");
         if (edgesCollect[key]) {
           edgesCollect[key].push(edge)
         } else {
@@ -288,7 +288,7 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        console.log("🚀 ~ graph.on ~ item:", item)
+        console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
 
         if (this.$refs["topoTool"].isEdit) {

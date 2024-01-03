@@ -154,8 +154,8 @@ const edgesToServer = (g6EdgesData) => {
       tempLine.shape = type;
     }
 
-    if (type === "quadratic") {
-      tempLine.shape = "quadratic";
+    if (type === "topo-quadratic") {
+      tempLine.shape = "topo-quadratic";
     }
     result.push(tempLine);
   })

@@ -975,6 +975,7 @@ export default {
       console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
+    // !abandon
     autoConnectEdge(resourceId, nodeId) {
       const currentResource = this.graph
         .getNodes()

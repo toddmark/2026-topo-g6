@@ -915,7 +915,7 @@ export default {
       position: relative;
       display: inline-block;
       width: 25%;
-      height: 7px;
+      height: 8px;
       &:after {
         content: "";
         display: block;
@@ -923,7 +923,7 @@ export default {
         height: 8px;
         background-color: #eee;
         position: absolute;
-        top: -1px;
+        top: 0px;
         right: -3px;
         border-radius: 50%;
         z-index: 1;
@@ -946,6 +946,7 @@ export default {
 
     .urgency {
       position: absolute;
+
       top: 8px;
       right: -40px;
       background-color: #f84040;
@@ -961,7 +962,7 @@ export default {
       top: 7px;
       width: 25%;
       background: #e5e7ec;
-      height: 7px;
+      height: 8px;
       border-radius: 4px;
     }
   }
