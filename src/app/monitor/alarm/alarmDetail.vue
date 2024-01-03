@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button type="primary" @click="popConfirmAlarm"
-          >确认告警</hite-button
+          >留言</hite-button
         >
         <hite-button
           type="primary"
@@ -361,7 +361,7 @@
                 </div>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="确认信息" name="5">
+            <hite-collapse-item title="留言信息" name="5">
               <main
                 class="msg-container"
                 v-if="form.confirmDataList && form.confirmDataList.length > 0"
@@ -499,7 +499,7 @@
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
         </hite-form-item>
-        <hite-form-item label="确认信息" prop="confirmInfo">
+        <hite-form-item label="留言信息" prop="confirmInfo">
           <hite-input
             v-model="confirmForm.confirmInfo"
             placeholder="请输入"
