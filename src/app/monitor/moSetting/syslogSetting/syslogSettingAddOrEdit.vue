@@ -136,6 +136,7 @@
                   <hite-form-item label="参数设置" prop="alarmCondition">
                     <conditionTableVue
                       :data="form.alarmCondition"
+                      :readonly="preview"
                       @change="
                         (data) => changeCondition('alarmCondition', data)
                       "
@@ -150,9 +151,14 @@
               v-if="form.alarmCondition.length > 0"
             >
               <main class="content">
+                <hite-form-item label="恢复方式" prop="restoreCustom">
+                  <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
+                  <hite-checkbox v-model="form.restoreCustom" :disabled="preview">自定义</hite-checkbox>
+                </hite-form-item>
                 <hite-form-item label="参数设置" prop="restoreConfig">
                   <conditionTableVue
                     :data="form.restoreCondition"
+                    :readonly="preview"
                     @change="
                       (data) => changeCondition('restoreCondition', data)
                     "
@@ -186,6 +192,7 @@ export default {
         enable: true,
         ip: "",
         flag: "1",
+        restoreCustom: "",
         label: "",
         level: 0,
         type: 0,
