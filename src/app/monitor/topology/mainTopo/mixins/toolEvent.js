@@ -42,6 +42,7 @@ export default {
             }).then(() => {
               this.save();
             }).catch(res => {
+              this.changeCurrentTopo(this.currentTopoId);
             })
             this.unSaveChange = false;
           }
@@ -120,8 +121,9 @@ export default {
         case "snapshot":
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
+          const finalBgcolor = this.config?.backgroundSet?.color || bgColor;
           this.graph.downloadFullImage(this.graphTitle, "image/png", {
-            backgroundColor: bgColor,
+            backgroundColor: finalBgcolor,
             padding: [15, 15, 15, 15],
           });
           break;
@@ -254,6 +256,12 @@ export default {
           break;
         case "nodeLabel":
           this.config.nodeLabelType = value;
+
+          if (value === 'none') {
+            this.graph.getNodes()?.forEach(item => {
+              item.update({ showLabel: false })
+            });
+          }
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":

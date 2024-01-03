@@ -514,13 +514,13 @@
       "name": "stormSettingEdit",
       "path": "stormSettingEdit/:id",
       "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
-      "title": "编辑Syslog告警规则"
+      "title": "编辑风暴监测规则"
     },
     {
       "name": "stormSettingPreview",
       "path": "stormSettingPreview/:id",
       "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
-      "title": "Syslog告警规则详情"
+      "title": "风暴监测规则详情"
     }
   ],
   "netStorm": [
@@ -528,7 +528,7 @@
       "name": "netStormDetail",
       "path": "netStormDetail/:id",
       "url": "monitor/netStorm/detail.vue",
-      "title": "Syslog告警规则详情"
+      "title": "风暴检测详情"
     }
   ]
 }

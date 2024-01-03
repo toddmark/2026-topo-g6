@@ -49,6 +49,7 @@ const TopoNode = (options) => {
               }
             }
           }
+
           if (type === 'options') {
             color = option?.color || '#66bc57';
           }
@@ -90,6 +91,25 @@ const TopoNode = (options) => {
           name: 'node-rect-shape',
           draggable: true,
         });
+
+        if (config.resourceInfo) {
+          const switchLabel = ref.config.nodeLabelType;
+          const { customLabel, metaClass, ip } = config.resourceInfo;
+
+          switch (switchLabel) {
+            case "label":
+              label = label || customLabel;
+              break;
+            case "meta":
+              label = config.resourceInfo.label;
+              break;
+            case "ip":
+              label = ip;
+              break;
+            default:
+              break;
+          }
+        }
 
         if (showLabel) {
           const { text } = style;

@@ -273,6 +273,10 @@ export default {
             this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
           });
         }
+
+        if(this.form.label) {
+          this.origin.label = this.form.label;
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

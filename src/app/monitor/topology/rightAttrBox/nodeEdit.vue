@@ -106,6 +106,7 @@
               @confirm="resourceConfirm"
               meta="Resource"
               ignore="Subnet,Link"
+              :readonly="true"
             ></resource-picker>
           </hite-form-item>
           <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
@@ -378,7 +379,7 @@ export default {
       this.updateNodeInfo();
     },
     resourceConfirm(id, val) {
-      this.$attrs.autoConnectEdge(id, this.form.id);
+      // this.$attrs.autoConnectEdge(id, this.form.id);
     },
     performanceSet(val, config) {
       if (val) {
