@@ -10,15 +10,6 @@
               <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits">
                 <template #headers>
                   <hite-select v-model="x" :options="ops" filterable placeholder="请选择" @change="batchSetTemplate" style="width: 280px;"></hite-select>
-                  <!-- <el-dropdown @command="batchSetTemplate">
-                    <el-input type="primary" placeholder="设置模板"></el-input>
-                    <template>
-                      <el-dropdown-menu slot="dropdown">
-                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
-                        }}</el-dropdown-item>
-                      </el-dropdown-menu>
-                    </template>
-                  </el-dropdown> -->
                 </template>
                 <template v-slot:row="scope">
                   <div v-if="scope.column.name == 'monitorTemplate'">
@@ -39,15 +30,7 @@
             <el-tab-pane :label="'待选(' + other + ')'" name="other">
               <hite-main-table ref="table" v-if="current == 'other'" v-model="pageModel" :page="page" @load="loadOther">
                 <template #headers>
-                  <el-dropdown @command="batchSetTemplate">
-                    <el-button type="primary">设置模板<i class="el-icon-arrow-down el-icon--right"></i></el-button>
-                    <template>
-                      <el-dropdown-menu slot="dropdown">
-                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
-                        }}</el-dropdown-item>
-                      </el-dropdown-menu>
-                    </template>
-                  </el-dropdown>
+                  <hite-select v-model="x" :options="ops" filterable placeholder="请选择" @change="batchSetTemplate" style="width: 280px;"></hite-select>
                 </template>
                 <template v-slot:row="scope">
                   <div v-if="scope.column.name == 'monitorTemplate'">
