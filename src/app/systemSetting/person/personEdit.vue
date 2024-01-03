@@ -85,7 +85,7 @@
       </section>
     </section>
 
-    <hite-dialog title="账户表" :visible.sync="dialogAccountVisible" width="90%" height="80%">
+    <hite-dialog title="账户" :visible.sync="dialogAccountVisible" width="90%" height="80%">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table

@@ -56,14 +56,14 @@
                   </hite-row>
                   <hite-row v-if="form.manufacturer == null || form.manufacturer == ''">
                     <hite-col :span="12">
-                      <hite-form-item label="资源" prop="resourceIds">
+                      <hite-form-item label="资源名称" prop="resourceIds">
                         <resource-picker v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-picker>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
                   <hite-row>
                     <hite-col>
-                      <hite-form-item label="备注" prop="remark">
+                      <hite-form-item label="描述" prop="remark">
                         <hite-input
                           v-model="form.remark"
                           type="textarea"

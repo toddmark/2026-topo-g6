@@ -45,11 +45,11 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
-                  <hite-form-item v-if="plan.method == 'direct'" label="生效IP网段" prop="ipRanges">
+                  <hite-form-item label="生效IP网段">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                     <!-- <el-select v-model="plan.ipRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select> -->
                   </hite-form-item>
-                  <hite-form-item v-if="plan.method == 'direct'" label="排除IP网段">
+                  <hite-form-item label="排除IP网段">
                     <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true"></hite-ip-range>
                     <!-- <el-select v-model="plan.excludeIpRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select> -->
                   </hite-form-item>
