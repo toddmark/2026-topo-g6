@@ -18,20 +18,14 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="IP" prop="ip">
-                      <hite-input v-model="form.ip" readonly></hite-input>
+                    <hite-form-item label="资源名称" prop="resourceId">
+                      <resource-picker
+                        v-model="form.resourceId"
+                        :meta="'Resource'"
+                        :readonly="true"
+                      ></resource-picker>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="接收时间" prop="time">
-                      <hite-input
-                        :value="formatterTime(form.collectTime)"
-                        readonly="readonly"
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <resource-meta
@@ -41,13 +35,19 @@
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源" prop="resourceId">
-                      <resource-picker
-                        v-model="form.resourceId"
-                        :meta="'Resource'"
-                        :readonly="true"
-                      ></resource-picker>
+                    <hite-form-item label="管理IP" prop="ip">
+                      <hite-input v-model="form.ip" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="接收时间" prop="time">
+                      <hite-input
+                        :value="formatterTime(form.collectTime)"
+                        readonly="readonly"
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
