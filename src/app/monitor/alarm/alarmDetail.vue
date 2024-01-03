@@ -106,7 +106,10 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="告警值" name="2">
+              <main class="content">
                 <hite-row v-if="form.alarmType == 'syslog'">
                   <hite-col :span="12">
                     <hite-form-item label="Syslog等级" prop="protocol">
@@ -142,10 +145,6 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main>
-            </hite-collapse-item>
-            <hite-collapse-item title="告警值" name="2">
-              <main class="content">
                 <hite-form-item
                   label="日志"
                   prop="properties"
