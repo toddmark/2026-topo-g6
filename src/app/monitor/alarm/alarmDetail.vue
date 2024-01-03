@@ -271,7 +271,7 @@
               title="历史告警"
               name="4"
               class="fishbone-collapse-item"
-              v-if="form.alarmType == 'perf'"
+              v-if="['perf', 'syslog'].includes(form.alarmType)"
             >
               <main class="fishbone-box">
                 <div class="fishbone">
