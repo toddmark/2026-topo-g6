@@ -513,8 +513,10 @@
       processPanelData() {
         let electricData = this.form.baseInfo.electric? this.form.baseInfo.electric: []
         let opticalData = this.form.baseInfo.optical? this.form.baseInfo.optical: []
+        let hybridData = this.form.baseInfo.hybrid? this.form.baseInfo.hybrid: []
         let electricIndex = 0
         let opticalIndex = 0
+        let hybridIndex = 0
         this.graphData.nodes = []
         this.form.panel.detailModelList.forEach((dm, index) => {
           let portData = null
@@ -546,6 +548,20 @@
               portData: portData
             })
             opticalIndex++
+          } else if(dm.type == 3 && hybridData && hybridData.length >= hybridIndex + 1) {
+            portData = hybridData[hybridIndex]
+            portData.key = portData.id + randomName(6)
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: index + 1, 
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+              portData: portData
+            })
+            hybridIndex++
           } else if(this.settingData.showSpace) {
             this.graphData.nodes.push({
               id: dm.id + '',
@@ -581,6 +597,21 @@
         }
         if(opticalData.length > 0) {
           opticalData.forEach(e => {
+            if(e.ifAdminStatus == 1) { // 启用
+              this.ifAdminStatusOn++
+            } else if(e.ifAdminStatus == 2) { // 禁用
+              this.ifAdminStatusOff++
+            }
+
+            if(e.ifOperStatus == 1) { // 连接
+              this.operStatusOn++
+            } else if(e.ifOperStatus == 2) { // 未连接
+              this.operStatusOff++
+            }
+          })
+        }
+        if(hybridData.length > 0) {
+          hybridData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
               this.ifAdminStatusOn++
             } else if(e.ifAdminStatus == 2) { // 禁用

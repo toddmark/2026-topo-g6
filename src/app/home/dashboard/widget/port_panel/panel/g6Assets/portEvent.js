@@ -23,20 +23,20 @@ export default {
          */
         draw(cfg, group) {
           let { label, portType, blankNode, direction, portData } = cfg;
-          const width = portType == 1? _this.form.panel.portIcon['electric'].width: _this.form.panel.portIcon['optical'].width
-          const height = portType == 1? _this.form.panel.portIcon['electric'].height: _this.form.panel.portIcon['optical'].height
+          const width = portType == 1? _this.form.panel.portIcon['electric'].width: portType == 2? _this.form.panel.portIcon['optical'].width: _this.form.panel.portIcon['hybrid'].width
+          const height = portType == 1? _this.form.panel.portIcon['electric'].height: portType == 2? _this.form.panel.portIcon['optical'].height: _this.form.panel.portIcon['hybrid'].height
           let img = ''
           if(blankNode) {
-            img = portType == 1? _this.form.panel.portIcon['electric'].blank: _this.form.panel.portIcon['optical'].blank
+            img = portType == 1? _this.form.panel.portIcon['electric'].blank: portType == 2? _this.form.panel.portIcon['optical'].blank: _this.form.panel.portIcon['hybrid'].blank
           } else {
-            img = portType == 1? _this.form.panel.portIcon['electric'].working: _this.form.panel.portIcon['optical'].working
+            img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
             if(portData != null) {
               if(portData.ifAdminStatus == 2) { // 关闭
-                img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: _this.form.panel.portIcon['optical'].shutDown
+                img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
               } else if(portData.ifOperStatus == 1) { // 工作
-                img = portType == 1? _this.form.panel.portIcon['electric'].working: _this.form.panel.portIcon['optical'].working
+                img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
               } else if(portData.ifOperStatus == 2) { // 非工作
-                img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: _this.form.panel.portIcon['optical'].notWorking
+                img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
               }
             }
           }

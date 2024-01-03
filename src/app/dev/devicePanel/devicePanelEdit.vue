@@ -58,14 +58,14 @@
                 </hite-row>
                 <hite-row v-if="form.manufacturer == null || form.manufacturer == ''">
                   <hite-col :span="12">
-                    <hite-form-item label="资源" prop="resourceIds">
+                    <hite-form-item label="资源名称" prop="resourceIds">
                       <resource-picker v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col>
-                    <hite-form-item label="备注" prop="remark">
+                    <hite-form-item label="描述" prop="remark">
                       <hite-input
                         v-model="form.remark"
                         type="textarea"
@@ -105,15 +105,12 @@
                             class="add-item"
                             draggable="true"
                           >
-                            <!-- <svg class="hite-iconfont">
-                              <use xlink:href="#icon-tuyuan"></use>
-                            </svg> -->
                             <!-- <svg-icon icon-class="device-panel-optical-rotate" style="width: 40px; height: 40px;"/> -->
                             <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 40px; height: 40px;">
                           </span>
                         </hite-tooltip>
                       </el-dropdown-item>
-                      <!-- <el-dropdown-item draggable="true">
+                      <el-dropdown-item draggable="true">
                         <hite-tooltip content="光电混合" placement="right">
                           <span
                             @dragstart="dragStartElement(3)"
@@ -121,10 +118,10 @@
                             class="add-item"
                             draggable="true"
                           >
-                            <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 40px; height: 40px;">
+                            <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 80px; height: 40px;">
                           </span>
                         </hite-tooltip>
-                      </el-dropdown-item> -->
+                      </el-dropdown-item>
                     </el-dropdown-menu>
                   </el-dropdown>
                 </div>
@@ -662,7 +659,7 @@
                   </img-setting>
                 </span>
               </div>
-              <!-- <div class="tr">
+              <div class="tr">
                 <span>光电混合</span>
                 <span>
                   <el-input-number v-model="portSettingForm['hybrid'].width" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
@@ -706,7 +703,7 @@
                   >
                   </img-setting>
                 </span>
-              </div> -->
+              </div>
             </div>
           </div>
         </div>
