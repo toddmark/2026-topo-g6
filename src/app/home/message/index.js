@@ -174,15 +174,8 @@ export default {
         this.$nextTick(() => {
           this.$refs.tree.setCurrentKey(this.selectedData.id); // 默认选中
         });
-  
-        if (this.activatedAgain) {
-          this.$nextTick(() => {
-            this.$refs.table?.reloadData();
-          });
-        }
-  
-        this.activatedAgain = true;
       });
+      this.$refs.table?.reloadData();
     },
     renderContent(h, { node, data }) {
       return (
