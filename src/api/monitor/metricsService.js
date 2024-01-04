@@ -62,6 +62,13 @@ const inheritMetrics = (id, resourceClass) => {
   })
 }
 
+const getLatestSamplingValue = (resourceId, name) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/indicator/cache/' + resourceId + '/' + name,
+    method: 'get',
+  })
+}
+
 export default {
   queryMetricsList,
   deleteMetrics,
@@ -71,4 +78,5 @@ export default {
   getMetricsByProgramId,
   inheritMetrics,
   getMetricsByResourceClassAndName,
+  getLatestSamplingValue,
 }
