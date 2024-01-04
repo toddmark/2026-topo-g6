@@ -17,6 +17,7 @@ export default {
           return data.label + "(" + data.count + ")"
         }
       },
+      showTable: false,
       config: {
         resourceClass: null,
         filters: []
@@ -47,11 +48,29 @@ export default {
     },
   },
   created() {
-    this.refreshTree()
+    this.refreshTree().then(res => {
+      if(this.treeData && this.treeData.length > 0) {
+        const firstName = this.treeData[0].name
+        if(firstName != null && firstName != '' && firstName != "-1") {
+          this.config.resourceClass = []
+          this.config.filters = []
+          this.addMetaClass(firstName, this.config.resourceClass)
+        } else if(firstName == "-1") {
+          this.config.resourceClass = null
+          this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+        }
+        this.showTable = true
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(firstName);
+        })
+      } else {
+        this.showTable = true
+      }
+    })
   },
   methods: {
     refreshTree() {
-      trapSettingService.getTrapTree().then(res => {
+      return trapSettingService.getTrapTree().then(res => {
         if(res.status === 200) {
           const data = res.data.child
           this.treeData = []

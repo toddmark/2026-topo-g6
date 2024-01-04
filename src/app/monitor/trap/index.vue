@@ -9,14 +9,14 @@
         </div>
         <div class="tree-wrapper">
           <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" node-key="id" default-expand-all :filter-node-method="filterNode"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
             @current-change="nodeClick" ref="tree">
           </hite-tree>
         </div>
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryTrapList">
+          <hite-main-table ref="table" v-model="tableConfig" v-if="showTable" :page="page" @load="queryTrapList">
             <template #headers>     
               <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
             </template>
