@@ -84,7 +84,6 @@
         default: false
       },
       maxlength:{
-        type: Number,
         default: 50
       },
       tabindex: String
