@@ -901,8 +901,8 @@
         }
 
         .el-tabs__nav-scroll {
-          padding-left: 8px;
-          padding-right: 8px;
+          // padding-left: 8px;
+          // padding-right: 8px;
           .el-tabs__nav {
             border-color: var(--el-collapse-item-border-color);
           }
@@ -919,7 +919,7 @@
         &.is-active {
           color: #39ADFF;
           // border-bottom: 0 none;
-          border-bottom-color: var(--basic-bg-color);
+          // border-bottom-color: var(--basic-bg-color);
         }
       }
     }
@@ -938,6 +938,9 @@
         &::after {
           height: 1px;
           background-color: var(--el-collapse-item-border-color);
+        }
+        .el-tabs__active-bar {
+          transform: translateX(-50%);
         }
       }
 
