@@ -94,7 +94,7 @@ export default {
           break;
         case "restore":
           this.graph.zoomTo(1);
-          this.graph.moveTo(0, 0);
+          this.graph.fitCenter();
           break;
         case "fullscreen":
           document.getElementById("mountNode").requestFullscreen();
@@ -256,12 +256,9 @@ export default {
           break;
         case "nodeLabel":
           this.config.nodeLabelType = value;
-
-          if (value === 'none') {
-            this.graph.getNodes()?.forEach(item => {
-              item.update({ showLabel: false })
-            });
-          }
+          this.graph.getNodes()?.forEach(item => {
+            item.update({ showLabel: value !== 'none' })
+          });
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":

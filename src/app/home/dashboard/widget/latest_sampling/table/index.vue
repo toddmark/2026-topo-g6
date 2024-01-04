@@ -7,6 +7,7 @@
           :value="indicatorPage"
           :config="indicatorTableConfig"
           @sortChange="sortChange"
+          @expand-change="expandChange"
         >
           <template v-slot:row="scope">
             <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', params:{selectClass: settingData.resourceClass, id: scope.row.id}})" style="color:#18AFFF">{{ scope.row.label }}</a>
@@ -51,6 +52,7 @@
    import HistoryChart from "./historyChart.vue";
    import RealTimeChart from "./realTimeChart.vue";
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import metricsService from "@/api/monitor/metricsService.js"
 
    export default {
     name: 'tableChart',
@@ -76,10 +78,10 @@
             { name: "label", label: "采集指标名称", width:100, type:"template", sortable:"auto" },
             { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:80, sortable:"auto"},
             { name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width:80, sortable:"auto"},
-            { name: "intervalTime", label: "最近采集时间", type: Date, width:120, sortable:"auto"}
+            { name: "collectorTime", label: "最近采集时间", type: Date, width:180, widthFixed: true, sortable:"auto"}
           ],
           tableHeight: undefined,
-          sort: { column: 'intervalTime',order: 'desc'},
+          sort: { column: 'collectorTime',order: 'desc'},
         },
         indicatorPage: [],
         indicatorItemsTableConfig: {
@@ -142,100 +144,6 @@
         }).then(res => {
           if(res.status == 200) {
             this.indicatorPage = res.data
-            this.indicatorPage && this.indicatorPage.length > 0 && this.indicatorPage.forEach(pageItem => {
-              if(pageItem.value && pageItem.value.length > 0) {
-                if(pageItem.type === 'collection') { // 多实例
-                  if(pageItem.componentId == null || pageItem.componentId == '') {
-                    this.$set(pageItem, 'componentId', pageItem.value[0].componentId)
-                  }
-                  const currValue = pageItem.value.find(v => v.componentId === pageItem.componentId)
-                  this.$set(pageItem, 'intervalTime', currValue?.time)
-                  if(pageItem.items && pageItem.items.length > 0) {
-                    pageItem.keyOptions = pageItem.value.map(v => ({
-                      label: v.componentId,
-                      value: v.componentId
-                    }))
-                    this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
-                      let preValue = currValue?.preData?.[i.name]
-                      let lastValue = currValue?.data?.[i.name]
-                      if(i.dict != null && i.dict != '') {
-                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
-                          const dictionaryCache = this.$store.getters.dictionaryInfo
-                          const options = dictionaryCache[i.dict].options
-                          for (let val of options) {
-                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
-                            if (preValue != null && preValue != '' && preValue === enumValue) {
-                              preValue = val.label
-                            }
-                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
-                              lastValue = val.label
-                            }
-                          }
-                        }
-                      }
-                      return {
-                        resourceClass: this.settingData.resourceClass,
-                        resourceId: this.settingData.resourceId,
-                        indicatorId: pageItem.id,
-                        indicatorName: pageItem.name,
-                        indicatorLabel: pageItem.label,
-                        itemName: i.name,
-                        label: i.label,
-                        unit: i.unit,
-                        dataType: i.dataType,
-                        keyValue: currValue?.componentId ,
-                        preValue: preValue,
-                        lastValue: lastValue,
-                      }
-                    }))
-                  } else {
-                    this.$set(pageItem, 'itemPage', [])
-                  }
-                } else { // 单实例
-                  if(pageItem.items && pageItem.items.length > 0) {
-                    this.$set(pageItem, 'intervalTime', pageItem.value?.[0].time)
-                    this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
-                      let preValue = pageItem.value?.[0].preData?.[i.name]
-                      let lastValue = pageItem.value?.[0].data?.[i.name]
-                      if(i.dict != null && i.dict != '') {
-                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
-                          const dictionaryCache = this.$store.getters.dictionaryInfo
-                          const options = dictionaryCache[i.dict].options
-                          for (let val of options) {
-                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
-                            if (preValue != null && preValue != '' && preValue === enumValue) {
-                              preValue = val.label
-                            }
-                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
-                              lastValue = val.label
-                            }
-                          }
-                        }
-                      }
-                      return  {
-                        resourceClass: this.settingData.resourceClass,
-                        resourceId: this.settingData.resourceId,
-                        indicatorId: pageItem.id,
-                        indicatorName: pageItem.name,
-                        indicatorLabel: pageItem.label,
-                        itemName: i.name,
-                        label: i.label,
-                        unit: i.unit,
-                        dataType: i.dataType,
-                        preValue: preValue,
-                        lastValue: lastValue,
-                      }
-                    }))
-                  } else {
-                    this.$set(pageItem, 'itemPage', [])
-                  }
-                }
-                
-              } else {
-                this.$set(pageItem, 'intervalTime', null)
-                this.$set(pageItem, 'itemPage', [])
-              }
-            })
             this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
           } else {
             this.$refs.errNotice.open(res.message)
@@ -269,10 +177,9 @@
           })
         } 
       },
-      keyValueChange(pageItem) {
-        const currValue = pageItem.value.find(v => v.componentId === pageItem.componentId)
-        this.$set(pageItem, 'intervalTime', currValue?.time)
-        this.$set(pageItem, 'itemPage', pageItem.items.map(i => {
+      keyValueChange(row) {
+        const currValue = row.value.find(v => v.componentId === row.componentId)
+        this.$set(row, 'itemPage', row.items.map(i => {
           let preValue = currValue?.preData?.[i.name]
           let lastValue = currValue?.data?.[i.name]
           if(i.dict != null && i.dict != '') {
@@ -293,9 +200,9 @@
           return {
             resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
-            indicatorId: pageItem.id,
-            indicatorName: pageItem.name,
-            indicatorLabel: pageItem.label,
+            indicatorId: row.id,
+            indicatorName: row.name,
+            indicatorLabel: row.label,
             itemName: i.name,
             label: i.label,
             unit: i.unit,
@@ -336,6 +243,107 @@
         }
         return enumValue
       },
+      expandChange(row, expandedRows) {
+        const index = expandedRows.findIndex(er => er.id == row.id)
+        if(index >= 0) { // 展开
+          metricsService.getLatestSamplingValue(this.settingData.resourceId, row.name).then(res => {
+            if(res.status == 200) {
+              const values = res.data[row.name]
+              this.$set(row, 'value', values)
+              if(values && values.length > 0) {
+                if(row.type === 'collection') { // 多实例
+                  if(row.componentId == null) {
+                    this.$set(row, 'componentId', values[0].componentId)
+                  }
+                  const currValue = values.find(v => v.componentId === row.componentId)
+                  if(row.items && row.items.length > 0) {
+                    row.keyOptions = values.map(v => ({
+                      label: v.componentId,
+                      value: v.componentId
+                    }))
+                    this.$set(row, 'itemPage', row.items.map(i => {
+                      let preValue = currValue?.preData?.[i.name]
+                      let lastValue = currValue?.data?.[i.name]
+                      if(i.dataType == 'enum' && i.dict != null && i.dict != '') {
+                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
+                          const dictionaryCache = this.$store.getters.dictionaryInfo
+                          const options = dictionaryCache[i.dict].options
+                          for (let val of options) {
+                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                            if (preValue != null && preValue != '' && preValue === enumValue) {
+                              preValue = val.label
+                            }
+                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
+                              lastValue = val.label
+                            }
+                          }
+                        }
+                      }
+                      return {
+                        resourceClass: this.settingData.resourceClass,
+                        resourceId: this.settingData.resourceId,
+                        indicatorId: row.id,
+                        indicatorName: row.name,
+                        indicatorLabel: row.label,
+                        itemName: i.name,
+                        label: i.label,
+                        unit: i.unit,
+                        dataType: i.dataType,
+                        keyValue: currValue?.componentId ,
+                        preValue: preValue,
+                        lastValue: lastValue,
+                      }
+                    }))
+                  } else {
+                    this.$set(row, 'itemPage', [])
+                  }
+                } else { // 单实例
+                  if(row.items && row.items.length > 0) {
+                    this.$set(row, 'itemPage', row.items.map(i => {
+                      let preValue = values[0].preData?.[i.name]
+                      let lastValue = values[0].data?.[i.name]
+                      if(i.dataType == 'enum' && i.dict != null && i.dict != '') {
+                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
+                          const dictionaryCache = this.$store.getters.dictionaryInfo
+                          const options = dictionaryCache[i.dict].options
+                          for (let val of options) {
+                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                            if (preValue != null && preValue != '' && preValue === enumValue) {
+                              preValue = val.label
+                            }
+                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
+                              lastValue = val.label
+                            }
+                          }
+                        }
+                      }
+                      return  {
+                        resourceClass: this.settingData.resourceClass,
+                        resourceId: this.settingData.resourceId,
+                        indicatorId: row.id,
+                        indicatorName: row.name,
+                        indicatorLabel: row.label,
+                        itemName: i.name,
+                        label: i.label,
+                        unit: i.unit,
+                        dataType: i.dataType,
+                        preValue: preValue,
+                        lastValue: lastValue,
+                      }
+                    }))
+                  } else {
+                    this.$set(row, 'itemPage', [])
+                  }
+                }
+              } else {
+                this.$set(row, 'itemPage', [])
+              }
+            } else {
+              this.$refs.errNotice.open(res.message)
+            }
+          })
+        }
+      }
     },
   }
 </script>

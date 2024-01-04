@@ -53,7 +53,7 @@
         </hite-form-item>
         <hite-form-item label="锁定位置">
           <el-switch
-            v-model="form.isLock"
+            v-model="form.config.isLock"
             active-color="#13ce66"
             inactive-color="#ff4949"
             :active-value="true"
@@ -321,6 +321,10 @@ export default {
           config.virtualNode = {};
         }
 
+        if(!config.performance) {
+          this.form.config.performance = {};
+        }
+
         if (config.contextMenuInfo?.length > 0) {
           this.rightMenuTreeData = config.contextMenuInfo;
           const checked = config.contextMenuInfo
@@ -443,7 +447,7 @@ export default {
             label: item.label,
             name: item.name,
           }));
-          if (config.tipInfo.length > 0) {
+          if (config.tipInfo && config.tipInfo.length > 0) {
             this.tipInfoTreeData = config.tipInfo;
             const existedIds = config.tipInfo.map((item) => item.id);
             serverData.forEach((item) => {

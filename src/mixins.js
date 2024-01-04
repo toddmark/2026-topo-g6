@@ -82,6 +82,7 @@ Vue.mixin({
   },
   methods: {
     $toPage(to, close) {
+      console.log(to)
       this.$nextTick(() => {
         this.__toPage(to, close);
       })
@@ -247,7 +248,7 @@ Vue.mixin({
 
       let key = ""
       keys.map(item => {
-        if (item.indexOf(path) > -1) {
+        if (item == path) {
           key = item;
         }
       })
@@ -260,7 +261,7 @@ Vue.mixin({
         }
         cache[key].componentInstance.$destroy() // 执行组件的destory钩子函数
         delete cache[key];
-        console.log("cache deleted" + path)
+        console.log("cache deleted" + key)
       }
     },
     $getSessionInfo(name) {
@@ -386,7 +387,12 @@ Vue.mixin({
       return true;
     },
     __getMetaClass(name, template) {
-      return meta.getMetaClass(name, template);
+      let metaClass = meta.getMetaClass(name, template);
+      if(metaClass != null){
+        return JSON.parse(JSON.stringify(metaClass));
+      }else{
+        return null;
+      }
     },
     __getMetaLabel(name, template) {
       if (name == null || name == '') {

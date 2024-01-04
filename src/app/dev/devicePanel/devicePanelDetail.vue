@@ -129,74 +129,58 @@
                           <label>
                             厂商：
                           </label>
-                          <hite-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
-                            <span class="text-ellipsis">
-                              赫思曼
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            赫思曼
+                          </span>
                         </div>
                         <div class="sum-item">
                           <label>
                             型号：
                           </label>
-                          <hite-tooltip effect="dark" :content="'MACH104-20TX-FR'" placement="top-start">
-                            <span class="text-ellipsis">
-                              MACH104-20TX-FR
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            MACH104-20TX-FR
+                          </span>
                         </div>
                           
                         <div class="sum-item">
                           <label>
                             MAC地址：
                           </label>
-                          <hite-tooltip effect="dark" :content="'00:22:46:50:e1:0d'" placement="top-start">
-                            <span class="text-ellipsis">
-                              00:22:46:50:e1:0d
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            00:22:46:50:e1:0d
+                          </span>
                         </div>
                         <div class="sum-item">
                           <label>
                             序列号：
                           </label>
-                          <hite-tooltip effect="dark" :content="'2312425123sadf2312322'" placement="top-start">
-                            <span class="text-ellipsis">
-                              2312425123sadf2312322
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            2312425123sadf2312322
+                          </span>
                         </div>
-                        <div class="sum-item">
+                        <div class="sum-rows-item">
                           <label>
-                            管理状态：
+                            状态：
                           </label>
-                          <hite-tooltip effect="dark" placement="top-start">
-                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
-                            <span class="text-ellipsis">
+                          <div class="text-ellipsis-wrapper">
+
+                            <div class="text-ellipsis-row">
                               <span class="text-state-info">
-                                <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
+                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>10</span>
                               </span>
                               <span class="text-state-info">
-                                <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
+                                <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>2</span>
                               </span>
-                            </span>
-                          </hite-tooltip>
-                        </div>                                        
-                        <div class="sum-item">
-                          <label>
-                            运行状态：
-                          </label>
-                          <hite-tooltip effect="dark" placement="top-start">
-                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
-                            <span class="text-ellipsis">
+                            </div>
+                            <div class="text-ellipsis-row">
                               <span class="text-state-info">
-                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                                <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>1</span>
                               </span>
                               <span class="text-state-info">
-                                <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                <span style="color: #979797; margin-right: 4px;">未知</span><span>0</span>
                               </span>
-                            </span>                   
-                          </hite-tooltip>
+                            </div>
+                          </div>
                         </div>
                         <div class="sum-remark">
                           <p>(示例文案)</p>
@@ -210,83 +194,69 @@
                             <label>
                               厂商：
                             </label>
-                            <hite-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
-                              <span class="text-ellipsis">
-                                赫思曼
-                              </span>
-                            </hite-tooltip>
+                            <span class="text-ellipsis">
+                              赫思曼
+                            </span>
                           </div>
-                          <div class="sum-item">
-                            <label>
-                              MAC地址：
-                            </label>
-                            <hite-tooltip effect="dark" :content="'00:22:46:50:e1:0d'" placement="top-start">
-                              <span class="text-ellipsis">
-                                00:22:46:50:e1:0d
-                              </span>
-                            </hite-tooltip>
-                          </div>
-                          <div class="sum-item">
-                            <label>
-                              管理状态：
-                            </label>
-                            <hite-tooltip effect="dark" placement="top-start">
-                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
-                              <span class="text-ellipsis">
-                                <span class="text-state-info">
-                                  <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
-                                </span>
-                                <span class="text-state-info">
-                                  <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
-                                </span>
-                              </span>
-                            </hite-tooltip>
-                          </div>                       
-                        </div>  
-                        <div class="sum-wrapper-flex">
                           <div class="sum-item">
                             <label>
                               序列号：
                             </label>
-                            <hite-tooltip effect="dark" :content="'2312425123sadf2312322'" placement="top-start">
-                              <span class="text-ellipsis">
-                                2312425123sadf2312322
-                              </span>
-                            </hite-tooltip>
+                            <span class="text-ellipsis">
+                              2312425123sadf2312322
+                            </span>
+                          </div>
+                        </div>
+                        <div class="sum-wrapper-flex">
+                          <div class="sum-item">
+                            <label>
+                              MAC地址：
+                            </label>
+                            <span class="text-ellipsis">
+                              00:22:46:50:e1:0d
+                            </span>
                           </div>
                           <div class="sum-item">
                             <label>
                               型号：
                             </label>
-                            <hite-tooltip effect="dark" :content="'MACH104-20TX-FR'" placement="top-start">
-                              <span class="text-ellipsis">
-                                MACH104-20TX-FR
-                              </span>
-                            </hite-tooltip>
-                          </div>                                       
-                          <div class="sum-item">
-                            <label>
-                              运行状态：
-                            </label>
-                            <hite-tooltip effect="dark" placement="top-start">
-                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
-                              <span class="text-ellipsis">
-                                <span class="text-state-info">
-                                  <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
-                                </span>
-                                <span class="text-state-info">
-                                  <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
-                                </span>
-                              </span>
-                            </hite-tooltip>
-                          </div>
+                            <span class="text-ellipsis">
+                              MACH104-20TX-FR
+                            </span>
+                          </div> 
                         </div>
-                        <div class="sum-remark">
-                          <p>(示例文案)</p>
+                        <div class="sum-wrapper-flex">
+                          <div class="sum-rows-item">
+                            <label>
+                              状态：
+                            </label>
+                            <div class="text-ellipsis-wrapper">
+
+                              <div class="text-ellipsis-row">
+                                <span class="text-state-info">
+                                  <span style="color: #52BC47; margin-right: 4px;">连接</span><span>10</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>2</span>
+                                </span>
+                              </div>
+                              <div class="text-ellipsis-row">
+                                <span class="text-state-info">
+                                  <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>1</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #979797; margin-right: 4px;">未知</span><span>0</span>
+                                </span>
+                              </div>
+                            </div>
+                          </div>                       
                         </div>
                       </div>
+                      <div class="sum-remark">
+                        <p>(示例文案)</p>
+                      </div>
                     </div>
-                  </template> 
+                  </template>
                   <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
                     <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat'"></div>
                   </div>
@@ -298,80 +268,66 @@
                             <label>
                               厂商：
                             </label>
-                            <hite-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
-                              <span class="text-ellipsis">
-                                赫思曼
-                              </span>
-                            </hite-tooltip>
+                            <span class="text-ellipsis">
+                              赫思曼
+                            </span>
                           </div>
-                          <div class="sum-item">
-                            <label>
-                              MAC地址：
-                            </label>
-                            <hite-tooltip effect="dark" :content="'00:22:46:50:e1:0d'" placement="top-start">
-                              <span class="text-ellipsis">
-                                00:22:46:50:e1:0d
-                              </span>
-                            </hite-tooltip>
-                          </div>
-                          <div class="sum-item">
-                            <label>
-                              管理状态：
-                            </label>
-                            <hite-tooltip effect="dark" placement="top-start">
-                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
-                              <span class="text-ellipsis">
-                                <span class="text-state-info">
-                                  <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
-                                </span>
-                                <span class="text-state-info">
-                                  <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
-                                </span>
-                              </span>
-                            </hite-tooltip>
-                          </div>                       
-                        </div>  
-                        <div class="sum-wrapper-flex">
                           <div class="sum-item">
                             <label>
                               序列号：
                             </label>
-                            <hite-tooltip effect="dark" :content="'2312425123sadf2312322'" placement="top-start">
-                              <span class="text-ellipsis">
-                                2312425123sadf2312322
-                              </span>
-                            </hite-tooltip>
+                            <span class="text-ellipsis">
+                              2312425123sadf2312322
+                            </span>
+                          </div>
+                        </div>
+                        <div class="sum-wrapper-flex">
+                          <div class="sum-item">
+                            <label>
+                              MAC地址：
+                            </label>
+                            <span class="text-ellipsis">
+                              00:22:46:50:e1:0d
+                            </span>
                           </div>
                           <div class="sum-item">
                             <label>
                               型号：
                             </label>
-                            <hite-tooltip effect="dark" :content="'MACH104-20TX-FR'" placement="top-start">
-                              <span class="text-ellipsis">
-                                MACH104-20TX-FR
-                              </span>
-                            </hite-tooltip>
-                          </div>                                       
-                          <div class="sum-item">
+                            <span class="text-ellipsis">
+                              MACH104-20TX-FR
+                            </span>
+                          </div> 
+                        </div>
+                        <div class="sum-wrapper-flex">
+                          <div class="sum-rows-item">
                             <label>
-                              运行状态：
+                              状态：
                             </label>
-                            <hite-tooltip effect="dark" placement="top-start">
-                              <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
-                              <span class="text-ellipsis">
+                            <div class="text-ellipsis-wrapper">
+
+                              <div class="text-ellipsis-row">
                                 <span class="text-state-info">
-                                  <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                                  <span style="color: #52BC47; margin-right: 4px;">连接</span><span>10</span>
                                 </span>
                                 <span class="text-state-info">
-                                  <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                  <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>2</span>
                                 </span>
-                              </span>
-                            </hite-tooltip>
-                          </div>
+                              </div>
+                              <div class="text-ellipsis-row">
+                                <span class="text-state-info">
+                                  <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>1</span>
+                                </span>
+                                <span class="text-state-info">
+                                  <span style="color: #979797; margin-right: 4px;">未知</span><span>0</span>
+                                </span>
+                              </div>
+                            </div>
+                          </div>                       
                         </div>
-                        <div class="sum-remark">
-                          <p>(示例文案)</p>
-                        </div>
+                      </div>
+                      <div class="sum-remark">
+                        <p>(示例文案)</p>
                       </div>
                     </div>
                     <div class="canvas-segment sum-canvas" key="5" v-if="form.shardType == 4" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-left: 1px dashed var(--basic-border-color);'">
@@ -380,74 +336,58 @@
                           <label>
                             厂商：
                           </label>
-                          <hite-tooltip effect="dark" :content="'赫思曼'" placement="top-start">
-                            <span class="text-ellipsis">
-                              赫思曼
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            赫思曼
+                          </span>
                         </div>
                         <div class="sum-item">
                           <label>
                             型号：
                           </label>
-                          <hite-tooltip effect="dark" :content="'MACH104-20TX-FR'" placement="top-start">
-                            <span class="text-ellipsis">
-                              MACH104-20TX-FR
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            MACH104-20TX-FR
+                          </span>
                         </div>
                           
                         <div class="sum-item">
                           <label>
                             MAC地址：
                           </label>
-                          <hite-tooltip effect="dark" :content="'00:22:46:50:e1:0d'" placement="top-start">
-                            <span class="text-ellipsis">
-                              00:22:46:50:e1:0d
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            00:22:46:50:e1:0d
+                          </span>
                         </div>
                         <div class="sum-item">
                           <label>
                             序列号：
                           </label>
-                          <hite-tooltip effect="dark" :content="'2312425123sadf2312322'" placement="top-start">
-                            <span class="text-ellipsis">
-                              2312425123sadf2312322
-                            </span>
-                          </hite-tooltip>
+                          <span class="text-ellipsis">
+                            2312425123sadf2312322
+                          </span>
                         </div>
-                        <div class="sum-item">
+                        <div class="sum-rows-item">
                           <label>
-                            管理状态：
+                            状态：
                           </label>
-                          <hite-tooltip effect="dark" placement="top-start">
-                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span></div>
-                            <span class="text-ellipsis">
+                          <div class="text-ellipsis-wrapper">
+
+                            <div class="text-ellipsis-row">
                               <span class="text-state-info">
-                                <span style="color: #52BC47; margin-right: 4px;">启用</span><span>43</span>
+                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>10</span>
                               </span>
                               <span class="text-state-info">
-                                <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>10</span>
+                                <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>2</span>
                               </span>
-                            </span>
-                          </hite-tooltip>
-                        </div>                                        
-                        <div class="sum-item">
-                          <label>
-                            运行状态：
-                          </label>
-                          <hite-tooltip effect="dark" placement="top-start">
-                            <div slot="content"><span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span><br/><span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span></div>
-                            <span class="text-ellipsis">
+                            </div>
+                            <div class="text-ellipsis-row">
                               <span class="text-state-info">
-                                <span style="color: #52BC47; margin-right: 4px;">连接</span><span>43</span>
+                                <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>1</span>
                               </span>
                               <span class="text-state-info">
-                                <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>8</span>
+                                <span style="color: #979797; margin-right: 4px;">未知</span><span>0</span>
                               </span>
-                            </span>
-                          </hite-tooltip>
+                            </div>
+                          </div>
                         </div>
                         <div class="sum-remark">
                           <p>(示例文案)</p>
@@ -568,20 +508,20 @@
         }
         .sum-wrapper-flex-wrapper {
           padding: 8px;
+          display: flex;
           .sum-wrapper-flex {
-            display: flex;
-            align-items: center;
-            flex-wrap: nowrap;
+            flex: 1;
+            overflow: hidden;
+            // display: flex;
+            // align-items: center;
+            // flex-wrap: nowrap;
             .sum-item {
-              flex: 1;
+              // flex: 1;
               overflow: hidden;
               display: flex;
               white-space: nowrap;
               height: 26px;
               line-height: 26px;
-              &:nth-child(n + 2) {
-                margin-left: 4px;
-              }
               >label {
                 height: 26px;
                 line-height: 26px;
@@ -608,6 +548,36 @@
             }
           }
 
+        }
+        .sum-rows-item {
+          display: flex;
+          white-space: nowrap;
+          line-height: 26px;
+          >label {
+            height: 26px;
+            line-height: 26px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--basic-font-color);
+          }
+          .text-ellipsis-wrapper {
+            flex: 1;
+            overflow: hidden;
+            .text-ellipsis-row {
+              overflow: hidden;
+              height: 26px;
+              line-height: 26px;
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              .text-state-info {
+                display: inline-block;
+                min-width: 65px;
+              }
+            }
+          }
         }
         .sum-remark {
           p {

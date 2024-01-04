@@ -31,7 +31,7 @@
               @click="toEdit">编辑</hite-button>
             <!-- <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
               @click="setToDefault">设为缺省</hite-button> -->
-            <hite-button key="7" type="primary" v-show="form.id != null && !form.isDefault && form.flag === '1'"
+            <hite-button key="7" type="primary" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate">删除</hite-button>
             <resource-count key="8" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
           </div>

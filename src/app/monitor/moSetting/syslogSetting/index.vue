@@ -69,7 +69,11 @@
                   :max="300"
                   controls-position="right"
                 ></el-input-number> -->
-                <hite-radio-group v-model="form.validity" class="radio-group-validity" enum="monitor_syslog_validity" />
+                <hite-radio-group
+                  v-model="form.validity"
+                  class="radio-group-validity"
+                  enum="monitor_syslog_validity"
+                />
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -144,7 +148,7 @@
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="筛选条件">
+            <hite-form-item label="筛选条件" prop="conditions">
               <conditionTableVue
                 @change="changeCondition"
                 :data="form.conditions"
@@ -268,6 +272,14 @@ export default {
       communitys: [],
       rules: {
         port: [{ required: true, message: "不能为空", trigger: "change" }],
+        conditions: [
+          {
+            required: false,
+            message: "不能为空",
+            trigger: "blur",
+            validator: this.validateParams,
+          },
+        ],
         // validity: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       portOptions: [],
@@ -549,6 +561,20 @@ export default {
     },
     checkType(checked) {
       this.allType = checked.length === this.typeOptions.length;
+    },
+    validateParams(rule, value, callback) {
+      const { required, message } = rule;
+
+      if (required && !value) {
+        return callback(message);
+      } else {
+        value.forEach(item => {
+          if(!item.params) {
+            return callback("阈值不能为空");
+          }
+        })
+      }
+      callback();
     },
   },
 };

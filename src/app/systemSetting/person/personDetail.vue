@@ -28,7 +28,7 @@
                       <hite-form-item label="头像">
                         <div class="avater">
                           <div class="avater-img">
-                            <img :src="'ops/api/v1/icon/download/' + form.avatar" v-if="form.avatar" style="height: 100%; width: 100%; border-radius: 8px;" />
+                            <hite-img :code="form.avatar" v-if="form.avatar" style="height: 100%; width: 100%; border-radius: 8px;" />
                             <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                           </div>
                           <div class="avater-sex">

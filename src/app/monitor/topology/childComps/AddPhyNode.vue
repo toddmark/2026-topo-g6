@@ -20,6 +20,8 @@
 <script>
 import resourceService from "@/api/cmdb/resourceService";
 import ItemVue from "@/views/frame/components/LeftMenu/Item.vue";
+import { topoNodeData } from "../constant";
+import recordService from "@/api/discovery/recordService";
 export default {
   name: "AddPhyNode",
   props: ["topoConfig", "createNode", "graph"],
@@ -108,6 +110,8 @@ export default {
     },
 
     confirm() {
+      // 这段逻辑太复杂了。。。
+
       const checks = this.$refs["table"].getSelection();
       this.visible = false;
       if (checks.length === 0) {
@@ -122,6 +126,7 @@ export default {
       };
 
       const createNodes = [];
+      const nodesResourceIds = [];
       checks.forEach((item, index) => {
         const row = Math.floor(index / rectSize) + 1;
         const col = (index % rectSize) + 1;
@@ -131,41 +136,55 @@ export default {
           resourceType: "2",
           label: item.label,
           img: this.__getResourceIcon(item),
-          type: this.topoConfig.nodeStyle === "normal" ? "topo-node" : "topo-node-card",
+          type:
+            this.topoConfig.nodeStyle === "normal"
+              ? "topo-node"
+              : "topo-node-card",
+          config: { ...topoNodeData.config, resourceInfo: null },
+          x: point.x + 125 * col,
+          y: point.y + 100 * row,
         };
-        const node = this.createNode(
-          {
-            x: point.x + 125 * col,
-            y: point.y + 100 * row,
-          },
-          null,
-          addModel
-        );
-        createNodes.push(node);
-      });
-      createNodes.forEach((item) => {
-        const nodeItem = this.graph.findById(item.id);
-        nodeItem.setState("selected", true);
+
+        createNodes.push(addModel);
+        nodesResourceIds.push({ resourceId: item.id });
       });
 
-      // render link
-      this.createLink();
+      resourceService.topoPeek(nodesResourceIds).then((res) => {
+        const graphNodes = [];
 
-      // 检查是否选中唯一combo
-      const combos = this.graph.getCombos().filter((item) => {
-        const states = item.getStates();
-        if (states.includes("selected")) {
-          return item;
-        }
-      })[0];
-
-      if (combos) {
         createNodes.forEach((item) => {
-          const node = this.graph.findById(item.id);
-          // https://github.com/antvis/G6/issues/3479
-          this.graph.updateComboTree(node, combos.getModel().id);
+          const newModel = { ...item };
+          const resourceInfo =
+            res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
+          newModel.config.resourceInfo = { ...resourceInfo };
+          const node = this.createNode(item, null, newModel);
+          graphNodes.push(node);
         });
-      }
+
+        graphNodes.forEach((item) => {
+          const nodeItem = this.graph.findById(item.id);
+          nodeItem.setState("selected", true);
+        });
+
+        // render link
+        this.createLink();
+
+        // 检查是否选中唯一combo
+        const combos = this.graph.getCombos().filter((item) => {
+          const states = item.getStates();
+          if (states.includes("selected")) {
+            return item;
+          }
+        })[0];
+
+        if (combos) {
+          createNodes.forEach((item) => {
+            const node = this.graph.findById(item.id);
+            // https://github.com/antvis/G6/issues/3479
+            this.graph.updateComboTree(node, combos.getModel().id);
+          });
+        }
+      });
     },
 
     createLink() {
@@ -174,8 +193,14 @@ export default {
         ?.filter((item) => item.getModel().resourceId)
         .map((item) => item.getModel().resourceId);
 
+      const allEdgesResourceIds = this.graph
+        .getEdges()
+        ?.filter((item) => item.getModel().resourceId)
+        .map((item) => item.getModel().resourceId);
+
       resourceService.listResourceLinks(resourceIds).then((res) => {
         const allLinks = res.data.rows;
+        let createEdge = [];
         allLinks.forEach((item) => {
           if (
             resourceIds.includes(item.toId) &&
@@ -185,7 +210,7 @@ export default {
 
             let edge = {
               id: `temp_${item.id}`,
-              config: {},
+              config: { resourceInfo: null },
               source: "",
               target: "",
               label: item.label,
@@ -209,11 +234,27 @@ export default {
             edge.source = source.getModel().id;
             edge.target = target.getModel().id;
 
-            const isExist = this.graph.findById(edge.id);
+            let isExist = this.graph.findById(edge.id);
+            if (allEdgesResourceIds.includes(item.id)) {
+              isExist = true;
+            }
             if (!isExist) {
-              this.graph.addItem("edge", edge);
+              createEdge.push(edge);
             }
           }
+        });
+
+        const edgesResourceIds = createEdge.map((item) => ({
+          resourceId: item.resourceId,
+        }));
+        resourceService.topoPeek(edgesResourceIds).then((res) => {
+          createEdge.forEach((item) => {
+            const newModel = { ...item };
+            const resourceInfo =
+              res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
+            newModel.config.resourceInfo = { ...resourceInfo };
+            this.graph.addItem("edge", newModel);
+          });
         });
       });
     },
