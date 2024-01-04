@@ -364,6 +364,9 @@ aside {
       cursor: pointer;
       &.current-row {
         background: var(--el-table__body-tr-current-row-bg);
+        td {
+          background-color: transparent !important;
+        }
       }
     }
 

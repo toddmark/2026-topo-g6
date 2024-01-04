@@ -1,7 +1,7 @@
 <template>
   <div :class="['panelChart-container', {'html-container': form.panel == null}]">
     <div class="panel-wrapper">
-      <section class="designer-content" v-if="form.panel != null">
+      <section class="designer-content" v-if="form.panel != null && Object.keys(form.panel).length > 0 ">
         <div class="canvas" :style="{width: form.panel.width + 'px', height: form.panel.height + 'px', display: (form.panel.shardType == 2 || form.panel.shardType == 4)? 'flex': 'block'}">
           <template v-if="form.panel.shardType == 2 || form.panel.shardType == 3">
             <div class="canvas-segment sum-canvas" key="1" v-if="form.panel.shardType == 2" :style="'height: 100%; width:' + (form.panel.width * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -392,17 +392,18 @@
             model: '',
             serialNumber: ''
           },
-          panel: {
-            background: '',
-            detailModelList: [],
-            width: 400,
-            height: 400,
-            shardPercent: 50,
-            shardType: 1,
-            showType: 3,
-            fontColor: '#FFFFFF',
-            portIcon: {},
-          }
+          panel: {}
+          // panel: {
+          //   background: '',
+          //   detailModelList: [],
+          //   width: 400,
+          //   height: 400,
+          //   shardPercent: 50,
+          //   shardType: 1,
+          //   showType: 3,
+          //   fontColor: '#FFFFFF',
+          //   portIcon: {},
+          // }
         },
         graph: null,
         graphData: { nodes: [] },
@@ -464,7 +465,7 @@
           }).then(res => {
             if(res.status == 200) {
               this.form = res.data[0]
-              if(this.form.panel != null) {
+              if(this.form.panel != null && Object.keys(this.form.panel).length > 0) {
                 this.processPanelData()
                 this.initG6()
               } else {
@@ -499,7 +500,7 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            if(this.form.panel != null) {
+            if(this.form.panel && Object.keys(this.form.panel).length > 0) {
               this.processPanelData()
               this.repaitG6WidthData()
             } else {
