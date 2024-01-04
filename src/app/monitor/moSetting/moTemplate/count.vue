@@ -81,7 +81,7 @@ export default {
       pageModel: {
         columns: [{ name: "label", label: "资源名称", width: 200 },
         { name: "ip", label: "管理IP", width: 150, type: "IP", widthFixed: true },
-        { name: "monitorTemplate", label: "监控规则", type: "template", width: 150 },
+        { name: "monitorTemplate", label: "监控规则", type: "template", width: 150, search: false},
         { name: "opera", label: "操作", type: "template", sortable: false, width: 80, widthFixed: true }
         ],
         operation: {
