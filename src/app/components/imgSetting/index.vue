@@ -7,7 +7,7 @@
         v-if="codeList && codeList.length > 0">确认</a> -->
     </div>
     <form ref="fileform" style="display: none">
-      <input type="file" ref="fileInput" accept=".svg, .png," @change="uploaded" />
+      <input type="file" ref="fileInput" accept=".svg, .png, .ico" @change="uploaded" />
     </form>
     <div class="main">
       <div class="main-pic">

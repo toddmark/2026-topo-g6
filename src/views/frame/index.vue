@@ -4,13 +4,15 @@
       <div class="header-main">
         <div class="header_logo">
           <div class="log-div">
+            <img v-if="systemLogo" style="width: 38px; height: 39px; vertical-align: middle;" :src="'ops/api/v1/icon/download/' + systemLogo" />
             <svg-icon
+              v-else
               icon-class="hite-logo"
               style="width: 38px; height: 39px; vertical-align: middle;"
               class-name="hite-logo"
             />
           </div>
-          <span>海得工业智能网管软件</span>
+          <span>{{ systemName }}</span>
         </div>
         <div class="header_menu">
           <div
