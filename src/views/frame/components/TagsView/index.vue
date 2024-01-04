@@ -142,12 +142,15 @@ export default {
       } else {
         const appMain = document.getElementsByClassName("app-main")[0];
         this.$nextTick(() => {
-          const gridDom = document.getElementsByClassName("g6-grid-container")[0];
-          const { width, height } = gridDom.getBoundingClientRect();
-          if (width && height) {
-            appMain.style.background = "none";
-          } else {
-            appMain.style = "";
+          const gridDom =
+            document.getElementsByClassName("g6-grid-container")[0];
+          if (gridDom) {
+            const { width, height } = gridDom.getBoundingClientRect();
+            if (width && height) {
+              appMain.style.background = "none";
+            } else {
+              appMain.style = "";
+            }
           }
         });
       }

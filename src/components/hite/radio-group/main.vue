@@ -143,7 +143,7 @@ export default {
         this.options.length == 0
       ) {
         this.finalOptions = [];
-        console.log("直接写radio");
+        // console.log("直接写radio");
       } else {
         this.$message({
           message: "hiteradio组件使用错误:",
@@ -155,7 +155,7 @@ export default {
     changeType(val,enumValue) {
       if (val.dataType === "number"){
         enumValue = +enumValue;
-      } 
+      }
       if (val.dataType === "boolean" && enumValue === "true"){
         enumValue = true;
       }

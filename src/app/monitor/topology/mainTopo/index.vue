@@ -580,6 +580,14 @@ export default {
         this.graph.fitView(20);
       }
 
+      //handle lock
+      this.graph.getNodes()?.forEach((item) => {
+        const model = item.getModel();
+        if (model.config.isLock) {
+          item.lock();
+        }
+      });
+
       // mixins
       this.initTopoEvent();
       if (this.changeLoading) {
@@ -708,37 +716,6 @@ export default {
           this.graph.fitView(20);
         }, 1000);
       }
-      // !abandon
-      // if (
-      //   this.syncSet != null &&
-      //   this.syncSet.syncElement == true &&
-      //   this.syncSet.syncAll != true &&
-      //   this.syncSet.syncRule != null &&
-      //   this.syncSet.syncRule.length > 0
-      // ) {
-      //   const nodes = this.graph.getNodes();
-      //   let ids = [];
-      //   for (let node of nodes) {
-      //     if (
-      //       node._cfg != null &&
-      //       node._cfg.model != null &&
-      //       node._cfg.model.resourceId != null
-      //     ) {
-      //       ids.push(node._cfg.model.resourceId);
-      //     }
-      //   }
-      //   countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
-      //     .then((res) => {
-      //       if (res.status == 200) {
-      //         this.$refs["topoTool"].diffs = res.data;
-      //       } else {
-      //         this.$error("读取失败", res);
-      //       }
-      //     })
-      //     .catch((err) => {
-      //       console.log(err);
-      //     });
-      // }
     },
 
     updateNodeInfo(nodeData) {
@@ -746,7 +723,7 @@ export default {
       const item = this.graph.findById(this.editId);
       if (item) {
         const model = item.getModel();
-        const { x, y, img } = nodeData;
+        const { x, y, img, config } = nodeData;
         const newModel = {
           ...model,
           ...nodeData,
@@ -764,6 +741,12 @@ export default {
 
         if (newModel.resourceId) {
           // console.log("!!!", newModel.resourceId);
+        }
+
+        if (config.isLock) {
+          item.lock();
+        } else {
+          item.unlock();
         }
 
         this.graph.updateItem(item, newModel);

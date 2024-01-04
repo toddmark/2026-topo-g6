@@ -156,7 +156,7 @@
                     <hite-form-item label="风暴认定(%)" class="storm-detect">
                       <el-input-number
                         controls-position="right"
-                        :min="0"
+                        :min="1"
                         :max="100"
                         v-model="form.stormRate"
                       />
@@ -395,21 +395,22 @@ export default {
         label: "",
         interval: 5,
         collectorId: null,
-        collectorInPkt: 1000,
-        inPkt: 1000,
+        collectorInPkt: "",
+        inPkt: "",
         inPktEnable: true,
-        outPkt: 1000,
+        outPkt: "",
         outPktEnable: true,
-        inDiscard: 1000,
+        inDiscard: "",
         inDiscardEnable: true,
-        outDiscard: 1000,
+        outDiscard: "",
         outDiscardEnable: true,
-        cpu: 100,
+        cpu: "",
         cpuEnable: true,
         connectedEnable: true,
         stormNodeConfigList: [],
         collectorCount: 0,
         stormRate: 30,
+        enable: "",
       },
       testResultForm: {},
       preview: false,
@@ -458,10 +459,21 @@ export default {
       return enableDevice.length;
     },
     summerPoints() {
-      return this.device * 2 + this.port * 4 + 1;
+      const {
+        inPktEnable,
+        outPktEnable,
+        inDiscardEnable,
+        outDiscardEnable,
+        cpuEnable,
+        connectedEnable,
+      } = this.form;
+      return (
+        this.device * (cpuEnable + connectedEnable) +
+        this.port * (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) + 1
+      );
     },
     totalPoints() {
-      return Math.round((this.form.stormRate / 100) * this.summerPoints);
+      return Math.ceil((this.form.stormRate / 100) * this.summerPoints);
     },
   },
 

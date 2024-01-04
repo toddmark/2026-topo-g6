@@ -26,8 +26,11 @@ const TopoNode = (options) => {
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
-        if (showHalo && resourceId) {
-          const { type, option } = config.performance;
+
+        const mode = ref.graph.getCurrentMode();
+
+        if (showHalo && resourceId && mode === 'default') {
+          const { type, option, name } = config.performance;
 
           let color = "";
           if (type === 'range') {
@@ -38,7 +41,6 @@ const TopoNode = (options) => {
             }
 
             const val = Number(performanceValue);
-            // console.log("🚀 ~ draw ~ val:", val, typeof performanceValue)
             color = colorList[0];
             if (config.performance.range) {
               const [min, max] = config.performance.range;
@@ -50,9 +52,12 @@ const TopoNode = (options) => {
             }
           }
 
+          // console.log('ref', ref);
+
           if (type === 'options') {
             color = option?.color || '#66bc57';
           }
+
 
           if (performanceValue) {
             group.addShape('circle', {
@@ -223,7 +228,7 @@ const TopoNode = (options) => {
             });
           }
         }
-       },
+      },
       /**
        * 更新节点，包含文本
        * @override
