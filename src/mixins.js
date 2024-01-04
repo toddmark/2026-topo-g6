@@ -386,7 +386,12 @@ Vue.mixin({
       return true;
     },
     __getMetaClass(name, template) {
-      return meta.getMetaClass(name, template);
+      let metaClass = meta.getMetaClass(name, template);
+      if(metaClass != null){
+        return JSON.parse(JSON.stringify(metaClass));
+      }else{
+        return null;
+      }
     },
     __getMetaLabel(name, template) {
       if (name == null || name == '') {

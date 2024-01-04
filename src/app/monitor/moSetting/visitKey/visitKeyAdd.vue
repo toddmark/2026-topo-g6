@@ -27,13 +27,12 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
-                      <resource-meta v-model="form.resourceClass" :root="root"></resource-meta>
+                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'"></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="协议类型" prop="protocol" key="protocol">
-                      <hite-select v-model="form.protocol" enum="monitor_credential_protocol" @change="protocolChange"
-                        first></hite-select>
+                      <hite-select v-model="form.protocol" enum="monitor_credential_protocol" @change="protocolChange"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <template v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
