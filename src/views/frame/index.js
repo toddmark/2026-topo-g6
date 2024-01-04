@@ -1,3 +1,4 @@
+import { mapState } from "vuex";
 import { Userbar, LeftMenu, AppMain, TagsView } from "./components";
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
@@ -43,6 +44,10 @@ export default {
   },
   mixins: [ResizeMixin],
   computed: {
+    ...mapState({
+      systemName: state => state.app.systemName,
+      systemLogo: state => state.app.systemLogo,
+    }),
     categories() {
       const routeInfo = JSON.parse(localStorage.getItem('menu'))
       return routeInfo;

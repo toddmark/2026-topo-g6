@@ -24,8 +24,16 @@ const saveOrgTree = (params) => {
   })
 }
 
+const getSystemInfo = () => {
+  return ssoRequest({
+    url: 'api/v1/sso/department/system/info',
+    method: 'get',
+  })
+}
+
 export default {
   queryOrgTree,
   queryOrgInfo,
   saveOrgTree,
+  getSystemInfo,
 }

@@ -1,3 +1,4 @@
+import { mapState } from "vuex";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 export default {
   name: 'about',
@@ -23,6 +24,9 @@ export default {
     };
   },
   computed: {
+    ...mapState({
+      systemAuthorization: state => state.app.systemAuthorization,
+    }),
     licensedContent() {
       const { total, used, remain } = this.authorizedData;
       const { samplingCount } = this.form;

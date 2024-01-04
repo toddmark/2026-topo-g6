@@ -1,10 +1,13 @@
 import orgService from '@/api/systemSetting/org/orgService';
 import personService from '@/api/systemSetting/person/personService.js';
 import { markNodeLevel } from "@/utils/tree";
+import imgSetting from '@/app/components/imgSetting'
+
 
 export default {
     name: "org",
     components: {
+      imgSetting,
     },
     watch: {
       filterText(val) {
@@ -32,6 +35,11 @@ export default {
           userName: '',
           id: '',
           parentId: '',
+          systemName: '',
+          systemTitle: '',
+          systemLogo: '',
+          systemFavicon: '',
+          systemAuthorization: '',
         },
         seq: 1,
         edite: false,
@@ -281,6 +289,19 @@ export default {
       saveOrgTree() {
         this.$refs.form.validate(async (valid) => {
           if (valid) {
+            const { systemName, systemTitle, systemLogo, systemFavicon } = this.form;
+            const ifHasSystemInfo = systemName.trim().length || systemLogo;
+            
+            if (!ifHasSystemInfo) {
+              return this.$message.error("请填写系统名称或系统LOGO");
+            }
+
+            const ifHasBrowserInfo = systemTitle.trim().length || systemFavicon;
+
+            if (!ifHasBrowserInfo) {
+              return this.$message.error("请填写浏览器名称或浏览器LOGO");
+            }
+
             if(this.treeData.length === 0 && this.form) {
               this.toAdd = true
               this.treeData.push(this.form)
@@ -293,6 +314,11 @@ export default {
               nodeData.userName = this.form.userName
               nodeData.id = this.form.id
               nodeData.parentId = this.form.parentId
+              nodeData.systemName = this.form.systemName
+              nodeData.systemTitle = this.form.systemTitle
+              nodeData.systemLogo = this.form.systemLogo
+              nodeData.systemFavicon = this.form.systemFavicon
+              nodeData.systemAuthorization = this.form.systemAuthorization
             }
             const newTreeData = JSON.parse(JSON.stringify(this.treeData))
             this.delFlagIds(newTreeData)
@@ -305,6 +331,7 @@ export default {
                 this.toAdd = false
                 this.edite = false
                 this.refreshOrgTree()
+                this.$store.dispatch('app/getSystemInfo');
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

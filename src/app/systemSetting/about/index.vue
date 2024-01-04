@@ -105,7 +105,7 @@
         </div>
       </div>
       <div class="about-footer">
-        <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
+        <p>{{ systemAuthorization }}</p>
       </div>
     </div>
   </div>
