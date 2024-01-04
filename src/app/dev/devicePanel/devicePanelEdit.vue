@@ -609,7 +609,7 @@
                 </span>
                 <span>
                   <el-dropdown placement="bottom-start">
-                    <img :src="'ops/api/v1/icon/download/' + hybridElectricLink" alt="" style="width: 32px; height: 32px; vertical-align: middle;">
+                    <hite-img :code="hybridElectricLink" alt="" style="width: 32px; height: 32px; vertical-align: middle;" />
                     <el-dropdown-menu slot="dropdown"  class="port-sel-dropdown-menu">
                       <el-dropdown-item>
                         <div class="img-wrapper">

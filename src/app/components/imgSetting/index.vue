@@ -19,7 +19,7 @@
           Math.ceil(imgSize / 7) +
           'px;'
           " :class="{ active: select == item }" @click="(e) => onSelect(item, e)">
-          <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
+          <hite-img :code="item" :key="item" />
         </div>
       </div>
     </div>
@@ -28,7 +28,7 @@
         <div class="img-cover-box" :class="[imgCoverBoxCls]" :style="{ width: wh + 'px', height: wh + 'px' }">
           <template v-if="icon != ''">
             <div class="img-container" style="height: 100%; width: 100%;">
-              <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
+              <hite-img :code="icon" style="height: 100%; width: 100%; border-radius: 8px" />
             </div>
           </template>
           <template v-else>
