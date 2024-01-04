@@ -1,7 +1,7 @@
 <template>
   <div :class="['panelChart-container', {'html-container': form.panel == null}]">
     <div class="panel-wrapper">
-      <section class="designer-content" v-if="form.panel != null && Object.keys(form.panel).length > 0 ">
+      <section class="designer-content" v-if="form.panel != null">
         <div class="canvas" :style="{width: form.panel.width + 'px', height: form.panel.height + 'px', display: (form.panel.shardType == 2 || form.panel.shardType == 4)? 'flex': 'block'}">
           <template v-if="form.panel.shardType == 2 || form.panel.shardType == 3">
             <div class="canvas-segment sum-canvas" key="1" v-if="form.panel.shardType == 2" :style="'height: 100%; width:' + (form.panel.width * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -133,7 +133,7 @@
             </div>
           </template> 
           <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-            <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat'"></div>
+            <div :id="mountNodeId" key="3" :style="form.panel.background? 'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat': ''"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1" :style="'width: 100%; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -392,18 +392,17 @@
             model: '',
             serialNumber: ''
           },
-          panel: {}
-          // panel: {
-          //   background: '',
-          //   detailModelList: [],
-          //   width: 400,
-          //   height: 400,
-          //   shardPercent: 50,
-          //   shardType: 1,
-          //   showType: 3,
-          //   fontColor: '#FFFFFF',
-          //   portIcon: {},
-          // }
+          panel: {
+            background: '',
+            detailModelList: [],
+            width: 400,
+            height: 400,
+            shardPercent: 50,
+            shardType: 1,
+            showType: 3,
+            fontColor: '#FFFFFF',
+            portIcon: {},
+          }
         },
         graph: null,
         graphData: { nodes: [] },
@@ -465,7 +464,7 @@
           }).then(res => {
             if(res.status == 200) {
               this.form = res.data[0]
-              if(this.form.panel != null && Object.keys(this.form.panel).length > 0) {
+              if(this.form.panel != null) {
                 this.processPanelData()
                 this.initG6()
               } else {
@@ -500,7 +499,7 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            if(this.form.panel && Object.keys(this.form.panel).length > 0) {
+            if(this.form.panel != null) {
               this.processPanelData()
               this.repaitG6WidthData()
             } else {
