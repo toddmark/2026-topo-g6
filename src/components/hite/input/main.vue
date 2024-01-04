@@ -8,6 +8,7 @@
     :readonly="readonly"
     :type="type"
     :autosize="autosize"
+    :maxlength="maxlength"
     :autocomplete="autocomplete"
     :validateEvent="validateEvent"
     :suffixIcon="suffixIcon"
@@ -81,6 +82,10 @@
       showWordLimit: {
         type: Boolean,
         default: false
+      },
+      maxlength:{
+        type: Number,
+        default: 50
       },
       tabindex: String
     },
