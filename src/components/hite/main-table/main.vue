@@ -128,6 +128,11 @@
                 <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
               </div>
           </template>
+          <template v-slot:expand="{ row, column, index }">
+              <div>
+                <slot name="expand" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>
+              </div>
+          </template>
       </hite-static-table>
     </div>
     <div class="pagination">

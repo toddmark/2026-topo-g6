@@ -74,7 +74,7 @@ export default {
             name: "resourceClass",
             label: "资源类型",
             width: 100,
-            type: "enum",
+            type: "meta",
           },
           {
             name: "collectTime",
