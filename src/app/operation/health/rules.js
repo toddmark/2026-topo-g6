@@ -14,13 +14,13 @@ export default {
             label: "规则名称",
             type: "router",
             width: 120,
-            router: {name: "healthViewRule", params: "id"}
+            router: {name: "healthRuleView", params: "id"}
           },
           {
             name: "status",
             label: "执行状态",
             type: "template",
-            options: [{value: "1", label: "未执行"}, {value: "2", label: "进行中"}],
+            enum: "health_rule_status",
             width: 120,
             widthFixed: true
           },
@@ -133,10 +133,17 @@ export default {
       })
     },
     addRule() {
-
+      this.$toPage({
+        name: 'healthRuleAdd'
+      }, true)
     },
-    editRule() {
-
+    editRule(row) {
+      this.$toPage({
+        name: 'healthRuleEdit',
+        params: {
+          id: row.id
+        }
+      }, true)
     },
     changeStatusColor(status) {
       return status === "1" ? "not-executed" : "executing";

@@ -12,7 +12,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "label", label: "报告名称", width: 120, type: "router", router: {name: "healthViewReport", params: "id"}},
+          {name: "label", label: "报告名称", width: 120, type: "router", router: {name: "healthReportView", params: "id"}},
           {name: "healthRuleLabel", label: "健康规则", width: 120},
           {name: "createdTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
           {name: "duration", label: "总耗时(秒)", width: 60, widthFixed: true}
@@ -81,7 +81,7 @@ export default {
     },
     viewReport(row) {
       this.$toPage({
-        name: 'healthViewReport',
+        name: 'healthReportView',
         params: {
           id: row.id
         }

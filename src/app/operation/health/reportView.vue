@@ -49,7 +49,7 @@
   </div>
 </template>
 
-<script src="./viewReport.js">
+<script src="./reportView.js">
 </script>
 
 <style lang="scss" scoped>

@@ -1,5 +1,13 @@
 import Mock from 'mockjs';
 
+/**
+ * 备忘后端需要预置的数据库记录：
+ * menu(2)：healthReports、healthRules
+ * menu_action(5)：healthReports(del)、healthRules(add、del、edit、exec)
+ * sso_permission(5): health:report:del、health:rule:add、health:rule:del、health:rule:edit、health:rule:exec
+ * enum(3): health_rule_resource_type、health_rule_status、health_category
+ */
+
 function success(data) {
   return {
     "data": data ? data : "ok",
@@ -121,7 +129,7 @@ let rules = [
     createdTime: "2024-01-03 10:00:00"
   }
 ];
-
+let index = rules.length;
 const ruleUrl = "/monitor/api/v1/monitor/health/rule";
 
 Mock.mock(ruleUrl + '/list', 'post', function () {
@@ -137,7 +145,12 @@ Mock.mock(RegExp(ruleUrl + '/\\d+'), 'get', function (options) {
 });
 
 Mock.mock(ruleUrl, 'post', function (options) {
-  return success(rules.push(JSON.parse(options.body)));
+  let newRule = JSON.parse(options.body);
+  index++;
+  newRule.id = index;
+  newRule.status = "1";
+  rules.push(newRule);
+  return success(newRule.id);
 });
 
 Mock.mock(ruleUrl, 'put', function (options) {

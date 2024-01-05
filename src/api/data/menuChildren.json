@@ -533,10 +533,30 @@
   ],
   "healthReports": [
     {
-      "name": "healthViewReport",
-      "path": "healthViewReport/:id",
-      "url": "operation/health/viewReport.vue",
+      "name": "healthReportView",
+      "path": "healthReportView/:id",
+      "url": "operation/health/reportView.vue",
       "title": "报告详情"
+    }
+  ],
+  "healthRules": [
+    {
+      "name": "healthRuleView",
+      "path": "healthRuleView/:id",
+      "url": "operation/health/ruleView.vue",
+      "title": "规则详情"
+    },
+    {
+      "name": "healthRuleAdd",
+      "path": "healthRuleAdd",
+      "url": "operation/health/ruleAdd.vue",
+      "title": "新增规则"
+    },
+    {
+      "name": "healthRuleEdit",
+      "path": "healthRuleEdit/:id",
+      "url": "operation/health/ruleEdit.vue",
+      "title": "编辑规则"
     }
   ]
 }

@@ -7,7 +7,7 @@ import JsPdf from 'jspdf';
 import './mock.js';
 
 export default {
-  name: 'healthViewReport',
+  name: 'healthReportView',
   components: {},
   computed: {},
   data() {

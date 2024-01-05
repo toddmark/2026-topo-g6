@@ -9,7 +9,7 @@
           </template>
           <template slot-scope="scope" slot="row">
             <span :class="changeStatusColor(scope.row.status)">
-              <hite-enum :value="scope.row.status" :options="scope.column.options"></hite-enum>
+              <hite-enum :value="scope.row.status" :enum="scope.column.enum"></hite-enum>
             </span>
           </template>
         </hite-main-table>
