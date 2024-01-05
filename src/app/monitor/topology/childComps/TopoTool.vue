@@ -978,6 +978,6 @@ export default {
 .topo-color-picker {
   margin-left: 6px;
   position: relative;
-  top: 5px;
+  top: 8px;
 }
 </style>

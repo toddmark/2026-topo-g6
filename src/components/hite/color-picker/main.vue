@@ -39,6 +39,12 @@ export default {
     };
   },
 
+  watch: {
+    colors(newVal) {
+      this.$emit("change", newVal);
+    },
+  },
+
   components: {
     Swatches,
   },
@@ -48,7 +54,6 @@ export default {
   methods: {
     changeColor(val) {
       this.colors = val.hex;
-      this.$emit("change", this.colors);
     },
   },
 };
@@ -58,8 +63,8 @@ export default {
 .hite-color-picker-container {
   .color-eye {
     cursor: pointer;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     background: #fff;
     border-radius: 4px;
   }
