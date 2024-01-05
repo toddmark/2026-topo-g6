@@ -3,7 +3,7 @@ import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 export default {
   name: 'reportRule',
   components: {
-    
+
   },
   computed: {
   },
@@ -35,13 +35,13 @@ export default {
           }
         },
         columns:[
-          { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}}, 
-          { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80}, 
-          { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80}, 
-          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:80}, 
-          { name: "nextTime", label: "下次执行时间", width:100}, 
-          { name: "lastTime", label: "最近执行时间", width:100}, 
-          { name: "status", label: "最近执行状态", type:"template", enum: "report_exec_status", width:100}, 
+          { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}},
+          { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80},
+          { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80},
+          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:80},
+          { name: "nextTime", label: "下次执行时间", width:100},
+          { name: "lastTime", label: "最近执行时间", width:100},
+          { name: "status", label: "最近执行状态", type:"template", enum: "report_exec_status", width:100},
           { name: "updatedBy", label: "执行人", width:100}
         ],
         operation:{
@@ -54,7 +54,7 @@ export default {
             {name: "stop", label: "停用", icon: "stop", permission: "report:rule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == "1";
             }},
-            {name: "edit", name: 'edit', label: "编辑", icon: "edit", permission: "report:rule:edit", act: this.reportRuleEdit, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "edit", permission: "report:rule:edit", act: this.reportRuleEdit, validate:(row, index)=>{
               return row.enable == "2";
             }},
             {name: "del", label: "删除", icon: "delete", permission: "report:rule:del", act: this.delReportRule, validate:(row, index)=>{
@@ -164,7 +164,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     execReportRule({id}) {
@@ -212,7 +212,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => {  
+      }).then(() => {
         reportRuleService.delReportRule([row.id]).then(res => {
           if(res.status === 200) {
             // this.$message({
@@ -233,7 +233,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
   },

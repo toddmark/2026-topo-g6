@@ -1,8 +1,9 @@
 import {monitorRequest} from '@/api/restful-api'
 
+const baseUrl = "/api/v1/monitor/health/report";
 const queryReports = (params) => {
   return monitorRequest({
-    url: '/api/v1/health/report/page',
+    url: baseUrl + '/list',
     method: 'post',
     data: params
   })
@@ -14,7 +15,7 @@ const delReport = (ids) => {
     data = [ids]
   }
   return monitorRequest({
-    url: '/api/v1/health/report',
+    url: baseUrl,
     method: 'delete',
     data: data
   })
@@ -22,7 +23,7 @@ const delReport = (ids) => {
 
 const getReport = (id) => {
   return monitorRequest({
-    url: '/api/v1/health/report/' + id,
+    url: baseUrl + '/' + id,
     method: 'get'
   })
 }
