@@ -143,7 +143,6 @@ export default {
         this.options.length == 0
       ) {
         this.finalOptions = [];
-        // console.log("直接写radio");
       } else {
         this.$message({
           message: "hiteradio组件使用错误:",

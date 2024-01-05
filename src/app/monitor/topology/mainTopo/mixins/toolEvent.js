@@ -134,14 +134,14 @@ export default {
               nodeSize: 100,             // 可选
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
-              workerEnabled: true
+              workerEnabled: false
             },
             "radial": {
               type: "radial",
               nodeSize: 600,
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
-              workerEnabled: true
+              workerEnabled: false
             },
             "circular": {
               type: 'circular',

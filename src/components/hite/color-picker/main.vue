@@ -4,7 +4,7 @@
       placement="bottom"
       :visible-arrow="false"
       trigger="click"
-      popper-class="color-picker-popper"
+      popper-class="hite-color-picker-popper"
     >
       <Swatches
         class="hite-color-picker"
@@ -69,7 +69,7 @@ export default {
     border-radius: 4px;
   }
 }
-.color-picker-popper {
+.hite-color-picker-popper {
   .hite-color-picker-input {
     position: absolute;
     bottom: 18px;
@@ -80,6 +80,12 @@ export default {
     height: auto;
     overflow: hidden;
     background-color: var(--basic-bg-color);
+    .vc-swatches-color-it {
+      &:hover {
+        transform: scale(1.1);
+        transition: all 0.2s;
+      }
+    }
   }
 }
 </style>

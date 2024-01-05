@@ -103,7 +103,6 @@ async function init() {
           render: (h) => h(App),
         });
       });
-      console.log('main.js token有值 ping返回空或者-1');
       store.dispatch('user/resetToken').then(() => {
         router.push({
           path: '/login'
@@ -139,7 +138,6 @@ async function init() {
         render: (h) => h(App),
       });
     });
-    console.log('main.js 无token');
     store.dispatch('user/resetToken').then(() => {
       router.push({
         path: '/login'

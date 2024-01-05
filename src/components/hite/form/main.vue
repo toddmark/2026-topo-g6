@@ -55,7 +55,10 @@ export default {
     },
     validateField(props, cb) {
       this.$refs.elForm.validateField(props, cb)
-    }
+    },
+    resetFields(...args) {
+      this.$refs.elForm.resetFields(...args);
+    },
   }
 
 };

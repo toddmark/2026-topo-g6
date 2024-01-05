@@ -580,13 +580,37 @@ export default {
         this.graph.fitView(20);
       }
 
-      //handle lock
+      const readyToSort = [];
       this.graph.getNodes()?.forEach((item) => {
         const model = item.getModel();
+
+        //handle lock
         if (model.config.isLock) {
           item.lock();
         }
+
+        //handle virtual layer
+        if (model.config.nodeLayer) {
+          readyToSort.push({ node: item, layer: model.config.nodeLayer });
+        }
       });
+
+      readyToSort.sort((a, b) => {
+        if (a.layer < b.layer) {
+          return 1;
+        }
+        if (a.layer > b.layer) {
+          return -1;
+        }
+        return 0;
+      });
+
+      //! this is a stupid code, but can't find a better solution.
+      setTimeout(() => {
+        readyToSort.forEach((item) => {
+          item.node.toBack();
+        });
+      }, 1000);
 
       // mixins
       this.initTopoEvent();
@@ -730,14 +754,14 @@ export default {
         };
 
         // 悬浮背景的特殊处理
-        if (nodeData.id === "floatImgNode") {
-          if (nodeData.isLock) {
-            item.lock();
-          } else {
-            item.unlock();
-          }
-          this.config.backgroundSet.floatImg = nodeData;
-        }
+        // if (nodeData.id === "floatImgNode") {
+        //   if (nodeData.isLock) {
+        //     item.lock();
+        //   } else {
+        //     item.unlock();
+        //   }
+        //   this.config.backgroundSet.floatImg = nodeData;
+        // }
 
         if (newModel.resourceId) {
           // console.log("!!!", newModel.resourceId);

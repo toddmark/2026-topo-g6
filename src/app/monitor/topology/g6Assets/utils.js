@@ -431,6 +431,10 @@ const isFloatImgById = (id) => {
   return id === "floatImgNode";
 };
 
+const isVirtualNode = (model) => {
+  return model.config?.isVirtualNode;
+}
+
 const Grid = {
   show: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
@@ -458,5 +462,6 @@ export {
   getAlignType,
   executeAnimation,
   isFloatImgById,
+  isVirtualNode,
   Grid,
 }

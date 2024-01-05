@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, isFloatImgById } from "../../g6Assets/utils";
+import { edgesToServer, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 
 
 export default {
@@ -124,7 +124,8 @@ export default {
         tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
         tempModel.config = {
           ...tempModel.config,
-          isVirtualNode: true
+          isVirtualNode: true,
+          nodeLayer: 1,
         };
       }
 
@@ -196,7 +197,7 @@ export default {
       graph.on("node:mouseenter", (evt) => {
         const { item } = evt;
         const { id } = item.getModel();
-        if (!isFloatImgById(id)) {
+        if (!isVirtualNode(item.getModel())) {
           item.toFront();
         }
         graph.setItemState(item, "hover", true);

@@ -84,6 +84,19 @@
             ></el-input-number>
           </div>
         </hite-form-item>
+
+        <hite-form-item
+          v-if="form.config.isVirtualNode"
+          label="图元层级"
+          iStyle="."
+        >
+          <el-input-number
+            v-model="form.config.nodeLayer"
+            controls-position="right"
+            :min="1"
+            :max="99"
+          />
+        </hite-form-item>
       </el-collapse-item>
       <fragment
         v-if="!form.config.isVirtualNode && currentNode.label !== '全网拓扑'"
@@ -257,6 +270,7 @@ export default {
         resourceClass: "topology.default",
         config: {
           isvirtualNode: false, // 是否示意图元
+          nodeLayer: 1,
           virtualNode: {},
           performance: {},
           tipInfo: [],
@@ -303,7 +317,6 @@ export default {
 
   methods: {
     updateForm(item) {
-      // console.log("🚀 ~ updateForm ~ item:", item);
       if (item) {
         // this.nodeInfo = item;
         this.form = {
@@ -313,7 +326,8 @@ export default {
         };
 
         const { config } = this.form;
-        // 处理子图逻辑
+
+        // 处理示意图元
         if (config.virtualNode) {
           const { id, isLeaf } = config.virtualNode;
           this.virtualNodeDefaultCheckedKeys = [`${id}-${isLeaf}`];
@@ -321,7 +335,7 @@ export default {
           config.virtualNode = {};
         }
 
-        if(!config.performance) {
+        if (!config.performance) {
           this.form.config.performance = {};
         }
 
@@ -337,6 +351,9 @@ export default {
 
         if (config.isVirtualNode) {
           this.getCategoryTree();
+          if (!config.nodeLayer) {
+            // config.nodeLayer = 1;
+          }
         }
 
         this.origin = {
