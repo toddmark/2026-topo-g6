@@ -179,12 +179,17 @@
 
         <!-- 下标（文字）颜色 -->
         <el-tooltip content="下标颜色" placement="bottom">
-          <el-color-picker
+          <hite-color-picker
+            v-model="toolConfig.labelColor"
+            @change="activeChangeColor"
+            class="topo-color-picker"
+          />
+          <!-- <el-color-picker
             class="color-picker"
             v-model="toolConfig.labelColor"
             @change="activeChangeColor"
             show-alpha
-          ></el-color-picker>
+          ></el-color-picker> -->
         </el-tooltip>
       </fragment>
 
@@ -969,5 +974,10 @@ export default {
       border-radius: 4px;
     }
   }
+}
+.topo-color-picker {
+  margin-left: 6px;
+  position: relative;
+  top: 5px;
 }
 </style>

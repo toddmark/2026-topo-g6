@@ -24,14 +24,14 @@
             <hite-select v-model="filter.column" :options="search.columns" first @change="(val) => changeHandle(index, val, filter)">
             </hite-select>
           </el-col>
-  
+
           <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
             <el-col :span="4">
               <hite-select v-model="filter.comparison" :enum="'system_comparison'" :ignore="['GT','LT','GE','LE','LIKE','NOT_LIKE','BT','IS_N','IS_NN']"  @change="changeCom(index)" first>
               </hite-select>
             </el-col>
           </div>
-  
+
           <div v-else-if="filter.column && filter.isBoolean" >
             <el-col :span="4">
               <hite-select v-model="filter.comparison" :options="[{value: 'EQ', label: '等于'}]"  @change="changeCom(index)" first>
@@ -44,7 +44,7 @@
               </hite-select>
             </el-col>
           </div>
-  
+
           <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
             <el-col :span="10">
               <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
@@ -120,7 +120,7 @@
     </template>
     <div class="table-content">
       <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
-          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation" 
+          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation"
           @rank-change="rankChange" @expand-change="expandChange"
           >
           <template v-slot:row="{ row, column, index }">
