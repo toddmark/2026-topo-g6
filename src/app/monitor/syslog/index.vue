@@ -1,24 +1,36 @@
 <template>
   <div class="container trap-container">
-    <div class="main-wrapper">
-      <div class="main-content">
-        <hite-main-table
-          ref="table"
-          v-model="tableConfig"
-          :page="page"
-          @load="queryList"
-        >
-          <template #headers>
-            <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
-          </template>
-        </hite-main-table>
+    <left-right-template :leftWidth="260" height="100%">
+      <div class="leftsideBody" slot="leftside">
+        <div class="search-wrapper">
+          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
+            <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
+          </hite-input>
+        </div>
+        <div class="tree-wrapper">
+          <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
+            @current-change="nodeClick" ref="tree">
+          </hite-tree>
+        </div>
       </div>
-    </div>
+      <div class="rightsideBody" slot="rightside">
+        <div class="right-flexible-wrapper">
+          <hite-main-table v-if="showTable" ref="table" v-model="tableConfig" :page="page" @load="queryList">
+            <template #headers>     
+              <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+    </left-right-template>
+    <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper>
   </div>
 </template>
 
 <script>
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
+import filterUtils from "@/utils/filterUtils";
 import { syslogLevel, syslogType } from "../moSetting/syslogSetting/constant";
 
 export default {
@@ -27,6 +39,19 @@ export default {
   computed: {},
   data() {
     return {
+      filterText: '',
+      treeData: [],
+      defaultProps: {
+        children: 'child',
+        label: function(data, node) {
+          return data.label + "(" + data.count + ")"
+        }
+      },
+      showTable: false,
+      config: {
+        resourceClass: null,
+        filters: []
+      },
       tableConfig: {
         selectMode: "multi",
         // refresh: {
@@ -93,9 +118,78 @@ export default {
       syslogType,
     };
   },
-  created() {},
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
+    },
+  },
+  created() {
+    this.refreshTree().then(res => {
+      if(this.treeData && this.treeData.length > 0) {
+        const firstName = this.treeData[0].name
+        if(firstName != null && firstName != '' && firstName != "-1") {
+          this.config.resourceClass = []
+          this.config.filters = []
+          this.addMetaClass(firstName, this.config.resourceClass)
+        } else if(firstName == "-1") {
+          this.config.resourceClass = null
+          this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+        }
+        this.showTable = true
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(firstName);
+        })
+      } else {
+        this.showTable = true
+      }
+    })
+  },
   methods: {
+    refreshTree() {
+      return syslogSettingService.getSyslogTree().then(res => {
+        if(res.status === 200) {
+          const data = res.data.child
+          this.treeData = []
+          if(data && data.length > 0) {
+            let otherItem = null
+            for(let i = 0; i < data.length; i++) {
+              const item = data[i]
+              if(item.name == 'Resource') {
+                this.treeData = item.child
+                this.sortTreeData(this.treeData)
+              } else if(item.name == '-1') {
+                otherItem = item
+              }
+            }
+            if(otherItem != null) {
+              this.treeData.push({
+                name: "-1",
+                label: "其它",
+                count: otherItem.count
+              })
+            }
+          }
+        } else {
+          this.$errorTip(res.message);
+        } 
+      })
+    },
+    sortTreeData(data) {
+      data.sort(function(a, b) {
+        return a.sortIndex - b.sortIndex
+      });
+      if(data && data.length > 0) {
+        for (let item of data) {
+          this.sortTreeData(item.child)
+        }
+      }
+    },
     queryList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      config.filters = filterUtils.andFilters(config.filters, this.config.filters);
+      config = {resourceClass: this.config.resourceClass, ...config}
       syslogSettingService.syslogList(config).then((res) => {
         if (res.status == 200) {
           this.page = res.data.rows;
@@ -170,11 +264,60 @@ export default {
           });
       });
     },
+    nodeClick(data, node) {
+      if(data.name != null && data.name != '' && data.name != "-1") {
+        this.config.resourceClass = []
+        this.config.filters = []
+        this.addMetaClass(data.name, this.config.resourceClass)
+        this.$refs.table.reloadData();
+      } else if(data.name == "-1") {
+        this.config.resourceClass = null
+        this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+        this.$refs.table.reloadData();
+      }
+    },
+    addMetaClass(name, arr) {
+      arr.push(name)
+      let meta = this.__getMetaClass(name)
+      if(meta && meta.children && meta.children.length > 0) {
+        for (let item of meta.children) {
+          this.addMetaClass(item.name, arr)
+        }
+      }
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
+    },
+    refreshData() {
+      this.refreshTree()
+      this.$refs.table.reloadData();
+    }
   },
 };
 </script>
 
 <style lang="scss">
-.trap-container {
+::v-deep {
+  .leftsideBody {
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      margin-bottom: 11px;
+      .el-icon {
+        font-size: 16px;
+        padding: 5px;
+        margin-left: 5px;
+      }
+    }
+    .tree-wrapper {
+      flex: 1;
+      overflow: auto;
+
+      .filter-tree {
+        background-color: transparent;
+      }
+    }
+  }
 }
 </style>
