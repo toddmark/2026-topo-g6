@@ -530,5 +530,13 @@
       "url": "monitor/netStorm/detail.vue",
       "title": "风暴检测详情"
     }
+  ],
+  "healthReports": [
+    {
+      "name": "healthViewReport",
+      "path": "healthViewReport/:id",
+      "url": "operation/health/viewReport.vue",
+      "title": "报告详情"
+    }
   ]
 }

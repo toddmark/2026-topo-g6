@@ -1,0 +1,90 @@
+import healthReportService from '@/api/operation/healthReportService.js'
+import './mock.js';
+
+export default {
+  name: 'healthReports',
+  components: {
+
+  },
+  computed: {},
+  data() {
+    return {
+      tableConfig: {
+        selectMode: "multi",
+        columns: [
+          {name: "name", label: "报告名称", width: 120, type: "router", router: {name: "healthViewReport", params: "id"}},
+          {name: "score", label: "健康度", width: 80},
+          {name: "created", label: "创建时间", type: Date, width: 180, widthFixed: true}
+        ],
+        operation: {
+          width: 120,
+          actions: [
+            {name: "view", label: "查看", icon: "eye-open", act: this.viewReport},
+            {name: "del", label: "删除", icon: "delete", act: this.delReport}
+          ]
+        },
+        sort: {column: 'created', order: 'desc'},
+      },
+      page: [],
+      multipleSelection: []
+    }
+  },
+  created() {
+
+  },
+  methods: {
+    queryReports(config) {
+      healthReportService.queryReports(config).then(res => {
+        if (res.status === 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    del(ids) {
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        healthReportService.delReport(ids).then(res => {
+          if (res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
+          } else {
+            this.$errorTip("删除失败:" + res.message);
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    },
+    delReport(row) {
+      this.del(row.id);
+    },
+    batchDelReports() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length === 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return;
+      }
+      this.del(selection.map(item => item.id));
+    },
+    viewReport(row) {
+      this.$toPage({
+        name: 'healthViewReport',
+        params: {
+          id: row.id
+        }
+      }, true)
+    }
+  }
+}
