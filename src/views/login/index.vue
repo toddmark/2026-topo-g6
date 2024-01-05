@@ -1,12 +1,14 @@
 <template>
   <div class="login-container">
     <div class="login-logo">
+      <img v-if="systemLogo" style="width: 44px; height: 45px; vertical-align: middle;" :src="'ops/api/v1/icon/download/' + systemLogo" />
       <svg-icon
+        v-else
         icon-class="logo"
         style="width: 44px; height: 45px; vertical-align: middle;"
         class-name="logo"
       />
-      <span class="logo-name">上海海得工业智能网管软件</span>
+      <span class="logo-name">{{ systemName }}</span>
     </div>
     <div class="login-block">
       <template v-if="!showCertificate">
@@ -101,7 +103,7 @@
       </template>
     </div>
     <div class="copy-right">
-      <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
+      <p>{{ systemAuthorization }}</p>
     </div>
     <hite-dialog
       :visible.sync="lockAccountVisible"
@@ -129,6 +131,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 import SocialSign from './components/SocialSignin'
 import category from "@/api/category.js";
 import Cookies from 'js-cookie'
@@ -168,6 +171,13 @@ export default {
       },
       certificateSuccess: false
     }
+  },
+  computed: {
+    ...mapState({
+      systemName: state => state.app.systemName,
+      systemLogo: state => state.app.systemLogo,
+      systemAuthorization: state => state.app.systemAuthorization,
+    }),
   },
   watch: {
     $route: {

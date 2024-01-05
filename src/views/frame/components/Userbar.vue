@@ -8,7 +8,7 @@
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
-          <img :src="'ops/api/v1/icon/download/' + personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
+          <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
           <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
         </div>
       </div>
@@ -30,7 +30,7 @@
       <div class="dialog-wrapper">
         <div class="tip-avatar">
           <div class="user-avatar">
-            <img :src="'ops/api/v1/icon/download/' + personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
+            <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
             <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
           </div>
           <div class="user-sub-avatar">

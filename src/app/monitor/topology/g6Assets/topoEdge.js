@@ -11,6 +11,7 @@ const TopoEdge = (options) => {
     const { config, labelCfg } = cfg;
     let resultText = '';
     const switchLabel = ref.config.linkLabelType;
+
     if (config?.resourceInfo) {
       // 物理链路
       const { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;

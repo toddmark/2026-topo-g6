@@ -56,7 +56,7 @@
                           <div class="avater">
                             <img-setting ref="imgSetting" v-model="form.icon" category="menu.system" :imgSize="24" :disabled="isReadonly">
                               <template #blank>
-                                <img src="ops/api/v1/icon/download/sys_menu_default" style="height: 100%; width: 100%; border-radius: 8px;" />
+                                <hite-img code="sys_menu_default" style="height: 100%; width: 100%; border-radius: 8px;" />
                               </template>
                             </img-setting>
                             <div class="avater-word" v-if="form.icon == '' && !isReadonly">

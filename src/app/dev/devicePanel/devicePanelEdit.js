@@ -108,6 +108,8 @@ export default {
           icon: { dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1' },
         },
       ],
+      hybridElectricLink: "", // 光电混合的电口连接
+      hybridOpticalLink: "", // 光电混合的光口连接
       alignType: "",
       category: 'panel.background',
       theme: 'dark',
@@ -374,7 +376,10 @@ export default {
             }
 
             if(this.form.portIcon.hybrid.working != null || this.form.portIcon.hybrid.working != '') {
-              codes.push(this.form.portIcon.hybrid.working)
+              const imgCodes = this.form.portIcon.hybrid.working.split(',')
+              imgCodes.forEach(code => {
+                codes.push(code)
+              })
             }
             if(this.form.portIcon.hybrid.notWorking != null || this.form.portIcon.hybrid.notWorking != '') {
               codes.push(this.form.portIcon.hybrid.notWorking)
@@ -413,12 +418,20 @@ export default {
     },
     popPortSetting() {
       this.portSettingForm = JSON.parse(JSON.stringify(this.form.portIcon))
+      this.hybridElectricLink = ""
+      this.hybridOpticalLink = ""
+      const hybridWorkingImgs = this.portSettingForm['hybrid'].working
+      if(hybridWorkingImgs != null && hybridWorkingImgs != '') {
+        this.hybridElectricLink = hybridWorkingImgs.split(',')[0] || ""
+        this.hybridOpticalLink = hybridWorkingImgs.split(',')[1] || ""
+      }
       this.$nextTick(() => {
         this.portSettingVisible = true
       })
     },
     confirmPortSetting() {
       this.form.portIcon = JSON.parse(JSON.stringify(this.portSettingForm))
+      this.form.portIcon['hybrid'].working = this.hybridElectricLink + ',' + this.hybridOpticalLink
       this.repaitG6()
       this.portSettingVisible = false
     },

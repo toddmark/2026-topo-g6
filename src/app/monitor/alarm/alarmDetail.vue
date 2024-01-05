@@ -393,12 +393,8 @@
                     </div>
                     <div class="msg-body">
                       <div class="confirm-avatar">
-                        <img
+                        <hite-img :code="__getAvatar(item.account)"
                           v-if="__getAvatar(item.account) != ''"
-                          :src="
-                            'ops/api/v1/icon/download/' +
-                            __getAvatar(item.account)
-                          "
                           style="height: 100%; width: 100%"
                         />
                         <img
@@ -440,12 +436,8 @@
                         {{ item.confirmInfo }}
                       </div>
                       <div class="confirm-avatar">
-                        <img
+                        <hite-img :code="__getAvatar(item.account)"
                           v-if="__getAvatar(item.account) != ''"
-                          :src="
-                            'ops/api/v1/icon/download/' +
-                            __getAvatar(item.account)
-                          "
                           style="height: 100%; width: 100%"
                         />
                         <img

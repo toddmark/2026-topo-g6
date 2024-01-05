@@ -35,6 +35,7 @@
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
+            :disabled="form.config.disableLineShape"
           >
             <el-option
               v-for="item in shapeOptions"

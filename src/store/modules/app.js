@@ -1,4 +1,5 @@
-import Cookies from 'js-cookie'
+import orgService from '@/api/systemSetting/org/orgService'
+import Cookies from 'js-cookie';
 
 const state = {
   sidebar: {
@@ -9,7 +10,17 @@ const state = {
   size: Cookies.get('size') || 'medium',
   showDialog: false,
   theme: window.localStorage.getItem('theme') || 'dark',
-  dialog: 0
+  dialog: 0,
+  // 系统名称
+  systemName: "",
+  // 系统logo
+  systemLogo: "",
+  // 浏览器标题
+  systemTitle: "",
+  // 浏览器logo
+  systemFavicon: "",
+  // 版权名称
+  systemAuthorization: "",
 }
 
 const mutations = {
@@ -49,6 +60,20 @@ const mutations = {
   RESET_DIALOG: (state) => {
     state.dialog = 0;
   },
+  SET_SYSTEM_INFO: (state, systemInfo) => {
+    const { systemName, systemLogo, systemTitle, systemFavicon, systemAuthorization } = systemInfo;
+    state.systemName = systemName;
+    state.systemLogo = systemLogo;
+    state.systemTitle = systemTitle;
+    state.systemFavicon = systemFavicon;
+    state.systemAuthorization = systemAuthorization;
+
+    document.querySelector("#hite-sw-title").innerHTML = systemTitle;
+
+    if (systemFavicon) {
+      document.querySelector("link[rel='shortcut icon']").href = `ops/api/v1/icon/download/${systemFavicon}`;
+    }
+  },
 }
 
 const actions = {
@@ -72,6 +97,39 @@ const actions = {
   },
   resetDialog({ commit }) {
     commit('RESET_DIALOG')
+  },
+  // get system info, 获取系统名称、系统logo、浏览器title、浏览器logo
+  getSystemInfo({ commit, state, dispatch }) {
+    const defaultSystemInfo = {
+      // 系统名称
+      systemName: "海得工业智能网管软件",
+      // 系统logo
+      systemLogo: "",
+      // 浏览器标题
+      systemTitle: "工业网管",
+      // 浏览器logo
+      systemFavicon: "",
+      // 版权名称
+      systemAuthorization: "Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.",
+    };
+    return new Promise((resolve, reject) => {
+      orgService.getSystemInfo().then(response => {
+        const { data } = response
+        
+        if (!data) {
+          commit('SET_SYSTEM_INFO', defaultSystemInfo);
+          reject('Get system info failed, please Login again.')
+        }
+
+        commit('SET_SYSTEM_INFO', data);
+
+        resolve(data)
+      }).catch(error => {
+        commit('SET_SYSTEM_INFO', defaultSystemInfo);
+        console.log('getSystemInfo error:', error);
+        reject(error)
+      })
+    })
   },
 }
 

@@ -158,6 +158,9 @@ export default {
     getSelection() {
       return this.selection;
     },
+    expandChange(row, expandedData) {
+      this.$emit("expand-change", row, expandedData);
+    },
     showDate(v, column) {
       return this.__formatTime(v, "YYYY-MM-DD HH:mm:ss");
     },

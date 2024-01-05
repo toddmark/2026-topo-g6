@@ -39,32 +39,30 @@
                     {{ form.baseInfo.serialNumber }}
                   </span>
                 </div>
-                <div class="sum-item">
+                <div class="sum-rows-item">
                   <label>
-                    管理状态：
+                    状态：
                   </label>
-                  <span class="text-ellipsis">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                    </span>
-                  </span>
+                  <div class="text-ellipsis-wrapper">
+
+                    <div class="text-ellipsis-row">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
+                      </span>
+                      <span class="text-state-info">
+                        <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                      </span>
+                    </div>
+                    <div class="text-ellipsis-row">
+                      <span class="text-state-info">
+                        <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
+                      </span>
+                      <span class="text-state-info">
+                        <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
+                      </span>
+                    </div>
+                  </div>
                 </div>                                        
-                <div class="sum-item">
-                  <label>
-                    运行状态：
-                  </label>
-                  <span class="text-ellipsis">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                    </span>
-                  </span>
-                </div>
               </div>
             </div>
             <div class="canvas-segment sum-canvas" key="2" v-if="form.panel.shardType == 3" :style="'width: ' + panelWidth + 'px; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -80,33 +78,20 @@
                   </div>
                   <div class="sum-item">
                     <label>
-                      MAC地址：
-                    </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.mac }}
-                    </span>
-                  </div>
-                  <div class="sum-item">
-                    <label>
-                      管理状态：
-                    </label>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                      </span>
-                    </span>
-                  </div>                       
-                </div>  
-                <div class="sum-wrapper-flex">
-                  <div class="sum-item">
-                    <label>
                       序列号：
                     </label>
                     <span class="text-ellipsis">
                       {{ form.baseInfo.serialNumber }}
+                    </span>
+                  </div>
+                </div>
+                <div class="sum-wrapper-flex">
+                  <div class="sum-item">
+                    <label>
+                      MAC地址：
+                    </label>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.mac }}
                     </span>
                   </div>
                   <div class="sum-item">
@@ -116,26 +101,39 @@
                     <span class="text-ellipsis">
                       {{ form.baseInfo.model }}
                     </span>
-                  </div>                                       
-                  <div class="sum-item">
+                  </div> 
+                </div>
+                <div class="sum-wrapper-flex">
+                  <div class="sum-rows-item">
                     <label>
-                      运行状态：
+                      状态：
                     </label>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                      </span>
-                    </span>
-                  </div>
-                </div> 
+                    <div class="text-ellipsis-wrapper">
+
+                      <div class="text-ellipsis-row">
+                        <span class="text-state-info">
+                          <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
+                        </span>
+                        <span class="text-state-info">
+                          <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                        </span>
+                      </div>
+                      <div class="text-ellipsis-row">
+                        <span class="text-state-info">
+                          <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
+                        </span>
+                        <span class="text-state-info">
+                          <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>                       
+                </div>
               </div>
             </div>
           </template> 
           <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-            <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat'"></div>
+            <div :id="mountNodeId" key="3" :style="form.panel.background? 'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat': ''"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1" :style="'width: 100%; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -151,33 +149,20 @@
                   </div>
                   <div class="sum-item">
                     <label>
-                      MAC地址：
-                    </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.mac }}
-                    </span>
-                  </div>
-                  <div class="sum-item">
-                    <label>
-                      管理状态：
-                    </label>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                      </span>
-                    </span>
-                  </div>                       
-                </div>  
-                <div class="sum-wrapper-flex">
-                  <div class="sum-item">
-                    <label>
                       序列号：
                     </label>
                     <span class="text-ellipsis">
                       {{ form.baseInfo.serialNumber }}
+                    </span>
+                  </div>
+                </div>
+                <div class="sum-wrapper-flex">
+                  <div class="sum-item">
+                    <label>
+                      MAC地址：
+                    </label>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.mac }}
                     </span>
                   </div>
                   <div class="sum-item">
@@ -187,21 +172,34 @@
                     <span class="text-ellipsis">
                       {{ form.baseInfo.model }}
                     </span>
-                  </div>                                       
-                  <div class="sum-item">
+                  </div> 
+                </div>
+                <div class="sum-wrapper-flex">
+                  <div class="sum-rows-item">
                     <label>
-                      运行状态：
+                      状态：
                     </label>
-                    <span class="text-ellipsis">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                      </span>
-                    </span>
-                  </div>
-                </div> 
+                    <div class="text-ellipsis-wrapper">
+
+                      <div class="text-ellipsis-row">
+                        <span class="text-state-info">
+                          <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
+                        </span>
+                        <span class="text-state-info">
+                          <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                        </span>
+                      </div>
+                      <div class="text-ellipsis-row">
+                        <span class="text-state-info">
+                          <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
+                        </span>
+                        <span class="text-state-info">
+                          <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>                       
+                </div>
               </div>
             </div>
             <div class="canvas-segment sum-canvas" key="5" v-if="form.panel.shardType == 4" :style="'height: 100%; width:' + (form.panel.width * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -239,32 +237,30 @@
                     {{ form.baseInfo.serialNumber }}
                   </span>
                 </div>
-                <div class="sum-item">
+                <div class="sum-rows-item">
                   <label>
-                    管理状态：
+                    状态：
                   </label>
-                  <span class="text-ellipsis">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                    </span>
-                  </span>
-                </div>                                        
-                <div class="sum-item">
-                  <label>
-                    运行状态：
-                  </label>
-                  <span class="text-ellipsis">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                    </span>
-                  </span>
-                </div>
+                  <div class="text-ellipsis-wrapper">
+
+                    <div class="text-ellipsis-row">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
+                      </span>
+                      <span class="text-state-info">
+                        <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                      </span>
+                    </div>
+                    <div class="text-ellipsis-row">
+                      <span class="text-state-info">
+                        <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
+                      </span>
+                      <span class="text-state-info">
+                        <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>                                       
               </div>
             </div>
           </template>
@@ -306,33 +302,20 @@
               </div>
               <div class="sum-item">
                 <label>
-                  MAC地址：
-                </label>
-                <span class="text-ellipsis">
-                  {{ form.baseInfo.mac }}
-                </span>
-              </div>
-              <div class="sum-item">
-                <label>
-                  管理状态：
-                </label>
-                <span class="text-ellipsis">
-                  <span class="text-state-info">
-                    <span style="color: #52BC47; margin-right: 4px;">启用</span><span>{{ ifAdminStatusOn }}</span>
-                  </span>
-                  <span class="text-state-info">
-                    <span style="color: #EC3F3F; margin-right: 4px;">关闭</span><span>{{ ifAdminStatusOff }}</span>
-                  </span>
-                </span>
-              </div>                       
-            </div>  
-            <div class="sum-wrapper-flex">
-              <div class="sum-item">
-                <label>
                   序列号：
                 </label>
                 <span class="text-ellipsis">
                   {{ form.baseInfo.serialNumber }}
+                </span>
+              </div>
+            </div>
+            <div class="sum-wrapper-flex">
+              <div class="sum-item">
+                <label>
+                  MAC地址：
+                </label>
+                <span class="text-ellipsis">
+                  {{ form.baseInfo.mac }}
                 </span>
               </div>
               <div class="sum-item">
@@ -342,21 +325,34 @@
                 <span class="text-ellipsis">
                   {{ form.baseInfo.model }}
                 </span>
-              </div>                                       
-              <div class="sum-item">
+              </div> 
+            </div>
+            <div class="sum-wrapper-flex">
+              <div class="sum-rows-item">
                 <label>
-                  运行状态：
+                  状态：
                 </label>
-                <span class="text-ellipsis">
-                  <span class="text-state-info">
-                    <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ operStatusOn }}</span>
-                  </span>
-                  <span class="text-state-info">
-                    <span style="color: #EC3F3F; margin-right: 4px;">未连接</span><span>{{ operStatusOff }}</span>
-                  </span>
-                </span>
-              </div>
-            </div> 
+                <div class="text-ellipsis-wrapper">
+
+                  <div class="text-ellipsis-row">
+                    <span class="text-state-info">
+                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
+                    </span>
+                    <span class="text-state-info">
+                      <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                    </span>
+                  </div>
+                  <div class="text-ellipsis-row">
+                    <span class="text-state-info">
+                      <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
+                    </span>
+                    <span class="text-state-info">
+                      <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>                       
+            </div>
           </div>
         </div>
       </div>
@@ -416,6 +412,10 @@
         ifAdminStatusOff: 0,
         operStatusOn: 0,
         operStatusOff: 0,
+        connectedCount: 0,
+        disconnectedCount: 0,
+        disabledCount: 0,
+        unknownCount: 0,
         tooltipPortData: {
           portType: 1,
           data: {}
@@ -517,6 +517,10 @@
         let electricIndex = 0
         let opticalIndex = 0
         let hybridIndex = 0
+        this.connectedCount = 0
+        this.disconnectedCount = 0
+        this.disabledCount = 0
+        this.unknownCount = 0
         this.graphData.nodes = []
         this.form.panel.detailModelList.forEach((dm, index) => {
           let portData = null
@@ -562,66 +566,61 @@
               portData: portData
             })
             hybridIndex++
-          } else if(this.settingData.showSpace) {
-            this.graphData.nodes.push({
-              id: dm.id + '',
-              label: index + 1, 
-              type: "port-node",
-              direction: dm.direction,
-              x: dm.x,
-              y: dm.y,
-              blankNode: true,
-              portType: dm.type,
-              portData: null
-            })
+          } else {
+            this.unknownCount++
+            if(this.settingData.showSpace) {
+              this.graphData.nodes.push({
+                id: dm.id + '',
+                label: index + 1, 
+                type: "port-node",
+                direction: dm.direction,
+                x: dm.x,
+                y: dm.y,
+                blankNode: true,
+                portType: dm.type,
+                portData: null
+              })
+            }
           }
         })
-        this.ifAdminStatusOn = 0
-        this.ifAdminStatusOff = 0
-        this.operStatusOn = 0
-        this.operStatusOff = 0
+        
         if(electricData.length > 0) {
           electricData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
-              this.ifAdminStatusOn++
+              if(e.ifOperStatus == 1) { // 连接
+                this.connectedCount++
+              } else if(e.ifOperStatus == 2) { // 未连接
+                this.disconnectedCount++
+              }
             } else if(e.ifAdminStatus == 2) { // 禁用
-              this.ifAdminStatusOff++
+              this.disabledCount++
             }
 
-            if(e.ifOperStatus == 1) { // 连接
-              this.operStatusOn++
-            } else if(e.ifOperStatus == 2) { // 未连接
-              this.operStatusOff++
-            }
           })
         }
         if(opticalData.length > 0) {
           opticalData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
-              this.ifAdminStatusOn++
+              if(e.ifOperStatus == 1) { // 连接
+                this.connectedCount++
+              } else if(e.ifOperStatus == 2) { // 未连接
+                this.disconnectedCount++
+              }
             } else if(e.ifAdminStatus == 2) { // 禁用
-              this.ifAdminStatusOff++
-            }
-
-            if(e.ifOperStatus == 1) { // 连接
-              this.operStatusOn++
-            } else if(e.ifOperStatus == 2) { // 未连接
-              this.operStatusOff++
+              this.disabledCount++
             }
           })
         }
         if(hybridData.length > 0) {
           hybridData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
-              this.ifAdminStatusOn++
+              if(e.ifOperStatus == 1) { // 连接
+                this.connectedCount++
+              } else if(e.ifOperStatus == 2) { // 未连接
+                this.disconnectedCount++
+              }
             } else if(e.ifAdminStatus == 2) { // 禁用
-              this.ifAdminStatusOff++
-            }
-
-            if(e.ifOperStatus == 1) { // 连接
-              this.operStatusOn++
-            } else if(e.ifOperStatus == 2) { // 未连接
-              this.operStatusOff++
+              this.disabledCount++
             }
           })
         }
@@ -629,116 +628,88 @@
       processHtmlData() {
         let electricData = this.form.baseInfo.electric? this.form.baseInfo.electric: []
         let opticalData = this.form.baseInfo.optical? this.form.baseInfo.optical: []
+        let hybridData = this.form.baseInfo.hybrid? this.form.baseInfo.hybrid: []
         this.htmlData = []
+        this.connectedCount = 0
+        this.disconnectedCount = 0
+        this.disabledCount = 0
+        this.unknownCount = 0
         let electricDataLen = electricData.length
         let opticalDataLen = opticalData.length
-        if(electricDataLen >= opticalDataLen) {
-          let len = opticalDataLen
-          for(let i = 0; i < len; i++) {
-            const electricItem = electricData[i]
-            const opticalItem = opticalData[i]
-            let img = 'wd-port-panel-electric-working'
-            if(electricItem.ifAdminStatus == 2) { // 关闭
-              img = 'wd-port-panel-electric-shutDown'
-            } else if(electricItem.ifOperStatus == 1) { // 工作
-              img = 'wd-port-panel-electric-working'
-            } else if(electricItem.ifOperStatus == 2) { // 非工作
-              img = 'wd-port-panel-electric-notWorking'
-            }
-
-            this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1})
+        let hybridDataLen = hybridData.length
+        for(let i = 0; i < electricDataLen; i++) {
+          const electricItem = electricData[i]
+          let img = 'wd-port-panel-electric-working'
+          if(electricItem.ifAdminStatus == 2) { // 关闭
+            img = 'wd-port-panel-electric-shutDown'
+          } else if(electricItem.ifOperStatus == 1) { // 工作
+            img = 'wd-port-panel-electric-working'
+          } else if(electricItem.ifOperStatus == 2) { // 非工作
+            img = 'wd-port-panel-electric-notWorking'
+          }
+          this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1})
+        }
+        for(let i = 0; i < opticalDataLen; i++) {
+          const opticalItem = opticalData[i]
+          let img = 'wd-port-panel-optical-working'
+          if(opticalItem.ifAdminStatus == 2) { // 关闭
+            img = 'wd-port-panel-optical-shutDown'
+          } else if(opticalItem.ifOperStatus == 1) { // 工作
             img = 'wd-port-panel-optical-working'
-            if(opticalItem.ifAdminStatus == 2) { // 关闭
-              img = 'wd-port-panel-optical-shutDown'
-            } else if(opticalItem.ifOperStatus == 1) { // 工作
-              img = 'wd-port-panel-optical-working'
-            } else if(opticalItem.ifOperStatus == 2) { // 非工作
-              img = 'wd-port-panel-optical-notWorking'
-            }
-            this.htmlData.push({...opticalItem, img: img, key:opticalItem.id + randomName(6), typeKey: 2})
+          } else if(opticalItem.ifOperStatus == 2) { // 非工作
+            img = 'wd-port-panel-optical-notWorking'
           }
-          for(let i = len; i < electricDataLen; i++) {
-            const electricItem = electricData[i]
-            let img = 'wd-port-panel-electric-working'
-            if(electricItem.ifAdminStatus == 2) { // 关闭
-              img = 'wd-port-panel-electric-shutDown'
-            } else if(electricItem.ifOperStatus == 1) { // 工作
-              img = 'wd-port-panel-electric-working'
-            } else if(electricItem.ifOperStatus == 2) { // 非工作
-              img = 'wd-port-panel-electric-notWorking'
-            }
-            this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1})
+          this.htmlData.push({...opticalItem, img: img, key:opticalItem.id + randomName(6), typeKey: 2})
+        }
+        for(let i = 0; i < hybridDataLen; i++) {
+          const hybridItem = hybridData[i]
+          let img = 'wd-port-panel-hybrid-working'
+          if(hybridItem.ifAdminStatus == 2) { // 关闭
+            img = 'wd-port-panel-hybrid-shutDown'
+          } else if(hybridItem.ifOperStatus == 1) { // 工作
+            img = 'wd-port-panel-hybrid-working'
+          } else if(hybridItem.ifOperStatus == 2) { // 非工作
+            img = 'wd-port-panel-hybrid-notWorking'
           }
-        } else {
-          let len = electricDataLen
-          for(let i = 0; i < len; i++) {
-            const electricItem = electricData[i]
-            const opticalItem = opticalData[i]
-            let img = 'wd-port-panel-electric-working'
-            if(electricItem.ifAdminStatus == 2) { // 关闭
-              img = 'wd-port-panel-electric-shutDown'
-            } else if(electricItem.ifOperStatus == 1) { // 工作
-              img = 'wd-port-panel-electric-working'
-            } else if(electricItem.ifOperStatus == 2) { // 非工作
-              img = 'wd-port-panel-electric-notWorking'
-            }
-
-            this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1})
-            img = 'wd-port-panel-optical-working'
-            if(opticalItem.ifAdminStatus == 2) { // 关闭
-              img = 'wd-port-panel-optical-shutDown'
-            } else if(opticalItem.ifOperStatus == 1) { // 工作
-              img = 'wd-port-panel-optical-working'
-            } else if(opticalItem.ifOperStatus == 2) { // 非工作
-              img = 'wd-port-panel-optical-notWorking'
-            }
-            this.htmlData.push({...opticalItem, img: img, key:opticalItem.id + randomName(6), typeKey: 2})
-          }
-          for(let i = len; i < opticalDataLen; i++) {
-            const opticalItem = opticalData[i]
-            let img = 'wd-port-panel-optical-working'
-            if(opticalItem.ifAdminStatus == 2) { // 关闭
-              img = 'wd-port-panel-optical-shutDown'
-            } else if(opticalItem.ifOperStatus == 1) { // 工作
-              img = 'wd-port-panel-optical-working'
-            } else if(opticalItem.ifOperStatus == 2) { // 非工作
-              img = 'wd-port-panel-optical-notWorking'
-            }
-            this.htmlData.push({...opticalItem, img: img, key:opticalItem.id + randomName(6), typeKey: 2})
-          }
+          this.htmlData.push({...hybridItem, img: img, key:hybridItem.id + randomName(6), typeKey: 3})
         }
 
-        this.ifAdminStatusOn = 0
-        this.ifAdminStatusOff = 0
-        this.operStatusOn = 0
-        this.operStatusOff = 0
         if(electricData.length > 0) {
           electricData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
-              this.ifAdminStatusOn++
+              if(e.ifOperStatus == 1) { // 连接
+                this.connectedCount++
+              } else if(e.ifOperStatus == 2) { // 未连接
+                this.disconnectedCount++
+              }
             } else if(e.ifAdminStatus == 2) { // 禁用
-              this.ifAdminStatusOff++
-            }
-
-            if(e.ifOperStatus == 1) { // 连接
-              this.operStatusOn++
-            } else if(e.ifOperStatus == 2) { // 未连接
-              this.operStatusOff++
+              this.disabledCount++
             }
           })
         }
         if(opticalData.length > 0) {
           opticalData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
-              this.ifAdminStatusOn++
+              if(e.ifOperStatus == 1) { // 连接
+                this.connectedCount++
+              } else if(e.ifOperStatus == 2) { // 未连接
+                this.disconnectedCount++
+              }
             } else if(e.ifAdminStatus == 2) { // 禁用
-              this.ifAdminStatusOff++
+              this.disabledCount++
             }
-
-            if(e.ifOperStatus == 1) { // 连接
-              this.operStatusOn++
-            } else if(e.ifOperStatus == 2) { // 未连接
-              this.operStatusOff++
+          })
+        }
+        if(hybridData.length > 0) {
+          hybridData.forEach(e => {
+            if(e.ifAdminStatus == 1) { // 启用
+              if(e.ifOperStatus == 1) { // 连接
+                this.connectedCount++
+              } else if(e.ifOperStatus == 2) { // 未连接
+                this.disconnectedCount++
+              }
+            } else if(e.ifAdminStatus == 2) { // 禁用
+              this.disabledCount++
             }
           })
         }
@@ -806,6 +777,38 @@
                 if(data.temperature != undefined) {
                   portData.temperature = data.temperature
                 }
+              } else if(item.typeKey == 3) {
+                portData = {...item}
+                if(item.type == '电口') {
+                  if(data.ifSpeed != undefined) {
+                    portData.ifSpeed = data.ifSpeed
+                  }
+                  if(data.bwUsage != undefined) {
+                    portData.bwUsage = data.bwUsage
+                  }
+                  if(data.flowRate != undefined) {
+                    portData.flowRate = data.flowRate
+                  }
+                  if(data.per != undefined) {
+                    portData.per = data.per
+                  }
+                  if(data.ber != undefined) {
+                    portData.ber = data.ber
+                  }
+                } else if(item.type == '光口') {
+                  if(data.bitRate != undefined) {
+                    portData.bitRate = data.bitRate
+                  }
+                  if(data.txPowerBm != undefined) {
+                    portData.txPowerBm = data.txPowerBm
+                  }
+                  if(data.rxPowerBm != undefined) {
+                    portData.rxPowerBm = data.rxPowerBm
+                  }
+                  if(data.temperature != undefined) {
+                    portData.temperature = data.temperature
+                  }
+                }
               }
               html = this.getHtmlTooltipText(portData)
               tooltipDom.innerHTML = html
@@ -815,7 +818,7 @@
       },
       getHtmlTooltipText(item) {
         let html = ''
-        if(item.typeKey == 1) { // 电口
+        if(item.typeKey == 1 || (item.typeKey == 3 && item.type == '电口')) { // 电口
           html = `
             <ul>
               <li>
@@ -864,7 +867,7 @@
               </li>
             </ul>
         `
-        } else if(item.typeKey == 2) { // 光口
+        } else if(item.typeKey == 2 || (item.typeKey == 3 && item.type == '光口')) { // 光口
           html = `
             <ul>
               <li>
@@ -1017,20 +1020,20 @@
       }
       .sum-wrapper-flex-wrapper {
         padding: 8px;
+        display: flex;
         .sum-wrapper-flex {
-          display: flex;
-          align-items: center;
-          flex-wrap: nowrap;
+          flex: 1;
+          overflow: hidden;
+          // display: flex;
+          // align-items: center;
+          // flex-wrap: nowrap;
           .sum-item {
-            flex: 1;
+            // flex: 1;
             overflow: hidden;
             display: flex;
             white-space: nowrap;
             height: 26px;
             line-height: 26px;
-            &:nth-child(n + 2) {
-              margin-left: 4px;
-            }
             >label {
               height: 26px;
               line-height: 26px;
@@ -1053,10 +1056,38 @@
                 min-width: 65px;
               }
             }
-
           }
         }
-
+      }
+      .sum-rows-item {
+        display: flex;
+        white-space: nowrap;
+        line-height: 26px;
+        >label {
+          height: 26px;
+          line-height: 26px;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--basic-font-color);
+        }
+        .text-ellipsis-wrapper {
+          flex: 1;
+          overflow: hidden;
+          .text-ellipsis-row {
+            overflow: hidden;
+            height: 26px;
+            line-height: 26px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--basic-font-color);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            .text-state-info {
+              display: inline-block;
+              min-width: 65px;
+            }
+          }
+        }
       }
     }
   }

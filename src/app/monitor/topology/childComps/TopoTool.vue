@@ -539,7 +539,7 @@ export default {
     topoConfig(newVal) {
       this.toolConfig = newVal;
       if (Number(newVal.alarmLevel) === 0) {
-        this.alarmLevelRadio = newVal.alarmLevel;
+        this.alarmLevelRadio = 0;
         this.alarmLevelSlider = 1;
       } else {
         this.alarmLevelRadio = 1;
@@ -642,8 +642,11 @@ export default {
     },
 
     alarmLevelChange(val) {
-      this.toolConfig.alarmLevel = val;
-
+      if (this.alarmLevelRadio === 0) {
+        this.toolConfig.alarmLevel = 0;
+      } else {
+        this.toolConfig.alarmLevel = val;
+      }
       if (val === 1) {
         this.alarmLevelSlider = 1;
       }

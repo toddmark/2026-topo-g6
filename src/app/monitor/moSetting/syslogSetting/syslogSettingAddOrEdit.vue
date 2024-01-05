@@ -32,7 +32,11 @@
                   <hite-col :span="12">
                     <el-row>
                       <hite-form-item label="标记" prop="flag">
-                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                        <hite-select
+                          v-model="form.flag"
+                          enum="system_flag"
+                          disabled
+                        ></hite-select>
                       </hite-form-item>
                     </el-row>
                   </hite-col>
@@ -153,7 +157,11 @@
               <main class="content">
                 <hite-form-item label="恢复方式" prop="restoreCustom">
                   <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
-                  <hite-checkbox v-model="form.restoreCustom" :disabled="preview">自定义</hite-checkbox>
+                  <hite-checkbox
+                    v-model="form.restoreCustom"
+                    :disabled="preview"
+                    >自定义</hite-checkbox
+                  >
                 </hite-form-item>
                 <hite-form-item label="参数设置" prop="restoreConfig">
                   <conditionTableVue
@@ -203,6 +211,9 @@ export default {
       ips: [],
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        alarmCondition: [
+          { required: true, message: "不能为空", trigger: "blur" },
+        ],
       },
       snmpOptions: [
         {
@@ -285,7 +296,7 @@ export default {
               }
             } else {
               // this.$message.error(res.message);
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
             }
           };
           if (this.form.id) {

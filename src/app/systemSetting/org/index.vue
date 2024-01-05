@@ -84,6 +84,64 @@
                   </el-row>
                 </main> 
               </hite-collapse-item>
+              <hite-collapse-item v-if="form.parentId == null" title="平台信息" name="2">
+                <main class="content">
+                  <el-row>
+                    <el-col :span="12">
+                      <hite-form-item label="系统名称"  prop="systemName">
+                        <hite-input v-model="form.systemName" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="浏览器名称"  prop="systemTitle">
+                        <hite-input v-model="form.systemTitle" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="12">
+                      <hite-form-item label="系统LOGO" prop="systemLogo">
+                        <div class="avater">
+                          <img-setting ref="systemLogoImgSetting" v-model="form.systemLogo" category="product.logo" :imgSize="24" :disabled="!edite">
+                            <template #blank>
+                              <i class="iconfont iconfont-add">&#xe623;</i>
+                            </template>
+                          </img-setting>
+                          <div class="avater-word" v-if="form.systemLogo == '' && edite">
+                            <span>建议大小：40x40</span>
+                          </div>
+                        </div>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="浏览器LOGO" prop="systemFavicon">
+                        <div class="avater">
+                          <img-setting ref="systemFaviconImgSetting" v-model="form.systemFavicon" category="product.favicon" :imgSize="24" :disabled="!edite">
+                            <template #blank>
+                              <i class="iconfont iconfont-add">&#xe623;</i>
+                            </template>
+                          </img-setting>
+                          <div class="avater-word" v-if="form.systemFavicon == '' && edite">
+                            <span>建议大小：32x32，仅支持ico格式</span>
+                          </div>
+                        </div>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="24">
+                      <hite-form-item label="版权名称" prop="systemAuthorization">
+                        <hite-input v-model="form.systemAuthorization" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="24">
+                      <hite-form-item label="" prop="tip">
+                        <div class="avater-word" style="margin-left: 0;">适用于登录页和关注页显示</div>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                </main> 
+              </hite-collapse-item>
             </hite-collapse>
           </hite-form>
         </section>
@@ -178,4 +236,38 @@
     flex-direction: column;
   }
   
+  
+</style>
+<style lang="scss" scoped>
+  .avater {
+    display: flex;
+  }
+
+  .iconfont-add {
+    color: #C7D0E5;
+    font-size: 16px;
+  }
+
+  .avater-word {
+    font-size: 14px;
+    margin-left: 8px;
+    display: flex;
+    color: #8C8C8C;
+    line-height: 22px;
+  }
+
+  ::v-deep {
+    .rightsideCollapseBody .right-flexible-wrapper .content {
+      padding-top: 16px;
+    }
+
+    .img-cover-box {
+      width: 80px !important;
+      height: 80px !important;
+    }
+
+    .img-noImg {
+      border-color: var(--basic-border-color);
+    }
+  }
 </style>
