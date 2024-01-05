@@ -407,20 +407,6 @@ export default {
       }
       return res;
     },
-    actionWidth() {
-      let res = 80;
-      if (this.config.operation != null) {
-        let operation = this.config.operation;
-        if (operation.actions != null && operation.actions.length > 2) {
-          res = (35 * operation.actions.length);
-        }
-
-        if (operation.width != null) {
-          res = operation.width
-        }
-      }
-      return res;
-    },
     limit() {
       if (this.config.selectMode == "single") {
         return 1;
