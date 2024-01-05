@@ -59,7 +59,7 @@ export default {
         // },
         columns: [
           {
-            name: "resourceLabel",
+            name: "_resourceLabel",
             label: "资源名称",
             width: 100,
             type: "router",
@@ -69,7 +69,6 @@ export default {
             name: "ip",
             label: "管理IP",
             width: 120,
-            type: "router",
           },
           {
             name: "resourceClass",
@@ -192,7 +191,22 @@ export default {
       config = {resourceClass: this.config.resourceClass, ...config}
       syslogSettingService.syslogList(config).then((res) => {
         if (res.status == 200) {
-          this.page = res.data.rows;
+          this.page = res.data.rows.map((item) => {
+            const { resourceClass, ip } = item;
+            let _resourceLabel = '';
+            
+            if (resourceClass) {
+              _resourceLabel += `${resourceClass}`;
+            }
+
+            if (ip) {
+              _resourceLabel += `[${ip}]`;
+            }
+
+            item._resourceLabel = _resourceLabel;
+
+            return item;
+          });
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
