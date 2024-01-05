@@ -7,46 +7,44 @@
       </div>
       <div class="main-content">
         <hite-collapse>
-          <hite-form ref="form" label-width="80px">
+          <hite-form ref="form" label-width="120px">
             <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
               <main class="content">
                 <hite-row>
-                  <hite-col class="col-padding" :span="12">
+                  <hite-col :span="12">
                     <hite-form-item label="结果名称">
                       <hite-input v-model="record.name" disabled />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col class="col-padding" :span="12">
+                  <hite-col :span="12">
                     <hite-form-item label="规则名称">
                       <hite-link :border="true" @click="record.param.visible = true">{{ record.planName }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col class="col-padding" :span="12">
-                    <hite-col :span="12">
-                      <hite-form-item class="first-col-in-col" label="开始时间">
-                        <hite-show-time v-model="record.startTime"></hite-show-time>      
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item label="结束时间">
-                        <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
-                      </hite-form-item>
-                    </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="执行人">
+                      <el-input v-model="record.operator" disabled></el-input>
+                    </hite-form-item>
                   </hite-col>
-                  <hite-col class="col-padding" :span="12">
-                    <hite-col :span="12">
-                      <hite-form-item label="执行人">
-                        <el-input v-model="record.operator" disabled></el-input>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item class="discover-progress" label="发现进度">
-                        <hite-progress :stroke-width="22" :percentage="record.progress"
-                          :format="format" text-color="#ffffff"></hite-progress>
-                      </hite-form-item>
-                    </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="开始时间">
+                      <hite-show-time v-model="record.startTime"></hite-show-time>      
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="发现进度">
+                      <hite-progress :stroke-width="18" :percentage="record.progress"
+                        :format="format" style="margin-top: 7px;"></hite-progress>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="结束时间">
+                      <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
+                    </hite-form-item>
                   </hite-col>
                 </hite-row>
               </main>
@@ -124,45 +122,3 @@
 
 <script src="./detail.js">
 </script>
-
-<style lang="scss" scoped>
-.col-padding {
-  padding-right: 40px;
-}
-.first-col-in-col {
-  padding-right: 0 !important;
-}
-.main-content {
-  .content {
-    padding: 16px 116px 0 !important;
-  }
-}
-
-::v-deep {
-  .hite-form .el-form-item {
-    padding-right: 0 !important;
-  }
-  .discover-progress {
-    .el-form-item__content {
-      display: flex;
-      align-items: center;
-      height: 32px;
-      .hite-progress {
-        .el-progress-bar .el-progress-bar__outer {
-          height: 22px !important;
-          .el-progress-bar__inner {
-            height: 22px;
-          }
-        }
-        .el-progress__text {
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          width: 100%;
-          text-align: center;
-        }
-      }
-    }
-  }
-}
-</style>
