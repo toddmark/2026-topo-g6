@@ -178,7 +178,6 @@
   }
   .tree-wrapper {
     display: flex;
-    height: 450px;
     border: 1px solid var(--static-table-wrapper-border-color);
     .left-tab {
       background: #414654;
@@ -202,9 +201,7 @@
       }
     }
     .tree-main {
-      height: calc(100% - 15px);
-      margin-top: 15px;
-      overflow: auto;
+      padding-top: 15px;
       flex: 1;
       .filter-tree {
         background: transparent;
