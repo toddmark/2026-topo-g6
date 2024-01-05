@@ -1,0 +1,85 @@
+<template>
+  <div class="hite-color-picker-container">
+    <el-popover
+      placement="bottom"
+      :visible-arrow="false"
+      trigger="click"
+      popper-class="color-picker-popper"
+    >
+      <Swatches
+        class="hite-color-picker"
+        v-model="colors"
+        @input="changeColor"
+      />
+      <hite-input class="hite-color-picker-input" v-model="colors" />
+      <div
+        :style="`background-color:${colors};`"
+        slot="reference"
+        class="color-eye"
+      ></div>
+    </el-popover>
+  </div>
+</template>
+
+<script>
+import { Swatches } from "vue-color";
+import tinycolor from "tinycolor2";
+export default {
+  name: "HiteColorPicker",
+
+  props: {
+    value: {
+      type: String,
+    },
+  },
+
+  data() {
+    return {
+      colors: tinycolor(this.value).toHexString(),
+    };
+  },
+
+  watch: {
+    colors(newVal) {
+      this.$emit("change", newVal);
+    },
+  },
+
+  components: {
+    Swatches,
+  },
+
+  mounted() {},
+
+  methods: {
+    changeColor(val) {
+      this.colors = val.hex;
+    },
+  },
+};
+</script>
+
+<style lang="scss">
+.hite-color-picker-container {
+  .color-eye {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 4px;
+  }
+}
+.color-picker-popper {
+  .hite-color-picker-input {
+    position: absolute;
+    bottom: 18px;
+    right: 14px;
+    width: 94px;
+  }
+  .hite-color-picker.vc-swatches {
+    height: auto;
+    overflow: hidden;
+    background-color: var(--basic-bg-color);
+  }
+}
+</style>

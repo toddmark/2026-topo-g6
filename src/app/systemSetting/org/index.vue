@@ -266,6 +266,10 @@
       height: 80px !important;
     }
 
+    .img-cover {
+      display: none !important;
+    }
+
     .img-noImg {
       border-color: var(--basic-border-color);
     }

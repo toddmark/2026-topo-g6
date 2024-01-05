@@ -88,6 +88,13 @@ const deleteSyslog = (params) => {
   })
 }
 
+const getSyslogTree = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/syslog/tree',
+    method: 'get',
+  })
+}
+
 
 export default {
   syslogConfig,
@@ -101,4 +108,5 @@ export default {
   syslogList,
   syslogId,
   deleteSyslog,
+  getSyslogTree,
 }

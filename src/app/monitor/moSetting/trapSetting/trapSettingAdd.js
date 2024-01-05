@@ -45,6 +45,8 @@ export default {
         restoreCustom: "",
         version: ""
       },
+      alarmEvent: [],
+      restoreEvent: [],
       oids: [],
       restoreOids: [],
       ips: [],
@@ -104,6 +106,8 @@ export default {
       this.form.oid = this.oids?.join(',')
       this.form.restoreOid = this.restoreOids?.join(',')
       this.form.ip = this.ips?.join(',')
+      this.form.alarmEvent = this.alarmEvent && this.alarmEvent.length > 0? this.alarmEvent.join(','): ""
+      this.form.restoreEvent = this.restoreEvent && this.restoreEvent.length > 0? this.restoreEvent.join(','): ""
       this.$refs.form.validate((valid) => {
         if (valid) {
           trapSettingService.saveTrapAlarm(this.form).then(res => {

@@ -231,7 +231,7 @@ export default {
                 }
               </hite-checkbox-group>
               {
-                this.menuRowPermission[data.name] && <hite-link type="primary" class="row-permission" onClick={ () => this.openMenuRowPermission(data) }>行权限配置</hite-link>
+                this.menuRowPermission[data.name] && <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openMenuRowPermission(data) }>行权限配置</a>
               }
             </span>
           }
@@ -255,7 +255,7 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <hite-link type="primary" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</hite-link>
+              <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a>
             </span>
           }
         </span>
