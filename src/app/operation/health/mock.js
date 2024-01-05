@@ -3,26 +3,35 @@ import Mock from 'mockjs';
 let reports = [
   {
     id: 1,
-    name: "规则1-2024/01/03",
+    label: "规则1-2024/01/03",
+    healthRuleLabel: "规则1",
     score: 90,
-    created: "2024-01-03 10:00:00",
+    createdTime: "2024-01-03 10:00:00",
     title: "海得工业网管智能软件监测报告",
+    resourceCount: 100,
+    issueCount: 3,
     groupScores: [100,100,80,50,90,100]
   },
   {
     id: 2,
-    name: "规则2-2024/01/02",
+    label: "规则2-2024/01/02",
+    healthRuleLabel: "规则2",
     score: 50,
-    created: "2024-01-02 10:00:00",
+    createdTime: "2024-01-02 10:00:00",
     title: "矿井网络安全报告",
+    resourceCount: 200,
+    issueCount: 10,
     groupScores: [60,90,100,60,80,70]
   },
   {
     id: 3,
-    name: "规则2-2024/01/01",
+    label: "规则2-2024/01/01",
+    healthRuleLabel: "规则2",
     score: 100,
-    created: "2024-01-01 10:00:00",
+    createdTime: "2024-01-01 10:00:00",
     title: "未知的报告",
+    resourceCount: 10,
+    issueCount: 0,
     groupScores: [100,100,100,100,100,100]
   }
 ];

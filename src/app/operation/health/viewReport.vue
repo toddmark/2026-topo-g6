@@ -10,7 +10,7 @@
         <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
           <div class="report-header" style="display: flex;flex-direction: row;">
             <div class="report-score-chart" ref="reportScoreChart" style="display: flex;">
-              六角形图表
+
             </div>
             <div class="report-title-container" style="display: flex;flex-direction: column;flex-grow: 1">
               <div class="report-title-up" style="display: flex;flex-direction: column;">
@@ -18,7 +18,7 @@
                   {{ report.title }}
                 </div>
                 <div class="report-time" style="display: flex;">
-                  生成时间: {{ report.created }}
+                  生成时间: {{ report.createdTime }}
                 </div>
               </div>
               <div class="report-title-down" style="display: flex;flex-direction: column;">

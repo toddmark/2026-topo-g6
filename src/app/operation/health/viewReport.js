@@ -13,14 +13,7 @@ export default {
   data() {
     return {
       loading: false,
-      report: {
-        id: null,
-        title: "",
-        score: 100,
-        resourceCount: 0,
-        issueCount: 0,
-        groupScores: [100, 100, 100, 100, 100, 100]
-      },
+      report: {},
       scoreChart: null,
       scoreChartOption: null
     }
@@ -33,6 +26,7 @@ export default {
       healthReportService.getReport(id).then(res => {
         if (res.status === 200) {
           this.report = {...this.report, ...res.data};
+          this.report.score =  Math.floor(this.report.score);
           this.updateChart();
         } else {
           this.$errorTip(res.message)

@@ -12,14 +12,15 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "name", label: "报告名称", width: 120, type: "router", router: {name: "healthViewReport", params: "id"}},
-          {name: "score", label: "健康度", width: 80},
-          {name: "created", label: "创建时间", type: Date, width: 180, widthFixed: true}
+          {name: "label", label: "报告名称", width: 120, type: "router", router: {name: "healthViewReport", params: "id"}},
+          {name: "healthRuleLabel", label: "健康规则", width: 120},
+          {name: "createdTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
+          {name: "duration", label: "总耗时(秒)", type: Date, width: 180}
         ],
         operation: {
           width: 120,
           actions: [
-            {name: "view", label: "查看", icon: "eye-open", act: this.viewReport},
+            // {name: "view", label: "查看", icon: "eye-open", act: this.viewReport},
             {name: "del", label: "删除", icon: "delete", act: this.delReport}
           ]
         },
