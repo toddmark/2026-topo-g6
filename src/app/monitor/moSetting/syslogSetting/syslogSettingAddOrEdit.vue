@@ -3,9 +3,9 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-show="!preview" type="primary" @click="save"
-          >保存</hite-button
-        >
+        <hite-button v-if="ifShowEditBtn" key="edit" type="primary" @click="goEdit">编辑</hite-button>
+        <hite-button v-if="ifAddMode || ifEditMode" key="save" type="primary" @click="save">保存</hite-button>
+        <hite-button v-if="ifDetailMode || ifEditMode" key="add" type="primary" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -25,7 +25,7 @@
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
-                        :readonly="preview"
+                        :readonly="ifDetailMode"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -47,7 +47,7 @@
                       <el-radio-group
                         v-model="form.alarmLevel"
                         class="level-radios"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                       >
                         <el-radio :label="5"
                           ><span class="urgency">紧急</span></el-radio
@@ -79,7 +79,7 @@
                       <hite-select
                         v-model="form.level"
                         first
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                       >
                         <el-option
                           v-for="(item, index) in syslogLevel"
@@ -98,7 +98,7 @@
                         inactive-color="#ff4949"
                         active-text="启用"
                         inactive-text="停用"
-                        :disabled="true || preview"
+                        :disabled="true"
                       >
                       </hite-switch>
                     </hite-form-item>
@@ -111,7 +111,7 @@
                         placeholder="请选择"
                         v-model="form.type"
                         first
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                       >
                         <el-option
                           v-for="(item, index) in syslogType"
@@ -127,7 +127,7 @@
                       <hite-ip-range
                         v-model="ips"
                         :multiple="true"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                       ></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
@@ -140,7 +140,7 @@
                   <hite-form-item label="参数设置" prop="alarmCondition">
                     <conditionTableVue
                       :data="form.alarmCondition"
-                      :readonly="preview"
+                      :readonly="ifDetailMode"
                       @change="
                         (data) => changeCondition('alarmCondition', data)
                       "
@@ -159,14 +159,14 @@
                   <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
                   <hite-checkbox
                     v-model="form.restoreCustom"
-                    :disabled="preview"
+                    :disabled="ifDetailMode"
                     >自定义</hite-checkbox
                   >
                 </hite-form-item>
                 <hite-form-item label="参数设置" prop="restoreConfig">
                   <conditionTableVue
                     :data="form.restoreCondition"
-                    :readonly="preview"
+                    :readonly="ifDetailMode"
                     @change="
                       (data) => changeCondition('restoreCondition', data)
                     "
@@ -227,7 +227,8 @@ export default {
       ],
       syslogLevel,
       syslogType,
-      preview: false,
+      // 当前路由名称
+      routeName: "",
     };
   },
 
@@ -244,7 +245,27 @@ export default {
     },
   },
 
+  computed: {
+    // 是否是新增模式
+    ifAddMode() {
+      return this.routeName.includes("Add");
+    },
+    // 是否是编辑模式
+    ifEditMode() {
+      return this.routeName.includes("Edit");
+    },
+    // 是否是详情只读模式
+    ifDetailMode() {
+      return this.routeName.includes("Detail");
+    },
+    // 是否展示编辑按钮
+    ifShowEditBtn() {
+      return this.ifDetailMode && !this.form.enable;
+    },
+  },
+
   mounted() {
+    this.routeName = this.$route.name;
     const id = this.$route.params.id;
     if (id) {
       syslogSettingService.syslogAlarmConfigId(id).then((res) => {
@@ -257,9 +278,6 @@ export default {
         }
       });
     }
-    if (this.$route.name === "syslogSettingDetail") {
-      this.preview = true;
-    }
   },
 
   methods: {
@@ -270,6 +288,23 @@ export default {
         },
         true
       );
+    },
+
+    // 跳转到编辑页
+    goEdit() {
+      this.$toPage({
+        name: 'syslogSettingEdit',
+        params: {
+          id: this.form.id
+        }
+      }, true)
+    },
+
+    // 跳转到添加页
+    goAdd() {
+      this.$toPage({
+        name: 'syslogSettingAdd',
+      });
     },
 
     save() {

@@ -31,8 +31,8 @@ let reports = [
         score: 90,
         itemList: [
           {
-            name: "",
-            ipList: []
+            name: "storm_risk",
+            ipList: ["192.168.0.1","192.168.0.2"]
           }
         ]
       },
