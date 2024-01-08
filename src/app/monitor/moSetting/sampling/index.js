@@ -1,8 +1,8 @@
 import appAccoutService from "@/api/systemSetting/account/appAccount.js";
 import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
-import { syslogLevel, syslogType } from "@/app/monitor/moSetting/syslogSetting/constant";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
+import { syslogLevel, syslogType } from "./constant";
 
 export default {
   name: 'sampling',

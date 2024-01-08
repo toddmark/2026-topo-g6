@@ -7,7 +7,7 @@ import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
 import fileService from "@/api/file/fileService.js";
 import trapSettingService from '@/api/monitor/trapSettingService.js';
-import { syslogLevel, syslogType } from '../moSetting/syslogSetting/constant';
+import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
 
 import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
 

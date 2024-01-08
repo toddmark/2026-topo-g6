@@ -31,7 +31,7 @@
 <script>
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import filterUtils from "@/utils/filterUtils";
-import { syslogLevel, syslogType } from "../moSetting/syslogSetting/constant";
+import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
 
 export default {
   name: "trap",
