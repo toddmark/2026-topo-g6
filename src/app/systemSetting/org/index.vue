@@ -107,7 +107,7 @@
                               <i class="iconfont iconfont-add">&#xe623;</i>
                             </template>
                           </img-setting>
-                          <div class="avater-word" v-if="form.systemLogo == '' && edite">
+                          <div class="avater-word" v-if="edite">
                             <span>建议大小：40x40</span>
                           </div>
                         </div>
@@ -121,7 +121,7 @@
                               <i class="iconfont iconfont-add">&#xe623;</i>
                             </template>
                           </img-setting>
-                          <div class="avater-word" v-if="form.systemFavicon == '' && edite">
+                          <div class="avater-word" v-if="edite">
                             <span>建议大小：32x32，仅支持ico格式</span>
                           </div>
                         </div>
