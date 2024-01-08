@@ -138,7 +138,7 @@
       <div class="dialog-wrapper" v-loading="samplingDialogLoading">
         <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="100px" ref="samplingForm" class="dialog-form">
           <hite-row>
-            <hite-form-item label="管理IP" prop="ipRange" key="ipRange">
+            <hite-form-item label="管理网段" prop="ipRange" key="ipRange">
               <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
             </hite-form-item>
           </hite-row>
