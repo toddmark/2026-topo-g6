@@ -67,20 +67,20 @@ export default {
                 description: ''
               })
             }
-            trapSettingService.getTrapSetting().then(res => {
-              if(res.status == 200) {
-                if(res.data.config != null) {
-                  this.variableList.forEach(v => {
-                    if(Object.hasOwn(res.data.config, v.key)) {
-                      v.description = res.data.config[v.key]
-                    }
-                  })
-                }
-              } else {
-                // this.$message.error(res.message);
-                this.$errorTip(res.message)
-              }
-            })
+            // trapSettingService.getTrapSetting().then(res => {
+            //   if(res.status == 200) {
+            //     if(res.data.config != null) {
+            //       this.variableList.forEach(v => {
+            //         if(Object.hasOwn(res.data.config, v.key)) {
+            //           v.description = res.data.config[v.key]
+            //         }
+            //       })
+            //     }
+            //   } else {
+            //     // this.$message.error(res.message);
+            //     this.$errorTip(res.message)
+            //   }
+            // })
           }
         } else {
           // this.$message.error(res.message);
