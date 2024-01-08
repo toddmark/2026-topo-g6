@@ -762,7 +762,6 @@ export default {
         if (newModel.resourceId) {
           // console.log("!!!", newModel.resourceId);
         }
-
         if (config.isLock) {
           item.lock();
         } else {
