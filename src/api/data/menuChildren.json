@@ -530,5 +530,53 @@
       "url": "monitor/netStorm/detail.vue",
       "title": "风暴检测详情"
     }
+  ],
+  "healthReports": [
+    {
+      "name": "healthReportView",
+      "path": "healthReportView/:id",
+      "url": "operation/health/reportView.vue",
+      "title": "报告详情"
+    }
+  ],
+  "healthRules": [
+    {
+      "name": "healthRuleView",
+      "path": "healthRuleView/:id",
+      "url": "operation/health/ruleView.vue",
+      "title": "规则详情"
+    },
+    {
+      "name": "healthRuleAdd",
+      "path": "healthRuleAdd",
+      "url": "operation/health/ruleAdd.vue",
+      "title": "新增规则"
+    },
+    {
+      "name": "healthRuleEdit",
+      "path": "healthRuleEdit/:id",
+      "url": "operation/health/ruleEdit.vue",
+      "title": "编辑规则"
+    }
+  ],
+  "trapRecognize": [
+    {
+      "name": "trapRecognizeAdd",
+      "path": "trapRecognizeAdd",
+      "url": "dev/trapRecognize/trapRecognizeAdd.vue",
+      "title": "新增Trap识别"
+    },
+    {
+      "name": "trapRecognizeEdit",
+      "path": "trapRecognizeEdit/:id",
+      "url": "dev/trapRecognize/trapRecognizeEdit.vue",
+      "title": "编辑Trap识别"
+    },
+    {
+      "name": "trapRecognizeDetail",
+      "path": "trapRecognizeDetail/:id",
+      "url": "dev/trapRecognize/trapRecognizeDetail.vue",
+      "title": "Trap识别详情"
+    }
   ]
 }

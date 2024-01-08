@@ -308,7 +308,7 @@ aside {
       border-color: var(--static-table-wrapper-border-color);
     }
 
-    .headerRowClassName {
+    .headerRowClassName, thead.is-group .headerRowClassName {
       background: var(--header-row-class-name-bg);
       color: var(--basic-font-color);
       font-size: 14px;
@@ -612,5 +612,36 @@ aside {
   }
   .el-dialog__body {
     border-radius: 0 0 8px 8px;
+  }
+}
+
+.common-dialog {
+  .el-dialog {
+    max-width: 1000px;
+  }
+  .el-dialog__header {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    .el-dialog__title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--basic-font-color);
+      line-height: 22px;
+      display: inline-block;
+    }
+    .el-dialog__headerbtn {
+      top: 18px;
+    }
+  }
+  .el-dialog__footer {
+    height: 37px;
+    list-style: 36px;
+    .dialog-footer {
+      height: 36px;
+      .el-button {
+        height: 30px;
+      }
+    }
   }
 }
