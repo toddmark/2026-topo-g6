@@ -780,6 +780,7 @@ export default {
   }
 }
 .storm-detect {
+  padding-right: 8px !important;
   span {
     color: var(--basic-font-color);
   }
