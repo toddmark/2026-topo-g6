@@ -122,3 +122,19 @@ export const topoNodeData = {
   // "topologyId": 0,
 
 }
+
+
+
+export const nodeLabelOptions = [{
+  value: "labelName",
+  label: "图元名称",
+},{
+  value: "resourceName",
+  label: "资源名称",
+},{
+  value: "manageIP",
+  label: "管理IP",
+},{
+  value: "MACaddress",
+  label: "MAC地址",
+}]

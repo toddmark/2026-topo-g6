@@ -368,16 +368,15 @@ export default {
     confirmPassword() {
       this.$refs.passform.validate(async (valid) => {
         if (valid) {
-          userService.editPassword(this.form).then(res => {
+          userService.editPassword(this.form).then(async(res) => {
             if(res.status === 200) {
               this.$message({
                 message: '更改密码成功',
                 type: 'success'
               });
               this.dialogResetPasswordVisible = false
-              this.$store.dispatch('user/resetToken').then(res => {
-                this.$router.push(`/login?redirect=${this.$route.fullPath}`)
-              })
+              await this.$store.dispatch('user/userLogout')
+              this.$router.push(`/login?redirect=${this.$route.fullPath}`)
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

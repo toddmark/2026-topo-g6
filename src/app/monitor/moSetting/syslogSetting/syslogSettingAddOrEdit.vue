@@ -182,7 +182,7 @@
 </template>
 
 <script>
-import { syslogLevel, syslogType } from "./constant";
+import { syslogLevel, syslogType } from "../sampling/constant";
 import conditionTableVue from "./conditionTable.vue";
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import { debounce } from "lodash";

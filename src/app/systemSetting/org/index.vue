@@ -131,7 +131,7 @@
                   <el-row>
                     <el-col :span="24">
                       <hite-form-item label="版权名称" prop="systemAuthorization">
-                        <hite-input v-model="form.systemAuthorization" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
+                        <hite-input v-model="form.systemAuthorization" :placeholder="edite ? '请输入': ''" :readonly="!edite" :maxlength="500"></hite-input>
                       </hite-form-item>
                     </el-col>
                     <el-col :span="24">

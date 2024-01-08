@@ -22,13 +22,6 @@
   margin: 0 auto;
 }
 
-// dropdown
-.el-dropdown-menu {
-  a {
-    display: block
-  }
-}
-
 // fix date-picker ui bug in filter-item
 .el-range-editor.el-input__inner {
   display: inline-flex !important;
@@ -1616,6 +1609,32 @@
 
 // ####### el-popover组件样式结束 ##########
 
+// ####### el-dropdown组件样式开始 ##########
+.el-popper.el-dropdown-menu {
+  background: var(--user-setting-bg);
+  border-radius: 4px 4px 4px 4px;
+  border: 1px solid var(--user-setting-border);
+  padding: 6px 0px 3px;
+  .el-dropdown-menu__item {
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 32px;
+    &:not(.is-disabled):hover, &:focus {
+      background-color: var(--user-setting-item-hover-bg);
+    }
+  }
+  .popper__arrow {
+    border-bottom-color: var(--user-setting-border);
+    border-top-color: var(--user-setting-border);
+    &::after {
+      border-bottom-color: var(--user-setting-bg);
+      border-top-color: var(--user-setting-bg);
+    }
+  }
+}
+
+// ####### el-dropdown组件样式结束 ##########
 
 .el-checkbox {
   color: var(--text-color);

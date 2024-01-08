@@ -260,7 +260,8 @@ export default {
               this.$store.dispatch('tagsView/delAllViews', null, { root: true })
               // 清除dialog计数
               this.$store.dispatch('app/resetDialog');
-              this.$router.push({ path: this.redirect || '/', query: this.otherQuery })
+              const path = this.redirect != null && this.redirect != '' && this.redirect != '/login'? this.redirect: '/'
+              this.$router.push({ path: path, query: this.otherQuery })
               this.loading = false
               Cookies.set('remember', this.remember)
               if(this.remember) {

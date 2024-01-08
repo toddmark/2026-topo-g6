@@ -30,15 +30,15 @@
               <template v-slot:row="data">
                 <span
                   v-if="data.column.name === 'enable'"
-                  :class="getTramEnableColor(data.row.enable)"
+                  :class="getTramEnableColor(data.row)"
                 >
-                  {{ data.row.enable ? "启用" : "停用" }}
+                  {{ getTramEnableText(data.row) }}
                 </span>
                 <span
                   v-if="data.column.name === 'ipRange'"
                   class="column-ipRange"
                 >
-                  {{ data.row.ipRange.join(", ") }}
+                  {{ data.row.ipRange.join(", ") || "-" }}
                 </span>
               </template>
             </hite-static-table>
@@ -134,6 +134,27 @@
         <el-button type="primary" @click="confirmEdit">确定</el-button>
       </span>
     </hite-dialog>
+    <hite-dialog class="common-dialog" title="指标采集设置" :visible.sync="samplingDialogVisible" width="800px">
+      <div class="dialog-wrapper" v-loading="samplingDialogLoading">
+        <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="100px" ref="samplingForm" class="dialog-form">
+          <hite-row>
+            <hite-form-item label="管理IP" prop="ipRange" key="ipRange">
+              <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="描述" prop="description">
+              <hite-input v-model="samplingForm.description" maxlength="255" type="textarea" :rows="3"
+                placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer" v-loading="samplingDialogLoading" element-loading-text=" " element-loading-spinner=" ">
+        <el-button @click="cancelSamplingReceive">取消</el-button>
+        <el-button type="primary" @click="confirmSamplingReceive">保存</el-button>
+      </div>
+    </hite-dialog>
     <hite-dialog class="common-dialog" title="Trap接收设置" :visible.sync="trapReceiveDialogVisible" width="800px">
       <div class="dialog-wrapper" v-loading="trapReceiveDialogLoading">
         <hite-form :model="trapReceiveForm" :rules="trapReceiveFormRules" label-position="right" label-width="100px" ref="trapReceiveForm" class="dialog-form">
@@ -162,6 +183,12 @@
           <hite-row>
             <hite-form-item label="管理IP" prop="ip" key="ip">
               <hite-ip-range v-model="trapReceiveForm.ip" :multiple="true"></hite-ip-range>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="描述" prop="description">
+              <hite-input v-model="trapReceiveForm.description" maxlength="255" type="textarea" :rows="3"
+                placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
         </hite-form>
@@ -279,6 +306,12 @@
                 @change="changeCondition"
                 :data="syslogReceiveForm.conditions"
               />
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="描述" prop="description">
+              <hite-input v-model="syslogReceiveForm.description" maxlength="255" type="textarea" :rows="3"
+                placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
         </hite-form>

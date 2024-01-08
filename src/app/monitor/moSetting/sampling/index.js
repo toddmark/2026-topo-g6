@@ -1,8 +1,8 @@
 import appAccoutService from "@/api/systemSetting/account/appAccount.js";
 import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
-import { syslogLevel, syslogType } from "@/app/monitor/moSetting/syslogSetting/constant";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
+import { syslogLevel, syslogType } from "./constant";
 
 export default {
   name: 'sampling',
@@ -62,7 +62,7 @@ export default {
         operation:{
           width: 71,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.advancedSettings, hide: true, validate: (row, index) => row.type !== "sampling"}
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.advancedSettings}
           ]
         },
       },
@@ -97,6 +97,17 @@ export default {
           // ],
         }
       },
+      // sampling指标采集dialog -- start
+      samplingDialogVisible: false,
+      samplingDialogLoading: false,
+      samplingForm: {
+        ipRange: [],
+        description: "",
+      },
+      samplingFormRules: {
+        ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
+      },
+      // sampling指标采集dialog -- end
       // trap接收设置dialog -- start
       trapReceiveDialogVisible: false,
       trapReceiveDialogLoading: false,
@@ -106,6 +117,7 @@ export default {
         validity: 31,
         port: [],
         ip: [],
+        description: "",
       },
       trapReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
@@ -127,6 +139,7 @@ export default {
         // 类型默认全部勾选
         type: syslogType.map((item, index) => index.toString()),
         conditions: [],
+        description: "",
       },
       syslogReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
@@ -248,11 +261,30 @@ export default {
         return "red-column";
       }
     },
-    getTramEnableColor(value) {
-      if (value) {
+    getTramEnableColor(row) {
+      const { enable, type } = row;
+
+      if (type === "sampling") {
+        return "";
+      }
+
+      if (enable) {
         return "green-column";
       } else {
         return "red-column";
+      }
+    },
+    getTramEnableText(row) {
+      const { enable, type } = row;
+
+      if (type === "sampling") {
+        return "-"
+      }
+
+      if (enable) {
+        return "启用";
+      } else {
+        return "停用";
       }
     },
     getChildTablePage(expand) {
@@ -284,11 +316,68 @@ export default {
     advancedSettings(row) {
       const { type } = row;
 
-      if (type === "trap") {
+      if (type === "sampling") {
+        this.showSamplingDialog(row);
+      } else if (type === "trap") {
         this.showTrapReceive(row);
       } else if (type === "syslog") {
         this.showSyslogReceive(row);
       }
+    },
+    // 指标采集dialog show
+    showSamplingDialog(row) {
+      const { _parentRow: { appId } } = row;
+      this.samplingDialogVisible = true;
+      this.samplingDialogLoading = true;
+
+      appAccoutService.getSamplingInfo(appId)
+        .then((res) => {
+          if (res.status == 200) {
+            const { data } = res;
+
+            if (!data) {
+              this.samplingForm = { ...this.samplingForm, id, appId };
+              return;
+            };
+
+            this.samplingForm = data;
+          } else {
+            this.cancelSamplingReceive();
+            this.$errorTip(res.message);
+          }
+        })
+        .catch(() => {
+          this.cancelSamplingReceive();
+        })
+        .finally(() => {
+          this.samplingDialogLoading = false;
+        });
+    },
+    // 指标采集dialog确认
+    confirmSamplingReceive() {
+      this.$refs.samplingForm.validate((valid) => {
+        if (!valid) return;
+        
+        const form = {...this.samplingForm};
+        
+        appAccoutService.updateSamplingInfo(form).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '保存成功',
+              type: 'success'
+            });
+            this.$refs.samplingTable.reloadData();
+            this.cancelSamplingReceive();
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      });
+    },
+    // 指标采集dialog取消
+    cancelSamplingReceive() {
+      this.samplingDialogVisible = false;
+      this.$refs.samplingForm.resetFields();
     },
     // trap接收dialog show
     showTrapReceive(row) {
@@ -325,12 +414,13 @@ export default {
     },
     // trap接收dialog确认
     confirmTrapReceive() {
-      const form = {...this.trapReceiveForm};
-      form.port = form.port.join(',');
-      form.ip = form.ip.join(',');
 
       this.$refs.trapReceiveForm.validate((valid) => {
         if (!valid) return;
+
+        const form = {...this.trapReceiveForm};
+        form.port = form.port.join(',');
+        form.ip = form.ip.join(',');
         
         appAccoutService.updateTrapInfo(form).then(res => {
           if(res.status === 200) {
@@ -390,14 +480,14 @@ export default {
     },
     // syslog接收dialog确认
     confirmSyslogReceive() {
-      const form = {...this.syslogReceiveForm};
-      form.type = form.type.join(',');
-      form.level = form.level.join(',');
-      form.ip = form.ip.join(',');
-      form.port = form.port.join(',');
-
       this.$refs.syslogReceiveForm.validate((valid) => {
         if (!valid) return;
+
+        const form = {...this.syslogReceiveForm};
+        form.type = form.type.join(',');
+        form.level = form.level.join(',');
+        form.ip = form.ip.join(',');
+        form.port = form.port.join(',');
         
         appAccoutService.updateSyslogInfo(form).then(res => {
           if(res.status === 200) {

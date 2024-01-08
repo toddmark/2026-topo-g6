@@ -51,6 +51,7 @@ export default {
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
+          this.renderBackgroundImg();
           break;
         case "edit":
           topoToolVue.isEdit = true;
@@ -60,6 +61,7 @@ export default {
           })
 
           Grid.show();
+          this.renderBackgroundImg();
           break;
         case "save":
           this.save();

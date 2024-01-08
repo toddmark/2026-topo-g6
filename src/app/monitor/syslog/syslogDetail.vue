@@ -108,7 +108,7 @@ import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import utils from "@/utils/utils.js";
-import { syslogLevel, syslogType } from "../moSetting/syslogSetting/constant";
+import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
 
 export default {
   name: "HportalSyslogDetail",

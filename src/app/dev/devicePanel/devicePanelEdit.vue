@@ -137,7 +137,11 @@
                 <div class="bar-item">
                   <span class="item-label">标注颜色</span>
                   <div class="item-content">
-                    <hite-select v-model="form.fontColor" :options="fontColorOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                    <hite-color-picker
+                      v-model="form.fontColor"
+                      @change="activeChangeColor"
+                      class="color-picker"
+                    />
                   </div>
                 </div>
                 <div class="bar-item">
@@ -943,13 +947,17 @@
 
 .port-sel-dropdown-menu {
   .el-dropdown-menu__item {
-    border-bottom: 1px dashed var(--basic-border-color);
+    cursor: default;
     .img-wrapper {
       display: flex;
       justify-content: flex-start;
       align-items: center;
       .img-title {
         margin-right: 8px;
+        color: var(--basic-font-color);
+      }
+      .img-icon {
+        cursor: pointer;
       }
     }
   }

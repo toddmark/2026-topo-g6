@@ -36,9 +36,9 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="发现进度">
-                      <hite-progress :stroke-width="18" :percentage="record.progress"
-                        :format="format" style="margin-top: 7px;"></hite-progress>
+                    <hite-form-item label="发现进度" class="el-form-item-progress">
+                      <hite-progress :stroke-width="22" :percentage="record.progress"
+                        :format="format"></hite-progress>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -122,3 +122,32 @@
 
 <script src="./detail.js">
 </script>
+
+<style lang="scss" scoped>
+::v-deep {
+  .hite-progress {
+    .el-progress-bar {
+      .el-progress-bar__outer {
+        height: 22px !important;
+        background-color: var(--discoveryRecord-detail-progress-outer-bg) !important;
+        .el-progress-bar__inner {
+          height: 22px !important;
+        }
+      }
+    }
+    .el-progress__text {
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--basic-font-color) !important;
+      font-size: 12px;
+    }
+  }
+  .el-form-item-progress {
+    .el-form-item__content {
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+</style>
