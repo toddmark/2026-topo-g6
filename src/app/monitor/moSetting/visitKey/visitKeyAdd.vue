@@ -41,7 +41,7 @@
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.protocol == 'ssh' || form.protocol == 'jdbc'">
+                    <hite-col :span="12" v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                         <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input>
                       </hite-form-item>

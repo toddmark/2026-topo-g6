@@ -558,5 +558,25 @@
       "url": "operation/health/ruleEdit.vue",
       "title": "编辑规则"
     }
+  ],
+  "trapRecognize": [
+    {
+      "name": "trapRecognizeAdd",
+      "path": "trapRecognizeAdd",
+      "url": "dev/trapRecognize/trapRecognizeAdd.vue",
+      "title": "新增Trap识别"
+    },
+    {
+      "name": "trapRecognizeEdit",
+      "path": "trapRecognizeEdit/:id",
+      "url": "dev/trapRecognize/trapRecognizeEdit.vue",
+      "title": "编辑Trap识别"
+    },
+    {
+      "name": "trapRecognizeDetail",
+      "path": "trapRecognizeDetail/:id",
+      "url": "dev/trapRecognize/trapRecognizeDetail.vue",
+      "title": "Trap识别详情"
+    }
   ]
 }
