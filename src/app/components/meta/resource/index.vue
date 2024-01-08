@@ -68,7 +68,6 @@ export default {
     },
     root: {
       handler(val) {
-        console.log(val);
         this.getData();
       },
       immediate: true,
@@ -107,4 +106,3 @@ export default {
   },
 };
 </script>
-
