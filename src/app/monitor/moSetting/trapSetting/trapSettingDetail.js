@@ -123,5 +123,18 @@ export default {
         name: 'logRule'
       }, true)
     },
+    goEdit() {
+      this.$toPage({
+        name: 'trapSettingEdit',
+        params: {
+          id: this.form.id
+        }
+      }, true)
+    },
+    goAdd() {
+      this.$toPage({
+        name: 'trapSettingAdd'
+      })
+    },
   },
 };

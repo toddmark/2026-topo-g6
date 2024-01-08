@@ -6,6 +6,48 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38854919",
+      "name": "健康报告-拓扑结构",
+      "font_class": "health_topology",
+      "unicode": "e6a0",
+      "unicode_decimal": 59040
+    },
+    {
+      "icon_id": "38854850",
+      "name": "健康报告-硬件状态",
+      "font_class": "health_hardware_status",
+      "unicode": "e69b",
+      "unicode_decimal": 59035
+    },
+    {
+      "icon_id": "38854851",
+      "name": "健康报告-广播抑制",
+      "font_class": "health_broadcast_suppression",
+      "unicode": "e69c",
+      "unicode_decimal": 59036
+    },
+    {
+      "icon_id": "38854852",
+      "name": "健康报告-故障统计",
+      "font_class": "health_fault_statistics",
+      "unicode": "e69d",
+      "unicode_decimal": 59037
+    },
+    {
+      "icon_id": "38854853",
+      "name": "健康报告-网管资源",
+      "font_class": "health_resource",
+      "unicode": "e69e",
+      "unicode_decimal": 59038
+    },
+    {
+      "icon_id": "38854854",
+      "name": "健康报告-性能指标",
+      "font_class": "health_performance",
+      "unicode": "e69f",
+      "unicode_decimal": 59039
+    },
+    {
       "icon_id": "38763758",
       "name": "发现-拓扑图",
       "font_class": "faxian-tuoputu",

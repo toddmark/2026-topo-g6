@@ -37,14 +37,26 @@
 
             </div>
           </div>
-          <div class="report-summary" style="display: flex;flex-direction: column;">
-
+          <div class="report-summary" style="display: flex;align-items: center;">
+            <div class="report-summary-text" style="flex-grow: 1" v-if="reportComputed.issueCount>0">待评估检测项 <span class="report-summary-text-issue">({{reportComputed.issueCount}})</span></div>
+            <div class="report-summary-line" style="flex-grow: 9999"></div>
           </div>
           <div class="report-details" v-if="reportComputed.issueCount>0" style="display: flex;flex-direction: column;">
-
+            <div v-for="category in report.categoryList" :key="category.name" v-if="category.itemList && category.itemList.length" class="report-detail" style="display: flex;flex-direction: column;" >
+              <div class="category">
+                <svg-icon :icon-class="'health_'+category.name" style="width: 13px; height: 13px; border-radius: 0 0 0 0;" />
+                <span class="category-label">{{category.description}}</span>
+              </div>
+              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item">
+                <span class="item-icon"></span>
+                <span class="item-label">{{item.label}}：</span>
+                <span v-for="ip in item.ipList" :key="ip" class="ip">{{ip}}</span>
+              </div>
+            </div>
           </div>
           <div class="report-details" v-if="reportComputed.issueCount===0" style="display: flex;flex-direction: column;align-items: center;">
-            <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px;" />
+            <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
+            <div class="score_100_font" style="display: flex;">当前网络环境健康</div>
           </div>
         </div>
       </div>
@@ -60,7 +72,8 @@
   position: relative;
   margin-left: 0;
   padding: 5px 50px 5px 50px;
-  width: 1300px;
+  min-width: 1300px;
+  max-width: 1300px;
   min-height: 1000px;
   box-shadow: var(--knowledge-search-box-shadow);
   border-radius: 5px;
@@ -75,10 +88,83 @@
   .middle-score {
     color: #bba22a
   }
+  .score_100_font{
+    height: 24px;
+    font-size: 16px;
+    color: #262626;
+    line-height: 24px;
+  }
 
   .report-score-chart {
     width: 412px;
     height: 350px;
+  }
+
+  .report-summary-line {
+    background-color: rgba(217, 217, 217, 1);
+    height: 1px;
+    margin: 32px 0 28px 0;
+  }
+  .report-summary-text {
+    margin-right: 10px;
+    height: 24px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #262626;
+    line-height: 24px;
+    .report-summary-text-issue{
+      color: #FC3C3C;
+    }
+  }
+
+  .report-detail{
+    background: #FBFBFB;
+    border-radius: 4px 4px 4px 4px;
+    margin-top: 5px;
+    padding: 16px 45px 1px 45px;
+
+    .category{
+      padding-bottom: 11px;
+
+      .category-label{
+        font-size: 14px;
+        font-weight: 600;
+        color: #262626;
+        line-height: 22px;
+      }
+    }
+
+    .item{
+      padding-bottom: 10px;
+
+      .item-icon{
+        background-color: rgba(57, 173, 255, 0.6);
+        border-radius: 50%;
+        width: 4px;
+        height: 4px;
+        margin: 5px 4px 4px 5px;
+        display: inline-block
+      }
+      .item-label{
+        font-size: 14px;
+        font-weight: 400;
+        color: #262626;
+        line-height: 22px;
+      }
+      .ip{
+        font-size: 14px;
+        font-weight: 400;
+        color: #262626;
+        line-height: 22px;
+        height: 24px;
+        background: #F4F4F5;
+        border-radius: 4px 4px 4px 4px;
+        opacity: 1;
+        border: 1px solid #E9E9EB;
+        margin-left: 4px;
+        padding: 1px 8px 1px 8px;
+      }
+    }
   }
 
   .report-title-container {

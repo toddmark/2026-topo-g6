@@ -56,12 +56,12 @@ const editTrapSetting = (params) => {
   })
 }
 
-const getTrapSetting= () => {
-  return monitorRequest({
-    url: '/api/v1/monitor/trap/config/detail',
-    method: 'get',
-  })
-}
+// const getTrapSetting= () => {
+//   return monitorRequest({
+//     url: '/api/v1/monitor/trap/config/detail',
+//     method: 'get',
+//   })
+// }
 
 const queryTrapList = (params) => {
   return monitorRequest({
@@ -101,7 +101,7 @@ export default {
   enDisableTrapAlarm,
   getTrapAlarm,
   editTrapSetting,
-  getTrapSetting,
+  // getTrapSetting,
   queryTrapList,
   deleteTrap,
   getTrap,

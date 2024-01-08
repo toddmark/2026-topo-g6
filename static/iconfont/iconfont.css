@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1703755071083') format('woff2'),
-       url('iconfont.woff?t=1703755071083') format('woff'),
-       url('iconfont.ttf?t=1703755071083') format('truetype'),
-       url('iconfont.svg?t=1703755071083#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1704703863963') format('woff2'),
+       url('iconfont.woff?t=1704703863963') format('woff'),
+       url('iconfont.ttf?t=1704703863963') format('truetype'),
+       url('iconfont.svg?t=1704703863963#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,30 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-health_topology:before {
+  content: "\e6a0";
+}
+
+.icon-health_hardware_status:before {
+  content: "\e69b";
+}
+
+.icon-health_broadcast_suppression:before {
+  content: "\e69c";
+}
+
+.icon-health_fault_statistics:before {
+  content: "\e69d";
+}
+
+.icon-health_resource:before {
+  content: "\e69e";
+}
+
+.icon-health_performance:before {
+  content: "\e69f";
 }
 
 .icon-faxian-tuoputu:before {
