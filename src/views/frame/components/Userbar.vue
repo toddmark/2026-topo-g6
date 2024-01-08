@@ -282,10 +282,14 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
         password: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' },
+          {
+            pattern: /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@#$%^&*()_+!-]).{6,20}$/,
+            message: "密码应当为字母(区分大小写)+数字+特殊字符组合的6-20位",
+          }
         ],
         confirmPwd: [
-          { required: true, trigger: 'blur', validator: checkConfirmPwd }
+          { required: true, trigger: 'blur', validator: checkConfirmPwd },
         ],
       },
       dialogResetPasswordVisible: false,
