@@ -48,7 +48,11 @@ export default {
         ],
         mobile: [
           { required: true, message: "不能为空", trigger: "blur" },
-          { min: 11, message: "手机号要为11位", trigger: "blur" }
+          { min: 11, message: "手机号要为11位", trigger: "blur" },
+          {
+            pattern: /^1[3-9][0-9]{9}$/,
+            message: "手机号格式错误",
+          }
         ],
         role: [
           { required: true, message: "不能为空", trigger: "blur" }
@@ -244,40 +248,20 @@ export default {
       for (let i = 0; i < this.tableRoleSelected.length; i++) {
         this.tableDataBackToAccount["roleIdList"].push(this.tableRoleSelected[i].id)
       }
-
-      if (this.tableDataBackToAccount["roleIdList"].length == 0) {
-        this.$message({
-          message: '您未选择角色',
-          type: 'warning'
-        })
-        return false;
-      }
-      if (this.tableDataBackToAccount["name"] == "") {
-        this.$message({
-          message: '您的账户名称为空',
-          type: 'warning'
-        })
-        return false;
-      }
-      if (this.tableDataBackToAccount["mobile"] == "") {
-        this.$message({
-          message: '您的手机号为空',
-          type: 'warning'
-        })
-        return false;
-      }
-      var numReg = /^1[3-9][0-9]{9}$/;  //以1开头第二位数字为3-9 的11位数字
-      var numRe = new RegExp(numReg)
-      if (this.tableDataBackToAccount["mobile"].length != 11 || !numRe.test(this.tableDataBackToAccount["mobile"])) {
-        this.$message({
-          message: '您的手机号输入格式错误',
-          type: 'warning'
-        })
-        return false;
-      }
-
+      
       this.$refs.form.validate((valid) => {
-        valid && accountService.addAccount(this.tableDataBackToAccount).then(res => {
+        if (!valid) return;
+
+        const ifRoleEmpty = this.tableDataBackToAccount["roleIdList"].length == 0;
+
+        if (ifRoleEmpty) {
+          return this.$message({
+            message: '您未选择角色',
+            type: 'warning'
+          })
+        }
+
+        accountService.addAccount(this.tableDataBackToAccount).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '新增成功',
