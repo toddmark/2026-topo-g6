@@ -14,7 +14,7 @@
           :model="form"
           :rules="rules"
           label-position="right"
-          label-width="120px"
+          label-width="140px"
           ref="form"
           class="content-form"
         >
@@ -47,7 +47,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="采集器进广播包">
+                    <hite-form-item label="采集器进广播包(pps)">
                       <el-input-number
                         :disabled="preview"
                         controls-position="right"
@@ -204,16 +204,24 @@
                           </el-table-column>
                           <el-table-column prop="vlan" label="Vlan">
                           </el-table-column>
-                          <el-table-column label="全部开关" width="100">
+                          <el-table-column label="全部开关" width="110">
                             <template slot="header" slot-scope="scope">
-                              <el-switch
-                                @change="changeSwitchAll"
+                              <hite-switch
                                 v-model="switchAll"
+                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                inactive-color="#ff4949"
+                                active-text="启用"
+                                inactive-text="停用"
+                                @change="changeSwitchAll"
                               />
                             </template>
                             <template slot-scope="scope">
-                              <el-switch
+                              <hite-switch
                                 v-model="scope.row.enable"
+                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                inactive-color="#ff4949"
+                                active-text="启用"
+                                inactive-text="停用"
                                 @change="
                                   (val) =>
                                     changewitchSingle(
