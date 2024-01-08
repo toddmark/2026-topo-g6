@@ -947,13 +947,17 @@
 
 .port-sel-dropdown-menu {
   .el-dropdown-menu__item {
-    border-bottom: 1px dashed var(--basic-border-color);
+    cursor: default;
     .img-wrapper {
       display: flex;
       justify-content: flex-start;
       align-items: center;
       .img-title {
         margin-right: 8px;
+        color: var(--basic-font-color);
+      }
+      .img-icon {
+        cursor: pointer;
       }
     }
   }
