@@ -257,9 +257,15 @@ export default {
           this.config.nodeStyle = "card";
           break;
         case "nodeLabel":
-          this.config.nodeLabelType = value;
           this.graph.getNodes()?.forEach(item => {
-            item.update({ showLabel: value !== 'none' })
+            const model = item.getModel();
+            item.update({
+              showLabel: this.config.nodeLabelType.length > 0,
+              config: {
+                ...model.config,
+                nodeLabelType: this.config.nodeLabelType
+              }
+            })
           });
           this.graph.changeData(renderData);
           break;

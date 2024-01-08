@@ -18,7 +18,7 @@
           </li>
           <li @click="openNameDialog('拓扑图')" class="menu-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-xinzeng"></use>
+              <use xlink:href="#icon-tu"></use>
             </svg>
             新建拓扑图
           </li>

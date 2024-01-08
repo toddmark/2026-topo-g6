@@ -32,7 +32,6 @@
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
-      @renderFloatImg="renderFloatImg"
       @renderBackgroundImg="renderBackgroundImg"
     />
     <AddPhyNode
@@ -116,6 +115,7 @@ import {
   getLineListByResourceId,
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
+import { nodeLabelOptions } from '../constant';
 
 const originConfigInit = {
   canvasX: 0,
@@ -243,9 +243,8 @@ export default {
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
       this.config.name = name;
-      if (!this.config.nodeLabelType) {
-        // none ip meta
-        this.config.nodeLabelType = "ip";
+      if (!this.config.nodeLabelType || typeof this.config.nodeLabelType === 'string') {
+        this.config.nodeLabelType = [nodeLabelOptions[2].value];
       }
       if (!this.config.linkLabelType) {
         // none port
@@ -555,12 +554,12 @@ export default {
         Grid.hide();
       }
 
-      this.renderBackgroundImg();
+      this.renderBackgroundImg(this.config);
 
       // floatimg
-      if (this.config.backgroundSet.floatImg) {
-        this.renderFloatImg(this.config.backgroundSet.floatImg);
-      }
+      // if (this.config.backgroundSet.floatImg) {
+      //   this.renderFloatImg(this.config.backgroundSet.floatImg);
+      // }
 
       // minimap
       if (this.mode !== "widget") {
@@ -716,9 +715,9 @@ export default {
 
     changeCurrentTopo(id) {
       this.currentTopoId = id;
-      if (this.graph) {
-        this.graph.destroy();
-      }
+      // if (this.graph) {
+      //   this.graph.destroy();
+      // }
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
@@ -847,17 +846,24 @@ export default {
       };
     },
 
-    renderBackgroundImg() {
-
+    renderBackgroundImg(config) {
       // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是排列关系而是树关系。
+      if (!this.graph) {
+        return;
+      }
+      if (!config) {
+        config = this.config;
+      } else {
+        config = { ...this.config, ...config };
+      }
       const currentMode = this.graph.getCurrentMode();
 
       if (currentMode === "default") {
-        if (this.config.backgroundSet.usePureColor) {
-          this.$refs.mountNode.style = `background-color: ${this.config.backgroundSet.color};`;
-        } else if (this.config.backgroundSet.bgImg) {
-          const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
-          const { bgStyle, bgImg } = this.config.backgroundSet;
+        if (config.backgroundSet.usePureColor) {
+          this.$refs.mountNode.style = `background-color: ${config.backgroundSet.color};`;
+        } else if (config.backgroundSet.bgImg) {
+          const imgUrl = `background-image: url(ops/api/v1/icon/download/${config.backgroundSet.bgImg});`;
+          const { bgStyle, bgImg } = config.backgroundSet;
           if (bgStyle || bgImg) {
             this.$refs.mountNode.style = imgUrl + bgStyle;
           }
@@ -868,11 +874,15 @@ export default {
         this.$refs.mountNode.style = "";
         const correctDOM = this.$refs.mountNode.firstChild;
         const correctDOMStyle = correctDOM.getAttribute("style");
-        if (this.config.backgroundSet.usePureColor) {
-          correctDOM.setAttribute("style", correctDOMStyle + `background-color: ${this.config.backgroundSet.color};`);
-        } else if (this.config.backgroundSet.bgImg) {
-          // console.log("🚀 ~ renderBackgroundImg ~ correctDOMStyle:", correctDOMStyle)
-          correctDOM.setAttribute("style", correctDOMStyle + currentBgStyle);
+        if (config.backgroundSet.usePureColor) {
+          correctDOM.style.backgroundColor = config.backgroundSet.color;
+          correctDOM.style.removeProperty("background-image");
+        } else if (config.backgroundSet.bgImg) {
+          correctDOM.style.backgroundColor = "var(--basic-bg-color)";
+          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${config.backgroundSet.bgImg})`;
+        } else if(config.backgroundSet.bgImg ==='') {
+          correctDOM.style.backgroundColor = "var(--basic-bg-color)";
+          correctDOM.style.removeProperty("background-image");
         }
       }
     },

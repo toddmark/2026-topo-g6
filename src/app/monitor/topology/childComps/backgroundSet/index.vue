@@ -149,6 +149,12 @@ export default {
         this.getTopologyBg();
       }
     },
+    backgroundSet: {
+      handler(newVal) {
+        this.$emit("renderBackgroundImg", newVal);
+      },
+      deep: true,
+    },
     bgType(newVal) {
       this.backgroundSet.usePureColor = newVal === "1";
     },
@@ -179,7 +185,6 @@ export default {
           break;
       }
       this.backgroundSet.bgStyle = bgStyle;
-      this.$emit("renderBackgroundImg");
     },
   },
 
@@ -231,11 +236,10 @@ export default {
       const { code, fileName } = item;
       if (this.currentTab === "bg") {
         this.backgroundSet.bgImg = code;
-        this.$emit("renderBackgroundImg");
       } else if (this.currentTab === "float") {
-        this.backgroundSet.floatImg.img = code;
-        this.backgroundSet.floatImg.label = fileName;
-        this.$emit("renderFloatImg", { img: code, label: fileName });
+        // this.backgroundSet.floatImg.img = code;
+        // this.backgroundSet.floatImg.label = fileName;
+        // this.$emit("renderFloatImg", { img: code, label: fileName });
       }
     },
     tabClick(val) {

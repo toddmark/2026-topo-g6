@@ -19,7 +19,8 @@
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
           </span>
         </hite-form-item>
-        <!-- <hite-form-item label="图元下标" iStyle=".">
+        <!-- 示意节点 -->
+        <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
           <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -28,12 +29,24 @@
             :inactive-value="false"
             @change="updateNodeInfo"
           >
-          </hite-switch> -->
-          <hite-form-item label="图元下标" iStyle=".">
-            <hite-select v-model="form.config.nodeLabelType" collapse-tags multiple>
-              <el-option v-for="item in nodeLabelOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
-            </hite-select>
-          </hite-form-item>
+          </hite-switch>
+        </hite-form-item>
+
+        <!-- 物理节点 -->
+        <hite-form-item label="图元下标" iStyle="." v-if="form.resourceId">
+          <hite-select
+            v-model="form.config.nodeLabelType"
+            collapse-tags
+            multiple
+            @change="updateNodeInfo"
+          >
+            <el-option
+              v-for="item in nodeLabelOptions"
+              :key="item.value"
+              :value="item.value"
+              :label="item.label"
+            ></el-option>
+          </hite-select>
         </hite-form-item>
         <hite-form-item label="图元logo" iStyle=".">
           <img-setting
@@ -334,8 +347,8 @@ export default {
 
         const { config } = this.form;
 
-        if(!config.nodeLabelType) {
-          config.nodeLabelType = ["labelName"];
+        if (!config.nodeLabelType) {
+          config.nodeLabelType = [nodeLabelOptions[2].value];
         }
 
         // 处理示意图元
