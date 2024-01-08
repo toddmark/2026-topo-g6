@@ -267,7 +267,7 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item
-              title="历史告警"
+              title="所有告警"
               name="4"
               class="fishbone-collapse-item"
             >
