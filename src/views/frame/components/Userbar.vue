@@ -8,12 +8,12 @@
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
-          <img :src="'ops/api/v1/icon/download/' + personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
+          <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
           <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
         </div>
       </div>
       <el-dropdown>
-        <span class="el-dropdown-link" style="padding: 3px; cursor: pointer;">
+        <span class="el-dropdown-link" style="padding-left: 6px; padding-right: 3px; cursor: pointer;">
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
@@ -30,7 +30,7 @@
       <div class="dialog-wrapper">
         <div class="tip-avatar">
           <div class="user-avatar">
-            <img :src="'ops/api/v1/icon/download/' + personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
+            <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
             <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
           </div>
           <div class="user-sub-avatar">
@@ -282,10 +282,14 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
         password: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' },
+          {
+            pattern: /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@#$%^&*()_+!-]).{6,20}$/,
+            message: "密码应当为字母(区分大小写)+数字+特殊字符组合的6-20位",
+          }
         ],
         confirmPwd: [
-          { required: true, trigger: 'blur', validator: checkConfirmPwd }
+          { required: true, trigger: 'blur', validator: checkConfirmPwd },
         ],
       },
       dialogResetPasswordVisible: false,
@@ -368,16 +372,15 @@ export default {
     confirmPassword() {
       this.$refs.passform.validate(async (valid) => {
         if (valid) {
-          userService.editPassword(this.form).then(res => {
+          userService.editPassword(this.form).then(async(res) => {
             if(res.status === 200) {
               this.$message({
                 message: '更改密码成功',
                 type: 'success'
               });
               this.dialogResetPasswordVisible = false
-              this.$store.dispatch('user/resetToken').then(res => {
-                this.$router.push(`/login?redirect=${this.$route.fullPath}`)
-              })
+              await this.$store.dispatch('user/userLogout')
+              this.$router.push(`/login?redirect=${this.$route.fullPath}`)
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -470,7 +473,7 @@ export default {
   position:absolute;
   right: 2px;
   top: 6px;
-  width: 160px;
+  width: 162px;
   display: flex;
   justify-content:space-between;
   align-items: center;
@@ -494,7 +497,6 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 18px;
   }
   .avatar-wraper {
     padding: 0 2px;
@@ -669,6 +671,7 @@ div.helper-center-dialog__userbar {
     .el-dialog__title {
       line-height: 36px;
       font-weight: 600;
+      font-size: 14px;
     }
 
     .el-dialog__headerbtn {

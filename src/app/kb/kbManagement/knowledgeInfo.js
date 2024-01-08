@@ -21,17 +21,6 @@ export default {
     return {
       // tinymce加载标识
       tinymceLoading: true,
-      // “标记”选项
-      flagOptions: [
-        {
-          label: "系统",
-          value: "0"
-        },
-        {
-          label: "自定义",
-          value: "1"
-        }
-      ],
       // “标签”选项
       tagOptions: [],
       // 表单数据

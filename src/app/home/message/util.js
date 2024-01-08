@@ -38,16 +38,16 @@ export const getTreeData = ({ alarmReadCount = 0, alarmUnreadCount = 0 } = {}) =
       type: 1,
       children: [
         {
-          label: '已读',
-          type: 1,
-          status: 1,
-          count: alarmReadCount,
-        },
-        {
           label: '未读',
           type: 1,
           status: 2,
           count: alarmUnreadCount,
+        },
+        {
+          label: '已读',
+          type: 1,
+          status: 1,
+          count: alarmReadCount,
         },
       ],
     },

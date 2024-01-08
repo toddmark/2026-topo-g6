@@ -808,3 +808,25 @@
     }
   }
 </style>
+<style lang="scss">
+  .hidden-minus-date-picker {
+    .el-date-range-picker__time-header {
+      .el-date-range-picker__editors-wrap {
+        .el-date-range-picker__time-picker-wrap:nth-child(n + 2) {
+          .el-time-panel {
+            .el-time-panel__content {
+              .el-time-spinner {
+                .el-time-spinner__wrapper {
+                  width: 100%;
+                  &:nth-child(n + 2) {
+                    display: none;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+</style>

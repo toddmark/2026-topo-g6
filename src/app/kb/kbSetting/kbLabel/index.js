@@ -1,7 +1,6 @@
 import service from '@/api/kb/kbSetting/kbLabel/kbLabelService';
 import { levelOrderTraversal } from "@/utils/tree";
 import { getArray, getObject } from "@/utils/index.js";
-import { flagOptions } from "./config.js";
 
 const defaultForm = {
   id: '',
@@ -68,8 +67,6 @@ export default {
       addLoading: false,
       // 编辑loading
       editLoading: false,
-      // "标记"选项
-      flagOptions,
     }
   },
   activated() {

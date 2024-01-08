@@ -10,8 +10,24 @@ module.exports = {
     assetsSubDirectory: 'static',
     assetsPublicPath: '/',
     proxyTable: {
+      '/ops/ws/notify': {
+        target: 'http://192.168.7.25:8082/ws/notify',
+        ws: true,
+        pathRewrite: {
+          '^/ops/ws/notify': ''
+        }
+      },
+      '/monitor/ws/tool': {
+        target: 'http://192.168.7.25:8082/ws/tool',
+        ws: true,
+        pathRewrite: {
+          '^/monitor/ws/tool': ''
+        }
+      },
       '/ops': {
         target: 'http://192.168.7.25:8082/',
+        // target: 'http://10.1.20.111:8082/',
+        // target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
@@ -19,6 +35,8 @@ module.exports = {
       },
       '/sso': {
         target: 'http://192.168.7.25:8082/',
+        // target: 'http://10.1.20.111:8082/',
+        // target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
@@ -26,6 +44,8 @@ module.exports = {
       },
       '/monitor': {
         target: 'http://192.168.7.25:8082/',
+        // target: 'http://10.1.20.111:8082/',
+        // target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/monitor': ''
@@ -33,9 +53,25 @@ module.exports = {
       },
       '/cmdb': {
         target: 'http://192.168.7.25:8082/',
+        // target: 'http://10.1.20.111:8082/',
+        // target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/cmdb': ''
+        }
+      },
+      '/echo_ops/ws/notify': {
+        target: 'http://127.0.0.1:8082/ws/notify',
+        ws: true,
+        pathRewrite: {
+          '^/echo_ops/ws/notify': ''
+        }
+      },
+      '/echo_monitor/ws/tool': {
+        target: 'http://127.0.0.1:8082/ws/tool',
+        ws: true,
+        pathRewrite: {
+          '^/echo_monitor/ws/tool': ''
         }
       },
       '/echo_ops': {
@@ -65,7 +101,7 @@ module.exports = {
         pathRewrite: {
           '^/echo_cmdb': ''
         }
-      },
+      }
     },
 
     // Various Dev Server settings

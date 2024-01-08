@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, isFloatImgById } from "../../g6Assets/utils";
+import { edgesToServer, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 
 
 export default {
@@ -72,7 +72,7 @@ export default {
       const edgesCollect = {};
       edges.forEach((edge, i) => {
         const model = edge;
-        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("");
+        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("-");
         if (edgesCollect[key]) {
           edgesCollect[key].push(edge)
         } else {
@@ -82,6 +82,13 @@ export default {
 
       Object.keys(edgesCollect).forEach(item => {
         if (edgesCollect[item].length > 1) {
+          edgesCollect[item] = edgesCollect[item].map(edge => {
+            edge.config = {
+              ...edge.config,
+              disableLineShape: true,
+            }
+            return edge;
+          })
           G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
@@ -117,7 +124,8 @@ export default {
         tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
         tempModel.config = {
           ...tempModel.config,
-          isVirtualNode: true
+          isVirtualNode: true,
+          nodeLayer: 1,
         };
       }
 
@@ -189,7 +197,7 @@ export default {
       graph.on("node:mouseenter", (evt) => {
         const { item } = evt;
         const { id } = item.getModel();
-        if (!isFloatImgById(id)) {
+        if (!isVirtualNode(item.getModel())) {
           item.toFront();
         }
         graph.setItemState(item, "hover", true);
@@ -288,7 +296,7 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        console.log("🚀 ~ graph.on ~ item:", item)
+        console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
 
         if (this.$refs["topoTool"].isEdit) {

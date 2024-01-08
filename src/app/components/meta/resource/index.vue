@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-input v-if="disabled == true && value == 'Resource'" :value="'资源'" :readonly="true"></hite-input>
-    <el-cascader v-else ref="casc" v-model="casValue" :options="options" :disabled="disabled" :root="casroot"
+    <el-cascader v-else ref="casc" v-model="casValue" :options="options" :disabled="disabled" :root="root"
       :placeholder="placeholder" clearable :readonly="readonly" :props="{
         checkStrictly: true,
         emitPath: false,
@@ -56,7 +56,6 @@ export default {
   data() {
     return {
       casValue: "",
-      casroot: this.root,
       options: []
     };
   },
@@ -67,9 +66,14 @@ export default {
       },
       immediate: true,
     },
+    root: {
+      handler(val) {
+        this.getData();
+      },
+      immediate: true,
+    },
   },
   created() {
-    this.getData();
   },
   mounted() { },
   methods: {
@@ -81,6 +85,7 @@ export default {
     },
     getData() {
       let rt = this.root == "" ? "Resource" : this.root;
+      console.log(rt);
       let res = this.__getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
@@ -101,4 +106,3 @@ export default {
   },
 };
 </script>
-

@@ -164,16 +164,16 @@ export default {
             this.hintCount = 0
             this.calcUpTime(this.form)
             this.form.alarmList.forEach(item => {
-              if (item.alarmLevel == "1") {
-                this.hintCount++
-              } else if (item.alarmLevel == "2") {
-                this.generalCount++
-              } else if (item.alarmLevel == "3") {
-                this.lurgencyCount++
-              } else if (item.alarmLevel == "4") {
-                this.seniorCount++
-              } else if (item.alarmLevel == "5") {
-                this.urgencyCount++
+              if (item.alarmLevel == 1) {
+                this.hintCount += item.count
+              } else if (item.alarmLevel == 2) {
+                this.generalCount += item.count
+              } else if (item.alarmLevel == 3) {
+                this.lurgencyCount += item.count
+              } else if (item.alarmLevel == 4) {
+                this.seniorCount += item.count
+              } else if (item.alarmLevel == 5) {
+                this.urgencyCount += item.count
               }
             })
             this.isBeeper = true
@@ -198,16 +198,16 @@ export default {
           this.hintCount = 0
           this.calcUpTime(this.form)
           this.form.alarmList.forEach(item => {
-            if (item.alarmLevel == "1") {
-              this.hintCount++
-            } else if (item.alarmLevel == "2") {
-              this.generalCount++
-            } else if (item.alarmLevel == "3") {
-              this.lurgencyCount++
-            } else if (item.alarmLevel == "4") {
-              this.seniorCount++
-            } else if (item.alarmLevel == "5") {
-              this.urgencyCount++
+            if (item.alarmLevel == 1) {
+              this.hintCount += item.count
+            } else if (item.alarmLevel == 2) {
+              this.generalCount += item.count
+            } else if (item.alarmLevel == 3) {
+              this.lurgencyCount += item.count
+            } else if (item.alarmLevel == 4) {
+              this.seniorCount += item.count
+            } else if (item.alarmLevel == 5) {
+              this.urgencyCount += item.count
             }
           })
         } else {

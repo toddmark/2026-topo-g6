@@ -178,10 +178,9 @@
   }
   .tree-wrapper {
     display: flex;
-    height: 450px;
     border: 1px solid var(--static-table-wrapper-border-color);
     .left-tab {
-      background: #414654;
+      background: var(--roleinfo-left-tab-bg-color);
       margin-right: 32px;
       ul {
         width: 88px;
@@ -193,18 +192,16 @@
         height: 36px;
         line-height: 36px;
         font-size: 14px;
-        color: #FFFFFF;
+        color: var(--roleinfo-left-tab-color);
         &.active {
-          background: #2C303B;
-          border-left: 2px solid #39ADFF;
-          color: #39ADFF;
+          background: var(--roleinfo-left-tab-active-bg-color);
+          border-left: 2px solid var(--roleinfo-left-tab-active-color);
+          color: var(--roleinfo-left-tab-active-color);
         }
       }
     }
     .tree-main {
-      height: calc(100% - 15px);
-      margin-top: 15px;
-      overflow: auto;
+      padding-top: 15px;
       flex: 1;
       .filter-tree {
         background: transparent;

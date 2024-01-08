@@ -139,6 +139,9 @@ body.dark {
   --el-progress-bar__outer-border: 0 none;
   --el-progress-bar__inner-border-radius: 100px;
 
+  //* ip-range
+  --ip-range-split-color: rgba(255, 255, 255, 0.6);
+
   //* 滚动条
   --scrollbar-track-bg: #3B3F4B;
   --scrollbar-thumb-bg: #565D6F;
@@ -226,6 +229,15 @@ body.dark {
 
   //* 知识详情页
   --knowledge-content-color: #ffffff;
+
+  //* 发现结果详情
+  --discoveryRecord-detail-progress-outer-bg: #4D5260;
+
+  //* 角色详情页
+  --roleinfo-left-tab-bg-color: #414654;
+  --roleinfo-left-tab-color: #FFFFFF;
+  --roleinfo-left-tab-active-bg-color: #2C303B;
+  --roleinfo-left-tab-active-color: #39ADFF;
 
   /*
     页面变量名

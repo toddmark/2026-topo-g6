@@ -23,20 +23,29 @@ export default {
          */
         draw(cfg, group) {
           let { label, portType, blankNode, direction, portData } = cfg;
-          const width = portType == 1? _this.form.panel.portIcon['electric'].width: _this.form.panel.portIcon['optical'].width
-          const height = portType == 1? _this.form.panel.portIcon['electric'].height: _this.form.panel.portIcon['optical'].height
+          const width = portType == 1? _this.form.panel.portIcon['electric'].width: portType == 2? _this.form.panel.portIcon['optical'].width: _this.form.panel.portIcon['hybrid'].width
+          const height = portType == 1? _this.form.panel.portIcon['electric'].height: portType == 2? _this.form.panel.portIcon['optical'].height: _this.form.panel.portIcon['hybrid'].height
           let img = ''
-          if(blankNode) {
-            img = portType == 1? _this.form.panel.portIcon['electric'].blank: _this.form.panel.portIcon['optical'].blank
+          if(blankNode) { // 空白
+            img = portType == 1? _this.form.panel.portIcon['electric'].blank: portType == 2? _this.form.panel.portIcon['optical'].blank: _this.form.panel.portIcon['hybrid'].blank
           } else {
-            img = portType == 1? _this.form.panel.portIcon['electric'].working: _this.form.panel.portIcon['optical'].working
+            img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
             if(portData != null) {
-              if(portData.ifAdminStatus == 2) { // 关闭
-                img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: _this.form.panel.portIcon['optical'].shutDown
-              } else if(portData.ifOperStatus == 1) { // 工作
-                img = portType == 1? _this.form.panel.portIcon['electric'].working: _this.form.panel.portIcon['optical'].working
-              } else if(portData.ifOperStatus == 2) { // 非工作
-                img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: _this.form.panel.portIcon['optical'].notWorking
+              // if(portData.ifAdminStatus == 2) { // 关闭
+              //   img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
+              // } else if(portData.ifOperStatus == 1) { // 工作
+              //   img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
+              // } else if(portData.ifOperStatus == 2) { // 非工作
+              //   img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
+              // }
+              if(portData.ifAdminStatus == 1) { // 启用
+                if(portData.ifOperStatus == 1) { // 连接
+                  img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: portData.type == '电口'? _this.form.panel.portIcon['hybrid'].working?.split(",")[0]: _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
+                } else if(portData.ifOperStatus == 2) { // 未连接
+                  img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
+                }
+              } else if(portData.ifAdminStatus == 2) { // 禁用
+                img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
               }
             }
           }
@@ -161,8 +170,10 @@ export default {
             if(res.status == 200) {
               const data = res.data
               let portData = {}
+              let portType = null
               if(model.portType == 1) { // 电口
                 // portData = {...model.portData, ...{ifSpeed: data.ifSpeed}, ...{bwUsage: data.bwUsage}, ...{flowRate: data.flowRate}, ...{per: data.per}, ...{ber: data.ber}}
+                portType = 1
                 portData = {...model.portData}
                 if(data.ifSpeed != undefined) {
                   portData.ifSpeed = data.ifSpeed
@@ -181,6 +192,7 @@ export default {
                 }
               } else if(model.portType == 2) { // 光口
                 // portData = {...model.portData, ...{bitRate: data.bitRate}, ...{txPowerBm: data.txPowerBm}, ...{rxPowerBm: data.rxPowerBm}, ...{temperature: data.temperature}}
+                portType = 2
                 portData = {...model.portData}
                 if(data.bitRate != undefined) {
                   portData.bitRate = data.bitRate
@@ -194,8 +206,42 @@ export default {
                 if(data.temperature != undefined) {
                   portData.temperature = data.temperature
                 }
+              } else if(model.portType == 3) { // 光电混合口
+                portData = {...model.portData}
+                if(portData.type == '电口') {
+                  portType = 1
+                  if(data.ifSpeed != undefined) {
+                    portData.ifSpeed = data.ifSpeed
+                  }
+                  if(data.bwUsage != undefined) {
+                    portData.bwUsage = data.bwUsage
+                  }
+                  if(data.flowRate != undefined) {
+                    portData.flowRate = data.flowRate
+                  }
+                  if(data.per != undefined) {
+                    portData.per = data.per
+                  }
+                  if(data.ber != undefined) {
+                    portData.ber = data.ber
+                  }
+                } else if(portData.type == '光口') {
+                  portType = 2
+                  if(data.bitRate != undefined) {
+                    portData.bitRate = data.bitRate
+                  }
+                  if(data.txPowerBm != undefined) {
+                    portData.txPowerBm = data.txPowerBm
+                  }
+                  if(data.rxPowerBm != undefined) {
+                    portData.rxPowerBm = data.rxPowerBm
+                  }
+                  if(data.temperature != undefined) {
+                    portData.temperature = data.temperature
+                  }
+                }
               }
-              const liHtml = this.fetchTooltipMenu(model.portType, portData);
+              const liHtml = this.fetchTooltipMenu(portType, portData);
               const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
               if(tooltipDoms && tooltipDoms.length > 0) {
                 const tooltipDomsLen = tooltipDoms.length
@@ -283,7 +329,19 @@ export default {
           if(model.portData == null) {
             return ''
           }
-          return this.fetchTooltipMenu(model.portType, model.portData);
+          let portType = null
+          if(model.portType == 1) {
+            portType = 1
+          } else if(model.portType == 2) { 
+            portType = 2
+          } else if(model.portType == 3) { 
+            if(model.portData.type == '电口') {
+              portType = 1
+            } else if(model.portData.type == '光口') {
+              portType = 2
+            }
+          }
+          return this.fetchTooltipMenu(portType, model.portData);
         },
       });
     },

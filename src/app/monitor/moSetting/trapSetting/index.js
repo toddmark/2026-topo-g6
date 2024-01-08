@@ -64,24 +64,6 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       page: [],
-      dialogReceiveVisible: false,
-      form: {
-        enable: true,
-        validity: 31,
-        port: '',
-        ip: '',
-      },
-      ports: [],
-      ips: [],
-      rules: {
-        port: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
-        // validity: [
-        //   { required: true, message: '不能为空', trigger: 'blur' }
-        // ],
-      },
-      portOptions: [],
     }
   },
   created() {
@@ -118,65 +100,6 @@ export default {
           id
         }
       })
-    },
-    popReceiveDialog() {
-      this.getTrapSetting().then(res => {
-        this.dialogReceiveVisible = true
-      })
-    },
-    getTrapSetting() {
-      return trapSettingService.getTrapSetting().then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-          this.ips = []
-          if(this.form.validity == null || this.form.validity == '') {
-            this.form.validity = 31
-          }
-          if(this.form.ip != null && this.form.ip != '') {
-            this.ips = this.form.ip.split(',')
-          }
-          this.portOptions = []
-          if(this.form.port != null && this.form.port != '') {
-            const ports = this.form.port.split(',')
-            this.ports = ports
-            ports.forEach(p => {
-              this.portOptions.push({
-                label: p,
-                value: p
-              })
-            })
-          } else {
-            this.ports = []
-          }
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
-    },
-    confirmReceive() {
-      this.form.port = this.ports?.join(',')
-      this.form.ip = this.ips?.join(',')
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          trapSettingService.editTrapSetting(this.form).then(res => {
-            if(res.status === 200) {
-              this.$message({
-                message: '保存成功',
-                type: 'success'
-              });
-              // this.$toPage({name: 'reportRule'}, true)
-              this.getTrapSetting()
-              this.dialogReceiveVisible = false
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
-        } else {
-          return false;
-        }
-      });
     },
     batchDelTrapSetting() {
       let selection = this.$refs.table.getSelection();
@@ -268,19 +191,6 @@ export default {
           message: '已取消操作'
         })
       })
-    },
-    changePortOptions(param) {
-      if(param != null && param.length > 0) {
-        param.forEach(p => {
-          const index = this.portOptions.findIndex(po => po.value == p)
-          if(index < 0) {
-            this.portOptions.push({
-              label: p,
-              value: p
-            })
-          }
-        })
-      }
     },
   },
 };

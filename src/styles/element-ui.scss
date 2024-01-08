@@ -22,13 +22,6 @@
   margin: 0 auto;
 }
 
-// dropdown
-.el-dropdown-menu {
-  a {
-    display: block
-  }
-}
-
 // fix date-picker ui bug in filter-item
 .el-range-editor.el-input__inner {
   display: inline-flex !important;
@@ -48,21 +41,27 @@
     border: 1px solid var(--date-editor-border-color);
     height: 32px;
   }
+
   &.is-disabled.el-input__inner {
     background-color: var(--input__inner-disabled-bg);
     color: var(--date-picker-range-disabled-color);
   }
+
   .el-range-input {
     font-size: 14px;
   }
+
   .el-range-separator {
     font-size: 14px;
     line-height: 26px;
     color: var(--basic-font-color);
   }
-  .el-range__icon, .el-range__close-icon {
+
+  .el-range__icon,
+  .el-range__close-icon {
     line-height: 26px;
   }
+
   .el-range-input {
     color: var(--basic-font-color);
     background: var(--date-editor-bg);
@@ -133,35 +132,43 @@
   .el-picker-panel__footer {
     background-color: var(--basic-bg-color);
     border-top: 1px solid var(--basic-border-color);
+
     .el-button.is-plain {
       background-color: var(--el-button--primary-bg);
       border: var(--el-button--primary-border);
       color: var(--el-button--primary-color);
+
       &:hover {
         background-color: var(--el-button--primary-active-bg);
       }
+
       &:focus {
         background-color: var(--el-button--primary-active-bg);
       }
+
       &.is-disabled {
         background-color: var(--el-button--primary-active-bg);
         opacity: 0.6;
       }
     }
+
     .el-button--text {
       background: var(--el-button--default-bg);
       border: var(--el-button--default-border);
       color: var(--basic-font-color);
       padding: 7px 15px;
+
       &:hover {
         background: var(--el-button--default-bg);
       }
+
       &:focus {
         background: var(--el-button--default-bg);
       }
     }
   }
 }
+
 // ####### element date date-range组件样式结束 ##########
 
 // ####### element collapse组件样式开始 ##########
@@ -232,9 +239,11 @@
   border-radius: 8px;
   border: 1px solid var(--el-collapse-item-border-color);
   background-color: transparent;
+
   &.is-always-shadow {
     box-shadow: none;
   }
+
   .el-card__header {
     background: var(--el-collapse-item__header-bg);
     border: 0 none;
@@ -251,6 +260,7 @@
     background: var(--basic-bg-color);
     border-radius: 8px;
   }
+
   &.hasHeader {
     .el-card__body {
       border-bottom: 0 none;
@@ -291,6 +301,7 @@
 // ####### element 输入框，下拉框等基本组件样式开始 ##########
 
 .hite-form {
+
   .el-form-item--mini .el-form-item__label,
   .el-form-item__label {
     padding: 0 8px 0 0;
@@ -301,7 +312,7 @@
     color: var(--basic-font-color);
   }
 
-  .el-row .el-form-item {
+  .el-form-item {
     margin-bottom: 5px;
   }
 }
@@ -357,6 +368,7 @@
       cursor: default;
     }
   }
+
   &.el-input--prefix {
     .el-input__inner {
       padding-left: 30px;
@@ -385,10 +397,12 @@
       background: var(--select-el-tag_bg);
       color: var(--basic-font-color);
       border-color: var(--select-el-tag_border);
+
       .el-select__tags-text {
         height: 22px;
         line-height: 22px;
       }
+
       .el-tag__close {
         font-size: 12px;
         height: 16px;
@@ -477,8 +491,17 @@
       &:hover {
         background-color: var(--select-dropdown__item-hover-bg);
       }
+
       &.hover {
         background-color: var(--select-dropdown__item-hover-bg);
+      }
+    }
+  }
+
+  .el-scrollbar {
+    .el-select-dropdown__item.is-disabled{
+      &:hover {
+        background-color: initial;
       }
     }
   }
@@ -624,12 +647,16 @@
     background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-bg);
     border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
   }
-  .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner, .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
+
+  .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner,
+  .el-checkbox__input.is-disabled.is-indeterminate .el-checkbox__inner {
     background-color: var(--el-radio__inner-disabled-checked-bg);
     border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+
     &::after {
       border-color: $checkbox-disabled-before-after-color;
     }
+
     &::before {
       background-color: $checkbox-disabled-before-after-color;
       border-color: $checkbox-disabled-before-after-color;
@@ -651,6 +678,7 @@
 
   &.is-controls-right[class*=mini] {
     width: 100%;
+
     .el-input-number__decrease,
     .el-input-number__increase {
       width: 40px;
@@ -717,6 +745,7 @@
       border-color: var(--basic-border-color);
       color: var(--basic-font-color);
     }
+
     .el-input-number__increase {
       background: var(--input-bg-color);
       border-color: var(--basic-border-color);
@@ -725,7 +754,8 @@
   }
 }
 
-.el-input-number__increase, .el-input-number__decrease {
+.el-input-number__increase,
+.el-input-number__decrease {
   background-color: var(--basic-bg-color);
   color: var(--basic-font-color);
 }
@@ -755,6 +785,7 @@
       line-height: 32px;
     }
   }
+
   .el-radio {
     margin-right: 8px;
 
@@ -762,18 +793,22 @@
       height: 32px;
       line-height: 32px;
       vertical-align: middle;
+
       .el-radio__inner {
         background-color: var(--el-radio__inner-bg);
         border: var(--el-radio__inner-border);
       }
+
       &.is-checked .el-radio__inner {
         background-color: var(--el-radio__inner-checked-bg);
         border: var(--el-radio__inner-checked-border);
       }
+
       &.is-disabled .el-radio__inner {
         background-color: var(--el-radio__inner-disabled-bg);
         border: var(--el-radio__inner-disabled-border);
       }
+
       &.is-disabled.is-checked .el-radio__inner {
         background-color: var(--el-radio__inner-disabled-checked-bg);
         border: var(--el-radio__inner-disabled-checked-border);
@@ -799,17 +834,21 @@
 // ####### element progress组件样式开始 ##########
 .hite-progress {
   width: 100%;
+
   .el-progress-bar {
     padding-right: 0;
     display: block;
+
     .el-progress-bar__outer {
       background: var(--el-progress-bar__outer-bg);
       border: var(--el-progress-bar__outer-border);
       height: 14px !important;
+
       .el-progress-bar__inner {
         background: #52BC47;
         height: 14px;
         border-radius: var(--el-progress-bar__inner-border-radius);
+
         &::before {
           position: absolute;
           content: "";
@@ -821,15 +860,18 @@
           animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
           animation-iteration-count: infinite;
         }
+
         @keyframes flow {
           0% {
             transform: translateX(-100%) scaleX(0);
             opacity: 0.1;
           }
+
           20% {
             transform: translateX(-100%) scaleX(0);
             opacity: 0.5;
           }
+
           to {
             transform: translateX(0) scaleX(1);
             opacity: 0;
@@ -838,6 +880,7 @@
       }
     }
   }
+
   .el-progress__text {
     position: absolute;
     top: 1px;
@@ -848,6 +891,7 @@
     color: var(--basic-font-color);
   }
 }
+
 // ####### element progress组件样式结束 ##########
 
 // ####### element tab组件样式开始 ##########
@@ -877,7 +921,7 @@
         line-height: 36px;
 
         &.is-active {
-          background: rgba(20,123,244,0.2);
+          background: rgba(20, 123, 244, 0.2);
           color: #39ADFF;
         }
       }
@@ -894,6 +938,7 @@
 
       // border-bottom: 0 none !important;
       border-color: var(--el-collapse-item-border-color);
+
       .el-tabs__nav-wrap {
         &::after {
           height: 1px;
@@ -901,8 +946,8 @@
         }
 
         .el-tabs__nav-scroll {
-          padding-left: 8px;
-          padding-right: 8px;
+          // padding-left: 8px;
+          // padding-right: 8px;
           .el-tabs__nav {
             border-color: var(--el-collapse-item-border-color);
           }
@@ -916,10 +961,11 @@
         font-weight: 400;
         color: #FFFFFF;
         border-color: var(--el-collapse-item-border-color);
+
         &.is-active {
           color: #39ADFF;
           // border-bottom: 0 none;
-          border-bottom-color: var(--basic-bg-color);
+          // border-bottom-color: var(--basic-bg-color);
         }
       }
     }
@@ -939,6 +985,9 @@
           height: 1px;
           background-color: var(--el-collapse-item-border-color);
         }
+        .el-tabs__active-bar {
+          transform: translateX(-50%);
+        }
       }
 
       .el-tabs__item {
@@ -956,6 +1005,17 @@
           color: #39ADFF;
           font-weight: 600;
         }
+      }
+    }
+
+    &.header-center {
+      .el-tabs__nav-scroll {
+        text-align: center;
+      }
+
+      .el-tabs__nav {
+        float: none;
+        display: inline-block;
       }
     }
   }
@@ -1039,9 +1099,11 @@
   border: 0 none;
   border-radius: 8px;
   padding-bottom: 0;
+
   .el-message-box__header {
     padding: 0 24px;
     border-bottom: 1px solid var(--el-dialog__header-border-bottom);
+
     .el-message-box__title {
       height: 47px;
       color: var(--basic-font-color);
@@ -1049,14 +1111,17 @@
       font-weight: 600;
       line-height: 47px;
     }
+
     .el-message-box__headerbtn {
       .el-message-box__close {
         color: var(--el-dialog__headerbtn-el-icon-color);
       }
     }
   }
+
   .el-message-box__content {
     padding: 34px 60px;
+
     .el-message-box__container {
       .el-message-box__message {
         .message-section {
@@ -1067,6 +1132,7 @@
       }
     }
   }
+
   .el-message-box__btns {
     border-top: 1px solid var(--el-dialog__footer-border-top);
     height: 48px;
@@ -1121,6 +1187,7 @@
     &.is-active {
       background: var(--left-menu-item-active-bg);
       box-shadow: var(--left-menu-item-active-shadow);
+
       .menu-text {
         color: var(--left-menu-item-active-color);
       }
@@ -1129,6 +1196,7 @@
     &:hover:not(.is-active) {
       background: var(--left-menu-item-hover-bg);
       box-shadow: var(--left-menu-item-hover-shadow);
+
       .menu-text {
         color: var(--left-menu-item-hover-color);
       }
@@ -1156,6 +1224,7 @@
       height: 40px;
       line-height: 40px;
       margin-bottom: 2px;
+
       &:hover {
         background: var(--left-menu-item-hover-bg);
       }
@@ -1167,12 +1236,14 @@
     padding-left: 20px;
     height: 56px;
     line-height: 56px;
+
     .complex-icon {
       display: inline-block;
       width: 16px;
       height: 100%;
       line-height: 56px;
     }
+
     .menu-text {
       display: inline-block;
       color: var(--basic-font-color);
@@ -1223,8 +1294,10 @@
     .el-submenu__title {
       display: none;
     }
+
     .el-menu {
       background-color: transparent;
+
       .el-menu-item {
         // background-color: var(--left-menu-popper-menu-bg);
         height: 40px;
@@ -1232,6 +1305,7 @@
         padding: 0 24px !important;
         margin-bottom: 2px;
         min-width: 198px;
+
         .menu-text {
           display: inline-block;
           color: var(--basic-font-color);
@@ -1246,14 +1320,18 @@
             width: 100%;
           }
         }
+
         &.is-active {
           background: var(--left-menu-popper-menu-item-active-bg);
+
           .menu-text {
             color: var(--left-menu-item-active-color);
           }
         }
+
         &:hover:not(.is-active) {
           background: var(--left-menu-popper-menu-item-active-bg);
+
           .menu-text {
             color: var(--left-menu-item-hover-color);
           }
@@ -1324,6 +1402,7 @@
     .el-input__inner {
       color: var(--pagination-color) !important;
     }
+
     .el-input__suffix {
       .el-input__validateIcon {
         display: none;
@@ -1345,6 +1424,7 @@
   margin-left: 24px;
   font-weight: normal;
   color: var(--pagination-color);
+
   .el-pagination__editor.el-input {
     width: 60px;
   }
@@ -1364,13 +1444,17 @@
 .select_bottom {
   position: absolute;
   background: var(--select-el-input__inner-bg);
+
   .el-select-dropdown__item {
     color: var(--basic-font-color);
+
     &.selected {
       background: var(--select-dropdown__item-hover-bg);
       color: #39ADFF;
     }
-    &.hover, &:hover {
+
+    &.hover,
+    &:hover {
       background: var(--select-dropdown__item-hover-bg);
     }
   }
@@ -1439,10 +1523,11 @@
         .el-cascader-node__prefix {
           left: 3px;
         }
-        
+
         .el-cascader-node__label {
           padding: 0;
         }
+
         // &.is-active {
         //   .el-cascader-node__label {
         //     padding-left: 18px;
@@ -1503,6 +1588,7 @@
   background-color: var(--el-loading-mask-bg);
   opacity: var(--el-loading-mask-opacity);
 }
+
 // ####### el-loading组件样式结束 ##########
 
 // ####### el-popover组件样式开始 ##########
@@ -1515,6 +1601,7 @@
 
 .el-popper[x-placement^=bottom] .popper__arrow {
   border-bottom-color: var(--topo-search-suggestion-bg);
+
   &::after {
     border-bottom-color: var(--topo-search-suggestion-bg);
   }
@@ -1522,6 +1609,32 @@
 
 // ####### el-popover组件样式结束 ##########
 
+// ####### el-dropdown组件样式开始 ##########
+.el-popper.el-dropdown-menu {
+  background: var(--user-setting-bg);
+  border-radius: 4px 4px 4px 4px;
+  border: 1px solid var(--user-setting-border);
+  padding: 6px 0px 3px;
+  .el-dropdown-menu__item {
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 32px;
+    &:not(.is-disabled):hover, &:focus {
+      background-color: var(--user-setting-item-hover-bg);
+    }
+  }
+  .popper__arrow {
+    border-bottom-color: var(--user-setting-border);
+    border-top-color: var(--user-setting-border);
+    &::after {
+      border-bottom-color: var(--user-setting-bg);
+      border-top-color: var(--user-setting-bg);
+    }
+  }
+}
+
+// ####### el-dropdown组件样式结束 ##########
 
 .el-checkbox {
   color: var(--text-color);

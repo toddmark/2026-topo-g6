@@ -154,8 +154,8 @@ const edgesToServer = (g6EdgesData) => {
       tempLine.shape = type;
     }
 
-    if (type === "quadratic") {
-      tempLine.shape = "quadratic";
+    if (type === "topo-quadratic") {
+      tempLine.shape = "topo-quadratic";
     }
     result.push(tempLine);
   })
@@ -431,13 +431,17 @@ const isFloatImgById = (id) => {
   return id === "floatImgNode";
 };
 
+const isVirtualNode = (model) => {
+  return model.config?.isVirtualNode;
+}
+
 const Grid = {
   show: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     appMain.style.background = "none";
     gridDiv.style.display = "block";
-    gridDiv.style.background =
+    gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
   },
   hide: () => {
@@ -458,5 +462,6 @@ export {
   getAlignType,
   executeAnimation,
   isFloatImgById,
+  isVirtualNode,
   Grid,
 }

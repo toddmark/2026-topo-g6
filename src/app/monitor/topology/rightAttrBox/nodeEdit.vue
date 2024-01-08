@@ -19,7 +19,8 @@
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
           </span>
         </hite-form-item>
-        <hite-form-item label="图元下标" iStyle=".">
+        <!-- 示意节点 -->
+        <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
           <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -29,6 +30,23 @@
             @change="updateNodeInfo"
           >
           </hite-switch>
+        </hite-form-item>
+
+        <!-- 物理节点 -->
+        <hite-form-item label="图元下标" iStyle="." v-if="form.resourceId">
+          <hite-select
+            v-model="form.config.nodeLabelType"
+            collapse-tags
+            multiple
+            @change="updateNodeInfo"
+          >
+            <el-option
+              v-for="item in nodeLabelOptions"
+              :key="item.value"
+              :value="item.value"
+              :label="item.label"
+            ></el-option>
+          </hite-select>
         </hite-form-item>
         <hite-form-item label="图元logo" iStyle=".">
           <img-setting
@@ -53,7 +71,7 @@
         </hite-form-item>
         <hite-form-item label="锁定位置">
           <el-switch
-            v-model="form.isLock"
+            v-model="form.config.isLock"
             active-color="#13ce66"
             inactive-color="#ff4949"
             :active-value="true"
@@ -84,6 +102,19 @@
             ></el-input-number>
           </div>
         </hite-form-item>
+
+        <hite-form-item
+          v-if="form.config.isVirtualNode"
+          label="图元层级"
+          iStyle="."
+        >
+          <el-input-number
+            v-model="form.config.nodeLayer"
+            controls-position="right"
+            :min="1"
+            :max="99"
+          />
+        </hite-form-item>
       </el-collapse-item>
       <fragment
         v-if="!form.config.isVirtualNode && currentNode.label !== '全网拓扑'"
@@ -106,6 +137,7 @@
               @confirm="resourceConfirm"
               meta="Resource"
               ignore="Subnet,Link"
+              :readonly="true"
             ></resource-picker>
           </hite-form-item>
           <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
@@ -220,6 +252,7 @@ import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
+import { nodeLabelOptions } from "../constant";
 
 const RIGHT_MENU = [
   { id: 1, label: "实时告警" },
@@ -256,6 +289,7 @@ export default {
         resourceClass: "topology.default",
         config: {
           isvirtualNode: false, // 是否示意图元
+          nodeLayer: 1,
           virtualNode: {},
           performance: {},
           tipInfo: [],
@@ -274,6 +308,7 @@ export default {
       virtualNodeDialog: false,
       rightMenuTreeData: JSON.parse(JSON.stringify(RIGHT_MENU)),
       tipInfoTreeData: [],
+      nodeLabelOptions,
     };
   },
 
@@ -302,7 +337,6 @@ export default {
 
   methods: {
     updateForm(item) {
-      // console.log("🚀 ~ updateForm ~ item:", item);
       if (item) {
         // this.nodeInfo = item;
         this.form = {
@@ -312,12 +346,21 @@ export default {
         };
 
         const { config } = this.form;
-        // 处理子图逻辑
+
+        if (!config.nodeLabelType) {
+          config.nodeLabelType = [nodeLabelOptions[2].value];
+        }
+
+        // 处理示意图元
         if (config.virtualNode) {
           const { id, isLeaf } = config.virtualNode;
           this.virtualNodeDefaultCheckedKeys = [`${id}-${isLeaf}`];
         } else {
           config.virtualNode = {};
+        }
+
+        if (!config.performance) {
+          this.form.config.performance = {};
         }
 
         if (config.contextMenuInfo?.length > 0) {
@@ -332,6 +375,9 @@ export default {
 
         if (config.isVirtualNode) {
           this.getCategoryTree();
+          if (!config.nodeLayer) {
+            // config.nodeLayer = 1;
+          }
         }
 
         this.origin = {
@@ -378,7 +424,7 @@ export default {
       this.updateNodeInfo();
     },
     resourceConfirm(id, val) {
-      this.$attrs.autoConnectEdge(id, this.form.id);
+      // this.$attrs.autoConnectEdge(id, this.form.id);
     },
     performanceSet(val, config) {
       if (val) {
@@ -442,7 +488,7 @@ export default {
             label: item.label,
             name: item.name,
           }));
-          if (config.tipInfo.length > 0) {
+          if (config.tipInfo && config.tipInfo.length > 0) {
             this.tipInfoTreeData = config.tipInfo;
             const existedIds = config.tipInfo.map((item) => item.id);
             serverData.forEach((item) => {

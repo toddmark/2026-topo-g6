@@ -40,7 +40,7 @@
             </el-tab-pane>
           </el-tabs>
         </div>
-        <div class="pagination" v-show="pageCopy / tableConfig.pageSize > 1 ">
+        <div class="pagination" v-show="pageCopy.length / tableConfig.pageSize > 1">
           <el-pagination
             @size-change="multiHandleSizeChange"
             @current-change="multiHandleCurrentChange"
@@ -510,8 +510,8 @@
               },
               legend: {
                 type: 'scroll',
-                right: 150,
-                // padding: [2, 50],
+                // right: 150,
+                padding: [5, 180],
                 show: true,
                 data: legendData,
                 textStyle: {
@@ -966,6 +966,7 @@
         })
       },
       tableTypeChange(type) {
+        this.tableConfig.pageNum = 1
         this.repaitTable()
       },
       itemIdChange() {

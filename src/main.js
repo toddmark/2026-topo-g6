@@ -90,6 +90,7 @@ function getOtherQuery(query) {
 async function init() {
   await server.init(); // 系统配置，必须先执行
   const token = getToken()
+  store.dispatch('app/getSystemInfo');
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
@@ -101,7 +102,6 @@ async function init() {
           render: (h) => h(App),
         });
       });
-      console.log('main.js token有值 ping返回空或者-1');
       store.dispatch('user/resetToken').then(() => {
         router.push({
           path: '/login'
@@ -126,7 +126,8 @@ async function init() {
       });
       const queryObj= getQueryObject()
       const hash = location.hash? location.hash.substring(1): '/'
-      router.push({ path: queryObj.redirect || hash || '/', query: queryObj? getOtherQuery(queryObj): {}})
+      const path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
+      router.push({ path: path, query: queryObj? getOtherQuery(queryObj): {}})
     }
   } else {
     Vue.nextTick(() => {
@@ -137,7 +138,6 @@ async function init() {
         render: (h) => h(App),
       });
     });
-    console.log('main.js 无token');
     store.dispatch('user/resetToken').then(() => {
       router.push({
         path: '/login'

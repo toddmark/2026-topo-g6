@@ -93,6 +93,20 @@ export const layoutOptions = [
   // },
 ];
 
+export const nodeLabelOptions = [{
+  value: "labelName",
+  label: "图元名称",
+}, {
+  value: "resourceName",
+  label: "资源名称",
+}, {
+  value: "manageIP",
+  label: "管理IP",
+}, {
+  value: "MACaddress",
+  label: "MAC地址",
+}]
+
 export const topoNodeData = {
   type: "topo-node-card",
   width: 50,
@@ -111,6 +125,7 @@ export const topoNodeData = {
     performance: {},
     isVirtualNode: false,
     virtualNode: {},
+    nodeLabelType: [nodeLabelOptions[2].value],
   },
   // "name": "string",
   // "parentId": 0,

@@ -24,7 +24,7 @@
                   <el-col :span="12">
                     <el-row>
                       <hite-form-item label="标记" prop="flag">
-                        <hite-select v-model="form.flag" :options="flagOptions" disabled></hite-select>
+                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                       </hite-form-item>
                     </el-row>
                   </el-col>

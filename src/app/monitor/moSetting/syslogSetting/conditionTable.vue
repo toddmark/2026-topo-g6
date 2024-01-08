@@ -15,9 +15,15 @@
       header-row-class-name="headerRowClassName"
       border
     >
+      <el-table-column label="参数" width="140">
+        <template slot-scope="scope">
+          <span>{{ aliasMap[scope.$index] }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="比较符" width="140">
         <template slot-scope="scope">
           <el-select
+            class="hite-select" popper-class="hite-select-popper" 
             :disabled="readonly"
             v-model="scope.row.comparison"
             @change="changeData"
@@ -40,6 +46,7 @@
       <el-table-column label="关联条件" width="90">
         <template slot-scope="scope">
           <el-select
+            class="hite-select" popper-class="hite-select-popper"
             :disabled="readonly"
             v-model="scope.row.condition"
             @change="changeData"
@@ -62,6 +69,10 @@
         </template>
       </el-table-column>
     </el-table>
+    
+    <footer class="condition-table-footer">
+      <p>表达式：{{ expressionShow }}</p>
+    </footer>
   </div>
 </template>
 
@@ -72,11 +83,21 @@ export default {
   data() {
     return {
       tableData: [],
+      aliasMap: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+      level: 1,
     };
   },
+  computed: {
+    expressionShow() {
+      return this.calExpression(this.data, 1);
+    },
+  },
   watch: {
-    data(newVal) {
-      this.tableData = newVal;
+    data: {
+      handler(newVal) {
+        this.tableData = newVal;
+      },
+      immediate: true,
     },
   },
 
@@ -97,9 +118,37 @@ export default {
     changeData() {
       this.$emit("change", this.tableData);
     },
+    calExpression(filters, level) {
+      let res = "";
+      if (filters != null && filters.length > 0) {
+        if (this.level < level) {
+          this.level = level
+        }
+        let lastCondition = "且";
+        for (let [index, filter] of filters.entries()) {
+          let section = this.aliasMap[index];
+          if (section != "") {
+            if (res == "") {
+              res = section;
+            } else {
+              res = res + " " + lastCondition + " " + section;
+            }
+            lastCondition = filter.condition == "AND" ? "且" : "或";
+            let childExpression = this.calExpression(filter.filters, level + 1);
+            if (childExpression != "") {
+              res = res + " " + lastCondition + " ( " + childExpression + " )";
+            }
+          }
+        }
+      }
+      return res;
+    },
   },
 };
 </script>
 
 <style lang="scss" scoped>
+.condition-table-footer {
+  color: var(--text-color);
+}
 </style>

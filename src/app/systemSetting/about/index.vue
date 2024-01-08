@@ -4,7 +4,7 @@
       <div class="content content-header">
         <div class="content-title"><h2>软件信息</h2></div>
         <div class="content-row-wrapper">
-          <hite-row class="content-row" gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
                 <div class="label">授权单位：</div>
@@ -18,7 +18,7 @@
               </div>
             </hite-col>
           </hite-row>
-          <hite-row class="content-row" gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
                 <div class="label">系统版本：</div>
@@ -37,7 +37,7 @@
       <div class="content content-main">
         <div class="content-title"><h2>授权信息</h2></div>
         <div class="content-row-wrapper">
-          <hite-row class="content-row" gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
                 <div class="label">许可类型：</div>
@@ -46,12 +46,12 @@
             </hite-col>
             <hite-col :span="12">
               <div class="content-text">
-                <div class="label">截至日期：</div>
-                <div class="value">{{ form.endDate }}</div>
+                <div class="label">授权时效：</div>
+                <div class="value">{{ form.endDate ? `${form.endDate}到期` : "" }}</div>
               </div>
             </hite-col>
           </hite-row>
-          <hite-row class="content-row content-row-licensed" gutter="32">
+          <hite-row class="content-row content-row-licensed" :gutter="32">
             <hite-col :span="24">
               <div class="content-text">
                 <div class="label">许可内容：</div>
@@ -59,7 +59,7 @@
               </div>
             </hite-col>
           </hite-row>
-          <hite-row class="content-row content-row-usedNode" gutter="32">
+          <hite-row class="content-row content-row-usedNode" :gutter="32">
             <hite-col :span="24">
               <div class="content-text">
                 <div class="label label-usedNode">已用节点：</div>
@@ -80,7 +80,7 @@
       <div class="content content-footer">
         <div class="content-title"><h2>联系海得</h2></div>
         <div class="content-row-wrapper">
-          <hite-row class="content-row" gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
                 <div class="label">电话：</div>
@@ -94,7 +94,7 @@
               </div>
             </hite-col>
           </hite-row>
-          <hite-row class="content-row" gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="24">
               <div class="content-text">
                 <div class="label">地址：</div>
@@ -105,7 +105,7 @@
         </div>
       </div>
       <div class="about-footer">
-        <p>Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.</p>
+        <p>{{ systemAuthorization }}</p>
       </div>
     </div>
   </div>

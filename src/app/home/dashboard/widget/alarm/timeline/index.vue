@@ -64,7 +64,7 @@
         </div>
       </div>
       <div class="chart-body">
-        <template v-if="form && form.length > 0">
+        <template v-if="tempForm && tempForm.length > 0">
           <div class="alarm-item-wrapper">
             <div class="alarm-item" v-for="item in tempForm" :key="item.id">
               <div class="alarm-item-line">
@@ -314,80 +314,43 @@
     },
     methods: {
       init() {
-        this.$nextTick(() => {
-          widgetService.queryWidgetByName('alarm', {
-            resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
-            resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
-            config: this.settingData,
-          }).then(res => {
-            if(res.status == 200) {
-              this.form = res.data
-              this.urgencyCount = 0
-              this.seniorCount = 0
-              this.lurgencyCount = 0
-              this.generalCount = 0
-              this.hintCount = 0
-              this.normalCount = 0
-              
-              this.form.forEach(item => {
-                if(item.alarmStatus === 'ALARM') {
-                  if (item.alarmLevel == "1") {
-                    this.hintCount++
-                  } else if (item.alarmLevel == "2") {
-                    this.generalCount++
-                  } else if (item.alarmLevel == "3") {
-                    this.lurgencyCount++
-                  } else if (item.alarmLevel == "4") {
-                    this.seniorCount++
-                  } else if (item.alarmLevel == "5") {
-                    this.urgencyCount++
-                  }
-                } else {
-                  this.normalCount++
-                }
-              })
-              this.filterLevel()
-              this.checkFirstToday()
-              this.isBeeper = true
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
+        this.repaitChart().then(() => {
+          this.isBeeper = true
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName('alarm', {
-          resourceClass: this.settingData.resourceClass && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
+        return widgetService.queryWidgetByName('alarm', {
+          resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
           resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
+          alarmLevel: this.currLevel == -1? 0: this.currLevel,
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
-            this.form = res.data
+            this.form = res.data[0]
             this.urgencyCount = 0
             this.seniorCount = 0
             this.lurgencyCount = 0
             this.generalCount = 0
             this.hintCount = 0
             this.normalCount = 0
-            this.form.forEach(item => {
-              if(item.alarmStatus === 'ALARM') {
-                if (item.alarmLevel == "1") {
-                  this.hintCount++
-                } else if (item.alarmLevel == "2") {
-                  this.generalCount++
-                } else if (item.alarmLevel == "3") {
-                  this.lurgencyCount++
-                } else if (item.alarmLevel == "4") {
-                  this.seniorCount++
-                } else if (item.alarmLevel == "5") {
-                  this.urgencyCount++
-                }
-              } else {
-                this.normalCount++
+            
+            this.form.alarmCount.forEach(item => {
+              if (item.alarmLevel == 1) {
+                this.hintCount += item.count
+              } else if (item.alarmLevel == 2) {
+                this.generalCount += item.count
+              } else if (item.alarmLevel == 3) {
+                this.lurgencyCount += item.count
+              } else if (item.alarmLevel == 4) {
+                this.seniorCount += item.count
+              } else if (item.alarmLevel == 5) {
+                this.urgencyCount += item.count
+              } else if (item.alarmLevel == 0) {
+                this.normalCount += item.count
               }
             })
-            this.filterLevel()
+            this.tempForm = this.form.alarmList && this.form.alarmList.length > 0? this.form.alarmList.slice(0, 99): []
+            this.showMore = this.tempForm.length > 99
             this.checkFirstToday()
           } else {
             // this.$message.error(res.message);
@@ -401,30 +364,7 @@
         } else { // 选中
           this.currLevel = level
         }
-        this.filterLevel()
-        this.checkFirstToday()
-      },
-      filterLevel() {
-        if(this.currLevel != null && this.currLevel != 'all' && this.currLevel != -1) {
-          const currList = this.form.filter(item => item.alarmLevel === this.currLevel && item.alarmStatus === 'ALARM')
-          this.showMore = currList.length > 99
-          this.tempForm = currList.slice(0, 99)
-        } else if(this.currLevel === -1) {
-          const currList = this.form.filter(item => item.alarmStatus === 'RECOVER')
-          this.showMore = currList.length > 99
-          this.tempForm = currList.slice(0, 99)
-        } else if(this.currLevel === 'all') {
-          const currList = this.form.filter(item => item.alarmStatus === 'ALARM')
-          this.showMore = currList.length > 99
-          this.tempForm = currList.slice(0, 99)
-        } else {
-          const currList = this.form
-          this.showMore = currList.length > 99
-          this.tempForm = currList.slice(0, 99)
-        }
-        this.tempForm.forEach(item => {
-          this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
-        })
+        this.repaitChart()
       },
       checkFirstToday() {
         let today = false

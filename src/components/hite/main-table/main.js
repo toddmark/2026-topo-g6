@@ -168,6 +168,9 @@ export default {
     setCurrentRow(row) {
       this.$refs.table.setCurrentRow(row)
     },
+    expandChange(row, expandedData) {
+      this.$emit("expand-change", row, expandedData);
+    },
     loadPage() {
       let config = {
         pageNum: this.config.pageNum || 1,
@@ -308,5 +311,10 @@ export default {
     },
   },
   computed: {
+    pageSize() {
+      const pageSize = this.config.pageSize || this.$$pageSizes[0];
+      
+      return pageSize;
+    }
   }
 }

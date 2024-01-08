@@ -30,36 +30,18 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="状态">
-                      <hite-switch
-                        v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
-                        active-text="启用"
-                        inactive-text="停用"
-                        :disabled="true || preview"
-                      >
-                      </hite-switch>
-                    </hite-form-item>
+                    <el-row>
+                      <hite-form-item label="标记" prop="flag">
+                        <hite-select
+                          v-model="form.flag"
+                          enum="system_flag"
+                          disabled
+                        ></hite-select>
+                      </hite-form-item>
+                    </el-row>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="Syslog等级" prop="protocol">
-                      <hite-select
-                        v-model="form.level"
-                        first
-                        :disabled="preview"
-                      >
-                        <el-option
-                          v-for="(item, index) in syslogLevel"
-                          :label="item"
-                          :key="index"
-                          :value="index"
-                        />
-                      </hite-select>
-                    </hite-form-item>
-                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级">
                       <el-radio-group
@@ -85,6 +67,42 @@
                       </el-radio-group>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警类型" prop="alarmType">
+                      <hite-input value="Syslog告警" disabled />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="Syslog等级" prop="protocol">
+                      <hite-select
+                        v-model="form.level"
+                        first
+                        :disabled="preview"
+                      >
+                        <el-option
+                          v-for="(item, index) in syslogLevel"
+                          :label="item"
+                          :key="index"
+                          :value="index"
+                        />
+                      </hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则状态">
+                      <hite-switch
+                        v-model="form.enable"
+                        active-color="#13ce66"
+                        inactive-color="#ff4949"
+                        active-text="启用"
+                        inactive-text="停用"
+                        :disabled="true || preview"
+                      >
+                      </hite-switch>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
@@ -105,7 +123,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="IP" prop="ip">
+                    <hite-form-item label="管理IP" prop="ip">
                       <hite-ip-range
                         v-model="ips"
                         :multiple="true"
@@ -119,9 +137,10 @@
             <hite-collapse-item title="告警条件" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-form-item label="告警条件" prop="alarmCondition">
+                  <hite-form-item label="参数设置" prop="alarmCondition">
                     <conditionTableVue
                       :data="form.alarmCondition"
+                      :readonly="preview"
                       @change="
                         (data) => changeCondition('alarmCondition', data)
                       "
@@ -136,9 +155,18 @@
               v-if="form.alarmCondition.length > 0"
             >
               <main class="content">
-                <hite-form-item label="恢复条件" prop="restoreConfig">
+                <hite-form-item label="恢复方式" prop="restoreCustom">
+                  <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
+                  <hite-checkbox
+                    v-model="form.restoreCustom"
+                    :disabled="preview"
+                    >自定义</hite-checkbox
+                  >
+                </hite-form-item>
+                <hite-form-item label="参数设置" prop="restoreConfig">
                   <conditionTableVue
                     :data="form.restoreCondition"
+                    :readonly="preview"
                     @change="
                       (data) => changeCondition('restoreCondition', data)
                     "
@@ -154,7 +182,7 @@
 </template>
 
 <script>
-import { syslogLevel, syslogType } from "./constant";
+import { syslogLevel, syslogType } from "../sampling/constant";
 import conditionTableVue from "./conditionTable.vue";
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import { debounce } from "lodash";
@@ -171,6 +199,8 @@ export default {
         alarmCondition: [],
         enable: true,
         ip: "",
+        flag: "1",
+        restoreCustom: "",
         label: "",
         level: 0,
         type: 0,
@@ -181,6 +211,9 @@ export default {
       ips: [],
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        alarmCondition: [
+          { required: true, message: "不能为空", trigger: "blur" },
+        ],
       },
       snmpOptions: [
         {
@@ -263,7 +296,7 @@ export default {
               }
             } else {
               // this.$message.error(res.message);
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
             }
           };
           if (this.form.id) {

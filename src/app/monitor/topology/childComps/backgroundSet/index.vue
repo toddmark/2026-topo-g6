@@ -18,16 +18,25 @@
           </hite-select>
         </hite-form-item>
         <hite-form-item label="上传背景" v-if="bgType === '0'">
-          <el-link type="primary" @click="openUpload">点击上传</el-link
-          >(支持png、jpg、svg格式，建议分辨率：1920*1080)
+          <el-link type="primary" @click="openUpload">点击上传</el-link>
+          <input
+            type="file"
+            ref="fileInput"
+            style="display: none"
+            @change="uploaded"
+          />
+          <span class="uploadBg-text-info"
+            >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
+          >
         </hite-form-item>
         <hite-form-item label="颜色" v-if="bgType === '1'">
-          <el-color-picker
+          <hite-color-picker
             v-model="backgroundSet.color"
             show-alpha
             popper-class="bg-set-popper"
             class="bg-set-picker"
-          ></el-color-picker>
+            @change="renderBackgroundImg"
+          ></hite-color-picker>
         </hite-form-item>
       </hite-form>
       <BgImgListVue
@@ -38,8 +47,7 @@
         @refresh="getTopologyBg"
       />
     </div>
-    <el-tabs
-      hidden
+    <!-- <el-tabs
       v-model="currentTab"
       class="background-set"
       tab-position="left"
@@ -98,7 +106,7 @@
           </el-form>
         </div>
       </el-tab-pane>
-    </el-tabs>
+    </el-tabs> -->
     <span slot="footer" class="dialog-footer">
       <el-button @click="dialogVisible = false">关闭</el-button>
     </span>
@@ -111,7 +119,7 @@ import BgImgListVue from "./BgImgList.vue";
 
 export default {
   name: "BackgroundSet",
-  props: ["value"],
+  props: ["value", "renderBackgroundImg"],
   components: {
     BgImgListVue,
   },
@@ -141,6 +149,12 @@ export default {
         this.getTopologyBg();
       }
     },
+    backgroundSet: {
+      handler(newVal) {
+        this.$emit("renderBackgroundImg", newVal);
+      },
+      deep: true,
+    },
     bgType(newVal) {
       this.backgroundSet.usePureColor = newVal === "1";
     },
@@ -162,7 +176,8 @@ export default {
           break;
         case "3":
           // 平铺;
-          bgStyle = "background-size: auto;background-repeat: repeat;background-position: 0 0;";
+          bgStyle =
+            "background-size: auto;background-repeat: repeat;background-position: 0 0;";
           break;
         case "4":
           // 居中;
@@ -170,7 +185,6 @@ export default {
           break;
       }
       this.backgroundSet.bgStyle = bgStyle;
-      this.$emit("renderBackgroundImg");
     },
   },
 
@@ -222,11 +236,10 @@ export default {
       const { code, fileName } = item;
       if (this.currentTab === "bg") {
         this.backgroundSet.bgImg = code;
-        this.$emit("renderBackgroundImg");
       } else if (this.currentTab === "float") {
-        this.backgroundSet.floatImg.img = code;
-        this.backgroundSet.floatImg.label = fileName;
-        this.$emit("renderFloatImg", { img: code, label: fileName });
+        // this.backgroundSet.floatImg.img = code;
+        // this.backgroundSet.floatImg.label = fileName;
+        // this.$emit("renderFloatImg", { img: code, label: fileName });
       }
     },
     tabClick(val) {
@@ -240,6 +253,8 @@ export default {
 
 <style lang="scss" scoped>
 .bg-set-picker {
+  position: relative;
+  top: 6px;
   ::v-deep .el-color-picker__trigger {
     width: 180px;
   }
@@ -268,6 +283,10 @@ export default {
 }
 .upload-form {
   width: 400px;
+}
+.uploadBg-text-info {
+  position: relative;
+  top: 2px;
 }
 </style>
 <style lang="scss">

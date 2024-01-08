@@ -35,6 +35,7 @@
             v-model="form.shape"
             @change="updateNodeInfo"
             placeholder="请选择"
+            :disabled="form.config.disableLineShape"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -272,6 +273,10 @@ export default {
           this.$nextTick(() => {
             this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
           });
+        }
+
+        if(this.form.label) {
+          this.origin.label = this.form.label;
         }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));

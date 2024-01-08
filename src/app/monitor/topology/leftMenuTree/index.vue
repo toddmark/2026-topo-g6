@@ -18,7 +18,7 @@
           </li>
           <li @click="openNameDialog('拓扑图')" class="menu-item">
             <svg class="hite-iconfont">
-              <use xlink:href="#icon-xinzeng"></use>
+              <use xlink:href="#icon-tu"></use>
             </svg>
             新建拓扑图
           </li>
@@ -229,8 +229,11 @@ export default {
     },
 
     createTreeNode(treeNode, type, isEdit) {
+      // console.log("🚀 ~ createTreeNode ~ treeNode, type, isEdit:", treeNode, type, isEdit)
+      let toRoot = false;
       if (!treeNode.parentId) {
         treeNode.parentId = 0;
+        toRoot = true;
       }
       const paramsTreeNode = { ...treeNode };
       // 当前有选中，则以选中节点开始新建子节点
@@ -245,7 +248,7 @@ export default {
           });
         }
       } else {
-        if (this.currentNode.id) {
+        if (this.currentNode.id && !toRoot) {
           if (!this.currentNode.isLeaf) {
             // 节点为文件夹时
             if (type === "文件夹") {

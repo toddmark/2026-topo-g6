@@ -9,12 +9,7 @@
       :graph="graph"
     />
     <div class="topo-graph">
-      <div
-        ref="mountNode"
-        class="mount-node"
-        id="mountNode"
-        :style="renderBackgroundImg()"
-      ></div>
+      <div ref="mountNode" class="mount-node" id="mountNode"></div>
     </div>
     <RightAttrBox
       ref="rightAttrBox"
@@ -37,7 +32,6 @@
     <BackgroundSetVue
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
-      @renderFloatImg="renderFloatImg"
       @renderBackgroundImg="renderBackgroundImg"
     />
     <AddPhyNode
@@ -121,6 +115,7 @@ import {
   getLineListByResourceId,
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
+import { nodeLabelOptions } from '../constant';
 
 const originConfigInit = {
   canvasX: 0,
@@ -248,9 +243,8 @@ export default {
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
       this.config.name = name;
-      if (!this.config.nodeLabelType) {
-        // none ip meta
-        this.config.nodeLabelType = "ip";
+      if (!this.config.nodeLabelType || typeof this.config.nodeLabelType === 'string') {
+        this.config.nodeLabelType = [nodeLabelOptions[2].value];
       }
       if (!this.config.linkLabelType) {
         // none port
@@ -560,10 +554,12 @@ export default {
         Grid.hide();
       }
 
+      this.renderBackgroundImg(this.config);
+
       // floatimg
-      if (this.config.backgroundSet.floatImg) {
-        this.renderFloatImg(this.config.backgroundSet.floatImg);
-      }
+      // if (this.config.backgroundSet.floatImg) {
+      //   this.renderFloatImg(this.config.backgroundSet.floatImg);
+      // }
 
       // minimap
       if (this.mode !== "widget") {
@@ -579,6 +575,38 @@ export default {
       } else {
         this.graph.fitView(20);
       }
+
+      const readyToSort = [];
+      this.graph.getNodes()?.forEach((item) => {
+        const model = item.getModel();
+
+        //handle lock
+        if (model.config.isLock) {
+          item.lock();
+        }
+
+        //handle virtual layer
+        if (model.config.nodeLayer) {
+          readyToSort.push({ node: item, layer: model.config.nodeLayer });
+        }
+      });
+
+      readyToSort.sort((a, b) => {
+        if (a.layer < b.layer) {
+          return 1;
+        }
+        if (a.layer > b.layer) {
+          return -1;
+        }
+        return 0;
+      });
+
+      //! this is a stupid code, but can't find a better solution.
+      setTimeout(() => {
+        readyToSort.forEach((item) => {
+          item.node.toBack();
+        });
+      }, 1000);
 
       // mixins
       this.initTopoEvent();
@@ -687,9 +715,9 @@ export default {
 
     changeCurrentTopo(id) {
       this.currentTopoId = id;
-      if (this.graph) {
-        this.graph.destroy();
-      }
+      // if (this.graph) {
+      //   this.graph.destroy();
+      // }
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
@@ -708,37 +736,6 @@ export default {
           this.graph.fitView(20);
         }, 1000);
       }
-      // !abandon
-      // if (
-      //   this.syncSet != null &&
-      //   this.syncSet.syncElement == true &&
-      //   this.syncSet.syncAll != true &&
-      //   this.syncSet.syncRule != null &&
-      //   this.syncSet.syncRule.length > 0
-      // ) {
-      //   const nodes = this.graph.getNodes();
-      //   let ids = [];
-      //   for (let node of nodes) {
-      //     if (
-      //       node._cfg != null &&
-      //       node._cfg.model != null &&
-      //       node._cfg.model.resourceId != null
-      //     ) {
-      //       ids.push(node._cfg.model.resourceId);
-      //     }
-      //   }
-      //   countDiff(this.currentTopoId, this.syncSet.syncRule, ids)
-      //     .then((res) => {
-      //       if (res.status == 200) {
-      //         this.$refs["topoTool"].diffs = res.data;
-      //       } else {
-      //         this.$error("读取失败", res);
-      //       }
-      //     })
-      //     .catch((err) => {
-      //       console.log(err);
-      //     });
-      // }
     },
 
     updateNodeInfo(nodeData) {
@@ -746,24 +743,29 @@ export default {
       const item = this.graph.findById(this.editId);
       if (item) {
         const model = item.getModel();
-        const { x, y, img } = nodeData;
+        const { x, y, img, config } = nodeData;
         const newModel = {
           ...model,
           ...nodeData,
         };
 
         // 悬浮背景的特殊处理
-        if (nodeData.id === "floatImgNode") {
-          if (nodeData.isLock) {
-            item.lock();
-          } else {
-            item.unlock();
-          }
-          this.config.backgroundSet.floatImg = nodeData;
-        }
+        // if (nodeData.id === "floatImgNode") {
+        //   if (nodeData.isLock) {
+        //     item.lock();
+        //   } else {
+        //     item.unlock();
+        //   }
+        //   this.config.backgroundSet.floatImg = nodeData;
+        // }
 
         if (newModel.resourceId) {
           // console.log("!!!", newModel.resourceId);
+        }
+        if (config.isLock) {
+          item.lock();
+        } else {
+          item.unlock();
         }
 
         this.graph.updateItem(item, newModel);
@@ -843,17 +845,43 @@ export default {
       };
     },
 
-    renderBackgroundImg() {
-      if (this.config.backgroundSet.usePureColor) {
-        return `background-color: ${this.config.backgroundSet.color};`;
-      } else if (this.config.backgroundSet.bgImg) {
-        const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
-        const { bgStyle, bgImg } = this.config.backgroundSet;
-        if (bgStyle || bgImg) {
-          this.$refs.mountNode.style = imgUrl + bgStyle;
-          return imgUrl + bgStyle;
-        } else {
-          return imgUrl;
+    renderBackgroundImg(config) {
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是排列关系而是树关系。
+      if (!this.graph) {
+        return;
+      }
+      if (!config) {
+        config = this.config;
+      } else {
+        config = { ...this.config, ...config };
+      }
+      const currentMode = this.graph.getCurrentMode();
+
+      if (currentMode === "default") {
+        if (config.backgroundSet.usePureColor) {
+          this.$refs.mountNode.style = `background-color: ${config.backgroundSet.color};`;
+        } else if (config.backgroundSet.bgImg) {
+          const imgUrl = `background-image: url(ops/api/v1/icon/download/${config.backgroundSet.bgImg});`;
+          const { bgStyle, bgImg } = config.backgroundSet;
+          if (bgStyle || bgImg) {
+            this.$refs.mountNode.style = imgUrl + bgStyle;
+          }
+        }
+      } else {
+        // 编辑态
+        const currentBgStyle = this.$refs.mountNode.getAttribute("style");
+        this.$refs.mountNode.style = "";
+        const correctDOM = this.$refs.mountNode.firstChild;
+        const correctDOMStyle = correctDOM.getAttribute("style");
+        if (config.backgroundSet.usePureColor) {
+          correctDOM.style.backgroundColor = config.backgroundSet.color;
+          correctDOM.style.removeProperty("background-image");
+        } else if (config.backgroundSet.bgImg) {
+          correctDOM.style.backgroundColor = "var(--basic-bg-color)";
+          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${config.backgroundSet.bgImg})`;
+        } else if(config.backgroundSet.bgImg ==='') {
+          correctDOM.style.backgroundColor = "var(--basic-bg-color)";
+          correctDOM.style.removeProperty("background-image");
         }
       }
     },
@@ -975,6 +1003,7 @@ export default {
       console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
+    // !abandon
     autoConnectEdge(resourceId, nodeId) {
       const currentResource = this.graph
         .getNodes()
@@ -1110,5 +1139,9 @@ export default {
       }
     }
   }
+}
+.g6-grid-container {
+  background-position: center;
+  background-repeat: no-repeat;
 }
 </style>

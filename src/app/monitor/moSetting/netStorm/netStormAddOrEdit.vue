@@ -12,6 +12,7 @@
       <section class="main-content storm-setting">
         <hite-form
           :model="form"
+          :rules="rules"
           label-position="right"
           label-width="120px"
           ref="form"
@@ -22,7 +23,7 @@
               <main class="content">
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="监测规则">
+                    <hite-form-item label="监测规则" prop="label">
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
@@ -41,7 +42,7 @@
                         controls-position="right"
                         :disabled="preview"
                         v-model="form.interval"
-                        :min="0"
+                        :min="1"
                       />
                     </hite-form-item>
                   </el-col>
@@ -58,7 +59,7 @@
                   <el-col :span="12">
                     <hite-form-item label="进广播包(pps)">
                       <el-checkbox
-                        :disabled="true"
+                        :disabled="preview"
                         v-model="form.inPktEnable"
                       ></el-checkbox>
                       <el-input-number
@@ -72,7 +73,7 @@
                   <el-col :span="12">
                     <hite-form-item label="出广播包(pps)">
                       <el-checkbox
-                        :disabled="true"
+                        :disabled="preview"
                         v-model="form.outPktEnable"
                       ></el-checkbox>
                       <el-input-number
@@ -86,7 +87,7 @@
                   <el-col :span="12">
                     <hite-form-item label="进丢包数(pps)">
                       <el-checkbox
-                        :disabled="true"
+                        :disabled="preview"
                         v-model="form.inDiscardEnable"
                       ></el-checkbox>
                       <el-input-number
@@ -100,7 +101,7 @@
                   <el-col :span="12">
                     <hite-form-item label="出丢包数(pps)">
                       <el-checkbox
-                        :disabled="true"
+                        :disabled="preview"
                         v-model="form.outDiscardEnable"
                       ></el-checkbox>
                       <el-input-number
@@ -114,7 +115,7 @@
                   <el-col :span="12">
                     <hite-form-item label="设备CPU使用率(%)">
                       <el-checkbox
-                        :disabled="true"
+                        :disabled="preview"
                         v-model="form.cpuEnable"
                       ></el-checkbox>
                       <el-input-number
@@ -128,7 +129,7 @@
                   <el-col :span="12">
                     <hite-form-item label="设备联通状态">
                       <el-checkbox
-                        :disabled="true || preview"
+                        :disabled="preview"
                         v-model="form.connectedEnable"
                       ></el-checkbox>
                     </hite-form-item>
@@ -155,13 +156,13 @@
                     <hite-form-item label="风暴认定(%)" class="storm-detect">
                       <el-input-number
                         controls-position="right"
-                        :min="0"
+                        :min="1"
                         :max="100"
                         v-model="form.stormRate"
                       />
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="12">
+                  <el-col :span="12" class="total-text">
                     <span>{{ this.totalPoints }}</span>
                     <span>/</span>
                     <span>{{ this.summerPoints }}</span>
@@ -169,62 +170,64 @@
                 </el-row>
                 <el-row>
                   <el-col :span="24">
-                    <hite-form-item label="监测点">
+                    <hite-form-item label="监测点" class="storm-table-top">
                       <span class="detect-info">设备: {{ this.device }}</span>
                       <span class="detect-info">端口: {{ this.port }}</span>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="24">
-                    <div class="static-table-container">
-                      <el-table
-                        class="static-table-wrapper"
-                        :data="linksTable"
-                        style="width: 100%"
-                        max-height="500"
-                        header-row-class-name="headerRowClassName"
-                        row-class-name="rowClassName"
-                        cell-class-name="cellClassName"
-                        :span-method="objectSpanMethod"
-                      >
-                        <el-table-column
-                          prop="linkLabel"
-                          label="核心链路"
-                          width="300"
+                    <hite-form-item label="">
+                      <div class="static-table-container">
+                        <el-table
+                          class="static-table-wrapper"
+                          :data="linksTable"
+                          style="width: 100%"
+                          max-height="500"
+                          header-row-class-name="headerRowClassName"
+                          row-class-name="rowClassName"
+                          cell-class-name="cellClassName"
+                          :span-method="objectSpanMethod"
                         >
-                        </el-table-column>
-                        <el-table-column
-                          prop="resource"
-                          label="设备"
-                          width="240"
-                        >
-                        </el-table-column>
-                        <el-table-column prop="port" label="端口">
-                        </el-table-column>
-                        <el-table-column prop="vlan" label="Vlan">
-                        </el-table-column>
-                        <el-table-column label="全部开关" width="100">
-                          <template slot="header" slot-scope="scope">
-                            <el-switch
-                              @change="changeSwitchAll"
-                              v-model="switchAll"
-                            />
-                          </template>
-                          <template slot-scope="scope">
-                            <el-switch
-                              v-model="scope.row.enable"
-                              @change="
-                                (val) =>
-                                  changewitchSingle(
-                                    val,
-                                    scope.row.linkId,
-                                    scope.row.type
-                                  )
-                              "
-                            />
-                          </template>
-                        </el-table-column>
-                      </el-table>
-                    </div>
+                          <el-table-column
+                            prop="linkLabel"
+                            label="核心链路"
+                            width="300"
+                          >
+                          </el-table-column>
+                          <el-table-column
+                            prop="resource"
+                            label="设备"
+                            width="240"
+                          >
+                          </el-table-column>
+                          <el-table-column prop="port" label="端口">
+                          </el-table-column>
+                          <el-table-column prop="vlan" label="Vlan">
+                          </el-table-column>
+                          <el-table-column label="全部开关" width="100">
+                            <template slot="header" slot-scope="scope">
+                              <el-switch
+                                @change="changeSwitchAll"
+                                v-model="switchAll"
+                              />
+                            </template>
+                            <template slot-scope="scope">
+                              <el-switch
+                                v-model="scope.row.enable"
+                                @change="
+                                  (val) =>
+                                    changewitchSingle(
+                                      val,
+                                      scope.row.linkId,
+                                      scope.row.type
+                                    )
+                                "
+                              />
+                            </template>
+                          </el-table-column>
+                        </el-table>
+                      </div>
+                    </hite-form-item>
                   </el-col>
                 </el-row>
               </main>
@@ -392,21 +395,22 @@ export default {
         label: "",
         interval: 5,
         collectorId: null,
-        collectorInPkt: 1000,
-        inPkt: 1000,
+        collectorInPkt: "",
+        inPkt: "",
         inPktEnable: true,
-        outPkt: 1000,
+        outPkt: "",
         outPktEnable: true,
-        inDiscard: 1000,
+        inDiscard: "",
         inDiscardEnable: true,
-        outDiscard: 1000,
+        outDiscard: "",
         outDiscardEnable: true,
-        cpu: 100,
+        cpu: "",
         cpuEnable: true,
         connectedEnable: true,
         stormNodeConfigList: [],
         collectorCount: 0,
-        stormRate: 30
+        stormRate: 30,
+        enable: "",
       },
       testResultForm: {},
       preview: false,
@@ -434,6 +438,9 @@ export default {
         ],
       },
       testBeeperResult: "",
+      rules: {
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
+      },
     };
   },
 
@@ -452,10 +459,21 @@ export default {
       return enableDevice.length;
     },
     summerPoints() {
-      return this.device * 2 + this.port * 4 + 1;
+      const {
+        inPktEnable,
+        outPktEnable,
+        inDiscardEnable,
+        outDiscardEnable,
+        cpuEnable,
+        connectedEnable,
+      } = this.form;
+      return (
+        this.device * (cpuEnable + connectedEnable) +
+        this.port * (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) + 1
+      );
     },
     totalPoints() {
-      return Math.round((this.form.stormRate / 100) * this.summerPoints);
+      return Math.ceil((this.form.stormRate / 100) * this.summerPoints);
     },
   },
 
@@ -531,15 +549,15 @@ export default {
             type: "success",
           });
           if (res.data) {
-            this.$toPage(
-              {
-                name: "stormSetting",
-                params: {
-                  id: res.data,
-                },
-              },
-              true
-            );
+            // this.$toPage(
+            //   {
+            //     name: "stormSetting",
+            //     params: {
+            //       id: res.data,
+            //     },
+            //   },
+            //   true
+            // );
           }
         } else {
           // this.$message.error(res.message);
@@ -772,5 +790,18 @@ export default {
 }
 .test-result {
   padding: 20px;
+}
+.storm-table-top {
+  ::v-deep .el-form-item__content {
+    border: 1px solid var(--basic-border-color);
+    position: relative;
+    top: 5px;
+    padding-left: 15px;
+    padding-top: 2px;
+  }
+}
+.total-text {
+  position: relative;
+  top: 4px;
 }
 </style>

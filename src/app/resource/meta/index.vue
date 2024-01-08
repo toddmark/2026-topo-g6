@@ -46,7 +46,7 @@
                                 </hite-col>
                                 <hite-col :span="12" class="avater-col">
                                   <hite-row>
-                                    <hite-form-item label="类型图标">
+                                    <hite-form-item label="图标">
                                       <div class="avater">
                                         <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
                                           :category="'meta.' + meta.name" :auto-commit="true">
@@ -183,7 +183,7 @@
             </hite-form-item>
             <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'BOOLEAN'">
               <hite-radio-group v-model="propForm.defaultValue"
-                :options="[{ value: '0', label: 'FALSE' }, { value: '1', label: 'TRUE' }]"></hite-radio-group>
+                :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]"></hite-radio-group>
             </hite-form-item>
             <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'IP'">
               <hite-ip v-model="propForm.defaultValue"></hite-ip>

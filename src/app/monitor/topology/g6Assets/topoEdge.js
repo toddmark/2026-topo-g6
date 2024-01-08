@@ -8,11 +8,14 @@ const TopoEdge = (options) => {
     const text = group.getChildren()[1];
     // console.log("🚀 ~ afterDraw ~ text:", text, group.getChildren())
     path.attrs.stroke = "#5dbc50";
-    const { config } = cfg;
+    const { config, labelCfg } = cfg;
+    let resultText = '';
+    const switchLabel = ref.config.linkLabelType;
+
     if (config?.resourceInfo) {
+      // 物理链路
       const { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
-      let resultText = '';
-      const switchLabel = ref.config.linkLabelType;
+      // console.log("🚀 ~ afterDraw ~ switchLabel:", switchLabel)
       switch (switchLabel) {
         case "none":
           resultText = "";
@@ -29,10 +32,22 @@ const TopoEdge = (options) => {
         default:
           break;
       }
-      if (text) {
-        text.attrs.fill = labelColor;
-        text.attrs.text = resultText;
+    } else {
+      // 示意链路
+      switch (switchLabel) {
+        case "none":
+          resultText = "";
+          break;
+        case "label":
+          resultText = cfg.label;
+          break;
+        default:
+          break;
       }
+    }
+    if (text) {
+      text.attrs.fill = labelCfg?.style?.fill || labelColor;
+      text.attrs.text = resultText;
     }
 
 

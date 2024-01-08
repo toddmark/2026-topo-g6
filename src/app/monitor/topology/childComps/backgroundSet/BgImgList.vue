@@ -4,7 +4,7 @@
       key="no-img"
       v-model="stateValue"
       label=""
-      @change="change"
+      @change="change({code: ''})"
     >
       <div class="img-item">
       <p class="img-filename">无图片</p>
@@ -55,6 +55,9 @@ export default {
 
   watch: {
     value(newVal) {
+      if(!newVal) {
+        newVal = "";
+      }
       this.stateValue = newVal;
     },
   },

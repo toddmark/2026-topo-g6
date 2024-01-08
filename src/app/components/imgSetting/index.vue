@@ -7,7 +7,7 @@
         v-if="codeList && codeList.length > 0">确认</a> -->
     </div>
     <form ref="fileform" style="display: none">
-      <input type="file" ref="fileInput" accept=".svg, .png," @change="uploaded" />
+      <input type="file" ref="fileInput" :accept="accept" @change="uploaded" />
     </form>
     <div class="main">
       <div class="main-pic">
@@ -19,7 +19,7 @@
           Math.ceil(imgSize / 7) +
           'px;'
           " :class="{ active: select == item }" @click="(e) => onSelect(item, e)">
-          <img :src="'ops/api/v1/icon/download/' + item" :key="item" />
+          <hite-img :code="item" :key="item" />
         </div>
       </div>
     </div>
@@ -28,7 +28,7 @@
         <div class="img-cover-box" :class="[imgCoverBoxCls]" :style="{ width: wh + 'px', height: wh + 'px' }">
           <template v-if="icon != ''">
             <div class="img-container" style="height: 100%; width: 100%;">
-              <img :src="'ops/api/v1/icon/download/' + icon" style="height: 100%; width: 100%; border-radius: 8px" />
+              <hite-img :code="icon" style="height: 100%; width: 100%; border-radius: 8px" />
             </div>
           </template>
           <template v-else>
@@ -46,6 +46,7 @@
 </template>
 <script>
 import iconService from "@/api/icon/iconService.js";
+const defaultAccept = [".svg", ".png"];
 
 export default {
   model: {
@@ -57,6 +58,10 @@ export default {
     imgSize: {
       type: Number,
       default: 56,
+    },
+    acceptList: {
+      type: Array,
+      default: () => ([...defaultAccept]),
     },
     wh: {
       type: Number,
@@ -98,7 +103,10 @@ export default {
       const hasIcon = Boolean(icon);
       
       return { normal, ["img-cover-box--has-icon"]: hasIcon };
-    }
+    },
+    accept() {
+      return this.acceptList.join(", ");
+    },
   },
   data() {
     return {
@@ -148,7 +156,10 @@ export default {
     uploaded(e) {
       const file = e.target.files[0];
       if (file) {
-        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".png"))){
+        const { acceptList } = this;
+        const ifAcceptFileType = acceptList.some((suffix) => this.__ends(file.name, suffix));
+        
+        if (!ifAcceptFileType) {
           this.$message({
             message: "文件格式不正确，请重新上传！",
             type: "warning",

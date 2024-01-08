@@ -50,6 +50,7 @@ function resolve(dir) {
   return path.join(__dirname, '..', dir)
 }
 
+const hot = process.env.hot === "true";
 const HOST = process.env.HOST
 const PORT = process.env.PORT
 //  && Number(process.env.PORT)
@@ -88,7 +89,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       });
     },
     clientLogLevel: 'warning',
-    hot: true,
+    hot,
     compress: true,
     host: HOST || config.dev.host,
     port: PORT,

@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import filterUtils from "@/utils/filterUtils";
 
 export default {
   name: 'trap',
@@ -8,11 +9,21 @@ export default {
   },
   data(){
     return {
+      filterText: '',
+      treeData: [],
+      defaultProps: {
+        children: 'child',
+        label: function(data, node) {
+          return data.label + "(" + data.count + ")"
+        }
+      },
+      showTable: false,
+      config: {
+        resourceClass: null,
+        filters: []
+      },
       tableConfig: {
         selectMode: "multi",
-        // refresh: {
-        //   topics: ""
-        // },
         columns:[
           { name: "ip", label: "IP", width:120, type:"router", router: {name: "trapDetail", params: "id"}}, 
           { name: "version", label: "版本", width: 80}, 
@@ -31,10 +42,78 @@ export default {
       multipleSelection: []
     }
   },
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
+    },
+  },
   created() {
+    this.refreshTree().then(res => {
+      if(this.treeData && this.treeData.length > 0) {
+        const firstName = this.treeData[0].name
+        if(firstName != null && firstName != '' && firstName != "-1") {
+          this.config.resourceClass = []
+          this.config.filters = []
+          this.addMetaClass(firstName, this.config.resourceClass)
+        } else if(firstName == "-1") {
+          this.config.resourceClass = null
+          this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+        }
+        this.showTable = true
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(firstName);
+        })
+      } else {
+        this.showTable = true
+      }
+    })
   },
   methods: {
+    refreshTree() {
+      return trapSettingService.getTrapTree().then(res => {
+        if(res.status === 200) {
+          const data = res.data.child
+          this.treeData = []
+          if(data && data.length > 0) {
+            let otherItem = null
+            for(let i = 0; i < data.length; i++) {
+              const item = data[i]
+              if(item.name == 'Resource') {
+                this.treeData = item.child
+                this.sortTreeData(this.treeData)
+              } else if(item.name == '-1') {
+                otherItem = item
+              }
+            }
+            if(otherItem != null) {
+              this.treeData.push({
+                name: "-1",
+                label: "其它",
+                count: otherItem.count
+              })
+            }
+          }
+        } else {
+          this.$errorTip(res.message);
+        } 
+      })
+    },
+    sortTreeData(data) {
+      data.sort(function(a, b) {
+        return a.sortIndex - b.sortIndex
+      });
+      if(data && data.length > 0) {
+        for (let item of data) {
+          this.sortTreeData(item.child)
+        }
+      }
+    },
     queryTrapList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      config.filters = filterUtils.andFilters(config.filters, this.config.filters);
+      config = {resourceClass: this.config.resourceClass, ...config}
       trapSettingService.queryTrapList(config).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows
@@ -104,5 +183,34 @@ export default {
         })
       })
     },
+    nodeClick(data, node) {
+      if(data.name != null && data.name != '' && data.name != "-1") {
+        this.config.resourceClass = []
+        this.config.filters = []
+        this.addMetaClass(data.name, this.config.resourceClass)
+        this.$refs.table.reloadData();
+      } else if(data.name == "-1") {
+        this.config.resourceClass = null
+        this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+        this.$refs.table.reloadData();
+      }
+    },
+    addMetaClass(name, arr) {
+      arr.push(name)
+      let meta = this.__getMetaClass(name)
+      if(meta && meta.children && meta.children.length > 0) {
+        for (let item of meta.children) {
+          this.addMetaClass(item.name, arr)
+        }
+      }
+    },
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
+    },
+    refreshData() {
+      this.refreshTree()
+      this.$refs.table.reloadData();
+    }
   },
 };

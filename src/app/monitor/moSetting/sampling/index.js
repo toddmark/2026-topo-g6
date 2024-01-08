@@ -1,25 +1,46 @@
 import appAccoutService from "@/api/systemSetting/account/appAccount.js";
+import { validateIp } from "@/components/hite/ip/rule";
+import { splitString, getArray } from "@/utils/index";
+import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
+import { syslogLevel, syslogType } from "./constant";
 
 export default {
   name: 'sampling',
   components: {
+    conditionTableVue,
   },
   computed: {
+    trapReceivePortOpts() {
+      const { port } = this.trapReceiveForm;
+      return port.map((portString) => {
+        return { label: portString, value: portString };
+      });
+    },
+    syslogReceivePortOpts() {
+      const { port } = this.syslogReceiveForm;
+      return port.map((portString) => {
+        return { label: portString, value: portString };
+      });
+    },
   },
   created() {
   },
   data() {
     return {
       tableConfig: {
-        selectMode: "multi",
-        columns: [{ name: "appId", label: "标识", width: 350, widthFixed: true },
-        { name: "label", label: "名称", width: 200, widthFixed: true },
-        { name: "ip", label: "IP地址", width: 150, widthFixed: true },
-        { name: "type", label: "类型", type: "enum", options: [{ value: "sampling", label: "采集器" }, { value: "trap", label: "Trap接收器" }], width: 120, widthFixed: true },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "lastTime", label: "最近访问时间", type: Date, width: 180, widthFixed: true },
-        { name: "lastLogin", label: "最近登录时间", type: Date, width: 180, widthFixed: true },
-        { name: "description", label: "描述", width: 250 },],
+        selectMode: "",
+        columns: [
+          { name: 'arrow', label: "", type: 'expand', sortable: false, width: 50 },
+          { name: "appId", label: "采集器标识", width: 250, widthFixed: true },
+          { name: "label", label: "采集指标名称", width: 200, widthFixed: true },
+          { name: "ip", label: "IP地址", width: 150, widthFixed: true },
+          { name: "status", label: "管理状态", type: "template", width: 120 },
+          { name: "description", label: "描述", width: 350 },
+          // { name: "type", label: "类型", type: "enum", options: [{ value: "sampling", label: "采集器" }, { value: "trap", label: "Trap接收器" }], width: 120, widthFixed: true },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+          // { name: "lastTime", label: "最近访问时间", type: Date, width: 180, widthFixed: true },
+          // { name: "lastLogin", label: "最近登录时间", type: Date, width: 180, widthFixed: true },
+        ],
         operation: {
           actions: [
             { label: "修改", icon: "edit", act: this.openEdit },
@@ -30,28 +51,112 @@ export default {
             }]
         },
       },
+      childTableConfig: {
+        selectMode: "",
+        columns: [
+          { name: "name", label: "服务名称", width: 250, widthFixed: true },
+          { name: "enable", label: "接收状态", type: "template", width: 100, widthFixed: true },
+          { name: "ipRange", label: "IP范围", type: "template", width: 250, widthFixed: true },
+          { name: "description", label: "描述", width: 350 },
+        ],
+        operation:{
+          width: 71,
+          actions: [
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.advancedSettings, hide: true, validate: (row, index) => row.type !== "sampling"}
+          ]
+        },
+      },
       page: [],
       add: {
         visible: false,
-        data: { type: "sampling", ip: "", ipRange: [] },
+        data: { label: "", status: "1", ip: "", description: "" },
         rules: {
+          ip: [
+            { required: true, message: '不能为空', trigger: ['blur', 'change'], validator: validateIp }
+          ],
           label: [
             { required: true, message: '不能为空', trigger: 'change' }
           ],
-          ipRange: [
-            { required: true, message: '不能为空', trigger: 'change' }
-          ],
-        }
+          // ipRange: [
+          //   { required: true, message: '不能为空', trigger: 'change' }
+          // ],
+        },
       },
       edit: {
         visible: false,
-        data: { ip: "", id: null },
+        data: { id: null, label: "", status: "1", ip: "", description: "" },
         rules: {
-          ipRange: [
-            { required: true, message: '不能为空', trigger: 'blur' }
+          ip: [
+            { required: true, message: '不能为空', trigger: ['blur', 'change'], validator: validateIp }
           ],
+          label: [
+            { required: true, message: '不能为空', trigger: 'change' }
+          ],
+          // ipRange: [
+          //   { required: true, message: '不能为空', trigger: 'blur' }
+          // ],
         }
-      }
+      },
+      // sampling指标采集dialog -- start
+      samplingDialogVisible: false,
+      samplingDialogLoading: false,
+      samplingForm: {
+        ipRange: [],
+        description: "",
+      },
+      samplingFormRules: {
+        ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
+      },
+      // sampling指标采集dialog -- end
+      // trap接收设置dialog -- start
+      trapReceiveDialogVisible: false,
+      trapReceiveDialogLoading: false,
+      trapReceiveForm: {
+        id: null,
+        enable: true,
+        validity: 31,
+        port: [],
+        ip: [],
+        description: "",
+      },
+      trapReceiveFormRules: {
+        port: { type: "array", required: true, message: "不能为空", trigger: "change" },
+      },
+      // trap接收设置dialog -- end
+      // syslog接收设置dialog -- start
+      syslogReceiveDialogVisible: false,
+      syslogReceiveDialogLoading: false,
+      syslogReceiveForm: {
+        id: null,
+        enable: false,
+        // 保存时间字段使用枚举值（枚举项：1周、1个月<默认>、3个月）
+        validity: 31,
+        port: [],
+        ip: [],
+        config: {},
+        // 等级默认勾选第一排4个
+        level: syslogLevel.slice(0, 4).map((item, index) => index.toString()),
+        // 类型默认全部勾选
+        type: syslogType.map((item, index) => index.toString()),
+        conditions: [],
+        description: "",
+      },
+      syslogReceiveFormRules: {
+        port: { type: "array", required: true, message: "不能为空", trigger: "change" },
+        conditions: [
+          {
+            required: false,
+            message: "不能为空",
+            trigger: "blur",
+            validator: this.validateParams,
+          },
+        ],
+      },
+      typeOptions: syslogType,
+      levelOptions: syslogLevel,
+      allLevel: false,
+      allType: true,
+      // syslog接收设置dialog -- end
     }
 
   },
@@ -73,9 +178,10 @@ export default {
     confirmAdd() {
       this.$refs.add.validate((valid, params) => {
         if (valid) {
-          appAccoutService.create(this.add.data).then(res => {
+          const data = {...this.add.data};
+          appAccoutService.create(data).then(res => {
             if (res.status == 200) {
-              this.$refs.table.reloadData();
+              this.$refs.samplingTable.reloadData();
               this.$success("保存成功");
               this.closeAdd();
             } else {
@@ -89,7 +195,7 @@ export default {
     },
     closeAdd() {
       this.add.visible = false;
-      this.add.data = { type: "sampling", ip: "", ipRange: [] };
+      this.$refs.add.resetFields();
     },
     openEdit(row) {
       appAccoutService.get(row.id).then(res => {
@@ -104,21 +210,28 @@ export default {
       })
     },
     confirmEdit() {
-      appAccoutService.update(this.edit.data).then(res => {
-        if (res.status == 200) {
-          this.$refs.table.reloadData();
-          this.$success("更新成功");
-          this.closeEdit();
-        } else {
-          this.$error("更新失败", res);
+      this.$refs.edit.validate((valid, params) => {
+        if (valid) {
+          const { id, label, status, ip, description } = this.edit.data;
+          const data = { id, label, status, ip, description };
+
+          appAccoutService.update(data).then(res => {
+            if (res.status == 200) {
+              this.$success("更新成功");
+              this.closeEdit();
+              this.$refs.samplingTable.reloadData();
+            } else {
+              this.$error("更新失败", res);
+            }
+          }).catch(err => {
+            this.$error("更新失败", err);
+          })
         }
-      }).catch(err => {
-        this.$error("更新失败", err);
-      })
+      });
     },
     closeEdit() {
       this.edit.visible = false;
-      this.edit.data = {}
+      this.$refs.edit.resetFields();
     },
     deleteOne(row) {
       this.$confirm("确认删除吗?", "提示", {
@@ -130,7 +243,7 @@ export default {
       }).then(() => {
         appAccoutService.deletes(row.id).then(res => {
           if (res.status == 200) {
-            this.$refs.table.reloadData();
+            this.$refs.samplingTable.reloadData();
             this.$success("删除成功");
           } else {
             this.$error("删除失败", res);
@@ -140,6 +253,306 @@ export default {
         });
       }).catch(err => {
       });
+    },
+    getTramAlarmStatusColor(status) {
+      if (status === "1") {
+        return "green-column";
+      } else {
+        return "red-column";
+      }
+    },
+    getTramEnableColor(row) {
+      const { enable, type } = row;
+
+      if (type === "sampling") {
+        return "";
+      }
+
+      if (enable) {
+        return "green-column";
+      } else {
+        return "red-column";
+      }
+    },
+    getTramEnableText(row) {
+      const { enable, type } = row;
+
+      if (type === "sampling") {
+        return "-"
+      }
+
+      if (enable) {
+        return "启用";
+      } else {
+        return "停用";
+      }
+    },
+    getChildTablePage(expand) {
+      let memberList = getArray(expand.row.memberList);
+
+      memberList = memberList.map((item) => {
+        item = JSON.parse(JSON.stringify(item));
+
+        switch(item.type) {
+          case "sampling":
+            item.name = "指标采集";
+            break;
+          case "trap":
+            item.name = "Trap采集";
+            break;
+          case "syslog":
+            item.name = "Syslog采集";
+            break;
+        }
+
+        item._parentRow = expand.row;
+
+        return item;
+      });
+
+      return memberList;
+    },
+    // 点击“高级设置”
+    advancedSettings(row) {
+      const { type } = row;
+
+      if (type === "sampling") {
+        this.showSamplingDialog(row);
+      } else if (type === "trap") {
+        this.showTrapReceive(row);
+      } else if (type === "syslog") {
+        this.showSyslogReceive(row);
+      }
+    },
+    // 指标采集dialog show
+    showSamplingDialog(row) {
+      const { _parentRow: { appId } } = row;
+      this.samplingDialogVisible = true;
+      this.samplingDialogLoading = true;
+
+      appAccoutService.getSamplingInfo(appId)
+        .then((res) => {
+          if (res.status == 200) {
+            const { data } = res;
+
+            if (!data) {
+              this.samplingForm = { ...this.samplingForm, id, appId };
+              return;
+            };
+
+            this.samplingForm = data;
+          } else {
+            this.cancelSamplingReceive();
+            this.$errorTip(res.message);
+          }
+        })
+        .catch(() => {
+          this.cancelSamplingReceive();
+        })
+        .finally(() => {
+          this.samplingDialogLoading = false;
+        });
+    },
+    // 指标采集dialog确认
+    confirmSamplingReceive() {
+      this.$refs.samplingForm.validate((valid) => {
+        if (!valid) return;
+        
+        const form = {...this.samplingForm};
+        
+        appAccoutService.updateSamplingInfo(form).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '保存成功',
+              type: 'success'
+            });
+            this.$refs.samplingTable.reloadData();
+            this.cancelSamplingReceive();
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      });
+    },
+    // 指标采集dialog取消
+    cancelSamplingReceive() {
+      this.samplingDialogVisible = false;
+      this.$refs.samplingForm.resetFields();
+    },
+    // trap接收dialog show
+    showTrapReceive(row) {
+      const { _parentRow: { appId } } = row;
+      this.trapReceiveDialogVisible = true;
+      this.trapReceiveDialogLoading = true;
+      
+      appAccoutService.getTrapInfo(appId)
+        .then((res) => {
+          if (res.status == 200) {
+            const { data } = res;
+
+            if (!data) {
+              this.trapReceiveForm = { ...this.trapReceiveForm, id, appId };
+              return;
+            };
+
+            const enable = Boolean(data.enable);
+            const port = splitString({ data: data.port });
+            const ip = splitString({ data: data.ip });
+            
+            this.trapReceiveForm = { ...res.data, enable, port, ip };
+          } else {
+            this.cancelTrapReceive();
+            this.$errorTip(res.message);
+          }
+        })
+        .catch(() => {
+          this.cancelTrapReceive();
+        })
+        .finally(() => {
+          this.trapReceiveDialogLoading = false;
+        });
+    },
+    // trap接收dialog确认
+    confirmTrapReceive() {
+
+      this.$refs.trapReceiveForm.validate((valid) => {
+        if (!valid) return;
+
+        const form = {...this.trapReceiveForm};
+        form.port = form.port.join(',');
+        form.ip = form.ip.join(',');
+        
+        appAccoutService.updateTrapInfo(form).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '保存成功',
+              type: 'success'
+            });
+            this.$refs.samplingTable.reloadData();
+            this.cancelTrapReceive();
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      });
+    },
+    // trap接收dialog取消
+    cancelTrapReceive() {
+      this.trapReceiveDialogVisible = false;
+      this.$refs.trapReceiveForm.resetFields();
+    },
+    // syslog接收dialog show
+    showSyslogReceive(row) {
+      const { _parentRow: { appId }, id, } = row;
+      this.syslogReceiveDialogVisible = true;
+      this.syslogReceiveDialogLoading = true;
+      
+      appAccoutService.getSyslogInfo(appId)
+        .then((res) => {
+          if (res.status == 200) {
+            const { data } = res;
+
+            if (!data) {
+              this.syslogReceiveForm = { ...this.syslogReceiveForm, id, appId };
+              return;
+            };
+
+            const enable = Boolean(data.enable);
+            const level = splitString({ data: data.level });
+            const type = splitString({ data: data.type });
+            const ip = splitString({ data: data.ip });
+            const port = splitString({ data: data.port });
+
+            this.allLevel = level.length === this.levelOptions.length;
+            this.allType = type.length === this.typeOptions.length;
+            this.syslogReceiveForm = { ...res.data, enable, level, type, port, ip };
+          } else {
+            this.cancelSyslogReceive();
+            this.$errorTip(res.message);
+          }
+        })
+        .catch(() => {
+          this.cancelSyslogReceive();
+        })
+        .finally(() => {
+          this.syslogReceiveDialogLoading = false;
+        });
+    },
+    // syslog接收dialog确认
+    confirmSyslogReceive() {
+      this.$refs.syslogReceiveForm.validate((valid) => {
+        if (!valid) return;
+
+        const form = {...this.syslogReceiveForm};
+        form.type = form.type.join(',');
+        form.level = form.level.join(',');
+        form.ip = form.ip.join(',');
+        form.port = form.port.join(',');
+        
+        appAccoutService.updateSyslogInfo(form).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '保存成功',
+              type: 'success'
+            });
+            this.$refs.samplingTable.reloadData();
+            this.cancelSyslogReceive();
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      });
+    },
+    // syslog接收dialog取消
+    cancelSyslogReceive() {
+      this.syslogReceiveDialogVisible = false;
+      this.$refs.syslogReceiveForm.resetFields();
+    },
+
+    changeCondition(data) {
+      this.syslogReceiveForm.conditions = data;
+    },
+
+    chooseAll(type) {
+      if (type === "level") {
+        if (this.allLevel) {
+          this.syslogReceiveForm.level = this.levelOptions.map((item, index) =>
+            index.toString()
+          );
+        } else {
+          this.syslogReceiveForm.level = [];
+        }
+      }
+
+      if (type === "type") {
+        if (this.allType) {
+          this.syslogReceiveForm.type = this.typeOptions.map((item, index) =>
+            index.toString()
+          );
+        } else {
+          this.syslogReceiveForm.type = [];
+        }
+      }
+    },
+    checkLevel(checked) {
+      this.allLevel = checked.length === this.levelOptions.length;
+    },
+    checkType(checked) {
+      this.allType = checked.length === this.typeOptions.length;
+    },
+    validateParams(rule, value, callback) {
+      const { required, message } = rule;
+
+      if (required && !value) {
+        return callback(message);
+      } else {
+        value.forEach(item => {
+          if(!item.params) {
+            return callback("阈值不能为空");
+          }
+        })
+      }
+      callback();
     },
   },
 };

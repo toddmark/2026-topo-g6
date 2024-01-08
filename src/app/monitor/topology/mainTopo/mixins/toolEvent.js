@@ -42,6 +42,7 @@ export default {
             }).then(() => {
               this.save();
             }).catch(res => {
+              this.changeCurrentTopo(this.currentTopoId);
             })
             this.unSaveChange = false;
           }
@@ -50,6 +51,7 @@ export default {
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
+          this.renderBackgroundImg();
           break;
         case "edit":
           topoToolVue.isEdit = true;
@@ -59,6 +61,7 @@ export default {
           })
 
           Grid.show();
+          this.renderBackgroundImg();
           break;
         case "save":
           this.save();
@@ -93,7 +96,7 @@ export default {
           break;
         case "restore":
           this.graph.zoomTo(1);
-          this.graph.moveTo(0, 0);
+          this.graph.fitCenter();
           break;
         case "fullscreen":
           document.getElementById("mountNode").requestFullscreen();
@@ -120,8 +123,9 @@ export default {
         case "snapshot":
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
+          const finalBgcolor = this.config?.backgroundSet?.color || bgColor;
           this.graph.downloadFullImage(this.graphTitle, "image/png", {
-            backgroundColor: bgColor,
+            backgroundColor: finalBgcolor,
             padding: [15, 15, 15, 15],
           });
           break;
@@ -132,14 +136,14 @@ export default {
               nodeSize: 100,             // 可选
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
-              workerEnabled: true
+              workerEnabled: false
             },
             "radial": {
               type: "radial",
               nodeSize: 600,
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
-              workerEnabled: true
+              workerEnabled: false
             },
             "circular": {
               type: 'circular',
@@ -253,7 +257,16 @@ export default {
           this.config.nodeStyle = "card";
           break;
         case "nodeLabel":
-          this.config.nodeLabelType = value;
+          this.graph.getNodes()?.forEach(item => {
+            const model = item.getModel();
+            item.update({
+              showLabel: this.config.nodeLabelType.length > 0,
+              config: {
+                ...model.config,
+                nodeLabelType: this.config.nodeLabelType
+              }
+            })
+          });
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":

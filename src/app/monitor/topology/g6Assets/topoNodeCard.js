@@ -1,5 +1,6 @@
 
 import G6 from "@antv/g6";
+import { nodeLabelOptions } from "../constant";
 
 const TopoNode = (options) => {
   const { labelColor, theme, ref } = options;
@@ -113,23 +114,35 @@ const TopoNode = (options) => {
           });
         }
 
-        if (config.resourceInfo) {
-          const switchLabel = ref.config.nodeLabelType;
-          const { customLabel, metaClass, ip } = config.resourceInfo;
+        // if (config.resourceInfo) {
+        //   const switchLabel = ref.config.nodeLabelType;
+        //   const { customLabel, metaClass, ip } = config.resourceInfo;
 
-          switch (switchLabel) {
-            case "label":
-              label = label || customLabel;
-              break;
-            case "meta":
-              label = config.resourceInfo.label;
-              break;
-            case "ip":
-              label = ip;
-              break;
-            default:
-              break;
-          }
+        //   switch (switchLabel) {
+        //     case "label":
+        //       label = label || customLabel;
+        //       break;
+        //     case "meta":
+        //       label = config.resourceInfo.label;
+        //       break;
+        //     case "ip":
+        //       label = ip;
+        //       break;
+        //     default:
+        //       break;
+        //   }
+        // }
+
+
+        //!频繁改动的需求导致数据类型变化
+        if (!config.nodeLabelType) {
+          config.nodeLabelType = [nodeLabelOptions[2].value]
+        }
+
+        if (config.nodeLabelType?.length > 0) {
+          showLabel = true;
+        } else {
+          showLabel = false;
         }
 
         if (showLabel) {
@@ -146,28 +159,79 @@ const TopoNode = (options) => {
             draggable: true,
           });
 
-          // 中文字符
-          const regStr = /[\u4e00-\u9fa5]/g;
-          let ruleStrLen = regStr.test(label) ? 8 : 15;
-          ruleStrLen = Math.round(width * ruleStrLen / 50);
 
-          group.addShape('text', {
-            attrs: {
-              // ...style,
-              x: (width + width + 2) / 2,
-              y: Math.round(height + height / 2 - 50 / 8),
-              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-              fontSize: 12 || Math.round(width * 12 / 50),
-              fill: text?.color || labelColor || '#eee',
-            },
-            draggable: true,
-            zIndex: 999,
-            name: 'card-node-text-shape',
-          });
+          if (config.isVirtualNode) {
+            // 中文字符
+            const regStr = /[\u4e00-\u9fa5]/g;
+            let ruleStrLen = regStr.test(label) ? 8 : 15;
+            ruleStrLen = Math.round(width * ruleStrLen / 50);
+
+            group.addShape('text', {
+              attrs: {
+                // ...style,
+                x: (width + width + 2) / 2,
+                y: Math.round(height + height / 2 - 50 / 8),
+                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                fontSize: 12 || Math.round(width * 12 / 50),
+                fill: text?.color || labelColor || '#eee',
+              },
+              draggable: true,
+              zIndex: 999,
+              name: 'card-node-text-shape',
+            });
+
+          } else {
+
+            const { customLabel, metaClass, ip } = config?.resourceInfo || {};
+            for (let i = 0; i < config.nodeLabelType.length; i++) {
+              const indexHeight = 50 / 3 * i;
+              const whichLabel = config.nodeLabelType[i];
+
+              switch (whichLabel) {
+                case nodeLabelOptions[0].value:
+                  label = label || customLabel || "";
+                  break;
+                case nodeLabelOptions[1].value:
+                  label = config.resourceInfo?.label || "";
+                  break;
+                case nodeLabelOptions[2].value:
+                  label = ip || "";
+                  break;
+                case nodeLabelOptions[3].value:
+                  label = cfg.mac || '(空mac)';
+                  break;
+              }
+
+
+              // 中文字符
+              const regStr = /[\u4e00-\u9fa5]/g;
+              let ruleStrLen = regStr.test(label) ? 8 : 15;
+              ruleStrLen = Math.round(width * ruleStrLen / 50);
+
+              group.addShape('text', {
+                attrs: {
+                  // ...style,
+                  x: (width + width + 2) / 2,
+                  y: Math.round(height + height / 2 - 50 / 8 + indexHeight),
+                  // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                  textAlign: 'center',
+                  textBaseline: 'middle',
+                  text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                  fontSize: 12 || Math.round(width * 12 / 50),
+                  fill: text?.color || labelColor || '#eee',
+                },
+                draggable: true,
+                zIndex: 999,
+                name: 'card-node-text-shape',
+              });
+
+            }
+          }
         }
+
         group.sort();
         return keyShape;
       },

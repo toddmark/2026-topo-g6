@@ -78,9 +78,6 @@ export default {
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
-        'parameters.database': [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
@@ -195,6 +192,8 @@ export default {
       });
     },
     protocolChange(val) {
+      this.form.parameters.snmpVersion = void 0;
+      
       if(val === 'ssh') {
         this.form.parameters.port = '22'
       } else if(val === 'snmp' || val === 'snmpv3') {

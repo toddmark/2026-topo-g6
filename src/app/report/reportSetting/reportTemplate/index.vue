@@ -12,7 +12,7 @@
     </div>
     <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="60%">
       <div class="dialog-wrapper">
-        <img :src="'ops/api/v1/icon/download/' + this.previewCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
+        <hite-img :code="this.previewCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogPreviewVisible = false">关闭</hite-button>

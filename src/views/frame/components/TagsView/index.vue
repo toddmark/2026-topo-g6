@@ -1,11 +1,22 @@
 <template>
-  <div id="tags-view-container" class="tags-view-container" ref="tagsViewContainer">
-    <div class="switch-btn pre-btn" :class="{inactive: leftDisabled}" v-show="showSwitch" @click="moveLeft">
+  <div
+    id="tags-view-container"
+    class="tags-view-container"
+    ref="tagsViewContainer"
+  >
+    <div
+      class="switch-btn pre-btn"
+      :class="{ inactive: leftDisabled }"
+      v-show="showSwitch"
+      @click="moveLeft"
+    >
       <i class="switch-icon el-icon-arrow-left"></i>
     </div>
     <vuedraggable
       class="drag-wrapper"
-      :style="showSwitch? 'padding: 2px 28px 2px 24px': 'padding: 2px 4px 2px 0px'"
+      :style="
+        showSwitch ? 'padding: 2px 28px 2px 24px' : 'padding: 2px 4px 2px 0px'
+      "
       v-model="visitedViews"
       chosen-class="chosen"
       force-fallback="true"
@@ -14,7 +25,10 @@
     >
       <div
         class="tab-item"
-        :class="['tab-item-index' + index, tag.path === $route.path ? 'active' : '']"
+        :class="[
+          'tab-item-index' + index,
+          tag.path === $route.path ? 'active' : '',
+        ]"
         v-for="(tag, index) in visitedViews"
         :key="tag.fullPath"
         @contextmenu.prevent="openMenu(tag, $event)"
@@ -24,7 +38,9 @@
             <span class="tab-item-title">{{ tag.title }}</span>
             <template v-if="tag.subTitle">
               <span class="tab-item-title tab-item-divide" key="divide">-</span>
-              <span class="tab-item-title tab-item-subTitle" key="subTitle">{{ tag.subTitle }}</span>
+              <span class="tab-item-title tab-item-subTitle" key="subTitle">{{
+                tag.subTitle
+              }}</span>
             </template>
           </span>
         </hite-tooltip>
@@ -43,17 +59,30 @@
           >
             <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
           </span>
-          <span class="tab-item-btn" @click="handleClose(tag, index)" v-if="visitedViews.length > 1 || tag.name !== 'overview' ">
+          <span
+            class="tab-item-btn"
+            @click="handleClose(tag, index)"
+            v-if="visitedViews.length > 1 || tag.name !== 'overview'"
+          >
             <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
           </span>
         </div>
       </div>
     </vuedraggable>
-    <div class="switch-btn next-btn" :class="{inactive: rightDisabled}" v-show="showSwitch" @click="moveRight">
+    <div
+      class="switch-btn next-btn"
+      :class="{ inactive: rightDisabled }"
+      v-show="showSwitch"
+      @click="moveRight"
+    >
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div v-if="visitedViews.length > 1" :id="'cm' + customMenuId" class="custom-menu">
+    <div
+      v-if="visitedViews.length > 1"
+      :id="'cm' + customMenuId"
+      class="custom-menu"
+    >
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -84,7 +113,7 @@ export default {
       posIndex: 0,
       scrollStep: 10,
       moveStep: 40,
-      customMenuId: randomName(12)
+      customMenuId: randomName(12),
     };
   },
   computed: {
@@ -100,19 +129,30 @@ export default {
       return (tag) => {
         const q = JSON.parse(JSON.stringify(tag.query ? tag.query : {}));
         return {
-          ...q
+          ...q,
         };
       };
     },
   },
   watch: {
     $route(val) {
-      if(val.name != 'topology') {
+      if (val.name != "topology") {
         const appMain = document.getElementsByClassName("app-main")[0];
         appMain.style = "";
       } else {
         const appMain = document.getElementsByClassName("app-main")[0];
-        appMain.style.background = "none";
+        this.$nextTick(() => {
+          const gridDom =
+            document.getElementsByClassName("g6-grid-container")[0];
+          if (gridDom) {
+            const { width, height } = gridDom.getBoundingClientRect();
+            if (width && height) {
+              appMain.style.background = "none";
+            } else {
+              appMain.style = "";
+            }
+          }
+        });
       }
       this.addViewTags();
       localStorage.setItem("activeIndex", val.matched[0].name);
@@ -128,38 +168,51 @@ export default {
       }
       this.$nextTick(() => {
         setTimeout(() => {
-          const containerWidth = document.querySelector('.tags-view-container').offsetWidth
-          const dragWrapper = document.querySelector('.drag-wrapper')
-          const wrapperWidth = dragWrapper.offsetWidth
-          if(containerWidth < wrapperWidth) {
-            for(let i = 0; i < this.visitedViews.length; i++) {
-              if(this.visitedViews[i].name === val.name) {
-                const posEle = document.querySelector('.tab-item-index' + i)
-                let transform = dragWrapper.style.transform
-                transform = transform.substring(11, transform.length - 3)
-                if(transform.startsWith('-')) {
-                  transform = transform.substring(1)
+          const containerWidth = document.querySelector(
+            ".tags-view-container"
+          ).offsetWidth;
+          const dragWrapper = document.querySelector(".drag-wrapper");
+          const wrapperWidth = dragWrapper.offsetWidth;
+          if (containerWidth < wrapperWidth) {
+            for (let i = 0; i < this.visitedViews.length; i++) {
+              if (this.visitedViews[i].name === val.name) {
+                const posEle = document.querySelector(".tab-item-index" + i);
+                let transform = dragWrapper.style.transform;
+                transform = transform.substring(11, transform.length - 3);
+                if (transform.startsWith("-")) {
+                  transform = transform.substring(1);
                 }
-                transform = parseInt(transform)
-                if(posEle.offsetLeft + posEle.offsetWidth - transform > containerWidth - 28) { // 激活的tab标签在可见区域右侧被遮挡
-                  this.rightDisabled = false
-                  dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28) ) + 'px)'
-                  if(i >= this.visitedViews.length - 1) {
-                    this.leftDisabled = true
+                transform = parseInt(transform);
+                if (
+                  posEle.offsetLeft + posEle.offsetWidth - transform >
+                  containerWidth - 28
+                ) {
+                  // 激活的tab标签在可见区域右侧被遮挡
+                  this.rightDisabled = false;
+                  dragWrapper.style.transform =
+                    "translateX(-" +
+                    (posEle.offsetLeft +
+                      posEle.offsetWidth -
+                      (containerWidth - 28)) +
+                    "px)";
+                  if (i >= this.visitedViews.length - 1) {
+                    this.leftDisabled = true;
                   }
-                } else if(transform > posEle.offsetLeft - 28) { // 激活的tab标签在可见区域左侧被遮挡
-                  this.leftDisabled = false
-                  dragWrapper.style.transform = 'translateX(-' + (posEle.offsetLeft -28) + 'px)'
-                  if(i <= 0) {
-                    this.rightDisabled = true
+                } else if (transform > posEle.offsetLeft - 28) {
+                  // 激活的tab标签在可见区域左侧被遮挡
+                  this.leftDisabled = false;
+                  dragWrapper.style.transform =
+                    "translateX(-" + (posEle.offsetLeft - 28) + "px)";
+                  if (i <= 0) {
+                    this.rightDisabled = true;
                   }
                 }
-                break
+                break;
               }
             }
           }
-        }, 0)
-      })
+        }, 0);
+      });
     },
     visible(value) {
       if (value) {
@@ -168,29 +221,32 @@ export default {
         document.body.removeEventListener("click", this.closeMenu);
       }
     },
-    '$store.state.tagsView.visitedViews': {
+    "$store.state.tagsView.visitedViews": {
       handler(val) {
         this.$nextTick(() => {
-          const dragWrapper = document.querySelector('.drag-wrapper')
-          const wrapperWidth = dragWrapper.offsetWidth
-          const containerWidth = document.querySelector('.tags-view-container').offsetWidth
-          if(containerWidth < wrapperWidth) {
-            this.showSwitch = true
+          const dragWrapper = document.querySelector(".drag-wrapper");
+          const wrapperWidth = dragWrapper.offsetWidth;
+          const containerWidth = document.querySelector(
+            ".tags-view-container"
+          ).offsetWidth;
+          if (containerWidth < wrapperWidth) {
+            this.showSwitch = true;
           } else {
-            this.showSwitch = false
-            dragWrapper.style.transform = 'translateX(0px)'
+            this.showSwitch = false;
+            dragWrapper.style.transform = "translateX(0px)";
           }
-        })
+        });
       },
-    }
+    },
   },
   mounted() {
     this.addViewTags();
     this.initContextMenu();
     const container = this.$refs.tagsViewContainer;
-    container.addEventListener('mousewheel', this.tabsRoll)
-    if (window.addEventListener) {//FF,火狐浏览器会识别该方法
-      container.addEventListener('DOMMouseScroll', this.tabsRoll, false);
+    container.addEventListener("mousewheel", this.tabsRoll);
+    if (window.addEventListener) {
+      //FF,火狐浏览器会识别该方法
+      container.addEventListener("DOMMouseScroll", this.tabsRoll, false);
     } else {
       container.onmousewheel = this.tabsRoll;
     }
@@ -198,89 +254,101 @@ export default {
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
     const container = this.$refs.tagsViewContainer;
-    container.removeEventListener('mousewheel', this.tabsRoll)
-    container.onmousewheel = null
+    container.removeEventListener("mousewheel", this.tabsRoll);
+    container.onmousewheel = null;
   },
   methods: {
     tabsRoll(e) {
-      if(!this.showSwitch) {
-        return
+      if (!this.showSwitch) {
+        return;
       }
-      let direct = 'L'
+      let direct = "L";
       var e = e || window.event;
       if (e.wheelDelta) {
-        if (e.wheelDelta > 0) { //当鼠标滚轮向上滚动时
-          direct = 'L'
+        if (e.wheelDelta > 0) {
+          //当鼠标滚轮向上滚动时
+          direct = "L";
         }
-        if (e.wheelDelta < 0) { //当鼠标滚轮向下滚动时
-          direct = 'R'
+        if (e.wheelDelta < 0) {
+          //当鼠标滚轮向下滚动时
+          direct = "R";
         }
       } else if (e.detail) {
-        if (e.detail < 0) { //当鼠标滚轮向上滚动时
-          direct = 'L'
+        if (e.detail < 0) {
+          //当鼠标滚轮向上滚动时
+          direct = "L";
         }
-        if (e.detail > 0) { //当鼠标滚轮向下滚动时
-          direct = 'R'
+        if (e.detail > 0) {
+          //当鼠标滚轮向下滚动时
+          direct = "R";
         }
       }
-      const containerWidth = document.querySelector('.tags-view-container').offsetWidth
-      const dragWrapper = document.querySelector('.drag-wrapper')
-      let transform = dragWrapper.style.transform
-      transform = transform.substring(11, transform.length - 3)
-      if(transform.startsWith('-')) {
-        transform = transform.substring(1)
+      const containerWidth = document.querySelector(
+        ".tags-view-container"
+      ).offsetWidth;
+      const dragWrapper = document.querySelector(".drag-wrapper");
+      let transform = dragWrapper.style.transform;
+      transform = transform.substring(11, transform.length - 3);
+      if (transform.startsWith("-")) {
+        transform = transform.substring(1);
       }
-      transform = parseInt(transform)
-      if (direct === 'L') {
-        const distance = dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24)
-        if(distance <= 0) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
-          return
+      transform = parseInt(transform);
+      if (direct === "L") {
+        const distance =
+          dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24);
+        if (distance <= 0) {
+          // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+          return;
         }
-        this.rightDisabled = false
-        if(distance <= this.scrollStep) {
-          transform += distance
-          this.leftDisabled = true
+        this.rightDisabled = false;
+        if (distance <= this.scrollStep) {
+          transform += distance;
+          this.leftDisabled = true;
         } else {
-          transform += this.scrollStep
+          transform += this.scrollStep;
         }
       } else {
-        if(transform <= 0) {
-          return
+        if (transform <= 0) {
+          return;
         }
-        this.leftDisabled = false
-        if(transform - this.scrollStep > 0) {
-          transform -= this.scrollStep
+        this.leftDisabled = false;
+        if (transform - this.scrollStep > 0) {
+          transform -= this.scrollStep;
         } else {
-          transform = 0
-          this.rightDisabled = true
+          transform = 0;
+          this.rightDisabled = true;
         }
       }
-      dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
+      dragWrapper.style.transform = "translateX(-" + transform + "px)";
     },
     moveLeft() {
-      if(this.leftDisabled) {
-        return
+      if (this.leftDisabled) {
+        return;
       }
-      const containerWidth = document.querySelector('.tags-view-container').offsetWidth
-      const dragWrapper = document.querySelector('.drag-wrapper')
-      let transform = dragWrapper.style.transform
-      transform = transform.substring(11, transform.length - 3)
-      if(transform.startsWith('-')) {
-        transform = transform.substring(1)
+      const containerWidth = document.querySelector(
+        ".tags-view-container"
+      ).offsetWidth;
+      const dragWrapper = document.querySelector(".drag-wrapper");
+      let transform = dragWrapper.style.transform;
+      transform = transform.substring(11, transform.length - 3);
+      if (transform.startsWith("-")) {
+        transform = transform.substring(1);
       }
-      transform = parseInt(transform)
-      const distance = dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24)
-      if(distance <= 0 ) { // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
-        return
+      transform = parseInt(transform);
+      const distance =
+        dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24);
+      if (distance <= 0) {
+        // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
+        return;
       }
-      this.rightDisabled = false
-      if(distance <= this.moveStep) {
-        transform += distance
-        this.leftDisabled = true
+      this.rightDisabled = false;
+      if (distance <= this.moveStep) {
+        transform += distance;
+        this.leftDisabled = true;
       } else {
-        transform += this.moveStep
+        transform += this.moveStep;
       }
-      dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
+      dragWrapper.style.transform = "translateX(-" + transform + "px)";
       // const containerWidth = document.querySelector('.tags-view-container').offsetWidth
       // this.posIndex++
       // const posEle = document.querySelector('.tab-item-index' + this.posIndex)
@@ -294,28 +362,30 @@ export default {
       // }
     },
     moveRight() {
-      if(this.rightDisabled) {
-        return
+      if (this.rightDisabled) {
+        return;
       }
-      const containerWidth = document.querySelector('.tags-view-container').offsetWidth
-      const dragWrapper = document.querySelector('.drag-wrapper')
-      let transform = dragWrapper.style.transform
-      transform = transform.substring(11, transform.length - 3)
-      if(transform.startsWith('-')) {
-        transform = transform.substring(1)
+      const containerWidth = document.querySelector(
+        ".tags-view-container"
+      ).offsetWidth;
+      const dragWrapper = document.querySelector(".drag-wrapper");
+      let transform = dragWrapper.style.transform;
+      transform = transform.substring(11, transform.length - 3);
+      if (transform.startsWith("-")) {
+        transform = transform.substring(1);
       }
-      transform = parseInt(transform)
-      if(transform <= 0) {
-        return
+      transform = parseInt(transform);
+      if (transform <= 0) {
+        return;
       }
-      this.leftDisabled = false
-      if(transform - this.moveStep > 0) {
-        transform -= this.moveStep
+      this.leftDisabled = false;
+      if (transform - this.moveStep > 0) {
+        transform -= this.moveStep;
       } else {
-        transform = 0
-        this.rightDisabled = true
+        transform = 0;
+        this.rightDisabled = true;
       }
-      dragWrapper.style.transform = 'translateX(-' + (transform) + 'px)'
+      dragWrapper.style.transform = "translateX(-" + transform + "px)";
       // this.posIndex--
       // const posEle = document.querySelector('.tab-item-index'+this.posIndex)
       // const dragWrapper = document.querySelector('.drag-wrapper')
@@ -340,9 +410,9 @@ export default {
       window.addEventListener("click", this.hideCustomMenu);
     },
     hideCustomMenu() {
-      let _menu = document.querySelector('#cm'+this.customMenuId);
-      if(_menu == null) {
-        return
+      let _menu = document.querySelector("#cm" + this.customMenuId);
+      if (_menu == null) {
+        return;
       }
       _menu.style.display = "none";
     },
@@ -389,9 +459,16 @@ export default {
     },
     handleClose(tag, index) {
       this.$closePage(tag, () => {
-        const length = this.$store.state.tagsView.visitedViews && this.$store.state.tagsView.visitedViews.length? this.$store.state.tagsView.visitedViews.length: 0
+        const length =
+          this.$store.state.tagsView.visitedViews &&
+          this.$store.state.tagsView.visitedViews.length
+            ? this.$store.state.tagsView.visitedViews.length
+            : 0;
         if (length > 0) {
-          const nextTag = length >= (index + 1)? this.$store.state.tagsView.visitedViews[index]: this.$store.state.tagsView.visitedViews[index - 1]
+          const nextTag =
+            length >= index + 1
+              ? this.$store.state.tagsView.visitedViews[index]
+              : this.$store.state.tagsView.visitedViews[index - 1];
           this.$router.push({
             path: nextTag.path,
             query: this.querys(nextTag),
@@ -399,13 +476,13 @@ export default {
           });
           setTimeout(() => {
             this.$emit("changeTopNav");
-          }, 0)
+          }, 0);
         } else {
-          const pathName = 'overview'
+          const pathName = "overview";
           this.$toPage({ name: pathName });
           setTimeout(() => {
             this.$emit("changeTopNav");
-          }, 0)
+          }, 0);
         }
       });
     },
@@ -415,14 +492,14 @@ export default {
     },
     openMenu(tag, e) {
       this.activeMenu = tag;
-      if(!this.isActive(tag.path)){
+      if (!this.isActive(tag.path)) {
         return;
       }
       // let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || 0; // 获取垂直滚动条位置
       // let scrollLeft = document.documentElement.scrollLeft || document.body.scrollLeft || 0; // 获取水平滚动条位置
-      let _menu = document.querySelector('#cm'+this.customMenuId);
-      if(_menu == null) {
-        return
+      let _menu = document.querySelector("#cm" + this.customMenuId);
+      if (_menu == null) {
+        return;
       }
       _menu.style.display = "block";
       // _menu.style.left = e.clientX + scrollLeft + 'px';

@@ -75,9 +75,6 @@ export default {
         'parameters.port': [
           { required: true, validator: checkParamsPort, trigger: 'blur' }
         ],
-        'parameters.database': [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
@@ -164,6 +161,8 @@ export default {
       });
     },
     protocolChange(val) {
+      this.form.parameters.snmpVersion = void 0;
+      let root = "Resource";
       if(val === 'ssh') {
         this.form.parameters.port = '22'
       } else if(val === 'snmp' || val === 'snmpv3') {
@@ -171,10 +170,16 @@ export default {
         const snmpVersion = snmp2SnmpVersion[val];
         this.form.parameters.snmpVersion = snmpVersion;
       } else if (val === 'jdbc') {
+        root = "database";
+        this.form.resourceClass = "";
+        this.form.parameters.port = '3306'
+      } else if (val === 'wmi') {
+        this.form.resourceClass = "windows";
         this.form.parameters.port = '3306'
       } else {
         this.form.parameters.port = null
       }
+      this.root = root;
     },
     openTest() {
       const name = protocol2Name[this.form.protocol];

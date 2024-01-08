@@ -179,12 +179,17 @@
 
         <!-- 下标（文字）颜色 -->
         <el-tooltip content="下标颜色" placement="bottom">
-          <el-color-picker
+          <hite-color-picker
+            v-model="toolConfig.labelColor"
+            @change="activeChangeColor"
+            class="topo-color-picker"
+          />
+          <!-- <el-color-picker
             class="color-picker"
             v-model="toolConfig.labelColor"
             @change="activeChangeColor"
             show-alpha
-          ></el-color-picker>
+          ></el-color-picker> -->
         </el-tooltip>
       </fragment>
 
@@ -331,7 +336,7 @@
       <el-tooltip content="图元下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <div class="topo-tools-align-type-style">
+            <!-- <div class="topo-tools-align-type-style">
               <p
                 v-for="item in nodeLabelTypes"
                 @click="clickToolItem('nodeLabel', item.value)"
@@ -339,7 +344,21 @@
               >
                 <span class="label">{{ item.label }}</span>
               </p>
-            </div>
+            </div> -->
+
+            <hite-select
+              v-model="toolConfig.nodeLabelType"
+              collapse-tags
+              multiple
+              @change="clickToolItem('nodeLabel')"
+            >
+              <el-option
+                v-for="item in nodeLabelOptions"
+                :key="item.value"
+                :value="item.value"
+                :label="item.label"
+              ></el-option>
+            </hite-select>
             <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
           </el-popover>
         </span>
@@ -449,7 +468,7 @@
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
-import { alignOptions, layoutOptions } from "../constant";
+import { alignOptions, layoutOptions, nodeLabelOptions } from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
 export default {
   name: "TopoTool",
@@ -502,12 +521,7 @@ export default {
           level: 5,
         },
       ],
-      nodeLabelTypes: [
-        { value: "none", label: "不显示" },
-        { value: "label", label: "图元名称" },
-        { value: "meta", label: "资源名称" },
-        { value: "ip", label: "IP地址" },
-      ],
+      nodeLabelOptions,
       linkLabelTypes: [
         { value: "none", label: "不显示" },
         { value: "label", label: "链路名称" },
@@ -539,7 +553,7 @@ export default {
     topoConfig(newVal) {
       this.toolConfig = newVal;
       if (Number(newVal.alarmLevel) === 0) {
-        this.alarmLevelRadio = newVal.alarmLevel;
+        this.alarmLevelRadio = 0;
         this.alarmLevelSlider = 1;
       } else {
         this.alarmLevelRadio = 1;
@@ -642,8 +656,11 @@ export default {
     },
 
     alarmLevelChange(val) {
-      this.toolConfig.alarmLevel = val;
-
+      if (this.alarmLevelRadio === 0) {
+        this.toolConfig.alarmLevel = 0;
+      } else {
+        this.toolConfig.alarmLevel = val;
+      }
       if (val === 1) {
         this.alarmLevelSlider = 1;
       }
@@ -915,7 +932,7 @@ export default {
       position: relative;
       display: inline-block;
       width: 25%;
-      height: 7px;
+      height: 8px;
       &:after {
         content: "";
         display: block;
@@ -923,7 +940,7 @@ export default {
         height: 8px;
         background-color: #eee;
         position: absolute;
-        top: -1px;
+        top: 0px;
         right: -3px;
         border-radius: 50%;
         z-index: 1;
@@ -946,6 +963,7 @@ export default {
 
     .urgency {
       position: absolute;
+
       top: 8px;
       right: -40px;
       background-color: #f84040;
@@ -961,9 +979,14 @@ export default {
       top: 7px;
       width: 25%;
       background: #e5e7ec;
-      height: 7px;
+      height: 8px;
       border-radius: 4px;
     }
   }
+}
+.topo-color-picker {
+  margin-left: 6px;
+  position: relative;
+  top: 8px;
 }
 </style>

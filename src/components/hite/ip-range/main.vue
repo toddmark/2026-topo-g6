@@ -13,7 +13,7 @@
     <el-input ref="reference" type="text" class="input-box" readonly v-if="showText">
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
-          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end">
+          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
             <div class="append-icon">
               <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
             </div>
@@ -21,17 +21,20 @@
             <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
               <div class="dropdown-menu-main">
                 <div class="dropdown-menu-main-header">
-                  <hite-radio-group v-model="add.mode" :type="'button'"
-                    :options="options"></hite-radio-group>
-                  <hite-button @click="confirmAdd" type="primary" size="mini">确定</hite-button>
+                  <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
+                    <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
+                      <span class="tab-label" slot="label">{{ opt.label }}</span>
+                    </el-tab-pane>
+                  </el-tabs>
+                  <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
                 </div>
                 <div class="dropdown-menu-main-body">
-                  <hite-ip ref="begin" v-model="add.begin" @enter="enterClick"></hite-ip>
+                  <hite-ip ref="begin" v-model="add.begin"></hite-ip>
                   <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
-                  <hite-radio-group v-model="add.end" type="button" v-if="add.mode == 'subnet'"
+                  <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                       :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
                   <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'" @enter="enterClick"></hite-ip>
+                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
                 </div>
               </div>
             </el-dropdown-menu>
@@ -39,7 +42,7 @@
         <!-- </div> -->
       </template>
     </el-input>
-    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end">
+    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
       <div class="dropdown-icon">
         <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
       </div>
@@ -47,14 +50,17 @@
       <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
         <div class="dropdown-menu-main">
           <div class="dropdown-menu-main-header">
-            <hite-radio-group v-model="add.mode" :type="'button'"
-              :options="options"></hite-radio-group>
-            <hite-button @click="confirmAdd" type="primary" size="mini">确定</hite-button>
+            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleTabClick">
+              <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
+                <span class="tab-label" slot="label">{{ opt.label }}</span>
+              </el-tab-pane>
+            </el-tabs>
+            <hite-button @click="confirmAdd" type="text" size="mini">确定</hite-button>
           </div>
           <div class="dropdown-menu-main-body">
             <hite-ip ref="begin" v-model="add.begin"></hite-ip>
             <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
-            <hite-radio-group v-model="add.end" type="button" v-if="add.mode == 'subnet'"
+            <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                 :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
             <span class="ip-split" v-if="add.mode == 'range'">-</span>
             <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
@@ -132,11 +138,15 @@ export default {
       add: {
         begin: "",
         end: end,
-        mode: this.defaultMode
+        mode: this.defaultMode,
+        // 记录上次选择的mode
+        lastSelectedMode: this.defaultMode,
       },
       options: options,
       inputWidth: 0,
       initialInputHeight: 0,
+      // tabs是否展示过
+      ifHasBeenShown: false,
     }
   },
   created() {
@@ -285,6 +295,36 @@ export default {
     enterClick(event){
       this.confirmAdd();
     },
+    handleModeTabClick() {
+      // 重复点击同一个tab，不会触发重新渲染
+      if (this.add.lastSelectedMode === this.add.mode) return;
+
+      this.add.lastSelectedMode = this.add.mode;
+      // // 目的是利用再显示重新渲染dropdown的位置
+      this.$refs.drop.hide();
+      setTimeout(() => {
+        this.$refs.drop.show();
+      }, 200);
+    },
+    handleEnterKeyDown(e) {
+      const key = e.keyCode
+      
+      // keycode of enter key
+      if (key === 13) {
+        this.confirmAdd();
+      }
+    },
+    handleDDVisibleChange(val) {
+      this.ifHasBeenShown = true;
+      // 显示时监听按下enter，隐藏时移除
+      if (val) {
+        this._handleEnterKeyDown = this.handleEnterKeyDown.bind(this);
+        document.addEventListener("keydown", this._handleEnterKeyDown);
+      } else {
+        document.removeEventListener("keydown", this._handleEnterKeyDown);
+        this._handleEnterKeyDown = null;
+      }
+    },
   }
 };
 </script>
@@ -348,30 +388,103 @@ export default {
 .ip-range-dropdown-menu {
   background: var(--el-dialog__body-bg);
   border: 1px solid var(--el-collapse-item-border-color);
+  padding-top: 0;
+  padding-bottom: 0;
   .dropdown-menu-main {
-    padding: 8px 20px;
-    min-width: 300px;
+    padding-bottom: 10px;
+    // min-width: 300px;
+    min-width: 216px;
     .dropdown-menu-main-header {
-      display: flex;
-      justify-content: space-between;
+      position: relative;
+      .dropdown-menu-main-cfm-btn {
+        position: absolute;
+        right: 0;
+        top: 0;
+        border: none;
+        padding: 6px 8px 2px 0;
+      }
     }
     .dropdown-menu-main-body {
       display: flex;
-      width: 100%;
-      margin-top: 8px;
+      margin: 10px 8px 0;
+      font-size: 14px;
       .ips-wrapper {
-        width: 180px;
+        width: 168px;
+        padding: 0 10px;
+        font-size: 14px;
       }
       .ip-split {
-        font-size: 8px;
+        font-size: 14px;
         height: 32px;
         line-height: 32px;
         margin-left: 4px;
         margin-right: 4px;
+        color: var(--ip-range-split-color);
       }
     }
   }
 }
+
+::v-deep {
+  .dropdown-menu-main-header-tabs {
+    padding-top: 6px;
+    &.el-tabs.el-tabs--top .el-tabs__header {
+      margin-bottom: 0;
+      .el-tabs__nav-scroll {
+        padding: 0 44px 0 8px;
+        .el-tabs__nav {
+          padding-bottom: 2px;
+          .el-tabs__item {
+            height: 22px;
+            line-height: 22px;
+            padding: 0;
+            .tab-label {
+              padding: 0 8px;
+              user-select: none;;
+            }
+          }
+        }
+      }
+    }
+
+    .dropdown-menu-main-cfm-btn {
+      font-size: 14px;
+    }
+  }
+
+  .dropdown-menu-main-cfm-btn {
+    & > span {
+      display: inline-block;
+      height: 22px;
+      line-height: 22px;
+      color: #39ADFF;
+    }
+  }
+
+  
+  .ips-wrapper {
+    .native-input {
+      height: 30px;
+    }
+    .dot {
+      height: 30px !important;
+    }
+  }
+
+  .ip-radio-group {
+    .el-radio-button .el-radio-button__inner {
+      padding: 0 5px;
+      color: var(--basic-font-color);
+      background-color: var(--basic-bg-color);
+      border-color: var(--basic-border-color);
+    }
+    .el-radio-button__orig-radio:checked + .el-radio-button__inner {
+      color: #39ADFF;
+      border-color: #39ADFF;
+    }
+  }
+}
+
 </style>
 <style lang="scss">
 .ip-range-dropdown-menu {
