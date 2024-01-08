@@ -1,17 +1,24 @@
 <template>
   <div class="hite-color-picker-container">
+    <div
+      :style="`background-color:${colors};`"
+      slot="reference"
+      class="color-eye readonly"
+      v-if="readonly"
+    ></div>
     <el-popover
       placement="bottom"
       :visible-arrow="false"
       trigger="click"
       popper-class="hite-color-picker-popper"
+      v-else
     >
       <Swatches
         class="hite-color-picker"
         :value="colors"
         @input="changeColor"
       />
-      <hite-input class="hite-color-picker-input" v-model="colors" :readonly="readonly" />
+      <hite-input class="hite-color-picker-input" v-model="colors" />
       <div
         :style="`background-color:${colors};`"
         slot="reference"
@@ -63,9 +70,6 @@ export default {
 
   methods: {
     changeColor(val) {
-      if(this.readonly) {
-        return
-      }
       this.colors = val.hex;
     },
   },
@@ -80,6 +84,9 @@ export default {
     height: 18px;
     background: #fff;
     border-radius: 4px;
+    &.readonly {
+      cursor: default;
+    }
   }
 }
 .hite-color-picker-popper {
