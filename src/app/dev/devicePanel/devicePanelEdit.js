@@ -28,7 +28,7 @@ export default {
         resourceIds: '',
         remark: '',
         showType: 3,
-        fontColor: '#FFFFFF',
+        fontColor: null,
         width: 400,
         height: 400,
         shardPercent: 50,
@@ -490,6 +490,9 @@ export default {
     },
     manufacturerChange() {
       this.form.model = ''
+    },
+    activeChangeColor(val) {
+      this.repaitG6()
     }
   },
 };

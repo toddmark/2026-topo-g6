@@ -137,7 +137,11 @@
                 <div class="bar-item">
                   <span class="item-label">标注颜色</span>
                   <div class="item-content">
-                    <hite-select v-model="form.fontColor" :options="fontColorOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                    <hite-color-picker
+                      v-model="form.fontColor"
+                      @change="activeChangeColor"
+                      class="color-picker"
+                    />
                   </div>
                 </div>
                 <div class="bar-item">
