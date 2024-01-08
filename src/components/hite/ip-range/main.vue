@@ -55,7 +55,7 @@
                 <span class="tab-label" slot="label">{{ opt.label }}</span>
               </el-tab-pane>
             </el-tabs>
-            <hite-button @click="confirmAdd" type="text" size="mini">确定</hite-button>
+            <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
           </div>
           <div class="dropdown-menu-main-body">
             <hite-ip ref="begin" v-model="add.begin"></hite-ip>
