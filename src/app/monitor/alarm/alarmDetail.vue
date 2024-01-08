@@ -3,14 +3,14 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="popConfirmAlarm"
-          >留言</hite-button
-        >
         <hite-button
           type="primary"
           @click="recoverAlarm"
           v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
+        >
+        <hite-button type="primary" @click="popConfirmAlarm"
+          >留言</hite-button
         >
       </div>
       <section class="main-content">
