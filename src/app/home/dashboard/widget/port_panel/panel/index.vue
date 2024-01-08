@@ -640,36 +640,42 @@
         for(let i = 0; i < electricDataLen; i++) {
           const electricItem = electricData[i]
           let img = 'wd-port-panel-electric-working'
-          if(electricItem.ifAdminStatus == 2) { // 关闭
+          if(electricItem.ifAdminStatus == 1) { // 启用
+            if(electricItem.ifOperStatus == 1) { // 连接
+              img = 'wd-port-panel-electric-working'
+            } else if(electricItem.ifOperStatus == 2) { // 未连接
+              img = 'wd-port-panel-electric-notWorking'
+            }
+          } else if(electricItem.ifAdminStatus == 2) { // 禁用
             img = 'wd-port-panel-electric-shutDown'
-          } else if(electricItem.ifOperStatus == 1) { // 工作
-            img = 'wd-port-panel-electric-working'
-          } else if(electricItem.ifOperStatus == 2) { // 非工作
-            img = 'wd-port-panel-electric-notWorking'
           }
           this.htmlData.push({...electricItem, img: img, key:electricItem.id + randomName(6), typeKey: 1})
         }
         for(let i = 0; i < opticalDataLen; i++) {
           const opticalItem = opticalData[i]
           let img = 'wd-port-panel-optical-working'
-          if(opticalItem.ifAdminStatus == 2) { // 关闭
+          if(electricItem.ifAdminStatus == 1) { // 启用
+            if(electricItem.ifOperStatus == 1) { // 连接
+              img = 'wd-port-panel-optical-working'
+            } else if(electricItem.ifOperStatus == 2) { // 未连接
+              img = 'wd-port-panel-optical-notWorking'
+            }
+          } else if(electricItem.ifAdminStatus == 2) { // 禁用
             img = 'wd-port-panel-optical-shutDown'
-          } else if(opticalItem.ifOperStatus == 1) { // 工作
-            img = 'wd-port-panel-optical-working'
-          } else if(opticalItem.ifOperStatus == 2) { // 非工作
-            img = 'wd-port-panel-optical-notWorking'
           }
           this.htmlData.push({...opticalItem, img: img, key:opticalItem.id + randomName(6), typeKey: 2})
         }
         for(let i = 0; i < hybridDataLen; i++) {
           const hybridItem = hybridData[i]
-          let img = 'wd-port-panel-hybrid-working'
-          if(hybridItem.ifAdminStatus == 2) { // 关闭
+          let img = hybridItem.type == '电口'? 'wd-port-panel-hybrid-electric-working': 'wd-port-panel-hybrid-optical-working'
+          if(electricItem.ifAdminStatus == 1) { // 启用
+            if(electricItem.ifOperStatus == 1) { // 连接
+              hybridItem.type == '电口'? 'wd-port-panel-hybrid-electric-working': 'wd-port-panel-hybrid-optical-working'
+            } else if(electricItem.ifOperStatus == 2) { // 未连接
+              img = 'wd-port-panel-hybrid-notWorking'
+            }
+          } else if(electricItem.ifAdminStatus == 2) { // 禁用
             img = 'wd-port-panel-hybrid-shutDown'
-          } else if(hybridItem.ifOperStatus == 1) { // 工作
-            img = 'wd-port-panel-hybrid-working'
-          } else if(hybridItem.ifOperStatus == 2) { // 非工作
-            img = 'wd-port-panel-hybrid-notWorking'
           }
           this.htmlData.push({...hybridItem, img: img, key:hybridItem.id + randomName(6), typeKey: 3})
         }
