@@ -14,7 +14,7 @@ export default {
         resourceIdList: [],
         ipList: []
       },
-      readonlyList: ["label","title","description","resourceType","categoryList"]
+      readonlyList: ["label","title","description","resourceType","categoryList","ipList","resourceIdList"]
     }
   },
   mounted() {

@@ -82,7 +82,7 @@ let rules = [
     title: "海得工业网管智能软件监测报告",
     description: "",
     resourceType: "all",
-    categoryList: [],
+    categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
     resourceIdList: [],
     ipList: [],
     status: "1",
@@ -94,10 +94,10 @@ let rules = [
     label: "规则2",
     title: "海得工业网管智能软件监测报告",
     description: "",
-    resourceType: "all",
-    categoryList: [],
-    resourceIdList: [],
-    ipList: [],
+    resourceType: "custom",
+    categoryList: ["broadcast_suppression","topology","resource"],
+    resourceIdList: [6635,6652],
+    ipList: ['192.168.200.1-192.168.200.255', '192.168.100.1/16', '192.168.0.1'],
     status: "1",
     flag: "1",
     createdTime: "2024-01-03 10:00:00"
@@ -108,7 +108,7 @@ let rules = [
     title: "海得工业网管智能软件监测报告",
     description: "",
     resourceType: "all",
-    categoryList: [],
+    categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
     resourceIdList: [],
     ipList: [],
     status: "2",
@@ -121,7 +121,7 @@ let rules = [
     title: "海得工业网管智能软件监测报告",
     description: "",
     resourceType: "all",
-    categoryList: [],
+    categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
     resourceIdList: [],
     ipList: [],
     status: "2",
@@ -141,7 +141,9 @@ Mock.mock(ruleUrl + '/list', 'post', function () {
 
 Mock.mock(RegExp(ruleUrl + '/\\d+'), 'get', function (options) {
   const id = parseInt(RegExp('rule/(\\d+)$').exec(options.url)[1]);
-  return success(rules.find(rule => rule.id === id));
+  let rule = rules.find(rule => rule.id === id);
+  console.info(rule);
+  return success(rule);
 });
 
 Mock.mock(ruleUrl, 'post', function (options) {
@@ -150,6 +152,7 @@ Mock.mock(ruleUrl, 'post', function (options) {
   newRule.id = index;
   newRule.status = "1";
   rules.push(newRule);
+  console.info(newRule);
   return success(newRule.id);
 });
 
@@ -157,12 +160,14 @@ Mock.mock(ruleUrl, 'put', function (options) {
   let editRule = JSON.parse(options.body);
   let oldRule = rules.find(rule => rule.id === editRule.id);
   Object.assign(oldRule, editRule);
+  console.info(oldRule);
   return success();
 });
 
 Mock.mock(ruleUrl, 'delete', function (options) {
   const ids = JSON.parse(options.body);
   rules = rules.filter(rule => !ids.includes(rule.id));
+  console.info(rules);
   return success({
     fail: 0,
     success: ids.length,
@@ -174,6 +179,7 @@ Mock.mock(RegExp(ruleUrl + '/exec/\\d+'), 'put', function (options) {
   const id = parseInt(RegExp('/exec/(\\d+)$').exec(options.url)[1]);
   let oldRule = rules.find(rule => rule.id === id);
   oldRule.status = "2";
+  console.info(oldRule);
   setTimeout(() => oldRule.status = "1", 10000);
   return success();
 });
