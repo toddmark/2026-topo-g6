@@ -6,7 +6,7 @@
       </div>
       <section class="main-content">
         <div class="title">{{ label }}</div>
-        <div class="content" v-html="content"></div>
+        <div class="content" v-html="originalContent"></div>
         <div class="tags" v-if="tags && tags.length">
           <div class="tags-label">标签：</div>
           <div class="tags-list">

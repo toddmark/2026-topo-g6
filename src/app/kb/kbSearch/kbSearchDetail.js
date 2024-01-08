@@ -6,7 +6,7 @@ export default {
   data() {
     return {
       label: "",
-      content: "",
+      originalContent: "",
       tags: "",
     };
   },
@@ -25,12 +25,12 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             const data = getObject(res.data);
-            const { label, content } = data;
+            const { label, originalContent } = data;
             // tags为string，逗号拼接tag name
             const tags = typeof data.tags === "string" && data.tags.length ? data.tags.split(",") : [];
             
             this.label = label;
-            this.content = content || "";
+            this.originalContent = originalContent || "";
             this.tags = tags;
           } else {
             // this.$message.error(res.message);
