@@ -142,6 +142,12 @@
               <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
             </hite-form-item>
           </hite-row>
+          <hite-row>
+            <hite-form-item label="描述" prop="description">
+              <hite-input v-model="samplingForm.description" maxlength="255" type="textarea" :rows="3"
+                placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="samplingDialogLoading" element-loading-text=" " element-loading-spinner=" ">
@@ -177,6 +183,12 @@
           <hite-row>
             <hite-form-item label="管理IP" prop="ip" key="ip">
               <hite-ip-range v-model="trapReceiveForm.ip" :multiple="true"></hite-ip-range>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="描述" prop="description">
+              <hite-input v-model="trapReceiveForm.description" maxlength="255" type="textarea" :rows="3"
+                placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
         </hite-form>
@@ -294,6 +306,12 @@
                 @change="changeCondition"
                 :data="syslogReceiveForm.conditions"
               />
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="描述" prop="description">
+              <hite-input v-model="syslogReceiveForm.description" maxlength="255" type="textarea" :rows="3"
+                placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
         </hite-form>

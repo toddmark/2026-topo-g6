@@ -117,6 +117,7 @@ export default {
         validity: 31,
         port: [],
         ip: [],
+        description: "",
       },
       trapReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
@@ -138,6 +139,7 @@ export default {
         // 类型默认全部勾选
         type: syslogType.map((item, index) => index.toString()),
         conditions: [],
+        description: "",
       },
       syslogReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
