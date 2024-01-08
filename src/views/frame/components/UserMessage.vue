@@ -159,8 +159,7 @@ export default {
     loadTotal() {
       userService.getMessageCount().then(res => {
         if (res.status == 200) {
-          // this.count = res.data;
-          this.count = 200;
+          this.count = res.data;
         } else {
           console.log(res);
         }
