@@ -176,6 +176,11 @@ export default {
         }
       });
     },
+    goAdd() {
+      this.$toPage({
+        name: 'trapSettingAdd'
+      })
+    },
     changeOidOptions(param) {
       if(param != null && param.length > 0) {
         param.forEach(p => {
