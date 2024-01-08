@@ -30,10 +30,10 @@ export default {
         operation:{
           width: 80,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.trapRecognizeEdit, hide: true, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "edit", act: this.trapRecognizeEdit, validate:(row, index)=>{
               return row.flag == "1";
             }},
-            {name: "del", label: "删除", icon: "delete", act: this.delTrapRecognize, hide: true, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", act: this.delTrapRecognize, validate:(row, index)=>{
               return row.flag == "1";
             }}
           ]
@@ -57,10 +57,10 @@ export default {
         operation:{
           width: 80,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.trapRecognizeEdit, hide: true, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "edit", act: this.trapRecognizeEdit, validate:(row, index)=>{
               return row.flag == "1";
             }},
-            {name: "del", label: "删除", icon: "delete", act: this.delTrapRecognize, hide: true, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", act: this.delTrapRecognize, validate:(row, index)=>{
               return row.flag == "1";
             }}
           ]
