@@ -23,17 +23,17 @@
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
-                        :readonly="preview"
+                        :readonly="ifDetailMode"
                       ></hite-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="采集器进广播包(pps)">
                       <el-input-number
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         controls-position="right"
                         v-model="form.collectorInPkt"
-                        :readonly="preview"
+                        :readonly="ifDetailMode"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
@@ -46,7 +46,7 @@
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.inPkt"
                       ></el-input-number>
                     </hite-form-item>
@@ -60,7 +60,7 @@
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.outPkt"
                       ></el-input-number>
                     </hite-form-item>
@@ -74,7 +74,7 @@
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.inDiscard"
                       ></el-input-number>
                     </hite-form-item>
@@ -88,7 +88,7 @@
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.outDiscard"
                       ></el-input-number>
                     </hite-form-item>
@@ -102,7 +102,7 @@
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.cpu"
                       ></el-input-number>
                     </hite-form-item>
@@ -110,7 +110,7 @@
                   <el-col :span="12">
                     <hite-form-item label="设备联通状态">
                       <el-checkbox
-                        :disabled="true || preview"
+                        :disabled="true"
                         v-model="form.connectedEnable"
                       ></el-checkbox>
                     </hite-form-item>
@@ -122,9 +122,13 @@
               <main class="content">
                 <el-row>
                   <el-col :span="24">
-                    <hite-form-item label="监测点">
+                    <hite-form-item label="监测点" class="storm-table-top">
                       <span class="detect-info">设备: {{ this.device }}</span>
                       <span class="detect-info">端口: {{ this.port }}</span>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="24">
+                    <hite-form-item label="">
                       <div class="static-table-container">
                         <el-table
                           class="static-table-wrapper"
@@ -135,6 +139,7 @@
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
                           :span-method="objectSpanMethod"
+                          border
                         >
                           <el-table-column
                             prop="resourceLabel"
@@ -252,7 +257,6 @@ export default {
         stormNodeConfigList: [],
         collectorCount: 0,
       },
-      preview: false,
       stormDetect: 0,
       linksTable: [],
       status,
@@ -271,6 +275,18 @@ export default {
         enableDevice.length *
         (inPkt + outPkt + inDiscard + outDiscard + cpu + 1 + 1)
       );
+    },
+    // 是否是新增模式
+    ifAddMode() {
+      return this.$route.name.includes("Add");
+    },
+    // 是否是编辑模式
+    ifEditMode() {
+      return this.$route.name.includes("Edit");
+    },
+    // 是否是详情只读模式
+    ifDetailMode() {
+      return this.$route.name.includes("Detail");
     },
   },
 
@@ -346,5 +362,16 @@ export default {
 }
 .error-storm-text {
   color: #e52626;
+}
+
+.storm-table-top {
+  ::v-deep .el-form-item__content {
+    border: 1px solid var(--header-row-class-name-border-color);
+    border-bottom: none;
+    position: relative;
+    top: 5px;
+    padding-left: 15px;
+    padding-top: 2px;
+  }
 }
 </style>
