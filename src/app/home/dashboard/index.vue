@@ -21,22 +21,42 @@
       <div slot="rightside"  class="rightsideBody">
         <div class="action-box-view-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
-            <div class="img-icon" title="编辑" @click="editDashboard">
+            <!-- <div class="img-icon" title="编辑" @click="editDashboard">
               <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe68a;</i>
-            </div>
+            </div> -->
+            <el-tooltip content="编辑" placement="bottom">
+              <span @click="editDashboard" class="tools-item">
+                <hite-svg-theme icon="#icon-bianji" />
+              </span>
+            </el-tooltip>
           </div>
         </div>
         <div class="action-box-edit-wrapper" v-else-if="state === 'edit' && dashboardList && dashboardList.length > 0">
           <div class="action-box">
-            <div class="img-icon" title="返回" @click="goback">
+            <!-- <div class="img-icon" title="返回" @click="goback">
               <svg-icon icon-class="backup" style="width: 22px; height: 22px;" class-name="backup" />
-            </div>
-            <div class="img-icon" title="保存" @click="save">
+            </div> -->
+            <el-tooltip content="返回" placement="bottom">
+              <span @click="goback" class="tools-item">
+                <hite-svg-theme icon="#icon-tuichubianji" />
+              </span>
+            </el-tooltip>
+            <!-- <div class="img-icon" title="保存" @click="save">
               <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe67f;</i>
-            </div>
-            <div class="img-icon" title="添加面板" @click="addWidget">
+            </div> -->
+            <el-tooltip content="保存" placement="bottom">
+              <span @click="save" class="tools-item">
+                <hite-svg-theme icon="#icon-baocun" />
+              </span>
+            </el-tooltip>
+            <!-- <div class="img-icon" title="添加面板" @click="addWidget">
               <svg-icon icon-class="add-widget" style="width: 22px; height: 22px;" class-name="add-widget" />
-            </div>
+            </div> -->
+            <el-tooltip content="添加面板" placement="bottom">
+              <span @click="addWidget" class="tools-item">
+                <hite-svg-theme icon="#icon-add-widget" />
+              </span>
+            </el-tooltip>
           </div>
         </div>
         <div class="main-context" ref="mainContext">
@@ -226,8 +246,8 @@
         position: relative;
         z-index: 9999;
         .action-box {
-          height: 48px;
-          line-height: 48px;
+          height: 40px;
+          line-height: 40px;
           justify-content: flex-start;
           align-items: center;
           display: none;
@@ -237,6 +257,20 @@
           padding-left: 8px;
           .el-button {
             height: 32px;
+          }
+          .tools-item {
+            display: inline-block;
+            margin-left: 4px;
+            margin-right: 4px;
+            width: 26px;
+            height: 26px;
+            transition: all 0.2s;
+            text-align: center;
+            line-height: 26px;
+            &:hover {
+              cursor: pointer;
+              transform: scale(1.5);
+            }
           }
         }
         &:hover {
@@ -261,8 +295,8 @@
         }
       }
       .action-box-edit-wrapper {
-        height: 48px;
-        line-height: 48px;
+        height: 40px;
+        line-height: 40px;
         .action-box {
           display: flex;
           justify-content: flex-start;
@@ -290,6 +324,20 @@
             cursor: pointer;
             &:first-of-type {
               margin-left: 16px;
+            }
+          }
+          .tools-item {
+            display: inline-block;
+            margin-left: 4px;
+            margin-right: 4px;
+            width: 26px;
+            height: 26px;
+            transition: all 0.2s;
+            text-align: center;
+            line-height: 26px;
+            &:hover {
+              cursor: pointer;
+              transform: scale(1.5);
             }
           }
         }
