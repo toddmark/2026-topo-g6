@@ -7,7 +7,7 @@
         v-if="codeList && codeList.length > 0">确认</a> -->
     </div>
     <form ref="fileform" style="display: none">
-      <input type="file" ref="fileInput" accept=".svg, .png, .ico" @change="uploaded" />
+      <input type="file" ref="fileInput" :accept="accept" @change="uploaded" />
     </form>
     <div class="main">
       <div class="main-pic">
@@ -46,6 +46,7 @@
 </template>
 <script>
 import iconService from "@/api/icon/iconService.js";
+const defaultAccept = [".svg", ".png"];
 
 export default {
   model: {
@@ -57,6 +58,10 @@ export default {
     imgSize: {
       type: Number,
       default: 56,
+    },
+    acceptList: {
+      type: Array,
+      default: () => ([...defaultAccept]),
     },
     wh: {
       type: Number,
@@ -98,7 +103,10 @@ export default {
       const hasIcon = Boolean(icon);
       
       return { normal, ["img-cover-box--has-icon"]: hasIcon };
-    }
+    },
+    accept() {
+      return this.acceptList.join(", ");
+    },
   },
   data() {
     return {
@@ -148,7 +156,10 @@ export default {
     uploaded(e) {
       const file = e.target.files[0];
       if (file) {
-        if(!(this.__ends(file.name,".svg") || this.__ends(file.name,".png"))){
+        const { acceptList } = this;
+        const ifAcceptFileType = acceptList.some((suffix) => this.__ends(file.name, suffix));
+        
+        if (!ifAcceptFileType) {
           this.$message({
             message: "文件格式不正确，请重新上传！",
             type: "warning",

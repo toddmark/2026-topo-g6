@@ -102,12 +102,12 @@
                     <el-col :span="12">
                       <hite-form-item label="系统LOGO" prop="systemLogo">
                         <div class="avater">
-                          <img-setting ref="systemLogoImgSetting" v-model="form.systemLogo" category="product.logo" :imgSize="24" :disabled="!edite">
+                          <img-setting ref="systemLogoImgSetting" v-model="form.systemLogo" category="product.logo" auto-commit :imgSize="24" :disabled="!edite">
                             <template #blank>
                               <i class="iconfont iconfont-add">&#xe623;</i>
                             </template>
                           </img-setting>
-                          <div class="avater-word" v-if="form.systemLogo == '' && edite">
+                          <div class="avater-word" v-if="edite">
                             <span>建议大小：40x40</span>
                           </div>
                         </div>
@@ -116,12 +116,12 @@
                     <el-col :span="12">
                       <hite-form-item label="浏览器LOGO" prop="systemFavicon">
                         <div class="avater">
-                          <img-setting ref="systemFaviconImgSetting" v-model="form.systemFavicon" category="product.favicon" :imgSize="24" :disabled="!edite">
+                          <img-setting ref="systemFaviconImgSetting" v-model="form.systemFavicon" :acceptList="['.ico']" category="product.favicon" auto-commit :imgSize="24" :disabled="!edite">
                             <template #blank>
                               <i class="iconfont iconfont-add">&#xe623;</i>
                             </template>
                           </img-setting>
-                          <div class="avater-word" v-if="form.systemFavicon == '' && edite">
+                          <div class="avater-word" v-if="edite">
                             <span>建议大小：32x32，仅支持ico格式</span>
                           </div>
                         </div>

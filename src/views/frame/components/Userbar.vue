@@ -13,7 +13,7 @@
         </div>
       </div>
       <el-dropdown>
-        <span class="el-dropdown-link" style="padding: 3px; cursor: pointer;">
+        <span class="el-dropdown-link" style="padding-left: 6px; padding-right: 3px; cursor: pointer;">
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
@@ -282,10 +282,14 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
         password: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' },
+          {
+            pattern: /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@#$%^&*()_+!-]).{6,20}$/,
+            message: "密码应当为字母(区分大小写)+数字+特殊字符组合的6-20位",
+          }
         ],
         confirmPwd: [
-          { required: true, trigger: 'blur', validator: checkConfirmPwd }
+          { required: true, trigger: 'blur', validator: checkConfirmPwd },
         ],
       },
       dialogResetPasswordVisible: false,
@@ -469,7 +473,7 @@ export default {
   position:absolute;
   right: 2px;
   top: 6px;
-  width: 160px;
+  width: 162px;
   display: flex;
   justify-content:space-between;
   align-items: center;
@@ -493,7 +497,6 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 18px;
   }
   .avatar-wraper {
     padding: 0 2px;

@@ -22,26 +22,35 @@
       <div class="msg-body">
         <template v-if="list && list.length > 0">
           <div class="notice-message" v-for="(item, index) in list" :key="index">
-            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'" @click="() => clickAlarm(item)">
-              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
-              <div class="msg-content-text">
-                <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
-                <div><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'">
+              <div class="msg-content-row"  @click="() => clickAlarm(item)">
+                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
+                <div class="msg-content-text">
+                  <div><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
+                  <div><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+                </div>
               </div>
+              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
             </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'" @click="() => clickAlarm(item)">
-              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
-              <div class="msg-content-text">
-                <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-                <div><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'">
+              <div class="msg-content-row" @click="() => clickAlarm(item)">
+                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
+                <div class="msg-content-text">
+                  <div><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
+                  <div><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+                </div>
               </div>
+              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
             </div>
-            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'" @click="() => clickAlarm(item)">
-              <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
-              <div class="msg-content-text">
-                <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
-                <div><span class="content-label">通知消息：</span><span class="content-info">{{ item.title }}</span></div>
+            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
+              <div class="msg-content-row" @click="() => clickAlarm(item)">
+                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
+                <div class="msg-content-text">
+                  <div><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
+                  <div><span class="content-label">通知消息：</span><span class="content-info">{{ item.title }}</span></div>
+                </div>
               </div>
+              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
             </div>
           </div>
         </template>
@@ -150,7 +159,8 @@ export default {
     loadTotal() {
       userService.getMessageCount().then(res => {
         if (res.status == 200) {
-          this.count = res.data;
+          // this.count = res.data;
+          this.count = 200;
         } else {
           console.log(res);
         }
@@ -208,6 +218,19 @@ export default {
     goHomeMessage() {
       this.show = false;
       this.$toPage("message");
+    },
+    closeMsg(item) {
+      userService.readMessage(item.id).then(res => {
+        if (res.status == 200) {
+          this.loadTotal()
+        } else {
+          // this.$message.error("已读消息失败：" + res.message);
+          this.$errorTip("已读消息失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
     }
   },
   watch: {
@@ -290,32 +313,43 @@ export default {
           margin-bottom: 8px;
         }
         .msg-content {
-          display: flex;
-          justify-content: flex-start;
-          align-items: center;
           padding: 6px 20px;
           border-radius: 2px 2px 2px 2px;
-          cursor: pointer;
-          .msg-content-icon {
-            margin-right: 20px;
-            .message-icon {
-              width: 24px;
-              height: 24px;
+          position: relative;
+          .msg-content-row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            cursor: pointer;
+            .msg-content-icon {
+              margin-right: 20px;
+              .message-icon {
+                width: 24px;
+                height: 24px;
+              }
+            }
+            .msg-content-text {
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              line-height: 26px;
+              flex: 1;
+              overflow: hidden;
+              .content-label {
+                font-weight: 600;
+              }
+              .content-info {
+                word-wrap: break-word;
+              }
             }
           }
-          .msg-content-text {
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--basic-font-color);
-            line-height: 26px;
-            flex: 1;
-            overflow: hidden;
-            .content-label {
-              font-weight: 600;
-            }
-            .content-info {
-              word-wrap: break-word;
-            }
+          .msg-close {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            color: #39ADFF;
+            font-size: 12px;
+            cursor: pointer;
           }
         }
       }
