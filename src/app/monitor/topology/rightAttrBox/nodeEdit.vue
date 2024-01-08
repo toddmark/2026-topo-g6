@@ -19,7 +19,7 @@
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
           </span>
         </hite-form-item>
-        <hite-form-item label="图元下标" iStyle=".">
+        <!-- <hite-form-item label="图元下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -28,7 +28,12 @@
             :inactive-value="false"
             @change="updateNodeInfo"
           >
-          </hite-switch>
+          </hite-switch> -->
+          <hite-form-item label="图元下标" iStyle=".">
+            <hite-select v-model="form.config.nodeLabelType" collapse-tags multiple>
+              <el-option v-for="item in nodeLabelOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+            </hite-select>
+          </hite-form-item>
         </hite-form-item>
         <hite-form-item label="图元logo" iStyle=".">
           <img-setting
@@ -234,6 +239,7 @@ import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
+import { nodeLabelOptions } from "../constant";
 
 const RIGHT_MENU = [
   { id: 1, label: "实时告警" },
@@ -289,6 +295,7 @@ export default {
       virtualNodeDialog: false,
       rightMenuTreeData: JSON.parse(JSON.stringify(RIGHT_MENU)),
       tipInfoTreeData: [],
+      nodeLabelOptions,
     };
   },
 
@@ -326,6 +333,10 @@ export default {
         };
 
         const { config } = this.form;
+
+        if(!config.nodeLabelType) {
+          config.nodeLabelType = ["labelName"];
+        }
 
         // 处理示意图元
         if (config.virtualNode) {

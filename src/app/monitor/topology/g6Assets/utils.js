@@ -441,7 +441,7 @@ const Grid = {
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     appMain.style.background = "none";
     gridDiv.style.display = "block";
-    gridDiv.style.background =
+    gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
   },
   hide: () => {
