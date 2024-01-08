@@ -187,6 +187,7 @@
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
                           :span-method="objectSpanMethod"
+                          border
                         >
                           <el-table-column
                             prop="linkLabel"
@@ -802,7 +803,8 @@ export default {
 }
 .storm-table-top {
   ::v-deep .el-form-item__content {
-    border: 1px solid var(--basic-border-color);
+    border: 1px solid var(--header-row-class-name-border-color);
+    border-bottom: none;
     position: relative;
     top: 5px;
     padding-left: 15px;
