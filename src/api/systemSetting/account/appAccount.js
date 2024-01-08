@@ -79,6 +79,21 @@ const updateTrapInfo = (data) => {
   });
 }
 
+const getSamplingInfo = (appId) => {
+  return ssoRequest({
+    url: `api/v1/sso/app/account/config/sampling/${appId}`,
+    method: 'get',
+  });
+}
+
+const updateSamplingInfo = (data) => {
+  return ssoRequest({
+    url: `api/v1/sso/app/account/config/sampling`,
+    method: 'put',
+    data,
+  });
+}
+
 export default {
   page,
   get,
@@ -90,4 +105,6 @@ export default {
   updateSyslogInfo,
   getTrapInfo,
   updateTrapInfo,
+  getSamplingInfo,
+  updateSamplingInfo,
 }
