@@ -6,6 +6,7 @@
     :size="size"
     @change="changeHandle"
     :multiple="multiple"
+    :collapse-tags="collapseTags"
     :disabled="disabled"
     :clearable="clearable"
     :allow-create="allowCreate"
@@ -33,6 +34,10 @@ export default {
   name: "hite-select",
   props: {
     multiple: {
+      type: Boolean,
+      default: false,
+    },
+    collapseTags: {
       type: Boolean,
       default: false,
     },

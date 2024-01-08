@@ -9,12 +9,7 @@
       :graph="graph"
     />
     <div class="topo-graph">
-      <div
-        ref="mountNode"
-        class="mount-node"
-        id="mountNode"
-        :style="renderBackgroundImg()"
-      ></div>
+      <div ref="mountNode" class="mount-node" id="mountNode"></div>
     </div>
     <RightAttrBox
       ref="rightAttrBox"
@@ -560,6 +555,8 @@ export default {
         Grid.hide();
       }
 
+      this.renderBackgroundImg();
+
       // floatimg
       if (this.config.backgroundSet.floatImg) {
         this.renderFloatImg(this.config.backgroundSet.floatImg);
@@ -851,16 +848,31 @@ export default {
     },
 
     renderBackgroundImg() {
-      if (this.config.backgroundSet.usePureColor) {
-        return `background-color: ${this.config.backgroundSet.color};`;
-      } else if (this.config.backgroundSet.bgImg) {
-        const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
-        const { bgStyle, bgImg } = this.config.backgroundSet;
-        if (bgStyle || bgImg) {
-          this.$refs.mountNode.style = imgUrl + bgStyle;
-          return imgUrl + bgStyle;
-        } else {
-          return imgUrl;
+
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是排列关系而是树关系。
+      const currentMode = this.graph.getCurrentMode();
+
+      if (currentMode === "default") {
+        if (this.config.backgroundSet.usePureColor) {
+          this.$refs.mountNode.style = `background-color: ${this.config.backgroundSet.color};`;
+        } else if (this.config.backgroundSet.bgImg) {
+          const imgUrl = `background-image: url(ops/api/v1/icon/download/${this.config.backgroundSet.bgImg});`;
+          const { bgStyle, bgImg } = this.config.backgroundSet;
+          if (bgStyle || bgImg) {
+            this.$refs.mountNode.style = imgUrl + bgStyle;
+          }
+        }
+      } else {
+        // 编辑态
+        const currentBgStyle = this.$refs.mountNode.getAttribute("style");
+        this.$refs.mountNode.style = "";
+        const correctDOM = this.$refs.mountNode.firstChild;
+        const correctDOMStyle = correctDOM.getAttribute("style");
+        if (this.config.backgroundSet.usePureColor) {
+          correctDOM.setAttribute("style", correctDOMStyle + `background-color: ${this.config.backgroundSet.color};`);
+        } else if (this.config.backgroundSet.bgImg) {
+          // console.log("🚀 ~ renderBackgroundImg ~ correctDOMStyle:", correctDOMStyle)
+          correctDOM.setAttribute("style", correctDOMStyle + currentBgStyle);
         }
       }
     },
@@ -1118,5 +1130,9 @@ export default {
       }
     }
   }
+}
+.g6-grid-container {
+  background-position: center;
+  background-repeat: no-repeat;
 }
 </style>

@@ -26,7 +26,10 @@ import { Swatches } from "vue-color";
 import tinycolor from "tinycolor2";
 export default {
   name: "HiteColorPicker",
-
+  model: {
+    prop: ["value"],
+    event: ["change"],
+  },
   props: {
     value: {
       type: String,

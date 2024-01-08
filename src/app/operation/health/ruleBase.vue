@@ -49,6 +49,16 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row v-if="form.resourceType==='custom'" >
+                  <hite-form-item label="资源名称" prop="resourceIdList">
+                    <resource-picker v-model="form.resourceIdList" :multiple="true" :meta="'switch'" :readonly="isReadonly('resourceIdList')"></resource-picker>
+                  </hite-form-item>
+                </hite-row>
+                <hite-row v-if="form.resourceType==='custom'">
+                  <hite-form-item label="管理IP" prop="ipList">
+                    <hite-ip-range v-model="form.ipList" :multiple="true" :disabled="isReadonly('ipList')"></hite-ip-range>
+                  </hite-form-item>
+                </hite-row>
               </main>
             </hite-collapse-item>
           </hite-collapse>
