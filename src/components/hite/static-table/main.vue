@@ -52,7 +52,7 @@
               </hite-tooltip>
               <i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
-            <template slot-scope="scope">
+            <template slot-scope="scope" v-if="column.type != 'nest'">
               <template v-if="column.type === 'expand'">
                 <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
               </template>
@@ -83,9 +83,6 @@
               <span v-else-if="column.type === 'text'">
                 {{ getCellValue(scope.row, column.name) }}
               </span>
-              <!-- <span v-else-if="column.type === 'ip'">
-            <el-col>{{ getCellValue(scope.row, column.name) | ipFormate}}</el-col>
-          </span> -->
               <span v-else-if="column.type === 'input'">
                 <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
               </span>
@@ -94,6 +91,64 @@
                 column.metaTemplate)
               }}</span>
               <span v-else>{{ getCellValue(scope.row, column.name) }}</span>
+            </template>
+            <template v-if="column.type == 'nest'">
+              <template v-for="nestColumn in column.nestColumns">
+                <el-table-column :show-overflow-tooltip="nestColumn.type != 'input' && nestColumn.type != 'template'" :key="nestColumn.name"
+                  v-if="!nestColumn.hidden || (nestColumn.hidden && typeof nestColumn.hidden == 'function' && !nestColumn.hidden())"
+                  :sortable="nestColumn.sortable == 'auto' ? true : (nestColumn.sortable == false ? false : 'custom')" 
+                  :prop="nestColumn.name" :fixed="nestColumn.fixed" :width="nestColumn.widthFixed ? nestColumn.width : null"
+                  :min-width="(nestColumn.widthFixed ? 100 : nestColumn.width)" :type="nestColumn.type == 'expand' ? 'expand' : null"
+                  :class-name="(nestColumn.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''"
+                >
+                  <template slot="header">
+                    <hite-tooltip effect="dark" :content="nestColumn.label" :disabled="nestColumn.label == null || nestColumn.label == ''" placement="top-start">
+                      <span class="table-header-title">{{ nestColumn.label }}</span>
+                    </hite-tooltip>
+                    <i style="color: #F56C6C; margin-left: 4px;" v-if="nestColumn.isRequired">*</i>
+                  </template>
+                  <template slot-scope="nestScope">
+                    <template v-if="nestColumn.type === 'expand'">
+                      <slot name="expand" v-bind:row="nestScope.row" v-bind:column="nestColumn" v-bind:index="nestScope.rowIndex" />
+                    </template>
+                    <span v-if="nestColumn.type === Date || nestColumn.type === 'Date'">{{ showDate(getCellValue(nestScope.row,
+                      nestColumn.name),
+                      nestColumn) }}</span>
+                    <span v-else-if="nestColumn.type === 'enum'">
+                      <hite-enum :value="getCellValue(nestScope.row, nestColumn.name)" :enum="nestColumn.enum"
+                        :options="nestColumn.options"></hite-enum>
+                    </span>
+                    <span v-else-if="nestColumn.type === 'router'">
+                      <span class="router-link" @click="linkClick(nestScope.row, nestColumn)">{{ getCellValue(nestScope.row,
+                        nestColumn.name) }}</span>
+                    </span>
+                    <span v-else-if="nestColumn.type === 'template'" class="col-template" style="white-space: nowrap">
+                      <slot name="row" v-bind:row="nestScope.row" v-bind:column="nestColumn"
+                        v-bind:cell="getCellValue(nestScope.row, nestColumn.name)" v-bind:index="nestScope.rowIndex"></slot>
+                    </span>
+                    <span v-else-if="nestColumn.type === 'eval'">
+                      {{ evalCell(nestScope.row, nestScope.rowIndex, nestColumn.eval, nestScope) }}
+                    </span>
+                    <span v-else-if="nestColumn.type === 'html'">
+                      <span v-html="evalHtml(nestScope.row, nestColumn.html)"></span>
+                    </span>
+                    <template v-else-if="nestColumn.type === 'vue'">
+                      <span :id="nestColumn.name + nestScope.$index">{{ evalVue(nestScope.row, nestColumn, nestScope.$index) }}</span>
+                    </template>
+                    <span v-else-if="nestColumn.type === 'text'">
+                      {{ getCellValue(nestScope.row, nestColumn.name) }}
+                    </span>
+                    <span v-else-if="nestColumn.type === 'input'">
+                      <el-input :readonly="readonly" v-model="nestScope.row[nestColumn.name]"></el-input>
+                    </span>
+                    <span v-else-if="nestColumn.type === 'person'">{{ getPersonName(getCellValue(nestScope.row, nestColumn.name)) }}</span>
+                    <span v-else-if="nestColumn.type === 'meta'">{{ __getMetaLabel(getCellValue(nestScope.row, nestColumn.name),
+                      nestColumn.metaTemplate)
+                    }}</span>
+                    <span v-else>{{ getCellValue(nestScope.row, nestColumn.name) }}</span>
+                  </template>
+                </el-table-column>
+              </template>
             </template>
           </el-table-column>
         </template>
