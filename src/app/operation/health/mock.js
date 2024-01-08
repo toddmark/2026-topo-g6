@@ -1,11 +1,11 @@
 import Mock from 'mockjs';
 
 /**
- * 备忘后端需要预置的数据库记录：
- * menu(2)：healthReports、healthRules
+ * 备忘后端需要预置的数据库记录(已完成预置)：
+ * menu(2) ：healthReports(health:report:view)、healthRules(health:rule:view)
  * menu_action(5)：healthReports(del)、healthRules(add、del、edit、exec)
- * sso_permission(5): health:report:del、health:rule:add、health:rule:del、health:rule:edit、health:rule:exec
- * enum(3): health_rule_resource_type、health_rule_status、health_category
+ * sso_permission(5): health:report:view、health:report:del、health:rule:view、health:rule:add、health:rule:del、health:rule:edit、health:rule:exec
+ * enum(3): health_rule_resource_type、health_rule_status、health_category、health_category_item
  */
 
 function success(data) {
@@ -21,34 +21,92 @@ let reports = [
     id: 1,
     label: "规则1-2024/01/03",
     healthRuleLabel: "规则1",
-    score: 90,
-    createdTime: "2024-01-03 10:00:00",
+    score: 80,
+    reportTime: "2024-01-03 10:00:00",
     title: "海得工业网管智能软件监测报告",
-    resourceCount: 100,
-    issueCount: 3,
-    groupScores: [100, 100, 80, 50, 90, 100]
+    deviceCount: 100,
+    categoryList:[
+      {
+        name: "broadcast_suppression",
+        score: 90,
+        itemList: [
+          {
+            name: "",
+            ipList: []
+          }
+        ]
+      },
+      {
+        name: "topology",
+        score: 70,
+        itemList: [
+          {
+            name: "",
+            ipList: []
+          }
+        ]
+      },
+      {
+        name: "performance",
+        score: 50,
+        itemList: [
+          {
+            name: "",
+            ipList: []
+          }
+        ]
+      },
+      {
+        name: "fault_statistics",
+        score: 85,
+        itemList: [
+          {
+            name: "",
+            ipList: []
+          }
+        ]
+      },
+      {
+        name: "hardware_status",
+        score: 75,
+        itemList: [
+          {
+            name: "",
+            ipList: []
+          }
+        ]
+      },
+      {
+        name: "resource",
+        score: 95,
+        itemList: [
+          {
+            name: "",
+            ipList: []
+          }
+        ]
+      }
+    ]
   },
   {
     id: 2,
     label: "规则2-2024/01/02",
     healthRuleLabel: "规则2",
     score: 50,
-    createdTime: "2024-01-02 10:00:00",
+    reportTime: "2024-01-02 10:00:00",
     title: "矿井网络安全报告",
-    resourceCount: 200,
-    issueCount: 10,
-    groupScores: [60, 90, 100, 60, 80, 70]
+    deviceCount: 200,
+    categoryList:[]
   },
   {
     id: 3,
     label: "规则2-2024/01/01",
     healthRuleLabel: "规则2",
     score: 100,
-    createdTime: "2024-01-01 10:00:00",
+    reportTime: "2024-01-01 10:00:00",
     title: "未知的报告",
-    resourceCount: 10,
-    issueCount: 0,
-    groupScores: [100, 100, 100, 100, 100, 100]
+    deviceCount: 10,
+    categoryList:[]
   }
 ];
 

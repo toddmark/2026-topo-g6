@@ -15,7 +15,12 @@ export default {
       loading: false,
       report: {},
       scoreChart: null,
-      scoreChartOption: null
+      scoreChartOption: null,
+      reportComputed: {
+        chartIndicator: [],
+        chartValue: [],
+        issueCount: 0
+      }
     }
   },
   created() {
@@ -26,7 +31,7 @@ export default {
       healthReportService.getReport(id).then(res => {
         if (res.status === 200) {
           this.report = {...this.report, ...res.data};
-          this.report.score =  Math.floor(this.report.score);
+          this.report.score = Math.floor(this.report.score);
           this.updateChart();
         } else {
           this.$errorTip(res.message)
@@ -42,37 +47,59 @@ export default {
       const series = [{
         type: 'radar',
         data: [{
-          value: this.report.groupScores
+          value: this.reportComputed.chartValue,
+          label: {
+            show: true,
+            position: 'inside'
+          }
         }]
       }];
       this.scoreChartOption = {
         radar: {
-          indicator: [
-            {name: '广播抑制', max: 100, min: 0},
-            {name: '网管资源', max: 100, min: 0},
-            {name: '硬件状态', max: 100, min: 0},
-            {name: '故障统计', max: 100, min: 0},
-            {name: '性能指标', max: 100, min: 0},
-            {name: '拓扑结构', max: 100, min: 0}
-          ]
+          indicator: this.reportComputed.chartIndicator
         },
         series: series
       };
       this.scoreChart.setOption(this.scoreChartOption, true);
     },
     updateChart() {
+      this.initReportComputed();
       if (this.scoreChart) {
         this.scoreChart.setOption({
           series: [{
             type: 'radar',
             data: [{
-              value: this.report.groupScores
+              value: this.reportComputed.chartValue
             }]
           }]
         });
       } else {
         this.initChart();
       }
+    },
+    initReportComputed() {
+      //雷达图上顺序为从顶点逆时针一圈，但中国习惯按顺时针排列，所以换下顺序
+      let options = this.$store.getters.dictionaryInfo['health_category'].options.slice().reverse();
+      let last = options.pop();
+      options.unshift(last);
+      this.reportComputed.chartIndicator = options.map((option) => {
+        return {
+          name: option.label,
+          min: 0,
+          max: 100
+        };
+      });
+      this.reportComputed.issueCount = 0;
+      this.reportComputed.chartValue = options.map((option) => {
+        if (this.report.categoryList) {
+          let category = this.report.categoryList.find(category => category.name === option.value);
+          if (category) {
+            this.reportComputed.issueCount += category.itemList ? category.itemList.length : 0;
+            return Math.floor(category.score);
+          }
+        }
+        return 100;
+      });
     },
     goBack() {
       this.$toPage({
@@ -112,6 +139,15 @@ export default {
         saveAs(blob, filename);
         this.loading = false;
       }, 100);
+    },
+    scoreColor() {
+      if (this.report.score >= 90) {
+        return "high-score";
+      } else if (this.report.score <= 70) {
+        return "low-score";
+      } else {
+        return "middle-score";
+      }
     }
   }
 }
