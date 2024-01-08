@@ -14,14 +14,14 @@ export default {
         columns: [
           {name: "label", label: "报告名称", width: 120, type: "router", router: {name: "healthReportView", params: "id"}},
           {name: "healthRuleLabel", label: "健康规则", width: 120},
-          {name: "createdTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
+          {name: "reportTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
           {name: "duration", label: "总耗时(秒)", width: 60, widthFixed: true}
         ],
         operation: {
           width: 60,
           actions: [
             // {name: "view", label: "查看", icon: "eye-open", act: this.viewReport},
-            {name: "del", label: "删除", icon: "delete", permission: "", act: this.delReport}
+            {name: "del", label: "删除", icon: "delete", permission: "health:report:del", act: this.delReport}
           ]
         },
         sort: {column: 'created', order: 'desc'},

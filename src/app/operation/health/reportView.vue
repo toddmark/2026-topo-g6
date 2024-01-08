@@ -18,7 +18,7 @@
                   {{ report.title }}
                 </div>
                 <div class="report-time" style="display: flex;">
-                  生成时间: {{ report.createdTime }}
+                  生成时间: {{ report.reportTime }}
                 </div>
               </div>
               <div class="report-title-down" style="display: flex;flex-direction: column;">
@@ -26,22 +26,25 @@
                   <div class="report-score" style="display: flex;">
                     当前网络环境体检得分：
                   </div>
-                  <div class="report-score-big" style="display: flex;">
+                  <div class="report-score-big" style="display: flex;" :class="scoreColor()">
                     {{report.score}}
                   </div>
                 </div>
                 <div class="report-count" style="display: flex;">
-                  共扫描了 {{report.resourceCount}} 台设备，有&nbsp;<span style="color:#FC3C3C">{{report.issueCount}}</span>&nbsp;个问题需要处理，建议您关注。
+                  共扫描了 {{report.deviceCount}} 台设备，有&nbsp;<span class="low-score">{{reportComputed.issueCount}}</span>&nbsp;个问题需要处理，建议您关注。
                 </div>
               </div>
 
             </div>
           </div>
-          <div class="report-summary">
+          <div class="report-summary" style="display: flex;flex-direction: column;">
 
           </div>
-          <div class="report-details">
+          <div class="report-details" v-if="reportComputed.issueCount>0" style="display: flex;flex-direction: column;">
 
+          </div>
+          <div class="report-details" v-if="reportComputed.issueCount===0" style="display: flex;flex-direction: column;align-items: center;">
+            <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px;" />
           </div>
         </div>
       </div>
@@ -57,10 +60,21 @@
   position: relative;
   margin-left: 0;
   padding: 5px 50px 5px 50px;
-  min-width: 1300px;
+  width: 1300px;
+  min-height: 1000px;
   box-shadow: var(--knowledge-search-box-shadow);
   border-radius: 5px;
   border: 1px solid var(--basic-border-color);
+
+  .high-score {
+    color: #52BC47
+  }
+  .low-score {
+    color: #FC3C3C
+  }
+  .middle-score {
+    color: #bba22a
+  }
 
   .report-score-chart {
     width: 412px;
@@ -114,7 +128,6 @@
       height: 64px;
       font-size: 56px;
       font-weight: 600;
-      color: #52BC47;
       line-height: 64px;
     }
 

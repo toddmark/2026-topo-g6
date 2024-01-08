@@ -34,19 +34,19 @@ export default {
               name: "execute",
               label: "执行",
               icon: "&#xe630;",
-              permission: "",
+              permission: "health:rule:exec",
               act: this.executeRule,
               validate: (row) => {
                 return row.status === "1"; //未执行
               }
             },
             {
-              name: "edit", label: "编辑", icon: "edit", permission: "", act: this.editRule, validate: (row) => {
+              name: "edit", label: "编辑", icon: "edit", permission: "health:rule:edit", act: this.editRule, validate: (row) => {
                 return row.status === "1" && row.flag === "1"; //未执行 且 自定义
               }
             },
             {
-              name: "del", label: "删除", icon: "delete", permission: "", act: this.delRule, validate: (row) => {
+              name: "del", label: "删除", icon: "delete", permission: "health:rule:del", act: this.delRule, validate: (row) => {
                 return row.status === "1" && row.flag === "1"; //未执行 且 自定义
               }
             }
