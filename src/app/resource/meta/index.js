@@ -16,7 +16,6 @@ export default {
   data() {
     return {
       filterText: '',
-      resourceList: null,
       treeData: [],
       treeDataCopy: [],
       defaultProps: {
@@ -130,7 +129,6 @@ export default {
     },
   },
   created() {
-    this.resourceList = this.$store.getters.resourceMeta;
     this.getData()
   },
   methods: {
@@ -348,56 +346,70 @@ export default {
       })
     },
     dialogAdd() {
-      this.isNameRepeated = false
-      //包括英文和下划线
-      var numReg = /^[a-zA-Z_]+$/
-      var numRe = new RegExp(numReg)
-      if (this.tempForm.name == '') {
-        this.$message({
-          message: '类型标识不能为空',
-          type: 'warning',
-        });
-      } else if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
-        this.$message({
-          message: '类型标识必须为全英文或下划线',
-          type: 'warning',
-        });
-      } else if (this.nameIsRepeated(this.treeData)) {
-        this.$message({
-          message: '类型标识不能重复',
-          type: 'warning',
-        });
-      } else {
-        if (this.tempForm.label == '') {
-          this.tempForm.label = this.tempForm.name
-        }
-        // 调一下新增接口
-        metaService.create("resource", this.tempForm.parent, this.tempForm).then(res => {
-          if (res.status === 200) {
+      this.$refs.form1.validate((valid) => {
+        if (valid) {
+          this.isNameRepeated = false
+          var numReg = /^[a-zA-Z0-9_]+$/
+          var numRe = new RegExp(numReg)
+          if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
             this.$message({
-              message: '成功',
-              type: 'success'
+              message: '类型标识必须为英文、下划线或数字',
+              type: 'warning',
+            });
+          }
+          if (this.tempForm.name != '' && /^\d/.test(this.tempForm.name)) {
+            this.$message({
+              message: '类型标识不能以数字开头',
+              type: 'warning',
             })
-            this.meta.name = this.tempForm.name
-            this.meta.label = this.tempForm.label
-            this.meta.parent = this.tempForm.parent
-            this.meta.template = this.tempForm.template
-            this.meta.icon = this.tempForm.icon
-            this.meta.description = this.tempForm.description
-            this.meta.flag = this.tempForm.flag
-            this.meta.children = this.tempForm.children
-            this.refreshResourceTree(true)
-
-            this.dialogAddVisible = false
-            this.tabName = 'overview'
-            this.propertiesValues = {}
-            this.toAdd = false
-              this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
-          } else
-            // this.$message.error(res.message)
-            this.$errorTip(res.message)
-        })
-      }
+            return false
+          }
+          if (this.tempForm.name != '' && /^\_/.test(this.tempForm.name)) {
+            this.$message({
+              message: '类型标识不能以下划线开头',
+              type: 'warning',
+            })
+            return false
+          }
+          if (this.nameIsRepeated(this.treeData)) {
+            this.$message({
+              message: '类型标识不能重复',
+              type: 'warning',
+            });
+          } else {
+            if (this.tempForm.label == '') {
+              this.tempForm.label = this.tempForm.name
+            }
+            // 调一下新增接口
+            metaService.create("resource", this.tempForm.parent, this.tempForm).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: '成功',
+                  type: 'success'
+                })
+                this.meta.name = this.tempForm.name
+                this.meta.label = this.tempForm.label
+                this.meta.parent = this.tempForm.parent
+                this.meta.template = this.tempForm.template
+                this.meta.icon = this.tempForm.icon
+                this.meta.description = this.tempForm.description
+                this.meta.flag = this.tempForm.flag
+                this.meta.children = this.tempForm.children
+                this.refreshResourceTree(true)
+                this.dialogAddVisible = false
+                this.tabName = 'overview'
+                this.propertiesValues = {}
+                this.toAdd = false
+                  this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
+              } else
+                // this.$message.error(res.message)
+                this.$errorTip(res.message)
+            })
+          }
+        } else {
+          return false;
+        } 
+      })
     },
     dialogDel() {
       this.dialogAddVisible = false
@@ -579,6 +591,9 @@ export default {
     }
   },
   computed: {
+    resourceList() {
+      return this.$store.getters.resourceMeta;
+    },
     defaultDate:{
       get(){
         if(this.propForm.defaultValue == "${CURRENT_TIMESTAMP}"){

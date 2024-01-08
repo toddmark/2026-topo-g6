@@ -289,17 +289,20 @@ export default {
       saveOrgTree() {
         this.$refs.form.validate(async (valid) => {
           if (valid) {
-            const { systemName, systemTitle, systemLogo, systemFavicon } = this.form;
-            const ifHasSystemInfo = systemName.trim().length || systemLogo;
-            
-            if (!ifHasSystemInfo) {
-              return this.$message.error("请填写系统名称或系统LOGO");
-            }
-
-            const ifHasBrowserInfo = systemTitle.trim().length || systemFavicon;
-
-            if (!ifHasBrowserInfo) {
-              return this.$message.error("请填写浏览器名称或浏览器LOGO");
+            // 根节点校验平台信息
+            if (this.form.parentId == null) {
+              const { systemName, systemTitle, systemLogo, systemFavicon } = this.form;
+              const ifHasSystemInfo = systemName.trim().length || systemLogo;
+              
+              if (!ifHasSystemInfo) {
+                return this.$message.error("请填写系统名称或系统LOGO");
+              }
+  
+              const ifHasBrowserInfo = systemTitle.trim().length || systemFavicon;
+  
+              if (!ifHasBrowserInfo) {
+                return this.$message.error("请填写浏览器名称或浏览器LOGO");
+              }
             }
 
             if(this.treeData.length === 0 && this.form) {
@@ -314,11 +317,14 @@ export default {
               nodeData.userName = this.form.userName
               nodeData.id = this.form.id
               nodeData.parentId = this.form.parentId
-              nodeData.systemName = this.form.systemName
-              nodeData.systemTitle = this.form.systemTitle
-              nodeData.systemLogo = this.form.systemLogo
-              nodeData.systemFavicon = this.form.systemFavicon
-              nodeData.systemAuthorization = this.form.systemAuthorization
+              // 根节点添加平台信息
+              if (this.form.parentId == null) {
+                nodeData.systemName = this.form.systemName
+                nodeData.systemTitle = this.form.systemTitle
+                nodeData.systemLogo = this.form.systemLogo
+                nodeData.systemFavicon = this.form.systemFavicon
+                nodeData.systemAuthorization = this.form.systemAuthorization
+              }
             }
             const newTreeData = JSON.parse(JSON.stringify(this.treeData))
             this.delFlagIds(newTreeData)
