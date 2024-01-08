@@ -9,36 +9,36 @@ export default {
     return {
       alarmTreeData: [{
         id: -1,
-        label: '性能告警',
+        label: '性能告警(0)',
         type: 'perf',
         children: [{
           id: 1,
-          label: '当前告警',
+          label: '当前告警(0)',
         }, {
           id: 2,
-          label: '历史告警',
+          label: '历史告警(0)',
         }]
       }, {
         id: -2,
-        label: 'Trap告警',
+        label: 'Trap告警(0)',
         type: 'trap',
         children: [{
           id: 1,
-          label: '当前告警',
+          label: '当前告警(0)',
         }, {
           id: 2,
-          label: '历史告警',
+          label: '历史告警(0)',
         }]
       }, {
         id: -3,
-        label: 'Syslog告警',
+        label: 'Syslog告警(0)',
         type: 'syslog',
         children: [{
           id: 1,
-          label: '当前告警',
+          label: '当前告警(0)',
         }, {
           id: 2,
-          label: '历史告警',
+          label: '历史告警(0)',
         }]
       }],
       defaultProps: {
