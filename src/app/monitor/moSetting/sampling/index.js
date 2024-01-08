@@ -62,7 +62,13 @@ export default {
         operation:{
           width: 71,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.advancedSettings, hide: true, validate: (row, index) => row.type !== "sampling"}
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.advancedSettings, hide: true, validate: (row, index) => {
+              if (row.appId === "default-sampling") {
+                return row.type !== "sampling"
+              }
+
+              return true;
+            }}
           ]
         },
       },
@@ -117,7 +123,6 @@ export default {
         validity: 31,
         port: [],
         ip: [],
-        description: "",
       },
       trapReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
@@ -139,7 +144,6 @@ export default {
         // 类型默认全部勾选
         type: syslogType.map((item, index) => index.toString()),
         conditions: [],
-        description: "",
       },
       syslogReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
