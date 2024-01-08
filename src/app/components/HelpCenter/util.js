@@ -16,28 +16,28 @@ export const formatList = ({ list, word, category }) => {
 
   list.forEach((item) => {
     const categoryPath = getArray(item.categoryPath);
+    // 将知识标题加入到subTitle
+    categoryPath.push(item.label);
 
     // 过滤掉一级的
-    if (categoryPath.length > 1) {
-      const [, title, ...subTitleList] = categoryPath;
-      const subTitle = subTitleList.join("/");
-      const { content } = item;
-      // 在索引记录里查看是否已存在
-      const index = record[title];
-      let formattedItem = {};
+    const [, title, ...subTitleList] = categoryPath;
+    const subTitle = subTitleList.join("/");
+    const { content } = item;
+    // 在索引记录里查看是否已存在
+    const index = record[title];
+    let formattedItem = {};
 
-      if (typeof index === "number") {
-        formattedItem = formatted[index];
-      } else {
-        formattedItem = { title, children: [] };
-        record[title] = formatted.length;
-        formatted.push(formattedItem);
-      }
+    if (typeof index === "number") {
+      formattedItem = formatted[index];
+    } else {
+      formattedItem = { title, children: [] };
+      record[title] = formatted.length;
+      formatted.push(formattedItem);
+    }
 
-      if (typeof content === "string") {
-        const child = { title: subTitle, category, content: keywordsColorful(content, word), _data: item };
-        formattedItem.children.push(child);
-      }
+    if (typeof content === "string") {
+      const child = { title: subTitle, category, content: keywordsColorful(content, word), _data: item };
+      formattedItem.children.push(child);
     }
   });
 
