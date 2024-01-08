@@ -313,7 +313,7 @@ export default {
     goback() {
       this.$toPage(
         {
-          name: "stormSetting",
+          name: "netStorm",
         },
         true
       );
