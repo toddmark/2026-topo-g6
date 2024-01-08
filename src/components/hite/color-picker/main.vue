@@ -8,10 +8,10 @@
     >
       <Swatches
         class="hite-color-picker"
-        v-model="colors"
+        :value="colors"
         @input="changeColor"
       />
-      <hite-input class="hite-color-picker-input" v-model="colors" />
+      <hite-input class="hite-color-picker-input" v-model="colors" :readonly="readonly" />
       <div
         :style="`background-color:${colors};`"
         slot="reference"
@@ -34,6 +34,10 @@ export default {
     value: {
       type: String,
     },
+    readonly: {
+      type: Boolean,
+      default: false
+    }
   },
 
   data() {
@@ -43,6 +47,9 @@ export default {
   },
 
   watch: {
+    value(newVal) {
+      this.colors = tinycolor(newVal).toHexString()
+    },
     colors(newVal) {
       this.$emit("change", newVal);
     },
@@ -56,6 +63,9 @@ export default {
 
   methods: {
     changeColor(val) {
+      if(this.readonly) {
+        return
+      }
       this.colors = val.hex;
     },
   },
