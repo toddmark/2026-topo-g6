@@ -14,7 +14,7 @@
           :model="form"
           :rules="rules"
           label-position="right"
-          label-width="120px"
+          label-width="140px"
           ref="form"
           class="content-form"
         >
@@ -47,7 +47,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="采集器进广播包">
+                    <hite-form-item label="采集器进广播包(pps)">
                       <el-input-number
                         :disabled="preview"
                         controls-position="right"
@@ -187,6 +187,7 @@
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
                           :span-method="objectSpanMethod"
+                          border
                         >
                           <el-table-column
                             prop="linkLabel"
@@ -204,16 +205,24 @@
                           </el-table-column>
                           <el-table-column prop="vlan" label="Vlan">
                           </el-table-column>
-                          <el-table-column label="全部开关" width="100">
+                          <el-table-column label="全部开关" width="110">
                             <template slot="header" slot-scope="scope">
-                              <el-switch
-                                @change="changeSwitchAll"
+                              <hite-switch
                                 v-model="switchAll"
+                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                inactive-color="#ff4949"
+                                active-text="启用"
+                                inactive-text="停用"
+                                @change="changeSwitchAll"
                               />
                             </template>
                             <template slot-scope="scope">
-                              <el-switch
+                              <hite-switch
                                 v-model="scope.row.enable"
+                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                inactive-color="#ff4949"
+                                active-text="启用"
+                                inactive-text="停用"
                                 @change="
                                   (val) =>
                                     changewitchSingle(
@@ -772,6 +781,7 @@ export default {
   }
 }
 .storm-detect {
+  padding-right: 8px !important;
   span {
     color: var(--basic-font-color);
   }
@@ -793,7 +803,8 @@ export default {
 }
 .storm-table-top {
   ::v-deep .el-form-item__content {
-    border: 1px solid var(--basic-border-color);
+    border: 1px solid var(--header-row-class-name-border-color);
+    border-bottom: none;
     position: relative;
     top: 5px;
     padding-left: 15px;
