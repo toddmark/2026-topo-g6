@@ -809,13 +809,23 @@ export default {
   padding: 20px;
 }
 .storm-table-top {
-  ::v-deep .el-form-item__content {
-    border: 1px solid var(--header-row-class-name-border-color);
-    border-bottom: none;
-    position: relative;
-    top: 5px;
-    padding-left: 15px;
-    padding-top: 2px;
+  ::v-deep {
+    .el-form-item__content {
+      border: 1px solid var(--header-row-class-name-border-color);
+      border-bottom: none;
+      position: relative;
+      top: 5px;
+      padding-left: 15px;
+      padding-top: 2px;
+      height: 36px;
+      line-height: 32px;
+    }
+    .el-form-item__label {
+      position: relative;
+      top: 5px;
+      height: 36px;
+      line-height: 36px;
+    }
   }
 }
 .total-text {
