@@ -157,7 +157,7 @@ export default {
   methods: {
     init() {
       this.$nextTick(() => {
-        widgetService.queryWidgetByName('basic_info', {
+        widgetService.queryWidgetByName.call(this, 'basic_info', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
@@ -191,7 +191,7 @@ export default {
       })
     },
     repaitTable() {
-      widgetService.queryWidgetByName('basic_info', {
+      widgetService.queryWidgetByName.call(this, 'basic_info', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
         config: this.settingData,

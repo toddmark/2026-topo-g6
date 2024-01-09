@@ -187,7 +187,7 @@
         })
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('port_table', {
+        return widgetService.queryWidgetByName.call(this, 'port_table', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,

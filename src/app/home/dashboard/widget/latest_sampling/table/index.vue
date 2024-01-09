@@ -29,7 +29,7 @@
     </div>
     <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px">
       <div class="dialog-wrapper">
-        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm"/>
+        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
@@ -37,7 +37,11 @@
     </hite-dialog>
     <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px">
       <div class="dialog-wrapper">
-        <real-time-chart v-if="showRealTimeChartVisible" :indicatorName="indicatorItemsChartForm.indicatorName" :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" :alias="indicatorItemsChartForm.alias"/>
+        <real-time-chart v-if="showRealTimeChartVisible" 
+          :indicatorName="indicatorItemsChartForm.indicatorName" 
+          :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" 
+          :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" 
+          :alias="indicatorItemsChartForm.alias" @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showRealTimeChartVisible = false">确定</hite-button>
@@ -136,7 +140,7 @@
         })
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('latest_sampling', {
+        return widgetService.queryWidgetByName.call(this, 'latest_sampling', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
@@ -246,6 +250,7 @@
       expandChange(row, expandedRows) {
         const index = expandedRows.findIndex(er => er.id == row.id)
         if(index >= 0) { // 展开
+          this.$emit('isBusy', true)
           metricsService.getLatestSamplingValue(this.settingData.resourceId, row.name).then(res => {
             if(res.status == 200) {
               const values = res.data[row.name]
@@ -341,8 +346,12 @@
             } else {
               this.$refs.errNotice.open(res.message)
             }
+            this.$emit('isBusy', false)
           })
         }
+      },
+      isBusy(val) {
+        this.$emit('isBusy', val)
       }
     },
   }

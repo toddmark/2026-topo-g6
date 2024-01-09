@@ -56,7 +56,7 @@
         const times = new Date()
         this.form.beginTime = times.getTime() - 3600000
         this.form.endTime = times.getTime()
-        widgetService.queryWidgetByName('performance', {
+        widgetService.queryWidgetByName.call(this, 'performance', {
           "beginTime": this.form.beginTime,
           "endTime": this.form.endTime,
           "resourceId": this.resourceId,
@@ -204,7 +204,7 @@
         const times = new Date()
         this.form.beginTime = times.getTime() - 3600000
         this.form.endTime = times.getTime()
-        widgetService.queryWidgetByName('performance', {
+        widgetService.queryWidgetByName.call(this, 'performance', {
           "beginTime": this.form.beginTime,
           "endTime": this.form.endTime,
           "resourceId": this.resourceId,

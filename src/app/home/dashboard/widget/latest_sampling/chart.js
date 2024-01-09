@@ -17,11 +17,11 @@ export default {
   },
   data() {
     return {
-      showChart: true
+      showChart: true,
+      busy: false
     }
   },
   created() {
-
     if(this.params != null && this.params != '') {
       if(this.params.resourceClass != null && this.params.resourceClass != '') {
         this.settingData.resourceClass = this.params.resourceClass
@@ -42,6 +42,9 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
+    },
+    isBusy(val) {
+      this.busy = val
     }
   },
 };

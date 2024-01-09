@@ -1,7 +1,7 @@
 <template>
   <div class="container widgetChart-container">
     <template v-if="showChart">
-      <panel-chart :settingData="settingData"/>
+      <panel-chart :settingData="settingData" @isBusy="isBusy"/>
     </template>
   </div>
 </template>

@@ -66,7 +66,7 @@
         })
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('topN', {
+        return widgetService.queryWidgetByName.call(this, 'topN', {
           resourceClass: this.settingData.resourceClass,
           resourceIds: this.settingData.resourceIds,
           config: this.settingData,

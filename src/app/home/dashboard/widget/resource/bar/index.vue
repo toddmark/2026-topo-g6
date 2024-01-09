@@ -43,7 +43,7 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('resource', {
+        widgetService.queryWidgetByName.call(this, 'resource', {
           resource: this.settingData.resource,
           properties: this.settingData.propertiesArr.join(',')
         }).then(res => {
@@ -167,7 +167,7 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName('resource', {
+        widgetService.queryWidgetByName.call(this, 'resource', {
           resource: this.settingData.resource,
           properties: this.settingData.propertiesArr.join(',')
         }).then(res => {

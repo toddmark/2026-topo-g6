@@ -74,7 +74,7 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('performance', {
+        widgetService.queryWidgetByName.call(this, 'performance', {
           beginTime: this.form.beginTime,
           endTime: this.form.endTime,
           indicatorParams: [{
@@ -418,7 +418,7 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName('performance', {
+        widgetService.queryWidgetByName.call(this, 'performance', {
           beginTime: this.form.beginTime,
           endTime: this.form.endTime,
           indicatorParams: [{
