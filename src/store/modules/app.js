@@ -150,6 +150,9 @@ const actions = {
   setKeywordInUserbar({ commit }, keywordInUserbar) {
     commit('SET_KEYWORD_IN_USERBAR', keywordInUserbar);
   },
+  clearKeywordInUserbar({ commit }) {
+    commit('SET_KEYWORD_IN_USERBAR', "");
+  },
 }
 
 export default {

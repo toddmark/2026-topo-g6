@@ -6,12 +6,18 @@ import resourcePicker from "@/app/components/resource/picker/index.vue";
 import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
+import { getArray } from "@/utils/index.js";
+import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
+import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
+import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
+
+import Tinymce from "@/components/element-admin/Tinymce";
 import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
 
 import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
-
 
 export default {
   name: 'alarmDetail',
@@ -20,6 +26,7 @@ export default {
     AlarmChart,
     HistoryChart,
     conditionTableVue,
+    Tinymce,
   },
   data() {
     return {
@@ -66,6 +73,34 @@ export default {
         fileCode: "",
         fileName: ""
       },
+      // 新增知识 dialog -- start
+      addKbData: {
+        addkbFormVisible: false,
+        addKbFormLoading: true,
+        btnLoading: false,
+        // tinymce加载标识
+        tinymceLoading: true,
+        addkbForm: {
+          categoryId: null,
+          label: "",
+          flag: "1",
+          tags: [],
+          description: "",
+          originalContent: "",
+        },
+        addkbFormRules: {
+          label: [
+            { required: true, message: '不能为空', trigger: 'blur' },
+          ],
+          categoryId: [
+            { required: true, message: '不能为空', trigger: 'change' },
+          ],
+        },
+        // 标签选项
+        tagOptions: [],
+        categoryOptions: [],
+      },
+      // 新增知识 dialog -- end
       dialogConfirmVisible: false,
       showRecoverChartVisible: false,
       showAlarmChartVisible: false,
@@ -135,6 +170,7 @@ export default {
   methods: {
     ...mapActions({
       openHelpCenterDialog: 'app/openHelpCenterDialog',
+      setKeywordInUserbar: 'app/setKeywordInUserbar',
     }),
     getAlarm() {
       this.showfilterPanel = false
@@ -597,6 +633,96 @@ export default {
           }
         }
       }
-    }
+    },
+    // 查询标签选项
+    queryTags() {
+      return kbLabelService.getTree()
+        .then((res) => {
+          if (res.status === 200) {
+            this.addKbData.tagOptions = res.data.map((tag) => {
+              return {
+                ...tag,
+                value: tag.label
+              }
+            });
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+    },
+    // 查询知识分类
+    queryCategories() {
+      return kbTypeService.getTree().then(res => {
+        if (res.status === 200) {
+          const data = getArray(res.data);
+          const categoryOptions = [];
+          
+          levelOrderTraversal({ root: data, cb: ({ node }) => {
+            if (node.parentId !== 0) {
+              const { label, id: value } = node;
+              const option = {
+                label,
+                value,
+              };
+              categoryOptions.push(option);
+            }
+          } });
+          
+          this.addKbData.categoryOptions = categoryOptions;
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    async openAddKbDialog() {
+      this.addKbData.addkbFormVisible = true;
+      this.addKbData.addKbFormLoading = true;
+      
+      const queryTagProm = this.queryTags();
+      const queryCategoryProm = this.queryCategories();
+      const PromiseList = [queryTagProm, queryCategoryProm];
+
+      await Promise.allSettled(PromiseList);
+
+      this.addKbData.addKbFormLoading = false;
+    },
+    confirmAddKbDialog() {
+      this.$refs.addkbForm.validate((valid, params) => {
+        if (valid) {
+          const data = { ...this.addKbData.addkbForm };
+          data.tags = data.tags.join(",");
+
+          this.addKbData.btnLoading = true;
+
+          kbKnowledgeService.add(data).then(res => {
+            if (res.status == 200) {
+              this.$success("保存成功");
+              this.closeAddKbDialog();
+            } else {
+              this.$errorTip(res.message);
+            }
+          }).catch(err => {
+            this.$errorTip("保存失败", err);
+          })
+          .finally(() => {
+            this.addKbData.btnLoading = false;
+          })
+        }
+      });
+    },
+    closeAddKbDialog() {
+      this.addKbData.addkbFormVisible = false;
+      this.addKbData.addKbFormLoading = false;
+      this.addKbData.tinymceLoading = true;
+      this.addKbData.btnLoading = false;
+      this.$refs.addkbForm.resetFields();
+    },
+    openSearchKbDialog() {
+      // this.setKeywordInUserbar();
+      this.openHelpCenterDialog();
+    },
+    tinymceLoadFinish() {
+      this.addKbData.tinymceLoading = false;
+    },
   },
 };
