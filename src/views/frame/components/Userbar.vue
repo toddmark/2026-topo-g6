@@ -215,15 +215,15 @@
     </hite-dialog>
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
       @close="newVal => dialogUserPreferVisible = newVal" />
-    <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible.sync="showHelpCenterDialog" width="1000px"
-      :showClose="true" closeOnPressEscape>
+    <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible="showHelpCenterDialog" width="1000px"
+      :showClose="true" closeOnPressEscape :before-close="closeHelpCenterDialog">
       <help-center v-if="showHelpCenterDialog" @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { mapGetters, mapState, mapActions } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
@@ -304,10 +304,12 @@ export default {
         fileName: ""
       },
       formData: null,
-      showHelpCenterDialog: false,
     }
   },
   computed: {
+    ...mapState({
+      showHelpCenterDialog: state => state.app.showHelpCenterDialog,
+    }),
     ...mapGetters([
       'sidebar',
       'avatar',
@@ -321,6 +323,10 @@ export default {
   mounted() {
   },
   methods: {
+    ...mapActions({
+      openHelpCenterDialog: 'app/openHelpCenterDialog',
+      closeHelpCenterDialog: 'app/closeHelpCenterDialog',
+    }),
     openUserInfoDialog() {
       this.dialogUserInfoVisible = true
     },
@@ -442,12 +448,6 @@ export default {
           type: 'warning'
         });
       }
-    },
-    openHelpCenterDialog() {
-      this.showHelpCenterDialog = true;
-    },
-    closeHelpCenterDialog() {
-      this.showHelpCenterDialog = false;
     },
     handleCardSelect(info) {
       const { category, _data } = info.data;

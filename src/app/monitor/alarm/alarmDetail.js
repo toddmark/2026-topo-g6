@@ -1,3 +1,4 @@
+import { mapActions } from 'vuex'
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import alarmService from '@/api/monitor/alarmService.js'
@@ -132,6 +133,9 @@ export default {
     this.getAlarm()
   },
   methods: {
+    ...mapActions({
+      openHelpCenterDialog: 'app/openHelpCenterDialog',
+    }),
     getAlarm() {
       this.showfilterPanel = false
       alarmService.getAlarm(this.form.id).then(res => {
