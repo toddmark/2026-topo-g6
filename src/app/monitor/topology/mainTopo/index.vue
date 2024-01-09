@@ -1144,4 +1144,7 @@ export default {
   background-position: center;
   background-repeat: no-repeat;
 }
+.g6-grid {
+  opacity: 0.5;
+}
 </style>

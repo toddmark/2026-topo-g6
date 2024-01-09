@@ -16,6 +16,168 @@ function success(data) {
   };
 }
 
+let settings = {
+  settings : [
+    {
+      name: "broadcast_suppression",
+      weight: 25,
+      itemList: [
+        {
+          name: "storm_risk",
+          enabled: true,
+          threshold: "none",
+          thresholdUnit: "",
+          weight: 50
+        },
+        {
+          name: "single_vlan",
+          enabled: true,
+          threshold: "2",
+          thresholdUnit: "",
+          weight: 50
+        }
+      ]
+    },
+    {
+      name: "topology",
+      weight: 15,
+      itemList: [
+        {
+          name: "topology_risk",
+          enabled: true,
+          threshold: "2",
+          thresholdUnit: "",
+          weight: 100
+        }
+      ]
+    },
+    {
+      name: "resource",
+      weight: 10,
+      itemList: [
+        {
+          name: "unmanaged_resource",
+          enabled: true,
+          threshold: "none",
+          thresholdUnit: "",
+          weight: 100
+        }
+      ]
+    },
+    {
+      name: "hardware_status",
+      weight: 20,
+      itemList: [
+        {
+          name: "power_risk",
+          enabled: true,
+          threshold: "none",
+          thresholdUnit: "",
+          weight: 30
+        },
+        {
+          name: "high_temperature",
+          enabled: true,
+          threshold: "50",
+          thresholdUnit: "°C",
+          weight: 40
+        },
+        {
+          name: "fan_risk",
+          enabled: true,
+          threshold: "none",
+          thresholdUnit: "",
+          weight: 30
+        }
+      ]
+    },
+    {
+      name: "performance",
+      weight: 10,
+      itemList: [
+        {
+          name: "high_broadcast",
+          enabled: true,
+          threshold: "1500",
+          thresholdUnit: "MiB/s",
+          weight: 10
+        },
+        {
+          name: "high_frame",
+          enabled: true,
+          threshold: "1000",
+          thresholdUnit: "MiB/s",
+          weight: 10
+        },
+        {
+          name: "high_packet_loss",
+          enabled: true,
+          threshold: "500",
+          thresholdUnit: "",
+          weight: 10
+        },
+        {
+          name: "high_packet_error",
+          enabled: true,
+          threshold: "500",
+          thresholdUnit: "",
+          weight: 10
+        },
+        {
+          name: "high_cpu",
+          enabled: true,
+          threshold: "90",
+          thresholdUnit: "%",
+          weight: 20
+        },
+        {
+          name: "high_memory",
+          enabled: true,
+          threshold: "85",
+          thresholdUnit: "%",
+          weight: 20
+        },
+        {
+          name: "low_running_time",
+          enabled: true,
+          threshold: "30",
+          thresholdUnit: "天",
+          weight: 20
+        }
+      ]
+    },
+    {
+      name: "fault_statistics",
+      weight: 20,
+      itemList: [
+        {
+          name: "device_offline",
+          enabled: true,
+          threshold: "none",
+          thresholdUnit: "",
+          weight: 50
+        },
+        {
+          name: "link_offline",
+          enabled: true,
+          threshold: "none",
+          thresholdUnit: "",
+          weight: 50
+        }
+      ]
+    }
+  ]
+};
+
+const settingsUrl = "/monitor/api/v1/monitor/health/settings";
+Mock.mock(settingsUrl, 'get', function () {
+  return success(settings);
+});
+Mock.mock(settingsUrl, 'put', function (options) {
+  settings = JSON.parse(options.body);
+  return success(settings);
+});
+
 let reports = [
   {
     id: 1,
@@ -133,114 +295,114 @@ Mock.mock(RegExp(reportUrl + '/\\d+'), 'get', function (options) {
   return success(reports.find(report => report.id === id));
 });
 
-let rules = [
-  {
-    id: 1,
-    label: "规则1",
-    title: "海得工业网管智能软件监测报告",
-    description: "",
-    resourceType: "all",
-    categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
-    resourceIdList: [],
-    ipList: [],
-    status: "1",
-    flag: "0",
-    createdTime: "2024-01-03 10:00:00"
-  },
-  {
-    id: 2,
-    label: "规则2",
-    title: "海得工业网管智能软件监测报告",
-    description: "",
-    resourceType: "custom",
-    categoryList: ["broadcast_suppression","topology","resource"],
-    resourceIdList: [6635,6652],
-    ipList: ['192.168.200.1-192.168.200.255', '192.168.100.1/16', '192.168.0.1'],
-    status: "1",
-    flag: "1",
-    createdTime: "2024-01-03 10:00:00"
-  },
-  {
-    id: 3,
-    label: "规则3",
-    title: "海得工业网管智能软件监测报告",
-    description: "",
-    resourceType: "all",
-    categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
-    resourceIdList: [],
-    ipList: [],
-    status: "2",
-    flag: "0",
-    createdTime: "2024-01-03 10:00:00"
-  },
-  {
-    id: 4,
-    label: "规则4",
-    title: "海得工业网管智能软件监测报告",
-    description: "",
-    resourceType: "all",
-    categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
-    resourceIdList: [],
-    ipList: [],
-    status: "2",
-    flag: "1",
-    createdTime: "2024-01-03 10:00:00"
-  }
-];
-let index = rules.length;
-const ruleUrl = "/monitor/api/v1/monitor/health/rule";
-
-Mock.mock(ruleUrl + '/list', 'post', function () {
-  return success({
-    rows: rules,
-    total: rules.length
-  });
-});
-
-Mock.mock(RegExp(ruleUrl + '/\\d+'), 'get', function (options) {
-  const id = parseInt(RegExp('rule/(\\d+)$').exec(options.url)[1]);
-  let rule = rules.find(rule => rule.id === id);
-  console.info(rule);
-  return success(rule);
-});
-
-Mock.mock(ruleUrl, 'post', function (options) {
-  let newRule = JSON.parse(options.body);
-  index++;
-  newRule.id = index;
-  newRule.status = "1";
-  rules.push(newRule);
-  console.info(newRule);
-  return success(newRule.id);
-});
-
-Mock.mock(ruleUrl, 'put', function (options) {
-  let editRule = JSON.parse(options.body);
-  let oldRule = rules.find(rule => rule.id === editRule.id);
-  Object.assign(oldRule, editRule);
-  console.info(oldRule);
-  return success();
-});
-
-Mock.mock(ruleUrl, 'delete', function (options) {
-  const ids = JSON.parse(options.body);
-  rules = rules.filter(rule => !ids.includes(rule.id));
-  console.info(rules);
-  return success({
-    fail: 0,
-    success: ids.length,
-    message: "success"
-  });
-});
-
-Mock.mock(RegExp(ruleUrl + '/exec/\\d+'), 'put', function (options) {
-  const id = parseInt(RegExp('/exec/(\\d+)$').exec(options.url)[1]);
-  let oldRule = rules.find(rule => rule.id === id);
-  oldRule.status = "2";
-  console.info(oldRule);
-  setTimeout(() => oldRule.status = "1", 10000);
-  return success();
-});
+// let rules = [
+//   {
+//     id: 1,
+//     label: "规则1",
+//     title: "海得工业网管智能软件监测报告",
+//     description: "",
+//     resourceType: "all",
+//     categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
+//     resourceIdList: [],
+//     ipList: [],
+//     status: "1",
+//     flag: "0",
+//     createdTime: "2024-01-03 10:00:00"
+//   },
+//   {
+//     id: 2,
+//     label: "规则2",
+//     title: "海得工业网管智能软件监测报告",
+//     description: "",
+//     resourceType: "custom",
+//     categoryList: ["broadcast_suppression","topology","resource"],
+//     resourceIdList: [6635,6652],
+//     ipList: ['192.168.200.1-192.168.200.255', '192.168.100.1/16', '192.168.0.1'],
+//     status: "1",
+//     flag: "1",
+//     createdTime: "2024-01-03 10:00:00"
+//   },
+//   {
+//     id: 3,
+//     label: "规则3",
+//     title: "海得工业网管智能软件监测报告",
+//     description: "",
+//     resourceType: "all",
+//     categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
+//     resourceIdList: [],
+//     ipList: [],
+//     status: "2",
+//     flag: "0",
+//     createdTime: "2024-01-03 10:00:00"
+//   },
+//   {
+//     id: 4,
+//     label: "规则4",
+//     title: "海得工业网管智能软件监测报告",
+//     description: "",
+//     resourceType: "all",
+//     categoryList: ["broadcast_suppression","topology","resource","hardware_status","performance","fault_statistics"],
+//     resourceIdList: [],
+//     ipList: [],
+//     status: "2",
+//     flag: "1",
+//     createdTime: "2024-01-03 10:00:00"
+//   }
+// ];
+// let index = rules.length;
+// const ruleUrl = "/monitor/api/v1/monitor/health/rule";
+//
+// Mock.mock(ruleUrl + '/list', 'post', function () {
+//   return success({
+//     rows: rules,
+//     total: rules.length
+//   });
+// });
+//
+// Mock.mock(RegExp(ruleUrl + '/\\d+'), 'get', function (options) {
+//   const id = parseInt(RegExp('rule/(\\d+)$').exec(options.url)[1]);
+//   let rule = rules.find(rule => rule.id === id);
+//   console.info(rule);
+//   return success(rule);
+// });
+//
+// Mock.mock(ruleUrl, 'post', function (options) {
+//   let newRule = JSON.parse(options.body);
+//   index++;
+//   newRule.id = index;
+//   newRule.status = "1";
+//   rules.push(newRule);
+//   console.info(newRule);
+//   return success(newRule.id);
+// });
+//
+// Mock.mock(ruleUrl, 'put', function (options) {
+//   let editRule = JSON.parse(options.body);
+//   let oldRule = rules.find(rule => rule.id === editRule.id);
+//   Object.assign(oldRule, editRule);
+//   console.info(oldRule);
+//   return success();
+// });
+//
+// Mock.mock(ruleUrl, 'delete', function (options) {
+//   const ids = JSON.parse(options.body);
+//   rules = rules.filter(rule => !ids.includes(rule.id));
+//   console.info(rules);
+//   return success({
+//     fail: 0,
+//     success: ids.length,
+//     message: "success"
+//   });
+// });
+//
+// Mock.mock(RegExp(ruleUrl + '/exec/\\d+'), 'put', function (options) {
+//   const id = parseInt(RegExp('/exec/(\\d+)$').exec(options.url)[1]);
+//   let oldRule = rules.find(rule => rule.id === id);
+//   oldRule.status = "2";
+//   console.info(oldRule);
+//   setTimeout(() => oldRule.status = "1", 10000);
+//   return success();
+// });
 
 Mock.setup({
   timeout: '200-600', // 设置响应时间的范围
