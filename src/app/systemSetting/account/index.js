@@ -153,7 +153,14 @@ export default {
         });
         return
       }
-      selection = selection.filter(sel => sel.flag == "1")
+      selection = selection.filter(sel => {
+        // 是否自定义
+        const ifCustom = sel.flag == "1";
+        // 是否不是当前账号
+        const ifNotSelf = sel.id !== this.$store.getters.userInfo.id;
+
+        return ifCustom && ifNotSelf;
+      })
       if (selection.length === 0) {
         this.$message({
           message: '没有自定义账户，不能进行删除',
