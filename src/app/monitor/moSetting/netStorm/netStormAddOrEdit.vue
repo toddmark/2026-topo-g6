@@ -57,7 +57,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="进广播包(pps)">
+                    <hite-form-item label="进广播包(pps)" class="el-form-item-with-ckb">
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.inPktEnable"
@@ -71,7 +71,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="出广播包(pps)">
+                    <hite-form-item label="出广播包(pps)" class="el-form-item-with-ckb">
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.outPktEnable"
@@ -85,7 +85,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="进丢包数(pps)">
+                    <hite-form-item label="进丢包数(pps)" class="el-form-item-with-ckb">
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.inDiscardEnable"
@@ -99,7 +99,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="出丢包数(pps)">
+                    <hite-form-item label="出丢包数(pps)" class="el-form-item-with-ckb">
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.outDiscardEnable"
@@ -113,7 +113,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="设备CPU使用率(%)">
+                    <hite-form-item label="设备CPU使用率(%)" class="el-form-item-with-ckb">
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.cpuEnable"
@@ -822,4 +822,22 @@ export default {
   position: relative;
   top: 4px;
 }
+
+::v-deep {
+  .el-form-item-with-ckb {
+    .el-form-item__content {
+      display: flex;
+      .el-checkbox {
+        margin-right: 4px;
+        display: flex;
+        align-items: center;
+      }
+      .el-input-number {
+        width: 100% !important;
+      }
+    } 
+  }
+}
+
+
 </style>

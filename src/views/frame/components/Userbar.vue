@@ -216,8 +216,8 @@
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
       @close="newVal => dialogUserPreferVisible = newVal" />
     <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible="showHelpCenterDialog" width="1000px"
-      :showClose="true" closeOnPressEscape :before-close="closeHelpCenterDialog">
-      <help-center v-if="showHelpCenterDialog" @select-card="handleCardSelect"/>
+      :showClose="true" closeOnPressEscape :before-close="handleBeforeClose">
+      <help-center v-if="showHelpCenterDialog" :keyword="keywordInUserbar" @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
 </template>
@@ -309,6 +309,7 @@ export default {
   computed: {
     ...mapState({
       showHelpCenterDialog: state => state.app.showHelpCenterDialog,
+      keywordInUserbar: state => state.app.keywordInUserbar,
     }),
     ...mapGetters([
       'sidebar',
@@ -326,6 +327,7 @@ export default {
     ...mapActions({
       openHelpCenterDialog: 'app/openHelpCenterDialog',
       closeHelpCenterDialog: 'app/closeHelpCenterDialog',
+      clearKeywordInUserbar: 'app/clearKeywordInUserbar',
     }),
     openUserInfoDialog() {
       this.dialogUserInfoVisible = true
@@ -449,12 +451,16 @@ export default {
         });
       }
     },
+    handleBeforeClose() {
+      this.closeHelpCenterDialog();
+      this.clearKeywordInUserbar();
+    },
     handleCardSelect(info) {
       const { category, _data } = info.data;
       const { categoryId, id } = _data;
 
       if ([USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE].includes(category)) {
-        this.closeHelpCenterDialog();
+        this.handleBeforeClose();
         this.$toPage({
           name: 'kbSearchDetail',
           params: {
