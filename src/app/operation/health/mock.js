@@ -16,167 +16,165 @@ function success(data) {
   };
 }
 
-let settings = {
-  settings : [
-    {
-      name: "broadcast_suppression",
-      weight: 25,
-      itemList: [
-        {
-          name: "storm_risk",
-          enabled: true,
-          threshold: "none",
-          thresholdUnit: "",
-          weight: 50
-        },
-        {
-          name: "single_vlan",
-          enabled: true,
-          threshold: "2",
-          thresholdUnit: "",
-          weight: 50
-        }
-      ]
-    },
-    {
-      name: "topology",
-      weight: 15,
-      itemList: [
-        {
-          name: "topology_risk",
-          enabled: true,
-          threshold: "2",
-          thresholdUnit: "",
-          weight: 100
-        }
-      ]
-    },
-    {
-      name: "resource",
-      weight: 10,
-      itemList: [
-        {
-          name: "unmanaged_resource",
-          enabled: true,
-          threshold: "none",
-          thresholdUnit: "",
-          weight: 100
-        }
-      ]
-    },
-    {
-      name: "hardware_status",
-      weight: 20,
-      itemList: [
-        {
-          name: "power_risk",
-          enabled: true,
-          threshold: "none",
-          thresholdUnit: "",
-          weight: 30
-        },
-        {
-          name: "high_temperature",
-          enabled: true,
-          threshold: "50",
-          thresholdUnit: "°C",
-          weight: 40
-        },
-        {
-          name: "fan_risk",
-          enabled: true,
-          threshold: "none",
-          thresholdUnit: "",
-          weight: 30
-        }
-      ]
-    },
-    {
-      name: "performance",
-      weight: 10,
-      itemList: [
-        {
-          name: "high_broadcast",
-          enabled: true,
-          threshold: "1500",
-          thresholdUnit: "MiB/s",
-          weight: 10
-        },
-        {
-          name: "high_frame",
-          enabled: true,
-          threshold: "1000",
-          thresholdUnit: "MiB/s",
-          weight: 10
-        },
-        {
-          name: "high_packet_loss",
-          enabled: true,
-          threshold: "500",
-          thresholdUnit: "",
-          weight: 10
-        },
-        {
-          name: "high_packet_error",
-          enabled: true,
-          threshold: "500",
-          thresholdUnit: "",
-          weight: 10
-        },
-        {
-          name: "high_cpu",
-          enabled: true,
-          threshold: "90",
-          thresholdUnit: "%",
-          weight: 20
-        },
-        {
-          name: "high_memory",
-          enabled: true,
-          threshold: "85",
-          thresholdUnit: "%",
-          weight: 20
-        },
-        {
-          name: "low_running_time",
-          enabled: true,
-          threshold: "30",
-          thresholdUnit: "天",
-          weight: 20
-        }
-      ]
-    },
-    {
-      name: "fault_statistics",
-      weight: 20,
-      itemList: [
-        {
-          name: "device_offline",
-          enabled: true,
-          threshold: "none",
-          thresholdUnit: "",
-          weight: 50
-        },
-        {
-          name: "link_offline",
-          enabled: true,
-          threshold: "none",
-          thresholdUnit: "",
-          weight: 50
-        }
-      ]
-    }
-  ]
-};
-
-const settingsUrl = "/monitor/api/v1/monitor/health/settings";
-Mock.mock(settingsUrl, 'get', function () {
-  return success(settings);
-});
-Mock.mock(settingsUrl, 'put', function (options) {
-  settings = JSON.parse(options.body);
-  return success(settings);
-});
+// let settings = [
+//   {
+//     name: "broadcast_suppression",
+//     weight: 25,
+//     itemList: [
+//       {
+//         name: "storm_risk",
+//         enable: true,
+//         value: "none",
+//         unit: "",
+//         weight: 50
+//       },
+//       {
+//         name: "single_vlan",
+//         enable: true,
+//         value: "2",
+//         unit: "",
+//         weight: 50
+//       }
+//     ]
+//   },
+//   {
+//     name: "topology",
+//     weight: 15,
+//     itemList: [
+//       {
+//         name: "topology_risk",
+//         enable: true,
+//         value: "2",
+//         unit: "",
+//         weight: 100
+//       }
+//     ]
+//   },
+//   {
+//     name: "resource",
+//     weight: 10,
+//     itemList: [
+//       {
+//         name: "unmanaged_resource",
+//         enable: true,
+//         value: "none",
+//         unit: "",
+//         weight: 100
+//       }
+//     ]
+//   },
+//   {
+//     name: "hardware_status",
+//     weight: 20,
+//     itemList: [
+//       {
+//         name: "power_risk",
+//         enable: true,
+//         value: "none",
+//         unit: "",
+//         weight: 30
+//       },
+//       {
+//         name: "high_temperature",
+//         enable: true,
+//         value: "50",
+//         unit: "°C",
+//         weight: 40
+//       },
+//       {
+//         name: "fan_risk",
+//         enable: true,
+//         value: "none",
+//         unit: "",
+//         weight: 30
+//       }
+//     ]
+//   },
+//   {
+//     name: "performance",
+//     weight: 10,
+//     itemList: [
+//       {
+//         name: "high_broadcast",
+//         enable: true,
+//         value: "1500",
+//         unit: "MiB/s",
+//         weight: 10
+//       },
+//       {
+//         name: "high_frame",
+//         enable: true,
+//         value: "1000",
+//         unit: "MiB/s",
+//         weight: 10
+//       },
+//       {
+//         name: "high_packet_loss",
+//         enable: true,
+//         value: "500",
+//         unit: "",
+//         weight: 10
+//       },
+//       {
+//         name: "high_packet_error",
+//         enable: true,
+//         value: "500",
+//         unit: "",
+//         weight: 10
+//       },
+//       {
+//         name: "high_cpu",
+//         enable: true,
+//         value: "90",
+//         unit: "%",
+//         weight: 20
+//       },
+//       {
+//         name: "high_memory",
+//         enable: true,
+//         value: "85",
+//         unit: "%",
+//         weight: 20
+//       },
+//       {
+//         name: "low_running_time",
+//         enable: true,
+//         value: "30",
+//         unit: "天",
+//         weight: 20
+//       }
+//     ]
+//   },
+//   {
+//     name: "fault_statistics",
+//     weight: 20,
+//     itemList: [
+//       {
+//         name: "device_offline",
+//         enable: true,
+//         value: "none",
+//         unit: "",
+//         weight: 50
+//       },
+//       {
+//         name: "link_offline",
+//         enable: true,
+//         value: "none",
+//         unit: "",
+//         weight: 50
+//       }
+//     ]
+//   }
+// ];
+//
+// const settingsUrl = "/monitor/api/v1/monitor/health/category";
+// Mock.mock(settingsUrl + "/detail", 'get', function () {
+//   return success(settings);
+// });
+// Mock.mock(settingsUrl, 'put', function (options) {
+//   settings = JSON.parse(options.body);
+//   return success(settings);
+// });
 
 let reports = [
   {
@@ -187,14 +185,14 @@ let reports = [
     reportTime: "2024-01-03 10:00:00",
     title: "海得工业网管智能软件监测报告",
     deviceCount: 100,
-    categoryList:[
+    categoryList: [
       {
         name: "broadcast_suppression",
         score: 90,
         itemList: [
           {
             name: "storm_risk",
-            ipList: ["192.168.0.1","192.168.0.2"]
+            ipList: ["192.168.0.1", "192.168.0.2"]
           }
         ]
       },
@@ -258,7 +256,7 @@ let reports = [
     reportTime: "2024-01-02 10:00:00",
     title: "矿井网络安全报告",
     deviceCount: 200,
-    categoryList:[]
+    categoryList: []
   },
   {
     id: 3,
@@ -268,7 +266,7 @@ let reports = [
     reportTime: "2024-01-01 10:00:00",
     title: "未知的报告",
     deviceCount: 10,
-    categoryList:[]
+    categoryList: []
   }
 ];
 
