@@ -83,13 +83,13 @@
           <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
-                <div class="label">电话：</div>
+                <div class="label">联系电话：</div>
                 <div class="value">021-60572333<span class="tel-desc">（总机）</span></div>
               </div>
             </hite-col>
             <hite-col :span="12">
               <div class="content-text">
-                <div class="label">官网：</div>
+                <div class="label">公司官网：</div>
                 <div class="value">www.hite.com.cn</div>
               </div>
             </hite-col>
@@ -97,7 +97,7 @@
           <hite-row class="content-row" :gutter="32">
             <hite-col :span="24">
               <div class="content-text">
-                <div class="label">地址：</div>
+                <div class="label">公司地址：</div>
                 <div class="value">上海市闵行区漕河泾开发区浦江高科技园新骏环路777号</div>
               </div>
             </hite-col>
