@@ -84,13 +84,6 @@ export default {
             widthFixed: true,
           },
           {
-            name: "type",
-            label: "类型",
-            width: 100,
-            type: "enum",
-            options: syslogType.map((item, index) => ({ value: index, label: item })),
-          },
-          {
             name: "level",
             label: "等级",
             width: 100,
@@ -98,8 +91,15 @@ export default {
             options: syslogLevel.map((item, index) => ({ value: index, label: item })),
           },
           {
+            name: "type",
+            label: "类型",
+            width: 100,
+            type: "enum",
+            options: syslogType.map((item, index) => ({ value: index, label: item })),
+          },
+          {
             name: "content",
-            label: "内容",
+            label: "日志内容",
             width: 200,
           },
         ],
