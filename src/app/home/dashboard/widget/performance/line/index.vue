@@ -523,6 +523,7 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
+                showDetail: false,
                 labelFormatter: params => {
                   let str = utils.timestampToString(params, 'MM-dd HH:mm')
                   return str
