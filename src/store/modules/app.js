@@ -12,6 +12,8 @@ const state = {
   theme: window.localStorage.getItem('theme') || 'dark',
   // 右上角搜索dialog
   showHelpCenterDialog: false,
+  // 右上角搜索关键字
+  keywordInUserbar: "",
   dialog: 0,
   // 系统名称
   systemName: "",
@@ -79,6 +81,9 @@ const mutations = {
   SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {
     state.showHelpCenterDialog = showHelpCenterDialog;
   },
+  SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
+    state.keywordInUserbar = keywordInUserbar;
+  },
 }
 
 const actions = {
@@ -141,6 +146,9 @@ const actions = {
   },
   closeHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', false);
+  },
+  setKeywordInUserbar({ commit }, keywordInUserbar) {
+    commit('SET_KEYWORD_IN_USERBAR', keywordInUserbar);
   },
 }
 

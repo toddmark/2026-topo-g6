@@ -217,7 +217,7 @@
       @close="newVal => dialogUserPreferVisible = newVal" />
     <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible="showHelpCenterDialog" width="1000px"
       :showClose="true" closeOnPressEscape :before-close="closeHelpCenterDialog">
-      <help-center v-if="showHelpCenterDialog" @select-card="handleCardSelect"/>
+      <help-center v-if="showHelpCenterDialog" :keyword="keywordInUserbar" @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
 </template>
@@ -309,6 +309,7 @@ export default {
   computed: {
     ...mapState({
       showHelpCenterDialog: state => state.app.showHelpCenterDialog,
+      keywordInUserbar: state => state.app.keywordInUserbar,
     }),
     ...mapGetters([
       'sidebar',
