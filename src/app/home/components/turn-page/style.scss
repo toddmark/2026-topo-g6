@@ -79,11 +79,6 @@
           }
         }
         
-        &.shadow_top {
-          opacity: 0;
-          transition: opacity 0.3s ease-in;
-        }
-        
         &.digit_bottom, &.shadow_bottom {
           background: var(--alarm-turn-page-digit-div-bg);
           bottom: 0;
@@ -101,11 +96,6 @@
             top: 0;
           }
         }
-        
-        &.shadow_bottom {
-          opacity: 0;
-          transition: opacity 0.3s ease-in;
-        }
       }
   
       .digit_wrap {
@@ -116,14 +106,14 @@
         font-size: 32px;
         font-weight: 400;
       }
-      &.previous .digit_top, &.previous .shadow_top {
-        opacity: 1;
-        z-index: 2;
-        transform-origin: 50% 100%;
-        animation: flipTop 0.3s ease-in both;
-      }
       
       &.previous {
+        .digit_top, .shadow_top {
+          opacity: 1;
+          z-index: 2;
+          transform-origin: 50% 100%;
+          animation: flipTop 0.3s ease-in both;
+        }
         .digit_bottom, .shadow_bottom {
           z-index: 1;
           opacity: 1;
@@ -132,6 +122,14 @@
       &.active {
         .digit_top {
           z-index: 1;
+        }
+        &.shadow_top {
+          opacity: 0;
+          transition: opacity 0.3s ease-in;
+        }
+        &.shadow_bottom {
+          opacity: 0;
+          transition: opacity 0.3s ease-in;
         }
         .digit_bottom {
           z-index: 2;
