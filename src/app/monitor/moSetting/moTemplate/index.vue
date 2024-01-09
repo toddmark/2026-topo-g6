@@ -63,7 +63,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="缺省" prop="isDefault">
-                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review'"></hite-checkbox>
+                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review' || oriIsDefault"></hite-checkbox>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>

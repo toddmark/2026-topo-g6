@@ -270,6 +270,7 @@ export default {
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       oriId: null,
+      oriIsDefault: false,
       formJson: '',
       nodeId: null,
       copyVisible: false,
@@ -796,7 +797,8 @@ export default {
       })
     },
     toAdd() {
-      this.oriId = null
+      this.oriId = null;
+      this.oriIsDefault = false;
       if(this.form.id != null && this.form.id != '') {
         this.oriId = this.form.id
       }
@@ -826,6 +828,7 @@ export default {
     toEdit() {
       if(this.form.id != null && this.form.id != '') {
         this.oriId = this.form.id
+        this.oriIsDefault = this.form.isDefault;
       }
       this.mode = 'edit'
       this.$refs.form.clearValidate()
