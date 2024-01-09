@@ -30,6 +30,7 @@
                     <hite-form-item label="告警名称" prop="alarmLabel">
                       <hite-input
                         v-model="form.alarmLabel"
+                        type="textarea" :rows="1"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
