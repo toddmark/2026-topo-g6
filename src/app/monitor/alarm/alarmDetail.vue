@@ -286,6 +286,7 @@
                     :icon-class="$$theme == 'dark'? 'fishbone-kb-search-dark': 'fishbone-kb-search-light'"
                     class="fishbone-kb-search"
                     style="width: 52px; height: 52px;"
+                    @click="openHelpCenterDialog"
                   />
                   
                   <a

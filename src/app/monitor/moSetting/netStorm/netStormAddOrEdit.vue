@@ -4,7 +4,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-show="!preview" type="primary" @click="save"
+        <hite-button v-show="!ifDetailMode" type="primary" @click="save"
           >保存</hite-button
         >
         <hite-button type="primary" @click="testEvent">测试</hite-button>
@@ -14,7 +14,7 @@
           :model="form"
           :rules="rules"
           label-position="right"
-          label-width="120px"
+          label-width="140px"
           ref="form"
           class="content-form"
         >
@@ -27,45 +27,45 @@
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
-                        :readonly="preview"
+                        :readonly="ifDetailMode"
                       ></hite-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="规则状态">
-                      <el-switch :disabled="preview" v-model="form.enable" />
+                      <el-switch :disabled="ifDetailMode" v-model="form.enable" />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="频率（秒）">
                       <el-input-number
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.interval"
                         :min="1"
                       />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="采集器进广播包">
+                    <hite-form-item label="采集器进广播包(pps)">
                       <el-input-number
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         controls-position="right"
                         v-model="form.collectorInPkt"
-                        :readonly="preview"
+                        :readonly="ifDetailMode"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="进广播包(pps)">
                       <el-checkbox
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.inPktEnable"
                       ></el-checkbox>
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.inPkt"
                       ></el-input-number>
                     </hite-form-item>
@@ -73,13 +73,13 @@
                   <el-col :span="12">
                     <hite-form-item label="出广播包(pps)">
                       <el-checkbox
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.outPktEnable"
                       ></el-checkbox>
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.outPkt"
                       ></el-input-number>
                     </hite-form-item>
@@ -87,13 +87,13 @@
                   <el-col :span="12">
                     <hite-form-item label="进丢包数(pps)">
                       <el-checkbox
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.inDiscardEnable"
                       ></el-checkbox>
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.inDiscard"
                       ></el-input-number>
                     </hite-form-item>
@@ -101,13 +101,13 @@
                   <el-col :span="12">
                     <hite-form-item label="出丢包数(pps)">
                       <el-checkbox
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.outDiscardEnable"
                       ></el-checkbox>
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.outDiscard"
                       ></el-input-number>
                     </hite-form-item>
@@ -115,13 +115,13 @@
                   <el-col :span="12">
                     <hite-form-item label="设备CPU使用率(%)">
                       <el-checkbox
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.cpuEnable"
                       ></el-checkbox>
                       <el-input-number
                         class="w95"
                         controls-position="right"
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.cpu"
                       ></el-input-number>
                     </hite-form-item>
@@ -129,7 +129,7 @@
                   <el-col :span="12">
                     <hite-form-item label="设备联通状态">
                       <el-checkbox
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.connectedEnable"
                       ></el-checkbox>
                     </hite-form-item>
@@ -137,7 +137,7 @@
                   <el-col :span="12">
                     <hite-form-item label="采集器">
                       <samplingSelect
-                        :disabled="preview"
+                        :disabled="ifDetailMode"
                         v-model="form.collectorId"
                       ></samplingSelect>
                     </hite-form-item>
@@ -187,6 +187,7 @@
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
                           :span-method="objectSpanMethod"
+                          border
                         >
                           <el-table-column
                             prop="linkLabel"
@@ -204,16 +205,24 @@
                           </el-table-column>
                           <el-table-column prop="vlan" label="Vlan">
                           </el-table-column>
-                          <el-table-column label="全部开关" width="100">
+                          <el-table-column label="全部开关" width="110">
                             <template slot="header" slot-scope="scope">
-                              <el-switch
-                                @change="changeSwitchAll"
+                              <hite-switch
                                 v-model="switchAll"
+                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                inactive-color="#ff4949"
+                                active-text="启用"
+                                inactive-text="停用"
+                                @change="changeSwitchAll"
                               />
                             </template>
                             <template slot-scope="scope">
-                              <el-switch
+                              <hite-switch
                                 v-model="scope.row.enable"
+                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                inactive-color="#ff4949"
+                                active-text="启用"
+                                inactive-text="停用"
                                 @change="
                                   (val) =>
                                     changewitchSingle(
@@ -413,7 +422,6 @@ export default {
         enable: "",
       },
       testResultForm: {},
-      preview: false,
       linksTable: [],
       switchAll: false,
       testLoading: false,
@@ -475,6 +483,18 @@ export default {
     totalPoints() {
       return Math.ceil((this.form.stormRate / 100) * this.summerPoints);
     },
+    // 是否是新增模式
+    ifAddMode() {
+      return this.$route.name.includes("Add");
+    },
+    // 是否是编辑模式
+    ifEditMode() {
+      return this.$route.name.includes("Edit");
+    },
+    // 是否是详情只读模式
+    ifDetailMode() {
+      return this.$route.name.includes("Preview");
+    },
   },
 
   watch: {
@@ -491,10 +511,6 @@ export default {
   },
 
   mounted() {
-    if (this.$route.name === "stormSettingPreview") {
-      this.preview = true;
-    }
-
     stormService.getNodeInfo().then((res) => {
       const nodeData = res.data;
       if (nodeData) {
@@ -772,6 +788,7 @@ export default {
   }
 }
 .storm-detect {
+  padding-right: 8px !important;
   span {
     color: var(--basic-font-color);
   }
@@ -793,7 +810,8 @@ export default {
 }
 .storm-table-top {
   ::v-deep .el-form-item__content {
-    border: 1px solid var(--basic-border-color);
+    border: 1px solid var(--header-row-class-name-border-color);
+    border-bottom: none;
     position: relative;
     top: 5px;
     padding-left: 15px;

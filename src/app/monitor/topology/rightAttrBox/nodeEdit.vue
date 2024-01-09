@@ -109,6 +109,7 @@
           iStyle="."
         >
           <el-input-number
+            @change="updateNodeInfo"
             v-model="form.config.nodeLayer"
             controls-position="right"
             :min="1"

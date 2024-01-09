@@ -350,31 +350,31 @@ export default {
         this.tableDataBackToAccountGroup["roleIdList"].push(this.tableRoleSelected[i].id)
       }
 
-      if (this.tableDataBackToAccountGroup["name"] == "") {
-        this.$message({
-          message: '账户组名称漏填',
-          type: 'warning'
-        })
-        return false;
-      }
-      if (this.tableDataBackToAccountGroup["accountIdList"].length == 0
-        && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
-        this.showAccountWarning = true;
-        return false;
-      }
-      accountGroupService.editAccountGroup(this.tableDataBackToAccountGroup).then(res => {
-        if (res.status === 200) {
-          this.$message({
-            message: '编辑成功',
-            type: 'success'
-          })
-          // this.$toPage({ name: "accountGroup", }, true);
-          this.getData()
-        } else {
-          // this.$message.error(res.message)
-          this.$errorTip(res.message)
+      this.$refs.form.validate((valid) => {
+        if (!valid) return;
+
+        if (this.tableDataBackToAccountGroup["accountIdList"].length == 0
+          && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
+          this.showAccountWarning = true;
+          return false;
         }
+
+        accountGroupService.editAccountGroup(this.tableDataBackToAccountGroup).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '编辑成功',
+              type: 'success'
+            })
+            // this.$toPage({ name: "accountGroup", }, true);
+            this.getData()
+          } else {
+            // this.$message.error(res.message)
+            this.$errorTip(res.message)
+          }
+        })
       })
+
+      
     },
   },
 };

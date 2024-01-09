@@ -50,12 +50,12 @@
       <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
         <div class="dropdown-menu-main">
           <div class="dropdown-menu-main-header">
-            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleTabClick">
+            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
               <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
                 <span class="tab-label" slot="label">{{ opt.label }}</span>
               </el-tab-pane>
             </el-tabs>
-            <hite-button @click="confirmAdd" type="text" size="mini">确定</hite-button>
+            <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
           </div>
           <div class="dropdown-menu-main-body">
             <hite-ip ref="begin" v-model="add.begin"></hite-ip>
