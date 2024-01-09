@@ -34,7 +34,7 @@
                   <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                       :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
                   <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                  <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+                  <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
                 </div>
               </div>
             </el-dropdown-menu>
@@ -63,7 +63,7 @@
             <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                 :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
             <span class="ip-split" v-if="add.mode == 'range'">-</span>
-            <hite-ip ref="end" :readonlys="[true, true, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+            <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
           </div>
         </div>
       </el-dropdown-menu>
