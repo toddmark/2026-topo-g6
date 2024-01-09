@@ -5,21 +5,81 @@
         <hite-button type="primary" @click="saveSettings">保存</hite-button>
       </div>
       <section class="main-content">
-        <hite-form :model="settings" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
-          <hite-collapse>
-            <hite-collapse-item title="参数设置" name="1">
-              <main class="content">
-                <hite-row v-for="category in settings" :key="category.name">
-                  <hite-form-item :label="category.label">
-                    <hite-static-table ref="table" :value="variableList" :config="tableConfig">
+        <hite-collapse>
+          <hite-collapse-item title="参数设置" name="1">
+            <main class="content">
+              <hite-row v-for="category in settings" :key="category.name">
+                <hite-col :span="1" style="margin-top: 10px">
+                  {{ category.label }}
+                </hite-col>
+                <hite-col :span="23">
+                  <div class="static-table-container">
+                    <el-row>
+                      <hite-row style="border: 1px solid #D9D9D9;border-bottom: none;">
+                        <hite-col :span="1" style="margin: 10px 0 0 10px">
+                          权重(%)
+                        </hite-col>
+                        <hite-col :span="4" style="margin: 5px">
+                          <el-input v-model="category['weight']"></el-input>
+                        </hite-col>
+                      </hite-row>
+                    </el-row>
+                    <div class="table-wrapper">
+                      <el-table :ref="category.name" :highlight-current-row="false" fit
+                                :stripe="false" border lazy :data="category.itemList"
+                                @selection-change="handleEnable(category,$event)"
+                                header-row-class-name="headerRowClassName"
+                                :row-class-name="handleRowClass"
+                                :class="['static-table-wrapper', { 'no-hover': false }]">
+                        <el-table-column type="selection" fixed="left" label width="50" align="center"
+                                         :selectable="()=>true">
+                        </el-table-column>
+                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'label'" width="250"
+                                         min-width="250">
+                          <template slot="header"><span class="table-header-title">参数</span></template>
+                          <template slot-scope="scope">{{scope.row.label}}</template>
+                        </el-table-column>
+                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'description'"
+                                         min-width="100">
+                          <template slot="header"><span class="table-header-title">条件</span></template>
+                          <template slot-scope="scope">{{scope.row.description}}</template>
+                        </el-table-column>
+                        <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="250"
+                                         min-width="250">
+                          <template slot="header"><span class="table-header-title">阈值</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
+                          <template slot-scope="scope">
+                            <span class="col-template" style="white-space: nowrap">
+                              <hite-row v-if="scope.row['value']!=='none' && scope.row['enable']">
+                                <hite-col :span="scope.row['unit']?19:24">
+                                  <el-input v-model="scope.row['value']"></el-input>
+                                </hite-col>
+                                <hite-col :span="5" v-if="scope.row['unit']" style="padding: 5px 0 0 5px">
+                                  <span>
+                                    {{ scope.row['unit'] }}
+                                  </span>
+                                </hite-col>
+                              </hite-row>
+                              <span v-else>&nbsp; -</span>
+                            </span>
+                          </template>
+                        </el-table-column>
+                        <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="200"
+                                         min-width="200">
+                          <template slot="header"><span class="table-header-title">权重(%)</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
+                          <template slot-scope="scope">
+                            <el-input v-model="scope.row['weight']" v-if="scope.row['enable']"></el-input>
+                            <span v-else>&nbsp; -</span>
+                          </template>
+                        </el-table-column>
+                      </el-table>
+                    </div>
+                  </div>
+                </hite-col>
+              </hite-row>
+            </main>
+          </hite-collapse-item>
+        </hite-collapse>
 
-                    </hite-static-table>
-                  </hite-form-item>
-                </hite-row>
-              </main>
-            </hite-collapse-item>
-          </hite-collapse>
-        </hite-form>
       </section>
     </section>
   </div>
@@ -30,6 +90,19 @@
 
 <style lang="scss" scoped>
 .health-dev-settings-container {
-
+  .static-table-container{
+    margin-bottom: 10px;
+  }
 }
+
+::v-deep {
+  .enabled-item {
+    background-color: #FFFFFF!important;
+  }
+
+  .not-enabled-item {
+    background-color: #FAFAFA!important;
+  }
+}
+
 </style>

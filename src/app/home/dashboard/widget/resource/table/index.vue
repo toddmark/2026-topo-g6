@@ -59,7 +59,7 @@
         })
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('resource', {
+        return widgetService.queryWidgetByName.call(this, 'resource', {
           resource: this.settingData.resource,
           properties: this.settingData.propertiesArr.join(',')
         }).then(res => {

@@ -1,9 +1,9 @@
 import {monitorRequest} from '@/api/restful-api'
 
-const baseUrl = "/api/v1/monitor/health/settings";
+const baseUrl = "/api/v1/monitor/health/category";
 const getSettings = () => {
   return monitorRequest({
-    url: baseUrl,
+    url: baseUrl+"/detail",
     method: 'get'
   })
 }

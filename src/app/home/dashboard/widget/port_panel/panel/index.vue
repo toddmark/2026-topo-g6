@@ -458,7 +458,7 @@
     methods: {
       init() {
         this.$nextTick(() => {
-          widgetService.queryWidgetByName('port_panel', {
+          widgetService.queryWidgetByName.call(this, 'port_panel', {
             resourceId: this.settingData.resourceId,
             config: this.settingData,
           }).then(res => {
@@ -493,7 +493,7 @@
         this.initPortEvent();
       },
       repaitChart() {
-        widgetService.queryWidgetByName('port_panel', {
+        widgetService.queryWidgetByName.call(this, 'port_panel', {
           resourceId: this.settingData.resourceId,
           config: this.settingData,
         }).then(res => {

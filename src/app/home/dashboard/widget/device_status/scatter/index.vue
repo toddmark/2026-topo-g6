@@ -121,7 +121,7 @@
         })
       },
       repaitChart() {
-        return widgetService.queryWidgetByName('device_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList, config: this.settingData}).then(res => {
+        return widgetService.queryWidgetByName.call(this, 'device_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList, config: this.settingData}).then(res => {
           if(res.status == 200) {
             this.form = res.data
             let list = {}
