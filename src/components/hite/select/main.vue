@@ -137,6 +137,7 @@ export default {
     changeHandle(val) {
       this.$emit("input", val); //值回显父组件
       this.$emit("change", val); // change事件
+      this.dispatch('ElFormItem', 'el.form.change', [val]);
     },
     listDict() {
       //读不到enum属性，暂时没加key属性
