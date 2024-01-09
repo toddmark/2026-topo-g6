@@ -1,6 +1,4 @@
 import healthRuleService from '@/api/operation/healthRuleService.js';
-import './mock.js';
-
 export default {
   name: 'healthRules',
   components: {},

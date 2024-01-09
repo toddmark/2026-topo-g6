@@ -44,7 +44,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="体检维度" prop="categoryList">
                       <hite-checkbox-group v-model="form.categoryList" :disabled="isReadonly('categoryList')">
-                        <hite-checkbox :label="item.value" v-for="item in $store.getters.dictionaryInfo['health_category'].options" :key="item.id" >{{item.label}}</hite-checkbox>
+                        <hite-checkbox :label="item.value" v-for="item in $store.getters.dictionaryInfo['health_category'].options" :key="item.id" :disabled="form.categoryList.length===1 && form.categoryList[0]===item.value" >{{item.label}}</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>
                   </hite-col>

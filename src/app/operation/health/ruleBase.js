@@ -1,6 +1,6 @@
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 export default {
-  name: 'reportRuleBase',
+  name: 'healthRuleBase',
   components: {resourcePicker},
   props: ["form", "readonlyList"],
   data() {
