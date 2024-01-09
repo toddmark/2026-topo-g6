@@ -64,7 +64,7 @@ export default {
   methods: {
     init() {
       this.$nextTick(() => {
-        widgetService.queryWidgetByName('host_hardware', {
+        widgetService.queryWidgetByName.call(this, 'host_hardware', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           hardwareType: 'temperature',
@@ -81,7 +81,7 @@ export default {
       })
     },
     repaitTable() {
-      widgetService.queryWidgetByName('host_hardware', {
+      widgetService.queryWidgetByName.call(this, 'host_hardware', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
         hardwareType: 'temperature',

@@ -3,7 +3,7 @@
     <hite-input v-if="disabled == true && value == 'Resource'" :value="'资源'" :readonly="true"></hite-input>
     <el-cascader v-else ref="casc" v-model="casValue" :options="options" :disabled="disabled" :root="root"
       :placeholder="placeholder" clearable :readonly="readonly" :props="{
-        checkStrictly: true,
+        checkStrictly: false,
         emitPath: false,
         expandTrigger: 'hover',
         value: 'name',

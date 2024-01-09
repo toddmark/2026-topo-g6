@@ -113,7 +113,7 @@
     methods: {
       init() {
         this.$nextTick(() => {
-          widgetService.queryWidgetByName('host_resource_last_sampling', {
+          widgetService.queryWidgetByName.call(this, 'host_resource_last_sampling', {
             resourceId: this.settingData.resourceId,
             hardwareType: 'memory',
             config: this.settingData,
@@ -145,7 +145,7 @@
         })
       },
       repaitChart() {
-        widgetService.queryWidgetByName('host_resource_last_sampling', {
+        widgetService.queryWidgetByName.call(this, 'host_resource_last_sampling', {
           resourceId: this.settingData.resourceId,
           hardwareType: 'memory',
           config: this.settingData,

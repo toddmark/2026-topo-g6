@@ -49,7 +49,7 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('alarm_statistic', {
+        widgetService.queryWidgetByName.call(this, 'alarm_statistic', {
           alarmLevel: this.settingData.alarmLevel.join(','),
         }).then(res => {
           if(res.status == 200) {
@@ -140,7 +140,7 @@
         
       },
       repaitChart() {
-        widgetService.queryWidgetByName('alarm_statistic', {
+        widgetService.queryWidgetByName.call(this, 'alarm_statistic', {
           alarmLevel: this.settingData.alarmLevel.join(','),
         }).then(res => {
           if(res.status == 200) {

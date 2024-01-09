@@ -490,7 +490,9 @@ export default {
       })
     },
     refreshWidget(item) {
-      item.config.hasSetting && this.$refs[item.i][0].refreshChart()
+      if(item.config.hasSetting && this.$refs[item.i][0] && !this.$refs[item.i][0].busy) {
+        this.$refs[item.i][0].refreshChart()
+      }
     },
     settingWidget(item) {
       this.currWidget = item

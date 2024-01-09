@@ -53,7 +53,7 @@
     methods: {
       init() {
         this.getTimeRangeTime(this.settingData)
-        widgetService.queryWidgetByName('alarm_trend', {
+        widgetService.queryWidgetByName.call(this, 'alarm_trend', {
           beginTime: this.beginTime,
           endTime: this.endTime,
           config: this.settingData,
@@ -185,7 +185,7 @@
       },
       repaitChart() {
         this.getTimeRangeTime(this.settingData)
-        widgetService.queryWidgetByName('alarm_trend', {
+        widgetService.queryWidgetByName.call(this, 'alarm_trend', {
           beginTime: this.beginTime,
           endTime: this.endTime,
           config: this.settingData,

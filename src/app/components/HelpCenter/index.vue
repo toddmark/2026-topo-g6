@@ -59,7 +59,11 @@ export default {
     ifShowLoading: {
       type: Boolean,
       default: true,
-    }
+    },
+    keyword: {
+      type: String,
+      value: "",
+    },
   },
   data() {
     return {
@@ -78,6 +82,14 @@ export default {
     ifLoading() {
       return this.ifShowLoading && this.loading;
     },
+  },
+  watch: {
+    keyword: {
+      handler(newValue) {
+        this.form.word = newValue;
+      },
+      immediate: true,
+    }
   },
   mounted() {
     this.$refs.wordInput.focus();

@@ -1,9 +1,8 @@
 <template>
   <div class="hardware-container">
-    <fan :settingData="settingData" v-if="settingData.hardwareType === 'fan'"/>
-    <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'"/>
-    <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'"/>
-    
+    <fan :settingData="settingData" v-if="settingData.hardwareType === 'fan'" @isBusy="isBusy"/>
+    <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'" @isBusy="isBusy"/>
+    <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'" @isBusy="isBusy"/>
   </div>
 </template>
 <script>
@@ -30,6 +29,9 @@ export default {
   mounted() {
   },
   methods: {
+    isBusy(val) {
+      this.$emit('isBusy', val)
+    }
   },
 };
 </script>

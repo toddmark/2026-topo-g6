@@ -1,11 +1,11 @@
 <template>
   <div class="hardware-container">
-    <cpu :settingData="settingData" v-if="settingData.hardwareType === 'cpu'"/>
-    <disk :settingData="settingData" v-if="settingData.hardwareType === 'disk'"/>
-    <memory :settingData="settingData" v-else-if="settingData.hardwareType === 'memory'"/>
-    <fan :settingData="settingData" v-else-if="settingData.hardwareType === 'fan'"/>
-    <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'"/>
-    <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'"/>
+    <cpu :settingData="settingData" v-if="settingData.hardwareType === 'cpu'" @isBusy="isBusy"/>
+    <disk :settingData="settingData" v-if="settingData.hardwareType === 'disk'" @isBusy="isBusy"/>
+    <memory :settingData="settingData" v-else-if="settingData.hardwareType === 'memory'" @isBusy="isBusy"/>
+    <fan :settingData="settingData" v-else-if="settingData.hardwareType === 'fan'" @isBusy="isBusy"/>
+    <power :settingData="settingData" v-else-if="settingData.hardwareType === 'power'" @isBusy="isBusy"/>
+    <temperature :settingData="settingData" v-else-if="settingData.hardwareType === 'temperature'" @isBusy="isBusy"/>
   </div>
 </template>
 <script>
@@ -38,6 +38,9 @@ export default {
   mounted() {
   },
   methods: {
+    isBusy(val) {
+      this.$emit('isBusy', val)
+    }
   },
 };
 </script>
