@@ -50,7 +50,16 @@ export default {
               if (row.status == "2") {
                 action.hide = true;
               }
-              return row.status == "1" && row.id !== this.$store.getters.userInfo.id;
+
+              const ifSelf = row.id === this.$store.getters.userInfo.id;
+              const ifAccountNormal = row.status == "1";
+              const ifAdminAccount = row.type === "1";
+
+              if (ifAdminAccount) {
+                return false;
+              } else {
+                return ifAccountNormal && !ifSelf;
+              }
             }
           },
           {
