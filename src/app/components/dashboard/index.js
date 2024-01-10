@@ -131,7 +131,9 @@ export default {
       })
     },
     refreshWidget(item) {
-      item.config.hasSetting && this.$refs[item.i][0].refreshChart()
+      if(item.config.hasSetting && !item.busy) {
+        this.$refs[item.i][0].refreshChart()
+      }
     },
     resize() {
       this.$nextTick(() => {
@@ -139,6 +141,9 @@ export default {
         const scaleRatio = contextWidth / 1400
         this.rowHeight = Math.floor(scaleRatio * 50)
       })
+    },
+    isBusy(item, val) {
+      this.$set(item, 'busy', val)
     }
   },
   beforeDestroy() {
