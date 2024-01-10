@@ -40,7 +40,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'template', isRequired: true, sortable: false },
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false },
           // { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
-          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'input', sortable: false },
+          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'template', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -104,7 +104,7 @@ export default {
     }
   },
   watch: {
-    "form.name": {
+    "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -291,20 +291,52 @@ export default {
           if (this.form.label == '') {
             this.form.label = this.form.name
           }
-
-          metricsService.editMetrics(this.form).then(res => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: 'success'
-              });
-              // this.$toPage({ name: 'metrics' }, true)
-              this.getById()
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
+          if(this.form.resourceClass != this.queryResourceClass) {
+            metricsService.inheritMetrics(this.form.id, this.queryResourceClass).then(res => {
+              if(res.status === 200) {
+                let params = JSON.parse(JSON.stringify(this.form))
+                params.id = res.data.id
+                params.resourceClass = this.queryResourceClass
+                metricsService.editMetrics(params).then(res => {
+                  if (res.status === 200) {
+                    this.$message({
+                      message: "保存成功",
+                      type: 'success'
+                    });
+                    this.$toPage({
+                      name: 'metricsEdit',
+                      params: {
+                        selectClass: res.data.resourceClass,
+                        id: res.data.id
+                      }
+                    }, true)
+                  } else {
+                    // this.$message.error(res.message);
+                    this.$errorTip(res.message)
+                  }
+                })
+              } else {
+                this.$errorTip('继承失败:'+res.message);
+              }
+            })
+          } else {
+            let params = JSON.parse(JSON.stringify(this.form))
+            params.resourceClass = this.queryResourceClass
+            metricsService.editMetrics(params).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: 'success'
+                });
+                // this.$toPage({ name: 'metrics' }, true)
+                this.form.id = res.data.id
+                this.getById()
+              } else {
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
+              }
+            })
+          }
         } else {
           return false;
         }

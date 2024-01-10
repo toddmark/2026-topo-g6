@@ -39,12 +39,7 @@ export default {
         operation:{
           width: 80,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:indicator:edit", act: this.metricsEdit, hide: true, validate:(row, index)=>{
-              return row.resourceClass ===this.config.selectClass;
-            }},
-            {name: "inherit", label: "继承", icon: "inherit", permission: "monitor:indicator:edit", act: this.metricsInherit, hide: true, validate:(row, index)=>{
-              return row.resourceClass !== this.config.selectClass;
-            }},
+            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:indicator:edit", act: this.metricsEdit},
             {name: "del", label: "删除", icon: "delete", permission: "monitor:indicator:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
               return row.resourceClass ===this.config.selectClass && row.flag == "1";
             }}

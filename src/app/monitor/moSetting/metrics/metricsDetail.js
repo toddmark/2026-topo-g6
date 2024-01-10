@@ -132,10 +132,8 @@ export default {
     goEdit() {
       this.$toPage({
         name: 'metricsEdit',
-        query: {
-          selectClass: this.queryResourceClass
-        },
         params: {
+          selectClass: this.queryResourceClass,
           id: this.form.id
         }
       }, true)
