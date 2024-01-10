@@ -132,6 +132,36 @@ const TopoNode = (options) => {
             name: 'node-text-shape',
           });
         }
+
+        if (config.hasDelete) {
+          // delete icon
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: 0,
+              width,
+              height,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#303030",
+              fillOpacity: 0.2,
+            },
+            name: 'delete-node-rect-shape',
+            draggable: true,
+          });
+
+          group.addShape('image', {
+            attrs: {
+              x: (width - 40) / 2,
+              y: (height - 40) / 2,
+              width: 40,
+              height: 40,
+              img: '/static/images/topo/hasDelete.svg',
+            },
+            name: 'delete-node-image-shape',
+            draggable: true,
+          });
+        }
+
         return keyShape;
       },
 
@@ -160,6 +190,7 @@ const TopoNode = (options) => {
         group.sort(); // 排序，根据zIndex 排序
         const delayBase = Math.random() * 2000;
         let zoom = ref?.graph.getZoom();
+
         if (zoom < 1) {
           zoom = 1 / zoom / 4;
         } else {
@@ -196,7 +227,7 @@ const TopoNode = (options) => {
           showLabel, showHalo, style, resourceId, x, y,
           alarmCount, performanceValue, config, maxLevel } = cfg;
 
-        if (id !== 'floatImgNode' && alarmCount > 0) {
+        if (alarmCount > 0) {
           if (alarmLevel) {
             if (maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);

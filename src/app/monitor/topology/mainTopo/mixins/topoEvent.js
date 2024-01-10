@@ -90,7 +90,7 @@ export default {
             return edge;
           })
           G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
-        } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'quadratic') {
+        } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
@@ -215,8 +215,8 @@ export default {
         const { item } = evt;
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         if (tooltipDom) {
-          // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-          tooltipDom.innerHTML = '';
+          // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
+          // tooltipDom.innerHTML = '';
         }
       });
 
@@ -240,10 +240,10 @@ export default {
         if (isFloatImgById(id)) {
           this.config.backgroundSet.floatImg.x = x;
           this.config.backgroundSet.floatImg.y = y;
-          this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
-          if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
-            this.editId = id;
-          }
+          // this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
+          // if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
+          //   this.editId = id;
+          // }
           setTimeout(() => {
             item.toBack();
           }, 100)
@@ -393,6 +393,12 @@ export default {
           this.config.canvasX = matrix[6];
           this.config.canvasY = matrix[7];
         }
+
+        if (evt.action === "zoom") {
+          const nowData = this.graph.save();
+          this.graph.changeData(nowData);
+          this.sortLayerOrder();
+        }
       });
 
 
@@ -413,10 +419,10 @@ export default {
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })
-        const floatImg = this.graph.findById("floatImgNode");
-        if (floatImg) {
-          floatImg.toBack();
-        }
+        // const floatImg = this.graph.findById("floatImgNode");
+        // if (floatImg) {
+        //   floatImg.toBack();
+        // }
         if (fn) {
           fn();
         }

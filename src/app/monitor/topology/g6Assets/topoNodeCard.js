@@ -147,6 +147,7 @@ const TopoNode = (options) => {
 
         if (showLabel) {
           const { text } = style;
+
           group.addShape('rect', {
             attrs: {
               x: 0,
@@ -195,13 +196,16 @@ const TopoNode = (options) => {
                   label = label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
+                  // resourceName
                   label = config.resourceInfo?.label || "";
                   break;
                 case nodeLabelOptions[2].value:
+                  // ip
                   label = ip || "";
                   break;
                 case nodeLabelOptions[3].value:
-                  label = cfg.mac || '(空mac)';
+                  // mac
+                  label = cfg.mac || '';
                   break;
               }
 

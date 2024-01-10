@@ -226,6 +226,10 @@ export default {
           updateNodes.map(item => {
             this.graph.updateItem(item.node, item.model);
           });
+          this.$nextTick(() => {
+            // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
+            this.graph.changeData()
+          });
           break;
         case "labelColor":
           this.changeLabelColor(topoToolVue.toolConfig.labelColor);
@@ -270,7 +274,16 @@ export default {
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":
-          this.config.linkLabelType = value;
+          this.graph.getEdges()?.forEach(item => {
+            const model = item.getModel();
+            item.update({
+              showLabel: this.config.linkLabelType.length > 0,
+              config: {
+                ...model.config,
+                linkLabelType: this.config.linkLabelType
+              }
+            })
+          });
           this.graph.changeData(renderData);
           break;
         case "search":

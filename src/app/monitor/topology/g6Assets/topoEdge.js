@@ -8,42 +8,42 @@ const TopoEdge = (options) => {
     const text = group.getChildren()[1];
     // console.log("🚀 ~ afterDraw ~ text:", text, group.getChildren())
     path.attrs.stroke = "#5dbc50";
-    const { config, labelCfg } = cfg;
+    const { config, labelCfg, showLabel } = cfg;
     let resultText = '';
-    const switchLabel = ref.config.linkLabelType;
-
+    let switchLabel = config.linkLabelType || [];
     if (config?.resourceInfo) {
       // 物理链路
       const { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
-      // console.log("🚀 ~ afterDraw ~ switchLabel:", switchLabel)
-      switch (switchLabel) {
-        case "none":
-          resultText = "";
-          break;
-        case "label":
-          resultText = customLabel || label;
-          break;
-        // case "meta":
-        //   resultText = ref.__getMetaLabel(metaClass);
-        //   break;
-        case "port":
-          resultText = fromPortName + '   ' + toPortName;
-          break;
-        default:
-          break;
+
+      if (switchLabel.length === 0) {
+        resultText = "";
       }
+      if (switchLabel.includes("label")) {
+        resultText += customLabel
+      }
+      if (switchLabel.includes("port")) {
+        const spaceHolder = '          ';
+        resultText = fromPortName + spaceHolder + resultText + spaceHolder + toPortName;
+      }
+      // switch (switchLabel) {
+      //   case "none":
+      //     resultText = "";
+      //     break;
+      //   case "label":
+      //     resultText += customLabel || label;
+      //     break;
+      //   // case "meta":
+      //   //   resultText = ref.__getMetaLabel(metaClass);
+      //   //   break;
+      //   case "port":
+      //     resultText += fromPortName + '                          ' + '' + toPortName;
+      //     break;
+      //   default:
+      //     break;
+      // }
     } else {
       // 示意链路
-      switch (switchLabel) {
-        case "none":
-          resultText = "";
-          break;
-        case "label":
-          resultText = cfg.label;
-          break;
-        default:
-          break;
-      }
+      resultText = showLabel ? cfg.label : "";
     }
     if (text) {
       text.attrs.fill = labelCfg?.style?.fill || labelColor;

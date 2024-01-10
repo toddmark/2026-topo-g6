@@ -368,15 +368,28 @@
       <el-tooltip content="链路下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <div class="topo-tools-align-type-style">
+            <!-- <div class="topo-tools-align-type-style">
               <p
-                v-for="item in linkLabelTypes"
+                v-for="item in linkLabelOptions"
                 @click="clickToolItem('edgeLabel', item.value)"
                 :class="toolConfig.linkLabelType === item.value ? 'active' : ''"
               >
                 <span class="label">{{ item.label }}</span>
               </p>
-            </div>
+            </div> -->
+            <hite-select
+              v-model="toolConfig.linkLabelType"
+              collapse-tags
+              multiple
+              @change="clickToolItem('edgeLabel')"
+            >
+              <el-option
+                v-for="item in linkLabelOptions"
+                :key="item.value"
+                :value="item.value"
+                :label="item.label"
+              ></el-option>
+            </hite-select>
             <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
           </el-popover>
         </span>
@@ -468,7 +481,7 @@
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
-import { alignOptions, layoutOptions, nodeLabelOptions } from "../constant";
+import { alignOptions, layoutOptions, nodeLabelOptions, linkLabelOptions } from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
 export default {
   name: "TopoTool",
@@ -522,12 +535,7 @@ export default {
         },
       ],
       nodeLabelOptions,
-      linkLabelTypes: [
-        { value: "none", label: "不显示" },
-        { value: "label", label: "链路名称" },
-        // { value: "meta", label: "资源名称" },
-        { value: "port", label: "端口" },
-      ],
+      linkLabelOptions,
       alarmLevelRadio: 0,
       alarmLevelSlider: 1,
       discovery: {

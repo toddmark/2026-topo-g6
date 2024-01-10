@@ -130,7 +130,9 @@ export default {
       checks.forEach((item, index) => {
         const row = Math.floor(index / rectSize) + 1;
         const col = (index % rectSize) + 1;
+        console.log('mac',item.mac);
         const addModel = {
+          mac: item.mac,
           resourceClass: item.metaClass,
           resourceId: item.id,
           resourceType: "2",

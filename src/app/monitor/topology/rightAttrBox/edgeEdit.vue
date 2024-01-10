@@ -19,7 +19,8 @@
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
           </span>
         </hite-form-item>
-        <hite-form-item label="线路下标" iStyle=".">
+        <!-- 示意链路 -->
+        <hite-form-item v-if="!form.resourceId" label="线路下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
             active-color="#13ce66"
@@ -29,6 +30,22 @@
             @change="updateNodeInfo"
           >
           </hite-switch>
+        </hite-form-item>
+        <!-- 物理链路 -->
+        <hite-form-item v-else label="线路下标" iStyle=".">
+          <hite-select
+            v-model="form.config.linkLabelType"
+            collapse-tags
+            multiple
+            @change="updateNodeInfo"
+          >
+            <el-option
+              v-for="item in linkLabelOptions"
+              :key="item.value"
+              :value="item.value"
+              :label="item.label"
+            ></el-option>
+          </hite-select>
         </hite-form-item>
         <hite-form-item label="线条形状" iStyle=".">
           <hite-select
@@ -171,6 +188,7 @@ import { edgesToG6 } from "../g6Assets/utils";
 import service from "@/api/display/indicator.js";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
+import { linkLabelOptions } from "../constant";
 
 const RIGHT_MENU = [
   { id: 1, label: "实时告警" },
@@ -234,6 +252,7 @@ export default {
       topoConfig: {},
       rightMenuTreeData: RIGHT_MENU,
       tipInfoTreeData: [],
+      linkLabelOptions,
     };
   },
 
