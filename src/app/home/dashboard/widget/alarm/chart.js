@@ -42,6 +42,7 @@ export default {
     },
     isBusy(val) {
       this.busy = val
+      this.$emit('isBusy', val)
     }
   },
 };
