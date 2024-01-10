@@ -99,7 +99,7 @@ export default {
     }
   },
   watch: {
-    "form.name": {
+    "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({

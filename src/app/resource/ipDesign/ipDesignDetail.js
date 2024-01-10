@@ -2,6 +2,7 @@ import ipManagementService from '@/api/ip/ipManagementService.js';
 import ipDesignService from '@/api/ip/ipDesignService.js';
 import imgSetting from '@/app/components/imgSetting'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import { debounce } from "lodash";
 
 export default {
   name: 'ipDesignDetail',
@@ -68,6 +69,18 @@ export default {
       ipDesignRules: {
       },
     }
+  },
+  watch: {
+    "form.ip": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.ip = this.$route.params.ip

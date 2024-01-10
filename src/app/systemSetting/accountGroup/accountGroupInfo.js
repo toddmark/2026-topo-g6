@@ -1,4 +1,6 @@
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
+import { debounce } from "lodash";
+
 export default {
   name: 'accountGroupInfo',
   data() {
@@ -47,6 +49,18 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
 
+    }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     }
   },
   created() {

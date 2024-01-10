@@ -1,5 +1,6 @@
 
 import personService from "@/api/systemSetting/person/personService.js";
+import { debounce } from "lodash";
 
 export default {
   name: 'personDetail',
@@ -9,6 +10,18 @@ export default {
       form: {
       },
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.id = this.$route.params.id

@@ -2,6 +2,7 @@ import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import { debounce } from "lodash";
 
 export default {
   name: 'roleInfo',
@@ -62,6 +63,18 @@ export default {
       menuRowPermission: null,
       rowPermissionType: 'menu'
     }
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.menuRowPermission = rowPermission;

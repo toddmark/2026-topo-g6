@@ -1,6 +1,7 @@
 import ipManagementService from '@/api/ip/ipManagementService.js';
-import imgSetting from '@/app/components/imgSetting'
-import resourceMeta from '@/app/components/meta/resource/index.vue'
+import imgSetting from '@/app/components/imgSetting';
+import resourceMeta from '@/app/components/meta/resource/index.vue';
+import { debounce } from "lodash";
 
 export default {
   name: 'ipManagementDetail',
@@ -32,6 +33,18 @@ export default {
         updatedTime: null
       },
     }
+  },
+  watch: {
+    "form.ip": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.ip = this.$route.params.ip

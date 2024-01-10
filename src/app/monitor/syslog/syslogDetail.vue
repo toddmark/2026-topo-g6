@@ -109,6 +109,7 @@ import resourceMeta from "@/app/components/meta/resource/index.vue";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import utils from "@/utils/utils.js";
 import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
+import { debounce } from "lodash";
 
 export default {
   name: "HportalSyslogDetail",
@@ -158,7 +159,18 @@ export default {
       oidOptions: [],
     };
   },
-
+  watch: {
+    "form.ip": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.form.id = this.$route.params.id;
     this.getSyslog();

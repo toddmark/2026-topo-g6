@@ -500,6 +500,9 @@ export default {
   watch: {
     "form.label": {
       handler: debounce(function (val) {
+        if(!this.form.id) {
+          return
+        }
         const { path } = this.$route;
         this.$updateVisitedView({
           path,

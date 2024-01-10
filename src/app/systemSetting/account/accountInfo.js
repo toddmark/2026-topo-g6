@@ -1,4 +1,6 @@
 import accountService from "@/api/systemSetting/account/accountService";
+import { debounce } from "lodash";
+
 export default {
   name: 'accountInfo',
   data() {
@@ -41,6 +43,18 @@ export default {
       },
 
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.getData()

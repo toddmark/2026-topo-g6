@@ -1,5 +1,6 @@
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
-import imgSetting from '@/app/components/imgSetting'
+import imgSetting from '@/app/components/imgSetting';
+import { debounce } from "lodash";
 
 export default {
   name: 'componentTypeDetail',
@@ -58,6 +59,18 @@ export default {
       propDetailVisible: false,
       propDetailData: {},
     }
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.name = this.$route.params.name

@@ -1,5 +1,6 @@
 import dataSetService from '@/api/report/reportSetting/dataSetService.js';
 import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
+import { debounce } from "lodash";
 
 export default {
   name: 'dataSetDetail',
@@ -41,6 +42,18 @@ export default {
       },
       reportDataSourceName: ''
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.id = this.$route.params.id

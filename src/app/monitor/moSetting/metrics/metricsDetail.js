@@ -2,6 +2,7 @@ import programService from "@/api/monitor/programService";
 import metricsService from '@/api/monitor/metricsService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import enumSelect from '@/app/components/enum/select';
+import { debounce } from "lodash";
 
 export default {
   name: 'metricsDetail',
@@ -92,12 +93,23 @@ export default {
       columnOptions: []
     }
   },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.queryResourceClass = this.$route.params.selectClass
     this.form.id = this.$route.params.id
     this.getById()
   },
-
   methods: {
     getById() {
       metricsService.getMetrics(this.form.id).then(res => {

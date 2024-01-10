@@ -1,4 +1,6 @@
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import { debounce } from "lodash";
+
 export default {
   name: 'healthRuleBase',
   components: {resourcePicker},
@@ -22,6 +24,19 @@ export default {
         this.initialData = JSON.stringify(val)
       },
       deep: false
+    },
+    "form.label": {
+      handler: debounce(function (val) {
+        if(!this.form.id) {
+          return
+        }
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   mounted() {

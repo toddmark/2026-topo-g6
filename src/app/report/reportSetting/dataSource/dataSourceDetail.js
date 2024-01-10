@@ -1,6 +1,7 @@
 import dataSourceService from '@/api/report/reportSetting/dataSourceService.js';
-import JDBC from './dsType/JDBC.vue'
-import PERFORMANCE from './dsType/PERFORMANCE.vue'
+import JDBC from './dsType/JDBC.vue';
+import PERFORMANCE from './dsType/PERFORMANCE.vue';
+import { debounce } from "lodash";
 
 export default {
   name: 'dataSourceDetail',
@@ -28,6 +29,18 @@ export default {
       },
       dsForm: null,
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.id = this.$route.params.id

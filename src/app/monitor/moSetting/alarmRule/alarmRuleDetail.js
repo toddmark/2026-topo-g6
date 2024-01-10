@@ -1,6 +1,7 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
+import { debounce } from "lodash";
 
 export default {
   name: 'alarmRuleDetail',
@@ -56,6 +57,18 @@ export default {
       status: 200,
       templateOptions: []
     }
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.resourceClass = this.$route.query.resourceClass

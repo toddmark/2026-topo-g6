@@ -1,6 +1,5 @@
 import { mapActions } from 'vuex'
 import metricsService from '@/api/monitor/metricsService.js';
-import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
@@ -18,6 +17,7 @@ import Tinymce from "@/components/element-admin/Tinymce";
 import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
 
 import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
+import { debounce } from "lodash";
 
 export default {
   name: 'alarmDetail',
@@ -162,6 +162,18 @@ export default {
       fishboneData: [],
       showMore: false
     }
+  },
+  watch: {
+    "form.alarmLabel": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.id = this.$route.params.id

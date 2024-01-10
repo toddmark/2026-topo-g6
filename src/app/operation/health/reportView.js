@@ -5,6 +5,7 @@ import {saveAs} from "file-saver";
 import html2canvas from 'html2canvas';
 import JsPdf from 'jspdf';
 import './mock.js';
+import { debounce } from "lodash";
 
 export default {
   name: 'healthReportView',
@@ -22,6 +23,18 @@ export default {
         issueCount: 0
       }
     }
+  },
+  watch: {
+    "report.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.getData(this.$route.params.id)

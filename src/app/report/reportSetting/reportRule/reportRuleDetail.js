@@ -1,5 +1,6 @@
 import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
+import { debounce } from "lodash";
 
 export default {
   name: 'reportRuleDetail',
@@ -116,6 +117,18 @@ export default {
         },
       },
     }
+  },
+  watch: {
+    "form.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.id = this.$route.params.id

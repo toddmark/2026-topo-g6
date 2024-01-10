@@ -1,5 +1,6 @@
 import trapRecognizeService from '@/api/dev/trapRecognizeService.js'
 import OidSelect from '@/app/components/oid/select/index.vue'
+import { debounce } from "lodash";
 
 export default {
   name: 'trapRecognizeAdd',
@@ -32,6 +33,18 @@ export default {
       },
       initialData: null
     }
+  },
+  watch: {
+    "form.oid": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.id = this.$route.params.id
