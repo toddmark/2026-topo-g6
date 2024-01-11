@@ -292,11 +292,12 @@ export default {
             this.form.label = this.form.name
           }
           if(this.form.resourceClass != this.queryResourceClass) {
-            metricsService.inheritMetrics(this.form.id, this.queryResourceClass).then(res => {
-              if(res.status === 200) {
-                let params = JSON.parse(JSON.stringify(this.form))
-                params.id = res.data.id
-                params.resourceClass = this.queryResourceClass
+            metricsService.inheritMetrics(this.form.id, this.queryResourceClass).then(resp => {
+              if(resp.status === 200) {
+                let params = resp.data
+                params.label = this.form.label
+                params.description = this.form.description
+                params.items = this.form.items
                 metricsService.editMetrics(params).then(res => {
                   if (res.status === 200) {
                     this.$message({
@@ -316,7 +317,7 @@ export default {
                   }
                 })
               } else {
-                this.$errorTip('继承失败:'+res.message);
+                this.$errorTip('继承失败:'+resp.message);
               }
             })
           } else {
