@@ -130,12 +130,12 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="告警事件">
+                    <hite-form-item label="恢复事件">
                       <hite-select v-model="restoreEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-form-item label="恢复条件" prop="restoreConfig">
+                <hite-form-item label="参数设置" prop="restoreConfig" v-if="form.restoreCustom">
                   <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                 </hite-form-item>
               </main>

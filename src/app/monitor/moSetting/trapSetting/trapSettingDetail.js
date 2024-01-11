@@ -43,7 +43,7 @@ export default {
         trapType: "",
         restoreTrapType: "",
         restoreOid: "",
-        restoreCustom: "",
+        restoreCustom: false,
         version: ""
       },
       alarmEvent: [],

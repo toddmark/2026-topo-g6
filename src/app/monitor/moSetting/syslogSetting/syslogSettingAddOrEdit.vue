@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-if="ifShowEditBtn" key="edit" type="primary" @click="goEdit">编辑</hite-button>
+        <hite-button v-if="ifShowEditBtn && !form.enable" key="edit" type="primary" @click="goEdit">编辑</hite-button>
         <hite-button v-if="ifAddMode || ifEditMode" key="save" type="primary" @click="save">保存</hite-button>
         <hite-button v-if="ifDetailMode || ifEditMode" key="add" type="primary" @click="goAdd">新增</hite-button>
       </div>
@@ -163,7 +163,7 @@
                     >自定义</hite-checkbox
                   >
                 </hite-form-item>
-                <hite-form-item label="参数设置" prop="restoreConfig">
+                <hite-form-item label="参数设置" prop="restoreCondition" v-if="form.restoreCustom">
                   <conditionTableVue
                     :data="form.restoreCondition"
                     :readonly="ifDetailMode"
@@ -337,6 +337,9 @@ export default {
               this.$errorTip(res.message);
             }
           };
+          if(!this.form.restoreCustom && this.form.restoreCondition) {
+            this.form.restoreCondition = []
+          }
           if (this.form.id) {
             syslogSettingService
               .editSyslogAlarmConfig(this.form, this.form.id)
