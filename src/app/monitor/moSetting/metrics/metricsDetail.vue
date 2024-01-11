@@ -38,7 +38,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="来源" prop="resourceClass">
                       <resource-meta
-                        v-model="form.resourceClass"
+                        v-model="queryResourceClass"
                         disabled
                       ></resource-meta>
                     </hite-form-item>

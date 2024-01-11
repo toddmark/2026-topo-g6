@@ -107,9 +107,10 @@ export default {
     "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
+        const metaLabel = this.__getMetaLabel(this.$route.params.selectClass)
         this.$updateVisitedView({
           path,
-          subTitle: val,
+          subTitle: metaLabel + val,
         });
       }, 300),
       immediate: true,
@@ -126,6 +127,14 @@ export default {
       metricsService.getMetrics(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
+          if(this.form.resourceClass != this.queryResourceClass) {
+            this.form.flag = '1'
+            if(this.form.items && this.form.items.length > 0) {
+              this.form.items.forEach(item => {
+                item.flag = '1'
+              })
+            }     
+          }
           programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
             this.programData = res.data
             this.$nextTick(() => {
@@ -286,7 +295,6 @@ export default {
             });
             return false;
           }
-
 
           if (this.form.label == '') {
             this.form.label = this.form.name
