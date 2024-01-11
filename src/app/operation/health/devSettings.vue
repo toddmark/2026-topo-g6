@@ -9,6 +9,7 @@
           <hite-collapse-item title="参数设置" name="1">
             <main class="content">
               <hite-row v-for="category in settings" :key="category.name">
+                <hite-form :model="category" :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name" class="content-form">
                 <hite-col :span="1" style="margin-top: 10px">
                   {{ category.label }}
                 </hite-col>
@@ -16,11 +17,10 @@
                   <div class="static-table-container">
                     <el-row>
                       <hite-row style="border: 1px solid #D9D9D9;border-bottom: none;">
-                        <hite-col :span="1" style="margin: 10px 0 0 10px">
-                          <i style="color: #F56C6C; margin: 4px;">*</i><span>权重(%)</span>
-                        </hite-col>
                         <hite-col :span="4" style="margin: 5px">
-                          <el-input v-model="category['weight']"></el-input>
+                          <hite-form-item label="权重(%)" prop="weight" label-width="70px">
+                            <el-input type="number" v-model="category['weight']"></el-input>
+                          </hite-form-item>
                         </hite-col>
                       </hite-row>
                     </el-row>
@@ -58,14 +58,18 @@
                           <template slot-scope="scope">
                             <span class="col-template" style="white-space: nowrap">
                               <hite-row v-if="scope.row['editable'] && scope.row['enable']">
+                                <hite-form :model="scope.row" :rules="{value: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_value'" class="content-form">
+                                <hite-form-item prop="value" >
                                 <hite-col :span="scope.row['unit']?19:24">
-                                  <el-input v-model="scope.row['value']"></el-input>
+                                  <el-input type="number" v-model="scope.row['value']"></el-input>
                                 </hite-col>
                                 <hite-col :span="5" v-if="scope.row['unit']" style="padding: 5px 0 0 5px">
                                   <span>
                                     {{ scope.row['unit'] }}
                                   </span>
                                 </hite-col>
+                                </hite-form-item>
+                                </hite-form>
                               </hite-row>
                               <span v-else>&nbsp; -</span>
                             </span>
@@ -75,19 +79,23 @@
                                          min-width="200">
                           <template slot="header"><span class="table-header-title">权重(%)</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
                           <template slot-scope="scope">
+                            <hite-form :model="scope.row" :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_weight'" class="content-form">
+                            <hite-form-item prop="weight" >
                             <el-input v-model="scope.row['weight']" v-if="scope.row['enable']"></el-input>
-                            <span v-else>&nbsp; -</span>
+                            </hite-form-item>
+                            </hite-form>
+                            <span v-if="!scope.row['enable']">&nbsp; -</span>
                           </template>
                         </el-table-column>
                       </el-table>
                     </div>
                   </div>
                 </hite-col>
+                </hite-form>
               </hite-row>
             </main>
           </hite-collapse-item>
         </hite-collapse>
-
       </section>
     </section>
   </div>

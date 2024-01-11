@@ -1,11 +1,13 @@
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
+import healthRuleService from "@/api/operation/healthRuleService";
 
 export default {
   name: 'healthSettings',
   components: {},
   data() {
     return {
-      settings: []
+      settings: [],
+      forms:{}
     }
   },
   mounted() {
@@ -46,7 +48,15 @@ export default {
       })
     },
     saveSettings() {
-      if (this.validate()) {
+      let vList = [];
+      Object.values(this.$refs).forEach(list=>{
+        list.forEach(form=> {
+          if(form&&form.validate){
+            vList.push(form.validate())
+          }
+        });
+      });
+      Promise.all(vList).then(()=>{
         healthDevSettingService.saveSettings(this.settings).then(res => {
           if (res.status === 200) {
             this.$message({
@@ -57,12 +67,10 @@ export default {
             this.$errorTip(res.message)
           }
         });
-      } else {
+      }).catch(()=>{
+        this.$errorTip("请将参数填写完整")
         return false;
-      }
-    },
-    validate() {
-      return true;
+      });
     }
   }
 };
