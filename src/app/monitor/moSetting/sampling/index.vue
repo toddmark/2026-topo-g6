@@ -215,7 +215,7 @@
                   :max="300"
                   controls-position="right"
                 ></el-input-number> -->
-                <hite-radio-group v-model="syslogReceiveForm.validity" class="radio-group-validity" enum="monitor_syslog_validity" />
+                <hite-select v-model="syslogReceiveForm.validity" enum="monitor_syslog_validity"></hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
