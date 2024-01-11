@@ -208,7 +208,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="保存时间(天)" prop="validity">
+              <hite-form-item label="保存时间" prop="validity">
                 <!-- <el-input-number
                   v-model="syslogReceiveForm.validity"
                   :min="7"
