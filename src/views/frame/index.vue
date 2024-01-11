@@ -12,7 +12,7 @@
               class-name="hite-logo"
             />
           </div>
-          <span>{{ systemName }}</span>
+          <div class="system-name">{{ systemName }}</div>
         </div>
         <div class="header_menu">
           <div
@@ -177,11 +177,14 @@
       line-height: 46px;
     }
 
-    span {
+    .system-name {
+      flex: 1;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
       overflow-wrap: break-word;
       color: var(--index-logo-text-color);
       font-size: 20px;
-      text-align: right;
       white-space: nowrap;
       line-height: 48px;
       margin-left: 6px;
