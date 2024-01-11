@@ -110,7 +110,7 @@ export default {
                   color: #489CFF;
                 }
                 &.unknown {
-                  color: #D9D9D9;
+                  color: var(--basic-font-color);
                 }
                 &.lowtrap {
                   color: #489CFF;
