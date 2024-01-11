@@ -17,7 +17,7 @@
                     <el-row>
                       <hite-row style="border: 1px solid #D9D9D9;border-bottom: none;">
                         <hite-col :span="1" style="margin: 10px 0 0 10px">
-                          权重(%)
+                          <i style="color: #F56C6C; margin: 4px;">*</i><span>权重(%)</span>
                         </hite-col>
                         <hite-col :span="4" style="margin: 5px">
                           <el-input v-model="category['weight']"></el-input>
@@ -34,22 +34,30 @@
                         <el-table-column type="selection" fixed="left" label width="50" align="center"
                                          :selectable="()=>true">
                         </el-table-column>
-                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'label'" width="250"
+                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'params'" width="250"
                                          min-width="250">
                           <template slot="header"><span class="table-header-title">参数</span></template>
-                          <template slot-scope="scope">{{scope.row.label}}</template>
+                          <template slot-scope="scope">{{scope.row.params}}</template>
                         </el-table-column>
                         <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'description'"
                                          min-width="100">
-                          <template slot="header"><span class="table-header-title">条件</span></template>
+                          <template slot="header"><span class="table-header-title">描述</span></template>
                           <template slot-scope="scope">{{scope.row.description}}</template>
+                        </el-table-column>
+                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'"
+                                         width="250">
+                          <template slot="header"><span class="table-header-title">条件</span></template>
+                          <template slot-scope="scope">
+                            <hite-select v-if="scope.row['editable'] && scope.row['enable']" v-model="scope.row.conditions" enum="health_settings_condition"></hite-select>
+                            <span v-else>&nbsp; -</span>
+                          </template>
                         </el-table-column>
                         <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="250"
                                          min-width="250">
                           <template slot="header"><span class="table-header-title">阈值</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
                           <template slot-scope="scope">
                             <span class="col-template" style="white-space: nowrap">
-                              <hite-row v-if="scope.row['value']!=='none' && scope.row['enable']">
+                              <hite-row v-if="scope.row['editable'] && scope.row['enable']">
                                 <hite-col :span="scope.row['unit']?19:24">
                                   <el-input v-model="scope.row['value']"></el-input>
                                 </hite-col>

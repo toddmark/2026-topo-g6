@@ -12,10 +12,11 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "label", label: "报告名称", width: 120, type: "router", router: {name: "healthReportView", params: "id"}},
+          {name: "label", label: "报告名称", width: 120, type: "template", router: {name: "healthReportView", params: "id"}},
           {name: "healthRuleLabel", label: "健康规则", width: 120},
           {name: "reportTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
-          {name: "duration", label: "总耗时(秒)", width: 60, widthFixed: true}
+          {name: "duration", label: "总耗时(秒)", width: 120, widthFixed: true},
+          {name: "status",label: "执行结果",type: "template",options:[{value:true, label: '成功' }, { value: false, label: '失败' }],width: 120,widthFixed: true},
         ],
         operation: {
           width: 60,
@@ -86,6 +87,9 @@ export default {
           id: row.id
         }
       }, true)
+    },
+    changeStatusColor(status){
+      return status ? "succeed" : "failed";
     }
   }
 }

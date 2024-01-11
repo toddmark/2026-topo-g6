@@ -5,7 +5,7 @@ import Mock from 'mockjs';
  * menu(2) ：healthReports(health:report:view)、healthRules(health:rule:view)
  * menu_action(5)：healthReports(del)、healthRules(add、del、edit、exec)
  * sso_permission(5): health:report:view、health:report:del、health:rule:view、health:rule:add、health:rule:del、health:rule:edit、health:rule:exec
- * enum(3): health_rule_resource_type、health_rule_status、health_category、health_category_item
+ * enum(3): health_rule_resource_type、health_rule_status、health_category、health_category_item、health_settings_condition
  */
 
 function success(data) {
@@ -182,9 +182,11 @@ let reports = [
     label: "规则1-2024/01/03",
     healthRuleLabel: "规则1",
     score: 80,
+    duration:10,
     reportTime: "2024-01-03 10:00:00",
     title: "海得工业网管智能软件监测报告",
     deviceCount: 100,
+    status:true,
     categoryList: [
       {
         name: "broadcast_suppression",
@@ -250,9 +252,11 @@ let reports = [
   },
   {
     id: 2,
+    status:false,
     label: "规则2-2024/01/02",
     healthRuleLabel: "规则2",
     score: 50,
+    duration:10,
     reportTime: "2024-01-02 10:00:00",
     title: "矿井网络安全报告",
     deviceCount: 200,
@@ -260,9 +264,11 @@ let reports = [
   },
   {
     id: 3,
+    status:true,
     label: "规则2-2024/01/01",
     healthRuleLabel: "规则2",
     score: 100,
+    duration:5,
     reportTime: "2024-01-01 10:00:00",
     title: "未知的报告",
     deviceCount: 10,
