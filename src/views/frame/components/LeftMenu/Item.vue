@@ -10,9 +10,9 @@
       v-else-if="level === 2 && item.icon" />
     <span class="menu-text text-title">{{ item.title }}</span>
   </el-menu-item>
-  <el-menu-item :index="item.name" @click="toPage(item)" v-else-if="!showLeft && level === 2">
-    <hite-tooltip class="item" effect="dark" :content="item.title" placement="right">
-      <hite-img :code="item.icon" class="menu-text text-svg" 
+  <el-tooltip v-else-if="!showLeft && level === 2" class="item" :effect="$$theme" :content="item.title" placement="right" :enterable="false">
+    <el-menu-item class="el-menu-item-hide-left" :index="item.name" @click="toPage(item)">
+      <hite-img :code="item.icon" class="menu-text text-svg"
         style="transform: translateX(-200px);"
         :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
         v-if="theme == 'light'" />
@@ -20,8 +20,8 @@
         style="transform: translateX(-200px);"
         :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
         v-else />
-    </hite-tooltip>
-  </el-menu-item>
+    </el-menu-item>
+  </el-tooltip>
 </template>
 
 <script>
