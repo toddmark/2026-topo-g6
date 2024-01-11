@@ -44,7 +44,7 @@
       </hite-form>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button @click="closeTool">关闭</el-button>
+      <el-button @click="closeTool">取消</el-button>
       <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
     </span>
   </hite-dialog>
