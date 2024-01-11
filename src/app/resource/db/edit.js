@@ -19,18 +19,6 @@ export default {
       object: null
     };
   },
-  watch: {
-    "object.label": {
-      handler: debounce(function (val) {
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
-      }, 300),
-      immediate: true,
-    },
-  },
   async created() {
     // let name = this.$route.query.form;
     this.meta = this.$route.params.meta
@@ -42,6 +30,12 @@ export default {
       let objectRes = await formDataService.get(this.formName, this.id);
       if (objectRes.status == 200) {
         this.object = objectRes.data;
+        const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
       }else{
         this.object = {};
         // this.$message.error("加载数据失败:" + objectRes.message);
@@ -80,6 +74,4 @@ export default {
       })
     }
   },
-  computed: {
-  }
 };

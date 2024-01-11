@@ -43,7 +43,7 @@ export default {
         trapType: "",
         restoreTrapType: "",
         restoreOid: "",
-        restoreCustom: "",
+        restoreCustom: false,
         version: ""
       },
       alarmEvent: [],
@@ -159,6 +159,9 @@ export default {
       this.form.restoreEvent = this.restoreEvent && this.restoreEvent.length > 0? this.restoreEvent.join(','): ""
       this.$refs.form.validate((valid) => {
         if (valid) {
+          if(!this.form.restoreCustom && this.form.restoreConfig) {
+            this.form.restoreConfig.filters = []
+          }
           trapSettingService.editTrapAlarm(this.form).then(res => {
             if (res.status === 200) {
               this.$message({

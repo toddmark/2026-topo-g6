@@ -32,6 +32,7 @@
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import filterUtils from "@/utils/filterUtils";
 import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
+import { getArray } from "@/utils/index";
 
 export default {
   name: "trap",
@@ -154,13 +155,12 @@ export default {
             for(let i = 0; i < data.length; i++) {
               const item = data[i]
               if(item.name == 'Resource') {
-                this.treeData = item.child
-                this.sortTreeData(this.treeData)
+                this.treeData = this.sortTreeData(item.child);
               } else if(item.name == '-1') {
                 otherItem = item
               }
             }
-            if(otherItem != null) {
+            if(otherItem != null && otherItem.count > 0) {
               this.treeData.push({
                 name: "-1",
                 label: "其它",
@@ -174,14 +174,20 @@ export default {
       })
     },
     sortTreeData(data) {
+      data = getArray(data);
+      
       data.sort(function(a, b) {
         return a.sortIndex - b.sortIndex
       });
-      if(data && data.length > 0) {
-        for (let item of data) {
-          this.sortTreeData(item.child)
+
+      return data.reduce((list, item) => {
+        if (item.count > 0) {
+          item.child = this.sortTreeData(item.child);
+          list.push(item);
         }
-      }
+
+        return list;
+      }, []);
     },
     queryList(config) {
       if(!config) {

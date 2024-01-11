@@ -208,14 +208,14 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="保存时间(天)" prop="validity">
+              <hite-form-item label="保存时间" prop="validity">
                 <!-- <el-input-number
                   v-model="syslogReceiveForm.validity"
                   :min="7"
                   :max="300"
                   controls-position="right"
                 ></el-input-number> -->
-                <hite-radio-group v-model="syslogReceiveForm.validity" class="radio-group-validity" enum="monitor_syslog_validity" />
+                <hite-select v-model="syslogReceiveForm.validity" enum="monitor_syslog_validity"></hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>

@@ -13,7 +13,11 @@ export default {
     mode:{
       type: String,
       default: "free"
-    }
+    },
+    disableItems: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   components: {
     metaResource,
@@ -40,6 +44,27 @@ export default {
       });
 
       return rules;
+    },
+    disabled() {
+      return this.mode == 'static';
+    },
+    metaDisabled() {
+      const { meta } = this.disableItems;
+      const ifBool = typeof meta === "boolean";
+      
+      return ifBool ? meta : this.disabled;
+    },
+    metaClassesDisabled() {
+      const { metaClasses } = this.disableItems;
+      const ifBool = typeof metaClasses === "boolean";
+      
+      return ifBool ? metaClasses : this.disabled;
+    },
+    excludeMetaClassesDisabled() {
+      const { excludeMetaClasses } = this.disableItems;
+      const ifBool = typeof excludeMetaClasses === "boolean";
+      
+      return ifBool ? excludeMetaClasses : this.disabled;
     },
   },
   created() {

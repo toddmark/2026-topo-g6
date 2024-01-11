@@ -239,7 +239,7 @@
     display: flex;
     border: 1px solid var(--static-table-wrapper-border-color);
     .left-tab {
-      background: #414654;
+      background: var(--roleinfo-left-tab-bg-color);
       margin-right: 32px;
       ul {
         width: 88px;
@@ -251,11 +251,11 @@
         height: 36px;
         line-height: 36px;
         font-size: 14px;
-        color: #FFFFFF;
+        color: var(--roleinfo-left-tab-color);
         &.active {
-          background: #2C303B;
-          border-left: 2px solid #39ADFF;
-          color: #39ADFF;
+          background: var(--roleinfo-left-tab-active-bg-color);
+          border-left: 2px solid var(--roleinfo-left-tab-active-color);
+          color: var(--roleinfo-left-tab-active-color);
         }
       }
     }
