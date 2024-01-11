@@ -1,5 +1,5 @@
 <template>
-  <el-select v-model="currentValue" filterable placeholder="请选择" clearable :disabled="disabled">
+  <el-select class="hite-select" v-model="currentValue" filterable placeholder="请选择" clearable :disabled="disabled">
     <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value">
       <span style="float: left">{{ item.label }}</span>
       <span style="float: right;">{{ item.value }}</span>

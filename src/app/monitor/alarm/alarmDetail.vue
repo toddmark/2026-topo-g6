@@ -818,7 +818,7 @@
         color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
-        > span:first-child {
+        > span:not(:last-child) {
           margin-right: 24px;
         }
       }
