@@ -26,7 +26,15 @@
         default: function() {
           return [false, false, false,false]
         }
-      }
+      },
+      ifValidateOnChange: {
+        type: Boolean,
+        default: true,
+      },
+      ifValidateOnBlur: {
+        type: Boolean,
+        default: true,
+      },
     },
     data() {
       return {
@@ -52,7 +60,7 @@
         this.ip4 = vs[3]||''
 
         const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
-        this.dispatch('ElFormItem', 'el.form.change', [val]);
+        this.validateOnChange(val);
       }
     },
     computed: {
@@ -115,7 +123,7 @@
         const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
         
         this.$emit('change', val)
-        this.dispatch('ElFormItem', 'el.form.change', [val]);
+        this.validateOnChange(val);
       },
       validate(){
         if(this.ip1 == null || this.ip1 == ""){
@@ -139,8 +147,18 @@
         // 开启宏任务进行获取
         setTimeout(() => {
           const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
-          this.dispatch('ElFormItem', 'el.form.blur', [val]);
+          this.validateOnBlur(val);
         }, 0)
+      },
+      validateOnChange(val) {
+        if (this.ifValidateOnChange) {
+          this.dispatch('ElFormItem', 'el.form.change', [val]);
+        }
+      },
+      validateOnBlur(val) {
+        if (this.ifValidateOnBlur) {
+          this.dispatch('ElFormItem', 'el.form.blur', [val]);
+        }
       },
     }
   };

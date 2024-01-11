@@ -29,12 +29,12 @@
                   <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
                 </div>
                 <div class="dropdown-menu-main-body">
-                  <hite-ip ref="begin" v-model="add.begin"></hite-ip>
+                  <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
                   <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
                   <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                       :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
                   <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                  <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+                  <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
                 </div>
               </div>
             </el-dropdown-menu>
@@ -58,12 +58,12 @@
             <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
           </div>
           <div class="dropdown-menu-main-body">
-            <hite-ip ref="begin" v-model="add.begin"></hite-ip>
+            <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
             <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
             <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
                 :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
             <span class="ip-split" v-if="add.mode == 'range'">-</span>
-            <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'"></hite-ip>
+            <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
           </div>
         </div>
       </el-dropdown-menu>
@@ -108,6 +108,10 @@ export default {
     showText: { // 是否显示左侧选择项输入框
       type: Boolean,
       default: true
+    },
+    ifValidateOnChange: {
+      type: Boolean,
+      default: true,
     }
   },
   data() {
@@ -175,11 +179,14 @@ export default {
       handler(val) {
         if (this.multiple) {
           this.$emit("change", val);
+          this.validateOnChange(val);
         } else {
           if (val.length == 0) {
             this.$emit("change", "");
+            this.validateOnChange("");
           } else {
             this.$emit("change", val[0]);
+            this.validateOnChange(val[0]);
           }
         }
         this.resetInputHeight();
@@ -323,6 +330,11 @@ export default {
       } else {
         document.removeEventListener("keydown", this._handleEnterKeyDown);
         this._handleEnterKeyDown = null;
+      }
+    },
+    validateOnChange(val) {
+      if (this.ifValidateOnChange) {
+        this.dispatch('ElFormItem', 'el.form.change', [val]);
       }
     },
   }

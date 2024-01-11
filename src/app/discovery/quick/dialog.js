@@ -26,7 +26,21 @@ export default {
       }else{
         return {jsonData: radarLight};
       }
-    }
+    },
+    rules() {
+      const rules = {};
+
+      if (this.params.method !== "refresh") {
+        rules.ipRanges = [{ type: "array", required: true, message: "不能为空", trigger: "change" }];
+      }
+
+      // method 切换时，清空 ipRanges 校验
+      this.$nextTick(() => {
+        this?.$refs?.form?.clearValidate("ipRanges");
+      });
+
+      return rules;
+    },
   },
   created() {
   },
@@ -37,9 +51,6 @@ export default {
     return {
       params: params,
       meta: "custom",
-      rules:{
-        ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
-      },
       visible: true,
     };
   },
