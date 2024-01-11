@@ -345,6 +345,8 @@ Vue.mixin({
       if (data.success == 0) {
         if (data.fail > 0) {
           this.$error("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
+        } else {
+          this.$success("删除成功");
         }
       } else {
         if (data.fail == 0) {

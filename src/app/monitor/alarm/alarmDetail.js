@@ -213,32 +213,54 @@ export default {
               })
             } else if(index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
               this.showMore = false
-              this.fishboneData.push({
-                id: this.form.id,
-                isCurrent: true,
-                alarmTime: this.form.alarmTime,
-                alarmStatus: this.form.alarmStatus,
-                left: 0
-              })
-            } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
-              this.showMore = false
-              for(let i = 0; i < index; i ++) {
+              // this.fishboneData.push({
+              //   id: this.form.id,
+              //   isCurrent: true,
+              //   alarmTime: this.form.alarmTime,
+              //   alarmStatus: this.form.alarmStatus,
+              //   left: 0
+              // })
+              let len = Math.min(this.form.historyAlarmList.length, 8)
+              for(let i = 0; i < len; i++) {
                 const item = this.form.historyAlarmList[i]
                 this.fishboneData.push({
                   id: item.id,
-                  isCurrent: false,
+                  isCurrent: i === index? true: false,
                   alarmTime: item.alarmTime,
                   alarmStatus: item.alarmStatus,
                   left: 0
                 })
               }
-              this.fishboneData.push({
-                id: this.form.id,
-                isCurrent: true,
-                alarmTime: this.form.alarmTime,
-                alarmStatus: this.form.alarmStatus,
-                left: 0
-              })
+            } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
+              this.showMore = false
+              // for(let i = 0; i < index; i ++) {
+              //   const item = this.form.historyAlarmList[i]
+              //   this.fishboneData.push({
+              //     id: item.id,
+              //     isCurrent: false,
+              //     alarmTime: item.alarmTime,
+              //     alarmStatus: item.alarmStatus,
+              //     left: 0
+              //   })
+              // }
+              // this.fishboneData.push({
+              //   id: this.form.id,
+              //   isCurrent: true,
+              //   alarmTime: this.form.alarmTime,
+              //   alarmStatus: this.form.alarmStatus,
+              //   left: 0
+              // })
+              let len = Math.min(this.form.historyAlarmList.length, 8)
+              for(let i = 0; i < len; i++) {
+                const item = this.form.historyAlarmList[i]
+                this.fishboneData.push({
+                  id: item.id,
+                  isCurrent: i === index? true: false,
+                  alarmTime: item.alarmTime,
+                  alarmStatus: item.alarmStatus,
+                  left: 0
+                })
+              }
             }
           } else {
             this.showMore = false
