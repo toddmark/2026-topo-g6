@@ -18,7 +18,7 @@
                   {{ report.title }}
                 </div>
                 <div class="report-time" style="display: flex;">
-                  生成时间: {{ report.reportTime }}
+                  生成时间: {{ __formatTime(report.reportTime, "YYYY-MM-DD HH:mm:ss") }}
                 </div>
               </div>
               <div class="report-title-down" style="display: flex;flex-direction: column;">
