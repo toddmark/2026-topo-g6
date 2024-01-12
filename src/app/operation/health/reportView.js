@@ -4,7 +4,7 @@ import htmlDocx from "html-docx-js/dist/html-docx";
 import {saveAs} from "file-saver";
 import html2canvas from 'html2canvas';
 import JsPdf from 'jspdf';
-import { debounce } from "lodash";
+import {debounce} from "lodash";
 import HiteCol from "@/components/hite/col/main.vue";
 
 export default {
@@ -27,7 +27,7 @@ export default {
   watch: {
     "report.label": {
       handler: debounce(function (val) {
-        const { path } = this.$route;
+        const {path} = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
@@ -107,22 +107,22 @@ export default {
         if (this.report.categoryList) {
           let category = this.report.categoryList.find(category => category.name === option.value);
           if (category) {
-            if(category.itemList && category.itemList.length>0){
-              category.itemList = category.itemList.filter(item=>item.ipList && item.ipList.length>0);
-              this.reportComputed.issueCount+=category.itemList.length;
+            if (category.itemList && category.itemList.length > 0) {
+              category.itemList = category.itemList.filter(item => item.ipList && item.ipList.length > 0);
+              this.reportComputed.issueCount += category.itemList.length;
             }
             category.description = option.description;
             category.label = option.label;
-            if(category.itemList && category.itemList.length){
-              category.itemList.forEach(item=>{
+            if (category.itemList && category.itemList.length) {
+              category.itemList.forEach(item => {
                 console.info(this.$store.getters.dictionaryInfo['health_category_item']);
-                let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(i=>i.value===item.name)
-                if(itemOption){
+                let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(i => i.value === item.name)
+                if (itemOption) {
                   item.label = itemOption.label;
                 }
               });
             }
-            return Math.ceil(category.score);
+            return Math.ceil(category.score * 100 / category.weight);
           }
         }
         return 100;
