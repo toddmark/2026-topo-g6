@@ -6,10 +6,10 @@
         <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
       </el-radio-group>
       <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
-        <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select" v-on:keyup.enter="onKeywordSearch">
-            <div class="search-wrapper" slot="suffix" @click="onKeywordSearch">
-              <svg-icon icon-class="search" class-name="icon-search"/>
-            </div>
+        <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" v-on:keyup.enter="onKeywordSearch">
+          <div class="search-suffix" slot="suffix" @click="onKeywordSearch">
+            <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+          </div>
         </el-input>
       </div>
       <div class="split-line"></div>
@@ -130,12 +130,6 @@
     }
     .input-with-select {
       width: 400px;
-    }
-    .search-wrapper {
-      cursor: pointer;
-      height: 100%;
-      padding: 0 8px;
-      margin-right: -8px;
     }
     .el-radio-group {
       border-radius: 4px;
