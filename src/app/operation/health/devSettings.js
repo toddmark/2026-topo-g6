@@ -7,7 +7,7 @@ export default {
   data() {
     return {
       settings: [],
-      forms:{}
+      forms: {}
     }
   },
   mounted() {
@@ -49,14 +49,37 @@ export default {
     },
     saveSettings() {
       let vList = [];
-      Object.values(this.$refs).forEach(list=>{
-        list.forEach(form=> {
-          if(form&&form.validate){
+      Object.values(this.$refs).forEach(list => {
+        list.forEach(form => {
+          if (form && form.validate) {
             vList.push(form.validate())
           }
         });
       });
-      Promise.all(vList).then(()=>{
+      Promise.all(vList).then(() => {
+        let totalWeight = this.settings.reduce((accumulator, category) => {
+          accumulator+=category.weight
+          return accumulator;
+        },0);
+        if(totalWeight!==100){
+          this.$errorTip("各大项的权重之和不等于100");
+          return;
+        }
+        for(const category of this.settings){
+          if(category.itemList.some(item=>item.enable)) {
+            totalWeight = category.itemList.reduce((accumulator, item) => {
+              if (item.enable) {
+                accumulator += item.weight
+              }
+              return accumulator;
+            }, 0);
+            if (totalWeight !== 100) {
+              this.$errorTip(category.label + " 各小项的权重之和不等于100");
+              return;
+            }
+          }
+        }
+
         healthDevSettingService.saveSettings(this.settings).then(res => {
           if (res.status === 200) {
             this.$message({
@@ -67,7 +90,7 @@ export default {
             this.$errorTip(res.message)
           }
         });
-      }).catch(()=>{
+      }).catch(() => {
         this.$errorTip("请将参数填写完整")
         return false;
       });

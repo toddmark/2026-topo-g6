@@ -44,7 +44,7 @@ export default {
       healthReportService.getReport(id).then(res => {
         if (res.status === 200) {
           this.report = {...this.report, ...res.data};
-          this.report.score = Math.floor(this.report.score);
+          this.report.score = Math.ceil(this.report.score);
           this.updateChart();
         } else {
           this.$errorTip(res.message)
@@ -107,7 +107,10 @@ export default {
         if (this.report.categoryList) {
           let category = this.report.categoryList.find(category => category.name === option.value);
           if (category) {
-            this.reportComputed.issueCount += category.itemList ? category.itemList.length : 0;
+            if(category.itemList && category.itemList.length>0){
+              category.itemList = category.itemList.filter(item=>item.ipList && item.ipList.length>0);
+              this.reportComputed.issueCount+=category.itemList.length;
+            }
             category.description = option.description;
             category.label = option.label;
             if(category.itemList && category.itemList.length){
@@ -119,7 +122,7 @@ export default {
                 }
               });
             }
-            return Math.floor(category.score);
+            return Math.ceil(category.score);
           }
         }
         return 100;
