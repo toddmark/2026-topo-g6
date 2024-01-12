@@ -235,9 +235,7 @@ export default {
   watch: {
     count: {
       handler(val){
-        if(val){
-          this.loadList();
-        }
+        this.loadList();
       }
     }
   }
