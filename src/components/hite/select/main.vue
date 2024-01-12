@@ -1,7 +1,6 @@
 <template>
   <el-select
     v-model="selValue"
-    :key="vDomKey ? vDomKey : Math.random()"
     :placeholder="placeholder"
     :size="size"
     @change="changeHandle"
@@ -79,11 +78,6 @@ export default {
     },
     value: {
       type: String | Number | Boolean | Array,
-      default: "",
-    },
-    // el-select的key
-    vDomKey: {
-      type: String,
       default: "",
     },
     ignore: {

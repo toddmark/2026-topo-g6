@@ -38,7 +38,7 @@
                   <el-col :span="12">
                     <el-row>
                       <hite-form-item label="标签" prop="tags">
-                        <hite-select v-model="form.tags" :options="tagOptions" vDomKey="tags" multiple filterable
+                        <hite-select v-model="form.tags" :options="tagOptions" multiple filterable
                           allow-create default-first-option></hite-select>
                       </hite-form-item>
                     </el-row>
