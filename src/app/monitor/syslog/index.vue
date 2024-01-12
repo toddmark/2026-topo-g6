@@ -11,7 +11,7 @@
         </div>
         <div class="tree-wrapper">
           <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @current-change="nodeClick" ref="tree">
           </hite-tree>
         </div>
@@ -306,10 +306,6 @@ export default {
           this.addMetaClass(item.name, arr)
         }
       }
-    },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
     },
     refreshData() {
       this.refreshTree()

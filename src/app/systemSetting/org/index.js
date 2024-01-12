@@ -232,10 +232,6 @@ export default {
           }
         }
       },
-      filterNode(value, data) {
-        if (!value) return true;
-        return data.name.indexOf(value) !== -1;
-      },
       newOrg(e, data) {
         e.cancelBubble = true
         this.toAdd = true

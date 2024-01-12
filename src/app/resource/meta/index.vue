@@ -11,7 +11,7 @@
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @node-click="metaChange" :render-content="renderContent" ref="tree">
           </hite-tree>
         </div>

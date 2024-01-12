@@ -371,6 +371,23 @@ Vue.mixin({
         cancelButtonText: '取消',
       })
     },
+    $filterNode(value, data, node, labelProp) {
+      if (!value) return true;
+      let nodeLabel = ''
+      if(labelProp != null) {
+        let type = typeof labelProp
+        if(type == 'function') {
+          nodeLabel = labelProp(data)
+        } else {
+          labelProp = labelProp || 'label'
+          nodeLabel = data[labelProp]
+        }
+      } else {
+        labelProp = labelProp || 'label'
+        nodeLabel = data[labelProp]
+      }
+      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+    },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)
     },

@@ -210,10 +210,6 @@ export default {
         }
       }
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     refreshData() {
       this.refreshTree()
       this.$refs.table.reloadData();

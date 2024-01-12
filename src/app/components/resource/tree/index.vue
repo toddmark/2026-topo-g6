@@ -9,7 +9,7 @@
     </div>
     <div class="tree-wrapper">
       <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-        :expand-on-click-node="false" node-key="id" default-expand-all :filter-node-method="filterNode"
+        :expand-on-click-node="false" node-key="id" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
         @node-click="nodeClick" ref="tree">
       </hite-tree>
     </div>
@@ -60,10 +60,6 @@ export default {
       } else {
         return this.getFirstLeaf(data.children[0])
       }
-    },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
     },
     setCurrentKey(key) {
       this.$refs.tree.setCurrentKey(key);

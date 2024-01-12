@@ -11,7 +11,7 @@
         </div>
         <div class="left-flexible-wrapper">
           <el-tree ref="tree" class="filter-tree" :data="metaTree" :props="treeProps"
-            :render-content="renderNode" :highlight-current="true"  :filter-node-method="filterNode"
+            :render-content="renderNode" :highlight-current="true"  :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, treeProps.label)"
             :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange">
           </el-tree>
         </div>

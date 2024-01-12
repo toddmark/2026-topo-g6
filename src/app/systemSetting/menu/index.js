@@ -236,11 +236,6 @@ export default {
         }
       }
     },
-    //wait，搜索时用。对树节点进行筛选时执行的方法，返回 true 表示这个节点可以显示，返回 false 则表示这个节点会被隐藏
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.title.indexOf(value) !== -1;
-    },
     newMenu(e, data, node) {
       if (e.stopPropagation) {
         e.stopPropagation()
