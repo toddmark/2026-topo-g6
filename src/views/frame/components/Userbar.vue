@@ -492,6 +492,7 @@ export default {
     align-items: center;
     cursor: pointer;
     user-select: none;
+    margin-bottom: 0;
     .iconfont {
       margin-top: 4px;
       font-size: 20px;

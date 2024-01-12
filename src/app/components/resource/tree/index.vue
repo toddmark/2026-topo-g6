@@ -1,8 +1,10 @@
 <template>
   <div class="tree-container">
     <div class="search-wrapper">
-      <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
-        <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
+      <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+        <div class="search-suffix" slot="suffix">
+          <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+        </div>
       </hite-input>
     </div>
     <div class="tree-wrapper">
@@ -83,18 +85,6 @@ export default {
   // padding: 20px 16px;
   display: flex;
   flex-direction: column;
-
-  .search-wrapper {
-    display: flex;
-    align-items: center;
-    margin-bottom: 11px;
-
-    .el-icon {
-      font-size: 16px;
-      padding: 5px;
-      margin-left: 5px;
-    }
-  }
 
   .tree-wrapper {
     flex: 1;

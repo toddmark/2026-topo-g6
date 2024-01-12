@@ -736,6 +736,7 @@ export default {
   .tools {
     &-panel {
       display: flex;
+      align-items: center;
       padding: 2px;
       padding-left: 10px;
       padding-top: 4px;
@@ -995,6 +996,6 @@ export default {
 .topo-color-picker {
   margin-left: 6px;
   position: relative;
-  top: 8px;
+  // top: 8px;
 }
 </style>

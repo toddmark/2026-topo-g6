@@ -75,7 +75,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Syslog等级" prop="protocol">
+                    <hite-form-item label="等级" prop="protocol">
                       <hite-select
                         v-model="form.level"
                         first
@@ -106,7 +106,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Syslog类型" prop="type">
+                    <hite-form-item label="类型" prop="type">
                       <hite-select
                         placeholder="请选择"
                         v-model="form.type"

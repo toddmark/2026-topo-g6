@@ -245,6 +245,25 @@ aside {
   border-radius: 4px;
 }
 
+.search-wrapper {
+  margin-bottom: 11px;
+}
+
+.search-input {
+  >.el-input__inner {
+    padding: 0 30px 0 12px;
+  }
+  >.el-input__suffix {
+    // padding: 0 8px;
+    right: 0;
+  }
+  .search-suffix {
+    cursor: pointer;
+    height: 100%;
+    padding: 0 8px;
+  }
+}
+
 .static-table-container {
   .static-table-wrapper {
     background: transparent;
@@ -465,12 +484,6 @@ aside {
     }
     .input-with-select {
       width: 400px;
-    }
-    .search-wrapper {
-      cursor: pointer;
-      height: 100%;
-      padding: 0 8px;
-      margin-right: -8px;
     }
     .el-radio-group {
       .el-radio-button {

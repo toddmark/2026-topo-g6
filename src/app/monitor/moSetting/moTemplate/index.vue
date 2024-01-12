@@ -335,17 +335,6 @@
 
 <style lang="scss" scoped>
 .moTemplate-container {
-  .search-wrapper {
-    display: flex;
-    align-items: center;
-    margin-bottom: 11px;
-
-    .el-icon {
-      font-size: 16px;
-      padding: 5px;
-      margin-left: 5px;
-    }
-  }
 
   .left-flexible-wrapper {
     .filter-tree {

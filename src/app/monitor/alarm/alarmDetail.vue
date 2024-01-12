@@ -740,6 +740,9 @@
                   left: 108px;
                   font-size: 14px;
                   font-weight: 400;
+                  z-index: 99;
+                  line-height: 26px;
+                  padding: 0 4px;
                 }
               }
             }
