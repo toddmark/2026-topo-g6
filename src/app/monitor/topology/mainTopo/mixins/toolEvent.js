@@ -292,29 +292,59 @@ export default {
           }
 
           let items = this.graph.findAll('node', (node) => {
-            const model = node.get('model');
+            const textShapes = node.getContainer().getChildren().filter(item => {
+              if (item.get('name')) {
+                return item.get('name').includes('text-shape');
+              }
+              return false;
+            })
+            let result = false;
+
+            textShapes.forEach((text) => {
+              const target = text.attr("text");
+              if (target.toString().includes(topoToolVue.searchLabel)) {
+                result = true;
+              }
+            });
             // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
-            return model.label.includes(topoToolVue.searchLabel) && model.showLabel;
+            return result;
           });
 
-          if (!items) {
-            item = this.graph.find('edge', (edge) => {
-              return edge.get('model').label === topoToolVue.searchLabel;
-            })
-          }
+          const tempEdges = this.graph.findAll('edge', (edge) => {
+            const textShapes = edge.getContainer().getChildren().filter(item => item.get('name').includes('text-shape'))
+            let result = false;
 
-          if (!items) {
+            textShapes.forEach((text) => {
+              const target = text.attr("text");
+              if (target.toString().includes(topoToolVue.searchLabel)) {
+                result = true;
+              }
+            });
+            return result;
+          })
+
+          items = items.concat(tempEdges);
+
+          if (items.length === 0) {
             this.$message.error("没有找到");
             return;
           };
 
           this.graph.getNodes()?.map(item => {
             item.setState("selected", false);
+            item.update({});
+          });
+
+          this.graph.getEdges()?.map(item => {
+            item.setState("selected", false);
           });
 
           if (items.length >= 1) {
             items.forEach(item => {
               item.setState("selected", true);
+              // this.$nextTick(() => {
+              //   item.update({})
+              // })
             })
             this.lastSearchItem = items[0];
             executeAnimation(items[0], this.graph);

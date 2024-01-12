@@ -64,13 +64,11 @@
           </hite-select>
         </hite-form-item>
         <hite-form-item label="组背景色" iStyle=".">
-          <el-color-picker
+          <hite-color-picker
             v-model="form.style.fill"
-            show-alpha
             @change="updateNodeInfo"
-            popper-class="combo-edit-popper"
             class="combo-edit-picker"
-          ></el-color-picker>
+          ></hite-color-picker>
         </hite-form-item>
         <hite-form-item label="图片大小" iStyle=".">
           <el-slider
@@ -104,7 +102,7 @@
           </div>
         </hite-form-item>
       </el-collapse-item>
-      <el-collapse-item title="资源信息" name="2">
+      <!-- <el-collapse-item title="资源信息" name="2">
         <hite-form-item label="关联资源" iStyle=".">
           <resource-picker
             :disabled="true"
@@ -114,7 +112,7 @@
             ignore="Subnet,Link"
           ></resource-picker>
         </hite-form-item>
-      </el-collapse-item>
+      </el-collapse-item> -->
     </el-collapse>
   </hite-form>
 </template>
@@ -149,12 +147,12 @@ export default {
       },
       labelDir: [
         {
-          label: "底部",
-          value: "bottom",
-        },
-        {
           label: "顶部",
           value: "top",
+        },
+        {
+          label: "底部",
+          value: "bottom",
         },
         {
           label: "居中",
@@ -244,19 +242,14 @@ export default {
   }
 }
 .combo-edit-picker {
-  ::v-deep .el-color-picker__trigger {
+  ::v-deep .color-eye {
     width: 180px;
-  }
-  ::v-deep .el-icon-arrow-down {
-    display: none;
+    height: 32px;
   }
 }
+
 </style>
 
 <style lang="scss">
-.combo-edit-popper {
-  .el-color-dropdown__link-btn {
-    display: none;
-  }
-}
+
 </style>

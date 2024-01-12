@@ -118,7 +118,7 @@
         </hite-form-item>
       </el-collapse-item>
       <fragment
-        v-if="!form.config.isVirtualNode && currentNode.label !== '全网拓扑'"
+        v-if="!form.config.isVirtualNode"
       >
         <el-collapse-item title="" name="2">
           <template slot="title">
@@ -131,7 +131,7 @@
               <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
             </span>
           </template>
-          <hite-form-item label="关联资源" iStyle=".">
+          <hite-form-item label="资源名称" iStyle=".">
             <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"

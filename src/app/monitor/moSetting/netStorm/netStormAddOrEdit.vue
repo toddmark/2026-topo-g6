@@ -33,7 +33,10 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="规则状态">
-                      <el-switch :disabled="ifDetailMode" v-model="form.enable" />
+                      <el-switch
+                        :disabled="ifDetailMode"
+                        v-model="form.enable"
+                      />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -53,11 +56,15 @@
                         controls-position="right"
                         v-model="form.collectorInPkt"
                         :readonly="ifDetailMode"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="进广播包(pps)" class="el-form-item-with-ckb">
+                    <hite-form-item
+                      label="进广播包(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.inPktEnable"
@@ -67,11 +74,15 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inPkt"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="出广播包(pps)" class="el-form-item-with-ckb">
+                    <hite-form-item
+                      label="出广播包(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.outPktEnable"
@@ -81,11 +92,15 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outPkt"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="进丢包数(pps)" class="el-form-item-with-ckb">
+                    <hite-form-item
+                      label="进丢包数(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.inDiscardEnable"
@@ -95,11 +110,15 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inDiscard"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="出丢包数(pps)" class="el-form-item-with-ckb">
+                    <hite-form-item
+                      label="出丢包数(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.outDiscardEnable"
@@ -109,11 +128,15 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outDiscard"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="设备CPU使用率(%)" class="el-form-item-with-ckb">
+                    <hite-form-item
+                      label="设备CPU使用率(%)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.cpuEnable"
@@ -123,6 +146,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.cpu"
+                        :max="100"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
@@ -209,7 +233,9 @@
                             <template slot="header" slot-scope="scope">
                               <hite-switch
                                 v-model="switchAll"
-                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                :active-color="
+                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
+                                "
                                 inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
@@ -219,7 +245,9 @@
                             <template slot-scope="scope">
                               <hite-switch
                                 v-model="scope.row.enable"
-                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                :active-color="
+                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
+                                "
                                 inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
@@ -404,14 +432,14 @@ export default {
         label: "",
         interval: 5,
         collectorId: null,
-        collectorInPkt: "",
-        inPkt: "",
+        collectorInPkt: "1000",
+        inPkt: "1000",
         inPktEnable: true,
-        outPkt: "",
+        outPkt: "1000",
         outPktEnable: true,
-        inDiscard: "",
+        inDiscard: "1000",
         inDiscardEnable: true,
-        outDiscard: "",
+        outDiscard: "1000",
         outDiscardEnable: true,
         cpu: "",
         cpuEnable: true,
@@ -477,7 +505,9 @@ export default {
       } = this.form;
       return (
         this.device * (cpuEnable + connectedEnable) +
-        this.port * (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) + 1
+        this.port *
+          (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) +
+        1
       );
     },
     totalPoints() {
@@ -568,15 +598,17 @@ export default {
             type: "success",
           });
           if (res.data) {
-            // this.$toPage(
-            //   {
-            //     name: "stormSetting",
-            //     params: {
-            //       id: res.data,
-            //     },
-            //   },
-            //   true
-            // );
+            if (!this.form.id) {
+              this.$toPage(
+                {
+                  name: "stormSettingEdit",
+                  params: {
+                    id: res.data.id,
+                  },
+                },
+                true
+              );
+            }
           }
         } else {
           // this.$message.error(res.message);
@@ -848,9 +880,7 @@ export default {
       .el-input-number {
         width: 100% !important;
       }
-    } 
+    }
   }
 }
-
-
 </style>

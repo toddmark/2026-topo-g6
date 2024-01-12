@@ -192,6 +192,8 @@ export default {
 
   methods: {
     getTopologyBg(type) {
+      // !需求迭代，做减法。不要考虑状态保持
+      this.bgType = "0";
       const whichType = type || this.uploadCategory;
       iconService.queryIconList(whichType).then((res) => {
         if (res.data) {

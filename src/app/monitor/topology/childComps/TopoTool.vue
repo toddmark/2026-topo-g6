@@ -481,7 +481,12 @@
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
-import { alignOptions, layoutOptions, nodeLabelOptions, linkLabelOptions } from "../constant";
+import {
+  alignOptions,
+  layoutOptions,
+  nodeLabelOptions,
+  linkLabelOptions,
+} from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
 export default {
   name: "TopoTool",
@@ -599,11 +604,21 @@ export default {
     querySearch(queryString, cb) {
       const suggestList = this.graph.getNodes().map((item) => {
         const model = item.getModel();
-        return { label: model.label, id: model.id, type: item.getType() };
+        return {
+          label: model.label,
+          id: model.id,
+          type: item.getType(),
+          item,
+        };
       });
       const suggestListEdges = this.graph.getEdges().map((item) => {
         const model = item.getModel();
-        return { label: model.label, id: model.id, type: item.getType() };
+        return {
+          label: model.label,
+          id: model.id,
+          type: item.getType(),
+          item,
+        };
       });
       suggestList.push(...suggestListEdges);
       const results = queryString
@@ -615,7 +630,26 @@ export default {
 
     createFilter(queryString) {
       return (item) => {
-        return item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0;
+        const textShapes = item.item
+          .getContainer()
+          .getChildren()
+          .filter((item) => {
+            if (item.get("name")) {
+              return item.get("name").includes("text-shape");
+            }
+            return false;
+          });
+
+        let result = false;
+
+        textShapes.forEach((text) => {
+          const target = text.attr("text");
+          if (target.toString().includes(queryString)) {
+            result = true;
+          }
+        });
+
+        return result;
       };
     },
 
