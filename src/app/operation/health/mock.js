@@ -1,21 +1,21 @@
-import Mock from 'mockjs';
-
-/**
- * 备忘后端需要预置的数据库记录(已完成预置)：
- * menu(2) ：healthReports(health:report:view)、healthRules(health:rule:view)
- * menu_action(5)：healthReports(del)、healthRules(add、del、edit、exec)
- * sso_permission(5): health:report:view、health:report:del、health:rule:view、health:rule:add、health:rule:del、health:rule:edit、health:rule:exec
- * enum(3): health_rule_resource_type、health_rule_status、health_category、health_category_item、health_settings_condition
- */
-
-function success(data) {
-  return {
-    "data": data ? data : "ok",
-    "message": "操作成功.",
-    "status": 200
-  };
-}
-
+// import Mock from 'mockjs';
+//
+// /**
+//  * 备忘后端需要预置的数据库记录(已完成预置)：
+//  * menu(2) ：healthReports(health:report:view)、healthRules(health:rule:view)
+//  * menu_action(5)：healthReports(del)、healthRules(add、del、edit、exec)
+//  * sso_permission(5): health:report:view、health:report:del、health:rule:view、health:rule:add、health:rule:del、health:rule:edit、health:rule:exec
+//  * enum(3): health_rule_resource_type、health_rule_status、health_category、health_category_item、health_settings_condition
+//  */
+//
+// function success(data) {
+//   return {
+//     "data": data ? data : "ok",
+//     "message": "操作成功.",
+//     "status": 200
+//   };
+// }
+//
 // let settings = [
 //   {
 //     name: "broadcast_suppression",
@@ -175,130 +175,130 @@ function success(data) {
 //   settings = JSON.parse(options.body);
 //   return success(settings);
 // });
-
-let reports = [
-  {
-    id: 1,
-    label: "规则1-2024/01/03",
-    healthRuleLabel: "规则1",
-    score: 80,
-    duration:10,
-    reportTime: "2024-01-03 10:00:00",
-    title: "海得工业网管智能软件监测报告",
-    deviceCount: 100,
-    status:true,
-    categoryList: [
-      {
-        name: "broadcast_suppression",
-        score: 90,
-        itemList: [
-          {
-            name: "storm_risk",
-            ipList: ["192.168.0.1", "192.168.0.2"]
-          }
-        ]
-      },
-      {
-        name: "topology",
-        score: 70,
-        itemList: [
-          {
-            name: "",
-            ipList: []
-          }
-        ]
-      },
-      {
-        name: "performance",
-        score: 50,
-        itemList: [
-          {
-            name: "",
-            ipList: []
-          }
-        ]
-      },
-      {
-        name: "fault_statistics",
-        score: 85,
-        itemList: [
-          {
-            name: "",
-            ipList: []
-          }
-        ]
-      },
-      {
-        name: "hardware_status",
-        score: 75,
-        itemList: [
-          {
-            name: "",
-            ipList: []
-          }
-        ]
-      },
-      {
-        name: "resource",
-        score: 95,
-        itemList: [
-          {
-            name: "",
-            ipList: []
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 2,
-    status:false,
-    label: "规则2-2024/01/02",
-    healthRuleLabel: "规则2",
-    score: 50,
-    duration:10,
-    reportTime: "2024-01-02 10:00:00",
-    title: "矿井网络安全报告",
-    deviceCount: 200,
-    categoryList: []
-  },
-  {
-    id: 3,
-    status:true,
-    label: "规则2-2024/01/01",
-    healthRuleLabel: "规则2",
-    score: 100,
-    duration:5,
-    reportTime: "2024-01-01 10:00:00",
-    title: "未知的报告",
-    deviceCount: 10,
-    categoryList: []
-  }
-];
-
-const reportUrl = "/monitor/api/v1/monitor/health/report";
-Mock.mock(reportUrl + '/list', 'post', function () {
-  return success({
-    rows: reports,
-    total: reports.length
-  });
-});
-
-Mock.mock(reportUrl, 'delete', function (options) {
-  const ids = JSON.parse(options.body);
-  reports = reports.filter(report => !ids.includes(report.id));
-  return success({
-    fail: 0,
-    success: ids.length,
-    message: "success"
-  });
-});
-
-Mock.mock(RegExp(reportUrl + '/\\d+'), 'get', function (options) {
-  const id = parseInt(RegExp('report/(\\d+)$').exec(options.url)[1]);
-  return success(reports.find(report => report.id === id));
-});
-
+//
+// let reports = [
+//   {
+//     id: 1,
+//     label: "规则1-2024/01/03",
+//     healthRuleLabel: "规则1",
+//     score: 80,
+//     duration:10,
+//     reportTime: "2024-01-03 10:00:00",
+//     title: "海得工业网管智能软件监测报告",
+//     deviceCount: 100,
+//     status:1,
+//     categoryList: [
+//       {
+//         name: "broadcast_suppression",
+//         score: 90,
+//         itemList: [
+//           {
+//             name: "storm_risk",
+//             ipList: ["192.168.0.1", "192.168.0.2"]
+//           }
+//         ]
+//       },
+//       {
+//         name: "topology",
+//         score: 70,
+//         itemList: [
+//           {
+//             name: "",
+//             ipList: []
+//           }
+//         ]
+//       },
+//       {
+//         name: "performance",
+//         score: 50,
+//         itemList: [
+//           {
+//             name: "",
+//             ipList: []
+//           }
+//         ]
+//       },
+//       {
+//         name: "fault_statistics",
+//         score: 85,
+//         itemList: [
+//           {
+//             name: "",
+//             ipList: []
+//           }
+//         ]
+//       },
+//       {
+//         name: "hardware_status",
+//         score: 75,
+//         itemList: [
+//           {
+//             name: "",
+//             ipList: []
+//           }
+//         ]
+//       },
+//       {
+//         name: "resource",
+//         score: 95,
+//         itemList: [
+//           {
+//             name: "",
+//             ipList: []
+//           }
+//         ]
+//       }
+//     ]
+//   },
+//   {
+//     id: 2,
+//     status:0,
+//     label: "规则2-2024/01/02",
+//     healthRuleLabel: "规则2",
+//     score: 50,
+//     duration:10,
+//     reportTime: "2024-01-02 10:00:00",
+//     title: "矿井网络安全报告",
+//     deviceCount: 200,
+//     categoryList: []
+//   },
+//   {
+//     id: 3,
+//     status:2,
+//     label: "规则2-2024/01/01",
+//     healthRuleLabel: "规则2",
+//     score: 100,
+//     duration:5,
+//     reportTime: "2024-01-01 10:00:00",
+//     title: "未知的报告",
+//     deviceCount: 10,
+//     categoryList: []
+//   }
+// ];
+//
+// const reportUrl = "/monitor/api/v1/monitor/health/report";
+// Mock.mock(reportUrl + '/list', 'post', function () {
+//   return success({
+//     rows: reports,
+//     total: reports.length
+//   });
+// });
+//
+// Mock.mock(reportUrl, 'delete', function (options) {
+//   const ids = JSON.parse(options.body);
+//   reports = reports.filter(report => !ids.includes(report.id));
+//   return success({
+//     fail: 0,
+//     success: ids.length,
+//     message: "success"
+//   });
+// });
+//
+// Mock.mock(RegExp(reportUrl + '/\\d+'), 'get', function (options) {
+//   const id = parseInt(RegExp('report/(\\d+)$').exec(options.url)[1]);
+//   return success(reports.find(report => report.id === id));
+// });
+//
 // let rules = [
 //   {
 //     id: 1,
@@ -407,7 +407,8 @@ Mock.mock(RegExp(reportUrl + '/\\d+'), 'get', function (options) {
 //   setTimeout(() => oldRule.status = "1", 10000);
 //   return success();
 // });
-
-Mock.setup({
-  timeout: '200-600', // 设置响应时间的范围
-});
+//
+// Mock.setup({
+//   timeout: '200-600', // 设置响应时间的范围
+// });
+//

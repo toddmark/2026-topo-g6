@@ -9,10 +9,11 @@
           </template>
           <template slot-scope="scope" slot="row">
             <span :class="changeStatusColor(scope.row.status)">
-              <hite-enum :value="scope.row.status" :enum="scope.column.enum"></hite-enum>
+              <hite-enum :value="scope.row.status" :options="scope.column.options"></hite-enum>
             </span>
           </template>
         </hite-main-table>
+        <hite-beeper type="websocket" topics="health_rule_change" @beep="refreshData"></hite-beeper>
       </div>
     </div>
   </div>
@@ -23,8 +24,12 @@
 
 <style lang="scss">
 .health-rules-container {
-  .not-executed {
+  .succeed {
     color: #339F28 !important;
+  }
+
+  .failed {
+    color: #FC3C3C !important;
   }
 
   .executing {

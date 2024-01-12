@@ -4,12 +4,12 @@ import htmlDocx from "html-docx-js/dist/html-docx";
 import {saveAs} from "file-saver";
 import html2canvas from 'html2canvas';
 import JsPdf from 'jspdf';
-import './mock.js';
 import { debounce } from "lodash";
+import HiteCol from "@/components/hite/col/main.vue";
 
 export default {
   name: 'healthReportView',
-  components: {},
+  components: {HiteCol},
   computed: {},
   data() {
     return {
