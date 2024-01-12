@@ -151,32 +151,70 @@ export default {
           let perfSum = 0
           let trapSum = 0
           let syslogSum = 0
+          let perfCurrCount = 0
+          let perfHisCount = 0
+          let trapCurrCount = 0
+          let trapHisCount = 0
+          let syslogCurrCount = 0
+          let syslogHisCount = 0
           if(data && data.length > 0) {
             data.forEach(d => {
               if(d.alarmType == 'syslog') {
                 if(d.alarmStatus == 'ALARM') {
-                  this.alarmTreeData[2].children[0].label = '当前告警 (' + d.count + ')'
+                  syslogCurrCount = d.count
                 } else {
-                  this.alarmTreeData[2].children[1].label = '历史告警 (' + d.count + ')'
+                  syslogHisCount = d.count
                 }
                 syslogSum += d.count
               } else if(d.alarmType == 'trap') {
                 if(d.alarmStatus == 'ALARM') {
-                  this.alarmTreeData[1].children[0].label = '当前告警 (' + d.count + ')'
+                  trapCurrCount = d.count
                 } else {
-                  this.alarmTreeData[1].children[1].label = '历史告警 (' + d.count + ')'
+                  trapHisCount = d.count
                 }
                 trapSum += d.count          
               } else if(d.alarmType == 'perf') {
                 if(d.alarmStatus == 'ALARM') {
-                  this.alarmTreeData[0].children[0].label = '当前告警 (' + d.count + ')'
+                  perfCurrCount = d.count
                 } else {
-                  this.alarmTreeData[0].children[1].label = '历史告警 (' + d.count + ')'
+                  perfHisCount = d.count
                 }
                 perfSum += d.count
               }
             })
           }
+          this.alarmTreeData[0].children[0].label = '当前告警 (' + perfCurrCount + ')'
+          this.alarmTreeData[0].children[1].label = '历史告警 (' + perfHisCount + ')'
+          this.alarmTreeData[1].children[0].label = '当前告警 (' + trapCurrCount + ')'
+          this.alarmTreeData[1].children[1].label = '历史告警 (' + trapHisCount + ')'
+          this.alarmTreeData[2].children[0].label = '当前告警 (' + syslogCurrCount + ')'
+          this.alarmTreeData[2].children[1].label = '历史告警 (' + syslogHisCount + ')'
+          // if(data && data.length > 0) {
+          //   data.forEach(d => {
+          //     if(d.alarmType == 'syslog') {
+          //       if(d.alarmStatus == 'ALARM') {
+          //         this.alarmTreeData[2].children[0].label = '当前告警 (' + d.count + ')'
+          //       } else {
+          //         this.alarmTreeData[2].children[1].label = '历史告警 (' + d.count + ')'
+          //       }
+          //       syslogSum += d.count
+          //     } else if(d.alarmType == 'trap') {
+          //       if(d.alarmStatus == 'ALARM') {
+          //         this.alarmTreeData[1].children[0].label = '当前告警 (' + d.count + ')'
+          //       } else {
+          //         this.alarmTreeData[1].children[1].label = '历史告警 (' + d.count + ')'
+          //       }
+          //       trapSum += d.count          
+          //     } else if(d.alarmType == 'perf') {
+          //       if(d.alarmStatus == 'ALARM') {
+          //         this.alarmTreeData[0].children[0].label = '当前告警 (' + d.count + ')'
+          //       } else {
+          //         this.alarmTreeData[0].children[1].label = '历史告警 (' + d.count + ')'
+          //       }
+          //       perfSum += d.count
+          //     }
+          //   })
+          // }
           this.alarmTreeData[0].label = '性能告警 (' + perfSum + ')'
           this.alarmTreeData[1].label = 'Trap告警 (' + trapSum + ')'
           this.alarmTreeData[2].label = 'Syslog告警 (' + syslogSum + ')'
