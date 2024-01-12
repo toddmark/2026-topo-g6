@@ -34,7 +34,9 @@
                         v-model="form.resourceClass"
                         :root="root"
                         :disabled="true"
+                        v-if="form.resourceClass != null && form.resourceClass != ''"
                       ></resource-meta>
+                      <hite-input value="其它" disabled v-else></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

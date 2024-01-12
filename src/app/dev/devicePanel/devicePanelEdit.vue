@@ -159,10 +159,7 @@
                     </div>
                     <hite-svg-theme
                       slot="reference"
-                      :icon="{
-                        dark: '#icon-duiqifangshi2',
-                        light: '#icon-duiqifangshi1',
-                      }"
+                      :icon="'#icon-duiqifangshi1'"
                       style="width: 24px; height: 24px;"
                     />
                   </el-popover>
