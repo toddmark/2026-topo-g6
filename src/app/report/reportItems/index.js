@@ -154,10 +154,6 @@ export default {
       this.tableConfig.pageNum = 1
       this.$refs.table.reloadData();
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     getExecStatusColor(status) {
       if (status == "0") {
         return "blue-column"

@@ -264,10 +264,6 @@ export default {
         this.$error("同步失败", err);
       })
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     nodeChangeGetTableConfig(name) {
       this.formName = this.__getMetaForm(name, "ASSET", "config");
       formService.get(this.formName).then(res => {

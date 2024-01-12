@@ -30,7 +30,7 @@
             :draggable="edite"
             node-key="id"
             default-expand-all
-            :filter-node-method="filterNode"
+            :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @node-click="getOrgInfo"
             :render-content="renderContent"
             ref="tree">

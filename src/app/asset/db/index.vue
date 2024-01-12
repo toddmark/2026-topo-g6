@@ -10,7 +10,7 @@
           </hite-input>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"  :filter-node-method="filterNode"
+          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"  :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, treeProps.label)"
             :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange" ref="tree">
           </hite-tree>
         </div>

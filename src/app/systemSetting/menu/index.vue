@@ -21,12 +21,12 @@
         <div class="left-flexible-wrapper">
           <hite-tree v-if="isReadonly" class="filter-tree" :data="treeData" :props="defaultProps"
             :highlight-current="true" :expand-on-click-node="false" :draggable="false" :allow-drop="allowDrop"
-            node-key="name" default-expand-all :filter-node-method="filterNode" @node-click="getMenuInfo"
+            node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)" @node-click="getMenuInfo"
             :render-content="renderContent" ref="tree">
           </hite-tree>
           <hite-tree v-else class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
             :expand-on-click-node="false" :draggable="true" :allow-drop="allowDrop" :allow-drag="allowDrag"
-            node-key="name" default-expand-all :filter-node-method="filterNode" @node-click="getMenuInfo"
+            node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)" @node-click="getMenuInfo"
             :render-content="renderContent" ref="tree">
           </hite-tree>
         </div>

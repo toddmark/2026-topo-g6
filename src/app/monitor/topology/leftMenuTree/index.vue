@@ -32,7 +32,7 @@
       class="menu-tree"
       :data="treeData"
       default-expand-all
-      :filter-node-method="filterNode"
+      :filter-node-method="(value, data, node) => this.$filterNode(value, data, node)"
       ref="tree"
       draggable
       :allow-drop="allowDrop"
@@ -183,10 +183,6 @@ export default {
         return !dropNode.data.isLeaf;
       }
       return true;
-    },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
     },
     // addNode() {
     //   var node = new TreeNode({ name: "new node", isLeaf: false });

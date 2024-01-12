@@ -18,7 +18,7 @@
             node-key="id"
             :expand-on-click-node="false"
             default-expand-all
-            :filter-node-method="filterNode"
+            :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @node-click="nodeClick"
             ref="tree">
           </hite-tree>

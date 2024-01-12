@@ -16,7 +16,7 @@
           :expand-on-click-node="false"
           node-key="id"
           default-expand-all
-          :filter-node-method="filterNode"
+          :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
           @node-click="nodeClick"
           ref="tree">
         </hite-tree>
@@ -89,10 +89,6 @@
         } else {
           return this.getFirstLeafId(data.children[0])
         }
-      },
-      filterNode(value, data) {
-        if (!value) return true;
-        return data.name.indexOf(value) !== -1;
       },
       remove(data) {
         this.$refs.tree.remove(data)

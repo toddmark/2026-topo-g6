@@ -239,10 +239,6 @@ export default {
         }
       })
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     newMoTypeNode(e, data, node) {
       if (e.stopPropagation) {
         e.stopPropagation()
