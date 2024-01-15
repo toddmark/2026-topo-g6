@@ -46,7 +46,11 @@ export default {
   methods: {
     validate(callback) {
       this.$refs.form.validate((valid, unPassFields) => {
-        callback(valid, unPassFields)
+        if(valid && !this.hasResource()){
+          callback(false, 'resource')
+        }else{
+          callback(valid, unPassFields)
+        }
       })
     },
     isReadonly(name) {
@@ -76,6 +80,9 @@ export default {
       } else {
         callback();
       }
+    },
+    hasResource(){
+      return this.form.resourceType!=='custom' || (this.form.resourceIdList && this.form.resourceIdList.length) || (this.form.ipList && this.form.ipList.length)
     }
   }
 };

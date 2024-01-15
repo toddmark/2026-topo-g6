@@ -59,6 +59,9 @@
                     <hite-ip-range v-model="form.ipList" :multiple="true" :disabled="isReadonly('ipList')"></hite-ip-range>
                   </hite-form-item>
                 </hite-row>
+                <hite-row v-if="!hasResource()">
+                  <span style="color: #F56C6C;padding-left: 120px">备注：资源名称与管理IP不能同时为空</span>
+                </hite-row>
               </main>
             </hite-collapse-item>
           </hite-collapse>
