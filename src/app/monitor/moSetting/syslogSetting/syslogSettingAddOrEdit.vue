@@ -3,9 +3,27 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-if="ifShowEditBtn && !form.enable" key="edit" type="primary" @click="goEdit">编辑</hite-button>
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" type="primary" @click="save">保存</hite-button>
-        <hite-button v-if="ifDetailMode || ifEditMode" key="add" type="primary" @click="goAdd">新增</hite-button>
+        <hite-button
+          v-if="ifShowEditBtn && !form.enable"
+          key="edit"
+          type="primary"
+          @click="goEdit"
+          >编辑</hite-button
+        >
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          type="primary"
+          @click="save"
+          >保存</hite-button
+        >
+        <hite-button
+          v-if="ifDetailMode || ifEditMode"
+          key="add"
+          type="primary"
+          @click="goAdd"
+          >新增</hite-button
+        >
       </div>
       <section class="main-content">
         <hite-form
@@ -75,7 +93,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Syslog等级" prop="protocol">
+                    <hite-form-item label="等级" prop="protocol">
                       <hite-select
                         v-model="form.level"
                         first
@@ -106,7 +124,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Syslog类型" prop="type">
+                    <hite-form-item label="类型" prop="type">
                       <hite-select
                         placeholder="请选择"
                         v-model="form.type"
@@ -163,7 +181,11 @@
                     >自定义</hite-checkbox
                   >
                 </hite-form-item>
-                <hite-form-item label="参数设置" prop="restoreCondition" v-if="form.restoreCustom">
+                <hite-form-item
+                  label="参数设置"
+                  prop="restoreCondition"
+                  v-if="form.restoreCustom"
+                >
                   <conditionTableVue
                     :data="form.restoreCondition"
                     :readonly="ifDetailMode"
@@ -212,7 +234,12 @@ export default {
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
         alarmCondition: [
-          { required: true, message: "不能为空", trigger: "blur" },
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "blur",
+            validator: this.checkCondition,
+          },
         ],
       },
       snmpOptions: [
@@ -235,8 +262,8 @@ export default {
   watch: {
     "form.label": {
       handler: debounce(function (val) {
-        if(!this.form.id) {
-          return
+        if (!this.form.id) {
+          return;
         }
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -295,18 +322,21 @@ export default {
 
     // 跳转到编辑页
     goEdit() {
-      this.$toPage({
-        name: 'syslogSettingEdit',
-        params: {
-          id: this.form.id
-        }
-      }, true)
+      this.$toPage(
+        {
+          name: "syslogSettingEdit",
+          params: {
+            id: this.form.id,
+          },
+        },
+        true
+      );
     },
 
     // 跳转到添加页
     goAdd() {
       this.$toPage({
-        name: 'syslogSettingAdd',
+        name: "syslogSettingAdd",
       });
     },
 
@@ -337,8 +367,8 @@ export default {
               this.$errorTip(res.message);
             }
           };
-          if(!this.form.restoreCustom && this.form.restoreCondition) {
-            this.form.restoreCondition = []
+          if (!this.form.restoreCustom && this.form.restoreCondition) {
+            this.form.restoreCondition = [];
           }
           if (this.form.id) {
             syslogSettingService
@@ -358,8 +388,26 @@ export default {
     },
 
     changeCondition(type, data) {
-      console.log("🚀 ~ changeCondition ~ type, data:", type, data);
       this.form[type] = data;
+    },
+
+    checkCondition(rule, value, callback) {
+      const { required, message } = rule;
+      if (required && !value) {
+        return callback(message);
+      } else {
+        for (let item of value) {
+          if (!item.params) {
+            return callback("请输入条件");
+          }
+        }
+
+        if (value.length === 0) {
+          return callback("请输入条件");
+        }
+      }
+
+      callback();
     },
   },
 };

@@ -3,7 +3,10 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="请输入关键字" v-model="filterText" style="flex: 1; height: 32px">
+          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+            <div class="search-suffix" slot="suffix">
+              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+            </div>
           </hite-input>
           <div class="btn-wrapper" title="新增">
             <hite-button icon="&#xe623;" @click="newMoTypeNode"></hite-button>
@@ -11,7 +14,7 @@
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @node-click="metaChange" :render-content="renderContent" ref="tree">
           </hite-tree>
         </div>
@@ -387,13 +390,6 @@
   .search-wrapper {
     display: flex;
     align-items: center;
-    margin-bottom: 11px;
-
-    .el-icon {
-      font-size: 16px;
-      padding: 5px;
-      margin-left: 5px;
-    }
   }
 
   .left-flexible-wrapper {

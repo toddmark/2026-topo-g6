@@ -71,7 +71,7 @@ export default {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.variableList = []
-          if(this.form.variable != null) {
+          if(this.form.variable != null && this.form.variable != '') {
             this.form.variable = JSON.parse(this.form.variable)
             for (let [k, v] of Object.entries(this.form.variable)) {
               this.variableList.push({

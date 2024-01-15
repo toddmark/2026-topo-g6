@@ -39,7 +39,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "storm_config_change"
+          topics: "storm_config_change",
         },
         columns: [
           {
@@ -223,13 +223,22 @@ export default {
           //     (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message,
           //   type: "error",
           // });
-          this.$errorTip((row.enable == 1 ? "停用失败：" : "启用失败：") + res.message);
+          this.$errorTip(
+            (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message
+          );
         }
       });
     },
 
     batchDel() {
       let selection = this.$refs.table.getSelection();
+      if (selection.some((item) => item.enable)) {
+        this.$message({
+          message: "请关闭已启用的规则",
+          type: "warning",
+        });
+        return;
+      }
       if (selection.length == 0) {
         this.$message({
           message: "请至少选择一条记录，再批量删除",
@@ -244,18 +253,17 @@ export default {
       })
         .then(() => {
           this.multipleSelection = selection.map((item) => item.id);
-          stormService.deleteItem(this.multipleSelection)
-            .then((res) => {
-              if (res.status === 200) {
-                this.$deleteInfo(res.data);
-                this.$refs.table.reloadData();
-              } else {
-                this.$message({
-                  message: "删除失败:" + res.message,
-                  type: "error",
-                });
-              }
-            });
+          stormService.deleteItem(this.multipleSelection).then((res) => {
+            if (res.status === 200) {
+              this.$deleteInfo(res.data);
+              this.$refs.table.reloadData();
+            } else {
+              this.$message({
+                message: "删除失败:" + res.message,
+                type: "error",
+              });
+            }
+          });
         })
         .catch(() => {
           this.$message({

@@ -18,7 +18,7 @@
                   {{ report.title }}
                 </div>
                 <div class="report-time" style="display: flex;">
-                  生成时间: {{ report.reportTime }}
+                  生成时间: {{ __formatTime(report.reportTime, "YYYY-MM-DD HH:mm:ss") }}
                 </div>
               </div>
               <div class="report-title-down" style="display: flex;flex-direction: column;">
@@ -47,10 +47,10 @@
                 <svg-icon :icon-class="'health_'+category.name" style="width: 13px; height: 13px; border-radius: 0 0 0 0;" />
                 <span class="category-label">{{category.description}}</span>
               </div>
-              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item">
-                <span class="item-icon"></span>
-                <span class="item-label">{{item.label}}：</span>
-                <span v-for="ip in item.ipList" :key="ip" class="ip">{{ip}}</span>
+              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;flex-wrap: wrap;">
+                <span class="item-icon" style="display: flex;"></span>
+                <span class="item-label" style="display: flex;">{{item.label}}：</span>
+                <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;">{{ip}}</span>
               </div>
             </div>
           </div>

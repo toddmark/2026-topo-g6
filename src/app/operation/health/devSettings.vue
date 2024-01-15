@@ -19,7 +19,7 @@
                       <hite-row style="border: 1px solid #D9D9D9;border-bottom: none;">
                         <hite-col :span="4" style="margin: 5px">
                           <hite-form-item label="权重(%)" prop="weight" label-width="70px">
-                            <el-input type="number" v-model="category['weight']"></el-input>
+                            <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"></el-input-number>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -48,7 +48,7 @@
                                          width="250">
                           <template slot="header"><span class="table-header-title">条件</span></template>
                           <template slot-scope="scope">
-                            <hite-select v-if="scope.row['editable'] && scope.row['enable']" v-model="scope.row.conditions" enum="health_settings_condition"></hite-select>
+                            <hite-select v-if="scope.row.editable && scope.row.enable" v-model="scope.row.conditions" enum="health_settings_condition"></hite-select>
                             <span v-else>&nbsp; -</span>
                           </template>
                         </el-table-column>
@@ -57,15 +57,15 @@
                           <template slot="header"><span class="table-header-title">阈值</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
                           <template slot-scope="scope">
                             <span class="col-template" style="white-space: nowrap">
-                              <hite-row v-if="scope.row['editable'] && scope.row['enable']">
+                              <hite-row v-if="scope.row.editable && scope.row.enable">
                                 <hite-form :model="scope.row" :rules="{value: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_value'" class="content-form">
                                 <hite-form-item prop="value" >
-                                <hite-col :span="scope.row['unit']?19:24">
-                                  <el-input type="number" v-model="scope.row['value']"></el-input>
+                                <hite-col :span="scope.row.unit?19:24">
+                                  <el-input-number v-model="scope.row.value"></el-input-number>
                                 </hite-col>
-                                <hite-col :span="5" v-if="scope.row['unit']" style="padding: 5px 0 0 5px">
+                                <hite-col :span="5" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
                                   <span>
-                                    {{ scope.row['unit'] }}
+                                    {{ scope.row.unit }}
                                   </span>
                                 </hite-col>
                                 </hite-form-item>
@@ -81,10 +81,10 @@
                           <template slot-scope="scope">
                             <hite-form :model="scope.row" :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_weight'" class="content-form">
                             <hite-form-item prop="weight" >
-                            <el-input v-model="scope.row['weight']" v-if="scope.row['enable']"></el-input>
+                            <el-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight" v-if="scope.row.enable"></el-input-number>
                             </hite-form-item>
                             </hite-form>
-                            <span v-if="!scope.row['enable']">&nbsp; -</span>
+                            <span v-if="!scope.row.enable">&nbsp; -</span>
                           </template>
                         </el-table-column>
                       </el-table>

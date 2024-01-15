@@ -257,10 +257,6 @@ export default {
         this.$errorTip("删除失败:" + err);
       })
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
   },
   watch: {
     current(val) {

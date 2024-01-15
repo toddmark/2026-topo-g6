@@ -10,6 +10,10 @@ export const getNodes = (mainTopo, item) => {
         result.push({
           label: item.label,
           onClick: () => {
+            if (config.hasDeleted) {
+              mainTopo.$message.error("资源已删除");
+              return;
+            }
             // id: 1, label: "实时告警", id: 2, label: "性能详情",
             // id: 3, label: "配置详情", id: 4, label: "Ping",
             switch (item.id) {

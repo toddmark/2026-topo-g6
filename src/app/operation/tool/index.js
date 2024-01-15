@@ -49,10 +49,6 @@ export default {
     this.current = this.treeData[0].name;
   },
   methods: {
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     metaChange(data) {
       this.current = data.name;
     },

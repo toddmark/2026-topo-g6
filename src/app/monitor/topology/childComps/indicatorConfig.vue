@@ -29,7 +29,7 @@
     </fragment>
     <fragment v-else-if="config != null && config.type === 'options'">
       <hite-col :span="24" class="options">
-        <span class="label">指标类型</span>
+        <span class="label">指标选项</span>
         <hite-select v-model="currentValue.option" @change="changeCurrentColor">
           <el-option
             v-for="(option, index) in config.options"

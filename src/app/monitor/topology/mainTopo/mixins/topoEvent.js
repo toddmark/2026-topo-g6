@@ -94,10 +94,20 @@ export default {
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
-          // const edge = this.graph.findById(edgesCollect[item][0].id);
-          // if (edge) {
-          //   edge.update({ type: "line", shape: "line" });
-          // }
+          const model = edgesCollect[item][0];
+
+          // !很神奇，这个 g6 的生命周期，是真的混乱啊
+          this.$nextTick(() => {
+            const edge = this.graph.findById(edgesCollect[item][0].id);
+            if (edge) {
+              edge.update({
+                config: {
+                  ...model.config,
+                  disableLineShape: false,
+                }
+              });
+            }
+          });
         }
       })
     },
@@ -184,13 +194,17 @@ export default {
 
       graph.on("canvas:click", (evt) => {
         const nodes = graph.findAllByState("node", "selected");
-        nodes.forEach((item) => {
-          item.clearStates("selected");
-        });
+        // nodes.forEach((item) => {
+        //   item.clearStates("selected");
+        // });
         const edges = graph.findAllByState("edge", "selected");
-        edges.forEach((item) => {
-          item.clearStates("selected");
-        });
+        // edges.forEach((item) => {
+        //   item.clearStates("selected");
+        // });
+        // !处理搜索后多标签渲染错误的问题
+        // this.graph.getNodes()?.forEach(item => {
+        //   // item.update({});
+        // });
         this.$refs["rightAttrBox"].toggleVisible(false);
       });
 
@@ -209,6 +223,7 @@ export default {
         // edges.forEach((edge) => {
         //   edge.toBack();
         // });
+        this.sortLayerOrder();
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -225,9 +240,10 @@ export default {
         const { item } = evt;
         const { id } = item.getModel();
         this.nowDrag = item;
-        if (isFloatImgById(id)) {
-          item.toBack();
-        }
+        // if (isFloatImgById(id)) {
+        //   item.toBack();
+        // }
+        this.sortLayerOrder();
       })
 
       graph.on("node:dragend", (evt) => {

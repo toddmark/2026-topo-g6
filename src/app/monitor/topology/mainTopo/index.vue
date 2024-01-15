@@ -171,7 +171,6 @@ export default {
       //   syncRule: [],
       // },
       unSaveChange: false,
-      renderBackgroundImgStyle: null,
       mountNodeId: this.topologyId
         ? `mountNode-${this.topologyId}`
         : "mountNode",
@@ -289,11 +288,22 @@ export default {
             };
           }
 
+          const existedResourceIds = [];
+
           res.data.forEach((item) => {
             if (item.metaClass === "PhysicalLink") {
               rewriteObjectForLabelType(data.lines, item);
             } else {
               rewriteObjectForLabelType(data.elements, item);
+              existedResourceIds.push(item.id);
+            }
+          });
+
+          // handele delete resource
+          data.elements.forEach((element) => {
+            let deleted = false;
+            if (!existedResourceIds.includes(element.resourceId)) {
+              element.config.hasDeleted = true;
             }
           });
         })
@@ -362,7 +372,10 @@ export default {
 
       const adjustSize = {
         width: this.$refs.topoContainer?.clientWidth,
-        height: this.$refs.topoContainer?.clientHeight - 40,
+        height:
+          this.mode === "widget"
+            ? this.$refs.topoContainer?.clientHeight
+            : this.$refs.topoContainer?.clientHeight - 40,
       };
 
       let plugins = [tooltip(), grid];
@@ -433,7 +446,7 @@ export default {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                }, 0);
+                }, 500);
 
                 if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;
@@ -769,7 +782,7 @@ export default {
           // console.log("!!!", newModel.resourceId);
         }
 
-        if (nodeData.type.includes("node")) {
+        if (nodeData?.type.includes("node")) {
           if (config.isLock) {
             item.lock();
           } else {
@@ -854,29 +867,31 @@ export default {
     //   };
     // },
 
-    renderBackgroundImg(config) {
-      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是排列关系而是树关系。
+    renderBackgroundImg(backgroundSet) {
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是层叠而是节点树。
+      // !千万不要说什么好做，头都秃了！
       if (!this.graph) {
         return;
       }
-      if (!config) {
-        config = this.config;
+      if (!backgroundSet) {
+        backgroundSet = this.config.backgroundSet;
       } else {
-        config = { ...this.config, ...config };
+        backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
       }
+
       const currentMode = this.graph.getCurrentMode();
 
       if (currentMode === "default") {
-        if (config.backgroundSet.usePureColor) {
-          this.$refs.mountNode.style = `background-color: ${config.backgroundSet.color};`;
-        } else if (config.backgroundSet.bgImg) {
-          const imgUrl = `background-image: url(ops/api/v1/icon/download/${config.backgroundSet.bgImg});`;
-          const { bgStyle, bgImg } = config.backgroundSet;
+        if (backgroundSet.usePureColor) {
+          this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
+        } else if (backgroundSet.bgImg) {
+          const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+          const { bgStyle, bgImg } = backgroundSet;
           if (bgStyle || bgImg) {
             this.$refs.mountNode.style = imgUrl + bgStyle;
           }
         } else {
-          // !返璞归真
+          // !to origin
           const correctDOM = this.$refs.mountNode.firstChild;
           correctDOM.style.removeProperty("background-image");
           this.$refs.mountNode.removeAttribute("style");
@@ -887,13 +902,16 @@ export default {
         this.$refs.mountNode.style = "";
         const correctDOM = this.$refs.mountNode.firstChild;
         const correctDOMStyle = correctDOM.getAttribute("style");
-        if (config.backgroundSet.usePureColor) {
-          correctDOM.style.backgroundColor = config.backgroundSet.color;
+
+        if (backgroundSet.usePureColor) {
+          correctDOM.style.backgroundColor = backgroundSet.color;
           correctDOM.style.removeProperty("background-image");
-        } else if (config.backgroundSet.bgImg) {
+        } else if (backgroundSet.bgImg) {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
-          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${config.backgroundSet.bgImg})`;
-        } else if (config.backgroundSet.bgImg === "") {
+          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+          const styleString = correctDOM.getAttribute('style');
+          correctDOM.style = styleString + backgroundSet.bgStyle;
+        } else if (backgroundSet.bgImg === "") {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
           correctDOM.style.removeProperty("background-image");
         }

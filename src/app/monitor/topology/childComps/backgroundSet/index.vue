@@ -164,15 +164,16 @@ export default {
       switch (newVal) {
         case "0":
           // 填充
-          bgStyle = "background-size: cover;";
+          bgStyle = "background-size: cover; background-repeat: no-repeat;";
           break;
         case "1":
           // 适应;
-          bgStyle = "background-size: contain;";
+          bgStyle =
+            "background-size: contain;background-repeat: no-repeat;background-position: center;";
           break;
         case "2":
           // 拉伸;
-          bgStyle = "background-size: 100% 100%;";
+          bgStyle = "background-size: 100% 100%;background-repeat: no-repeat;";
           break;
         case "3":
           // 平铺;
@@ -192,6 +193,7 @@ export default {
 
   methods: {
     getTopologyBg(type) {
+      this.bgType = this.backgroundSet.usePureColor ? "1" : "0";
       const whichType = type || this.uploadCategory;
       iconService.queryIconList(whichType).then((res) => {
         if (res.data) {

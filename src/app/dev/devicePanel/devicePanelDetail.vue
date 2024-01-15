@@ -88,11 +88,10 @@
                 </div>
                 <div class="bar-item">
                   <span class="item-label">标注颜色</span>
-                  <div class="item-content">
+                  <div style="margin-left: 8px;">
                     <hite-color-picker
                       v-model="form.fontColor"
                       readonly
-                      class="color-picker"
                     />
                   </div>
                 </div>

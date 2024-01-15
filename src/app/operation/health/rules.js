@@ -18,7 +18,7 @@ export default {
             name: "status",
             label: "执行状态",
             type: "template",
-            enum: "health_rule_status",
+            options:[{ value: '0', label: '执行失败' }, {value:'1', label: '执行成功' }, { value: '2', label: '执行中' }],
             width: 120,
             widthFixed: true
           },
@@ -35,22 +35,22 @@ export default {
               permission: "health:rule:exec",
               act: this.executeRule,
               validate: (row) => {
-                return row.status === "1"; //未执行
+                return row.status !== "2"; //非执行中
               }
             },
             {
               name: "edit", label: "编辑", icon: "edit", permission: "health:rule:edit", act: this.editRule, validate: (row) => {
-                return row.status === "1" && row.flag === "1"; //未执行 且 自定义
+                return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
               }
             },
             {
               name: "del", label: "删除", icon: "delete", permission: "health:rule:del", act: this.delRule, validate: (row) => {
-                return row.status === "1" && row.flag === "1"; //未执行 且 自定义
+                return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
               }
             }
           ]
         },
-        sort: {column: 'created', order: 'desc'},
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       multipleSelection: []
@@ -144,7 +144,17 @@ export default {
       }, true)
     },
     changeStatusColor(status) {
-      return status === "1" ? "not-executed" : "executing";
+      if(status==='0'){
+        return "failed"
+      } else if(status==='1'){
+        return "succeed";
+      } else {
+        return "executing";
+      }
+    },
+    refreshData() {
+      this.tableConfig.pageNum = 1
+      this.$refs.table && this.$refs.table.reloadData()
     }
   }
 }

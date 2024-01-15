@@ -10,7 +10,7 @@ const TopoEdge = (options) => {
     path.attrs.stroke = "#5dbc50";
     const { config, labelCfg, showLabel } = cfg;
     let resultText = '';
-    let switchLabel = config.linkLabelType || [];
+    let switchLabel = config?.linkLabelType || [];
     if (config?.resourceInfo) {
       // 物理链路
       const { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
