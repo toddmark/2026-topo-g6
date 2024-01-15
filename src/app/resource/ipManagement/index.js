@@ -1,53 +1,193 @@
-import ipManagementService from '@/api/ip/ipManagementService.js';
+import ipManagementService from "@/api/ip/ipManagementService.js";
+import * as ipScanService from "@/api/ip/ipScanService";
+import { getArray } from "@/utils/index";
+import { getDefaultIpHistoryDialog } from "./utils";
 
 export default {
-  name: 'ipManagement',
-  components: {
-  },
-  computed: {
-  },
-  data(){
+  name: "ipManagement",
+  components: {},
+  computed: {},
+  data() {
     return {
       config: {
-        partitionId: null
+        partitionId: null,
       },
       tableConfig: {
         selectMode: false,
         refresh: {
-          topics: "ip_data_change"
+          topics: "ip_data_change",
         },
-        columns:[
-          { name: "ip", label: "IP", width:120, type:"router", dataType:"IP", router: {name: "ipManagementDetail", params: "ip", query: 'linkId'}}, 
-          { name: "mac", label: "MAC地址", width:120},
-          { name: "resourceName", label: "所属资源", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},
-          { name: "portName", label: "端口", width:60, search: false},
-          { name: "portStatus", label: "端口状态", type:"template", width:90, search: false}, 
-          { name: "connectedTo.resourceId", label: "上联设备", width:160, type:"template", search: false},
-          { name: "connectedTo.portName", label: "上联设备端口", width:120, search: false},
-          { name: "connectedTo.portStatus", label: "上联设备端口状态", type:"template", width:130, search: false}, 
-          { name: "updatedTime", label: "最近更新时间", type: Date, width:120, search: false},
+        columns: [
+          {
+            name: "arrow",
+            label: "",
+            type: "expand",
+            sortable: false,
+            width: 50,
+          },
+          {
+            name: "ip",
+            label: "IP地址",
+            width: 120,
+            type: "router",
+            dataType: "IP",
+            router: {
+              name: "ipManagementDetail",
+              params: "ip",
+              query: "linkId",
+            },
+          },
+          { name: "mac", label: "MAC地址", width: 120 },
+          {
+            name: "resourceLabel",
+            label: "资源名称",
+            width: 120,
+            type: "router",
+            router: {
+              name: "resourceShow",
+              params: [
+                { paramKey: "meta", key: "metaClass" },
+                { template: "resource" },
+                { paramKey: "id", key: "id" },
+              ],
+            },
+          },
+          {
+            name: "metaClass",
+            label: "资源类型",
+            width: 120,
+            type: "meta",
+            metaTemplate: "resource",
+          },
+          {
+            name: "type",
+            label: "类型",
+            type: "enum",
+            enum: "arp_type",
+            width: 130,
+            search: false,
+          },
+          {
+            name: "status",
+            label: "状态",
+            type: "template",
+            width: 90,
+            search: false,
+          },
         ],
-        sort: { column: 'updatedTime',order: 'desc'}
+        operation: {
+          actions: [
+            {
+              name: "history",
+              label: "IP历史",
+              icon: "&#xe633",
+              act: this.handleHistoryIconClick,
+            },
+            {
+              name: "moveOut",
+              label: "移出白名单",
+              icon: "&#xe6a2",
+              act: this.handleMoveOutIconClick,
+            },
+          ],
+        },
+        sort: { column: "updatedTime", order: "desc" },
+      },
+      childTableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "ip", label: "所连IP", widthFixed: true },
+          { name: "resourceLabel", label: "设备", widthFixed: true },
+          { name: "portName", label: "端口", widthFixed: true },
+          {
+            name: "type",
+            label: "类型",
+            type: "enum",
+            enum: "arp_type",
+            width: 100,
+            search: false,
+          },
+          {
+            name: "status",
+            label: "状态",
+            type: "template",
+            width: 100,
+            search: false,
+          },
+        ],
       },
       page: [],
-      multipleSelection: []
-    }
+      multipleSelection: [],
+      // IP历史相关属性
+      ipHistoryDialog: getDefaultIpHistoryDialog(),
+    };
   },
-  created() {
-  },
+  created() {},
   methods: {
     queryIpList(config) {
-      config = {...this.config, ...config}
-      ipManagementService.queryIpList(config).then(res => {
-        if(res.status == 200) {
-          this.page = res.data.rows
-          this.tableConfig.total = res.data.total
+      config = { ...this.config, ...config };
+      ipManagementService.queryManagerPage(config).then((res) => {
+        if (res.status == 200) {
+          const page = res.data.rows;
+          this.page = page;
+          this.tableConfig.total = res.data.total;
         } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
+      });
+    },
+    queryHistoryList(config) {
+      console.log("queryHistoryList");
+      config = { ...this.ipHistoryDialog.form, ...config };
+
+      this.ipHistoryDialog.loading = true;
+
+      ipManagementService
+        .queryHistoryPage(config)
+        .then((res) => {
+          if (res.status == 200) {
+            this.ipHistoryDialog.page = res.data.rows;
+            this.ipHistoryDialog.tableConfig.total = res.data.total;
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.ipHistoryDialog.loading = false;
+        });
+    },
+    handleHistoryIconClick(row) {
+      console.log("handleHistoryIconClick");
+      const { id, ip } = row;
+      this.ipHistoryDialog.form.id = id;
+      this.ipHistoryDialog.form.ip = ip;
+      this.ipHistoryDialog.visible = true;
+    },
+    handleHistoryDialogCancel() {
+      this.ipHistoryDialog = getDefaultIpHistoryDialog();
+    },
+    handleMoveOutIconClick(row) {
+      this.$confirm("确认移出白名单吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       })
-    }
+        .then(() => {
+          this.moveOut(row);
+        })
+        .catch(() => {});
+    },
+    moveOut(row) {
+      const data = { ipList: [row.ip] };
+
+      return ipScanService.deleteManagerWhiteList(data).then((res) => {
+        if (res.status === 200) {
+          this.$deleteInfo(res.data);
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip("删除失败:" + res.message);
+        }
+      });
+    },
   },
 };

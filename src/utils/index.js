@@ -154,6 +154,10 @@ export function tryParse(jsonString, defaultValue = {}) {
   }
 }
 
+export function getNumber(data, defaultValue = 0) {
+  return typeof data === "number" && !isNaN(data) ? data : defaultValue;
+}
+
 export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   data = getString(data);
   data = data.length ? data.split(symbol) : defaultValue;

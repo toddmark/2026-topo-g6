@@ -662,3 +662,60 @@ aside {
 div.tox-tinymce {
   border-radius: 4px;
 }
+
+//* level-radio
+.common-level-radios {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  & > .el-radio {
+    margin-right: 4px;
+    &:last-child {
+      margin-right: 0;
+    }
+    .el-radio__label {
+      padding-left: 8px;
+    }
+  }
+
+  .urgency,
+  .senior,
+  .lurgency,
+  .general,
+  .hint {
+    display: inline-block;
+    padding: 0 11px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 4px 4px 4px 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .urgency {
+    background: #f84040;
+    color: #ffffff;
+  }
+
+  .senior {
+    background: #ac2de9;
+    color: #ffffff;
+  }
+
+  .lurgency {
+    background: #f88240;
+    color: #ffffff;
+  }
+
+  .general {
+    background: #f2eb40;
+    color: #90793d;
+  }
+
+  .hint {
+    background: #44b2ff;
+    color: #ffffff;
+  }
+}
