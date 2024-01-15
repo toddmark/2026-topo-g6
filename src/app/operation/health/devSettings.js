@@ -16,7 +16,7 @@ export default {
   computed: {},
   methods: {
     handleRowClass({row}) {
-      return row.enable ? "enabled-item" : "not-enabled-item"
+      return row.enable ? ["enabled-item","rowClassName"] : ["not-enabled-item","rowClassName"]
     },
     handleEnable(category, selection) {
       category.itemList.forEach(item => {

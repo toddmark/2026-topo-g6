@@ -16,10 +16,10 @@
                 <hite-col :span="23">
                   <div class="static-table-container">
                     <el-row>
-                      <hite-row style="border: 1px solid #D9D9D9;border-bottom: none;">
+                      <hite-row class="special-cell" >
                         <hite-col :span="4" style="margin: 5px">
                           <hite-form-item label="权重(%)" prop="weight" label-width="70px">
-                            <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"></el-input-number>
+                            <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -30,6 +30,7 @@
                                 @selection-change="handleEnable(category,$event)"
                                 header-row-class-name="headerRowClassName"
                                 :row-class-name="handleRowClass"
+                                cell-class-name="cellClassName"
                                 :class="['static-table-wrapper', { 'no-hover': false }]">
                         <el-table-column type="selection" fixed="left" label width="50" align="center"
                                          :selectable="()=>true">
@@ -61,7 +62,7 @@
                                 <hite-form :model="scope.row" :rules="{value: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_value'" class="content-form">
                                 <hite-form-item prop="value" >
                                 <hite-col :span="scope.row.unit?19:24">
-                                  <el-input-number v-model="scope.row.value"></el-input-number>
+                                  <el-input-number v-model="scope.row.value" controls-position="right"></el-input-number>
                                 </hite-col>
                                 <hite-col :span="5" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
                                   <span>
@@ -81,7 +82,7 @@
                           <template slot-scope="scope">
                             <hite-form :model="scope.row" :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_weight'" class="content-form">
                             <hite-form-item prop="weight" >
-                            <el-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight" v-if="scope.row.enable"></el-input-number>
+                            <el-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight" v-if="scope.row.enable" controls-position="right"></el-input-number>
                             </hite-form-item>
                             </hite-form>
                             <span v-if="!scope.row.enable">&nbsp; -</span>
@@ -108,16 +109,21 @@
 .health-dev-settings-container {
   .static-table-container{
     margin-bottom: 10px;
+
+    .special-cell{
+      border: 1px solid var(--static-table-wrapper-border-color);
+      border-bottom: none;
+    }
+  }
+
+  .ein{
+    padding-top: 2px;
   }
 }
 
 ::v-deep {
-  .enabled-item {
-    background-color: #FFFFFF!important;
-  }
-
   .not-enabled-item {
-    background-color: #FAFAFA!important;
+    background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border)!important;
   }
 }
 
