@@ -35,6 +35,7 @@ Vue.mixin({
       $pageDirty: false,
       $$banMessage: false,
       $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
+      unsave: false
     }
   },
   computed: {
@@ -371,7 +372,7 @@ Vue.mixin({
         cancelButtonText: '取消',
       })
     },
-    $filterNode(value, data, node, labelProp) {
+    $filterNode(value, data, node, labelProp) { // 树组件过滤函数
       if (!value) return true;
       let nodeLabel = ''
       if(labelProp != null) {
@@ -387,6 +388,29 @@ Vue.mixin({
         nodeLabel = data[labelProp]
       }
       return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+    },
+    $watchPropsChange(props, callback) {
+      if(Array.isArray(props)) {
+        if(props && props.length > 0) {
+          props.forEach(prop => {
+            this.$watch(prop, (newVal, oldVal) => {
+              callback && callback(newVal, oldVal)
+              this.unsave = true
+            }, {
+              deep: true
+            })
+          })
+        }
+      } else {
+        if(props != null && props != '') {
+          this.$watch([props], (newVal, oldVal) => {
+            callback && callback(newVal, oldVal)
+            this.unsave = true
+          }, {
+            deep: true
+          })
+        }
+      }
     },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)

@@ -116,6 +116,7 @@ const TopoCombo = (options) => {
     updateLabelText(cfg, group) {
       const style = this.getShapeStyle(cfg);
       const { showLabel, config, collapsed, } = cfg;
+      // console.log("🚀 ~ updateLabelText ~ collapsed:", collapsed)
       const { labelDir, labelPos } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       const { height: textHeight, width: textWidth } = labelText.getBBox();
@@ -128,11 +129,14 @@ const TopoCombo = (options) => {
           switch (labelDir) {
             case "left":
               x = -style.width / 2 + textWidth / 2;
+              if (collapsed) {
+                x = style.width / 2 - textWidth / 2 - 200;
+              }
               break;
             case "right":
               x = style.width / 2 - textWidth / 2;
               if (collapsed) {
-                x = style.width / 2 - textWidth / 2 + 20;
+                x = style.width / 2 - textWidth / 2 + 100;
               }
               y = -textHeight / 2;
               break;

@@ -94,7 +94,12 @@ export default {
   },
   created() {
     this.name = this.$route.params.name
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   watch: {
     "form.resourceClass": {
@@ -126,12 +131,12 @@ export default {
   },
   methods: {
     getData() {
-      visitKeyService.getVisitKeyInfo(this.name).then(res => {
+      return visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
+          // this.$nextTick(() => {
+          //   this.initialData = JSON.stringify(this.form)
+          // })
           let sto = this.__getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
@@ -181,7 +186,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({ name: 'visitKey' }, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else
               // this.$message.error(res.message)
               this.$errorTip(res.message)

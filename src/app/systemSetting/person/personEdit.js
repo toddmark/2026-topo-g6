@@ -78,7 +78,12 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     loadPage(config) {
@@ -110,7 +115,7 @@ export default {
       else return "red-column";
     },
     getData() {
-      personService.getPersonById(this.id).then(res => {
+      return personService.getPersonById(this.id).then(res => {
         if(res.status === 200) {
           this.form = res.data? res.data: {}
           this.$nextTick(() => {
@@ -185,7 +190,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({name: 'person'}, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              });
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

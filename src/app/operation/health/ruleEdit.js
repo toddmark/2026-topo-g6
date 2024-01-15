@@ -17,12 +17,16 @@ export default {
     }
   },
   mounted() {
-    this.getData(this.$route.params.id)
+    this.getData(this.$route.params.id).then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['rule'] )
+      })
+    })
   },
   computed: {},
   methods: {
     getData(id) {
-      healthRuleService.getRule(id).then(res => {
+      return healthRuleService.getRule(id).then(res => {
         if (res.status === 200) {
           this.rule = res.data;
         } else {
@@ -42,7 +46,11 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.getData(this.rule.id);
+              this.getData(this.rule.id).then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              });
             } else {
               this.$errorTip(res.message)
             }

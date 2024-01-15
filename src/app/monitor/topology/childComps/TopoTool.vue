@@ -21,16 +21,6 @@
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
-      <!-- 自动发现 -->
-      <el-tooltip
-        v-if="!isEdit && toolConfig.name === 'whole_network_topology'"
-        content="自动发现"
-        placement="bottom"
-      >
-        <span @click="clickToolItem('find')" class="tools-item">
-          <hite-svg-theme icon="#icon-faxian-tuoputu" />
-        </span>
-      </el-tooltip>
 
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
@@ -85,6 +75,73 @@
         </span>
       </el-tooltip>
 
+      <!-- 卡片风格 -->
+      <el-tooltip content="图元风格" placement="bottom">
+        <span class="tools-item">
+          <el-popover
+            placement="bottom-start"
+            trigger="click"
+            :visible-arrow="false"
+          >
+            <div class="topo-tools-align-type-style">
+              <p
+                class="node-style"
+                :class="toolConfig.nodeStyle === 'card' && 'active'"
+                @click="clickToolItem('nodeStyleCard')"
+              >
+                <!-- <hite-svg-theme
+                    class="icon"
+                    :icon="'#icon-tuyuanfengge-kapian'"
+                  /> -->
+
+                <span class="icon">
+                  <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
+                </span>
+                <span class="label">有边框</span>
+              </p>
+              <p
+                class="node-style"
+                :class="toolConfig.nodeStyle === 'normal' && 'active'"
+                @click="clickToolItem('nodeStyleNormal')"
+              >
+                <!-- <hite-svg-theme
+                    class="icon"
+                    :icon="'#icon-tuyuanfengge-jingdian'"
+                  /> -->
+
+                <span class="icon">
+                  <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
+                </span>
+                <span class="label">无边框</span>
+              </p>
+            </div>
+            <hite-svg-theme
+              slot="reference"
+              :icon="
+                toolConfig.nodeStyle === 'normal'
+                  ? '#icon-tuyuanfengge-jingdian'
+                  : '#icon-tuyuanfengge-kapian'
+              "
+            />
+          </el-popover>
+        </span>
+      </el-tooltip>
+
+      <!-- 下标（文字）颜色 -->
+      <el-tooltip content="下标颜色" placement="bottom">
+        <hite-color-picker
+          v-model="toolConfig.labelColor"
+          @change="activeChangeColor"
+          class="topo-color-picker"
+        />
+        <!-- <el-color-picker
+            class="color-picker"
+            v-model="toolConfig.labelColor"
+            @change="activeChangeColor"
+            show-alpha
+          ></el-color-picker> -->
+      </el-tooltip>
+
       <fragment v-if="isEdit">
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
@@ -136,61 +193,6 @@
             </el-popover>
           </span>
         </el-tooltip>
-
-        <!-- 卡片风格 -->
-        <el-tooltip content="图元风格" placement="bottom">
-          <span class="tools-item">
-            <el-popover
-              placement="bottom-start"
-              trigger="click"
-              :visible-arrow="false"
-            >
-              <div class="topo-tools-align-type-style">
-                <p
-                  class="node-style"
-                  :class="toolConfig.nodeStyle === 'normal' && 'active'"
-                  @click="clickToolItem('nodeStyleNormal')"
-                >
-                  <hite-svg-theme
-                    class="icon"
-                    :icon="'#icon-tuyuanfengge-jingdian'"
-                  />
-                  <span class="label">经典风格</span>
-                </p>
-                <p
-                  class="node-style"
-                  :class="toolConfig.nodeStyle === 'card' && 'active'"
-                  @click="clickToolItem('nodeStyleCard')"
-                >
-                  <hite-svg-theme
-                    class="icon"
-                    :icon="'#icon-tuyuanfengge-kapian'"
-                  />
-                  <span class="label">卡片风格</span>
-                </p>
-              </div>
-              <hite-svg-theme
-                slot="reference"
-                :icon="'#icon-tuyuanfengge-kapian'"
-              />
-            </el-popover>
-          </span>
-        </el-tooltip>
-
-        <!-- 下标（文字）颜色 -->
-        <el-tooltip content="下标颜色" placement="bottom">
-          <hite-color-picker
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            class="topo-color-picker"
-          />
-          <!-- <el-color-picker
-            class="color-picker"
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            show-alpha
-          ></el-color-picker> -->
-        </el-tooltip>
       </fragment>
 
       <!-- 排列方式 -->
@@ -233,6 +235,7 @@
         </span>
       </el-tooltip>
 
+
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
         <el-tooltip
@@ -273,35 +276,6 @@
             :class="activeType === 'addEdge' && 'active'"
           >
             <hite-svg-theme icon="#icon-huaxian" />
-          </span>
-        </el-tooltip>
-
-        <!-- 同步设置 -->
-        <el-tooltip
-          v-if="isEdit && toolConfig.name !== 'whole_network_topology'"
-          content="同步设置"
-          placement="bottom"
-        >
-          <span @click="clickToolItem('syncSet')" class="tools-item">
-            <el-popover
-              placement="bottom-start"
-              trigger="click"
-              :visible-arrow="false"
-            >
-              <div class="topo-tools-align-type-style">
-                <meta-resource
-                  v-model="toolConfig.syncResourceClass"
-                  :multiple="true"
-                ></meta-resource>
-              </div>
-              <hite-svg-theme
-                slot="reference"
-                :icon="{
-                  dark: '#icon-tongbushezhi',
-                  light: '#icon-tongbushezhi',
-                }"
-              />
-            </el-popover>
           </span>
         </el-tooltip>
 
@@ -394,6 +368,46 @@
           </el-popover>
         </span>
       </el-tooltip>
+
+      <!-- 同步设置 -->
+      <el-tooltip
+        v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
+        content="同步设置"
+        placement="bottom"
+      >
+        <span @click="clickToolItem('syncSet')" class="tools-item">
+          <el-popover
+            placement="bottom-start"
+            trigger="click"
+            :visible-arrow="false"
+          >
+            <div class="topo-tools-align-type-style">
+              <meta-resource
+                v-model="toolConfig.syncResourceClass"
+                :multiple="true"
+              ></meta-resource>
+            </div>
+            <hite-svg-theme
+              slot="reference"
+              :icon="{
+                dark: '#icon-tongbushezhi',
+                light: '#icon-tongbushezhi',
+              }"
+            />
+          </el-popover>
+        </span>
+      </el-tooltip>
+
+      <!-- 自动发现 -->
+      <el-tooltip
+        v-if="!isEdit && toolConfig.name === 'whole_network_topology'"
+        content="自动发现"
+        placement="bottom"
+      >
+        <span @click="clickToolItem('find')" class="tools-item">
+          <hite-svg-theme icon="#icon-faxian-tuoputu" />
+        </span>
+      </el-tooltip>
       <el-autocomplete
         class="tools-search"
         popper-class="topo-search-suggestion"
@@ -411,6 +425,7 @@
           icon="el-icon-search"
         ></el-button>
       </el-autocomplete>
+
       <DiscoveryDialog
         :plan="discovery.plan"
         :mode="discovery.mode"
@@ -481,7 +496,12 @@
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
-import { alignOptions, layoutOptions, nodeLabelOptions, linkLabelOptions } from "../constant";
+import {
+  alignOptions,
+  layoutOptions,
+  nodeLabelOptions,
+  linkLabelOptions,
+} from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
 export default {
   name: "TopoTool",
@@ -599,11 +619,21 @@ export default {
     querySearch(queryString, cb) {
       const suggestList = this.graph.getNodes().map((item) => {
         const model = item.getModel();
-        return { label: model.label, id: model.id, type: item.getType() };
+        return {
+          label: model.label,
+          id: model.id,
+          type: item.getType(),
+          item,
+        };
       });
       const suggestListEdges = this.graph.getEdges().map((item) => {
         const model = item.getModel();
-        return { label: model.label, id: model.id, type: item.getType() };
+        return {
+          label: model.label,
+          id: model.id,
+          type: item.getType(),
+          item,
+        };
       });
       suggestList.push(...suggestListEdges);
       const results = queryString
@@ -615,7 +645,26 @@ export default {
 
     createFilter(queryString) {
       return (item) => {
-        return item.label.toLowerCase().indexOf(queryString.toLowerCase()) >= 0;
+        const textShapes = item.item
+          .getContainer()
+          .getChildren()
+          .filter((item) => {
+            if (item.get("name")) {
+              return item.get("name").includes("text-shape");
+            }
+            return false;
+          });
+
+        let result = false;
+
+        textShapes.forEach((text) => {
+          const target = text.attr("text");
+          if (target.toString().includes(queryString)) {
+            result = true;
+          }
+        });
+
+        return result;
       };
     },
 
@@ -877,22 +926,27 @@ export default {
     }
 
     .label {
-      vertical-align: text-bottom;
+      vertical-align: super;
     }
   }
 
   .node-style {
-    width: 120px;
-    height: 32px;
+    padding-top: 5px;
+    width: 200px;
+    height: 60px;
 
     .icon {
-      width: 32px;
-      height: 32px;
+      width: 70px;
+      height: 50px;
 
       svg {
         width: 100%;
         height: 100%;
       }
+    }
+    .label {
+      position: relative;
+      top: -10px;
     }
   }
 }
@@ -994,8 +1048,8 @@ export default {
   }
 }
 .topo-color-picker {
-  margin-left: 6px;
+  margin-left: 2px;
   position: relative;
-  // top: 8px;
+  top: 2px;
 }
 </style>

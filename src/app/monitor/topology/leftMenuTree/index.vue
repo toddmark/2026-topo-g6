@@ -3,9 +3,10 @@
     <div class="search-panel">
       <el-input
         class="tree-search"
-        placeholder="关键字查询"
+        placeholder="拓扑图/目录搜索"
         suffix-icon="el-icon-search"
         v-model="filterText"
+        @focus="changeSearch"
       >
       </el-input>
       <el-popover placement="bottom-start" width="126" trigger="hover">
@@ -63,7 +64,7 @@
               class="item-ope"
             >
               <svg v-if="!data.isLeaf" class="hite-iconfont">
-                <use xlink:href="#icon-xinzeng"></use>
+                <use xlink:href="#icon-tu"></use>
               </svg>
             </span>
           </el-tooltip>
@@ -195,15 +196,32 @@ export default {
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
-          function resortTree(branch, parentId) {
+          const resortTree = (branch, parentId) => {
             branch.forEach((item, index) => {
               if (item.children && item.children.length > 0) {
                 resortTree(item.children, item.id);
               }
               const { id, isLeaf } = item;
+
               item.treeId = `${item.id}-${item.isLeaf}`;
+              if (!window.localStorage.getItem("currentTopoNode")) {
+                window.localStorage.setItem(
+                  "currentTopoNode",
+                  JSON.stringify({
+                    id: item.id,
+                    isLeaf: item.isLeaf,
+                    parentId: item.parentId,
+                    sort: item.sort,
+                    label: item.label,
+                  })
+                );
+                this.currentNode = {
+                  ...item,
+                };
+                this.$emit("changeCurrentTopo", item.id);
+              }
             });
-          }
+          };
           resortTree(res.data, 0);
 
           this.treeData = res.data;
@@ -225,9 +243,14 @@ export default {
     },
 
     createTreeNode(treeNode, type, isEdit) {
-      // console.log("🚀 ~ createTreeNode ~ treeNode, type, isEdit:", treeNode, type, isEdit)
+      console.log(
+        "🚀 ~ createTreeNode ~ treeNode, type, isEdit:",
+        treeNode,
+        type,
+        isEdit
+      );
       let toRoot = false;
-      if (!treeNode.parentId) {
+      if (treeNode.parentId === undefined) {
         treeNode.parentId = 0;
         toRoot = true;
       }
@@ -461,6 +484,9 @@ export default {
       categorySort(result).then((res) => {
         this.getCategoryTree();
       });
+    },
+    changeSearch() {
+      this.$refs.tree.filter(this.filterText);
     },
   },
 };

@@ -119,32 +119,46 @@ export default {
   created() {
     this.queryResourceClass = this.$route.params.selectClass
     this.form.id = this.$route.params.id
-    this.getById()
+    this.getById().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
 
   methods: {
     getById() {
-      metricsService.getMetrics(this.form.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-          if(this.form.resourceClass != this.queryResourceClass) {
-            this.form.flag = '1'
-            if(this.form.items && this.form.items.length > 0) {
-              this.form.items.forEach(item => {
-                item.flag = '1'
-              })
-            }     
-          }
-          programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
-            this.programData = res.data
-            this.$nextTick(() => {
-              this.initialData = JSON.stringify(this.form)
+      return new Promise((resolve, reject) => {
+        metricsService.getMetrics(this.form.id).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            if(this.form.resourceClass != this.queryResourceClass) {
+              this.form.flag = '1'
+              if(this.form.items && this.form.items.length > 0) {
+                this.form.items.forEach(item => {
+                  item.flag = '1'
+                })
+              }     
+            }
+            programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
+              if (res.status === 200) {
+                this.programData = res.data
+                // this.$nextTick(() => {
+                //   this.initialData = JSON.stringify(this.form)
+                // })
+                resolve()
+
+              } else {
+                reject()
+                this.$errorTip(res.message)
+              }
             })
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     goback() {
@@ -339,7 +353,11 @@ export default {
                 });
                 // this.$toPage({ name: 'metrics' }, true)
                 this.form.id = res.data.id
-                this.getById()
+                this.getById().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                })
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

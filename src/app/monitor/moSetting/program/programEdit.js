@@ -71,7 +71,6 @@ export default {
           { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
-      back: {},
       rules: {
         name: [
           { required: true, validator: checkName, trigger: 'blur' }
@@ -120,53 +119,64 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'newMetricsForm'] )
+      })
+    })
   },
   methods: {
     receive(val) {
       this.form.script = val
     },
     getData() {
-      programService.getProgramInfo(this.id).then(res => {
-        if (res.status === 200) {
-          this.form = res.data ? res.data : {}
-          this.form.programIndicatorDataList = res.data.programIndicatorDataList? res.data.programIndicatorDataList: []
-          if(this.form.programIndicatorDataList.length > 0) {
-            this.form.programIndicatorDataList.forEach(item => {
-              metricsService.getMetricsByResourceClassAndName(item.resourceClass, item.indicator).then(res => {
-                if (res.status === 200) {
-                  const metrics = res.data
-                  this.$set(item, 'indicatorLabel', metrics.label)
-                  // item.indicatorLabel = metrics.label
-                  if(!item.conditions || !item.conditions.filters || item.conditions.filters.length === 0) {
-                    this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
+      return new Promise((resolve, reject) => {
+        programService.getProgramInfo(this.id).then(res => {
+          if (res.status === 200) {
+            this.form = res.data ? res.data : {}
+            this.form.programIndicatorDataList = res.data.programIndicatorDataList? res.data.programIndicatorDataList: []
+            if(this.form.programIndicatorDataList.length > 0) {
+              const ps = []
+              this.form.programIndicatorDataList.forEach(item => {
+                const p = metricsService.getMetricsByResourceClassAndName(item.resourceClass, item.indicator).then(res => {
+                  if (res.status === 200) {
+                    const metrics = res.data
+                    this.$set(item, 'indicatorLabel', metrics.label)
+                    // item.indicatorLabel = metrics.label
+                    if(!item.conditions || !item.conditions.filters || item.conditions.filters.length === 0) {
+                      this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
+                    } else {
+                      this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
+                    }
                   } else {
-                    this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, true)
+                    // this.$message.error(res.message);
+                    this.$errorTip(res.message)
                   }
-                } else {
-                  // this.$message.error(res.message);
-                  this.$errorTip(res.message)
-                }
+                })
+                ps.push(p)
+                if(!this.properties[item.resourceClass]) {
+                  this.properties[item.resourceClass] = []
+                  let res = this.__getMetaClass(item.resourceClass);
+                  if (JSON.stringify(res.properties) == "{}") {
+                    this.$message.error(item.resourceClass + "里没有field值")
+                  } else {
+                    for (var key in res.properties) {
+                      let p = res.properties[key];
+                      this.properties[item.resourceClass].push({ label: p.label, value: p.name, type: p.dataType })
+                    }
+                  }
+                }               
               })
-              if(!this.properties[item.resourceClass]) {
-                this.properties[item.resourceClass] = []
-                let res = this.__getMetaClass(item.resourceClass);
-                if (JSON.stringify(res.properties) == "{}") {
-                  this.$message.error(item.resourceClass + "里没有field值")
-                } else {
-                  for (var key in res.properties) {
-                    let p = res.properties[key];
-                    this.properties[item.resourceClass].push({ label: p.label, value: p.name, type: p.dataType })
-                  }
-                }
-              }
-
-            })
+              Promise.allSettled(ps).then(() => resolve())
+            } else {
+              resolve()
+            }
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+        })
       })
     },
     goback() {
@@ -230,16 +240,19 @@ export default {
           if (this.form.label == '') {
             this.form.label = this.form.name
           }
-          this.back = this.form
   
-          programService.editProgram(this.id, this.back).then(res => {
+          programService.editProgram(this.id, this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
                 type: 'success'
               });
               // this.$toPage({ name: 'program' }, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else
               // this.$message.error(res.message)
               this.$errorTip(res.message)

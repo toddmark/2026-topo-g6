@@ -31,25 +31,39 @@ export default {
       immediate: true,
     },
   },
-  async created() {
-    let name = this.$route.query.form;
+  created() {
     this.id = this.$route.params.id;
-    let res = await formService.get(name);
-    if (res.status == 200) {
-      this.form = res.data;
-      this.formName = name;
-      let objectRes = await formDataService.get(this.formName, this.id);
-      if (objectRes.status == 200) {
-        this.object = objectRes.data;
-      } else {
-        this.object = {};
-        this.$error("加载数据失败", objectRes);
-      }
-    } else {
-      this.$error("加载表单失败", res);
-    }
+    let name = this.$route.query.form;
+    this.getDetail(name).then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'object'] )
+      })
+    })
   },
   methods: {
+    getDetail(name) {
+      return new Promise((resolve, reject) => {
+        formService.get(name).then(res => {
+          if (res.status == 200) {
+            this.form = res.data;
+            this.formName = name;
+            formDataService.get(this.formName, this.id).then(objectRes => {
+              if (objectRes.status == 200) {
+                this.object = objectRes.data;
+                resolve()
+              } else {
+                reject()
+                this.object = {};
+                this.$error("加载数据失败", objectRes);
+              }
+            });
+          } else {
+            reject()
+            this.$error("加载表单失败", res);
+          }
+        });
+      })
+    },
     goback() {
       this.$toPage("assetDB", true);
     },
@@ -62,6 +76,12 @@ export default {
           formDataService.save(this.formName, this.object).then(res => {
             if (res.status == 200) {
               this.$success("保存成功");
+              let name = this.$route.query.form;
+              this.getDetail(name).then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               this.$error("保存失败", res);
             }

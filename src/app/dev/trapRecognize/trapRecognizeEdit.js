@@ -48,18 +48,20 @@ export default {
   },
   created() {
     this.form.id = this.$route.params.id
-    this.getTrapRecognize()
+    this.getTrapRecognize().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getTrapRecognize() {
-      trapRecognizeService.getTrapRecognize(this.form.id).then(res => {
+      return trapRecognizeService.getTrapRecognize(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
           this.$set(this.form, 'value', Object.keys(this.form.status)[0])
           this.$set(this.form, 'portStatus', Object.values(this.form.status)[0])
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -99,7 +101,11 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.getTrapRecognize()
+              this.getTrapRecognize().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               this.$errorTip(res.message)
             }

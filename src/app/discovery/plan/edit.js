@@ -24,7 +24,11 @@ export default {
     }
   },
   created() {
-    this.get();
+    this.get().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['plan', 'meta'] )
+      })
+    });
   },
   data() {
     return {
@@ -48,7 +52,7 @@ export default {
       this.$toPage("discoveryPlan", true);
     },
     get() {
-      planService.get(this.id).then(res => {
+      return planService.get(this.id).then(res => {
         if (res.status == 200) {
           this.plan = res.data;
           if (this.plan.metaClasses == null || this.plan.metaClasses.length == 0) {
@@ -69,6 +73,9 @@ export default {
             if (res.status == 200) {
               this.$success("保存成功");
               this.plan = res.data;
+              this.$nextTick(() => {
+                this.unsave = false
+              })
             } else {
               this.$error("保存失败", res);
             }

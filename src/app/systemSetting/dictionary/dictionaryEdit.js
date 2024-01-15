@@ -96,20 +96,25 @@ export default {
   },
   created() {
     this.name = this.$route.params.name
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
 
   methods: {
     getData() {
-      dictionaryService.getDictionaryInfo(this.name).then(res => {
+      return dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
           if (!this.form.options) {
             this.form.options = []
           }
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
+          // this.$nextTick(() => {
+          //   this.initialData = JSON.stringify(this.form)
+          // })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -213,7 +218,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({ name: 'dictionary' }, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              });
             } else
               // this.$message.error(res.message)
               this.$errorTip(res.message)

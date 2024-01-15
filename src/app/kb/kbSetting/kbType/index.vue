@@ -94,10 +94,10 @@
     <hite-beeper type="websocket" topics="department_change" @beep="getCategoryTree"></hite-beeper>
   </div>
 </template>
-  
+
 <script src="./index.js">
 </script>
-  
+
 <style lang="scss" scoped>
 .org-container {
   .search-wrapper {

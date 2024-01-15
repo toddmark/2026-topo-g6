@@ -40,11 +40,16 @@ export default {
   },
   created() {
     this.formName = this.$route.params.name
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getData() {
-      formService.get(this.formName).then(res => {
+      return formService.get(this.formName).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
         } else {

@@ -145,6 +145,15 @@ export function getString(data, defaultValue = "") {
   return typeof data === "string" ? data : defaultValue;
 }
 
+export function tryParse(jsonString, defaultValue = {}) {
+  try {
+    return JSON.parse(jsonString);
+  } catch (err) {
+    console.err(err);
+    return defaultValue;
+  }
+}
+
 export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   data = getString(data);
   data = data.length ? data.split(symbol) : defaultValue;
