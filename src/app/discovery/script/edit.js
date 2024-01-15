@@ -18,7 +18,6 @@ export default {
       if(res.status == 200){
         this.discovery = res.data;
         this.$nextTick(() => {
-          this.initialData = JSON.stringify(this.form)
           this.$watchPropsChange(['discovery'] )
         })
       }else{
@@ -55,7 +54,22 @@ export default {
   },
   methods: {
     goBack(){
-      this.$toPage("discoveryScript", true);
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage("discoveryScript", true);
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage("discoveryScript", true);
+      }
     },
     save(){
       scriptService.save(this.discovery).then(res => {

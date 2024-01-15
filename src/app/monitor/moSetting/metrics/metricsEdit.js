@@ -96,7 +96,6 @@ export default {
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },
-      initialData: null,
       filterExpressVisible: false,
       filterConditions: null,
       queryResourceClass: '',
@@ -143,9 +142,6 @@ export default {
             programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
               if (res.status === 200) {
                 this.programData = res.data
-                // this.$nextTick(() => {
-                //   this.initialData = JSON.stringify(this.form)
-                // })
                 resolve()
 
               } else {
@@ -162,7 +158,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

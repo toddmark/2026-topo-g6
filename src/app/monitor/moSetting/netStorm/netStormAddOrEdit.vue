@@ -551,7 +551,7 @@ export default {
   mounted() {
     this.getDetail().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['form', 'linksTable'] )
+        this.ifEditMode && this.$watchPropsChange(['form', 'linksTable'] )
       })
     })
   },
@@ -602,12 +602,26 @@ export default {
       });
     },
     goback() {
-      this.$toPage(
-        {
-          name: "stormSetting",
-        },
-        true
-      );
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'stormSetting'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'stormSetting'
+        }, true)
+      }
     },
     save() {
       const saveCallBack = (res) => {

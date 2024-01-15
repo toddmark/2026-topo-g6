@@ -61,8 +61,7 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       page: [],
-      selectedDataSource: null,
-      initialData: null
+      selectedDataSource: null
     }
   },
   watch: {
@@ -81,7 +80,6 @@ export default {
     this.id = this.$route.params.id
     this.getData().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form'] )
       })
     })
@@ -92,9 +90,6 @@ export default {
         dataSetService.queryDataSetById(this.id).then(res => {
           if(res.status == 200){
             this.form = res.data? res.data: {}
-            // this.$nextTick(() => {
-            //   this.initialData = JSON.stringify(this.form)
-            // })
             if(this.form.reportDataSourceId != null) {
               dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
                 this.selectedDataSource = res.data
@@ -127,7 +122,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

@@ -35,7 +35,22 @@ export default {
       })
     },
     goBack() {
-      this.$refs.base.checkChangedAndGo();
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$refs.base.checkChangedAndGo();
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$refs.base.checkChangedAndGo();
+      }  
     },
     saveRule() {
       this.$refs.base.validate((valid) => {

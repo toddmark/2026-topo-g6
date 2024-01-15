@@ -28,7 +28,6 @@ export default {
         ],
       },
       dsForm: null,
-      initialData: null
     }
   },
   watch: {
@@ -47,9 +46,7 @@ export default {
     this.id = this.$route.params.id
     this.getData().then(() => {
       this.$nextTick(() => {
-        const tempForm = Object.assign({}, this.form, this.dsForm)
-        this.initialData = JSON.stringify(tempForm)
-        this.$watchPropsChange(['form', 'dsForm'] )
+        this.$watchPropsChange(['form'] )
       })
     })
   },
@@ -82,10 +79,6 @@ export default {
               description: data.description, 
             }
           }
-          // this.$nextTick(() => {
-          //   const tempForm = Object.assign({}, this.form, this.dsForm)
-          //   this.initialData = JSON.stringify(tempForm)
-          // })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -99,8 +92,7 @@ export default {
       } else if(this.form.dsType === 'PERFORMANCE') {
         dsForm = this.$refs.PERFORMANCE.getForm()
       }
-      const tempForm = Object.assign({}, this.form, dsForm)
-      if(JSON.stringify(tempForm) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -167,6 +159,9 @@ export default {
         this.$refs.form.validate()
         return false;
       }
+    },
+    dsChange() {
+      this.unsave = true
     }
   },
 };

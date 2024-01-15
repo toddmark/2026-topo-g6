@@ -7,7 +7,6 @@ export default {
   props: ["form", "readonlyList"],
   data() {
     return {
-      initialData:null,
       rules: {
         label: [
           {required: true, message: '不能为空', trigger: 'blur'}
@@ -19,12 +18,6 @@ export default {
     }
   },
   watch: {
-    'form': {
-      handler(val) {
-        this.initialData = JSON.stringify(val)
-      },
-      deep: false
-    },
     "form.label": {
       handler: debounce(function (val) {
         if(!this.form.id) {
@@ -38,9 +31,6 @@ export default {
       }, 300),
       immediate: true,
     },
-  },
-  mounted() {
-    this.initialData = JSON.stringify(this.form)
   },
   computed: {},
   methods: {
@@ -60,22 +50,7 @@ export default {
           }, true)
         };
       }
-      if (JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要放弃吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          callback();
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
-        })
-      } else {
-        callback();
-      }
+      callback();
     }
   }
 };

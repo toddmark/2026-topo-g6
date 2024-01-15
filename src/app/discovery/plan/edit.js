@@ -49,7 +49,26 @@ export default {
   },
   methods: {
     goBack() {
-      this.$toPage("discoveryPlan", true);
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'discoveryPlan'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'discoveryPlan'
+        }, true)
+      }
     },
     get() {
       return planService.get(this.id).then(res => {

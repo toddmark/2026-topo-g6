@@ -95,7 +95,6 @@ export default {
       resourceLevel: 1,
       menuRowPermission: null,
       rowPermissionType: 'menu',
-      initialData: null
     }
   },
   watch: {
@@ -446,9 +445,6 @@ export default {
         const p1 = roleService.queryRoleById(this.$route.params.id).then(res => {
           if (res.status === 200) {
             this.form = res.data ? res.data : {}
-            // this.$nextTick(() => {
-            //   this.initialData = JSON.stringify(this.form)
-            // })
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -478,7 +474,7 @@ export default {
     },
 
     roleBack() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

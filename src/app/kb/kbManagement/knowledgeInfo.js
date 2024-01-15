@@ -41,8 +41,6 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
-      // 缓存编辑之前的数据，用于对比是否更改
-      formBeforeEdit: null,
       // 当前路由名称
       routeName: "",
     }
@@ -74,28 +72,38 @@ export default {
     },
   },
   created() {
-    this.routeName = this.$route.name;
-    this.form.categoryId = parseParam(this.$route.params.categoryId);
-    this.form.id = parseParam(this.$route.params.id);
-
-    if (this.form.categoryId) {
-      this.getCategoryInfo(this.form.categoryId);
-    }
-
-    // 如果params中存在知识id，那么回显
-    if (this.form.id) {
-      this.queryDetail(this.form.id);
-    }
-
-    // 查询标签选项
-    this.queryTags();
-  },
-  mounted() {
-    this.formBeforeEdit = JSON.stringify(this.form)
+    this.init().then(() => {
+      this.$nextTick(() => {
+        this.ifEditMode && this.$watchPropsChange(['form', 'categoryLabel'] )
+      })
+    })
   },
   methods: {
+    init() {
+      return new Promise((resolve, reject) => {
+        this.routeName = this.$route.name;
+        this.form.categoryId = parseParam(this.$route.params.categoryId);
+        this.form.id = parseParam(this.$route.params.id);
+        const ps = []
+        if (this.form.categoryId) {
+          const p1 = this.getCategoryInfo(this.form.categoryId);
+          ps.push(p1)
+        }
+    
+        // 如果params中存在知识id，那么回显
+        if (this.form.id) {
+          const p2 = this.queryDetail(this.form.id);
+          ps.push(p2)
+        }
+    
+        // 查询标签选项
+        const p3 = this.queryTags();
+        ps.push(p3)
+        Promise.allSettled(ps).then(() => resolve())
+      })
+    },
     queryDetail(id) {
-      kbKnowledgeService.detail(id)
+      return kbKnowledgeService.detail(id)
         .then((res) => {
           if (res.status === 200) {
             const data = getObject(res.data);
@@ -111,7 +119,6 @@ export default {
             data.tags = tags;
 
             this.form = { ...this.form, ...data };
-            this.formBeforeEdit = JSON.stringify(this.form)
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -136,7 +143,7 @@ export default {
     },
     // 查询标签选项
     queryTags() {
-      kbLabelService.getTree()
+      return kbLabelService.getTree()
         .then((res) => {
           if (res.status === 200) {
             this.tagOptions = res.data.map((tag) => {
@@ -153,7 +160,7 @@ export default {
     },
     // 返回
     goback() {
-      if (JSON.stringify(this.form) !== this.formBeforeEdit) {
+      if (this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -232,7 +239,11 @@ export default {
                 }, true)
               } else {
                 // 编辑成功后重新请求当前页数据
-                this.queryDetail(this.form.id);
+                this.queryDetail(this.form.id).then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                });
               }
             } else {
               // this.$message.error(res.message);

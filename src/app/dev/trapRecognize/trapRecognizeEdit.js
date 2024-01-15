@@ -31,7 +31,6 @@ export default {
           { required: true, message: '端口状态值不能为空', trigger: 'change' }
         ],
       },
-      initialData: null
     }
   },
   watch: {
@@ -50,7 +49,6 @@ export default {
     this.form.id = this.$route.params.id
     this.getTrapRecognize().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form'] )
       })
     })
@@ -69,7 +67,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
