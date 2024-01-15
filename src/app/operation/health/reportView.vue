@@ -58,6 +58,8 @@
             <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
             <div class="score_100_font" style="display: flex;">当前网络环境健康</div>
           </div>
+          <div class="report-end">
+          </div>
         </div>
       </div>
     </section>
@@ -74,10 +76,12 @@
   padding: 5px 50px 5px 50px;
   min-width: 1300px;
   max-width: 1300px;
-  min-height: 1000px;
+  height: fit-content;
   box-shadow: var(--knowledge-search-box-shadow);
   border-radius: 5px;
   border: 1px solid var(--basic-border-color);
+  background: #FFFFFF;
+  color: #2C3140;
 
   .high-score {
     color: #52BC47
@@ -115,6 +119,10 @@
     .report-summary-text-issue{
       color: #FC3C3C;
     }
+  }
+
+  .report-end{
+    height: 200px;
   }
 
   .report-detail{

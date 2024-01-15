@@ -18,7 +18,7 @@ export default {
             name: "status",
             label: "执行状态",
             type: "template",
-            options:[{ value: '0', label: '执行失败' }, {value:'1', label: '执行成功' }, { value: '2', label: '执行中' }],
+            options:[{ value: '0', label: '执行失败' }, {value:'1', label: '未执行' }, { value: '2', label: '进行中' }],
             width: 120,
             widthFixed: true
           },
