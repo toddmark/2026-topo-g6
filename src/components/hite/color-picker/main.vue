@@ -79,11 +79,11 @@ export default {
 
 <style lang="scss">
 .hite-color-picker-container {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   .font-color-outer-wrapper {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     background: #F2F5F6;
     border-radius: 2px 2px 2px 2px;
     opacity: 1;
@@ -94,8 +94,8 @@ export default {
   }
   .color-eye {
     cursor: pointer;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     background: #fff;
     border-radius: 1px 1px 1px 1px;
     border: 1px solid #8E8E8E;
