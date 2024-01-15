@@ -103,3 +103,14 @@ export const scan = () => {
     method: "post",
   });
 };
+
+// 导入扫描结果
+export const importRecord = (allData) => {
+  const { recordId, ...data } = allData;
+
+  return cmdbRequest({
+    url: `api/v1/ip/manager/scan/record/import/${recordId}`,
+    method: "post",
+    data,
+  });
+};
