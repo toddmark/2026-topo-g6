@@ -1,5 +1,6 @@
 <template>
   <el-form-item
+    ref="elFormItem"
     :label="label"
     :labelWidth="labelWidth"
     :prop="prop"

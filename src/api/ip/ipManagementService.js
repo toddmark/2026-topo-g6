@@ -23,8 +23,28 @@ const deleteIp = (ids) => {
   })
 }
 
+// 获取IP管理列表
+const queryManagerPage = (data) => {
+  return cmdbRequest({
+    url: 'api/v1/ip/manager/page',
+    method: 'post',
+    data,
+  })
+}
+
+// 获取IP管理历史列表
+const queryHistoryPage = (data) => {
+  return cmdbRequest({
+    url: 'api/v1/ip/manager/history/page',
+    method: 'post',
+    data,
+  })
+}
+
 export default {
   queryIpList,
   deleteIp,
-  getIp
+  getIp,
+  queryManagerPage,
+  queryHistoryPage,
 }

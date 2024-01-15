@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "38890933",
+      "name": "移出白名单",
+      "font_class": "yichubaimingdan",
+      "unicode": "e6a2",
+      "unicode_decimal": 59042
+    },
+    {
+      "icon_id": "38890932",
+      "name": "历史记录",
+      "font_class": "lishijilu",
+      "unicode": "e6a3",
+      "unicode_decimal": 59043
+    },
+    {
+      "icon_id": "38890970",
+      "name": "加入白名单",
+      "font_class": "jiarubaimingdan",
+      "unicode": "e6a1",
+      "unicode_decimal": 59041
+    },
+    {
       "icon_id": "38854919",
       "name": "健康报告-拓扑结构",
       "font_class": "health_topology",

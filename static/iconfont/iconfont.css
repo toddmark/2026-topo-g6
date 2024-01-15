@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1704703863963') format('woff2'),
-       url('iconfont.woff?t=1704703863963') format('woff'),
-       url('iconfont.ttf?t=1704703863963') format('truetype'),
-       url('iconfont.svg?t=1704703863963#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1705301703959') format('woff2'),
+       url('iconfont.woff?t=1705301703959') format('woff'),
+       url('iconfont.ttf?t=1705301703959') format('truetype'),
+       url('iconfont.svg?t=1705301703959#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,18 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-yichubaimingdan:before {
+  content: "\e6a2";
+}
+
+.icon-lishijilu:before {
+  content: "\e6a3";
+}
+
+.icon-jiarubaimingdan:before {
+  content: "\e6a1";
 }
 
 .icon-health_topology:before {

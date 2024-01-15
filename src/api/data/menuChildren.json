@@ -345,6 +345,14 @@
       "title": "IP详情"
     }
   ],
+  "ipScan": [
+    {
+      "name": "ipScanDetail",
+      "path": "detail/:id",
+      "url": "resource/ipScan/detail.vue",
+      "title": "IP扫描详情"
+    }
+  ],
   "alarm": [
     {
       "name": "alarmDetail",
