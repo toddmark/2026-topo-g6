@@ -30,7 +30,7 @@ export default {
       this.$refs.base.checkChangedAndGo();
     },
     saveRule(){
-      this.$refs.base.validate((valid) => {
+      this.$refs.base.validate((valid,unPassFields) => {
         if (valid) {
           healthRuleService.addRule(this.rule).then(res => {
             if(res.status === 200) {
@@ -49,7 +49,11 @@ export default {
             }
           })
         } else {
-          return false;
+          if(unPassFields==='resource'){
+            this.$errorTip("资源名称与管理IP不能同时为空")
+          }else {
+            return false;
+          }
         }
       });
     }
