@@ -61,6 +61,7 @@
 </template>
 <script>
 import { debounce } from "lodash";
+import { getString } from "@/utils/index";
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
 import ManualCard from "./ManualCard/index.vue";
 import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE, DISPOSAL_PLAN } from "./constant";
@@ -103,7 +104,7 @@ export default {
   watch: {
     keyword: {
       handler(newValue) {
-        this.form.word = newValue;
+        this.form.word = getString(newValue);
       },
       immediate: true,
     }
@@ -119,7 +120,7 @@ export default {
       this.searchKnowledge({ category: this.category });
     }, 500),
     searchKnowledge({ category }) {
-      const word = this.form.word.trim();
+      const word = getString(this.form.word).trim();
       const category2ListKey = {
         [USER_MANUAL]: "manualList",
         [NETWORK_MANAGEMENT_KNOWLEDGE]: "systemKnowledgeList",
