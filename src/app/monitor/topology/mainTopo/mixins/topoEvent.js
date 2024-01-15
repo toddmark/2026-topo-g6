@@ -202,9 +202,9 @@ export default {
         //   item.clearStates("selected");
         // });
         // !处理搜索后多标签渲染错误的问题
-        this.graph.getNodes()?.forEach(item => {
-          item.update({});
-        });
+        // this.graph.getNodes()?.forEach(item => {
+        //   // item.update({});
+        // });
         this.$refs["rightAttrBox"].toggleVisible(false);
       });
 
@@ -223,6 +223,7 @@ export default {
         // edges.forEach((edge) => {
         //   edge.toBack();
         // });
+        this.sortLayerOrder();
       });
 
       graph.on("node:mouseleave", (evt) => {
@@ -239,9 +240,10 @@ export default {
         const { item } = evt;
         const { id } = item.getModel();
         this.nowDrag = item;
-        if (isFloatImgById(id)) {
-          item.toBack();
-        }
+        // if (isFloatImgById(id)) {
+        //   item.toBack();
+        // }
+        this.sortLayerOrder();
       })
 
       graph.on("node:dragend", (evt) => {
@@ -277,7 +279,6 @@ export default {
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
         const { item: node } = evt;
-        node.update({});
         if (currentMode === "default") {
           // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }

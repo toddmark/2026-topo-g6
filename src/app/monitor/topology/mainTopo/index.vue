@@ -446,7 +446,7 @@ export default {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                }, 0);
+                }, 500);
 
                 if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;

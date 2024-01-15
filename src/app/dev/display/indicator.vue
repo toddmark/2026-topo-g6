@@ -73,7 +73,7 @@
                 <hite-static-table :value="add.data.config.options" :config="addOptionConfig">
                   <template slot-scope="scope" slot="row">
                     <div v-if="scope.column.name == 'color'">
-                      <el-color-picker v-model="scope.row.color" show-alpha></el-color-picker>
+                      <hite-color-picker v-model="scope.row.color"></hite-color-picker>
                     </div>
                   </template>
                 </hite-static-table>
@@ -133,7 +133,7 @@
                 <hite-static-table :value="edit.data.config.options" :config="editOptionConfig">
                   <template slot-scope="scope" slot="row">
                     <div v-if="scope.column.name == 'color'">
-                      <el-color-picker v-model="scope.row.color" show-alpha></el-color-picker>
+                      <hite-color-picker v-model="scope.row.color" show-alpha></hite-color-picker>
                     </div>
                   </template>
                 </hite-static-table>

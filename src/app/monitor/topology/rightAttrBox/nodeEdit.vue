@@ -61,13 +61,14 @@
           </img-setting>
         </hite-form-item>
         <hite-form-item label="图元尺寸" iStyle=".">
-          <el-slider
+          <el-input-number
+            controls-position="right"
             class="topo-edit-slider"
             v-model="form.width"
             @change="updateNodeInfo"
             :min="50"
             :max="200"
-          ></el-slider>
+          />
         </hite-form-item>
         <hite-form-item label="锁定位置">
           <el-switch
@@ -89,6 +90,7 @@
               label="描述文字"
               :controls="false"
               size="mini"
+              :disabled="form.config.isLock"
             ></el-input-number>
           </div>
           <div class="pos-input">
@@ -99,6 +101,7 @@
               label="描述文字"
               :controls="false"
               size="mini"
+              :disabled="form.config.isLock"
             ></el-input-number>
           </div>
         </hite-form-item>
@@ -117,9 +120,7 @@
           />
         </hite-form-item>
       </el-collapse-item>
-      <fragment
-        v-if="!form.config.isVirtualNode"
-      >
+      <fragment v-if="!form.config.isVirtualNode">
         <el-collapse-item title="" name="2">
           <template slot="title">
             资源信息

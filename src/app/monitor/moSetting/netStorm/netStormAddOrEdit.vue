@@ -56,6 +56,7 @@
                         controls-position="right"
                         v-model="form.collectorInPkt"
                         :readonly="ifDetailMode"
+                        :min="1"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -74,6 +75,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inPkt"
+                        :min="1"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -92,6 +94,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outPkt"
+                        :min="1"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -110,6 +113,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inDiscard"
+                        :min="1"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -128,6 +132,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outDiscard"
+                        :min="1"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>

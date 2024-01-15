@@ -59,7 +59,6 @@ const TopoNode = (options) => {
             color = option?.color || '#66bc57';
           }
 
-
           if (performanceValue) {
             group.addShape('circle', {
               attrs: {
@@ -144,19 +143,19 @@ const TopoNode = (options) => {
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  label = label || customLabel || "";
+                  label ='l' + label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName
-                  label = config.resourceInfo?.label || "";
+                  label = 'res' + config.resourceInfo?.label || "";
                   break;
                 case nodeLabelOptions[2].value:
                   // ip
-                  label = ip || "";
+                  label = 'ip' + ip || "";
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label = cfg.mac || '';
+                  label ='mac' + cfg.mac || '';
                   break;
               }
 

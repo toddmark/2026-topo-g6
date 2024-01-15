@@ -47,21 +47,25 @@ export default {
             this.unSaveChange = false;
           }
 
+          this.graph.changeData();
           Grid.hide();
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
           this.renderBackgroundImg();
+          this.sortLayerOrder();
           break;
         case "edit":
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
+
+          this.graph.changeData();
+          Grid.show();
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
-
-          Grid.show();
           this.renderBackgroundImg();
+          this.sortLayerOrder();
           break;
         case "save":
           this.save();

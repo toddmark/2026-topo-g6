@@ -2,6 +2,7 @@
   <div>
     <hite-dialog title="资源" :visible.sync="visible" width="70%" top="10vh">
       <hite-main-table
+        class="addphynode-table"
         v-if="visible"
         ref="table"
         v-model="tableConfig"
@@ -264,4 +265,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.addphynode-table {
+  padding-top: 10px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
 </style>
