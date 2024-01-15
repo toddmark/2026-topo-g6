@@ -73,7 +73,6 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
-      initialData: null,
       templateOptions: []
     }
   },
@@ -95,7 +94,6 @@ export default {
     this.getNodeTemplateList()
     this.getAlarmRule().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form'] )
       })
     })
@@ -106,10 +104,6 @@ export default {
         alarmRuleService.getAlarmRule(this.form.id).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            // this.$nextTick(() => {
-            //   this.initialData = JSON.stringify(this.form)
-            //   this.$watchPropsChange('form', )
-            // })
             if(this.form.indicator) {
               metricsService.getMetrics(this.form.indicator.id).then(res => {
                 if(res.status == 200) {
@@ -168,7 +162,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

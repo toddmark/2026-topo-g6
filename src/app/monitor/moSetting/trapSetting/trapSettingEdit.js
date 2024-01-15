@@ -75,7 +75,6 @@ export default {
       oidOptions: [],
       restoreOidOptions: [],
       showfilterPanel: true,
-      initialData: null
     }
   },
   watch: {
@@ -124,7 +123,6 @@ export default {
           })
           this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
           this.$nextTick(() => {
-          //   this.initialData = JSON.stringify(this.form)
             this.showfilterPanel = true
           })
         } else {
@@ -134,26 +132,26 @@ export default {
       })
     },
     goback() {
-      // if(JSON.stringify(this.form) !== this.initialData) {
-      //   this.$confirm('有数据未保存，要返回吗?', '提示', {
-      //     confirmButtonText: '继续',
-      //     cancelButtonText: '取消',
-      //     type: 'warning'
-      //   }).then(() => {
-      //     this.$toPage({
-      //       name: 'trapSetting'
-      //     }, true)
-      //   }).catch(() => {
-      //     this.$message({
-      //       type: 'info',
-      //       message: '已取消操作'
-      //     })
-      //   })
-      // } else {
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'logRule'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
         this.$toPage({
           name: 'logRule'
         }, true)
-      // }
+      }
     },
     save() {
       this.form.oid = this.oids?.join(',')

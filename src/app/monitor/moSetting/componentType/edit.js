@@ -89,7 +89,6 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
-      initialData: null
     }
   },
   watch: {
@@ -108,7 +107,6 @@ export default {
     this.form.name = this.$route.params.name
     this.getComponentType().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form', 'propertiesArray'] )
       })
     })
@@ -119,10 +117,6 @@ export default {
         if(res.status == 200) {
           this.form = res.data
           this.propertiesArray = Object.values(this.form.properties)
-          // this.$nextTick(() => {
-          //   this.initialData = JSON.stringify(this.form)
-          //   this.$watchPropsChange(['form', 'propertiesArray'] )
-          // })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -130,7 +124,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

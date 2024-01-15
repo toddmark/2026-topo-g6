@@ -28,8 +28,8 @@
                     <hite-select v-model="form.dsType" enum="report_ds_type" placeholder="请选择"></hite-select>
                   </hite-form-item>
                 </hite-col>
-                <JDBC v-if="form.dsType === 'JDBC'" ref="JDBC" :dsForm="dsForm"></JDBC>
-                <PERFORMANCE v-else-if="form.dsType === 'PERFORMANCE'" ref="PERFORMANCE" :dsForm="dsForm"></PERFORMANCE>
+                <JDBC v-if="form.dsType === 'JDBC'" ref="JDBC" :dsForm="dsForm" @dsChange="dsChange"></JDBC>
+                <PERFORMANCE v-else-if="form.dsType === 'PERFORMANCE'" ref="PERFORMANCE" :dsForm="dsForm" @dsChange="dsChange"></PERFORMANCE>
               </main> 
             </hite-collapse-item>
           </hite-collapse>

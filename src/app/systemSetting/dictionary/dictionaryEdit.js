@@ -79,7 +79,6 @@ export default {
         },
         sort: {},
       },
-      initialData: null
     }
   },
   watch: {
@@ -98,7 +97,6 @@ export default {
     this.name = this.$route.params.name
     this.getData().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form'] )
       })
     })
@@ -112,9 +110,6 @@ export default {
           if (!this.form.options) {
             this.form.options = []
           }
-          // this.$nextTick(() => {
-          //   this.initialData = JSON.stringify(this.form)
-          // })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -122,7 +117,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

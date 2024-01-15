@@ -42,7 +42,6 @@ export default {
     this.formName = this.$route.params.name
     this.getData().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form'] )
       })
     })
@@ -58,7 +57,26 @@ export default {
       })
     },
     goback() {
-      this.$router.go(-1)
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: this.localName.replace('Edit','')
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: this.localName.replace('Edit','')
+        }, true)
+      }
     },
     goAdd() {
       this.$toPage({

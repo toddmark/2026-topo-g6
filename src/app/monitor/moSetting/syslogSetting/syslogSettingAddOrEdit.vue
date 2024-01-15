@@ -299,29 +299,47 @@ export default {
     this.routeName = this.$route.name;
     const id = this.$route.params.id;
     if (id) {
-      syslogSettingService.syslogAlarmConfigId(id).then((res) => {
+      this.getDetail(id).then(() => {
+        this.$nextTick(() => {
+          this.ifEditMode && this.$watchPropsChange(['form', 'ips'] )
+        })
+      })
+    }
+  },
+
+  methods: {
+    getDetail(id) {
+      return syslogSettingService.syslogAlarmConfigId(id).then((res) => {
         if (res.data) {
           const { ip } = res.data;
           this.form = res.data;
           if (ip.length > 0) {
             this.ips = res.data.ip.split(",");
           }
-          this.$nextTick(() => {
-            this.$watchPropsChange(['form', 'ips'] )
-          })
         }
-      });
-    }
-  },
-
-  methods: {
+      })
+    },
     goback() {
-      this.$toPage(
-        {
-          name: "logRule",
-        },
-        true
-      );
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'logRule'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'logRule'
+        }, true)
+      }
     },
 
     // 跳转到编辑页
@@ -349,28 +367,6 @@ export default {
       this.form.ip = this.ips?.join(",");
       this.$refs.form.validate((valid) => {
         if (valid) {
-          const saveCallBack = (res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: "success",
-              });
-              if (res.data) {
-                this.$toPage(
-                  {
-                    name: "syslogSettingEdit",
-                    params: {
-                      id: res.data,
-                    },
-                  },
-                  true
-                );
-              }
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message);
-            }
-          };
           if (!this.form.restoreCustom && this.form.restoreCondition) {
             this.form.restoreCondition = [];
           }
@@ -378,11 +374,43 @@ export default {
             syslogSettingService
               .editSyslogAlarmConfig(this.form, this.form.id)
               .then((res) => {
-                saveCallBack(res);
+                if (res.status === 200) {
+                  this.$message({
+                    message: "保存成功",
+                    type: "success",
+                  });
+                  this.getDetail(this.form.id).then(() => {
+                    this.$nextTick(() => {
+                      this.unsave = false
+                    })
+                  })
+                } else {
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message);
+                }
               });
           } else {
             syslogSettingService.syslogAlarmConfig(this.form).then((res) => {
-              saveCallBack(res);
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: "success",
+                });
+                if (res.data) {
+                  this.$toPage(
+                    {
+                      name: "syslogSettingEdit",
+                      params: {
+                        id: res.data,
+                      },
+                    },
+                    true
+                  );
+                }
+              } else {
+                // this.$message.error(res.message);
+                this.$errorTip(res.message);
+              }
             });
           }
         } else {

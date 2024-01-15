@@ -173,6 +173,18 @@ export default {
         trapSettingService.deleteTrap(this.multipleSelection).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
+
+            const selectionLength = selection.length;
+            const pageLength = this.page.length;
+            const ifDeleteAllInCurrentPage = selectionLength === pageLength;
+            const ifNotFirstPage = this.tableConfig.pageNum > 1;
+            const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
+            const ifLastPage = this.tableConfig.pageNum === totalPage;
+
+            if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
+              this.tableConfig.pageNum--;
+            }
+
             this.$refs.table.reloadData();
           } else {
             // this.$message({

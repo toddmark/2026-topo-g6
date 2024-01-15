@@ -79,7 +79,6 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
-      initialData: null,
       newMetricsVisible: false,
       dialogIndicatorVisible: false,
       indicatorTableConfig: {
@@ -180,9 +179,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'program'
-      }, true)
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'program'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'program'
+        }, true)
+      }
     },
     goAdd() {
       this.$toPage({

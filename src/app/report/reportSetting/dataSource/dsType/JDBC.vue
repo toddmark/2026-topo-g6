@@ -87,6 +87,15 @@ export default {
       Object.assign(this.form, this.dsForm)
     }
   },
+  mounted() {
+    this.$nextTick(() => {
+      this.$watch('form', (newVal, oldVal) => {
+        this.$emit('dsChange', newVal, oldVal)
+      }, {
+        deep: true
+      })
+    })
+  },
   methods: {
     validateForm(callback) {
       this.$refs.form.validate((valid) => callback(valid))

@@ -114,7 +114,6 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       pagePerson: [],
-      initialData: null
     }
   },
   watch: {
@@ -132,7 +131,6 @@ export default {
   created() {
     this.getData().then(() => {
       this.$nextTick(() => {
-        this.initialData = JSON.stringify(this.form)
         this.$watchPropsChange(['form', 'tableRoleSelected'] )
       })
     })
@@ -206,9 +204,6 @@ export default {
         const p1 = accountService.queryAccountById(this.$route.params.id).then(res => {
           if (res.status === 200) {
             this.form = res.data ? res.data : {}
-            this.$nextTick(() => {
-              this.initialData = JSON.stringify(this.form)
-            })
             if (this.form.userId == null) {
               this.userItems = null
             } else {
@@ -240,7 +235,7 @@ export default {
       })
     },
     accountBack() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

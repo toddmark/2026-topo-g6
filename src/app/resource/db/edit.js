@@ -61,7 +61,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage("resourceDB", true);
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'resourceDB'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'resourceDB'
+        }, true)
+      }
     },
     toAdd() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.meta }, query: { form: this.formName } });

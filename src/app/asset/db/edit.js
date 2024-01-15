@@ -65,7 +65,26 @@ export default {
       })
     },
     goback() {
-      this.$toPage("assetDB", true);
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'assetDB'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'assetDB'
+        }, true)
+      }
     },
     toAdd() {
       this.$toPage({ name: "assetAdd", params: { meta: this.meta }, query: { form: this.formName } });
