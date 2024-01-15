@@ -1,5 +1,6 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
+import { getString, tryParse } from "@/utils/index";
 
 export default {
   name: 'alarm',
@@ -72,7 +73,10 @@ export default {
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
           { name: "indicatorLabel", label: "指标名称", type: 'template', width:100, hidden: () => {
-            return this.currTreeType == 'trap'
+            return this.currTreeType !== 'perf'
+          }},
+          { name: "_content", label: "日志内容", hidden: () => {
+            return this.currTreeType !== 'syslog'
           }},
           { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
             return this.currTreeType !== 'trap'
@@ -130,8 +134,17 @@ export default {
       alarmService.queryAlarmList(config).then(res => {
         if(res.status == 200) {
           if(res.data.rows && res.data.rows.length > 0) {
-            res.data.rows.forEach(item => {
+            res.data.rows = res.data.rows.map(item => {
               this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
+
+              if (this.currTreeType === "syslog") {
+                const alarmValue = tryParse(item.alarmValue);
+                const _content = getString(alarmValue.content);
+    
+                item._content = _content;
+              }
+
+              return item;
             })
           }
           this.page = res.data.rows
