@@ -55,22 +55,6 @@ export default {
         };
       }
       callback();
-      if (JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要放弃吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          callback();
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
-        })
-      } else {
-        callback();
-      }
     },
     hasResource(){
       return this.form.resourceType!=='custom' || (this.form.resourceIdList && this.form.resourceIdList.length) || (this.form.ipList && this.form.ipList.length)
