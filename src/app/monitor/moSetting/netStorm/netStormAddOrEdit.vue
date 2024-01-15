@@ -5,7 +5,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
         <hite-button v-show="!ifDetailMode" type="primary" @click="save"
-          >保存</hite-button
+          :disabled="!unsave && ifEditMode">保存</hite-button
         >
         <hite-button type="primary" @click="testEvent">测试</hite-button>
       </div>
@@ -549,25 +549,39 @@ export default {
   },
 
   mounted() {
-    stormService.getNodeInfo().then((res) => {
-      const nodeData = res.data;
-      if (nodeData) {
-        const id = this.$route.params.id;
-        if (id) {
-          stormService.getInfo(id).then((res) => {
-            if (res.data) {
-              this.form = res.data;
-              this.reRenderLinkTalbe(nodeData);
-            }
-          });
-        } else {
-          this.reRenderLinkTalbe(nodeData);
-        }
-      }
-    });
+    this.getDetail().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'linksTable'] )
+      })
+    })
   },
 
   methods: {
+    getDetail() {
+      return new Promise((resolve, reject) => {
+        stormService.getNodeInfo().then((res) => {
+          const nodeData = res.data;
+          if (nodeData) {
+            const id = this.$route.params.id;
+            if (id) {
+              stormService.getInfo(id).then((res) => {
+                if (res.status === 200) {
+                  this.form = res.data;
+                  this.reRenderLinkTalbe(nodeData);
+                  resolve()
+                } else {
+                  reject()
+                  this.$errorTip(res.message)
+                }
+              });
+            } else {
+              reject()
+              this.reRenderLinkTalbe(nodeData);
+            }
+          }
+        });
+      })
+    },
     reRenderLinkTalbe(nodeData) {
       this.recombineLinksTable(nodeData);
 
@@ -602,6 +616,11 @@ export default {
             message: "保存成功",
             type: "success",
           });
+          this.getDetail().then(() => {
+            this.$nextTick(() => {
+              this.unsave = false
+            })
+          })
           if (res.data) {
             if (!this.form.id) {
               this.$toPage(

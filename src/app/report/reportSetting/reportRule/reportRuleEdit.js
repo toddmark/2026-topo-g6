@@ -204,7 +204,12 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   computed: {
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
@@ -251,20 +256,30 @@ export default {
       this.form.cron = val
     },
     getData() {
-      reportRuleService.queryReportRuleById(this.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data? res.data: {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
-            this.selectedTemplate = res.data
-            this.reportTemplateName = this.selectedTemplate.name
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        reportRuleService.queryReportRuleById(this.id).then(res => {
+          if(res.status == 200) {
+            this.form = res.data? res.data: {}
+            // this.$nextTick(() => {
+            //   this.initialData = JSON.stringify(this.form)
+            // })
+            reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
+              if (res.status === 200) {
+                this.selectedTemplate = res.data
+                this.reportTemplateName = this.selectedTemplate.name
+                resolve()
+              } else {
+                reject()
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
+              }
+            })
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     getReportTemplateList(config) {
@@ -315,7 +330,11 @@ export default {
                   message: '保存成功',
                   type: 'success'
                 });
-                this.getData()
+                this.getData().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                });
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

@@ -17,6 +17,10 @@ export default {
     scriptService.get(this.$route.params.name).then(res => {
       if(res.status == 200){
         this.discovery = res.data;
+        this.$nextTick(() => {
+          this.initialData = JSON.stringify(this.form)
+          this.$watchPropsChange(['discovery'] )
+        })
       }else{
         this.$error("读取失败", res);
       }
@@ -58,6 +62,9 @@ export default {
         if(res.status == 200){
           this.$success("保存成功");
           this.discovery = res.data;
+          this.$nextTick(() => {
+            this.unsave = false
+          })
         }else{
           this.$error("保存失败", res);
         }

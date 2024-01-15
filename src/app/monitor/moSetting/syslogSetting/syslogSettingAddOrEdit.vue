@@ -15,6 +15,7 @@
           key="save"
           type="primary"
           @click="save"
+          :disabled="!unsave && ifEditMode"
           >保存</hite-button
         >
         <hite-button
@@ -305,6 +306,9 @@ export default {
           if (ip.length > 0) {
             this.ips = res.data.ip.split(",");
           }
+          this.$nextTick(() => {
+            this.$watchPropsChange(['form', 'ips'] )
+          })
         }
       });
     }

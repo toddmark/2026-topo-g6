@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="roleBack">返回</hite-button>
-        <hite-button type="primary" @click="saveRole">保存</hite-button>
+        <hite-button type="primary" @click="saveRole" :disabled="!unsave">保存</hite-button>
         <hite-button type="primary" permission="sso:role:add" @click="roleAdd">新增</hite-button>
       </div>
       <div class="main-content">

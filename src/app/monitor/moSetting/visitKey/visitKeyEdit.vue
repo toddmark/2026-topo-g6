@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" key="back" @click="goback">返回</hite-button>
-        <hite-button type="primary" key="save" @click="save">保存</hite-button>
+        <hite-button type="primary" key="save" :disabled="!unsave" @click="save">保存</hite-button>
         <hite-button key="add" type="primary" permission="monitor:credential:add"
           @click="goAdd">新增</hite-button>
         <hite-button type="primary" @click="showResource = true">命中清单</hite-button>

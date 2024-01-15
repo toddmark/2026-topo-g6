@@ -130,7 +130,12 @@ export default {
     },
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form', 'tableRoleSelected'] )
+      })
+    })
   },
   methods: {
     closePerson(e) {
@@ -197,42 +202,41 @@ export default {
     },
 
     getData() {
-      accountService.queryAccountById(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          if (this.form.userId == null) {
-            this.userItems = null
-          } else {
-            this.userItems = {
-              userId: this.form.userId,
-              userName: this.form.userName
+      return new Promise((resolve, reject) => {
+        const p1 = accountService.queryAccountById(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            this.form = res.data ? res.data : {}
+            this.$nextTick(() => {
+              this.initialData = JSON.stringify(this.form)
+            })
+            if (this.form.userId == null) {
+              this.userItems = null
+            } else {
+              this.userItems = {
+                userId: this.form.userId,
+                userName: this.form.userName
+              }
             }
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
-      this.loadPageSelected()
-    },
-
-    loadPageSelected() {
-      accountService.getRolesByAccountId(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          if (res.data == null)
-            return false
-          this.tableRoleSelected = []
-          for (let i = 0; i < res.data.length; i++)
-            this.tableRoleSelected.push(res.data[i])
-          this.totalCountSelected = this.tableRoleSelected.length
-
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+        })
+        const p2 = accountService.getRolesByAccountId(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            if (res.data == null)
+              return false
+            this.tableRoleSelected = []
+            for (let i = 0; i < res.data.length; i++)
+              this.tableRoleSelected.push(res.data[i])
+            this.totalCountSelected = this.tableRoleSelected.length
+    
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
+        Promise.allSettled([p1, p2]).then(() => resolve())
       })
     },
     accountBack() {
@@ -334,7 +338,11 @@ export default {
               type: 'success'
             });
             // this.$toPage({ name: "account", }, true)
-            this.getData()
+            this.getData().then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)

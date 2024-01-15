@@ -79,24 +79,37 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getData() {
-      dataSetService.queryDataSetById(this.id).then(res => {
-        if(res.status == 200){
-          this.form = res.data? res.data: {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
-            this.selectedDataSource = res.data
-            this.reportDataSourceName = res.data.name
-          })
-        }else{
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        dataSetService.queryDataSetById(this.id).then(res => {
+          if(res.status == 200){
+            this.form = res.data? res.data: {}
+            // this.$nextTick(() => {
+            //   this.initialData = JSON.stringify(this.form)
+            // })
+            if(this.form.reportDataSourceId != null) {
+              dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
+                this.selectedDataSource = res.data
+                this.reportDataSourceName = res.data.name
+                resolve()
+              })
+            } else {
+              resolve()
+            }
+          }else{
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     getDataSourceList(config) {
@@ -208,7 +221,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({name: 'dataSet'}, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             }else{
               // this.$message.error(res.message);
               this.$errorTip(res.message)

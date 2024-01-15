@@ -175,6 +175,7 @@ export default {
       this.getData().then(() => {
         this.$nextTick(() => {
           this.initG6()
+          this.$watchPropsChange(['form', 'resourceIdArr'] )
         })
       })
     },
@@ -405,7 +406,11 @@ export default {
                 message: "保存成功",
                 type: 'success'     
               });
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               // this.$message.error(res.message)
               this.$errorTip(res.message)

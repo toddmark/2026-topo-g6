@@ -45,11 +45,17 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        const tempForm = Object.assign({}, this.form, this.dsForm)
+        this.initialData = JSON.stringify(tempForm)
+        this.$watchPropsChange(['form', 'dsForm'] )
+      })
+    })
   },
   methods: {
     getData() {
-      dataSourceService.queryDataSourceById(this.id).then(res => {
+      return dataSourceService.queryDataSourceById(this.id).then(res => {
         if(res.status == 200) {
           const data = res.data? res.data: {}
           this.form = {
@@ -76,10 +82,10 @@ export default {
               description: data.description, 
             }
           }
-          this.$nextTick(() => {
-            const tempForm = Object.assign({}, this.form, this.dsForm)
-            this.initialData = JSON.stringify(tempForm)
-          })
+          // this.$nextTick(() => {
+          //   const tempForm = Object.assign({}, this.form, this.dsForm)
+          //   this.initialData = JSON.stringify(tempForm)
+          // })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -143,7 +149,11 @@ export default {
                   message: '保存成功',
                   type: 'success'
                 });
-                this.getData()
+                this.getData().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                })
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

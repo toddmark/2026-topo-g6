@@ -106,17 +106,23 @@ export default {
   },
   created() {
     this.form.name = this.$route.params.name
-    this.getComponentType()
+    this.getComponentType().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form', 'propertiesArray'] )
+      })
+    })
   },
   methods: {
     getComponentType() {
-      componentTypeService.queryComponentTypeByName(this.form.name).then(res => {
+      return componentTypeService.queryComponentTypeByName(this.form.name).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
           this.propertiesArray = Object.values(this.form.properties)
+          // this.$nextTick(() => {
+          //   this.initialData = JSON.stringify(this.form)
+          //   this.$watchPropsChange(['form', 'propertiesArray'] )
+          // })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -174,7 +180,11 @@ export default {
                 type: 'success'                                
               });
               // this.$toPage({ name: 'componentType' }, true)
-              this.getComponentType()
+              this.getComponentType().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -191,7 +201,7 @@ export default {
     },
     editProp(row) {
       this.isPropEdit = true
-      this.propForm = row
+      this.propForm = JSON.parse(JSON.stringify(row))
       this.addPropertiesVisible = true
     },
     delProp({name}) {
@@ -247,6 +257,9 @@ export default {
               return
             }
             this.propertiesArray.push(this.propForm)
+          } else { // 编辑
+            const index = this.propertiesArray.findIndex(item => item.name == this.propForm.name)
+            this.propertiesArray.splice(index, 1, this.propForm)
           }
           if(this.propForm.label === '') {
             this.propForm.label = this.propForm.name

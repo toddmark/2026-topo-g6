@@ -92,12 +92,16 @@ export default {
   },
   created() {
     this.form.id = this.$route.params.id
-    this.init()
+    this.init().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
+      })
+    })
   },
   methods: {
     init() {
       this.showfilterPanel = false
-      trapSettingService.getTrapAlarm(this.form.id).then(res => {
+      return trapSettingService.getTrapAlarm(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
           this.alarmEvent = this.form.alarmEvent != null && this.form.alarmEvent != ''? this.form.alarmEvent.split(','): []
@@ -168,7 +172,11 @@ export default {
                 message: "保存成功",
                 type: 'success'                                
               });
-              this.init()
+              this.init().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

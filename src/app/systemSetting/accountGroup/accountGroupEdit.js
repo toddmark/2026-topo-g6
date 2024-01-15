@@ -132,7 +132,11 @@ export default {
     }
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'tableAccountSelected', 'tableRoleSelected'] )
+      })
+    })
   },
   methods: {
     loadPageAccountAll(config) {
@@ -158,7 +162,7 @@ export default {
       })
     },
     loadPageAccountSelected() {
-      accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
+      return accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           if (res.data == null)
             return false
@@ -173,7 +177,7 @@ export default {
       })
     },
     loadPageRoleSelected() {
-      accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
+      return accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           if (res.data == null)
             return false
@@ -189,19 +193,22 @@ export default {
     },
 
     getData() {
-      accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        const p1 = accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            this.form = res.data ? res.data : {}
+            this.$nextTick(() => {
+              this.initialData = JSON.stringify(this.form)
+            })
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
+        const p2 = this.loadPageAccountSelected()
+        const p3 = this.loadPageRoleSelected()
+        Promise.allSettled([p1, p2, p3]).then(() => resolve())
       })
-      this.loadPageAccountSelected()
-      this.loadPageRoleSelected()
     },
 
     accountGroupBack() {
@@ -366,7 +373,11 @@ export default {
               type: 'success'
             })
             // this.$toPage({ name: "accountGroup", }, true);
-            this.getData()
+            this.getData().then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
           } else {
             // this.$message.error(res.message)
             this.$errorTip(res.message)

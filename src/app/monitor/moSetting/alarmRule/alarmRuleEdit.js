@@ -93,30 +93,41 @@ export default {
     this.form.resourceClass = this.$route.query.resourceClass
     this.form.id = this.$route.params.id
     this.getNodeTemplateList()
-    this.getAlarmRule()
+    this.getAlarmRule().then(() => {
+      this.$nextTick(() => {
+        this.initialData = JSON.stringify(this.form)
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getAlarmRule() {
-      alarmRuleService.getAlarmRule(this.form.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          if(this.form.indicator) {
-            metricsService.getMetrics(this.form.indicator.id).then(res => {
-              if(res.status == 200) {
-                this.columns = res.data.items
-              } else {
-                // this.$message.error(res.message);
-                this.$errorTip(res.message)
-              }
-            })
+      return new Promise((resolve, reject) => {
+        alarmRuleService.getAlarmRule(this.form.id).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            // this.$nextTick(() => {
+            //   this.initialData = JSON.stringify(this.form)
+            //   this.$watchPropsChange('form', )
+            // })
+            if(this.form.indicator) {
+              metricsService.getMetrics(this.form.indicator.id).then(res => {
+                if(res.status == 200) {
+                  this.columns = res.data.items
+                  resolve()
+                } else {
+                  reject()
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
+                }
+              })
+            }
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+        })
       })
     },
     getIndicatorList(config) {
@@ -191,7 +202,9 @@ export default {
                 type: 'success'                                
               });
               // this.$toPage({ name: 'alarmRule' }, true)
-              this.getAlarmRule()
+              this.getAlarmRule().then(res => {
+                this.unsave = false
+              })
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

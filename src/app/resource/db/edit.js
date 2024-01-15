@@ -19,34 +19,47 @@ export default {
       object: null
     };
   },
-  async created() {
-    // let name = this.$route.query.form;
+  created() {
     this.meta = this.$route.params.meta
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
     this.id = this.$route.params.id;
-    let res = await formService.get(this.formName);
-    if (res.status == 200) {
-      this.form = res.data;
-      let objectRes = await formDataService.get(this.formName, this.id);
-      if (objectRes.status == 200) {
-        this.object = objectRes.data;
-        const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
-      }else{
-        this.object = {};
-        // this.$message.error("加载数据失败:" + objectRes.message);
-        this.$errorTip("加载数据失败:" + objectRes.message);
-      }
-    } else {
-      // this.$message.error("加载表单失败:" + res.message);
-      this.$errorTip("加载表单失败:" + res.message);
-    }
+    this.getDetail().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'object'] )
+      })
+    })
   },
   methods: {
+    getDetail() {
+      return new Promise((resolve, reject) => {
+        formService.get(this.formName).then(res => {
+          if (res.status == 200) {
+            this.form = res.data;
+            formDataService.get(this.formName, this.id).then(objectRes => {
+              if (objectRes.status == 200) {
+                this.object = objectRes.data;
+                const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
+                const { path } = this.$route;
+                this.$updateVisitedView({
+                  path,
+                  subTitle: val,
+                });
+                resolve()
+              }else{
+                reject()
+                this.object = {};
+                // this.$message.error("加载数据失败:" + objectRes.message);
+                this.$errorTip("加载数据失败:" + objectRes.message);
+              }
+            });
+          } else {
+            reject()
+            // this.$message.error("加载表单失败:" + res.message);
+            this.$errorTip("加载表单失败:" + res.message);
+          }
+        });
+      })
+    },
     goback() {
       this.$toPage("resourceDB", true);
     },
@@ -58,6 +71,11 @@ export default {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
+            this.getDetail().then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
