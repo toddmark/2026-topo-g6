@@ -1642,8 +1642,10 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 32px;
+    color: var(--basic-font-color);
     &:not(.is-disabled):hover, &:focus {
-      background-color: var(--user-setting-item-hover-bg);
+      background-color: var(--el-dropdown-menu__item-hover-bg);
+      color: var(--el-dropdown-menu__item-hover-color);
     }
   }
   .popper__arrow {

@@ -44,6 +44,10 @@ body.light {
   --select-el-tag_border: #E9E9EB;
   --select-el-tag_color: #262626;
   --select-el-tag_bg: #F4F4F5;
+
+  //* dropdown
+  --el-dropdown-menu__item-hover-bg: rgba(20, 123, 244, 0.1);
+  --el-dropdown-menu__item-hover-color: #39ADFF;
   
   //* tree
   --el-tree-node__content-active-color: #39ADFF;
