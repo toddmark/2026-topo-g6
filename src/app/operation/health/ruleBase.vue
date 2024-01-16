@@ -76,6 +76,10 @@
 
 <style lang="scss" scoped>
 .health-rule-base-container {
-
+  ::v-deep {
+    .el-checkbox__input.is-disabled + span.el-checkbox__label {
+      color: var(--basic-font-color)
+    }
+  }
 }
 </style>

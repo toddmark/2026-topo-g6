@@ -13,7 +13,7 @@ export default {
         resourceIdList: [],
         ipList: []
       },
-      readonlyList: []
+      readonlyList: ["categoryList"]
     }
   },
   mounted() {
@@ -50,7 +50,7 @@ export default {
         })
       } else {
         this.$refs.base.checkChangedAndGo();
-      }  
+      }
     },
     saveRule() {
       this.$refs.base.validate((valid,unPassFields) => {
