@@ -2,7 +2,7 @@
   <div class="container alarmHistoryPage-container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="table" :config="recoverTableConfig" :page="page" @load="loadPage">
+        <hite-main-table ref="table" :config="config.alarmType == 'perf'? tableConfig: tableConfigTrapSyslog" :page="page" @load="loadPage">
           <template v-slot:row="data">
             <hite-enum
               v-if="data.column.name === 'alarmLevel'"
