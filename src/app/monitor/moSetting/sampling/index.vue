@@ -134,7 +134,7 @@
         <el-button type="primary" @click="confirmEdit">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="指标采集设置" :visible.sync="samplingDialogVisible" width="800px">
+    <hite-dialog class="common-dialog" title="指标采集设置" :visible.sync="samplingDialogVisible" width="800px" @closed="samplingDialogClosed">
       <div class="dialog-wrapper" v-loading="samplingDialogLoading">
         <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="100px" ref="samplingForm" class="dialog-form">
           <hite-row>
@@ -149,7 +149,7 @@
         <el-button type="primary" @click="confirmSamplingReceive">保存</el-button>
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="Trap接收设置" :visible.sync="trapReceiveDialogVisible" width="800px">
+    <hite-dialog class="common-dialog" title="Trap接收设置" :visible.sync="trapReceiveDialogVisible" width="800px" @closed="trapReceiveDialogClosed">
       <div class="dialog-wrapper" v-loading="trapReceiveDialogLoading">
         <hite-form :model="trapReceiveForm" :rules="trapReceiveFormRules" label-position="right" label-width="100px" ref="trapReceiveForm" class="dialog-form">
           <hite-row>
@@ -186,7 +186,7 @@
         <el-button type="primary" @click="confirmTrapReceive">保存</el-button>
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="Syslog接收设置" :visible.sync="syslogReceiveDialogVisible" width="900px">
+    <hite-dialog class="common-dialog" title="Syslog接收设置" :visible.sync="syslogReceiveDialogVisible" width="900px" @closed="syslogReceiveDialogClosed">
       <div class="dialog-wrapper" v-loading="syslogReceiveDialogLoading">
         <hite-form
           :model="syslogReceiveForm"
