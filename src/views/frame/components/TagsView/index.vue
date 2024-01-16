@@ -167,9 +167,11 @@ export default {
           ).offsetWidth;
           const dragWrapper = document.querySelector(".drag-wrapper");
           const wrapperWidth = dragWrapper.offsetWidth;
-          if (containerWidth < wrapperWidth) {
+          const ifScroll = containerWidth < wrapperWidth;
+          if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
-              if (this.visitedViews[i].name === val.name) {
+              const ifExistInVisitedViews = this.visitedViews[i].path === val.path;
+              if (ifExistInVisitedViews) {
                 const posEle = document.querySelector(".tab-item-index" + i);
                 let transform = dragWrapper.style.transform;
                 transform = transform.substring(11, transform.length - 3);
