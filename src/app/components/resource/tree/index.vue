@@ -9,7 +9,7 @@
     </div>
     <div class="tree-wrapper">
       <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-        :expand-on-click-node="false" node-key="id" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
+        :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
         @node-click="nodeClick" ref="tree">
       </hite-tree>
     </div>

@@ -63,6 +63,7 @@ export default {
         columns: [
           {
             name: "_resourceLabel",
+            search: false,
             label: "资源名称",
             width: 100,
             type: "router",

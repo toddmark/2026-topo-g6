@@ -157,8 +157,7 @@ export default {
     display: table-cell;
     position: relative;
     border-radius: 0 4px 4px 0;
-    padding: 0 20px 0 21px;
-    width: 1px;
+    padding: 0 20px 0 20px;
     white-space: nowrap;
 
     .append-icon {

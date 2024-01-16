@@ -75,19 +75,11 @@ export default {
       tempAddRules: {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' },
-          {
-            pattern: /^[a-zA-Z0-9_]+$/,
-            message: "类型标识必须为英文、下划线或数字",
-          },
         ],
       },
       propRules: {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' },
-          {
-            pattern: /^[a-zA-Z0-9_]+$/,
-            message: "属性标识必须为英文、下划线或数字",
-          },
         ],
         dataType: [
           { required: true, message: '不能为空', trigger: 'change' }
@@ -472,6 +464,7 @@ export default {
               message: '类型标识必须为英文、下划线或数字',
               type: 'warning',
             });
+            return false
           }
           if (this.tempForm.name != '' && /^\d/.test(this.tempForm.name)) {
             this.$message({

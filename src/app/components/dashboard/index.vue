@@ -71,8 +71,8 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        height: 40px;
-        padding: 0 18px 0 20px;
+        height: 36px;
+        padding: 0 18px 0 16px;
         background: var(--dashboard-widget-item-header-bg);
         border: 1px solid var(--dashboard-widget-item-border);
         border-radius: 8px 8px 0 0;
@@ -88,7 +88,7 @@
           background: #1890FF;
         }
         .title {
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 600;
           color: var(--basic-font-color);
         }
