@@ -122,7 +122,10 @@ export default {
     },
     goback() {
       this.$toPage({
-        name: 'alarmRule'
+        name: 'alarmRule',
+        query: {
+          resourceClass: this.form.resourceClass
+        }
       }, true)
     },
     goEdit() {
