@@ -273,6 +273,7 @@ export default {
     openSelect() {
       if(this.para != true){
         this.select.visible = true;
+        this.select.config.pageNum = 1
       }
     },
     loadPage(config) {
