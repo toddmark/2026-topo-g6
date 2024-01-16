@@ -117,6 +117,29 @@ export default {
     goBack() {
       this.$toPage("ipScan", true);
     },
+    stop() {
+      this.$confirm("确认终止扫描吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          ipScanService
+            .stop(this.$route.params.id)
+            .then((res) => {
+              if (res.status == 200) {
+                this.refresh();
+                this.$success("终止成功");
+              } else {
+                this.$error("终止失败", res);
+              }
+            })
+            .catch((err) => {
+              this.$error("终止失败", err);
+            });
+        })
+        .catch(() => {});
+    },
     cover() {
       this.$confirm("确认覆盖吗?", "提示", {
         confirmButtonText: "确定",
@@ -249,8 +272,8 @@ export default {
     refresh() {
       this.queryScanRecordById();
       this.$refs.scanInfoTable.reloadData();
-      if (this.record.status == "processing") {
-        this.cost = this.__formatDuration(this.record.startTime);
+      if (this.form.status == "processing") {
+        this.cost = this.__formatDuration(this.form.startTime);
       }
     },
     refreshCost() {
